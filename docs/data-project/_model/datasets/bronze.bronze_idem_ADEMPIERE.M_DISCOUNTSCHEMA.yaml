@@ -1,0 +1,226 @@
+name: iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMA
+layer: bronze
+page: source/tables/adempiere.m_discountschema.md
+doc_id: DM-SRC-PHY
+description: Trade Discount
+primary_key:
+- M_DISCOUNTSCHEMA_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-631
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.M_DISCOUNTSCHEMA
+columns:
+- name: M_DISCOUNTSCHEMA_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.M_DISCOUNTSCHEMA_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.AD_ORG_ID
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.CREATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.UPDATEDBY
+- name: NAME
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.NAME
+- name: DESCRIPTION
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.DESCRIPTION
+- name: VALIDFROM
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.VALIDFROM
+- name: DISCOUNTTYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.DISCOUNTTYPE
+- name: SCRIPT
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.SCRIPT
+- name: FLATDISCOUNT
+  type: decimal(38,0)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.FLATDISCOUNT
+- name: ISQUANTITYBASED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.ISQUANTITYBASED
+- name: CUMULATIVELEVEL
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.CUMULATIVELEVEL
+- name: PROCESSING
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.PROCESSING
+- name: ISBPARTNERFLATDISCOUNT
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.ISBPARTNERFLATDISCOUNT
+- name: M_DISCOUNTSCHEMA_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_DISCOUNTSCHEMA.M_DISCOUNTSCHEMA_UU

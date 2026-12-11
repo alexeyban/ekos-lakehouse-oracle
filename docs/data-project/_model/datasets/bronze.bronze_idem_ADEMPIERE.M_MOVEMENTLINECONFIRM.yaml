@@ -1,0 +1,215 @@
+name: iceberg.bronze_idem_ADEMPIERE.M_MOVEMENTLINECONFIRM
+layer: bronze
+page: source/tables/adempiere.m_movementlineconfirm.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- M_MOVEMENTLINECONFIRM_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-662
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM
+columns:
+- name: M_MOVEMENTLINECONFIRM_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.M_MOVEMENTLINECONFIRM_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.AD_ORG_ID
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.CREATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.UPDATEDBY
+- name: M_MOVEMENTCONFIRM_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.M_MOVEMENTCONFIRM_ID
+- name: M_MOVEMENTLINE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.M_MOVEMENTLINE_ID
+- name: DESCRIPTION
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.DESCRIPTION
+- name: TARGETQTY
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.TARGETQTY
+- name: CONFIRMEDQTY
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.CONFIRMEDQTY
+- name: DIFFERENCEQTY
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.DIFFERENCEQTY
+- name: SCRAPPEDQTY
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.SCRAPPEDQTY
+- name: PROCESSED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.PROCESSED
+- name: M_INVENTORYLINE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.M_INVENTORYLINE_ID
+- name: M_MOVEMENTLINECONFIRM_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_MOVEMENTLINECONFIRM.M_MOVEMENTLINECONFIRM_UU

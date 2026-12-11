@@ -1,0 +1,110 @@
+---
+title: "ADEMPIERE__PA_ACHIEVEMENT"
+order: 928
+ekos_generated: true
+doc_id: DM-TGT-PHY
+purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
+owner: "Data Engineer"
+status: generated
+version: 1.186611
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE__PA_ACHIEVEMENT
+
+|  |  |
+|---|---|
+| Source | [ADEMPIERE.PA_ACHIEVEMENT](../../../source/tables/adempiere.pa_achievement.md) |
+| Bronze | `bronze_idem_ADEMPIERE.PA_ACHIEVEMENT` |
+| Relation | `silver_ADEMPIERE.PA_ACHIEVEMENT` |
+| File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PA_ACHIEVEMENT.sql` |
+| Materialized | table |
+| Key | PA_ACHIEVEMENT_ID |
+
+## Columns
+
+| Column | Type | Description | Tests | From source | Transform |
+|---|---|---|---|---|---|
+| `PA_ACHIEVEMENT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.PA_ACHIEVEMENT.PA_ACHIEVEMENT_ID](../../../source/tables/adempiere.pa_achievement.md) | `latest."pa_achievement_id"` |
+| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.AD_CLIENT_ID](../../../source/tables/adempiere.pa_achievement.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.AD_ORG_ID](../../../source/tables/adempiere.pa_achievement.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.ISACTIVE](../../../source/tables/adempiere.pa_achievement.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.CREATED](../../../source/tables/adempiere.pa_achievement.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.CREATEDBY](../../../source/tables/adempiere.pa_achievement.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.UPDATED](../../../source/tables/adempiere.pa_achievement.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.UPDATEDBY](../../../source/tables/adempiere.pa_achievement.md) | `latest."updatedby"` |
+| `NAME` | `varchar` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.NAME](../../../source/tables/adempiere.pa_achievement.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.PA_ACHIEVEMENT.DESCRIPTION](../../../source/tables/adempiere.pa_achievement.md) | `latest."description"` |
+| `NOTE` | `varchar` |  |  | [ADEMPIERE.PA_ACHIEVEMENT.NOTE](../../../source/tables/adempiere.pa_achievement.md) | `latest."note"` |
+| `SEQNO` | `bigint` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.SEQNO](../../../source/tables/adempiere.pa_achievement.md) | `latest."seqno"` |
+| `PA_MEASURE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__PA_MEASURE."PA_MEASURE_ID" | [ADEMPIERE.PA_ACHIEVEMENT.PA_MEASURE_ID](../../../source/tables/adempiere.pa_achievement.md) | `latest."pa_measure_id"` |
+| `MANUALACTUAL` | `decimal(38,10)` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.MANUALACTUAL](../../../source/tables/adempiere.pa_achievement.md) | `latest."manualactual"` |
+| `ISACHIEVED` | `boolean` |  | not_null | [ADEMPIERE.PA_ACHIEVEMENT.ISACHIEVED](../../../source/tables/adempiere.pa_achievement.md) | `CASE latest."isachieved" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `DATEDOC` | `timestamp(6)` |  |  | [ADEMPIERE.PA_ACHIEVEMENT.DATEDOC](../../../source/tables/adempiere.pa_achievement.md) | `latest."datedoc"` |
+| `PA_ACHIEVEMENT_UU` | `varchar` |  |  | [ADEMPIERE.PA_ACHIEVEMENT.PA_ACHIEVEMENT_UU](../../../source/tables/adempiere.pa_achievement.md) | `latest."pa_achievement_uu"` |
+
+## Tests
+
+| Column | Test | Rule | Evidence | Last result |
+|---|---|---|---|---|
+| `PA_ACHIEVEMENT_ID` | unique | primary-key | the source's primary key | — |
+| `PA_ACHIEVEMENT_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| `SEQNO` | not_null | not-null | the source column is NOT NULL | — |
+| `PA_MEASURE_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `PA_MEASURE_ID` | relationships → ADEMPIERE__PA_MEASURE."PA_MEASURE_ID" | foreign-key | foreign key PAMEASURE_PAACHIEVEMENT | — |
+| `MANUALACTUAL` | not_null | not-null | the source column is NOT NULL | — |
+| `ISACHIEVED` | not_null | not-null | the source column is NOT NULL | — |
+
+## SQL
+
+```sql
+-- Generated by ekos-lakehouse (RFC 0193). Do not edit: regenerate.
+{{ config(materialized='table', schema='silver_ADEMPIERE', alias='PA_ACHIEVEMENT') }}
+
+with bronze as (
+    select * from {{ source('bronze_idem_ADEMPIERE', 'PA_ACHIEVEMENT') }}
+),
+
+latest as (
+    select
+        *,
+        row_number() over (
+            partition by "PA_ACHIEVEMENT_ID"
+            order by "_ekos_loaded_at" desc
+        ) as "_ekos_rn"
+    from bronze
+)
+
+select
+    "PA_ACHIEVEMENT_ID",
+    "AD_CLIENT_ID",
+    "AD_ORG_ID",
+    case "ISACTIVE" when 'Y' then true when 'N' then false end as "ISACTIVE",
+    "CREATED",
+    "CREATEDBY",
+    "UPDATED",
+    "UPDATEDBY",
+    "NAME",
+    "DESCRIPTION",
+    "NOTE",
+    "SEQNO",
+    "PA_MEASURE_ID",
+    "MANUALACTUAL",
+    case "ISACHIEVED" when 'Y' then true when 'N' then false end as "ISACHIEVED",
+    "DATEDOC",
+    "PA_ACHIEVEMENT_UU",
+    "_ekos_loaded_at" as "_ekos_bronze_loaded_at"
+from latest
+where "_ekos_rn" = 1 and "_ekos_op" != 'delete'
+```

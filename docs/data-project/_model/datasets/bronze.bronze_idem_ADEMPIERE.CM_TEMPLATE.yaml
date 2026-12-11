@@ -1,0 +1,259 @@
+name: iceberg.bronze_idem_ADEMPIERE.CM_TEMPLATE
+layer: bronze
+page: source/tables/adempiere.cm_template.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- CM_TEMPLATE_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-340
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.CM_TEMPLATE
+columns:
+- name: CM_TEMPLATE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.CM_TEMPLATE_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.AD_ORG_ID
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.CREATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.UPDATEDBY
+- name: NAME
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.NAME
+- name: DESCRIPTION
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.DESCRIPTION
+- name: HELP
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.HELP
+- name: CM_WEBPROJECT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.CM_WEBPROJECT_ID
+- name: VALUE
+  type: varchar
+  source_type: VARCHAR2(40 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.VALUE
+- name: ISINCLUDE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.ISINCLUDE
+- name: ISUSEAD
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.ISUSEAD
+- name: ISNEWS
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.ISNEWS
+- name: ELEMENTS
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.ELEMENTS
+- name: TEMPLATEXST
+  type: varchar
+  source_type: CLOB
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.TEMPLATEXST
+- name: ISSUMMARY
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.ISSUMMARY
+- name: ISVALID
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.ISVALID
+- name: PROCESSING
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.PROCESSING
+- name: CM_TEMPLATE_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CM_TEMPLATE.CM_TEMPLATE_UU

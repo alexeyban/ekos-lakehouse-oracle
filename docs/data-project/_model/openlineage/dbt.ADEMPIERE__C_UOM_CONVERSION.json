@@ -1,0 +1,333 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "cc5562c5-990c-5d16-be86-6d42706c1e16"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__C_UOM_CONVERSION",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.C_UOM_CONVERSION",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "C_UOM_CONVERSION_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "C_UOM_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_UOM_TO_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "MULTIPLYRATE",
+       "type": "decimal(38,12)"
+      },
+      {
+       "name": "DIVIDERATE",
+       "type": "decimal(38,0)"
+      },
+      {
+       "name": "M_PRODUCT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_UOM_CONVERSION_UU",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_UOM_CONVERSION_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "C_UOM_CONVERSION_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"c_uom_conversion_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_UOM_CONVERSION_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "C_UOM_CONVERSION_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"c_uom_conversion_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_UOM_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "C_UOM_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"c_uom_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_UOM_TO_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "C_UOM_TO_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"c_uom_to_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "DIVIDERATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "DIVIDERATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"dividerate\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "MULTIPLYRATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "MULTIPLYRATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"multiplyrate\""
+          }
+         ]
+        }
+       ]
+      },
+      "M_PRODUCT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "M_PRODUCT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"m_product_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_UOM_CONVERSION",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

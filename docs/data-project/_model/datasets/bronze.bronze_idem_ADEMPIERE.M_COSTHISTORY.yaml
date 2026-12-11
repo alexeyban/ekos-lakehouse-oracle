@@ -1,0 +1,259 @@
+name: iceberg.bronze_idem_ADEMPIERE.M_COSTHISTORY
+layer: bronze
+page: source/tables/adempiere.m_costhistory.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- M_COSTHISTORY_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-625
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.M_COSTHISTORY
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.AD_ORG_ID
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.CREATEDBY
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.ISACTIVE
+- name: M_ATTRIBUTESETINSTANCE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.M_ATTRIBUTESETINSTANCE_ID
+- name: M_COSTDETAIL_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.M_COSTDETAIL_ID
+- name: M_COSTELEMENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.M_COSTELEMENT_ID
+- name: M_COSTHISTORY_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.M_COSTHISTORY_ID
+- name: M_COSTHISTORY_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.M_COSTHISTORY_UU
+- name: M_COSTTYPE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.M_COSTTYPE_ID
+- name: NEWCAMT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.NEWCAMT
+- name: NEWCOSTPRICE
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.NEWCOSTPRICE
+- name: NEWCQTY
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.NEWCQTY
+- name: NEWQTY
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.NEWQTY
+- name: OLDCAMT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.OLDCAMT
+- name: OLDCOSTPRICE
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.OLDCOSTPRICE
+- name: OLDCQTY
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.OLDCQTY
+- name: OLDQTY
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.OLDQTY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.UPDATEDBY
+- name: M_PRODUCT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_COSTHISTORY.M_PRODUCT_ID

@@ -1,0 +1,453 @@
+name: iceberg.silver_ADEMPIERE.PA_GOAL
+layer: silver
+model: ADEMPIERE__PA_GOAL
+page: target/silver/tables/adempiere__pa_goal.md
+doc_id: DM-TGT-PHY
+specification: TR-740
+description: ''
+primary_key:
+- PA_GOAL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_GOAL
+columns:
+- name: PA_GOAL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14310
+    expression: PA_GOAL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14311
+    expression: one row per PA_GOAL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.PA_GOAL_ID
+  transformation:
+  - latest."pa_goal_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14292
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14293
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14300
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14298
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14299
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14314
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14315
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14313
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.SEQNO
+  transformation:
+  - latest."seqno"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14306
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: NOTE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.NOTE
+  transformation:
+  - latest."note"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14295
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: PA_COLORSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14307
+    expression: PA_COLORSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14308
+    expression: PA_COLORSCHEMA_ID IN (SELECT "PA_COLORSCHEMA_ID" FROM ADEMPIERE__PA_COLORSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.PA_COLORSCHEMA_ID
+  transformation:
+  - latest."pa_colorschema_id"
+- name: ISSUMMARY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14301
+    expression: ISSUMMARY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.ISSUMMARY
+  transformation:
+  - CASE latest."issummary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PA_GOALPARENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14309
+    expression: PA_GOALPARENT_ID IN (SELECT "PA_GOAL_ID" FROM ADEMPIERE__PA_GOAL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.PA_GOALPARENT_ID
+  transformation:
+  - latest."pa_goalparent_id"
+- name: PA_MEASURE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14312
+    expression: PA_MEASURE_ID IN (SELECT "PA_MEASURE_ID" FROM ADEMPIERE__PA_MEASURE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.PA_MEASURE_ID
+  transformation:
+  - latest."pa_measure_id"
+- name: RELATIVEWEIGHT
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.RELATIVEWEIGHT
+  transformation:
+  - latest."relativeweight"
+- name: MEASURETARGET
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14305
+    expression: MEASURETARGET IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.MEASURETARGET
+  transformation:
+  - latest."measuretarget"
+- name: MEASURESCOPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '0'
+  - '1'
+  - '3'
+  - '5'
+  - '7'
+  - '8'
+  rules:
+  - id: DQ-14303
+    expression: MEASURESCOPE IN ('0', '1', '3', '5', '7', '8')
+    dimension: Validity
+  - id: DQ-14304
+    expression: MEASURESCOPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.MEASURESCOPE
+  transformation:
+  - latest."measurescope"
+- name: MEASUREDISPLAY
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '0'
+  - '1'
+  - '3'
+  - '5'
+  - '7'
+  - '8'
+  rules:
+  - id: DQ-14302
+    expression: MEASUREDISPLAY IN ('0', '1', '3', '5', '7', '8')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.MEASUREDISPLAY
+  transformation:
+  - latest."measuredisplay"
+- name: DATEFROM
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.DATEFROM
+  transformation:
+  - latest."datefrom"
+- name: DATETO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.DATETO
+  transformation:
+  - latest."dateto"
+- name: MEASUREACTUAL
+  type: decimal(38,2)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.MEASUREACTUAL
+  transformation:
+  - latest."measureactual"
+- name: GOALPERFORMANCE
+  type: decimal(38,5)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.GOALPERFORMANCE
+  transformation:
+  - latest."goalperformance"
+- name: DATELASTRUN
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.DATELASTRUN
+  transformation:
+  - latest."datelastrun"
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14294
+    expression: AD_ROLE_ID IN (SELECT "AD_ROLE_ID" FROM ADEMPIERE__AD_ROLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: CHARTTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - AC
+  - BC
+  - LC
+  - PC
+  - RC
+  - WC
+  rules:
+  - id: DQ-14296
+    expression: CHARTTYPE IN ('AC', 'BC', 'LC', 'PC', 'RC', 'WC')
+    dimension: Validity
+  - id: DQ-14297
+    expression: CHARTTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.CHARTTYPE
+  transformation:
+  - latest."charttype"
+- name: PA_GOAL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.PA_GOAL_UU
+  transformation:
+  - latest."pa_goal_uu"

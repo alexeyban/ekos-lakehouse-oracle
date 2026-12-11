@@ -1,0 +1,251 @@
+name: iceberg.silver_ADEMPIERE.AD_AUTHORIZATIONPROVIDER
+layer: silver
+model: ADEMPIERE__AD_AUTHORIZATIONPROVIDER
+page: target/silver/tables/adempiere__ad_authorizationprovider.md
+doc_id: DM-TGT-PHY
+specification: TR-012
+description: ''
+primary_key:
+- AD_AUTHORIZATIONPROVIDER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER
+columns:
+- name: AD_AUTHORIZATIONPROVIDER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1018
+    expression: AD_AUTHORIZATIONPROVIDER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1019
+    expression: one row per AD_AUTHORIZATIONPROVIDER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.AD_AUTHORIZATIONPROVIDER_ID
+  transformation:
+  - latest."ad_authorizationprovider_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1022
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1023
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1025
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1026
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.HELP
+  transformation:
+  - latest."help"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1027
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_AUTHORIZATIONPROVIDER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.AD_AUTHORIZATIONPROVIDER_UU
+  transformation:
+  - latest."ad_authorizationprovider_uu"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1028
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.NAME
+  transformation:
+  - latest."name"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1030
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1031
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AUTHORIZATIONENDPOINT
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1024
+    expression: AUTHORIZATIONENDPOINT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.AUTHORIZATIONENDPOINT
+  transformation:
+  - latest."authorizationendpoint"
+- name: TOKENENDPOINT
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1029
+    expression: TOKENENDPOINT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.TOKENENDPOINT
+  transformation:
+  - latest."tokenendpoint"
+- name: REVOKEENDPOINT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.REVOKEENDPOINT
+  transformation:
+  - latest."revokeendpoint"
+- name: AD_AUTHORIZATIONTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - OAuth2
+  - SAML
+  rules:
+  - id: DQ-1020
+    expression: AD_AUTHORIZATIONTYPE IN ('OAuth2', 'SAML')
+    dimension: Validity
+  - id: DQ-1021
+    expression: AD_AUTHORIZATIONTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER.AD_AUTHORIZATIONTYPE
+  transformation:
+  - latest."ad_authorizationtype"

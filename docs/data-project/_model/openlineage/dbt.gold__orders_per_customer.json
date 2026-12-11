@@ -1,0 +1,101 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "d44577b2-bc80-54ab-8da3-a6179baf4e4b"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.gold__orders_per_customer",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.C_BPARTNER"
+  },
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.C_ORDER"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.gold.orders_per_customer",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "month",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "customer",
+       "type": "varchar"
+      },
+      {
+       "name": "count_of_c_order_id",
+       "type": ""
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "customer": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.silver_ADEMPIERE.C_BPARTNER",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "\"c_bpartner\".\"name\""
+          }
+         ]
+        }
+       ]
+      },
+      "month": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.silver_ADEMPIERE.C_ORDER",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "DATE_TRUNC('MONTH', \"c_order\".\"created\")"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+name: iceberg.silver_ADEMPIERE.C_BPARTNER_LOCATION
+layer: silver
+model: ADEMPIERE__C_BPARTNER_LOCATION
+page: target/silver/tables/adempiere__c_bpartner_location.md
+doc_id: DM-TGT-PHY
+specification: TR-371
+description: ''
+primary_key:
+- C_BPARTNER_LOCATION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION
+columns:
+- name: C_BPARTNER_LOCATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7339
+    expression: C_BPARTNER_LOCATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7340
+    expression: one row per C_BPARTNER_LOCATION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.C_BPARTNER_LOCATION_ID
+  transformation:
+  - latest."c_bpartner_location_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7331
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7332
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7333
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7334
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7343
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7335
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7336
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7350
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7351
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7349
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.NAME
+  transformation:
+  - latest."name"
+- name: ISBILLTO
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7344
+    expression: ISBILLTO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.ISBILLTO
+  transformation:
+  - CASE latest."isbillto" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSHIPTO
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7348
+    expression: ISSHIPTO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.ISSHIPTO
+  transformation:
+  - CASE latest."isshipto" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPAYFROM
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7345
+    expression: ISPAYFROM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.ISPAYFROM
+  transformation:
+  - CASE latest."ispayfrom" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISREMITTO
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7347
+    expression: ISREMITTO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.ISREMITTO
+  transformation:
+  - CASE latest."isremitto" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PHONE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.PHONE
+  transformation:
+  - latest."phone"
+- name: PHONE2
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.PHONE2
+  transformation:
+  - latest."phone2"
+- name: FAX
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.FAX
+  transformation:
+  - latest."fax"
+- name: ISDN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.ISDN
+  transformation:
+  - latest."isdn"
+- name: C_SALESREGION_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7342
+    expression: C_SALESREGION_ID IN (SELECT "C_SALESREGION_ID" FROM ADEMPIERE__C_SALESREGION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.C_SALESREGION_ID
+  transformation:
+  - latest."c_salesregion_id"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7337
+    expression: C_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7338
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: C_LOCATION_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7341
+    expression: C_LOCATION_ID IN (SELECT "C_LOCATION_ID" FROM ADEMPIERE__C_LOCATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.C_LOCATION_ID
+  transformation:
+  - latest."c_location_id"
+- name: C_BPARTNER_LOCATION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.C_BPARTNER_LOCATION_UU
+  transformation:
+  - latest."c_bpartner_location_uu"
+- name: CUSTOMERADDRESSID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.CUSTOMERADDRESSID
+  transformation:
+  - latest."customeraddressid"
+- name: ISPRESERVECUSTOMNAME
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7346
+    expression: ISPRESERVECUSTOMNAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BPARTNER_LOCATION.ISPRESERVECUSTOMNAME
+  transformation:
+  - CASE latest."ispreservecustomname" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

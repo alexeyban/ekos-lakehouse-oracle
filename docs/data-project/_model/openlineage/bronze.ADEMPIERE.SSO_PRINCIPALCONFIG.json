@@ -1,0 +1,453 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "fe713095-e54d-5b08-9996-957b7385f703"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "bronze.ADEMPIERE.SSO_PRINCIPALCONFIG",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "TRINO",
+    "jobType": "QUERY"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "varchar"
+      },
+      {
+       "name": "NAME",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_APPLICATIONCLIENTID",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_APPLICATIONLOGOUTURL",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_APPLICATIONREDIRECTURIS",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_APPLICATIONSECRETKEY",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_AUTHORIZATIONTENANTID",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_PRINCIPALCONFIG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "SSO_PRINCIPALCONFIG_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "ISDEFAULT",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_PROVIDER",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_APPLICATIONDISCOVERYURI",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_IDEMPMONITORREDIRECTURIS",
+       "type": "varchar"
+      },
+      {
+       "name": "SSO_OSGIREDIRECTURIS",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_CLIENT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_ORG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISACTIVE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISDEFAULT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "ISDEFAULT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISDEFAULT\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "NAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_APPLICATIONCLIENTID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_APPLICATIONCLIENTID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_APPLICATIONDISCOVERYURI": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_APPLICATIONDISCOVERYURI",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_APPLICATIONLOGOUTURL": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_APPLICATIONLOGOUTURL",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_APPLICATIONREDIRECTURIS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_APPLICATIONREDIRECTURIS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_APPLICATIONSECRETKEY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_APPLICATIONSECRETKEY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_AUTHORIZATIONTENANTID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_AUTHORIZATIONTENANTID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_IDEMPMONITORREDIRECTURIS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_IDEMPMONITORREDIRECTURIS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_OSGIREDIRECTURIS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_OSGIREDIRECTURIS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_PRINCIPALCONFIG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_PRINCIPALCONFIG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"SSO_PRINCIPALCONFIG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_PRINCIPALCONFIG_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_PRINCIPALCONFIG_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SSO_PROVIDER": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "SSO_PROVIDER",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.SSO_PRINCIPALCONFIG",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

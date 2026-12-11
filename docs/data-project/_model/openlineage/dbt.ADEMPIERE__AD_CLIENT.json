@@ -1,0 +1,893 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "ba4de374-aff6-5781-8fa6-19454b05db45"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__AD_CLIENT",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.AD_CLIENT",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "VALUE",
+       "type": "varchar"
+      },
+      {
+       "name": "NAME",
+       "type": "varchar"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "SMTPHOST",
+       "type": "varchar"
+      },
+      {
+       "name": "REQUESTEMAIL",
+       "type": "varchar"
+      },
+      {
+       "name": "REQUESTUSER",
+       "type": "varchar"
+      },
+      {
+       "name": "REQUESTUSERPW",
+       "type": "varchar"
+      },
+      {
+       "name": "REQUESTFOLDER",
+       "type": "varchar"
+      },
+      {
+       "name": "AD_LANGUAGE",
+       "type": "varchar"
+      },
+      {
+       "name": "ISMULTILINGUALDOCUMENT",
+       "type": "boolean"
+      },
+      {
+       "name": "ISSMTPAUTHORIZATION",
+       "type": "boolean"
+      },
+      {
+       "name": "ISUSEBETAFUNCTIONS",
+       "type": "boolean"
+      },
+      {
+       "name": "LDAPQUERY",
+       "type": "varchar"
+      },
+      {
+       "name": "MODELVALIDATIONCLASSES",
+       "type": "varchar"
+      },
+      {
+       "name": "AUTOARCHIVE",
+       "type": "varchar"
+      },
+      {
+       "name": "MMPOLICY",
+       "type": "varchar"
+      },
+      {
+       "name": "EMAILTEST",
+       "type": "varchar"
+      },
+      {
+       "name": "ISSERVEREMAIL",
+       "type": "varchar"
+      },
+      {
+       "name": "DOCUMENTDIR",
+       "type": "varchar"
+      },
+      {
+       "name": "ISPOSTIMMEDIATE",
+       "type": "boolean"
+      },
+      {
+       "name": "ISCOSTIMMEDIATE",
+       "type": "varchar"
+      },
+      {
+       "name": "STOREATTACHMENTSONFILESYSTEM",
+       "type": "varchar"
+      },
+      {
+       "name": "WINDOWSATTACHMENTPATH",
+       "type": "varchar"
+      },
+      {
+       "name": "UNIXATTACHMENTPATH",
+       "type": "varchar"
+      },
+      {
+       "name": "STOREARCHIVEONFILESYSTEM",
+       "type": "varchar"
+      },
+      {
+       "name": "WINDOWSARCHIVEPATH",
+       "type": "varchar"
+      },
+      {
+       "name": "UNIXARCHIVEPATH",
+       "type": "varchar"
+      },
+      {
+       "name": "ISUSEASP",
+       "type": "boolean"
+      },
+      {
+       "name": "AD_REPLICATIONSTRATEGY_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "AD_PASSWORDRULE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISSECURESMTP",
+       "type": "boolean"
+      },
+      {
+       "name": "SMTPPORT",
+       "type": "bigint"
+      },
+      {
+       "name": "LOGINPREFIX",
+       "type": "varchar"
+      },
+      {
+       "name": "AUTHENTICATIONTYPE",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_CLIENT_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "AD_CLIENT_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_client_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_LANGUAGE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "AD_LANGUAGE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_language\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_PASSWORDRULE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "AD_PASSWORDRULE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_passwordrule_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_REPLICATIONSTRATEGY_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "AD_REPLICATIONSTRATEGY_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_replicationstrategy_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AUTHENTICATIONTYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "AUTHENTICATIONTYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"authenticationtype\""
+          }
+         ]
+        }
+       ]
+      },
+      "AUTOARCHIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "AUTOARCHIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"autoarchive\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"description\""
+          }
+         ]
+        }
+       ]
+      },
+      "DOCUMENTDIR": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "DOCUMENTDIR",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"documentdir\""
+          }
+         ]
+        }
+       ]
+      },
+      "EMAILTEST": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "EMAILTEST",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"emailtest\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISCOSTIMMEDIATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "ISCOSTIMMEDIATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"iscostimmediate\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISMULTILINGUALDOCUMENT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "ISMULTILINGUALDOCUMENT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"ismultilingualdocument\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISPOSTIMMEDIATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "ISPOSTIMMEDIATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"ispostimmediate\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISSECURESMTP": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "ISSECURESMTP",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"issecuresmtp\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISSERVEREMAIL": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "ISSERVEREMAIL",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"isserveremail\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISSMTPAUTHORIZATION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "ISSMTPAUTHORIZATION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"issmtpauthorization\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISUSEASP": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "ISUSEASP",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isuseasp\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISUSEBETAFUNCTIONS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "ISUSEBETAFUNCTIONS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isusebetafunctions\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "LDAPQUERY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "LDAPQUERY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ldapquery\""
+          }
+         ]
+        }
+       ]
+      },
+      "LOGINPREFIX": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "LOGINPREFIX",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"loginprefix\""
+          }
+         ]
+        }
+       ]
+      },
+      "MMPOLICY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "MMPOLICY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"mmpolicy\""
+          }
+         ]
+        }
+       ]
+      },
+      "MODELVALIDATIONCLASSES": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "MODELVALIDATIONCLASSES",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"modelvalidationclasses\""
+          }
+         ]
+        }
+       ]
+      },
+      "NAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"name\""
+          }
+         ]
+        }
+       ]
+      },
+      "REQUESTEMAIL": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "REQUESTEMAIL",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"requestemail\""
+          }
+         ]
+        }
+       ]
+      },
+      "REQUESTFOLDER": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "REQUESTFOLDER",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"requestfolder\""
+          }
+         ]
+        }
+       ]
+      },
+      "REQUESTUSER": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "REQUESTUSER",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"requestuser\""
+          }
+         ]
+        }
+       ]
+      },
+      "REQUESTUSERPW": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "REQUESTUSERPW",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"requestuserpw\""
+          }
+         ]
+        }
+       ]
+      },
+      "SMTPHOST": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "SMTPHOST",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"smtphost\""
+          }
+         ]
+        }
+       ]
+      },
+      "SMTPPORT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "SMTPPORT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"smtpport\""
+          }
+         ]
+        }
+       ]
+      },
+      "STOREARCHIVEONFILESYSTEM": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "STOREARCHIVEONFILESYSTEM",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"storearchiveonfilesystem\""
+          }
+         ]
+        }
+       ]
+      },
+      "STOREATTACHMENTSONFILESYSTEM": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "STOREATTACHMENTSONFILESYSTEM",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"storeattachmentsonfilesystem\""
+          }
+         ]
+        }
+       ]
+      },
+      "UNIXARCHIVEPATH": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "UNIXARCHIVEPATH",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"unixarchivepath\""
+          }
+         ]
+        }
+       ]
+      },
+      "UNIXATTACHMENTPATH": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "UNIXATTACHMENTPATH",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"unixattachmentpath\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      },
+      "VALUE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "VALUE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"value\""
+          }
+         ]
+        }
+       ]
+      },
+      "WINDOWSARCHIVEPATH": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "WINDOWSARCHIVEPATH",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"windowsarchivepath\""
+          }
+         ]
+        }
+       ]
+      },
+      "WINDOWSATTACHMENTPATH": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENT",
+         "field": "WINDOWSATTACHMENTPATH",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"windowsattachmentpath\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

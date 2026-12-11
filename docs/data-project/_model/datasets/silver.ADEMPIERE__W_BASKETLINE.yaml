@@ -1,0 +1,258 @@
+name: iceberg.silver_ADEMPIERE.W_BASKETLINE
+layer: silver
+model: ADEMPIERE__W_BASKETLINE
+page: target/silver/tables/adempiere__w_basketline.md
+doc_id: DM-TGT-PHY
+specification: TR-841
+description: ''
+primary_key:
+- W_BASKETLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE
+columns:
+- name: W_BASKETLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16142
+    expression: W_BASKETLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-16143
+    expression: one row per W_BASKETLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.W_BASKETLINE_ID
+  transformation:
+  - latest."w_basketline_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16129
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16130
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16134
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16131
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16132
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16140
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16141
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: W_BASKET_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16144
+    expression: W_BASKET_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-16145
+    expression: W_BASKET_ID IN (SELECT "W_BASKET_ID" FROM ADEMPIERE__W_BASKET)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.W_BASKET_ID
+  transformation:
+  - latest."w_basket_id"
+- name: LINE
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16135
+    expression: LINE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.LINE
+  transformation:
+  - latest."line"
+- name: QTY
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16139
+    expression: QTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.QTY
+  transformation:
+  - latest."qty"
+- name: PRICE
+  type: decimal(38,10)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16137
+    expression: PRICE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.PRICE
+  transformation:
+  - latest."price"
+- name: PRODUCT
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16138
+    expression: PRODUCT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.PRODUCT
+  transformation:
+  - latest."product"
+- name: DESCRIPTION
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16133
+    expression: DESCRIPTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16136
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: W_BASKETLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_BASKETLINE.W_BASKETLINE_UU
+  transformation:
+  - latest."w_basketline_uu"

@@ -1,0 +1,216 @@
+name: iceberg.silver_ADEMPIERE.S_TRAINING_CLASS
+layer: silver
+model: ADEMPIERE__S_TRAINING_CLASS
+page: target/silver/tables/adempiere__s_training_class.md
+doc_id: DM-TGT-PHY
+specification: TR-821
+description: ''
+primary_key:
+- S_TRAINING_CLASS_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS
+columns:
+- name: S_TRAINING_CLASS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15854
+    expression: S_TRAINING_CLASS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15855
+    expression: one row per S_TRAINING_CLASS_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.S_TRAINING_CLASS_ID
+  transformation:
+  - latest."s_training_class_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15845
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15846
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15850
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15847
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15848
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15858
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15859
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: S_TRAINING_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15856
+    expression: S_TRAINING_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15857
+    expression: S_TRAINING_ID IN (SELECT "S_TRAINING_ID" FROM ADEMPIERE__S_TRAINING)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.S_TRAINING_ID
+  transformation:
+  - latest."s_training_id"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15851
+    expression: M_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15852
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: STARTDATE
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15853
+    expression: STARTDATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.STARTDATE
+  transformation:
+  - latest."startdate"
+- name: ENDDATE
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15849
+    expression: ENDDATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.ENDDATE
+  transformation:
+  - latest."enddate"
+- name: S_TRAINING_CLASS_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING_CLASS.S_TRAINING_CLASS_UU
+  transformation:
+  - latest."s_training_class_uu"

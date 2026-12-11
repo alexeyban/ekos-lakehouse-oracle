@@ -1,0 +1,372 @@
+name: iceberg.silver_ADEMPIERE.C_OPPORTUNITY
+layer: silver
+model: ADEMPIERE__C_OPPORTUNITY
+page: target/silver/tables/adempiere__c_opportunity.md
+doc_id: DM-TGT-PHY
+specification: TR-452
+description: ''
+primary_key:
+- C_OPPORTUNITY_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY
+columns:
+- name: C_OPPORTUNITY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8849
+    expression: C_OPPORTUNITY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8850
+    expression: one row per C_OPPORTUNITY_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.C_OPPORTUNITY_ID
+  transformation:
+  - latest."c_opportunity_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8839
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8840
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8842
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8843
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8856
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8860
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8861
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: DOCUMENTNO
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8854
+    expression: DOCUMENTNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.DOCUMENTNO
+  transformation:
+  - latest."documentno"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8844
+    expression: C_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8845
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8841
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: C_CAMPAIGN_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8846
+    expression: C_CAMPAIGN_ID IN (SELECT "C_CAMPAIGN_ID" FROM ADEMPIERE__C_CAMPAIGN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.C_CAMPAIGN_ID
+  transformation:
+  - latest."c_campaign_id"
+- name: CLOSEDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.CLOSEDATE
+  transformation:
+  - latest."closedate"
+- name: EXPECTEDCLOSEDATE
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8855
+    expression: EXPECTEDCLOSEDATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.EXPECTEDCLOSEDATE
+  transformation:
+  - latest."expectedclosedate"
+- name: SALESREP_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8859
+    expression: SALESREP_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.SALESREP_ID
+  transformation:
+  - latest."salesrep_id"
+- name: OPPORTUNITYAMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8857
+    expression: OPPORTUNITYAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.OPPORTUNITYAMT
+  transformation:
+  - latest."opportunityamt"
+- name: COMMENTS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.COMMENTS
+  transformation:
+  - latest."comments"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8847
+    expression: C_CURRENCY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8848
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: COST
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.COST
+  transformation:
+  - latest."cost"
+- name: C_SALESSTAGE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8852
+    expression: C_SALESSTAGE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8853
+    expression: C_SALESSTAGE_ID IN (SELECT "C_SALESSTAGE_ID" FROM ADEMPIERE__C_SALESSTAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.C_SALESSTAGE_ID
+  transformation:
+  - latest."c_salesstage_id"
+- name: PROBABILITY
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8858
+    expression: PROBABILITY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.PROBABILITY
+  transformation:
+  - latest."probability"
+- name: C_ORDER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8851
+    expression: C_ORDER_ID IN (SELECT "C_ORDER_ID" FROM ADEMPIERE__C_ORDER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.C_ORDER_ID
+  transformation:
+  - latest."c_order_id"
+- name: C_OPPORTUNITY_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_OPPORTUNITY.C_OPPORTUNITY_UU
+  transformation:
+  - latest."c_opportunity_uu"

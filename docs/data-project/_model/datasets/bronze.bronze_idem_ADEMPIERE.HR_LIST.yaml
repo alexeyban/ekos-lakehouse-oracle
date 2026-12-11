@@ -1,0 +1,215 @@
+name: iceberg.bronze_idem_ADEMPIERE.HR_LIST
+layer: bronze
+page: source/tables/adempiere.hr_list.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- HR_LIST_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-576
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.HR_LIST
+columns:
+- name: NAME
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.NAME
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.AD_ORG_ID
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.CREATEDBY
+- name: DESCRIPTION
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.DESCRIPTION
+- name: HR_DEPARTMENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.HR_DEPARTMENT_ID
+- name: HR_EMPLOYEE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.HR_EMPLOYEE_ID
+- name: HR_LISTTYPE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.HR_LISTTYPE_ID
+- name: HR_LIST_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.HR_LIST_ID
+- name: HR_PAYROLL_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.HR_PAYROLL_ID
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.ISACTIVE
+- name: ISEMPLOYEE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.ISEMPLOYEE
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.UPDATEDBY
+- name: VALIDFROM
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.VALIDFROM
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.AD_CLIENT_ID
+- name: VALUE
+  type: varchar
+  source_type: VARCHAR2(40 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.VALUE
+- name: HR_LIST_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.HR_LIST.HR_LIST_UU

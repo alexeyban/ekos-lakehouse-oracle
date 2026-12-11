@@ -1,0 +1,250 @@
+name: iceberg.silver_ADEMPIERE.AD_PROCESS_PARA_TRL
+layer: silver
+model: ADEMPIERE__AD_PROCESS_PARA_TRL
+page: target/silver/tables/adempiere__ad_process_para_trl.md
+doc_id: DM-TGT-PHY
+specification: TR-124
+description: ''
+primary_key:
+- AD_PROCESS_PARA_ID
+- AD_LANGUAGE
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-2932
+  expression: one row per (AD_PROCESS_PARA_ID, AD_LANGUAGE)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL
+columns:
+- name: AD_PROCESS_PARA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2923
+    expression: AD_PROCESS_PARA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2924
+    expression: AD_PROCESS_PARA_ID IN (SELECT "AD_PROCESS_PARA_ID" FROM ADEMPIERE__AD_PROCESS_PARA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.AD_PROCESS_PARA_ID
+  transformation:
+  - bronze."ad_process_para_id"
+- name: AD_LANGUAGE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2920
+    expression: AD_LANGUAGE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2921
+    expression: AD_LANGUAGE IN (SELECT "AD_LANGUAGE" FROM ADEMPIERE__AD_LANGUAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.AD_LANGUAGE
+  transformation:
+  - bronze."ad_language"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2919
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2922
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2927
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2925
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2926
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2930
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2931
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2929
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.NAME
+  transformation:
+  - bronze."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.HELP
+  transformation:
+  - bronze."help"
+- name: ISTRANSLATED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2928
+    expression: ISTRANSLATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.ISTRANSLATED
+  transformation:
+  - CASE bronze."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_PROCESS_PARA_TRL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.AD_PROCESS_PARA_TRL_UU
+  transformation:
+  - bronze."ad_process_para_trl_uu"
+- name: PLACEHOLDER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.PLACEHOLDER
+  transformation:
+  - bronze."placeholder"
+- name: PLACEHOLDER2
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_PARA_TRL.PLACEHOLDER2
+  transformation:
+  - bronze."placeholder2"

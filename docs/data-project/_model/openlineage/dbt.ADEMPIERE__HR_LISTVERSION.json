@@ -1,0 +1,353 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "fae69505-f24b-5d76-bb9e-366937fdd5ae"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__HR_LISTVERSION",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.HR_LISTVERSION",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "NAME",
+       "type": "varchar"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "HR_LISTBASE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "HR_LISTVERSION_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "HR_LIST_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "VALIDFROM",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "VALIDTO",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "HR_LISTVERSION_UU",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"description\""
+          }
+         ]
+        }
+       ]
+      },
+      "HR_LISTBASE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "HR_LISTBASE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hr_listbase_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "HR_LISTVERSION_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "HR_LISTVERSION_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hr_listversion_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "HR_LISTVERSION_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "HR_LISTVERSION_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hr_listversion_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "HR_LIST_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "HR_LIST_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hr_list_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "NAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"name\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      },
+      "VALIDFROM": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "VALIDFROM",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"validfrom\""
+          }
+         ]
+        }
+       ]
+      },
+      "VALIDTO": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.HR_LISTVERSION",
+         "field": "VALIDTO",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"validto\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,462 @@
+name: iceberg.silver_ADEMPIERE.C_RFQRESPONSE
+layer: silver
+model: ADEMPIERE__C_RFQRESPONSE
+page: target/silver/tables/adempiere__c_rfqresponse.md
+doc_id: DM-TGT-PHY
+specification: TR-501
+description: ''
+primary_key:
+- C_RFQRESPONSE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE
+columns:
+- name: C_RFQRESPONSE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9957
+    expression: C_RFQRESPONSE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9958
+    expression: one row per C_RFQRESPONSE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.C_RFQRESPONSE_ID
+  transformation:
+  - latest."c_rfqresponse_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9945
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9946
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9961
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9948
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9949
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9968
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9969
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_RFQ_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9959
+    expression: C_RFQ_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9960
+    expression: C_RFQ_ID IN (SELECT "C_RFQ_ID" FROM ADEMPIERE__C_RFQ)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.C_RFQ_ID
+  transformation:
+  - latest."c_rfq_id"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9965
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.HELP
+  transformation:
+  - latest."help"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9950
+    expression: C_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9951
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: C_BPARTNER_LOCATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9952
+    expression: C_BPARTNER_LOCATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9953
+    expression: C_BPARTNER_LOCATION_ID IN (SELECT "C_BPARTNER_LOCATION_ID" FROM ADEMPIERE__C_BPARTNER_LOCATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.C_BPARTNER_LOCATION_ID
+  transformation:
+  - latest."c_bpartner_location_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9947
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9954
+    expression: C_CURRENCY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9955
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: DATEINVITED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.DATEINVITED
+  transformation:
+  - latest."dateinvited"
+- name: DATERESPONSE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.DATERESPONSE
+  transformation:
+  - latest."dateresponse"
+- name: DATEWORKSTART
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.DATEWORKSTART
+  transformation:
+  - latest."dateworkstart"
+- name: DELIVERYDAYS
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.DELIVERYDAYS
+  transformation:
+  - latest."deliverydays"
+- name: DATEWORKCOMPLETE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.DATEWORKCOMPLETE
+  transformation:
+  - latest."dateworkcomplete"
+- name: PRICE
+  type: decimal(38,10)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9966
+    expression: PRICE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.PRICE
+  transformation:
+  - latest."price"
+- name: ISSELFSERVICE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: Was entered and/or can be edited by user via Self Service
+  value_domain: []
+  rules:
+  - id: DQ-9964
+    expression: ISSELFSERVICE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.ISSELFSERVICE
+  transformation:
+  - CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCOMPLETE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9962
+    expression: ISCOMPLETE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.ISCOMPLETE
+  transformation:
+  - CASE latest."iscomplete" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSELECTEDWINNER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9963
+    expression: ISSELECTEDWINNER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.ISSELECTEDWINNER
+  transformation:
+  - CASE latest."isselectedwinner" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: RANKING
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.RANKING
+  transformation:
+  - latest."ranking"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_ORDER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9956
+    expression: C_ORDER_ID IN (SELECT "C_ORDER_ID" FROM ADEMPIERE__C_ORDER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.C_ORDER_ID
+  transformation:
+  - latest."c_order_id"
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9967
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CHECKCOMPLETE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.CHECKCOMPLETE
+  transformation:
+  - latest."checkcomplete"
+- name: C_RFQRESPONSE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQRESPONSE.C_RFQRESPONSE_UU
+  transformation:
+  - latest."c_rfqresponse_uu"

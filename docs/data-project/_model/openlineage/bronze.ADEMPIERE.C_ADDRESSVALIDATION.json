@@ -1,0 +1,393 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "fd59ab6f-3a06-56c0-a360-4474cba40ef5"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "bronze.ADEMPIERE.C_ADDRESSVALIDATION",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "TRINO",
+    "jobType": "QUERY"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATION",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_ADDRESSVALIDATION_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_ADDRESSVALIDATION_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "C_ADDRESSVALIDATIONCFG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CONNECTIONKEY",
+       "type": "varchar"
+      },
+      {
+       "name": "CONNECTIONPASSWORD",
+       "type": "varchar"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "varchar"
+      },
+      {
+       "name": "NAME",
+       "type": "varchar"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "USERID",
+       "type": "varchar"
+      },
+      {
+       "name": "SHIPPERACCOUNT",
+       "type": "varchar"
+      },
+      {
+       "name": "SHIPPERMETER",
+       "type": "varchar"
+      },
+      {
+       "name": "SEQNO",
+       "type": "bigint"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_CLIENT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_ORG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CONNECTIONKEY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "CONNECTIONKEY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "CONNECTIONPASSWORD": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "CONNECTIONPASSWORD",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_ADDRESSVALIDATIONCFG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "C_ADDRESSVALIDATIONCFG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_ADDRESSVALIDATIONCFG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_ADDRESSVALIDATION_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "C_ADDRESSVALIDATION_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_ADDRESSVALIDATION_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_ADDRESSVALIDATION_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "C_ADDRESSVALIDATION_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISACTIVE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "NAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SEQNO": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "SEQNO",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"SEQNO\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "SHIPPERACCOUNT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "SHIPPERACCOUNT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SHIPPERMETER": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "SHIPPERMETER",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "USERID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ADDRESSVALIDATION",
+         "field": "USERID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "c2ac5cb2-2f28-5675-a207-ab35b9762e3d"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__ASP_WINDOW",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.ASP_WINDOW",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_WINDOW_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ASP_LEVEL_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ASP_STATUS",
+       "type": "varchar"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "ASP_WINDOW_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ASP_WINDOW_UU",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_WINDOW_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "AD_WINDOW_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_window_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "ASP_LEVEL_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "ASP_LEVEL_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"asp_level_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "ASP_STATUS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "ASP_STATUS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"asp_status\""
+          }
+         ]
+        }
+       ]
+      },
+      "ASP_WINDOW_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "ASP_WINDOW_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"asp_window_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "ASP_WINDOW_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "ASP_WINDOW_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"asp_window_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.ASP_WINDOW",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

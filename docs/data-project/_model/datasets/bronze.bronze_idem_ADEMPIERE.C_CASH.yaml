@@ -1,0 +1,347 @@
+name: iceberg.bronze_idem_ADEMPIERE.C_CASH
+layer: bronze
+page: source/tables/adempiere.c_cash.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- C_CASH_ID
+load_mode: full
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-386
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.C_CASH
+columns:
+- name: C_CASH_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.C_CASH_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.AD_ORG_ID
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.CREATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.UPDATEDBY
+- name: C_CASHBOOK_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.C_CASHBOOK_ID
+- name: NAME
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.NAME
+- name: DESCRIPTION
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.DESCRIPTION
+- name: STATEMENTDATE
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.STATEMENTDATE
+- name: DATEACCT
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.DATEACCT
+- name: BEGINNINGBALANCE
+  type: decimal(38,0)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.BEGINNINGBALANCE
+- name: ENDINGBALANCE
+  type: decimal(38,2)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.ENDINGBALANCE
+- name: STATEMENTDIFFERENCE
+  type: decimal(38,2)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.STATEMENTDIFFERENCE
+- name: PROCESSING
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.PROCESSING
+- name: PROCESSED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.PROCESSED
+- name: POSTED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.POSTED
+- name: AD_ORGTRX_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.AD_ORGTRX_ID
+- name: C_PROJECT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.C_PROJECT_ID
+- name: C_CAMPAIGN_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.C_CAMPAIGN_ID
+- name: C_ACTIVITY_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.C_ACTIVITY_ID
+- name: USER1_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.USER1_ID
+- name: USER2_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.USER2_ID
+- name: ISAPPROVED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.ISAPPROVED
+- name: DOCSTATUS
+  type: varchar
+  source_type: CHAR(2)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.DOCSTATUS
+- name: DOCACTION
+  type: varchar
+  source_type: CHAR(2)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.DOCACTION
+- name: PROCESSEDON
+  type: decimal(38,0)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.PROCESSEDON
+- name: C_CASH_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_CASH.C_CASH_UU

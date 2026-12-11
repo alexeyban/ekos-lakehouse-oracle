@@ -1,0 +1,214 @@
+name: iceberg.silver_ADEMPIERE.C_CURRENCY_TRL
+layer: silver
+model: ADEMPIERE__C_CURRENCY_TRL
+page: target/silver/tables/adempiere__c_currency_trl.md
+doc_id: DM-TGT-PHY
+specification: TR-413
+description: ''
+primary_key:
+- C_CURRENCY_ID
+- AD_LANGUAGE
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-8083
+  expression: one row per (C_CURRENCY_ID, AD_LANGUAGE)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL
+columns:
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8076
+    expression: C_CURRENCY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8077
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: AD_LANGUAGE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8071
+    expression: AD_LANGUAGE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8072
+    expression: AD_LANGUAGE IN (SELECT "AD_LANGUAGE" FROM ADEMPIERE__AD_LANGUAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.AD_LANGUAGE
+  transformation:
+  - latest."ad_language"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8070
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8073
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8079
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8074
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8075
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8081
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8082
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ISTRANSLATED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8080
+    expression: ISTRANSLATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.ISTRANSLATED
+  transformation:
+  - CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CURSYMBOL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.CURSYMBOL
+  transformation:
+  - latest."cursymbol"
+- name: DESCRIPTION
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8078
+    expression: DESCRIPTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: C_CURRENCY_TRL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CURRENCY_TRL.C_CURRENCY_TRL_UU
+  transformation:
+  - latest."c_currency_trl_uu"

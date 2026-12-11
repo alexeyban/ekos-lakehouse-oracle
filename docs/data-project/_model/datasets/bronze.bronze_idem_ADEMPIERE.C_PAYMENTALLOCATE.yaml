@@ -1,0 +1,204 @@
+name: iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE
+layer: bronze
+page: source/tables/adempiere.c_paymentallocate.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- C_PAYMENTALLOCATE_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-462
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.C_PAYMENTALLOCATE
+columns:
+- name: C_PAYMENTALLOCATE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.C_PAYMENTALLOCATE_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.AD_ORG_ID
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.CREATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.UPDATEDBY
+- name: C_PAYMENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.C_PAYMENT_ID
+- name: C_INVOICE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.C_INVOICE_ID
+- name: AMOUNT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.AMOUNT
+- name: DISCOUNTAMT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.DISCOUNTAMT
+- name: WRITEOFFAMT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.WRITEOFFAMT
+- name: OVERUNDERAMT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.OVERUNDERAMT
+- name: INVOICEAMT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.INVOICEAMT
+- name: C_ALLOCATIONLINE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.C_ALLOCATIONLINE_ID
+- name: C_PAYMENTALLOCATE_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_PAYMENTALLOCATE.C_PAYMENTALLOCATE_UU

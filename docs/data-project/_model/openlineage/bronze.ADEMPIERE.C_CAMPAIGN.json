@@ -1,0 +1,393 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "b85a0097-0a08-5fee-95d3-b2759c925ae6"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "bronze.ADEMPIERE.C_CAMPAIGN",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "TRINO",
+    "jobType": "QUERY"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "idempiere.ADEMPIERE.C_CAMPAIGN"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.C_CAMPAIGN",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "C_CAMPAIGN_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "varchar"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "VALUE",
+       "type": "varchar"
+      },
+      {
+       "name": "NAME",
+       "type": "varchar"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "C_CHANNEL_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "STARTDATE",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "ENDDATE",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "COSTS",
+       "type": "decimal(38,0)"
+      },
+      {
+       "name": "ISSUMMARY",
+       "type": "varchar"
+      },
+      {
+       "name": "C_CAMPAIGN_UU",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_CLIENT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_ORG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "COSTS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "COSTS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"COSTS\" AS decimal(38,0))"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_CAMPAIGN_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "C_CAMPAIGN_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_CAMPAIGN_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_CAMPAIGN_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "C_CAMPAIGN_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "C_CHANNEL_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "C_CHANNEL_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_CHANNEL_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "ENDDATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "ENDDATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ENDDATE\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISACTIVE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISSUMMARY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "ISSUMMARY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISSUMMARY\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "NAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "STARTDATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "STARTDATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"STARTDATE\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "VALUE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_CAMPAIGN",
+         "field": "VALUE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

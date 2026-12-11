@@ -1,0 +1,363 @@
+name: iceberg.silver_ADEMPIERE.C_ACCTSCHEMA_GL
+layer: silver
+model: ADEMPIERE__C_ACCTSCHEMA_GL
+page: target/silver/tables/adempiere__c_acctschema_gl.md
+doc_id: DM-TGT-PHY
+specification: TR-352
+description: ''
+primary_key:
+- C_ACCTSCHEMA_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL
+columns:
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6903
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6904
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  - id: DQ-6905
+    expression: one row per C_ACCTSCHEMA_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.C_ACCTSCHEMA_ID
+  transformation:
+  - latest."c_acctschema_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6894
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6895
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6911
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6900
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6901
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6917
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6918
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: USESUSPENSEBALANCING
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6920
+    expression: USESUSPENSEBALANCING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.USESUSPENSEBALANCING
+  transformation:
+  - CASE latest."usesuspensebalancing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SUSPENSEBALANCING_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6915
+    expression: SUSPENSEBALANCING_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.SUSPENSEBALANCING_ACCT
+  transformation:
+  - latest."suspensebalancing_acct"
+- name: USESUSPENSEERROR
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6921
+    expression: USESUSPENSEERROR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.USESUSPENSEERROR
+  transformation:
+  - CASE latest."usesuspenseerror" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SUSPENSEERROR_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6916
+    expression: SUSPENSEERROR_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.SUSPENSEERROR_ACCT
+  transformation:
+  - latest."suspenseerror_acct"
+- name: USECURRENCYBALANCING
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6919
+    expression: USECURRENCYBALANCING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.USECURRENCYBALANCING
+  transformation:
+  - CASE latest."usecurrencybalancing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CURRENCYBALANCING_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6902
+    expression: CURRENCYBALANCING_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.CURRENCYBALANCING_ACCT
+  transformation:
+  - latest."currencybalancing_acct"
+- name: RETAINEDEARNING_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6914
+    expression: RETAINEDEARNING_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.RETAINEDEARNING_ACCT
+  transformation:
+  - latest."retainedearning_acct"
+- name: INCOMESUMMARY_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6906
+    expression: INCOMESUMMARY_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.INCOMESUMMARY_ACCT
+  transformation:
+  - latest."incomesummary_acct"
+- name: INTERCOMPANYDUETO_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6909
+    expression: INTERCOMPANYDUETO_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6910
+    expression: INTERCOMPANYDUETO_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.INTERCOMPANYDUETO_ACCT
+  transformation:
+  - latest."intercompanydueto_acct"
+- name: INTERCOMPANYDUEFROM_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6907
+    expression: INTERCOMPANYDUEFROM_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6908
+    expression: INTERCOMPANYDUEFROM_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.INTERCOMPANYDUEFROM_ACCT
+  transformation:
+  - latest."intercompanyduefrom_acct"
+- name: PPVOFFSET_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6912
+    expression: PPVOFFSET_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6913
+    expression: PPVOFFSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.PPVOFFSET_ACCT
+  transformation:
+  - latest."ppvoffset_acct"
+- name: COMMITMENTOFFSET_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6898
+    expression: COMMITMENTOFFSET_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6899
+    expression: COMMITMENTOFFSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.COMMITMENTOFFSET_ACCT
+  transformation:
+  - latest."commitmentoffset_acct"
+- name: COMMITMENTOFFSETSALES_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6896
+    expression: COMMITMENTOFFSETSALES_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6897
+    expression: COMMITMENTOFFSETSALES_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.COMMITMENTOFFSETSALES_ACCT
+  transformation:
+  - latest."commitmentoffsetsales_acct"
+- name: C_ACCTSCHEMA_GL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL.C_ACCTSCHEMA_GL_UU
+  transformation:
+  - latest."c_acctschema_gl_uu"

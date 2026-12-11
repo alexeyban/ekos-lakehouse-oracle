@@ -1,0 +1,226 @@
+name: iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATOR
+layer: bronze
+page: source/tables/adempiere.gl_journalgenerator.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- GL_JOURNALGENERATOR_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-564
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.GL_JOURNALGENERATOR
+columns:
+- name: GL_JOURNALGENERATOR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.GL_JOURNALGENERATOR_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.AD_ORG_ID
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.CREATEDBY
+- name: DESCRIPTION
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.DESCRIPTION
+- name: HELP
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.HELP
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.ISACTIVE
+- name: NAME
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.NAME
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.UPDATEDBY
+- name: C_ELEMENTVALUEADJUSTDR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.C_ELEMENTVALUEADJUSTDR_ID
+- name: C_ELEMENTVALUEADJUSTCR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.C_ELEMENTVALUEADJUSTCR_ID
+- name: C_DOCTYPE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.C_DOCTYPE_ID
+- name: GL_CATEGORY_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.GL_CATEGORY_ID
+- name: GENERATEGLJOURNAL
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.GENERATEGLJOURNAL
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.C_ACCTSCHEMA_ID
+- name: POSTINGTYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.POSTINGTYPE
+- name: GL_JOURNALGENERATOR_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.GL_JOURNALGENERATOR.GL_JOURNALGENERATOR_UU

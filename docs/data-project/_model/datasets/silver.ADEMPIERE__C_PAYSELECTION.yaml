@@ -1,0 +1,303 @@
+name: iceberg.silver_ADEMPIERE.C_PAYSELECTION
+layer: silver
+model: ADEMPIERE__C_PAYSELECTION
+page: target/silver/tables/adempiere__c_payselection.md
+doc_id: DM-TGT-PHY
+specification: TR-469
+description: Default values for PaySelectionLine
+primary_key:
+- C_PAYSELECTION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION
+columns:
+- name: C_PAYSELECTION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9337
+    expression: C_PAYSELECTION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9338
+    expression: one row per C_PAYSELECTION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.C_PAYSELECTION_ID
+  transformation:
+  - bronze."c_payselection_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9331
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9332
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9339
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9333
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9334
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9345
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9346
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9341
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.NAME
+  transformation:
+  - bronze."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: C_BANKACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: Default Value for Lines
+  value_domain: []
+  rules:
+  - id: DQ-9335
+    expression: C_BANKACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9336
+    expression: C_BANKACCOUNT_ID IN (SELECT "C_BANKACCOUNT_ID" FROM ADEMPIERE__C_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.C_BANKACCOUNT_ID
+  transformation:
+  - bronze."c_bankaccount_id"
+- name: PAYDATE
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9342
+    expression: PAYDATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.PAYDATE
+  transformation:
+  - bronze."paydate"
+- name: ISAPPROVED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9340
+    expression: ISAPPROVED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.ISAPPROVED
+  transformation:
+  - CASE bronze."isapproved" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: TOTALAMT
+  type: decimal(38,1)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9344
+    expression: TOTALAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.TOTALAMT
+  transformation:
+  - bronze."totalamt"
+- name: CREATEFROM
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.CREATEFROM
+  transformation:
+  - bronze."createfrom"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.PROCESSING
+  transformation:
+  - CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9343
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.PROCESSED
+  transformation:
+  - CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_PAYSELECTION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.C_PAYSELECTION_UU
+  transformation:
+  - bronze."c_payselection_uu"
+- name: ISONEPAYMENTPERINVOICE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.ISONEPAYMENTPERINVOICE
+  transformation:
+  - CASE bronze."isonepaymentperinvoice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: REVERSEPREPAREPAYMENT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYSELECTION.REVERSEPREPAREPAYMENT
+  transformation:
+  - bronze."reversepreparepayment"

@@ -1,0 +1,234 @@
+name: iceberg.silver_ADEMPIERE.AD_REPLICATIONSTRATEGY
+layer: silver
+model: ADEMPIERE__AD_REPLICATIONSTRATEGY
+page: target/silver/tables/adempiere__ad_replicationstrategy.md
+doc_id: DM-TGT-PHY
+specification: TR-137
+description: ''
+primary_key:
+- AD_REPLICATIONSTRATEGY_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY
+columns:
+- name: AD_REPLICATIONSTRATEGY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3134
+    expression: AD_REPLICATIONSTRATEGY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3135
+    expression: one row per AD_REPLICATIONSTRATEGY_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.AD_REPLICATIONSTRATEGY_ID
+  transformation:
+  - latest."ad_replicationstrategy_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3132
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3133
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3141
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3136
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3137
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3143
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3144
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3142
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.HELP
+  transformation:
+  - latest."help"
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3138
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3139
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.ENTITYTYPE
+  transformation:
+  - latest."entitytype"
+- name: EXP_PROCESSOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3140
+    expression: EXP_PROCESSOR_ID IN (SELECT "EXP_PROCESSOR_ID" FROM ADEMPIERE__EXP_PROCESSOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.EXP_PROCESSOR_ID
+  transformation:
+  - latest."exp_processor_id"
+- name: VALUE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.VALUE
+  transformation:
+  - latest."value"
+- name: AD_REPLICATIONSTRATEGY_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPLICATIONSTRATEGY.AD_REPLICATIONSTRATEGY_UU
+  transformation:
+  - latest."ad_replicationstrategy_uu"

@@ -1,0 +1,446 @@
+name: iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT
+layer: bronze
+page: source/tables/adempiere.ad_printtableformat.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- AD_PRINTTABLEFORMAT_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-116
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT
+columns:
+- name: AD_PRINTTABLEFORMAT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.AD_PRINTTABLEFORMAT_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.AD_ORG_ID
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.CREATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.UPDATEDBY
+- name: HDR_PRINTFONT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.HDR_PRINTFONT_ID
+- name: HDRTEXTFG_PRINTCOLOR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.HDRTEXTFG_PRINTCOLOR_ID
+- name: HDRTEXTBG_PRINTCOLOR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.HDRTEXTBG_PRINTCOLOR_ID
+- name: HDRLINE_PRINTCOLOR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.HDRLINE_PRINTCOLOR_ID
+- name: FUNCT_PRINTFONT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.FUNCT_PRINTFONT_ID
+- name: FUNCTBG_PRINTCOLOR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.FUNCTBG_PRINTCOLOR_ID
+- name: FUNCTFG_PRINTCOLOR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.FUNCTFG_PRINTCOLOR_ID
+- name: LINE_PRINTCOLOR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.LINE_PRINTCOLOR_ID
+- name: DESCRIPTION
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.DESCRIPTION
+- name: ISPAINTBOUNDARYLINES
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.ISPAINTBOUNDARYLINES
+- name: ISPAINTHLINES
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.ISPAINTHLINES
+- name: ISPAINTVLINES
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.ISPAINTVLINES
+- name: ISPRINTFUNCTIONSYMBOLS
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.ISPRINTFUNCTIONSYMBOLS
+- name: NAME
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.NAME
+- name: ISDEFAULT
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.ISDEFAULT
+- name: IMAGEURL
+  type: varchar
+  source_type: VARCHAR2(120 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.IMAGEURL
+- name: HEADERLEFT
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.HEADERLEFT
+- name: HEADERCENTER
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.HEADERCENTER
+- name: HEADERRIGHT
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.HEADERRIGHT
+- name: FOOTERLEFT
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.FOOTERLEFT
+- name: FOOTERCENTER
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.FOOTERCENTER
+- name: FOOTERRIGHT
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.FOOTERRIGHT
+- name: IMAGEISATTACHED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.IMAGEISATTACHED
+- name: HDRSTROKE
+  type: decimal(38,0)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.HDRSTROKE
+- name: LINESTROKE
+  type: decimal(38,0)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.LINESTROKE
+- name: HDRSTROKETYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.HDRSTROKETYPE
+- name: LINESTROKETYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.LINESTROKETYPE
+- name: ISPAINTHEADERLINES
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.ISPAINTHEADERLINES
+- name: AD_IMAGE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.AD_IMAGE_ID
+- name: ISMULTILINEHEADER
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.ISMULTILINEHEADER
+- name: AD_PRINTTABLEFORMAT_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PRINTTABLEFORMAT.AD_PRINTTABLEFORMAT_UU

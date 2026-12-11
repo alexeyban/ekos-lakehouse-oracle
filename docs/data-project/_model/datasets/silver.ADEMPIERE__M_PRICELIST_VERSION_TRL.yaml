@@ -1,0 +1,214 @@
+name: iceberg.silver_ADEMPIERE.M_PRICELIST_VERSION_TRL
+layer: silver
+model: ADEMPIERE__M_PRICELIST_VERSION_TRL
+page: target/silver/tables/adempiere__m_pricelist_version_trl.md
+doc_id: DM-TGT-PHY
+specification: TR-673
+description: ''
+primary_key:
+- AD_LANGUAGE
+- M_PRICELIST_VERSION_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-13057
+  expression: one row per (AD_LANGUAGE, M_PRICELIST_VERSION_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13040
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13041
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_LANGUAGE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13042
+    expression: AD_LANGUAGE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13043
+    expression: AD_LANGUAGE IN (SELECT "AD_LANGUAGE" FROM ADEMPIERE__AD_LANGUAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.AD_LANGUAGE
+  transformation:
+  - latest."ad_language"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13044
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13045
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13046
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13047
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13048
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13049
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISTRANSLATED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13050
+    expression: ISTRANSLATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.ISTRANSLATED
+  transformation:
+  - CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_PRICELIST_VERSION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13051
+    expression: M_PRICELIST_VERSION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13052
+    expression: M_PRICELIST_VERSION_ID IN (SELECT "M_PRICELIST_VERSION_ID" FROM ADEMPIERE__M_PRICELIST_VERSION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.M_PRICELIST_VERSION_ID
+  transformation:
+  - latest."m_pricelist_version_id"
+- name: M_PRICELIST_VERSION_TRL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.M_PRICELIST_VERSION_TRL_UU
+  transformation:
+  - latest."m_pricelist_version_trl_uu"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13053
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.NAME
+  transformation:
+  - latest."name"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13054
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13055
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13056
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRICELIST_VERSION_TRL.UPDATEDBY
+  transformation:
+  - latest."updatedby"

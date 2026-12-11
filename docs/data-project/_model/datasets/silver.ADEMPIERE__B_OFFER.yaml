@@ -1,0 +1,261 @@
+name: iceberg.silver_ADEMPIERE.B_OFFER
+layer: silver
+model: ADEMPIERE__B_OFFER
+page: target/silver/tables/adempiere__b_offer.md
+doc_id: DM-TGT-PHY
+specification: TR-303
+description: ''
+primary_key:
+- B_OFFER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.B_OFFER
+columns:
+- name: B_OFFER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6066
+    expression: B_OFFER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6067
+    expression: one row per B_OFFER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.B_OFFER_ID
+  transformation:
+  - latest."b_offer_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6061
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6062
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6074
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6072
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6073
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6077
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6078
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6076
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.NAME
+  transformation:
+  - latest."name"
+- name: B_TOPIC_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6070
+    expression: B_TOPIC_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6071
+    expression: B_TOPIC_ID IN (SELECT "B_TOPIC_ID" FROM ADEMPIERE__B_TOPIC)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.B_TOPIC_ID
+  transformation:
+  - latest."b_topic_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6063
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6064
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  - id: DQ-6065
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__B_SELLER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: ISWILLINGTOCOMMIT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6075
+    expression: ISWILLINGTOCOMMIT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.ISWILLINGTOCOMMIT
+  transformation:
+  - CASE latest."iswillingtocommit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: B_SELLERFUNDS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6068
+    expression: B_SELLERFUNDS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6069
+    expression: B_SELLERFUNDS_ID IN (SELECT "B_SELLERFUNDS_ID" FROM ADEMPIERE__B_SELLERFUNDS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.B_SELLERFUNDS_ID
+  transformation:
+  - latest."b_sellerfunds_id"
+- name: TEXTMSG
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.TEXTMSG
+  transformation:
+  - latest."textmsg"
+- name: PRIVATENOTE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.PRIVATENOTE
+  transformation:
+  - latest."privatenote"
+- name: B_OFFER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.B_OFFER.B_OFFER_UU
+  transformation:
+  - latest."b_offer_uu"

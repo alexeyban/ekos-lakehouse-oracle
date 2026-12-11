@@ -1,0 +1,168 @@
+name: iceberg.silver_ADEMPIERE.AD_TASKINSTANCE
+layer: silver
+model: ADEMPIERE__AD_TASKINSTANCE
+page: target/silver/tables/adempiere__ad_taskinstance.md
+doc_id: DM-TGT-PHY
+specification: TR-175
+description: ''
+primary_key:
+- AD_TASKINSTANCE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE
+columns:
+- name: AD_TASKINSTANCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3794
+    expression: AD_TASKINSTANCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3795
+    expression: one row per AD_TASKINSTANCE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.AD_TASKINSTANCE_ID
+  transformation:
+  - latest."ad_taskinstance_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3790
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3791
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3792
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3793
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3799
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3798
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3800
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_TASK_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3796
+    expression: AD_TASK_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3797
+    expression: AD_TASK_ID IN (SELECT "AD_TASK_ID" FROM ADEMPIERE__AD_TASK)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.AD_TASK_ID
+  transformation:
+  - latest."ad_task_id"
+- name: AD_TASKINSTANCE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TASKINSTANCE.AD_TASKINSTANCE_UU
+  transformation:
+  - latest."ad_taskinstance_uu"

@@ -1,0 +1,246 @@
+name: iceberg.silver_ADEMPIERE.AD_STORAGEPROVIDER
+layer: silver
+model: ADEMPIERE__AD_STORAGEPROVIDER
+page: target/silver/tables/adempiere__ad_storageprovider.md
+doc_id: DM-TGT-PHY
+specification: TR-159
+description: ''
+primary_key:
+- AD_STORAGEPROVIDER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3508
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3509
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_STORAGEPROVIDER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3510
+    expression: AD_STORAGEPROVIDER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3511
+    expression: one row per AD_STORAGEPROVIDER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.AD_STORAGEPROVIDER_ID
+  transformation:
+  - latest."ad_storageprovider_id"
+- name: AD_STORAGEPROVIDER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.AD_STORAGEPROVIDER_UU
+  transformation:
+  - latest."ad_storageprovider_uu"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3512
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3513
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: FOLDER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.FOLDER
+  transformation:
+  - latest."folder"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3514
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: METHOD
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - DB
+  - DB_LOB
+  - FileSystem
+  rules:
+  - id: DQ-3516
+    expression: METHOD IN ('DB', 'DB_LOB', 'FileSystem')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.METHOD
+  transformation:
+  - latest."method"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3517
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.NAME
+  transformation:
+  - latest."name"
+- name: PASSWORD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.PASSWORD
+  transformation:
+  - latest."password"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3518
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3519
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: URL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.URL
+  transformation:
+  - latest."url"
+- name: USERNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.USERNAME
+  transformation:
+  - latest."username"
+- name: ISDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3515
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER.ISDEFAULT
+  transformation:
+  - CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

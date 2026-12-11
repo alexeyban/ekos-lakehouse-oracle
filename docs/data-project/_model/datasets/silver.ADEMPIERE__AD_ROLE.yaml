@@ -1,0 +1,861 @@
+name: iceberg.silver_ADEMPIERE.AD_ROLE
+layer: silver
+model: ADEMPIERE__AD_ROLE
+page: target/silver/tables/adempiere__ad_role.md
+doc_id: DM-TGT-PHY
+specification: TR-143
+description: ''
+primary_key:
+- AD_ROLE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_ROLE
+columns:
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3222
+    expression: AD_ROLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3223
+    expression: one row per AD_ROLE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3218
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3219
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3220
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3221
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3244
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3240
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3241
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3266
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.UPDATED
+  transformation:
+  - latest."updated"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3260
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.NAME
+  transformation:
+  - latest."name"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3267
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: USERLEVEL
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '  O'
+  - ' C '
+  - ' CO'
+  - 'S  '
+  rules:
+  - id: DQ-3268
+    expression: USERLEVEL IN ('  O', ' C ', ' CO', 'S  ')
+    dimension: Validity
+  - id: DQ-3269
+    expression: USERLEVEL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.USERLEVEL
+  transformation:
+  - latest."userlevel"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3242
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: AMTAPPROVAL
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.AMTAPPROVAL
+  transformation:
+  - latest."amtapproval"
+- name: AD_TREE_MENU_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3224
+    expression: AD_TREE_MENU_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.AD_TREE_MENU_ID
+  transformation:
+  - latest."ad_tree_menu_id"
+- name: ISMANUAL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3252
+    expression: ISMANUAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISMANUAL
+  transformation:
+  - CASE latest."ismanual" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSHOWACCT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3257
+    expression: ISSHOWACCT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISSHOWACCT
+  transformation:
+  - CASE latest."isshowacct" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPERSONALLOCK
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3256
+    expression: ISPERSONALLOCK IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISPERSONALLOCK
+  transformation:
+  - CASE latest."ispersonallock" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPERSONALACCESS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3255
+    expression: ISPERSONALACCESS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISPERSONALACCESS
+  transformation:
+  - CASE latest."ispersonalaccess" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCANEXPORT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3246
+    expression: ISCANEXPORT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISCANEXPORT
+  transformation:
+  - CASE latest."iscanexport" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCANREPORT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3247
+    expression: ISCANREPORT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISCANREPORT
+  transformation:
+  - CASE latest."iscanreport" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SUPERVISOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3265
+    expression: SUPERVISOR_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.SUPERVISOR_ID
+  transformation:
+  - latest."supervisor_id"
+- name: ISCANAPPROVEOWNDOC
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3245
+    expression: ISCANAPPROVEOWNDOC IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISCANAPPROVEOWNDOC
+  transformation:
+  - CASE latest."iscanapproveowndoc" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISACCESSALLORGS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3243
+    expression: ISACCESSALLORGS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISACCESSALLORGS
+  transformation:
+  - CASE latest."isaccessallorgs" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCHANGELOG
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3248
+    expression: ISCHANGELOG IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISCHANGELOG
+  transformation:
+  - CASE latest."ischangelog" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PREFERENCETYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - N
+  - O
+  - U
+  rules:
+  - id: DQ-3262
+    expression: PREFERENCETYPE IN ('C', 'N', 'O', 'U')
+    dimension: Validity
+  - id: DQ-3263
+    expression: PREFERENCETYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.PREFERENCETYPE
+  transformation:
+  - latest."preferencetype"
+- name: OVERWRITEPRICELIMIT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3261
+    expression: OVERWRITEPRICELIMIT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.OVERWRITEPRICELIMIT
+  transformation:
+  - CASE latest."overwritepricelimit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISUSEUSERORGACCESS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3258
+    expression: ISUSEUSERORGACCESS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISUSEUSERORGACCESS
+  transformation:
+  - CASE latest."isuseuserorgaccess" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_TREE_ORG_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3225
+    expression: AD_TREE_ORG_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.AD_TREE_ORG_ID
+  transformation:
+  - latest."ad_tree_org_id"
+- name: CONFIRMQUERYRECORDS
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3239
+    expression: CONFIRMQUERYRECORDS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.CONFIRMQUERYRECORDS
+  transformation:
+  - latest."confirmqueryrecords"
+- name: MAXQUERYRECORDS
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3259
+    expression: MAXQUERYRECORDS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.MAXQUERYRECORDS
+  transformation:
+  - latest."maxqueryrecords"
+- name: CONNECTIONPROFILE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.CONNECTIONPROFILE
+  transformation:
+  - latest."connectionprofile"
+- name: ALLOW_INFO_ACCOUNT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3226
+    expression: ALLOW_INFO_ACCOUNT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_ACCOUNT
+  transformation:
+  - CASE latest."allow_info_account" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_ASSET
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3227
+    expression: ALLOW_INFO_ASSET IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_ASSET
+  transformation:
+  - CASE latest."allow_info_asset" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_BPARTNER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3228
+    expression: ALLOW_INFO_BPARTNER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_BPARTNER
+  transformation:
+  - CASE latest."allow_info_bpartner" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_CASHJOURNAL
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3229
+    expression: ALLOW_INFO_CASHJOURNAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_CASHJOURNAL
+  transformation:
+  - latest."allow_info_cashjournal"
+- name: ALLOW_INFO_INOUT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3231
+    expression: ALLOW_INFO_INOUT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_INOUT
+  transformation:
+  - CASE latest."allow_info_inout" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_INVOICE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3232
+    expression: ALLOW_INFO_INVOICE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_INVOICE
+  transformation:
+  - CASE latest."allow_info_invoice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_ORDER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3234
+    expression: ALLOW_INFO_ORDER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_ORDER
+  transformation:
+  - CASE latest."allow_info_order" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_PAYMENT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3235
+    expression: ALLOW_INFO_PAYMENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_PAYMENT
+  transformation:
+  - CASE latest."allow_info_payment" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_PRODUCT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3236
+    expression: ALLOW_INFO_PRODUCT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_PRODUCT
+  transformation:
+  - CASE latest."allow_info_product" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_RESOURCE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3237
+    expression: ALLOW_INFO_RESOURCE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_RESOURCE
+  transformation:
+  - CASE latest."allow_info_resource" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_SCHEDULE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3238
+    expression: ALLOW_INFO_SCHEDULE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_SCHEDULE
+  transformation:
+  - CASE latest."allow_info_schedule" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: USERDISCOUNT
+  type: decimal(22,2)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.USERDISCOUNT
+  transformation:
+  - latest."userdiscount"
+- name: ALLOW_INFO_MRP
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3233
+    expression: ALLOW_INFO_MRP IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_MRP
+  transformation:
+  - CASE latest."allow_info_mrp" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ALLOW_INFO_CRP
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3230
+    expression: ALLOW_INFO_CRP IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ALLOW_INFO_CRP
+  transformation:
+  - CASE latest."allow_info_crp" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISDISCOUNTUPTOLIMITPRICE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3251
+    expression: ISDISCOUNTUPTOLIMITPRICE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISDISCOUNTUPTOLIMITPRICE
+  transformation:
+  - CASE latest."isdiscountuptolimitprice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISDISCOUNTALLOWEDONTOTAL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3250
+    expression: ISDISCOUNTALLOWEDONTOTAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISDISCOUNTALLOWEDONTOTAL
+  transformation:
+  - CASE latest."isdiscountallowedontotal" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AMTAPPROVALACCUM
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.AMTAPPROVALACCUM
+  transformation:
+  - latest."amtapprovalaccum"
+- name: DAYSAPPROVALACCUM
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.DAYSAPPROVALACCUM
+  transformation:
+  - latest."daysapprovalaccum"
+- name: AD_ROLE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.AD_ROLE_UU
+  transformation:
+  - latest."ad_role_uu"
+- name: ISMENUAUTOEXPAND
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3254
+    expression: ISMENUAUTOEXPAND IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISMENUAUTOEXPAND
+  transformation:
+  - CASE latest."ismenuautoexpand" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISMASTERROLE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3253
+    expression: ISMASTERROLE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISMASTERROLE
+  transformation:
+  - CASE latest."ismasterrole" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISACCESSADVANCED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISACCESSADVANCED
+  transformation:
+  - CASE latest."isaccessadvanced" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ROLETYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  - MO
+  - SS
+  - SW
+  - WS
+  - ZK
+  rules:
+  - id: DQ-3264
+    expression: ROLETYPE IN ('E1', 'E2', 'E3', 'E4', 'E5', 'MO', 'SS', 'SW', 'WS', 'ZK')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ROLETYPE
+  transformation:
+  - latest."roletype"
+- name: ISCLIENTADMINISTRATOR
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3249
+    expression: ISCLIENTADMINISTRATOR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ISCLIENTADMINISTRATOR
+  transformation:
+  - CASE latest."isclientadministrator" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PREDEFINEDCONTEXTVARIABLES
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.PREDEFINEDCONTEXTVARIABLES
+  transformation:
+  - latest."predefinedcontextvariables"

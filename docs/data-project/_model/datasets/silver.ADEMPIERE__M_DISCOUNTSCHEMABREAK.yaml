@@ -1,0 +1,270 @@
+name: iceberg.silver_ADEMPIERE.M_DISCOUNTSCHEMABREAK
+layer: silver
+model: ADEMPIERE__M_DISCOUNTSCHEMABREAK
+page: target/silver/tables/adempiere__m_discountschemabreak.md
+doc_id: DM-TGT-PHY
+specification: TR-632
+description: ''
+primary_key:
+- M_DISCOUNTSCHEMABREAK_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK
+columns:
+- name: M_DISCOUNTSCHEMABREAK_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12193
+    expression: M_DISCOUNTSCHEMABREAK_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12194
+    expression: one row per M_DISCOUNTSCHEMABREAK_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.M_DISCOUNTSCHEMABREAK_ID
+  transformation:
+  - latest."m_discountschemabreak_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12185
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12186
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12191
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12189
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12190
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12200
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12201
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_DISCOUNTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12195
+    expression: M_DISCOUNTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12196
+    expression: M_DISCOUNTSCHEMA_ID IN (SELECT "M_DISCOUNTSCHEMA_ID" FROM ADEMPIERE__M_DISCOUNTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.M_DISCOUNTSCHEMA_ID
+  transformation:
+  - latest."m_discountschema_id"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12199
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.SEQNO
+  transformation:
+  - latest."seqno"
+- name: BREAKVALUE
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12188
+    expression: BREAKVALUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.BREAKVALUE
+  transformation:
+  - latest."breakvalue"
+- name: BREAKDISCOUNT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12187
+    expression: BREAKDISCOUNT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.BREAKDISCOUNT
+  transformation:
+  - latest."breakdiscount"
+- name: M_PRODUCT_CATEGORY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12197
+    expression: M_PRODUCT_CATEGORY_ID IN (SELECT "M_PRODUCT_CATEGORY_ID" FROM ADEMPIERE__M_PRODUCT_CATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.M_PRODUCT_CATEGORY_ID
+  transformation:
+  - latest."m_product_category_id"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12198
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: ISBPARTNERFLATDISCOUNT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12192
+    expression: ISBPARTNERFLATDISCOUNT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.ISBPARTNERFLATDISCOUNT
+  transformation:
+  - CASE latest."isbpartnerflatdiscount" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_DISCOUNTSCHEMABREAK_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.M_DISCOUNTSCHEMABREAK_UU
+  transformation:
+  - latest."m_discountschemabreak_uu"
+- name: FIXEDPRICE
+  type: decimal(38,0)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK.FIXEDPRICE
+  transformation:
+  - latest."fixedprice"

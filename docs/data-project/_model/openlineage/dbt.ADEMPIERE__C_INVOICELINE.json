@@ -1,0 +1,1073 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "b89435c9-00a5-50e3-ba4a-1dde90a0ba65"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__C_INVOICELINE",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.C_INVOICELINE",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "C_INVOICELINE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "C_INVOICE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_ORDERLINE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "M_INOUTLINE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "LINE",
+       "type": "bigint"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "M_PRODUCT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "QTYINVOICED",
+       "type": "decimal(38,0)"
+      },
+      {
+       "name": "PRICELIST",
+       "type": "decimal(38,2)"
+      },
+      {
+       "name": "PRICEACTUAL",
+       "type": "decimal(38,3)"
+      },
+      {
+       "name": "PRICELIMIT",
+       "type": "decimal(38,3)"
+      },
+      {
+       "name": "LINENETAMT",
+       "type": "decimal(38,2)"
+      },
+      {
+       "name": "C_CHARGE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_UOM_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_TAX_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "S_RESOURCEASSIGNMENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ASSET_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "TAXAMT",
+       "type": "decimal(38,0)"
+      },
+      {
+       "name": "M_ATTRIBUTESETINSTANCE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISDESCRIPTION",
+       "type": "boolean"
+      },
+      {
+       "name": "ISPRINTED",
+       "type": "boolean"
+      },
+      {
+       "name": "LINETOTALAMT",
+       "type": "decimal(38,0)"
+      },
+      {
+       "name": "REF_INVOICELINE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "PROCESSED",
+       "type": "boolean"
+      },
+      {
+       "name": "QTYENTERED",
+       "type": "decimal(38,0)"
+      },
+      {
+       "name": "PRICEENTERED",
+       "type": "decimal(38,3)"
+      },
+      {
+       "name": "C_PROJECT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_PROJECTPHASE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_PROJECTTASK_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "RRSTARTDATE",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "RRAMT",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "C_CAMPAIGN_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_ACTIVITY_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "USER1_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "USER2_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORGTRX_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "M_RMALINE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "A_CREATEASSET",
+       "type": "boolean"
+      },
+      {
+       "name": "A_PROCESSED",
+       "type": "boolean"
+      },
+      {
+       "name": "A_CAPVSEXP",
+       "type": "varchar"
+      },
+      {
+       "name": "A_ASSET_GROUP_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_INVOICELINE_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "ISFIXEDASSETINVOICE",
+       "type": "boolean"
+      },
+      {
+       "name": "C_1099BOX_ID",
+       "type": "bigint"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORGTRX_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "AD_ORGTRX_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_orgtrx_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_GROUP_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "A_ASSET_GROUP_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_asset_group_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "A_ASSET_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_asset_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_CAPVSEXP": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "A_CAPVSEXP",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_capvsexp\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_CREATEASSET": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "A_CREATEASSET",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"a_createasset\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "A_PROCESSED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "A_PROCESSED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"a_processed\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_1099BOX_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_1099BOX_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_1099box_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_ACTIVITY_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_ACTIVITY_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_activity_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_CAMPAIGN_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_CAMPAIGN_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_campaign_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_CHARGE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_CHARGE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_charge_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_INVOICELINE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_INVOICELINE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_invoiceline_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_INVOICELINE_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_INVOICELINE_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_invoiceline_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_INVOICE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_INVOICE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_invoice_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_ORDERLINE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_ORDERLINE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_orderline_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_PROJECTPHASE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_PROJECTPHASE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_projectphase_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_PROJECTTASK_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_PROJECTTASK_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_projecttask_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_PROJECT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_PROJECT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_project_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_TAX_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_TAX_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_tax_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_UOM_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "C_UOM_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_uom_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"description\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISDESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "ISDESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isdescription\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISFIXEDASSETINVOICE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "ISFIXEDASSETINVOICE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isfixedassetinvoice\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISPRINTED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "ISPRINTED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isprinted\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "LINE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "LINE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"line\""
+          }
+         ]
+        }
+       ]
+      },
+      "LINENETAMT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "LINENETAMT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"linenetamt\""
+          }
+         ]
+        }
+       ]
+      },
+      "LINETOTALAMT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "LINETOTALAMT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"linetotalamt\""
+          }
+         ]
+        }
+       ]
+      },
+      "M_ATTRIBUTESETINSTANCE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "M_ATTRIBUTESETINSTANCE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"m_attributesetinstance_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "M_INOUTLINE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "M_INOUTLINE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"m_inoutline_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "M_PRODUCT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "M_PRODUCT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"m_product_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "M_RMALINE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "M_RMALINE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"m_rmaline_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "PRICEACTUAL": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "PRICEACTUAL",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"priceactual\""
+          }
+         ]
+        }
+       ]
+      },
+      "PRICEENTERED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "PRICEENTERED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"priceentered\""
+          }
+         ]
+        }
+       ]
+      },
+      "PRICELIMIT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "PRICELIMIT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"pricelimit\""
+          }
+         ]
+        }
+       ]
+      },
+      "PRICELIST": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "PRICELIST",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"pricelist\""
+          }
+         ]
+        }
+       ]
+      },
+      "PROCESSED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "PROCESSED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"processed\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "QTYENTERED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "QTYENTERED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"qtyentered\""
+          }
+         ]
+        }
+       ]
+      },
+      "QTYINVOICED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "QTYINVOICED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"qtyinvoiced\""
+          }
+         ]
+        }
+       ]
+      },
+      "REF_INVOICELINE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "REF_INVOICELINE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ref_invoiceline_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "RRAMT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "RRAMT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"rramt\""
+          }
+         ]
+        }
+       ]
+      },
+      "RRSTARTDATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "RRSTARTDATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"rrstartdate\""
+          }
+         ]
+        }
+       ]
+      },
+      "S_RESOURCEASSIGNMENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "S_RESOURCEASSIGNMENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"s_resourceassignment_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "TAXAMT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "TAXAMT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"taxamt\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      },
+      "USER1_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "USER1_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"user1_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "USER2_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_INVOICELINE",
+         "field": "USER2_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"user2_id\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1380 @@
+name: iceberg.silver_ADEMPIERE.C_ACCTSCHEMA_DEFAULT
+layer: silver
+model: ADEMPIERE__C_ACCTSCHEMA_DEFAULT
+page: target/silver/tables/adempiere__c_acctschema_default.md
+doc_id: DM-TGT-PHY
+specification: TR-350
+description: ''
+primary_key:
+- C_ACCTSCHEMA_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT
+columns:
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6775
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6776
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  - id: DQ-6777
+    expression: one row per C_ACCTSCHEMA_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.C_ACCTSCHEMA_ID
+  transformation:
+  - latest."c_acctschema_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6745
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6746
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6785
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6773
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6774
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6849
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6850
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: W_INVENTORY_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6862
+    expression: W_INVENTORY_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.W_INVENTORY_ACCT
+  transformation:
+  - latest."w_inventory_acct"
+- name: W_INVACTUALADJUST_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6861
+    expression: W_INVACTUALADJUST_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.W_INVACTUALADJUST_ACCT
+  transformation:
+  - latest."w_invactualadjust_acct"
+- name: W_DIFFERENCES_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6859
+    expression: W_DIFFERENCES_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6860
+    expression: W_DIFFERENCES_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.W_DIFFERENCES_ACCT
+  transformation:
+  - latest."w_differences_acct"
+- name: W_REVALUATION_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6863
+    expression: W_REVALUATION_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.W_REVALUATION_ACCT
+  transformation:
+  - latest."w_revaluation_acct"
+- name: P_REVENUE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6823
+    expression: P_REVENUE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6824
+    expression: P_REVENUE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_REVENUE_ACCT
+  transformation:
+  - latest."p_revenue_acct"
+- name: P_EXPENSE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6807
+    expression: P_EXPENSE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6808
+    expression: P_EXPENSE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_EXPENSE_ACCT
+  transformation:
+  - latest."p_expense_acct"
+- name: P_ASSET_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6798
+    expression: P_ASSET_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6799
+    expression: P_ASSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_ASSET_ACCT
+  transformation:
+  - latest."p_asset_acct"
+- name: P_PURCHASEPRICEVARIANCE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6820
+    expression: P_PURCHASEPRICEVARIANCE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6821
+    expression: P_PURCHASEPRICEVARIANCE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_PURCHASEPRICEVARIANCE_ACCT
+  transformation:
+  - latest."p_purchasepricevariance_acct"
+- name: P_INVOICEPRICEVARIANCE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6812
+    expression: P_INVOICEPRICEVARIANCE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6813
+    expression: P_INVOICEPRICEVARIANCE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_INVOICEPRICEVARIANCE_ACCT
+  transformation:
+  - latest."p_invoicepricevariance_acct"
+- name: P_TRADEDISCOUNTREC_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6828
+    expression: P_TRADEDISCOUNTREC_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6829
+    expression: P_TRADEDISCOUNTREC_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_TRADEDISCOUNTREC_ACCT
+  transformation:
+  - latest."p_tradediscountrec_acct"
+- name: P_TRADEDISCOUNTGRANT_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6826
+    expression: P_TRADEDISCOUNTGRANT_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6827
+    expression: P_TRADEDISCOUNTGRANT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_TRADEDISCOUNTGRANT_ACCT
+  transformation:
+  - latest."p_tradediscountgrant_acct"
+- name: P_COGS_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6802
+    expression: P_COGS_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6803
+    expression: P_COGS_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_COGS_ACCT
+  transformation:
+  - latest."p_cogs_acct"
+- name: C_RECEIVABLE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6780
+    expression: C_RECEIVABLE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6781
+    expression: C_RECEIVABLE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.C_RECEIVABLE_ACCT
+  transformation:
+  - latest."c_receivable_acct"
+- name: C_PREPAYMENT_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6778
+    expression: C_PREPAYMENT_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6779
+    expression: C_PREPAYMENT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.C_PREPAYMENT_ACCT
+  transformation:
+  - latest."c_prepayment_acct"
+- name: V_LIABILITY_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6851
+    expression: V_LIABILITY_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6852
+    expression: V_LIABILITY_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.V_LIABILITY_ACCT
+  transformation:
+  - latest."v_liability_acct"
+- name: V_LIABILITY_SERVICES_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6853
+    expression: V_LIABILITY_SERVICES_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.V_LIABILITY_SERVICES_ACCT
+  transformation:
+  - latest."v_liability_services_acct"
+- name: V_PREPAYMENT_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6854
+    expression: V_PREPAYMENT_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6855
+    expression: V_PREPAYMENT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.V_PREPAYMENT_ACCT
+  transformation:
+  - latest."v_prepayment_acct"
+- name: PAYDISCOUNT_EXP_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6790
+    expression: PAYDISCOUNT_EXP_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6791
+    expression: PAYDISCOUNT_EXP_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.PAYDISCOUNT_EXP_ACCT
+  transformation:
+  - latest."paydiscount_exp_acct"
+- name: WRITEOFF_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6857
+    expression: WRITEOFF_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6858
+    expression: WRITEOFF_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.WRITEOFF_ACCT
+  transformation:
+  - latest."writeoff_acct"
+- name: PAYDISCOUNT_REV_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6792
+    expression: PAYDISCOUNT_REV_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6793
+    expression: PAYDISCOUNT_REV_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.PAYDISCOUNT_REV_ACCT
+  transformation:
+  - latest."paydiscount_rev_acct"
+- name: UNREALIZEDGAIN_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6845
+    expression: UNREALIZEDGAIN_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6846
+    expression: UNREALIZEDGAIN_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.UNREALIZEDGAIN_ACCT
+  transformation:
+  - latest."unrealizedgain_acct"
+- name: UNREALIZEDLOSS_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6847
+    expression: UNREALIZEDLOSS_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6848
+    expression: UNREALIZEDLOSS_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.UNREALIZEDLOSS_ACCT
+  transformation:
+  - latest."unrealizedloss_acct"
+- name: REALIZEDGAIN_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6832
+    expression: REALIZEDGAIN_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6833
+    expression: REALIZEDGAIN_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.REALIZEDGAIN_ACCT
+  transformation:
+  - latest."realizedgain_acct"
+- name: REALIZEDLOSS_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6834
+    expression: REALIZEDLOSS_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6835
+    expression: REALIZEDLOSS_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.REALIZEDLOSS_ACCT
+  transformation:
+  - latest."realizedloss_acct"
+- name: WITHHOLDING_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6856
+    expression: WITHHOLDING_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.WITHHOLDING_ACCT
+  transformation:
+  - latest."withholding_acct"
+- name: E_PREPAYMENT_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6784
+    expression: E_PREPAYMENT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.E_PREPAYMENT_ACCT
+  transformation:
+  - latest."e_prepayment_acct"
+- name: E_EXPENSE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6783
+    expression: E_EXPENSE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.E_EXPENSE_ACCT
+  transformation:
+  - latest."e_expense_acct"
+- name: PJ_ASSET_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6794
+    expression: PJ_ASSET_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6795
+    expression: PJ_ASSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.PJ_ASSET_ACCT
+  transformation:
+  - latest."pj_asset_acct"
+- name: PJ_WIP_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6796
+    expression: PJ_WIP_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6797
+    expression: PJ_WIP_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.PJ_WIP_ACCT
+  transformation:
+  - latest."pj_wip_acct"
+- name: T_EXPENSE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6840
+    expression: T_EXPENSE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6841
+    expression: T_EXPENSE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.T_EXPENSE_ACCT
+  transformation:
+  - latest."t_expense_acct"
+- name: T_LIABILITY_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6842
+    expression: T_LIABILITY_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.T_LIABILITY_ACCT
+  transformation:
+  - latest."t_liability_acct"
+- name: T_RECEIVABLES_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6843
+    expression: T_RECEIVABLES_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.T_RECEIVABLES_ACCT
+  transformation:
+  - latest."t_receivables_acct"
+- name: T_DUE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6838
+    expression: T_DUE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6839
+    expression: T_DUE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.T_DUE_ACCT
+  transformation:
+  - latest."t_due_acct"
+- name: T_CREDIT_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6836
+    expression: T_CREDIT_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6837
+    expression: T_CREDIT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.T_CREDIT_ACCT
+  transformation:
+  - latest."t_credit_acct"
+- name: B_INTRANSIT_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6754
+    expression: B_INTRANSIT_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6755
+    expression: B_INTRANSIT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_INTRANSIT_ACCT
+  transformation:
+  - latest."b_intransit_acct"
+- name: B_ASSET_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6747
+    expression: B_ASSET_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6748
+    expression: B_ASSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_ASSET_ACCT
+  transformation:
+  - latest."b_asset_acct"
+- name: B_EXPENSE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6749
+    expression: B_EXPENSE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_EXPENSE_ACCT
+  transformation:
+  - latest."b_expense_acct"
+- name: B_INTERESTREV_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6752
+    expression: B_INTERESTREV_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6753
+    expression: B_INTERESTREV_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_INTERESTREV_ACCT
+  transformation:
+  - latest."b_interestrev_acct"
+- name: B_INTERESTEXP_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6750
+    expression: B_INTERESTEXP_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6751
+    expression: B_INTERESTEXP_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_INTERESTEXP_ACCT
+  transformation:
+  - latest."b_interestexp_acct"
+- name: B_UNIDENTIFIED_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6764
+    expression: B_UNIDENTIFIED_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_UNIDENTIFIED_ACCT
+  transformation:
+  - latest."b_unidentified_acct"
+- name: B_UNALLOCATEDCASH_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6762
+    expression: B_UNALLOCATEDCASH_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6763
+    expression: B_UNALLOCATEDCASH_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_UNALLOCATEDCASH_ACCT
+  transformation:
+  - latest."b_unallocatedcash_acct"
+- name: B_PAYMENTSELECT_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6756
+    expression: B_PAYMENTSELECT_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6757
+    expression: B_PAYMENTSELECT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_PAYMENTSELECT_ACCT
+  transformation:
+  - latest."b_paymentselect_acct"
+- name: B_SETTLEMENTGAIN_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6760
+    expression: B_SETTLEMENTGAIN_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_SETTLEMENTGAIN_ACCT
+  transformation:
+  - latest."b_settlementgain_acct"
+- name: B_SETTLEMENTLOSS_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6761
+    expression: B_SETTLEMENTLOSS_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_SETTLEMENTLOSS_ACCT
+  transformation:
+  - latest."b_settlementloss_acct"
+- name: B_REVALUATIONGAIN_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6758
+    expression: B_REVALUATIONGAIN_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_REVALUATIONGAIN_ACCT
+  transformation:
+  - latest."b_revaluationgain_acct"
+- name: B_REVALUATIONLOSS_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6759
+    expression: B_REVALUATIONLOSS_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.B_REVALUATIONLOSS_ACCT
+  transformation:
+  - latest."b_revaluationloss_acct"
+- name: CH_EXPENSE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6770
+    expression: CH_EXPENSE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6771
+    expression: CH_EXPENSE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.CH_EXPENSE_ACCT
+  transformation:
+  - latest."ch_expense_acct"
+- name: CH_REVENUE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6772
+    expression: CH_REVENUE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.CH_REVENUE_ACCT
+  transformation:
+  - latest."ch_revenue_acct"
+- name: UNEARNEDREVENUE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6844
+    expression: UNEARNEDREVENUE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.UNEARNEDREVENUE_ACCT
+  transformation:
+  - latest."unearnedrevenue_acct"
+- name: NOTINVOICEDRECEIVABLES_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6788
+    expression: NOTINVOICEDRECEIVABLES_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.NOTINVOICEDRECEIVABLES_ACCT
+  transformation:
+  - latest."notinvoicedreceivables_acct"
+- name: NOTINVOICEDREVENUE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6789
+    expression: NOTINVOICEDREVENUE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.NOTINVOICEDREVENUE_ACCT
+  transformation:
+  - latest."notinvoicedrevenue_acct"
+- name: NOTINVOICEDRECEIPTS_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6786
+    expression: NOTINVOICEDRECEIPTS_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6787
+    expression: NOTINVOICEDRECEIPTS_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.NOTINVOICEDRECEIPTS_ACCT
+  transformation:
+  - latest."notinvoicedreceipts_acct"
+- name: CB_ASSET_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6765
+    expression: CB_ASSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.CB_ASSET_ACCT
+  transformation:
+  - latest."cb_asset_acct"
+- name: CB_CASHTRANSFER_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6766
+    expression: CB_CASHTRANSFER_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.CB_CASHTRANSFER_ACCT
+  transformation:
+  - latest."cb_cashtransfer_acct"
+- name: CB_DIFFERENCES_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6767
+    expression: CB_DIFFERENCES_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.CB_DIFFERENCES_ACCT
+  transformation:
+  - latest."cb_differences_acct"
+- name: CB_EXPENSE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6768
+    expression: CB_EXPENSE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.CB_EXPENSE_ACCT
+  transformation:
+  - latest."cb_expense_acct"
+- name: CB_RECEIPT_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6769
+    expression: CB_RECEIPT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.CB_RECEIPT_ACCT
+  transformation:
+  - latest."cb_receipt_acct"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_RECEIVABLE_SERVICES_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6782
+    expression: C_RECEIVABLE_SERVICES_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.C_RECEIVABLE_SERVICES_ACCT
+  transformation:
+  - latest."c_receivable_services_acct"
+- name: P_INVENTORYCLEARING_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6810
+    expression: P_INVENTORYCLEARING_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6811
+    expression: P_INVENTORYCLEARING_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_INVENTORYCLEARING_ACCT
+  transformation:
+  - latest."p_inventoryclearing_acct"
+- name: P_COSTADJUSTMENT_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6804
+    expression: P_COSTADJUSTMENT_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6805
+    expression: P_COSTADJUSTMENT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_COSTADJUSTMENT_ACCT
+  transformation:
+  - latest."p_costadjustment_acct"
+- name: P_WIP_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6831
+    expression: P_WIP_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_WIP_ACCT
+  transformation:
+  - latest."p_wip_acct"
+- name: P_METHODCHANGEVARIANCE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6816
+    expression: P_METHODCHANGEVARIANCE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_METHODCHANGEVARIANCE_ACCT
+  transformation:
+  - latest."p_methodchangevariance_acct"
+- name: P_USAGEVARIANCE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6830
+    expression: P_USAGEVARIANCE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_USAGEVARIANCE_ACCT
+  transformation:
+  - latest."p_usagevariance_acct"
+- name: P_RATEVARIANCE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6822
+    expression: P_RATEVARIANCE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_RATEVARIANCE_ACCT
+  transformation:
+  - latest."p_ratevariance_acct"
+- name: P_MIXVARIANCE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6817
+    expression: P_MIXVARIANCE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_MIXVARIANCE_ACCT
+  transformation:
+  - latest."p_mixvariance_acct"
+- name: P_FLOORSTOCK_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6809
+    expression: P_FLOORSTOCK_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_FLOORSTOCK_ACCT
+  transformation:
+  - latest."p_floorstock_acct"
+- name: P_COSTOFPRODUCTION_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6806
+    expression: P_COSTOFPRODUCTION_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_COSTOFPRODUCTION_ACCT
+  transformation:
+  - latest."p_costofproduction_acct"
+- name: P_LABOR_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6814
+    expression: P_LABOR_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_LABOR_ACCT
+  transformation:
+  - latest."p_labor_acct"
+- name: P_BURDEN_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6801
+    expression: P_BURDEN_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_BURDEN_ACCT
+  transformation:
+  - latest."p_burden_acct"
+- name: P_OUTSIDEPROCESSING_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6818
+    expression: P_OUTSIDEPROCESSING_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_OUTSIDEPROCESSING_ACCT
+  transformation:
+  - latest."p_outsideprocessing_acct"
+- name: P_OVERHEAD_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6819
+    expression: P_OVERHEAD_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_OVERHEAD_ACCT
+  transformation:
+  - latest."p_overhead_acct"
+- name: P_SCRAP_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6825
+    expression: P_SCRAP_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_SCRAP_ACCT
+  transformation:
+  - latest."p_scrap_acct"
+- name: P_AVERAGECOSTVARIANCE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6800
+    expression: P_AVERAGECOSTVARIANCE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_AVERAGECOSTVARIANCE_ACCT
+  transformation:
+  - latest."p_averagecostvariance_acct"
+- name: C_ACCTSCHEMA_DEFAULT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.C_ACCTSCHEMA_DEFAULT_UU
+  transformation:
+  - latest."c_acctschema_default_uu"
+- name: P_LANDEDCOSTCLEARING_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6815
+    expression: P_LANDEDCOSTCLEARING_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_DEFAULT.P_LANDEDCOSTCLEARING_ACCT
+  transformation:
+  - latest."p_landedcostclearing_acct"

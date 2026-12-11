@@ -1,0 +1,208 @@
+name: iceberg.silver_ADEMPIERE.C_PROJECT_ACCT
+layer: silver
+model: ADEMPIERE__C_PROJECT_ACCT
+page: target/silver/tables/adempiere__c_project_acct.md
+doc_id: DM-TGT-PHY
+specification: TR-487
+description: ''
+primary_key:
+- C_PROJECT_ID
+- C_ACCTSCHEMA_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-9716
+  expression: one row per (C_PROJECT_ID, C_ACCTSCHEMA_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT
+columns:
+- name: C_PROJECT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9707
+    expression: C_PROJECT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9708
+    expression: C_PROJECT_ID IN (SELECT "C_PROJECT_ID" FROM ADEMPIERE__C_PROJECT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.C_PROJECT_ID
+  transformation:
+  - bronze."c_project_id"
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9705
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9706
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.C_ACCTSCHEMA_ID
+  transformation:
+  - bronze."c_acctschema_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9701
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9702
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9709
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9703
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9704
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9714
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9715
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: PJ_ASSET_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9710
+    expression: PJ_ASSET_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9711
+    expression: PJ_ASSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.PJ_ASSET_ACCT
+  transformation:
+  - bronze."pj_asset_acct"
+- name: PJ_WIP_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9712
+    expression: PJ_WIP_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9713
+    expression: PJ_WIP_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.PJ_WIP_ACCT
+  transformation:
+  - bronze."pj_wip_acct"
+- name: C_PROJECT_ACCT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PROJECT_ACCT.C_PROJECT_ACCT_UU
+  transformation:
+  - bronze."c_project_acct_uu"

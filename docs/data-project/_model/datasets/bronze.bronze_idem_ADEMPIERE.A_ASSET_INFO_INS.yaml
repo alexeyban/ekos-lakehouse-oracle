@@ -1,0 +1,204 @@
+name: iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS
+layer: bronze
+page: source/tables/adempiere.a_asset_info_ins.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- A_ASSET_INFO_INS_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-269
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.A_ASSET_INFO_INS
+columns:
+- name: A_ASSET_INFO_INS_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.A_ASSET_INFO_INS_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.AD_ORG_ID
+- name: A_INS_VALUE
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.A_INS_VALUE
+- name: A_POLICY_NO
+  type: varchar
+  source_type: VARCHAR2(100 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.A_POLICY_NO
+- name: A_REPLACE_COST
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.A_REPLACE_COST
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.CREATEDBY
+- name: TEXT
+  type: varchar
+  source_type: VARCHAR2(510 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.TEXT
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.UPDATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.UPDATED
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.CREATED
+- name: A_RENEWAL_DATE
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.A_RENEWAL_DATE
+- name: A_INSURANCE_CO
+  type: varchar
+  source_type: VARCHAR2(22 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.A_INSURANCE_CO
+- name: A_INS_PREMIUM
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.A_INS_PREMIUM
+- name: A_ASSET_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.A_ASSET_ID
+- name: A_ASSET_INFO_INS_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_INS.A_ASSET_INFO_INS_UU

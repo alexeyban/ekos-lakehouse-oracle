@@ -1,0 +1,489 @@
+name: iceberg.silver_ADEMPIERE.PA_DASHBOARDCONTENT
+layer: silver
+model: ADEMPIERE__PA_DASHBOARDCONTENT
+page: target/silver/tables/adempiere__pa_dashboardcontent.md
+doc_id: DM-TGT-PHY
+specification: TR-733
+description: ''
+primary_key:
+- PA_DASHBOARDCONTENT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT
+columns:
+- name: PA_DASHBOARDCONTENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14194
+    expression: PA_DASHBOARDCONTENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14195
+    expression: one row per PA_DASHBOARDCONTENT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.PA_DASHBOARDCONTENT_ID
+  transformation:
+  - latest."pa_dashboardcontent_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14175
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14176
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14183
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14184
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14197
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14198
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14186
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14193
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.NAME
+  transformation:
+  - latest."name"
+- name: AD_WINDOW_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14182
+    expression: AD_WINDOW_ID IN (SELECT "AD_WINDOW_ID" FROM ADEMPIERE__AD_WINDOW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.AD_WINDOW_ID
+  transformation:
+  - latest."ad_window_id"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HTML
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.HTML
+  transformation:
+  - latest."html"
+- name: LINE
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.LINE
+  transformation:
+  - latest."line"
+- name: PA_GOAL_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14196
+    expression: PA_GOAL_ID IN (SELECT "PA_GOAL_ID" FROM ADEMPIERE__PA_GOAL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.PA_GOAL_ID
+  transformation:
+  - latest."pa_goal_id"
+- name: COLUMNNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.COLUMNNO
+  transformation:
+  - latest."columnno"
+- name: ZULFILEPATH
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.ZULFILEPATH
+  transformation:
+  - latest."zulfilepath"
+- name: ISCOLLAPSIBLE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14188
+    expression: ISCOLLAPSIBLE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.ISCOLLAPSIBLE
+  transformation:
+  - CASE latest."iscollapsible" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: GOALDISPLAY
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - G
+  - T
+  rules:
+  - id: DQ-14185
+    expression: GOALDISPLAY IN ('C', 'G', 'T')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.GOALDISPLAY
+  transformation:
+  - latest."goaldisplay"
+- name: PA_DASHBOARDCONTENT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.PA_DASHBOARDCONTENT_UU
+  transformation:
+  - latest."pa_dashboardcontent_uu"
+- name: ISSHOWINDASHBOARD
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14191
+    expression: ISSHOWINDASHBOARD IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.ISSHOWINDASHBOARD
+  transformation:
+  - CASE latest."isshowindashboard" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_PROCESS_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14178
+    expression: AD_PROCESS_ID IN (SELECT "AD_PROCESS_ID" FROM ADEMPIERE__AD_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.AD_PROCESS_ID
+  transformation:
+  - latest."ad_process_id"
+- name: ISEMBEDREPORTCONTENT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14189
+    expression: ISEMBEDREPORTCONTENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.ISEMBEDREPORTCONTENT
+  transformation:
+  - CASE latest."isembedreportcontent" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSPARAMETERS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.PROCESSPARAMETERS
+  transformation:
+  - latest."processparameters"
+- name: ISCOLLAPSEDBYDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14187
+    expression: ISCOLLAPSEDBYDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.ISCOLLAPSEDBYDEFAULT
+  transformation:
+  - CASE latest."iscollapsedbydefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14181
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14179
+    expression: AD_ROLE_ID IN (SELECT "AD_ROLE_ID" FROM ADEMPIERE__AD_ROLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: ISSHOWINLOGIN
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.ISSHOWINLOGIN
+  transformation:
+  - CASE latest."isshowinlogin" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_CHART_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14174
+    expression: AD_CHART_ID IN (SELECT "AD_CHART_ID" FROM ADEMPIERE__AD_CHART)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.AD_CHART_ID
+  transformation:
+  - latest."ad_chart_id"
+- name: ISSHOWTITLE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14192
+    expression: ISSHOWTITLE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.ISSHOWTITLE
+  transformation:
+  - CASE latest."isshowtitle" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_STATUSLINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14180
+    expression: AD_STATUSLINE_ID IN (SELECT "AD_STATUSLINE_ID" FROM ADEMPIERE__AD_STATUSLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.AD_STATUSLINE_ID
+  transformation:
+  - latest."ad_statusline_id"
+- name: ISMAXIMIZABLE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14190
+    expression: ISMAXIMIZABLE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.ISMAXIMIZABLE
+  transformation:
+  - CASE latest."ismaximizable" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_PRINTFORMAT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14177
+    expression: AD_PRINTFORMAT_ID IN (SELECT "AD_PRINTFORMAT_ID" FROM ADEMPIERE__AD_PRINTFORMAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.AD_PRINTFORMAT_ID
+  transformation:
+  - latest."ad_printformat_id"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT.HELP
+  transformation:
+  - latest."help"

@@ -1,0 +1,214 @@
+name: iceberg.silver_ADEMPIERE.AD_PRINTCOLOR_TRL
+layer: silver
+model: ADEMPIERE__AD_PRINTCOLOR_TRL
+page: target/silver/tables/adempiere__ad_printcolor_trl.md
+doc_id: DM-TGT-PHY
+specification: TR-103
+description: ''
+primary_key:
+- AD_LANGUAGE
+- AD_PRINTCOLOR_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-2502
+  expression: one row per (AD_LANGUAGE, AD_PRINTCOLOR_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2485
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2486
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_LANGUAGE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2487
+    expression: AD_LANGUAGE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2488
+    expression: AD_LANGUAGE IN (SELECT "AD_LANGUAGE" FROM ADEMPIERE__AD_LANGUAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.AD_LANGUAGE
+  transformation:
+  - latest."ad_language"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2489
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2490
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_PRINTCOLOR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2491
+    expression: AD_PRINTCOLOR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2492
+    expression: AD_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.AD_PRINTCOLOR_ID
+  transformation:
+  - latest."ad_printcolor_id"
+- name: AD_PRINTCOLOR_TRL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.AD_PRINTCOLOR_TRL_UU
+  transformation:
+  - latest."ad_printcolor_trl_uu"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2493
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2494
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2495
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2496
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISTRANSLATED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2497
+    expression: ISTRANSLATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.ISTRANSLATED
+  transformation:
+  - CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2498
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.NAME
+  transformation:
+  - latest."name"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2499
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2500
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2501
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTCOLOR_TRL.UPDATEDBY
+  transformation:
+  - latest."updatedby"

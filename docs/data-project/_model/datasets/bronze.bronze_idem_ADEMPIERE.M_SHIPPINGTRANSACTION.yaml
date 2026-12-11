@@ -1,0 +1,996 @@
+name: iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTION
+layer: bronze
+page: source/tables/adempiere.m_shippingtransaction.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- M_SHIPPINGTRANSACTION_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-720
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION
+columns:
+- name: ACTION
+  type: varchar
+  source_type: VARCHAR2(2 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ACTION
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.AD_ORG_ID
+- name: BOXCOUNT
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.BOXCOUNT
+- name: C_BP_SHIPPINGACCT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.C_BP_SHIPPINGACCT_ID
+- name: C_BPARTNER_LOCATION_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.C_BPARTNER_LOCATION_ID
+- name: C_CURRENCY_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.C_CURRENCY_ID
+- name: C_ORDER_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.C_ORDER_ID
+- name: C_UOM_LENGTH_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.C_UOM_LENGTH_ID
+- name: C_UOM_WEIGHT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.C_UOM_WEIGHT_ID
+- name: CASHONDELIVERY
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.CASHONDELIVERY
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.CREATEDBY
+- name: DATERECEIVED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.DATERECEIVED
+- name: DELIVERYCONFIRMATION
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.DELIVERYCONFIRMATION
+- name: DELIVERYCONFIRMATIONTYPE
+  type: varchar
+  source_type: VARCHAR2(30 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.DELIVERYCONFIRMATIONTYPE
+- name: DESCRIPTION
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.DESCRIPTION
+- name: DOTHAZARDCLASSORDIVISION
+  type: varchar
+  source_type: VARCHAR2(30 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.DOTHAZARDCLASSORDIVISION
+- name: DRYICEWEIGHT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.DRYICEWEIGHT
+- name: DUTIESSHIPPERACCOUNT
+  type: varchar
+  source_type: VARCHAR2(40 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.DUTIESSHIPPERACCOUNT
+- name: FOB
+  type: varchar
+  source_type: VARCHAR2(10 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.FOB
+- name: FREIGHTCHARGES
+  type: varchar
+  source_type: VARCHAR2(10 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.FREIGHTCHARGES
+- name: HANDLINGCHARGE
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.HANDLINGCHARGE
+- name: HEIGHT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.HEIGHT
+- name: HOMEDELIVERYPREMIUMDATE
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.HOMEDELIVERYPREMIUMDATE
+- name: HOMEDELIVERYPREMIUMPHONE
+  type: varchar
+  source_type: VARCHAR2(30 CHAR)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.HOMEDELIVERYPREMIUMPHONE
+- name: HOMEDELIVERYPREMIUMTYPE
+  type: varchar
+  source_type: VARCHAR2(30 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.HOMEDELIVERYPREMIUMTYPE
+- name: INSURANCE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.INSURANCE
+- name: INSUREDAMOUNT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.INSUREDAMOUNT
+- name: ISACCESSIBLE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISACCESSIBLE
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISACTIVE
+- name: ISADDEDHANDLING
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISADDEDHANDLING
+- name: ISCARGOAIRCRAFTONLY
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISCARGOAIRCRAFTONLY
+- name: ISDRYICE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISDRYICE
+- name: ISDUTIABLE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISDUTIABLE
+- name: ISFUTUREDAYSHIPMENT
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISFUTUREDAYSHIPMENT
+- name: ISHAZMAT
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISHAZMAT
+- name: ISHOLDATLOCATION
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISHOLDATLOCATION
+- name: ISIGNOREZIPNOTFOUND
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISIGNOREZIPNOTFOUND
+- name: ISIGNOREZIPSTATENOTMATCH
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISIGNOREZIPSTATENOTMATCH
+- name: ISRESIDENTIAL
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISRESIDENTIAL
+- name: ISSATURDAYDELIVERY
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISSATURDAYDELIVERY
+- name: ISSATURDAYPICKUP
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISSATURDAYPICKUP
+- name: ISVERBALCONFIRMATION
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISVERBALCONFIRMATION
+- name: LATESTPICKUPTIME
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.LATESTPICKUPTIME
+- name: LENGTH
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.LENGTH
+- name: M_INOUT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_INOUT_ID
+- name: M_PACKAGE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_PACKAGE_ID
+- name: M_SHIPPER_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_SHIPPER_ID
+- name: M_SHIPPERLABELS_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_SHIPPERLABELS_ID
+- name: M_SHIPPERPACKAGING_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_SHIPPERPACKAGING_ID
+- name: M_SHIPPERPICKUPTYPES_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_SHIPPERPICKUPTYPES_ID
+- name: M_SHIPPINGPROCESSOR_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_SHIPPINGPROCESSOR_ID
+- name: M_SHIPPINGTRANSACTION_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_SHIPPINGTRANSACTION_ID
+- name: M_SHIPPINGTRANSACTION_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_SHIPPINGTRANSACTION_UU
+- name: NOTIFICATIONMESSAGE
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.NOTIFICATIONMESSAGE
+- name: NOTIFICATIONTYPE
+  type: varchar
+  source_type: VARCHAR2(2 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.NOTIFICATIONTYPE
+- name: PAYMENTRULE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.PAYMENTRULE
+- name: PRICE
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.PRICE
+- name: PRICEACTUAL
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.PRICEACTUAL
+- name: PROCESSED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.PROCESSED
+- name: RATEINQUIRYMESSAGE
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.RATEINQUIRYMESSAGE
+- name: RECEIVEDINFO
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.RECEIVEDINFO
+- name: SHIPDATE
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.SHIPDATE
+- name: SHIPPERACCOUNT
+  type: varchar
+  source_type: VARCHAR2(40 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.SHIPPERACCOUNT
+- name: SHIPPINGRESPMESSAGE
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.SHIPPINGRESPMESSAGE
+- name: SURCHARGES
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.SURCHARGES
+- name: TRACKINGINFO
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.TRACKINGINFO
+- name: TRACKINGNO
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.TRACKINGNO
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.UPDATEDBY
+- name: WEIGHT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.WEIGHT
+- name: WIDTH
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.WIDTH
+- name: ISALTERNATERETURNADDRESS
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISALTERNATERETURNADDRESS
+- name: RETURNBPARTNER_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.RETURNBPARTNER_ID
+- name: RETURNLOCATION_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.RETURNLOCATION_ID
+- name: RETURNUSER_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.RETURNUSER_ID
+- name: CODAMOUNT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.CODAMOUNT
+- name: CUSTOMSVALUE
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.CUSTOMSVALUE
+- name: FREIGHTAMT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.FREIGHTAMT
+- name: SALESREP_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.SALESREP_ID
+- name: M_WAREHOUSE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.M_WAREHOUSE_ID
+- name: C_BPARTNER_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.C_BPARTNER_ID
+- name: AD_USER_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.AD_USER_ID
+- name: POREFERENCE
+  type: varchar
+  source_type: VARCHAR2(30 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.POREFERENCE
+- name: C_INVOICE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.C_INVOICE_ID
+- name: BILL_LOCATION_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.BILL_LOCATION_ID
+- name: ISPRIVILEDGEDRATE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.ISPRIVILEDGEDRATE
+- name: HOLDADDRESS_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_SHIPPINGTRANSACTION.HOLDADDRESS_ID

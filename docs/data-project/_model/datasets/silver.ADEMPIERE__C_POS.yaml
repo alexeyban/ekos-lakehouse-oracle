@@ -1,0 +1,399 @@
+name: iceberg.silver_ADEMPIERE.C_POS
+layer: silver
+model: ADEMPIERE__C_POS
+page: target/silver/tables/adempiere__c_pos.md
+doc_id: DM-TGT-PHY
+specification: TR-475
+description: ''
+primary_key:
+- C_POS_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_POS
+columns:
+- name: C_POS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9455
+    expression: C_POS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9456
+    expression: one row per C_POS_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.C_POS_ID
+  transformation:
+  - latest."c_pos_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9446
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9447
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9457
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9448
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9449
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9468
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9469
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9463
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.HELP
+  transformation:
+  - latest."help"
+- name: SALESREP_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9466
+    expression: SALESREP_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9467
+    expression: SALESREP_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.SALESREP_ID
+  transformation:
+  - latest."salesrep_id"
+- name: M_PRICELIST_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9459
+    expression: M_PRICELIST_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9460
+    expression: M_PRICELIST_ID IN (SELECT "M_PRICELIST_ID" FROM ADEMPIERE__M_PRICELIST)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.M_PRICELIST_ID
+  transformation:
+  - latest."m_pricelist_id"
+- name: C_CASHBOOK_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9452
+    expression: C_CASHBOOK_ID IN (SELECT "C_CASHBOOK_ID" FROM ADEMPIERE__C_CASHBOOK)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.C_CASHBOOK_ID
+  transformation:
+  - latest."c_cashbook_id"
+- name: M_WAREHOUSE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9461
+    expression: M_WAREHOUSE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9462
+    expression: M_WAREHOUSE_ID IN (SELECT "M_WAREHOUSE_ID" FROM ADEMPIERE__M_WAREHOUSE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.M_WAREHOUSE_ID
+  transformation:
+  - latest."m_warehouse_id"
+- name: PRINTERNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.PRINTERNAME
+  transformation:
+  - latest."printername"
+- name: C_POSKEYLAYOUT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9454
+    expression: C_POSKEYLAYOUT_ID IN (SELECT "C_POSKEYLAYOUT_ID" FROM ADEMPIERE__C_POSKEYLAYOUT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.C_POSKEYLAYOUT_ID
+  transformation:
+  - latest."c_poskeylayout_id"
+- name: ISMODIFYPRICE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9458
+    expression: ISMODIFYPRICE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.ISMODIFYPRICE
+  transformation:
+  - CASE latest."ismodifyprice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_BPARTNERCASHTRX_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9451
+    expression: C_BPARTNERCASHTRX_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.C_BPARTNERCASHTRX_ID
+  transformation:
+  - latest."c_bpartnercashtrx_id"
+- name: C_DOCTYPE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9453
+    expression: C_DOCTYPE_ID IN (SELECT "C_DOCTYPE_ID" FROM ADEMPIERE__C_DOCTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.C_DOCTYPE_ID
+  transformation:
+  - latest."c_doctype_id"
+- name: CASHDRAWER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.CASHDRAWER
+  transformation:
+  - latest."cashdrawer"
+- name: C_BANKACCOUNT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9450
+    expression: C_BANKACCOUNT_ID IN (SELECT "C_BANKACCOUNT_ID" FROM ADEMPIERE__C_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.C_BANKACCOUNT_ID
+  transformation:
+  - latest."c_bankaccount_id"
+- name: C_POS_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.C_POS_UU
+  transformation:
+  - latest."c_pos_uu"
+- name: OSK_KEYLAYOUT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9464
+    expression: OSK_KEYLAYOUT_ID IN (SELECT "C_POSKEYLAYOUT_ID" FROM ADEMPIERE__C_POSKEYLAYOUT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.OSK_KEYLAYOUT_ID
+  transformation:
+  - latest."osk_keylayout_id"
+- name: OSNP_KEYLAYOUT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9465
+    expression: OSNP_KEYLAYOUT_ID IN (SELECT "C_POSKEYLAYOUT_ID" FROM ADEMPIERE__C_POSKEYLAYOUT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.OSNP_KEYLAYOUT_ID
+  transformation:
+  - latest."osnp_keylayout_id"
+- name: AUTOLOGOUTDELAY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_POS.AUTOLOGOUTDELAY
+  transformation:
+  - latest."autologoutdelay"

@@ -1,0 +1,370 @@
+name: iceberg.silver_ADEMPIERE.C_BANKACCOUNT_ACCT
+layer: silver
+model: ADEMPIERE__C_BANKACCOUNT_ACCT
+page: target/silver/tables/adempiere__c_bankaccount_acct.md
+doc_id: DM-TGT-PHY
+specification: TR-363
+description: ''
+primary_key:
+- C_BANKACCOUNT_ID
+- C_ACCTSCHEMA_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-7130
+  expression: one row per (C_BANKACCOUNT_ID, C_ACCTSCHEMA_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT
+columns:
+- name: C_BANKACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7125
+    expression: C_BANKACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7126
+    expression: C_BANKACCOUNT_ID IN (SELECT "C_BANKACCOUNT_ID" FROM ADEMPIERE__C_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.C_BANKACCOUNT_ID
+  transformation:
+  - bronze."c_bankaccount_id"
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7123
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7124
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.C_ACCTSCHEMA_ID
+  transformation:
+  - bronze."c_acctschema_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7101
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7102
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7127
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7121
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7122
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7128
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7129
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: B_INTRANSIT_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7110
+    expression: B_INTRANSIT_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7111
+    expression: B_INTRANSIT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_INTRANSIT_ACCT
+  transformation:
+  - bronze."b_intransit_acct"
+- name: B_ASSET_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7103
+    expression: B_ASSET_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7104
+    expression: B_ASSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_ASSET_ACCT
+  transformation:
+  - bronze."b_asset_acct"
+- name: B_EXPENSE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7105
+    expression: B_EXPENSE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_EXPENSE_ACCT
+  transformation:
+  - bronze."b_expense_acct"
+- name: B_INTERESTREV_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7108
+    expression: B_INTERESTREV_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7109
+    expression: B_INTERESTREV_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_INTERESTREV_ACCT
+  transformation:
+  - bronze."b_interestrev_acct"
+- name: B_INTERESTEXP_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7106
+    expression: B_INTERESTEXP_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7107
+    expression: B_INTERESTEXP_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_INTERESTEXP_ACCT
+  transformation:
+  - bronze."b_interestexp_acct"
+- name: B_UNIDENTIFIED_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7120
+    expression: B_UNIDENTIFIED_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_UNIDENTIFIED_ACCT
+  transformation:
+  - bronze."b_unidentified_acct"
+- name: B_UNALLOCATEDCASH_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7118
+    expression: B_UNALLOCATEDCASH_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7119
+    expression: B_UNALLOCATEDCASH_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_UNALLOCATEDCASH_ACCT
+  transformation:
+  - bronze."b_unallocatedcash_acct"
+- name: B_PAYMENTSELECT_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7112
+    expression: B_PAYMENTSELECT_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7113
+    expression: B_PAYMENTSELECT_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_PAYMENTSELECT_ACCT
+  transformation:
+  - bronze."b_paymentselect_acct"
+- name: B_SETTLEMENTGAIN_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7116
+    expression: B_SETTLEMENTGAIN_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_SETTLEMENTGAIN_ACCT
+  transformation:
+  - bronze."b_settlementgain_acct"
+- name: B_SETTLEMENTLOSS_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7117
+    expression: B_SETTLEMENTLOSS_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_SETTLEMENTLOSS_ACCT
+  transformation:
+  - bronze."b_settlementloss_acct"
+- name: B_REVALUATIONGAIN_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7114
+    expression: B_REVALUATIONGAIN_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_REVALUATIONGAIN_ACCT
+  transformation:
+  - bronze."b_revaluationgain_acct"
+- name: B_REVALUATIONLOSS_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7115
+    expression: B_REVALUATIONLOSS_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.B_REVALUATIONLOSS_ACCT
+  transformation:
+  - bronze."b_revaluationloss_acct"
+- name: C_BANKACCOUNT_ACCT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_ACCT.C_BANKACCOUNT_ACCT_UU
+  transformation:
+  - bronze."c_bankaccount_acct_uu"

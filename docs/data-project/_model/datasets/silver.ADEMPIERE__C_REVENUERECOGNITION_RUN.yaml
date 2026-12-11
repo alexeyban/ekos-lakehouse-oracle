@@ -1,0 +1,225 @@
+name: iceberg.silver_ADEMPIERE.C_REVENUERECOGNITION_RUN
+layer: silver
+model: ADEMPIERE__C_REVENUERECOGNITION_RUN
+page: target/silver/tables/adempiere__c_revenuerecognition_run.md
+doc_id: DM-TGT-PHY
+specification: TR-496
+description: ''
+primary_key:
+- C_REVENUERECOGNITION_RUN_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN
+columns:
+- name: C_REVENUERECOGNITION_RUN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9860
+    expression: C_REVENUERECOGNITION_RUN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9861
+    expression: one row per C_REVENUERECOGNITION_RUN_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.C_REVENUERECOGNITION_RUN_ID
+  transformation:
+  - latest."c_revenuerecognition_run_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9854
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9855
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9864
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9856
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9857
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9866
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9867
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_REVENUERECOGNITION_PLAN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9858
+    expression: C_REVENUERECOGNITION_PLAN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9859
+    expression: C_REVENUERECOGNITION_PLAN_ID IN (SELECT "C_REVENUERECOGNITION_PLAN_ID" FROM ADEMPIERE__C_REVENUERECOGNITION_PLAN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.C_REVENUERECOGNITION_PLAN_ID
+  transformation:
+  - latest."c_revenuerecognition_plan_id"
+- name: GL_JOURNAL_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9863
+    expression: GL_JOURNAL_ID IN (SELECT "GL_JOURNAL_ID" FROM ADEMPIERE__GL_JOURNAL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.GL_JOURNAL_ID
+  transformation:
+  - latest."gl_journal_id"
+- name: RECOGNIZEDAMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9865
+    expression: RECOGNIZEDAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.RECOGNIZEDAMT
+  transformation:
+  - latest."recognizedamt"
+- name: C_REVENUERECOGNITION_RUN_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.C_REVENUERECOGNITION_RUN_UU
+  transformation:
+  - latest."c_revenuerecognition_run_uu"
+- name: DATERECOGNIZED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.DATERECOGNIZED
+  transformation:
+  - latest."daterecognized"
+- name: C_REVENUERECOG_SERVICE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9862
+    expression: C_REVENUERECOG_SERVICE_ID IN (SELECT "C_REVENUERECOG_SERVICE_ID" FROM ADEMPIERE__C_REVENUERECOG_SERVICE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_RUN.C_REVENUERECOG_SERVICE_ID
+  transformation:
+  - latest."c_revenuerecog_service_id"

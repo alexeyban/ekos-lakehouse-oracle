@@ -1,0 +1,261 @@
+name: iceberg.silver_ADEMPIERE.M_PRODUCTIONPLAN
+layer: silver
+model: ADEMPIERE__M_PRODUCTIONPLAN
+page: target/silver/tables/adempiere__m_productionplan.md
+doc_id: DM-TGT-PHY
+specification: TR-679
+description: ''
+primary_key:
+- M_PRODUCTIONPLAN_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN
+columns:
+- name: M_PRODUCTIONPLAN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13203
+    expression: M_PRODUCTIONPLAN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13204
+    expression: one row per M_PRODUCTIONPLAN_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.M_PRODUCTIONPLAN_ID
+  transformation:
+  - latest."m_productionplan_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13195
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13196
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13199
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13197
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13198
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13211
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13212
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_PRODUCTION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13205
+    expression: M_PRODUCTION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13206
+    expression: M_PRODUCTION_ID IN (SELECT "M_PRODUCTION_ID" FROM ADEMPIERE__M_PRODUCTION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.M_PRODUCTION_ID
+  transformation:
+  - latest."m_production_id"
+- name: LINE
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13200
+    expression: LINE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.LINE
+  transformation:
+  - latest."line"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13207
+    expression: M_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13208
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: PRODUCTIONQTY
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13210
+    expression: PRODUCTIONQTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.PRODUCTIONQTY
+  transformation:
+  - latest."productionqty"
+- name: M_LOCATOR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13201
+    expression: M_LOCATOR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13202
+    expression: M_LOCATOR_ID IN (SELECT "M_LOCATOR_ID" FROM ADEMPIERE__M_LOCATOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.M_LOCATOR_ID
+  transformation:
+  - latest."m_locator_id"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13209
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_PRODUCTIONPLAN_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PRODUCTIONPLAN.M_PRODUCTIONPLAN_UU
+  transformation:
+  - latest."m_productionplan_uu"

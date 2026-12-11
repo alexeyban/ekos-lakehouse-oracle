@@ -1,0 +1,463 @@
+name: iceberg.silver_ADEMPIERE.GL_JOURNALBATCH
+layer: silver
+model: ADEMPIERE__GL_JOURNALBATCH
+page: target/silver/tables/adempiere__gl_journalbatch.md
+doc_id: DM-TGT-PHY
+specification: TR-563
+description: ''
+primary_key:
+- GL_JOURNALBATCH_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH
+columns:
+- name: GL_JOURNALBATCH_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11091
+    expression: GL_JOURNALBATCH_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11092
+    expression: one row per GL_JOURNALBATCH_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.GL_JOURNALBATCH_ID
+  transformation:
+  - bronze."gl_journalbatch_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11076
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11077
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11093
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11078
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11079
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11101
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11102
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: DOCUMENTNO
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11089
+    expression: DOCUMENTNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.DOCUMENTNO
+  transformation:
+  - bronze."documentno"
+- name: DESCRIPTION
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11084
+    expression: DESCRIPTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: POSTINGTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - E
+  - R
+  - S
+  rules:
+  - id: DQ-11094
+    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    dimension: Validity
+  - id: DQ-11095
+    expression: POSTINGTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.POSTINGTYPE
+  transformation:
+  - bronze."postingtype"
+- name: GL_CATEGORY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11090
+    expression: GL_CATEGORY_ID IN (SELECT "GL_CATEGORY_ID" FROM ADEMPIERE__GL_CATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.GL_CATEGORY_ID
+  transformation:
+  - bronze."gl_category_id"
+- name: DATEDOC
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.DATEDOC
+  transformation:
+  - bronze."datedoc"
+- name: DATEACCT
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.DATEACCT
+  transformation:
+  - bronze."dateacct"
+- name: C_PERIOD_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11083
+    expression: C_PERIOD_ID IN (SELECT "C_PERIOD_ID" FROM ADEMPIERE__C_PERIOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.C_PERIOD_ID
+  transformation:
+  - bronze."c_period_id"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11080
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.C_CURRENCY_ID
+  transformation:
+  - bronze."c_currency_id"
+- name: TOTALDR
+  type: decimal(38,0)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11100
+    expression: TOTALDR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.TOTALDR
+  transformation:
+  - bronze."totaldr"
+- name: TOTALCR
+  type: decimal(38,0)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11099
+    expression: TOTALCR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.TOTALCR
+  transformation:
+  - bronze."totalcr"
+- name: CONTROLAMT
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.CONTROLAMT
+  transformation:
+  - bronze."controlamt"
+- name: PROCESSING
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11097
+    expression: PROCESSING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.PROCESSING
+  transformation:
+  - CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11096
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.PROCESSED
+  transformation:
+  - CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: COPYFROM
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.COPYFROM
+  transformation:
+  - bronze."copyfrom"
+- name: C_DOCTYPE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11081
+    expression: C_DOCTYPE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11082
+    expression: C_DOCTYPE_ID IN (SELECT "C_DOCTYPE_ID" FROM ADEMPIERE__C_DOCTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.C_DOCTYPE_ID
+  transformation:
+  - bronze."c_doctype_id"
+- name: DOCSTATUS
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - ??
+  - AP
+  - CL
+  - CO
+  - DR
+  - IN
+  - IP
+  - NA
+  - RE
+  - VO
+  - WC
+  - WP
+  rules:
+  - id: DQ-11087
+    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    dimension: Validity
+  - id: DQ-11088
+    expression: DOCSTATUS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.DOCSTATUS
+  transformation:
+  - bronze."docstatus"
+- name: DOCACTION
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - --
+  - AP
+  - CL
+  - CO
+  - IN
+  - PO
+  - PR
+  - RA
+  - RC
+  - RE
+  - RJ
+  - VO
+  - WC
+  - XL
+  rules:
+  - id: DQ-11085
+    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    dimension: Validity
+  - id: DQ-11086
+    expression: DOCACTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.DOCACTION
+  transformation:
+  - bronze."docaction"
+- name: ISAPPROVED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.ISAPPROVED
+  transformation:
+  - CASE bronze."isapproved" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: REVERSAL_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11098
+    expression: REVERSAL_ID IN (SELECT "GL_JOURNALBATCH_ID" FROM ADEMPIERE__GL_JOURNALBATCH)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.REVERSAL_ID
+  transformation:
+  - bronze."reversal_id"
+- name: GL_JOURNALBATCH_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALBATCH.GL_JOURNALBATCH_UU
+  transformation:
+  - bronze."gl_journalbatch_uu"

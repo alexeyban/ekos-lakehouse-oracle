@@ -1,0 +1,633 @@
+name: iceberg.silver_ADEMPIERE.DD_ORDERLINE
+layer: silver
+model: ADEMPIERE__DD_ORDERLINE
+page: target/silver/tables/adempiere__dd_orderline.md
+doc_id: DM-TGT-PHY
+specification: TR-545
+description: ''
+primary_key:
+- DD_ORDERLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE
+columns:
+- name: LINE
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10685
+    expression: LINE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.LINE
+  transformation:
+  - bronze."line"
+- name: QTYINTRANSIT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.QTYINTRANSIT
+  transformation:
+  - bronze."qtyintransit"
+- name: QTYORDERED
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10696
+    expression: QTYORDERED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.QTYORDERED
+  transformation:
+  - bronze."qtyordered"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10692
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.M_PRODUCT_ID
+  transformation:
+  - bronze."m_product_id"
+- name: DD_ORDER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10680
+    expression: DD_ORDER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10681
+    expression: DD_ORDER_ID IN (SELECT "DD_ORDER_ID" FROM ADEMPIERE__DD_ORDER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.DD_ORDER_ID
+  transformation:
+  - bronze."dd_order_id"
+- name: C_CHARGE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10674
+    expression: C_CHARGE_ID IN (SELECT "C_CHARGE_ID" FROM ADEMPIERE__C_CHARGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.C_CHARGE_ID
+  transformation:
+  - bronze."c_charge_id"
+- name: C_PROJECT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10675
+    expression: C_PROJECT_ID IN (SELECT "C_PROJECT_ID" FROM ADEMPIERE__C_PROJECT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.C_PROJECT_ID
+  transformation:
+  - bronze."c_project_id"
+- name: C_UOM_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10676
+    expression: C_UOM_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10677
+    expression: C_UOM_ID IN (SELECT "C_UOM_ID" FROM ADEMPIERE__C_UOM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.C_UOM_ID
+  transformation:
+  - bronze."c_uom_id"
+- name: CONFIRMEDQTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.CONFIRMEDQTY
+  transformation:
+  - bronze."confirmedqty"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10670
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10671
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: DD_ORDERLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10678
+    expression: DD_ORDERLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10679
+    expression: one row per DD_ORDERLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.DD_ORDERLINE_ID
+  transformation:
+  - bronze."dd_orderline_id"
+- name: DATEDELIVERED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.DATEDELIVERED
+  transformation:
+  - bronze."datedelivered"
+- name: DATEORDERED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.DATEORDERED
+  transformation:
+  - bronze."dateordered"
+- name: DATEPROMISED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.DATEPROMISED
+  transformation:
+  - bronze."datepromised"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: FREIGHTAMT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.FREIGHTAMT
+  transformation:
+  - bronze."freightamt"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10682
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISDESCRIPTION
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10683
+    expression: ISDESCRIPTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.ISDESCRIPTION
+  transformation:
+  - CASE bronze."isdescription" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISINVOICED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10684
+    expression: ISINVOICED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.ISINVOICED
+  transformation:
+  - CASE bronze."isinvoiced" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: LINENETAMT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.LINENETAMT
+  transformation:
+  - bronze."linenetamt"
+- name: M_ATTRIBUTESETINSTANCETO_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10686
+    expression: M_ATTRIBUTESETINSTANCETO_ID IN (SELECT "M_ATTRIBUTESETINSTANCE_ID" FROM ADEMPIERE__M_ATTRIBUTESETINSTANCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.M_ATTRIBUTESETINSTANCETO_ID
+  transformation:
+  - bronze."m_attributesetinstanceto_id"
+- name: M_ATTRIBUTESETINSTANCE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10687
+    expression: M_ATTRIBUTESETINSTANCE_ID IN (SELECT "M_ATTRIBUTESETINSTANCE_ID" FROM ADEMPIERE__M_ATTRIBUTESETINSTANCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.M_ATTRIBUTESETINSTANCE_ID
+  transformation:
+  - bronze."m_attributesetinstance_id"
+- name: M_LOCATORTO_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10688
+    expression: M_LOCATORTO_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10689
+    expression: M_LOCATORTO_ID IN (SELECT "M_LOCATOR_ID" FROM ADEMPIERE__M_LOCATOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.M_LOCATORTO_ID
+  transformation:
+  - bronze."m_locatorto_id"
+- name: M_LOCATOR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10690
+    expression: M_LOCATOR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10691
+    expression: M_LOCATOR_ID IN (SELECT "M_LOCATOR_ID" FROM ADEMPIERE__M_LOCATOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.M_LOCATOR_ID
+  transformation:
+  - bronze."m_locator_id"
+- name: PICKEDQTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.PICKEDQTY
+  transformation:
+  - bronze."pickedqty"
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10694
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.PROCESSED
+  transformation:
+  - CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: QTYDELIVERED
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.QTYDELIVERED
+  transformation:
+  - bronze."qtydelivered"
+- name: QTYENTERED
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10695
+    expression: QTYENTERED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.QTYENTERED
+  transformation:
+  - bronze."qtyentered"
+- name: QTYRESERVED
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.QTYRESERVED
+  transformation:
+  - bronze."qtyreserved"
+- name: SCRAPPEDQTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.SCRAPPEDQTY
+  transformation:
+  - bronze."scrappedqty"
+- name: TARGETQTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.TARGETQTY
+  transformation:
+  - bronze."targetqty"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10697
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10698
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: USER1_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10699
+    expression: USER1_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.USER1_ID
+  transformation:
+  - bronze."user1_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10667
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: USER2_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10700
+    expression: USER2_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.USER2_ID
+  transformation:
+  - bronze."user2_id"
+- name: AD_ORGTRX_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10668
+    expression: AD_ORGTRX_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.AD_ORGTRX_ID
+  transformation:
+  - bronze."ad_orgtrx_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10669
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: C_ACTIVITY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10672
+    expression: C_ACTIVITY_ID IN (SELECT "C_ACTIVITY_ID" FROM ADEMPIERE__C_ACTIVITY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.C_ACTIVITY_ID
+  transformation:
+  - bronze."c_activity_id"
+- name: C_CAMPAIGN_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10673
+    expression: C_CAMPAIGN_ID IN (SELECT "C_CAMPAIGN_ID" FROM ADEMPIERE__C_CAMPAIGN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.C_CAMPAIGN_ID
+  transformation:
+  - bronze."c_campaign_id"
+- name: M_SHIPPER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10693
+    expression: M_SHIPPER_ID IN (SELECT "M_SHIPPER_ID" FROM ADEMPIERE__M_SHIPPER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.M_SHIPPER_ID
+  transformation:
+  - bronze."m_shipper_id"
+- name: DD_ORDERLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_ORDERLINE.DD_ORDERLINE_UU
+  transformation:
+  - bronze."dd_orderline_uu"

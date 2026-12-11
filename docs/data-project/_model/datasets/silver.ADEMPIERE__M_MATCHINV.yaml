@@ -1,0 +1,366 @@
+name: iceberg.silver_ADEMPIERE.M_MATCHINV
+layer: silver
+model: ADEMPIERE__M_MATCHINV
+page: target/silver/tables/adempiere__m_matchinv.md
+doc_id: DM-TGT-PHY
+specification: TR-657
+description: ''
+primary_key:
+- M_MATCHINV_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_MATCHINV
+columns:
+- name: M_MATCHINV_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12720
+    expression: M_MATCHINV_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12721
+    expression: one row per M_MATCHINV_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.M_MATCHINV_ID
+  transformation:
+  - latest."m_matchinv_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12710
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12711
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12717
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12712
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12713
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12729
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12730
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_INOUTLINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12719
+    expression: M_INOUTLINE_ID IN (SELECT "M_INOUTLINE_ID" FROM ADEMPIERE__M_INOUTLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.M_INOUTLINE_ID
+  transformation:
+  - latest."m_inoutline_id"
+- name: C_INVOICELINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12714
+    expression: C_INVOICELINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12715
+    expression: C_INVOICELINE_ID IN (SELECT "C_INVOICELINE_ID" FROM ADEMPIERE__C_INVOICELINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.C_INVOICELINE_ID
+  transformation:
+  - latest."c_invoiceline_id"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12722
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: DATETRX
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12716
+    expression: DATETRX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.DATETRX
+  transformation:
+  - latest."datetrx"
+- name: QTY
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12726
+    expression: QTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.QTY
+  transformation:
+  - latest."qty"
+- name: PROCESSING
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12725
+    expression: PROCESSING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12724
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: POSTED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12723
+    expression: POSTED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.POSTED
+  transformation:
+  - CASE latest."posted" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DOCUMENTNO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.DOCUMENTNO
+  transformation:
+  - latest."documentno"
+- name: DATEACCT
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.DATEACCT
+  transformation:
+  - latest."dateacct"
+- name: M_ATTRIBUTESETINSTANCE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12718
+    expression: M_ATTRIBUTESETINSTANCE_ID IN (SELECT "M_ATTRIBUTESETINSTANCE_ID" FROM ADEMPIERE__M_ATTRIBUTESETINSTANCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.M_ATTRIBUTESETINSTANCE_ID
+  transformation:
+  - latest."m_attributesetinstance_id"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: PROCESSEDON
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.PROCESSEDON
+  transformation:
+  - latest."processedon"
+- name: M_MATCHINV_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.M_MATCHINV_UU
+  transformation:
+  - latest."m_matchinv_uu"
+- name: REVERSAL_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12728
+    expression: REVERSAL_ID IN (SELECT "M_MATCHINV_ID" FROM ADEMPIERE__M_MATCHINV)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.REVERSAL_ID
+  transformation:
+  - latest."reversal_id"
+- name: REF_MATCHINV_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12727
+    expression: REF_MATCHINV_ID IN (SELECT "M_MATCHINV_ID" FROM ADEMPIERE__M_MATCHINV)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_MATCHINV.REF_MATCHINV_ID
+  transformation:
+  - latest."ref_matchinv_id"

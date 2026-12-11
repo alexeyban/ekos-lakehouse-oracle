@@ -1,0 +1,66 @@
+---
+title: "TR-729 ADEMPIERE__PA_ACHIEVEMENT"
+order: 1128
+ekos_generated: true
+doc_id: PR-TR
+purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
+owner: "Data Engineer"
+status: generated
+version: 1.7a2883
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# TR-729 ADEMPIERE__PA_ACHIEVEMENT
+
+|  |  |
+|---|---|
+| ID | TR-729 |
+| Input | `bronze_idem_ADEMPIERE.PA_ACHIEVEMENT` (from [ADEMPIERE.PA_ACHIEVEMENT](../../source/tables/adempiere.pa_achievement.md)) |
+| Output | `silver_ADEMPIERE.PA_ACHIEVEMENT` — [model page](../../target/silver/tables/adempiere__pa_achievement.md) |
+| Type | deduplication, filter, standardization |
+| Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
+| Owner | _not stated (`owners` in lakehouse-docs.toml)_ |
+| Specification | complete |
+
+## Logic
+
+1. (bronze) Read `bronze_idem_ADEMPIERE.PA_ACHIEVEMENT`.
+2. (bronze) Keep every input column.
+3. (latest) Read `bronze`.
+4. (latest) Number the rows of each `PA_ACHIEVEMENT_ID` by `_ekos_loaded_at`, newest first.
+5. (latest) Keep every input column.
+6. (result) Read `latest`.
+7. (result) Keep the latest row per `PA_ACHIEVEMENT_ID` by `_ekos_loaded_at`.
+8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
+9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+10. (result) `ISACHIEVED` = computed as `CASE "ISACHIEVED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+11. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+12. (result) Pass through `PA_ACHIEVEMENT_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `NOTE`, `SEQNO`, `PA_MEASURE_ID` and 3 more.
+
+## Business rules and constraints
+
+| ID | Rule | Checked by |
+|---|---|---|
+| CON-1579 | `silver_ADEMPIERE.PA_ACHIEVEMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACHIEVED`, `ISACTIVE`, `MANUALACTUAL`, `NAME`, `PA_ACHIEVEMENT_ID`, `PA_MEASURE_ID`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2422 | `silver_ADEMPIERE.PA_ACHIEVEMENT` has one row per `PA_ACHIEVEMENT_ID`. | unique: not run |
+| CON-5469 | `ADEMPIERE__PA_ACHIEVEMENT`.`PA_MEASURE_ID` references ADEMPIERE__PA_MEASURE."PA_MEASURE_ID". | relationships → ADEMPIERE__PA_MEASURE."PA_MEASURE_ID": not run |
+
+## Error handling
+
+- Rows dropped, not kept anywhere: older versions of each PA_ACHIEVEMENT_ID; rows deleted in the source (tombstones).
+- 15 test(s) stop the build when they fail: `dbt build` skips the models downstream and the table's health becomes `failing`.
+
+## Outputs
+
+- `silver_ADEMPIERE.PA_ACHIEVEMENT` — [model page](../../target/silver/tables/adempiere__pa_achievement.md)
+- run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
+- no rejected-records table
+
+## Why
+
+<!-- ekos:manual id="tr-adempiere__pa_achievement-why" -->
+_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- /ekos:manual -->

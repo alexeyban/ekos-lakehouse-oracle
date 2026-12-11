@@ -1,0 +1,303 @@
+name: iceberg.bronze_idem_ADEMPIERE.C_LOCATION
+layer: bronze
+page: source/tables/adempiere.c_location.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- C_LOCATION_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-449
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.C_LOCATION
+columns:
+- name: C_LOCATION_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.C_LOCATION_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.AD_ORG_ID
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.CREATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.UPDATEDBY
+- name: ADDRESS1
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.ADDRESS1
+- name: ADDRESS2
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.ADDRESS2
+- name: CITY
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.CITY
+- name: POSTAL
+  type: varchar
+  source_type: VARCHAR2(10 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.POSTAL
+- name: POSTAL_ADD
+  type: varchar
+  source_type: VARCHAR2(10 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.POSTAL_ADD
+- name: C_COUNTRY_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.C_COUNTRY_ID
+- name: C_REGION_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.C_REGION_ID
+- name: C_CITY_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.C_CITY_ID
+- name: REGIONNAME
+  type: varchar
+  source_type: VARCHAR2(40 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.REGIONNAME
+- name: ADDRESS3
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.ADDRESS3
+- name: ADDRESS4
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.ADDRESS4
+- name: C_LOCATION_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.C_LOCATION_UU
+- name: VALIDATEADDRESS
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.VALIDATEADDRESS
+- name: RESULT
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.RESULT
+- name: ISVALID
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.ISVALID
+- name: C_ADDRESSVALIDATION_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.C_ADDRESSVALIDATION_ID
+- name: ADDRESS5
+  type: varchar
+  source_type: VARCHAR2(60 CHAR)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.ADDRESS5
+- name: COMMENTS
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.C_LOCATION.COMMENTS

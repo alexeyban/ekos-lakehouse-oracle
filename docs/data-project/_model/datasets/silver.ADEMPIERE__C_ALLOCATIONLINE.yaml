@@ -1,0 +1,366 @@
+name: iceberg.silver_ADEMPIERE.C_ALLOCATIONLINE
+layer: silver
+model: ADEMPIERE__C_ALLOCATIONLINE
+page: target/silver/tables/adempiere__c_allocationline.md
+doc_id: DM-TGT-PHY
+specification: TR-359
+description: The total of Amount+DiscountAmt+WriteOffAmt is the receivables/payables
+primary_key:
+- C_ALLOCATIONLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE
+columns:
+- name: C_ALLOCATIONLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7037
+    expression: C_ALLOCATIONLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7038
+    expression: one row per C_ALLOCATIONLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_ALLOCATIONLINE_ID
+  transformation:
+  - latest."c_allocationline_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7030
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7031
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7047
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7033
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7034
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7048
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7049
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ALLOCATIONNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.ALLOCATIONNO
+  transformation:
+  - latest."allocationno"
+- name: DATETRX
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.DATETRX
+  transformation:
+  - latest."datetrx"
+- name: ISMANUAL
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: If not manual the open item balance of the business partner is updated
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.ISMANUAL
+  transformation:
+  - CASE latest."ismanual" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_INVOICE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7043
+    expression: C_INVOICE_ID IN (SELECT "C_INVOICE_ID" FROM ADEMPIERE__C_INVOICE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_INVOICE_ID
+  transformation:
+  - latest."c_invoice_id"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7040
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: C_ORDER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7044
+    expression: C_ORDER_ID IN (SELECT "C_ORDER_ID" FROM ADEMPIERE__C_ORDER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_ORDER_ID
+  transformation:
+  - latest."c_order_id"
+- name: C_PAYMENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7045
+    expression: C_PAYMENT_ID IN (SELECT "C_PAYMENT_ID" FROM ADEMPIERE__C_PAYMENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_PAYMENT_ID
+  transformation:
+  - latest."c_payment_id"
+- name: C_CASHLINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7041
+    expression: C_CASHLINE_ID IN (SELECT "C_CASHLINE_ID" FROM ADEMPIERE__C_CASHLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_CASHLINE_ID
+  transformation:
+  - latest."c_cashline_id"
+- name: AMOUNT
+  type: decimal(38,2)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: PaymentAmount
+  value_domain: []
+  rules:
+  - id: DQ-7032
+    expression: AMOUNT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.AMOUNT
+  transformation:
+  - latest."amount"
+- name: DISCOUNTAMT
+  type: decimal(38,1)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7046
+    expression: DISCOUNTAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.DISCOUNTAMT
+  transformation:
+  - latest."discountamt"
+- name: WRITEOFFAMT
+  type: decimal(38,1)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7050
+    expression: WRITEOFFAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.WRITEOFFAMT
+  transformation:
+  - latest."writeoffamt"
+- name: OVERUNDERAMT
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.OVERUNDERAMT
+  transformation:
+  - latest."overunderamt"
+- name: C_ALLOCATIONHDR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7035
+    expression: C_ALLOCATIONHDR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7036
+    expression: C_ALLOCATIONHDR_ID IN (SELECT "C_ALLOCATIONHDR_ID" FROM ADEMPIERE__C_ALLOCATIONHDR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_ALLOCATIONHDR_ID
+  transformation:
+  - latest."c_allocationhdr_id"
+- name: C_ALLOCATIONLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_ALLOCATIONLINE_UU
+  transformation:
+  - latest."c_allocationline_uu"
+- name: C_CHARGE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7042
+    expression: C_CHARGE_ID IN (SELECT "C_CHARGE_ID" FROM ADEMPIERE__C_CHARGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_CHARGE_ID
+  transformation:
+  - latest."c_charge_id"
+- name: C_BANKTRANSFER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7039
+    expression: C_BANKTRANSFER_ID IN (SELECT "C_BANKTRANSFER_ID" FROM ADEMPIERE__C_BANKTRANSFER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ALLOCATIONLINE.C_BANKTRANSFER_ID
+  transformation:
+  - latest."c_banktransfer_id"

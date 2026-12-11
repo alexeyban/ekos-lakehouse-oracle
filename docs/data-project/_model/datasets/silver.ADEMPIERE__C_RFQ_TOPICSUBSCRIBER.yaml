@@ -1,0 +1,243 @@
+name: iceberg.silver_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER
+layer: silver
+model: ADEMPIERE__C_RFQ_TOPICSUBSCRIBER
+page: target/silver/tables/adempiere__c_rfq_topicsubscriber.md
+doc_id: DM-TGT-PHY
+specification: TR-505
+description: ''
+primary_key:
+- C_RFQ_TOPICSUBSCRIBER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER
+columns:
+- name: C_RFQ_TOPICSUBSCRIBER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10020
+    expression: C_RFQ_TOPICSUBSCRIBER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10021
+    expression: one row per C_RFQ_TOPICSUBSCRIBER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.C_RFQ_TOPICSUBSCRIBER_ID
+  transformation:
+  - latest."c_rfq_topicsubscriber_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10011
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10012
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10024
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10014
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10015
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10025
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10026
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_RFQ_TOPIC_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10022
+    expression: C_RFQ_TOPIC_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10023
+    expression: C_RFQ_TOPIC_ID IN (SELECT "C_RFQ_TOPIC_ID" FROM ADEMPIERE__C_RFQ_TOPIC)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.C_RFQ_TOPIC_ID
+  transformation:
+  - latest."c_rfq_topic_id"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10016
+    expression: C_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10017
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: C_BPARTNER_LOCATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10018
+    expression: C_BPARTNER_LOCATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10019
+    expression: C_BPARTNER_LOCATION_ID IN (SELECT "C_BPARTNER_LOCATION_ID" FROM ADEMPIERE__C_BPARTNER_LOCATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.C_BPARTNER_LOCATION_ID
+  transformation:
+  - latest."c_bpartner_location_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10013
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: SUBSCRIBEDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.SUBSCRIBEDATE
+  transformation:
+  - latest."subscribedate"
+- name: OPTOUTDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.OPTOUTDATE
+  transformation:
+  - latest."optoutdate"
+- name: C_RFQ_TOPICSUBSCRIBER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_RFQ_TOPICSUBSCRIBER.C_RFQ_TOPICSUBSCRIBER_UU
+  transformation:
+  - latest."c_rfq_topicsubscriber_uu"

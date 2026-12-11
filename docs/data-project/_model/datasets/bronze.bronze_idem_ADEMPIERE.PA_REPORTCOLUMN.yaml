@@ -1,0 +1,666 @@
+name: iceberg.bronze_idem_ADEMPIERE.PA_REPORTCOLUMN
+layer: bronze
+page: source/tables/adempiere.pa_reportcolumn.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- PA_REPORTCOLUMN_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-748
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.PA_REPORTCOLUMN
+columns:
+- name: PA_REPORTCOLUMN_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.PA_REPORTCOLUMN_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.AD_ORG_ID
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.CREATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.UPDATEDBY
+- name: PA_REPORTCOLUMNSET_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.PA_REPORTCOLUMNSET_ID
+- name: NAME
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.NAME
+- name: SEQNO
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.SEQNO
+- name: DESCRIPTION
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.DESCRIPTION
+- name: ISPRINTED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISPRINTED
+- name: POSTINGTYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.POSTINGTYPE
+- name: GL_BUDGET_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.GL_BUDGET_ID
+- name: COLUMNTYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: (R)elativePeriod - (C)alculation - (S)egmentElementType
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.COLUMNTYPE
+- name: RELATIVEPERIOD
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.RELATIVEPERIOD
+- name: CURRENCYTYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: (S)ource or (A)ccounted
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.CURRENCYTYPE
+- name: CALCULATIONTYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: '(A)dd - (S)ubtract - (P)ercentage '
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.CALCULATIONTYPE
+- name: AMOUNTTYPE
+  type: varchar
+  source_type: CHAR(2)
+  nullable: true
+  classification: Internal
+  definition: (D)r only - (C)r only - (B)alance
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.AMOUNTTYPE
+- name: C_CURRENCY_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.C_CURRENCY_ID
+- name: ISADHOCCONVERSION
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISADHOCCONVERSION
+- name: OPER_1_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.OPER_1_ID
+- name: OPER_2_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.OPER_2_ID
+- name: ELEMENTTYPE
+  type: varchar
+  source_type: CHAR(2)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ELEMENTTYPE
+- name: ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ORG_ID
+- name: C_ELEMENTVALUE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.C_ELEMENTVALUE_ID
+- name: C_PROJECT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.C_PROJECT_ID
+- name: C_BPARTNER_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.C_BPARTNER_ID
+- name: M_PRODUCT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.M_PRODUCT_ID
+- name: C_CAMPAIGN_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.C_CAMPAIGN_ID
+- name: C_LOCATION_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.C_LOCATION_ID
+- name: C_SALESREGION_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.C_SALESREGION_ID
+- name: C_ACTIVITY_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.C_ACTIVITY_ID
+- name: USERELEMENT1_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.USERELEMENT1_ID
+- name: USERELEMENT2_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.USERELEMENT2_ID
+- name: ISINCLUDENULLSORG
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSORG
+- name: ISINCLUDENULLSELEMENTVALUE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSELEMENTVALUE
+- name: ISINCLUDENULLSBPARTNER
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSBPARTNER
+- name: ISINCLUDENULLSPRODUCT
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSPRODUCT
+- name: ISINCLUDENULLSLOCATION
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSLOCATION
+- name: ISINCLUDENULLSPROJECT
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSPROJECT
+- name: ISINCLUDENULLSSALESREGION
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSSALESREGION
+- name: ISINCLUDENULLSACTIVITY
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSACTIVITY
+- name: ISINCLUDENULLSCAMPAIGN
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSCAMPAIGN
+- name: ISINCLUDENULLSUSERELEMENT1
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSUSERELEMENT1
+- name: ISINCLUDENULLSUSERELEMENT2
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSUSERELEMENT2
+- name: FACTOR
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.FACTOR
+- name: FORMATPATTERN
+  type: varchar
+  source_type: VARCHAR2(22 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.FORMATPATTERN
+- name: ISINCLUDENULLSORGTRX
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISINCLUDENULLSORGTRX
+- name: AD_ORGTRX_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.AD_ORGTRX_ID
+- name: PAPERIODTYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.PAPERIODTYPE
+- name: PAAMOUNTTYPE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.PAAMOUNTTYPE
+- name: PA_REPORTCOLUMN_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.PA_REPORTCOLUMN_UU
+- name: OPER_2_LINENAME
+  type: varchar
+  source_type: VARCHAR2(512 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.OPER_2_LINENAME
+- name: ISALLOWOPPOSITESIGN
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ISALLOWOPPOSITESIGN
+- name: RELATIVEPERIODTO
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.RELATIVEPERIODTO
+- name: ROUNDFACTOR
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.ROUNDFACTOR
+- name: MULTIPLIER
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.PA_REPORTCOLUMN.MULTIPLIER

@@ -1,0 +1,505 @@
+name: iceberg.silver_ADEMPIERE.PA_REPORTLINE
+layer: silver
+model: ADEMPIERE__PA_REPORTLINE
+page: target/silver/tables/adempiere__pa_reportline.md
+doc_id: DM-TGT-PHY
+specification: TR-752
+description: ''
+primary_key:
+- PA_REPORTLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE
+columns:
+- name: PA_REPORTLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14568
+    expression: PA_REPORTLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14569
+    expression: one row per PA_REPORTLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.PA_REPORTLINE_ID
+  transformation:
+  - latest."pa_reportline_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14547
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14548
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14553
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14550
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14551
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14573
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14574
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: PA_REPORTLINESET_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14566
+    expression: PA_REPORTLINESET_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14567
+    expression: PA_REPORTLINESET_ID IN (SELECT "PA_REPORTLINESET_ID" FROM ADEMPIERE__PA_REPORTLINESET)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.PA_REPORTLINESET_ID
+  transformation:
+  - latest."pa_reportlineset_id"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14559
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.NAME
+  transformation:
+  - latest."name"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14571
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.SEQNO
+  transformation:
+  - latest."seqno"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISPRINTED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14555
+    expression: ISPRINTED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.ISPRINTED
+  transformation:
+  - CASE latest."isprinted" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PARENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14565
+    expression: PARENT_ID IN (SELECT "PA_REPORTLINE_ID" FROM ADEMPIERE__PA_REPORTLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.PARENT_ID
+  transformation:
+  - latest."parent_id"
+- name: ISSUMMARY
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14556
+    expression: ISSUMMARY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.ISSUMMARY
+  transformation:
+  - latest."issummary"
+- name: LINETYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: (C)alculation (S)egmentValue
+  value_domain:
+  - B
+  - C
+  - S
+  rules:
+  - id: DQ-14557
+    expression: LINETYPE IN ('B', 'C', 'S')
+    dimension: Validity
+  - id: DQ-14558
+    expression: LINETYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.LINETYPE
+  transformation:
+  - latest."linetype"
+- name: CALCULATIONTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - P
+  - R
+  - S
+  rules:
+  - id: DQ-14549
+    expression: CALCULATIONTYPE IN ('A', 'P', 'R', 'S')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.CALCULATIONTYPE
+  transformation:
+  - latest."calculationtype"
+- name: OPER_1_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14560
+    expression: OPER_1_ID IN (SELECT "PA_REPORTLINE_ID" FROM ADEMPIERE__PA_REPORTLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.OPER_1_ID
+  transformation:
+  - latest."oper_1_id"
+- name: OPER_2_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14561
+    expression: OPER_2_ID IN (SELECT "PA_REPORTLINE_ID" FROM ADEMPIERE__PA_REPORTLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.OPER_2_ID
+  transformation:
+  - latest."oper_2_id"
+- name: POSTINGTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - E
+  - R
+  - S
+  rules:
+  - id: DQ-14570
+    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.POSTINGTYPE
+  transformation:
+  - latest."postingtype"
+- name: GL_BUDGET_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14552
+    expression: GL_BUDGET_ID IN (SELECT "GL_BUDGET_ID" FROM ADEMPIERE__GL_BUDGET)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.GL_BUDGET_ID
+  transformation:
+  - latest."gl_budget_id"
+- name: AMOUNTTYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.AMOUNTTYPE
+  transformation:
+  - latest."amounttype"
+- name: PAAMOUNTTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - B
+  - C
+  - D
+  - Q
+  - R
+  - S
+  rules:
+  - id: DQ-14563
+    expression: PAAMOUNTTYPE IN ('B', 'C', 'D', 'Q', 'R', 'S')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.PAAMOUNTTYPE
+  transformation:
+  - latest."paamounttype"
+- name: PAPERIODTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - P
+  - T
+  - Y
+  rules:
+  - id: DQ-14564
+    expression: PAPERIODTYPE IN ('N', 'P', 'T', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.PAPERIODTYPE
+  transformation:
+  - latest."paperiodtype"
+- name: PA_REPORTLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.PA_REPORTLINE_UU
+  transformation:
+  - latest."pa_reportline_uu"
+- name: ISINVERSEDEBITCREDITONLY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14554
+    expression: ISINVERSEDEBITCREDITONLY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.ISINVERSEDEBITCREDITONLY
+  transformation:
+  - CASE latest."isinversedebitcreditonly" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSHOWOPPOSITESIGN
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.ISSHOWOPPOSITESIGN
+  transformation:
+  - CASE latest."isshowoppositesign" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: OVERLINESTROKETYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - DDS
+  - DDT
+  - DS
+  - DSD
+  - DT
+  - SD
+  rules:
+  - id: DQ-14562
+    expression: OVERLINESTROKETYPE IN ('DDS', 'DDT', 'DS', 'DSD', 'DT', 'SD')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.OVERLINESTROKETYPE
+  transformation:
+  - latest."overlinestroketype"
+- name: UNDERLINESTROKETYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - DDS
+  - DDT
+  - DS
+  - DSD
+  - DT
+  - SD
+  rules:
+  - id: DQ-14572
+    expression: UNDERLINESTROKETYPE IN ('DDS', 'DDT', 'DS', 'DSD', 'DT', 'SD')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.UNDERLINESTROKETYPE
+  transformation:
+  - latest."underlinestroketype"
+- name: ROUNDFACTOR
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.ROUNDFACTOR
+  transformation:
+  - latest."roundfactor"
+- name: MULTIPLIER
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.MULTIPLIER
+  transformation:
+  - latest."multiplier"

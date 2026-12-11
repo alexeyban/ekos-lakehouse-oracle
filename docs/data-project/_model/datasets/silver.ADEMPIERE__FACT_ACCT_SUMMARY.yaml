@@ -1,0 +1,524 @@
+name: iceberg.silver_ADEMPIERE.FACT_ACCT_SUMMARY
+layer: silver
+model: ADEMPIERE__FACT_ACCT_SUMMARY
+page: target/silver/tables/adempiere__fact_acct_summary.md
+doc_id: DM-TGT-PHY
+specification: TR-552
+description: ''
+primary_key: []
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10820
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORGTRX_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10821
+    expression: AD_ORGTRX_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.AD_ORGTRX_ID
+  transformation:
+  - bronze."ad_orgtrx_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10822
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10818
+    expression: ACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10819
+    expression: ACCOUNT_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.ACCOUNT_ID
+  transformation:
+  - bronze."account_id"
+- name: AMTACCTCR
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10823
+    expression: AMTACCTCR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.AMTACCTCR
+  transformation:
+  - bronze."amtacctcr"
+- name: AMTACCTDR
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10824
+    expression: AMTACCTDR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.AMTACCTDR
+  transformation:
+  - bronze."amtacctdr"
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10827
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10828
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_ACCTSCHEMA_ID
+  transformation:
+  - bronze."c_acctschema_id"
+- name: C_ACTIVITY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10829
+    expression: C_ACTIVITY_ID IN (SELECT "C_ACTIVITY_ID" FROM ADEMPIERE__C_ACTIVITY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_ACTIVITY_ID
+  transformation:
+  - bronze."c_activity_id"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10830
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_BPARTNER_ID
+  transformation:
+  - bronze."c_bpartner_id"
+- name: C_CAMPAIGN_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10831
+    expression: C_CAMPAIGN_ID IN (SELECT "C_CAMPAIGN_ID" FROM ADEMPIERE__C_CAMPAIGN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_CAMPAIGN_ID
+  transformation:
+  - bronze."c_campaign_id"
+- name: C_LOCFROM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10832
+    expression: C_LOCFROM_ID IN (SELECT "C_LOCATION_ID" FROM ADEMPIERE__C_LOCATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_LOCFROM_ID
+  transformation:
+  - bronze."c_locfrom_id"
+- name: C_LOCTO_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10833
+    expression: C_LOCTO_ID IN (SELECT "C_LOCATION_ID" FROM ADEMPIERE__C_LOCATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_LOCTO_ID
+  transformation:
+  - bronze."c_locto_id"
+- name: C_PERIOD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10834
+    expression: C_PERIOD_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10835
+    expression: C_PERIOD_ID IN (SELECT "C_PERIOD_ID" FROM ADEMPIERE__C_PERIOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_PERIOD_ID
+  transformation:
+  - bronze."c_period_id"
+- name: C_PROJECTPHASE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10836
+    expression: C_PROJECTPHASE_ID IN (SELECT "C_PROJECTPHASE_ID" FROM ADEMPIERE__C_PROJECTPHASE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_PROJECTPHASE_ID
+  transformation:
+  - bronze."c_projectphase_id"
+- name: C_PROJECTTASK_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10837
+    expression: C_PROJECTTASK_ID IN (SELECT "C_PROJECTTASK_ID" FROM ADEMPIERE__C_PROJECTTASK)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_PROJECTTASK_ID
+  transformation:
+  - bronze."c_projecttask_id"
+- name: C_PROJECT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10838
+    expression: C_PROJECT_ID IN (SELECT "C_PROJECT_ID" FROM ADEMPIERE__C_PROJECT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_PROJECT_ID
+  transformation:
+  - bronze."c_project_id"
+- name: C_SALESREGION_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10839
+    expression: C_SALESREGION_ID IN (SELECT "C_SALESREGION_ID" FROM ADEMPIERE__C_SALESREGION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_SALESREGION_ID
+  transformation:
+  - bronze."c_salesregion_id"
+- name: C_SUBACCT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10840
+    expression: C_SUBACCT_ID IN (SELECT "C_SUBACCT_ID" FROM ADEMPIERE__C_SUBACCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.C_SUBACCT_ID
+  transformation:
+  - bronze."c_subacct_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10825
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10826
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: GL_BUDGET_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10841
+    expression: GL_BUDGET_ID IN (SELECT "GL_BUDGET_ID" FROM ADEMPIERE__GL_BUDGET)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.GL_BUDGET_ID
+  transformation:
+  - bronze."gl_budget_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10842
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10843
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.M_PRODUCT_ID
+  transformation:
+  - bronze."m_product_id"
+- name: PA_REPORTCUBE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10844
+    expression: PA_REPORTCUBE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10845
+    expression: PA_REPORTCUBE_ID IN (SELECT "PA_REPORTCUBE_ID" FROM ADEMPIERE__PA_REPORTCUBE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.PA_REPORTCUBE_ID
+  transformation:
+  - bronze."pa_reportcube_id"
+- name: POSTINGTYPE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10846
+    expression: POSTINGTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.POSTINGTYPE
+  transformation:
+  - CASE bronze."postingtype" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: QTY
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10847
+    expression: QTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.QTY
+  transformation:
+  - bronze."qty"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10848
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10849
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: USER1_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10850
+    expression: USER1_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.USER1_ID
+  transformation:
+  - bronze."user1_id"
+- name: USER2_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10851
+    expression: USER2_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.USER2_ID
+  transformation:
+  - bronze."user2_id"
+- name: USERELEMENT1_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.USERELEMENT1_ID
+  transformation:
+  - bronze."userelement1_id"
+- name: USERELEMENT2_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.USERELEMENT2_ID
+  transformation:
+  - bronze."userelement2_id"
+- name: DATEACCT
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.DATEACCT
+  transformation:
+  - bronze."dateacct"
+- name: FACT_ACCT_SUMMARY_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_ACCT_SUMMARY.FACT_ACCT_SUMMARY_UU
+  transformation:
+  - bronze."fact_acct_summary_uu"

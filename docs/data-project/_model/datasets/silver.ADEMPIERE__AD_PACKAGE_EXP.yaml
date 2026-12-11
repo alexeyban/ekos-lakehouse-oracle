@@ -1,0 +1,351 @@
+name: iceberg.silver_ADEMPIERE.AD_PACKAGE_EXP
+layer: silver
+model: ADEMPIERE__AD_PACKAGE_EXP
+page: target/silver/tables/adempiere__ad_package_exp.md
+doc_id: DM-TGT-PHY
+specification: TR-087
+description: ''
+primary_key:
+- AD_PACKAGE_EXP_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP
+columns:
+- name: AD_PACKAGE_EXP_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2261
+    expression: AD_PACKAGE_EXP_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2262
+    expression: one row per AD_PACKAGE_EXP_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.AD_PACKAGE_EXP_ID
+  transformation:
+  - latest."ad_package_exp_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2259
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2260
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2266
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2264
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2265
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2272
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2273
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_PACKAGE_TYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - L
+  - R
+  - X
+  rules:
+  - id: DQ-2263
+    expression: AD_PACKAGE_TYPE IN ('L', 'R', 'X')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.AD_PACKAGE_TYPE
+  transformation:
+  - latest."ad_package_type"
+- name: EMAIL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.EMAIL
+  transformation:
+  - latest."email"
+- name: INSTRUCTIONS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.INSTRUCTIONS
+  transformation:
+  - latest."instructions"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2268
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.NAME
+  transformation:
+  - latest."name"
+- name: PROCESSED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: RELEASENO
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - Release 2.5.2a
+  - Release 2.5.2b
+  - Release 2.5.2c
+  - Release 2.5.2d
+  - Release 2.5.2e
+  - Release 2.5.3a
+  - Release 2.5.3b
+  - Release 3.1.0
+  - Release 3.2.0
+  - Release 3.3.0
+  - all
+  rules:
+  - id: DQ-2271
+    expression: RELEASENO IN ('Release 2.5.2a', 'Release 2.5.2b', 'Release 2.5.2c', 'Release 2.5.2d', 'Release 2.5.2e', 'Release
+      2.5.3a', 'Release 2.5.3b', 'Release 3.1.0', 'Release 3.2.0', 'Release 3.3.0', 'all')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.RELEASENO
+  transformation:
+  - latest."releaseno"
+- name: VERSION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.VERSION
+  transformation:
+  - latest."version"
+- name: USERNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.USERNAME
+  transformation:
+  - latest."username"
+- name: PROCESSING
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2270
+    expression: PROCESSING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PK_VERSION
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2269
+    expression: PK_VERSION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.PK_VERSION
+  transformation:
+  - latest."pk_version"
+- name: FILE_DIRECTORY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.FILE_DIRECTORY
+  transformation:
+  - latest."file_directory"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: AD_PACKAGE_EXP_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.AD_PACKAGE_EXP_UU
+  transformation:
+  - latest."ad_package_exp_uu"
+- name: DATEFROM
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.DATEFROM
+  transformation:
+  - latest."datefrom"
+- name: ISEXPORTDICTIONARYENTITY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2267
+    expression: ISEXPORTDICTIONARYENTITY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.ISEXPORTDICTIONARYENTITY
+  transformation:
+  - CASE latest."isexportdictionaryentity" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

@@ -1,0 +1,273 @@
+name: iceberg.silver_ADEMPIERE.C_PAYMENTALLOCATE
+layer: silver
+model: ADEMPIERE__C_PAYMENTALLOCATE
+page: target/silver/tables/adempiere__c_paymentallocate.md
+doc_id: DM-TGT-PHY
+specification: TR-462
+description: ''
+primary_key:
+- C_PAYMENTALLOCATE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE
+columns:
+- name: C_PAYMENTALLOCATE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9179
+    expression: C_PAYMENTALLOCATE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9180
+    expression: one row per C_PAYMENTALLOCATE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.C_PAYMENTALLOCATE_ID
+  transformation:
+  - latest."c_paymentallocate_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9171
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9172
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9184
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9174
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9175
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9186
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9187
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_PAYMENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9181
+    expression: C_PAYMENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9182
+    expression: C_PAYMENT_ID IN (SELECT "C_PAYMENT_ID" FROM ADEMPIERE__C_PAYMENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.C_PAYMENT_ID
+  transformation:
+  - latest."c_payment_id"
+- name: C_INVOICE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9177
+    expression: C_INVOICE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9178
+    expression: C_INVOICE_ID IN (SELECT "C_INVOICE_ID" FROM ADEMPIERE__C_INVOICE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.C_INVOICE_ID
+  transformation:
+  - latest."c_invoice_id"
+- name: AMOUNT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9173
+    expression: AMOUNT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.AMOUNT
+  transformation:
+  - latest."amount"
+- name: DISCOUNTAMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9183
+    expression: DISCOUNTAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.DISCOUNTAMT
+  transformation:
+  - latest."discountamt"
+- name: WRITEOFFAMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9188
+    expression: WRITEOFFAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.WRITEOFFAMT
+  transformation:
+  - latest."writeoffamt"
+- name: OVERUNDERAMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9185
+    expression: OVERUNDERAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.OVERUNDERAMT
+  transformation:
+  - latest."overunderamt"
+- name: INVOICEAMT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.INVOICEAMT
+  transformation:
+  - latest."invoiceamt"
+- name: C_ALLOCATIONLINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9176
+    expression: C_ALLOCATIONLINE_ID IN (SELECT "C_ALLOCATIONLINE_ID" FROM ADEMPIERE__C_ALLOCATIONLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.C_ALLOCATIONLINE_ID
+  transformation:
+  - latest."c_allocationline_id"
+- name: C_PAYMENTALLOCATE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE.C_PAYMENTALLOCATE_UU
+  transformation:
+  - latest."c_paymentallocate_uu"

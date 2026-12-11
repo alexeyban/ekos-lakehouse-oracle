@@ -1,0 +1,833 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "2f8c02c1-abfa-59cd-bbaa-992c620e2979"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "bronze.ADEMPIERE.GL_DISTRIBUTIONLINE",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "TRINO",
+    "jobType": "QUERY"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.GL_DISTRIBUTIONLINE",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "GL_DISTRIBUTIONLINE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "varchar"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "GL_DISTRIBUTION_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "LINE",
+       "type": "bigint"
+      },
+      {
+       "name": "PERCENT",
+       "type": "decimal(38,0)"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "OVERWRITEORG",
+       "type": "varchar"
+      },
+      {
+       "name": "ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITEACCT",
+       "type": "varchar"
+      },
+      {
+       "name": "ACCOUNT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITEPRODUCT",
+       "type": "varchar"
+      },
+      {
+       "name": "M_PRODUCT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITEBPARTNER",
+       "type": "varchar"
+      },
+      {
+       "name": "C_BPARTNER_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITEPROJECT",
+       "type": "varchar"
+      },
+      {
+       "name": "C_PROJECT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITECAMPAIGN",
+       "type": "varchar"
+      },
+      {
+       "name": "C_CAMPAIGN_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITEACTIVITY",
+       "type": "varchar"
+      },
+      {
+       "name": "C_ACTIVITY_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITESALESREGION",
+       "type": "varchar"
+      },
+      {
+       "name": "C_SALESREGION_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITEORGTRX",
+       "type": "varchar"
+      },
+      {
+       "name": "AD_ORGTRX_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITELOCTO",
+       "type": "varchar"
+      },
+      {
+       "name": "C_LOCTO_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITELOCFROM",
+       "type": "varchar"
+      },
+      {
+       "name": "C_LOCFROM_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITEUSER1",
+       "type": "varchar"
+      },
+      {
+       "name": "USER1_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "OVERWRITEUSER2",
+       "type": "varchar"
+      },
+      {
+       "name": "USER2_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "GL_DISTRIBUTIONLINE_UU",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "ACCOUNT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "ACCOUNT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ACCOUNT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_CLIENT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORGTRX_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "AD_ORGTRX_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_ORGTRX_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_ORG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_ACTIVITY_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "C_ACTIVITY_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_ACTIVITY_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_BPARTNER_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "C_BPARTNER_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_BPARTNER_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_CAMPAIGN_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "C_CAMPAIGN_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_CAMPAIGN_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_LOCFROM_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "C_LOCFROM_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_LOCFROM_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_LOCTO_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "C_LOCTO_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_LOCTO_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_PROJECT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "C_PROJECT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_PROJECT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_SALESREGION_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "C_SALESREGION_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_SALESREGION_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "GL_DISTRIBUTIONLINE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "GL_DISTRIBUTIONLINE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"GL_DISTRIBUTIONLINE_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "GL_DISTRIBUTIONLINE_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "GL_DISTRIBUTIONLINE_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "GL_DISTRIBUTION_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "GL_DISTRIBUTION_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"GL_DISTRIBUTION_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISACTIVE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "LINE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "LINE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"LINE\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "M_PRODUCT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "M_PRODUCT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"M_PRODUCT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ORG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITEACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITEACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITEACCT\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITEACTIVITY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITEACTIVITY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITEACTIVITY\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITEBPARTNER": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITEBPARTNER",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITEBPARTNER\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITECAMPAIGN": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITECAMPAIGN",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITECAMPAIGN\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITELOCFROM": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITELOCFROM",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITELOCFROM\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITELOCTO": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITELOCTO",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITELOCTO\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITEORG": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITEORG",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITEORG\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITEORGTRX": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITEORGTRX",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITEORGTRX\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITEPRODUCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITEPRODUCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITEPRODUCT\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITEPROJECT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITEPROJECT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITEPROJECT\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITESALESREGION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITESALESREGION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITESALESREGION\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITEUSER1": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITEUSER1",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITEUSER1\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "OVERWRITEUSER2": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "OVERWRITEUSER2",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"OVERWRITEUSER2\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "PERCENT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "PERCENT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"PERCENT\" AS decimal(38,0))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "USER1_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "USER1_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"USER1_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "USER2_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.GL_DISTRIBUTIONLINE",
+         "field": "USER2_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"USER2_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

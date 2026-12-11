@@ -1,0 +1,351 @@
+name: iceberg.silver_ADEMPIERE.HR_PERIOD
+layer: silver
+model: ADEMPIERE__HR_PERIOD
+page: target/silver/tables/adempiere__hr_period.md
+doc_id: DM-TGT-PHY
+specification: TR-583
+description: ''
+primary_key:
+- HR_PERIOD_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.HR_PERIOD
+columns:
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11451
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.NAME
+  transformation:
+  - latest."name"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11437
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: C_PERIOD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11440
+    expression: C_PERIOD_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11441
+    expression: C_PERIOD_ID IN (SELECT "C_PERIOD_ID" FROM ADEMPIERE__C_PERIOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.C_PERIOD_ID
+  transformation:
+  - latest."c_period_id"
+- name: C_YEAR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11442
+    expression: C_YEAR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11443
+    expression: C_YEAR_ID IN (SELECT "C_YEAR_ID" FROM ADEMPIERE__C_YEAR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.C_YEAR_ID
+  transformation:
+  - latest."c_year_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11438
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11439
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DATEACCT
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11444
+    expression: DATEACCT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.DATEACCT
+  transformation:
+  - latest."dateacct"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ENDDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.ENDDATE
+  transformation:
+  - latest."enddate"
+- name: HR_PAYROLL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11445
+    expression: HR_PAYROLL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11446
+    expression: HR_PAYROLL_ID IN (SELECT "HR_PAYROLL_ID" FROM ADEMPIERE__HR_PAYROLL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.HR_PAYROLL_ID
+  transformation:
+  - latest."hr_payroll_id"
+- name: HR_PERIOD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11447
+    expression: HR_PERIOD_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11448
+    expression: one row per HR_PERIOD_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.HR_PERIOD_ID
+  transformation:
+  - latest."hr_period_id"
+- name: HR_YEAR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11449
+    expression: HR_YEAR_ID IN (SELECT "HR_YEAR_ID" FROM ADEMPIERE__HR_YEAR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.HR_YEAR_ID
+  transformation:
+  - latest."hr_year_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11450
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PERIODACTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.PERIODACTION
+  transformation:
+  - latest."periodaction"
+- name: PERIODNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11452
+    expression: PERIODNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.PERIODNO
+  transformation:
+  - latest."periodno"
+- name: PERIODSTATUS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.PERIODSTATUS
+  transformation:
+  - latest."periodstatus"
+- name: PROCESSED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: STARTDATE
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11453
+    expression: STARTDATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.STARTDATE
+  transformation:
+  - latest."startdate"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11454
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.UPDATED
+  transformation:
+  - latest."updated"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11436
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11455
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: HR_PERIOD_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PERIOD.HR_PERIOD_UU
+  transformation:
+  - latest."hr_period_uu"

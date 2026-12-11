@@ -1,0 +1,407 @@
+name: iceberg.silver_ADEMPIERE.A_ASSET_SPLIT
+layer: silver
+model: ADEMPIERE__A_ASSET_SPLIT
+page: target/silver/tables/adempiere__a_asset_split.md
+doc_id: DM-TGT-PHY
+specification: TR-278
+description: ''
+primary_key:
+- A_ASSET_SPLIT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT
+columns:
+- name: A_ASSET_SPLIT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5623
+    expression: A_ASSET_SPLIT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5624
+    expression: one row per A_ASSET_SPLIT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_ASSET_SPLIT_ID
+  transformation:
+  - latest."a_asset_split_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5618
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5619
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: A_AMOUNT_SPLIT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_AMOUNT_SPLIT
+  transformation:
+  - latest."a_amount_split"
+- name: A_ASSET_ACCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5620
+    expression: A_ASSET_ACCT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_ASSET_ACCT_ID
+  transformation:
+  - latest."a_asset_acct_id"
+- name: A_PERCENT_ORIGINAL
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_PERCENT_ORIGINAL
+  transformation:
+  - latest."a_percent_original"
+- name: A_QTY_CURRENT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5626
+    expression: A_QTY_CURRENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_QTY_CURRENT
+  transformation:
+  - latest."a_qty_current"
+- name: A_SPLIT_TYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - AMT
+  - PER
+  - QTY
+  rules:
+  - id: DQ-5627
+    expression: A_SPLIT_TYPE IN ('AMT', 'PER', 'QTY')
+    dimension: Validity
+  - id: DQ-5628
+    expression: A_SPLIT_TYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_SPLIT_TYPE
+  transformation:
+  - latest."a_split_type"
+- name: C_PERIOD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5632
+    expression: C_PERIOD_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5633
+    expression: C_PERIOD_ID IN (SELECT "C_PERIOD_ID" FROM ADEMPIERE__C_PERIOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.C_PERIOD_ID
+  transformation:
+  - latest."c_period_id"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5641
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5640
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.UPDATED
+  transformation:
+  - latest."updated"
+- name: PROCESSING
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5639
+    expression: PROCESSING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5638
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: POSTINGTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - E
+  - R
+  - S
+  rules:
+  - id: DQ-5636
+    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    dimension: Validity
+  - id: DQ-5637
+    expression: POSTINGTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.POSTINGTYPE
+  transformation:
+  - latest."postingtype"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5635
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DATEACCT
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5634
+    expression: DATEACCT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.DATEACCT
+  transformation:
+  - latest."dateacct"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5631
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5630
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.CREATED
+  transformation:
+  - latest."created"
+- name: A_TRANSFER_BALANCE_IS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5629
+    expression: A_TRANSFER_BALANCE_IS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_TRANSFER_BALANCE_IS
+  transformation:
+  - CASE latest."a_transfer_balance_is" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: A_QTY_SPLIT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_QTY_SPLIT
+  transformation:
+  - latest."a_qty_split"
+- name: A_PERCENT_SPLIT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_PERCENT_SPLIT
+  transformation:
+  - latest."a_percent_split"
+- name: A_DEPRECIATION_WORKFILE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5625
+    expression: A_DEPRECIATION_WORKFILE_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_DEPRECIATION_WORKFILE_ID
+  transformation:
+  - latest."a_depreciation_workfile_id"
+- name: A_ASSET_COST
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_ASSET_COST
+  transformation:
+  - latest."a_asset_cost"
+- name: A_ASSET_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5621
+    expression: A_ASSET_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_ASSET_ID
+  transformation:
+  - latest."a_asset_id"
+- name: A_ASSET_ID_TO
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5622
+    expression: A_ASSET_ID_TO IN (SELECT "A_ASSET_ID" FROM ADEMPIERE__A_ASSET)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_ASSET_ID_TO
+  transformation:
+  - latest."a_asset_id_to"
+- name: A_ASSET_SPLIT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPLIT.A_ASSET_SPLIT_UU
+  transformation:
+  - latest."a_asset_split_uu"

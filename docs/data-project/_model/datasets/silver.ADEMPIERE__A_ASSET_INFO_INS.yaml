@@ -1,0 +1,249 @@
+name: iceberg.silver_ADEMPIERE.A_ASSET_INFO_INS
+layer: silver
+model: ADEMPIERE__A_ASSET_INFO_INS
+page: target/silver/tables/adempiere__a_asset_info_ins.md
+doc_id: DM-TGT-PHY
+specification: TR-269
+description: ''
+primary_key:
+- A_ASSET_INFO_INS_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS
+columns:
+- name: A_ASSET_INFO_INS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5481
+    expression: A_ASSET_INFO_INS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5482
+    expression: one row per A_ASSET_INFO_INS_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.A_ASSET_INFO_INS_ID
+  transformation:
+  - latest."a_asset_info_ins_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5478
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5479
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: A_INS_VALUE
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.A_INS_VALUE
+  transformation:
+  - latest."a_ins_value"
+- name: A_POLICY_NO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.A_POLICY_NO
+  transformation:
+  - latest."a_policy_no"
+- name: A_REPLACE_COST
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.A_REPLACE_COST
+  transformation:
+  - latest."a_replace_cost"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5484
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: TEXT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.TEXT
+  transformation:
+  - latest."text"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5487
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5486
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.UPDATED
+  transformation:
+  - latest."updated"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5485
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5483
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.CREATED
+  transformation:
+  - latest."created"
+- name: A_RENEWAL_DATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.A_RENEWAL_DATE
+  transformation:
+  - latest."a_renewal_date"
+- name: A_INSURANCE_CO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.A_INSURANCE_CO
+  transformation:
+  - latest."a_insurance_co"
+- name: A_INS_PREMIUM
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.A_INS_PREMIUM
+  transformation:
+  - latest."a_ins_premium"
+- name: A_ASSET_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5480
+    expression: A_ASSET_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.A_ASSET_ID
+  transformation:
+  - latest."a_asset_id"
+- name: A_ASSET_INFO_INS_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_INS.A_ASSET_INFO_INS_UU
+  transformation:
+  - latest."a_asset_info_ins_uu"

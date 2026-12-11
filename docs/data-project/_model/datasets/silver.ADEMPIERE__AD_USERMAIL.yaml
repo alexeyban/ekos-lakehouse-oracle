@@ -1,0 +1,311 @@
+name: iceberg.silver_ADEMPIERE.AD_USERMAIL
+layer: silver
+model: ADEMPIERE__AD_USERMAIL
+page: target/silver/tables/adempiere__ad_usermail.md
+doc_id: DM-TGT-PHY
+specification: TR-208
+description: ''
+primary_key:
+- AD_USERMAIL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL
+columns:
+- name: AD_USERMAIL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4318
+    expression: AD_USERMAIL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4319
+    expression: one row per AD_USERMAIL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.AD_USERMAIL_ID
+  transformation:
+  - latest."ad_usermail_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4316
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4317
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4324
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4322
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4323
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4327
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4328
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4320
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4321
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: R_MAILTEXT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4326
+    expression: R_MAILTEXT_ID IN (SELECT "R_MAILTEXT_ID" FROM ADEMPIERE__R_MAILTEXT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.R_MAILTEXT_ID
+  transformation:
+  - latest."r_mailtext_id"
+- name: W_MAILMSG_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4329
+    expression: W_MAILMSG_ID IN (SELECT "W_MAILMSG_ID" FROM ADEMPIERE__W_MAILMSG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.W_MAILMSG_ID
+  transformation:
+  - latest."w_mailmsg_id"
+- name: MESSAGEID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.MESSAGEID
+  transformation:
+  - latest."messageid"
+- name: DELIVERYCONFIRMATION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.DELIVERYCONFIRMATION
+  transformation:
+  - latest."deliveryconfirmation"
+- name: ISDELIVERED
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - Y
+  rules:
+  - id: DQ-4325
+    expression: ISDELIVERED IN ('N', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.ISDELIVERED
+  transformation:
+  - latest."isdelivered"
+- name: SUBJECT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.SUBJECT
+  transformation:
+  - latest."subject"
+- name: MAILTEXT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.MAILTEXT
+  transformation:
+  - latest."mailtext"
+- name: AD_USERMAIL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.AD_USERMAIL_UU
+  transformation:
+  - latest."ad_usermail_uu"
+- name: EMAILFROM
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.EMAILFROM
+  transformation:
+  - latest."emailfrom"
+- name: RECIPIENTBCC
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.RECIPIENTBCC
+  transformation:
+  - latest."recipientbcc"
+- name: RECIPIENTCC
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.RECIPIENTCC
+  transformation:
+  - latest."recipientcc"
+- name: RECIPIENTTO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERMAIL.RECIPIENTTO
+  transformation:
+  - latest."recipientto"

@@ -1,0 +1,149 @@
+name: iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCELINE
+layer: bronze
+page: source/tables/adempiere.m_attributeinstanceline.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- M_ATTRIBUTEINSTANCELINE_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-608
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.AD_ORG_ID
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.CREATEDBY
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.ISACTIVE
+- name: LINE
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.LINE
+- name: M_ATTRIBUTEINSTANCELINE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.M_ATTRIBUTEINSTANCELINE_ID
+- name: M_ATTRIBUTEINSTANCELINE_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.M_ATTRIBUTEINSTANCELINE_UU
+- name: M_ATTRIBUTEINSTANCE_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.M_ATTRIBUTEINSTANCE_UU
+- name: M_ATTRIBUTEVALUE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.M_ATTRIBUTEVALUE_ID
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.M_ATTRIBUTEINSTANCELINE.UPDATEDBY

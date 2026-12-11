@@ -1,0 +1,58 @@
+name: iceberg.gold.invoices_by_month
+layer: gold
+model: gold__invoices_by_month
+page: target/gold/marts/invoices_by_month.md
+doc_id: DM-TGT-PHY
+specification: TR-851
+description: Completed customer invoices per month.
+primary_key:
+- month
+steward: []
+registration_status: approved
+rules:
+- id: DQ-16270
+  expression: one row per (month)
+  dimension: Uniqueness
+- id: DQ-851
+  expression: singular test dbt/tests/gold/gold__invoices_by_month__invoiced_reconciles.sql
+  dimension: Validity
+- id: DQ-852
+  expression: singular test dbt/tests/gold/gold__invoices_by_month__invoices_reconciles.sql
+  dimension: Validity
+inputs:
+- iceberg.silver_ADEMPIERE.C_INVOICE
+columns:
+- name: month
+  type: timestamp(6)
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: month of c_invoice.dateinvoiced — `C_INVOICE.DATEINVOICED` truncated to the month
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.silver_ADEMPIERE.C_INVOICE.DATEINVOICED
+  transformation:
+  - DATE_TRUNC('MONTH', "c_invoice"."dateinvoiced")
+- name: invoiced
+  type: decimal(38,2)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: sum of c_invoice.grandtotal — sum over `C_INVOICE.GRANDTOTAL`
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.silver_ADEMPIERE.C_INVOICE.GRANDTOTAL
+  transformation:
+  - SUM("c_invoice"."grandtotal")
+- name: invoices
+  type: ''
+  nullable: true
+  logical_type: other
+  classification: Internal
+  definition: count of c_invoice — count of the rows of `C_INVOICE`
+  value_domain: []
+  rules: []
+  inputs: []
+  transformation: []

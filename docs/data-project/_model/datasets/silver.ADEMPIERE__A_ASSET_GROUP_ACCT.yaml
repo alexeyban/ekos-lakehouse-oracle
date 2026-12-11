@@ -1,0 +1,781 @@
+name: iceberg.silver_ADEMPIERE.A_ASSET_GROUP_ACCT
+layer: silver
+model: ADEMPIERE__A_ASSET_GROUP_ACCT
+page: target/silver/tables/adempiere__a_asset_group_acct.md
+doc_id: DM-TGT-PHY
+specification: TR-266
+description: ''
+primary_key:
+- A_ASSET_GROUP_ACCT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT
+columns:
+- name: A_ASSET_GROUP_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5414
+    expression: A_ASSET_GROUP_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5415
+    expression: A_ASSET_GROUP_ID IN (SELECT "A_ASSET_GROUP_ID" FROM ADEMPIERE__A_ASSET_GROUP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_ASSET_GROUP_ID
+  transformation:
+  - latest."a_asset_group_id"
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5439
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5440
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.C_ACCTSCHEMA_ID
+  transformation:
+  - latest."c_acctschema_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5406
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5407
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5438
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5443
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: A_ASSET_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5410
+    expression: A_ASSET_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5411
+    expression: A_ASSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_ASSET_ACCT
+  transformation:
+  - latest."a_asset_acct"
+- name: A_DEPRECIATION_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5416
+    expression: A_DEPRECIATION_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5417
+    expression: A_DEPRECIATION_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_ACCT
+  transformation:
+  - latest."a_depreciation_acct"
+- name: A_ACCUMDEPRECIATION_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5408
+    expression: A_ACCUMDEPRECIATION_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5409
+    expression: A_ACCUMDEPRECIATION_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_ACCUMDEPRECIATION_ACCT
+  transformation:
+  - latest."a_accumdepreciation_acct"
+- name: A_DISPOSAL_LOSS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DISPOSAL_LOSS
+  transformation:
+  - latest."a_disposal_loss"
+- name: A_DISPOSAL_GAIN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DISPOSAL_GAIN
+  transformation:
+  - latest."a_disposal_gain"
+- name: A_DEPRECIATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5422
+    expression: A_DEPRECIATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5423
+    expression: A_DEPRECIATION_ID IN (SELECT "A_DEPRECIATION_ID" FROM ADEMPIERE__A_DEPRECIATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_ID
+  transformation:
+  - latest."a_depreciation_id"
+- name: A_ASSET_GROUP_ACCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5412
+    expression: A_ASSET_GROUP_ACCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5413
+    expression: one row per A_ASSET_GROUP_ACCT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_ASSET_GROUP_ACCT_ID
+  transformation:
+  - latest."a_asset_group_acct_id"
+- name: A_DEPRECIATION_MANUAL_PERIOD
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - PR
+  - YR
+  rules:
+  - id: DQ-5424
+    expression: A_DEPRECIATION_MANUAL_PERIOD IN ('PR', 'YR')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_MANUAL_PERIOD
+  transformation:
+  - latest."a_depreciation_manual_period"
+- name: A_DEPRECIATION_VARIABLE_PERC
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_VARIABLE_PERC
+  transformation:
+  - latest."a_depreciation_variable_perc"
+- name: A_SPLIT_PERCENT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5437
+    expression: A_SPLIT_PERCENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_SPLIT_PERCENT
+  transformation:
+  - latest."a_split_percent"
+- name: A_REVAL_DEPEXP_OFFSET
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_DEPEXP_OFFSET
+  transformation:
+  - latest."a_reval_depexp_offset"
+- name: A_REVAL_COST_OFFSET_PRIOR
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_COST_OFFSET_PRIOR
+  transformation:
+  - latest."a_reval_cost_offset_prior"
+- name: A_REVAL_COST_OFFSET
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_COST_OFFSET
+  transformation:
+  - latest."a_reval_cost_offset"
+- name: A_REVAL_CAL_METHOD
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - DFT
+  - IDF
+  - YBF
+  rules:
+  - id: DQ-5433
+    expression: A_REVAL_CAL_METHOD IN ('DFT', 'IDF', 'YBF')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_CAL_METHOD
+  transformation:
+  - latest."a_reval_cal_method"
+- name: A_REVAL_ACCUMDEP_OFFSET_PRIOR
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_ACCUMDEP_OFFSET_PRIOR
+  transformation:
+  - latest."a_reval_accumdep_offset_prior"
+- name: A_REVAL_ACCUMDEP_OFFSET_CUR
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_ACCUMDEP_OFFSET_CUR
+  transformation:
+  - latest."a_reval_accumdep_offset_cur"
+- name: A_DISPOSAL_REVENUE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DISPOSAL_REVENUE
+  transformation:
+  - latest."a_disposal_revenue"
+- name: USELIFEYEARS
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.USELIFEYEARS
+  transformation:
+  - latest."uselifeyears"
+- name: USELIFEMONTHS
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.USELIFEMONTHS
+  transformation:
+  - latest."uselifemonths"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: POSTINGTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - E
+  - R
+  - S
+  rules:
+  - id: DQ-5441
+    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    dimension: Validity
+  - id: DQ-5442
+    expression: POSTINGTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.POSTINGTYPE
+  transformation:
+  - latest."postingtype"
+- name: DEPRECIATIONTYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.DEPRECIATIONTYPE
+  transformation:
+  - latest."depreciationtype"
+- name: CONVENTIONTYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.CONVENTIONTYPE
+  transformation:
+  - latest."conventiontype"
+- name: A_DEPRECIATION_TABLE_HEADER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5427
+    expression: A_DEPRECIATION_TABLE_HEADER_ID IN (SELECT "A_DEPRECIATION_TABLE_HEADER_ID" FROM ADEMPIERE__A_DEPRECIATION_TABLE_HEADER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_TABLE_HEADER_ID
+  transformation:
+  - latest."a_depreciation_table_header_id"
+- name: A_DEPRECIATION_MANUAL_AMOUNT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_MANUAL_AMOUNT
+  transformation:
+  - latest."a_depreciation_manual_amount"
+- name: A_DEPRECIATION_CALC_TYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_CALC_TYPE
+  transformation:
+  - latest."a_depreciation_calc_type"
+- name: A_ASSET_SPREAD_TYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_ASSET_SPREAD_TYPE
+  transformation:
+  - latest."a_asset_spread_type"
+- name: A_REVAL_DEPEXP_OFFSET_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5436
+    expression: A_REVAL_DEPEXP_OFFSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_DEPEXP_OFFSET_ACCT
+  transformation:
+  - latest."a_reval_depexp_offset_acct"
+- name: A_REVAL_COST_OFFSET_PRIOR_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5435
+    expression: A_REVAL_COST_OFFSET_PRIOR_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_COST_OFFSET_PRIOR_ACCT
+  transformation:
+  - latest."a_reval_cost_offset_prior_acct"
+- name: A_REVAL_COST_OFFSET_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5434
+    expression: A_REVAL_COST_OFFSET_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_COST_OFFSET_ACCT
+  transformation:
+  - latest."a_reval_cost_offset_acct"
+- name: A_REVAL_ADEP_OFFSET_PRIOR_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5432
+    expression: A_REVAL_ADEP_OFFSET_PRIOR_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_ADEP_OFFSET_PRIOR_ACCT
+  transformation:
+  - latest."a_reval_adep_offset_prior_acct"
+- name: A_REVAL_ADEP_OFFSET_CUR_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5431
+    expression: A_REVAL_ADEP_OFFSET_CUR_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_REVAL_ADEP_OFFSET_CUR_ACCT
+  transformation:
+  - latest."a_reval_adep_offset_cur_acct"
+- name: A_DISPOSAL_GAIN_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5428
+    expression: A_DISPOSAL_GAIN_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DISPOSAL_GAIN_ACCT
+  transformation:
+  - latest."a_disposal_gain_acct"
+- name: A_DEPRECIATION_METHOD_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5426
+    expression: A_DEPRECIATION_METHOD_ID IN (SELECT "A_DEPRECIATION_METHOD_ID" FROM ADEMPIERE__A_DEPRECIATION_METHOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_METHOD_ID
+  transformation:
+  - latest."a_depreciation_method_id"
+- name: A_DEPRECIATION_CONV_F_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5418
+    expression: A_DEPRECIATION_CONV_F_ID IN (SELECT "A_DEPRECIATION_CONVENTION_ID" FROM ADEMPIERE__A_DEPRECIATION_CONVENTION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_CONV_F_ID
+  transformation:
+  - latest."a_depreciation_conv_f_id"
+- name: A_DEPRECIATION_CONV_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5419
+    expression: A_DEPRECIATION_CONV_ID IN (SELECT "A_DEPRECIATION_CONVENTION_ID" FROM ADEMPIERE__A_DEPRECIATION_CONVENTION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_CONV_ID
+  transformation:
+  - latest."a_depreciation_conv_id"
+- name: A_DEPRECIATION_METHOD_F_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5425
+    expression: A_DEPRECIATION_METHOD_F_ID IN (SELECT "A_DEPRECIATION_METHOD_ID" FROM ADEMPIERE__A_DEPRECIATION_METHOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_METHOD_F_ID
+  transformation:
+  - latest."a_depreciation_method_f_id"
+- name: A_DEPRECIATION_VARIABLE_PERC_F
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_VARIABLE_PERC_F
+  transformation:
+  - latest."a_depreciation_variable_perc_f"
+- name: A_DEPRECIATION_F_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5420
+    expression: A_DEPRECIATION_F_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5421
+    expression: A_DEPRECIATION_F_ID IN (SELECT "A_DEPRECIATION_ID" FROM ADEMPIERE__A_DEPRECIATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DEPRECIATION_F_ID
+  transformation:
+  - latest."a_depreciation_f_id"
+- name: USELIFEYEARS_F
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5445
+    expression: USELIFEYEARS_F IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.USELIFEYEARS_F
+  transformation:
+  - latest."uselifeyears_f"
+- name: USELIFEMONTHS_F
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5444
+    expression: USELIFEMONTHS_F IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.USELIFEMONTHS_F
+  transformation:
+  - latest."uselifemonths_f"
+- name: A_DISPOSAL_REVENUE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5430
+    expression: A_DISPOSAL_REVENUE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DISPOSAL_REVENUE_ACCT
+  transformation:
+  - latest."a_disposal_revenue_acct"
+- name: A_DISPOSAL_LOSS_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5429
+    expression: A_DISPOSAL_LOSS_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_DISPOSAL_LOSS_ACCT
+  transformation:
+  - latest."a_disposal_loss_acct"
+- name: A_ASSET_GROUP_ACCT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT.A_ASSET_GROUP_ACCT_UU
+  transformation:
+  - latest."a_asset_group_acct_uu"

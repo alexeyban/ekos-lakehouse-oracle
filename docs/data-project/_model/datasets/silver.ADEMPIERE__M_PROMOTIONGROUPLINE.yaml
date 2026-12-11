@@ -1,0 +1,186 @@
+name: iceberg.silver_ADEMPIERE.M_PROMOTIONGROUPLINE
+layer: silver
+model: ADEMPIERE__M_PROMOTIONGROUPLINE
+page: target/silver/tables/adempiere__m_promotiongroupline.md
+doc_id: DM-TGT-PHY
+specification: TR-694
+description: ''
+primary_key:
+- M_PROMOTIONGROUPLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13486
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13487
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13488
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13489
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13490
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13491
+    expression: M_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13492
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: M_PROMOTIONGROUPLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13493
+    expression: M_PROMOTIONGROUPLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13494
+    expression: one row per M_PROMOTIONGROUPLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.M_PROMOTIONGROUPLINE_ID
+  transformation:
+  - latest."m_promotiongroupline_id"
+- name: M_PROMOTIONGROUP_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13495
+    expression: M_PROMOTIONGROUP_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13496
+    expression: M_PROMOTIONGROUP_ID IN (SELECT "M_PROMOTIONGROUP_ID" FROM ADEMPIERE__M_PROMOTIONGROUP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.M_PROMOTIONGROUP_ID
+  transformation:
+  - latest."m_promotiongroup_id"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13497
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13498
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_PROMOTIONGROUPLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE.M_PROMOTIONGROUPLINE_UU
+  transformation:
+  - latest."m_promotiongroupline_uu"

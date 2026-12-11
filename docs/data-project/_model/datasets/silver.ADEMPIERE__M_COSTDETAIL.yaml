@@ -1,0 +1,504 @@
+name: iceberg.silver_ADEMPIERE.M_COSTDETAIL
+layer: silver
+model: ADEMPIERE__M_COSTDETAIL
+page: target/silver/tables/adempiere__m_costdetail.md
+doc_id: DM-TGT-PHY
+specification: TR-623
+description: ''
+primary_key:
+- M_COSTDETAIL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL
+columns:
+- name: M_COSTDETAIL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12040
+    expression: M_COSTDETAIL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12041
+    expression: one row per M_COSTDETAIL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_COSTDETAIL_ID
+  transformation:
+  - latest."m_costdetail_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12024
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12025
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12026
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12027
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12031
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12032
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.C_ACCTSCHEMA_ID
+  transformation:
+  - latest."c_acctschema_id"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12048
+    expression: M_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12049
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: M_ATTRIBUTESETINSTANCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12038
+    expression: M_ATTRIBUTESETINSTANCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12039
+    expression: M_ATTRIBUTESETINSTANCE_ID IN (SELECT "M_ATTRIBUTESETINSTANCE_ID" FROM ADEMPIERE__M_ATTRIBUTESETINSTANCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_ATTRIBUTESETINSTANCE_ID
+  transformation:
+  - latest."m_attributesetinstance_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12036
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12029
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12030
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12053
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12054
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_COSTELEMENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12042
+    expression: M_COSTELEMENT_ID IN (SELECT "M_COSTELEMENT_ID" FROM ADEMPIERE__M_COSTELEMENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_COSTELEMENT_ID
+  transformation:
+  - latest."m_costelement_id"
+- name: C_ORDERLINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12034
+    expression: C_ORDERLINE_ID IN (SELECT "C_ORDERLINE_ID" FROM ADEMPIERE__C_ORDERLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.C_ORDERLINE_ID
+  transformation:
+  - latest."c_orderline_id"
+- name: M_INOUTLINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12043
+    expression: M_INOUTLINE_ID IN (SELECT "M_INOUTLINE_ID" FROM ADEMPIERE__M_INOUTLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_INOUTLINE_ID
+  transformation:
+  - latest."m_inoutline_id"
+- name: C_INVOICELINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12033
+    expression: C_INVOICELINE_ID IN (SELECT "C_INVOICELINE_ID" FROM ADEMPIERE__C_INVOICELINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.C_INVOICELINE_ID
+  transformation:
+  - latest."c_invoiceline_id"
+- name: M_MOVEMENTLINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12046
+    expression: M_MOVEMENTLINE_ID IN (SELECT "M_MOVEMENTLINE_ID" FROM ADEMPIERE__M_MOVEMENTLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_MOVEMENTLINE_ID
+  transformation:
+  - latest."m_movementline_id"
+- name: M_INVENTORYLINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12044
+    expression: M_INVENTORYLINE_ID IN (SELECT "M_INVENTORYLINE_ID" FROM ADEMPIERE__M_INVENTORYLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_INVENTORYLINE_ID
+  transformation:
+  - latest."m_inventoryline_id"
+- name: M_PRODUCTIONLINE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12047
+    expression: M_PRODUCTIONLINE_ID IN (SELECT "M_PRODUCTIONLINE_ID" FROM ADEMPIERE__M_PRODUCTIONLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_PRODUCTIONLINE_ID
+  transformation:
+  - latest."m_productionline_id"
+- name: C_PROJECTISSUE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12035
+    expression: C_PROJECTISSUE_ID IN (SELECT "C_PROJECTISSUE_ID" FROM ADEMPIERE__C_PROJECTISSUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.C_PROJECTISSUE_ID
+  transformation:
+  - latest."c_projectissue_id"
+- name: ISSOTRX
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12037
+    expression: ISSOTRX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.ISSOTRX
+  transformation:
+  - CASE latest."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12028
+    expression: AMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.AMT
+  transformation:
+  - latest."amt"
+- name: QTY
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12052
+    expression: QTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.QTY
+  transformation:
+  - latest."qty"
+- name: DELTAAMT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.DELTAAMT
+  transformation:
+  - latest."deltaamt"
+- name: DELTAQTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.DELTAQTY
+  transformation:
+  - latest."deltaqty"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12051
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PP_COST_COLLECTOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12050
+    expression: PP_COST_COLLECTOR_ID IN (SELECT "PP_COST_COLLECTOR_ID" FROM ADEMPIERE__PP_COST_COLLECTOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.PP_COST_COLLECTOR_ID
+  transformation:
+  - latest."pp_cost_collector_id"
+- name: CURRENTCOSTPRICE
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.CURRENTCOSTPRICE
+  transformation:
+  - latest."currentcostprice"
+- name: CURRENTQTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.CURRENTQTY
+  transformation:
+  - latest."currentqty"
+- name: CUMULATEDAMT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.CUMULATEDAMT
+  transformation:
+  - latest."cumulatedamt"
+- name: CUMULATEDQTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.CUMULATEDQTY
+  transformation:
+  - latest."cumulatedqty"
+- name: M_COSTDETAIL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_COSTDETAIL_UU
+  transformation:
+  - latest."m_costdetail_uu"
+- name: M_MATCHINV_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12045
+    expression: M_MATCHINV_ID IN (SELECT "M_MATCHINV_ID" FROM ADEMPIERE__M_MATCHINV)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_COSTDETAIL.M_MATCHINV_ID
+  transformation:
+  - latest."m_matchinv_id"

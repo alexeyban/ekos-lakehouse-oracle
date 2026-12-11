@@ -1,0 +1,433 @@
+name: iceberg.silver_ADEMPIERE.A_ASSET_REVAL_ENTRY
+layer: silver
+model: ADEMPIERE__A_ASSET_REVAL_ENTRY
+page: target/silver/tables/adempiere__a_asset_reval_entry.md
+doc_id: DM-TGT-PHY
+specification: TR-276
+description: ''
+primary_key:
+- A_ASSET_REVAL_ENTRY_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY
+columns:
+- name: A_ASSET_REVAL_ENTRY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5575
+    expression: A_ASSET_REVAL_ENTRY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5576
+    expression: one row per A_ASSET_REVAL_ENTRY_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.A_ASSET_REVAL_ENTRY_ID
+  transformation:
+  - latest."a_asset_reval_entry_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5573
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: A_EFFECTIVE_DATE
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5577
+    expression: A_EFFECTIVE_DATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.A_EFFECTIVE_DATE
+  transformation:
+  - latest."a_effective_date"
+- name: A_REVAL_CAL_METHOD
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - DFT
+  - IDF
+  - YBF
+  rules:
+  - id: DQ-5578
+    expression: A_REVAL_CAL_METHOD IN ('DFT', 'IDF', 'YBF')
+    dimension: Validity
+  - id: DQ-5579
+    expression: A_REVAL_CAL_METHOD IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.A_REVAL_CAL_METHOD
+  transformation:
+  - latest."a_reval_cal_method"
+- name: A_REVAL_MULTIPLIER
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - FAC
+  - IND
+  rules:
+  - id: DQ-5582
+    expression: A_REVAL_MULTIPLIER IN ('FAC', 'IND')
+    dimension: Validity
+  - id: DQ-5583
+    expression: A_REVAL_MULTIPLIER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.A_REVAL_MULTIPLIER
+  transformation:
+  - latest."a_reval_multiplier"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5589
+    expression: C_CURRENCY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5590
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: C_PERIOD_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5592
+    expression: C_PERIOD_ID IN (SELECT "C_PERIOD_ID" FROM ADEMPIERE__C_PERIOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.C_PERIOD_ID
+  transformation:
+  - latest."c_period_id"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5587
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DATEDOC
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.DATEDOC
+  transformation:
+  - latest."datedoc"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5602
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5601
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.UPDATED
+  transformation:
+  - latest."updated"
+- name: PROCESSING
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5600
+    expression: PROCESSING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5599
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: POSTINGTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - E
+  - R
+  - S
+  rules:
+  - id: DQ-5597
+    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    dimension: Validity
+  - id: DQ-5598
+    expression: POSTINGTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.POSTINGTYPE
+  transformation:
+  - latest."postingtype"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5596
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: GL_CATEGORY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5595
+    expression: GL_CATEGORY_ID IN (SELECT "GL_CATEGORY_ID" FROM ADEMPIERE__GL_CATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.GL_CATEGORY_ID
+  transformation:
+  - latest."gl_category_id"
+- name: DOCUMENTNO
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5594
+    expression: DOCUMENTNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.DOCUMENTNO
+  transformation:
+  - latest."documentno"
+- name: DESCRIPTION
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5593
+    expression: DESCRIPTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: DATEACCT
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.DATEACCT
+  transformation:
+  - latest."dateacct"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5586
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.CREATED
+  transformation:
+  - latest."created"
+- name: C_DOCTYPE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5591
+    expression: C_DOCTYPE_ID IN (SELECT "C_DOCTYPE_ID" FROM ADEMPIERE__C_DOCTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.C_DOCTYPE_ID
+  transformation:
+  - latest."c_doctype_id"
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5588
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.C_ACCTSCHEMA_ID
+  transformation:
+  - latest."c_acctschema_id"
+- name: A_REVAL_EFFECTIVE_DATE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - DA
+  - RD
+  - SD
+  rules:
+  - id: DQ-5580
+    expression: A_REVAL_EFFECTIVE_DATE IN ('DA', 'RD', 'SD')
+    dimension: Validity
+  - id: DQ-5581
+    expression: A_REVAL_EFFECTIVE_DATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.A_REVAL_EFFECTIVE_DATE
+  transformation:
+  - latest."a_reval_effective_date"
+- name: A_REV_CODE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - R01
+  - R02
+  - R03
+  rules:
+  - id: DQ-5584
+    expression: A_REV_CODE IN ('R01', 'R02', 'R03')
+    dimension: Validity
+  - id: DQ-5585
+    expression: A_REV_CODE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.A_REV_CODE
+  transformation:
+  - latest."a_rev_code"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5574
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: A_ASSET_REVAL_ENTRY_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_REVAL_ENTRY.A_ASSET_REVAL_ENTRY_UU
+  transformation:
+  - latest."a_asset_reval_entry_uu"

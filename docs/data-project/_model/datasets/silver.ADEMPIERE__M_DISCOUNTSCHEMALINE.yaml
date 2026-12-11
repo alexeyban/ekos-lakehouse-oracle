@@ -1,0 +1,705 @@
+name: iceberg.silver_ADEMPIERE.M_DISCOUNTSCHEMALINE
+layer: silver
+model: ADEMPIERE__M_DISCOUNTSCHEMALINE
+page: target/silver/tables/adempiere__m_discountschemaline.md
+doc_id: DM-TGT-PHY
+specification: TR-633
+description: ''
+primary_key:
+- M_DISCOUNTSCHEMALINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE
+columns:
+- name: M_DISCOUNTSCHEMALINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12228
+    expression: M_DISCOUNTSCHEMALINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12229
+    expression: one row per M_DISCOUNTSCHEMALINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.M_DISCOUNTSCHEMALINE_ID
+  transformation:
+  - latest."m_discountschemaline_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12202
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12203
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12210
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12205
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12206
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12243
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12244
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_DISCOUNTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12230
+    expression: M_DISCOUNTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12231
+    expression: M_DISCOUNTSCHEMA_ID IN (SELECT "M_DISCOUNTSCHEMA_ID" FROM ADEMPIERE__M_DISCOUNTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.M_DISCOUNTSCHEMA_ID
+  transformation:
+  - latest."m_discountschema_id"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12234
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.SEQNO
+  transformation:
+  - latest."seqno"
+- name: M_PRODUCT_CATEGORY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12232
+    expression: M_PRODUCT_CATEGORY_ID IN (SELECT "M_PRODUCT_CATEGORY_ID" FROM ADEMPIERE__M_PRODUCT_CATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.M_PRODUCT_CATEGORY_ID
+  transformation:
+  - latest."m_product_category_id"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12207
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12233
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: CONVERSIONDATE
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12204
+    expression: CONVERSIONDATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.CONVERSIONDATE
+  transformation:
+  - latest."conversiondate"
+- name: LIST_BASE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - F
+  - L
+  - P
+  - S
+  - X
+  rules:
+  - id: DQ-12221
+    expression: LIST_BASE IN ('F', 'L', 'P', 'S', 'X')
+    dimension: Validity
+  - id: DQ-12222
+    expression: LIST_BASE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIST_BASE
+  transformation:
+  - latest."list_base"
+- name: LIST_ADDAMT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12220
+    expression: LIST_ADDAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIST_ADDAMT
+  transformation:
+  - latest."list_addamt"
+- name: LIST_DISCOUNT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12223
+    expression: LIST_DISCOUNT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIST_DISCOUNT
+  transformation:
+  - latest."list_discount"
+- name: LIST_ROUNDING
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '0'
+  - '5'
+  - '9'
+  - C
+  - D
+  - N
+  - Q
+  - T
+  - h
+  - t
+  rules:
+  - id: DQ-12226
+    expression: LIST_ROUNDING IN ('0', '5', '9', 'C', 'D', 'N', 'Q', 'T', 'h', 't')
+    dimension: Validity
+  - id: DQ-12227
+    expression: LIST_ROUNDING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIST_ROUNDING
+  transformation:
+  - latest."list_rounding"
+- name: LIST_MINAMT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12225
+    expression: LIST_MINAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIST_MINAMT
+  transformation:
+  - latest."list_minamt"
+- name: LIST_MAXAMT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12224
+    expression: LIST_MAXAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIST_MAXAMT
+  transformation:
+  - latest."list_maxamt"
+- name: LIST_FIXED
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIST_FIXED
+  transformation:
+  - latest."list_fixed"
+- name: STD_BASE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - F
+  - L
+  - P
+  - S
+  - X
+  rules:
+  - id: DQ-12236
+    expression: STD_BASE IN ('F', 'L', 'P', 'S', 'X')
+    dimension: Validity
+  - id: DQ-12237
+    expression: STD_BASE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.STD_BASE
+  transformation:
+  - latest."std_base"
+- name: STD_ADDAMT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12235
+    expression: STD_ADDAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.STD_ADDAMT
+  transformation:
+  - latest."std_addamt"
+- name: STD_DISCOUNT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12238
+    expression: STD_DISCOUNT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.STD_DISCOUNT
+  transformation:
+  - latest."std_discount"
+- name: STD_ROUNDING
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '0'
+  - '5'
+  - '9'
+  - C
+  - D
+  - N
+  - Q
+  - T
+  - h
+  - t
+  rules:
+  - id: DQ-12241
+    expression: STD_ROUNDING IN ('0', '5', '9', 'C', 'D', 'N', 'Q', 'T', 'h', 't')
+    dimension: Validity
+  - id: DQ-12242
+    expression: STD_ROUNDING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.STD_ROUNDING
+  transformation:
+  - latest."std_rounding"
+- name: STD_MINAMT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12240
+    expression: STD_MINAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.STD_MINAMT
+  transformation:
+  - latest."std_minamt"
+- name: STD_MAXAMT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12239
+    expression: STD_MAXAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.STD_MAXAMT
+  transformation:
+  - latest."std_maxamt"
+- name: STD_FIXED
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.STD_FIXED
+  transformation:
+  - latest."std_fixed"
+- name: LIMIT_BASE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - F
+  - L
+  - P
+  - S
+  - X
+  rules:
+  - id: DQ-12213
+    expression: LIMIT_BASE IN ('F', 'L', 'P', 'S', 'X')
+    dimension: Validity
+  - id: DQ-12214
+    expression: LIMIT_BASE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIMIT_BASE
+  transformation:
+  - latest."limit_base"
+- name: LIMIT_ADDAMT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12212
+    expression: LIMIT_ADDAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIMIT_ADDAMT
+  transformation:
+  - latest."limit_addamt"
+- name: LIMIT_DISCOUNT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12215
+    expression: LIMIT_DISCOUNT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIMIT_DISCOUNT
+  transformation:
+  - latest."limit_discount"
+- name: LIMIT_ROUNDING
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '0'
+  - '5'
+  - '9'
+  - C
+  - D
+  - N
+  - Q
+  - T
+  - h
+  - t
+  rules:
+  - id: DQ-12218
+    expression: LIMIT_ROUNDING IN ('0', '5', '9', 'C', 'D', 'N', 'Q', 'T', 'h', 't')
+    dimension: Validity
+  - id: DQ-12219
+    expression: LIMIT_ROUNDING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIMIT_ROUNDING
+  transformation:
+  - latest."limit_rounding"
+- name: LIMIT_MINAMT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12217
+    expression: LIMIT_MINAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIMIT_MINAMT
+  transformation:
+  - latest."limit_minamt"
+- name: LIMIT_MAXAMT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12216
+    expression: LIMIT_MAXAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIMIT_MAXAMT
+  transformation:
+  - latest."limit_maxamt"
+- name: LIMIT_FIXED
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.LIMIT_FIXED
+  transformation:
+  - latest."limit_fixed"
+- name: C_CONVERSIONTYPE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12208
+    expression: C_CONVERSIONTYPE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12209
+    expression: C_CONVERSIONTYPE_ID IN (SELECT "C_CONVERSIONTYPE_ID" FROM ADEMPIERE__C_CONVERSIONTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.C_CONVERSIONTYPE_ID
+  transformation:
+  - latest."c_conversiontype_id"
+- name: CLASSIFICATION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.CLASSIFICATION
+  transformation:
+  - latest."classification"
+- name: GROUP2
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.GROUP2
+  transformation:
+  - latest."group2"
+- name: GROUP1
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.GROUP1
+  transformation:
+  - latest."group1"
+- name: M_DISCOUNTSCHEMALINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.M_DISCOUNTSCHEMALINE_UU
+  transformation:
+  - latest."m_discountschemaline_uu"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISIGNOREISCURRENTVENDOR
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12211
+    expression: ISIGNOREISCURRENTVENDOR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.ISIGNOREISCURRENTVENDOR
+  transformation:
+  - CASE latest."isignoreiscurrentvendor" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: VENDORCATEGORY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMALINE.VENDORCATEGORY
+  transformation:
+  - latest."vendorcategory"

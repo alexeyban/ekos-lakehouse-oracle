@@ -1,0 +1,446 @@
+name: iceberg.silver_ADEMPIERE.AD_SCHEDULER
+layer: silver
+model: ADEMPIERE__AD_SCHEDULER
+page: target/silver/tables/adempiere__ad_scheduler.md
+doc_id: DM-TGT-PHY
+specification: TR-148
+description: ''
+primary_key:
+- AD_SCHEDULER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER
+columns:
+- name: AD_SCHEDULER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3330
+    expression: AD_SCHEDULER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3331
+    expression: one row per AD_SCHEDULER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.AD_SCHEDULER_ID
+  transformation:
+  - latest."ad_scheduler_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3325
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3326
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3337
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3335
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3336
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3345
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3346
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3339
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: AD_PROCESS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3328
+    expression: AD_PROCESS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3329
+    expression: AD_PROCESS_ID IN (SELECT "AD_PROCESS_ID" FROM ADEMPIERE__AD_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.AD_PROCESS_ID
+  transformation:
+  - latest."ad_process_id"
+- name: FREQUENCYTYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.FREQUENCYTYPE
+  transformation:
+  - latest."frequencytype"
+- name: FREQUENCY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.FREQUENCY
+  transformation:
+  - latest."frequency"
+- name: DATELASTRUN
+  type: timestamp(6) with time zone
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.DATELASTRUN
+  transformation:
+  - latest."datelastrun"
+- name: DATENEXTRUN
+  type: timestamp(6) with time zone
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.DATENEXTRUN
+  transformation:
+  - latest."datenextrun"
+- name: SUPERVISOR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3343
+    expression: SUPERVISOR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3344
+    expression: SUPERVISOR_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.SUPERVISOR_ID
+  transformation:
+  - latest."supervisor_id"
+- name: KEEPLOGDAYS
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3338
+    expression: KEEPLOGDAYS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.KEEPLOGDAYS
+  transformation:
+  - latest."keeplogdays"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: WEEKDAY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.WEEKDAY
+  transformation:
+  - latest."weekday"
+- name: SCHEDULETYPE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3342
+    expression: SCHEDULETYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.SCHEDULETYPE
+  transformation:
+  - latest."scheduletype"
+- name: MONTHDAY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.MONTHDAY
+  transformation:
+  - latest."monthday"
+- name: ISIGNOREPROCESSINGTIME
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.ISIGNOREPROCESSINGTIME
+  transformation:
+  - CASE latest."isignoreprocessingtime" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CRONPATTERN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.CRONPATTERN
+  transformation:
+  - latest."cronpattern"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3334
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"
+- name: RECORD_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.RECORD_ID
+  transformation:
+  - latest."record_id"
+- name: AD_SCHEDULER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.AD_SCHEDULER_UU
+  transformation:
+  - latest."ad_scheduler_uu"
+- name: AD_SCHEDULE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3332
+    expression: AD_SCHEDULE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3333
+    expression: AD_SCHEDULE_ID IN (SELECT "AD_SCHEDULE_ID" FROM ADEMPIERE__AD_SCHEDULE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.AD_SCHEDULE_ID
+  transformation:
+  - latest."ad_schedule_id"
+- name: R_MAILTEXT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3341
+    expression: R_MAILTEXT_ID IN (SELECT "R_MAILTEXT_ID" FROM ADEMPIERE__R_MAILTEXT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.R_MAILTEXT_ID
+  transformation:
+  - latest."r_mailtext_id"
+- name: REPORTOUTPUTTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - CSV
+  - HTML
+  - PDF
+  - XLS
+  - XLSX
+  rules:
+  - id: DQ-3340
+    expression: REPORTOUTPUTTYPE IN ('CSV', 'HTML', 'PDF', 'XLS', 'XLSX')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.REPORTOUTPUTTYPE
+  transformation:
+  - latest."reportoutputtype"
+- name: AD_PRINTFORMAT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3327
+    expression: AD_PRINTFORMAT_ID IN (SELECT "AD_PRINTFORMAT_ID" FROM ADEMPIERE__AD_PRINTFORMAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER.AD_PRINTFORMAT_ID
+  transformation:
+  - latest."ad_printformat_id"

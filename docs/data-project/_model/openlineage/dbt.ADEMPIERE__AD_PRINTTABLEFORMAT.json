@@ -1,0 +1,833 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "ea8235f3-f2d2-5db6-9174-9809570bb63b"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__AD_PRINTTABLEFORMAT",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.AD_PRINTTABLEFORMAT",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "AD_PRINTTABLEFORMAT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "HDR_PRINTFONT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "HDRTEXTFG_PRINTCOLOR_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "HDRTEXTBG_PRINTCOLOR_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "HDRLINE_PRINTCOLOR_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "FUNCT_PRINTFONT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "FUNCTBG_PRINTCOLOR_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "FUNCTFG_PRINTCOLOR_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "LINE_PRINTCOLOR_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "ISPAINTBOUNDARYLINES",
+       "type": "boolean"
+      },
+      {
+       "name": "ISPAINTHLINES",
+       "type": "boolean"
+      },
+      {
+       "name": "ISPAINTVLINES",
+       "type": "boolean"
+      },
+      {
+       "name": "ISPRINTFUNCTIONSYMBOLS",
+       "type": "boolean"
+      },
+      {
+       "name": "NAME",
+       "type": "varchar"
+      },
+      {
+       "name": "ISDEFAULT",
+       "type": "boolean"
+      },
+      {
+       "name": "IMAGEURL",
+       "type": "varchar"
+      },
+      {
+       "name": "HEADERLEFT",
+       "type": "varchar"
+      },
+      {
+       "name": "HEADERCENTER",
+       "type": "varchar"
+      },
+      {
+       "name": "HEADERRIGHT",
+       "type": "varchar"
+      },
+      {
+       "name": "FOOTERLEFT",
+       "type": "varchar"
+      },
+      {
+       "name": "FOOTERCENTER",
+       "type": "varchar"
+      },
+      {
+       "name": "FOOTERRIGHT",
+       "type": "varchar"
+      },
+      {
+       "name": "IMAGEISATTACHED",
+       "type": "boolean"
+      },
+      {
+       "name": "HDRSTROKE",
+       "type": "decimal(38,0)"
+      },
+      {
+       "name": "LINESTROKE",
+       "type": "decimal(38,0)"
+      },
+      {
+       "name": "HDRSTROKETYPE",
+       "type": "varchar"
+      },
+      {
+       "name": "LINESTROKETYPE",
+       "type": "varchar"
+      },
+      {
+       "name": "ISPAINTHEADERLINES",
+       "type": "boolean"
+      },
+      {
+       "name": "AD_IMAGE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISMULTILINEHEADER",
+       "type": "boolean"
+      },
+      {
+       "name": "AD_PRINTTABLEFORMAT_UU",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_IMAGE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "AD_IMAGE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_image_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_PRINTTABLEFORMAT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "AD_PRINTTABLEFORMAT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_printtableformat_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_PRINTTABLEFORMAT_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "AD_PRINTTABLEFORMAT_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_printtableformat_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"description\""
+          }
+         ]
+        }
+       ]
+      },
+      "FOOTERCENTER": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "FOOTERCENTER",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"footercenter\""
+          }
+         ]
+        }
+       ]
+      },
+      "FOOTERLEFT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "FOOTERLEFT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"footerleft\""
+          }
+         ]
+        }
+       ]
+      },
+      "FOOTERRIGHT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "FOOTERRIGHT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"footerright\""
+          }
+         ]
+        }
+       ]
+      },
+      "FUNCTBG_PRINTCOLOR_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "FUNCTBG_PRINTCOLOR_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"functbg_printcolor_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "FUNCTFG_PRINTCOLOR_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "FUNCTFG_PRINTCOLOR_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"functfg_printcolor_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "FUNCT_PRINTFONT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "FUNCT_PRINTFONT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"funct_printfont_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "HDRLINE_PRINTCOLOR_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "HDRLINE_PRINTCOLOR_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hdrline_printcolor_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "HDRSTROKE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "HDRSTROKE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hdrstroke\""
+          }
+         ]
+        }
+       ]
+      },
+      "HDRSTROKETYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "HDRSTROKETYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hdrstroketype\""
+          }
+         ]
+        }
+       ]
+      },
+      "HDRTEXTBG_PRINTCOLOR_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "HDRTEXTBG_PRINTCOLOR_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hdrtextbg_printcolor_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "HDRTEXTFG_PRINTCOLOR_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "HDRTEXTFG_PRINTCOLOR_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hdrtextfg_printcolor_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "HDR_PRINTFONT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "HDR_PRINTFONT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"hdr_printfont_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "HEADERCENTER": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "HEADERCENTER",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"headercenter\""
+          }
+         ]
+        }
+       ]
+      },
+      "HEADERLEFT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "HEADERLEFT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"headerleft\""
+          }
+         ]
+        }
+       ]
+      },
+      "HEADERRIGHT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "HEADERRIGHT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"headerright\""
+          }
+         ]
+        }
+       ]
+      },
+      "IMAGEISATTACHED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "IMAGEISATTACHED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"imageisattached\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "IMAGEURL": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "IMAGEURL",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"imageurl\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISDEFAULT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "ISDEFAULT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"isdefault\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISMULTILINEHEADER": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "ISMULTILINEHEADER",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"ismultilineheader\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISPAINTBOUNDARYLINES": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "ISPAINTBOUNDARYLINES",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"ispaintboundarylines\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISPAINTHEADERLINES": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "ISPAINTHEADERLINES",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"ispaintheaderlines\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISPAINTHLINES": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "ISPAINTHLINES",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"ispainthlines\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISPAINTVLINES": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "ISPAINTVLINES",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"ispaintvlines\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISPRINTFUNCTIONSYMBOLS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "ISPRINTFUNCTIONSYMBOLS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"isprintfunctionsymbols\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "LINESTROKE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "LINESTROKE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"linestroke\""
+          }
+         ]
+        }
+       ]
+      },
+      "LINESTROKETYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "LINESTROKETYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"linestroketype\""
+          }
+         ]
+        }
+       ]
+      },
+      "LINE_PRINTCOLOR_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "LINE_PRINTCOLOR_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"line_printcolor_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "NAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"name\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

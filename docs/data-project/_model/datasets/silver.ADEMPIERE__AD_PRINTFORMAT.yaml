@@ -1,0 +1,489 @@
+name: iceberg.silver_ADEMPIERE.AD_PRINTFORMAT
+layer: silver
+model: ADEMPIERE__AD_PRINTFORMAT
+page: target/silver/tables/adempiere__ad_printformat.md
+doc_id: DM-TGT-PHY
+specification: TR-106
+description: ''
+primary_key:
+- AD_PRINTFORMAT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT
+columns:
+- name: AD_PRINTFORMAT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2545
+    expression: AD_PRINTFORMAT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2546
+    expression: one row per AD_PRINTFORMAT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_PRINTFORMAT_ID
+  transformation:
+  - bronze."ad_printformat_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2539
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2540
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2559
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2555
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2556
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2567
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2568
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2566
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.NAME
+  transformation:
+  - bronze."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: ISTABLEBASED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2564
+    expression: ISTABLEBASED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.ISTABLEBASED
+  transformation:
+  - CASE bronze."istablebased" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISFORM
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2562
+    expression: ISFORM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.ISFORM
+  transformation:
+  - CASE bronze."isform" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: AD_Table_ID Definition
+  value_domain: []
+  rules:
+  - id: DQ-2552
+    expression: AD_TABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2553
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_TABLE_ID
+  transformation:
+  - bronze."ad_table_id"
+- name: AD_PRINTPAPER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2548
+    expression: AD_PRINTPAPER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2549
+    expression: AD_PRINTPAPER_ID IN (SELECT "AD_PRINTPAPER_ID" FROM ADEMPIERE__AD_PRINTPAPER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_PRINTPAPER_ID
+  transformation:
+  - bronze."ad_printpaper_id"
+- name: AD_PRINTCOLOR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2541
+    expression: AD_PRINTCOLOR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2542
+    expression: AD_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_PRINTCOLOR_ID
+  transformation:
+  - bronze."ad_printcolor_id"
+- name: AD_PRINTFONT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2543
+    expression: AD_PRINTFONT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2544
+    expression: AD_PRINTFONT_ID IN (SELECT "AD_PRINTFONT_ID" FROM ADEMPIERE__AD_PRINTFONT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_PRINTFONT_ID
+  transformation:
+  - bronze."ad_printfont_id"
+- name: ISSTANDARDHEADERFOOTER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2563
+    expression: ISSTANDARDHEADERFOOTER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.ISSTANDARDHEADERFOOTER
+  transformation:
+  - CASE bronze."isstandardheaderfooter" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: HEADERMARGIN
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2558
+    expression: HEADERMARGIN IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.HEADERMARGIN
+  transformation:
+  - bronze."headermargin"
+- name: FOOTERMARGIN
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2557
+    expression: FOOTERMARGIN IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.FOOTERMARGIN
+  transformation:
+  - bronze."footermargin"
+- name: CREATECOPY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.CREATECOPY
+  transformation:
+  - bronze."createcopy"
+- name: AD_REPORTVIEW_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2551
+    expression: AD_REPORTVIEW_ID IN (SELECT "AD_REPORTVIEW_ID" FROM ADEMPIERE__AD_REPORTVIEW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_REPORTVIEW_ID
+  transformation:
+  - bronze."ad_reportview_id"
+- name: AD_PRINTTABLEFORMAT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2550
+    expression: AD_PRINTTABLEFORMAT_ID IN (SELECT "AD_PRINTTABLEFORMAT_ID" FROM ADEMPIERE__AD_PRINTTABLEFORMAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_PRINTTABLEFORMAT_ID
+  transformation:
+  - bronze."ad_printtableformat_id"
+- name: PRINTERNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.PRINTERNAME
+  transformation:
+  - bronze."printername"
+- name: ISDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2561
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.ISDEFAULT
+  transformation:
+  - CASE bronze."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: JASPERPROCESS_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2565
+    expression: JASPERPROCESS_ID IN (SELECT "AD_PROCESS_ID" FROM ADEMPIERE__AD_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.JASPERPROCESS_ID
+  transformation:
+  - bronze."jasperprocess_id"
+- name: CLASSNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.CLASSNAME
+  transformation:
+  - bronze."classname"
+- name: ARGS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.ARGS
+  transformation:
+  - bronze."args"
+- name: AD_PRINTFORMAT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_PRINTFORMAT_UU
+  transformation:
+  - bronze."ad_printformat_uu"
+- name: AD_WINDOW_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2554
+    expression: AD_WINDOW_ID IN (SELECT "AD_WINDOW_ID" FROM ADEMPIERE__AD_WINDOW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_WINDOW_ID
+  transformation:
+  - bronze."ad_window_id"
+- name: ISBREAKPAGEPERRECORD
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2560
+    expression: ISBREAKPAGEPERRECORD IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.ISBREAKPAGEPERRECORD
+  transformation:
+  - CASE bronze."isbreakpageperrecord" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_PRINTHEADERFOOTER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2547
+    expression: AD_PRINTHEADERFOOTER_ID IN (SELECT "AD_PRINTHEADERFOOTER_ID" FROM ADEMPIERE__AD_PRINTHEADERFOOTER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.AD_PRINTHEADERFOOTER_ID
+  transformation:
+  - bronze."ad_printheaderfooter_id"
+- name: FILENAMEPATTERN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMAT.FILENAMEPATTERN
+  transformation:
+  - bronze."filenamepattern"

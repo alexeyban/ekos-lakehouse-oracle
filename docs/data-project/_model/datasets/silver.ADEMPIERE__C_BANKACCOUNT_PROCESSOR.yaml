@@ -1,0 +1,418 @@
+name: iceberg.silver_ADEMPIERE.C_BANKACCOUNT_PROCESSOR
+layer: silver
+model: ADEMPIERE__C_BANKACCOUNT_PROCESSOR
+page: target/silver/tables/adempiere__c_bankaccount_processor.md
+doc_id: DM-TGT-PHY
+specification: TR-364
+description: ''
+primary_key:
+- C_BANKACCOUNT_ID
+- C_PAYMENTPROCESSOR_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-7156
+  expression: one row per (C_BANKACCOUNT_ID, C_PAYMENTPROCESSOR_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7141
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7142
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: C_BANKACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7145
+    expression: C_BANKACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7146
+    expression: C_BANKACCOUNT_ID IN (SELECT "C_BANKACCOUNT_ID" FROM ADEMPIERE__C_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_BANKACCOUNT_ID
+  transformation:
+  - latest."c_bankaccount_id"
+- name: C_BANKACCOUNT_PROCESSOR_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_BANKACCOUNT_PROCESSOR_UU
+  transformation:
+  - latest."c_bankaccount_processor_uu"
+- name: C_PAYMENTPROCESSOR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7148
+    expression: C_PAYMENTPROCESSOR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7149
+    expression: C_PAYMENTPROCESSOR_ID IN (SELECT "C_PAYMENTPROCESSOR_ID" FROM ADEMPIERE__C_PAYMENTPROCESSOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_PAYMENTPROCESSOR_ID
+  transformation:
+  - latest."c_paymentprocessor_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7143
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7144
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7150
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7153
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7154
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ACCEPTAMEX
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7131
+    expression: ACCEPTAMEX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTAMEX
+  transformation:
+  - CASE latest."acceptamex" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTATM
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7132
+    expression: ACCEPTATM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTATM
+  transformation:
+  - CASE latest."acceptatm" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTCHECK
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7133
+    expression: ACCEPTCHECK IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTCHECK
+  transformation:
+  - CASE latest."acceptcheck" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTCORPORATE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7134
+    expression: ACCEPTCORPORATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTCORPORATE
+  transformation:
+  - CASE latest."acceptcorporate" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTDINERS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7135
+    expression: ACCEPTDINERS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDINERS
+  transformation:
+  - CASE latest."acceptdiners" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTDIRECTDEBIT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7136
+    expression: ACCEPTDIRECTDEBIT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDIRECTDEBIT
+  transformation:
+  - CASE latest."acceptdirectdebit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTDIRECTDEPOSIT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7137
+    expression: ACCEPTDIRECTDEPOSIT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDIRECTDEPOSIT
+  transformation:
+  - CASE latest."acceptdirectdeposit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTDISCOVER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7138
+    expression: ACCEPTDISCOVER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDISCOVER
+  transformation:
+  - CASE latest."acceptdiscover" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTMC
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7139
+    expression: ACCEPTMC IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTMC
+  transformation:
+  - CASE latest."acceptmc" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTVISA
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7140
+    expression: ACCEPTVISA IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTVISA
+  transformation:
+  - CASE latest."acceptvisa" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PARTNERID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.PARTNERID
+  transformation:
+  - latest."partnerid"
+- name: VENDORID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.VENDORID
+  transformation:
+  - latest."vendorid"
+- name: USERID
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7155
+    expression: USERID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.USERID
+  transformation:
+  - latest."userid"
+- name: PASSWORD
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7151
+    expression: PASSWORD IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.PASSWORD
+  transformation:
+  - latest."password"
+- name: MINIMUMAMT
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.MINIMUMAMT
+  transformation:
+  - latest."minimumamt"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7147
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: REQUIREVV
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7152
+    expression: REQUIREVV IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR.REQUIREVV
+  transformation:
+  - CASE latest."requirevv" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

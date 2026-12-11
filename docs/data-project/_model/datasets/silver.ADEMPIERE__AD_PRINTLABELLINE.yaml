@@ -1,0 +1,293 @@
+name: iceberg.silver_ADEMPIERE.AD_PRINTLABELLINE
+layer: silver
+model: ADEMPIERE__AD_PRINTLABELLINE
+page: target/silver/tables/adempiere__ad_printlabelline.md
+doc_id: DM-TGT-PHY
+specification: TR-113
+description: ''
+primary_key:
+- AD_PRINTLABELLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE
+columns:
+- name: AD_PRINTLABELLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2715
+    expression: AD_PRINTLABELLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2716
+    expression: one row per AD_PRINTLABELLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.AD_PRINTLABELLINE_ID
+  transformation:
+  - latest."ad_printlabelline_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2710
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2714
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2721
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2719
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2720
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2726
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2727
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_PRINTLABEL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2717
+    expression: AD_PRINTLABEL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2718
+    expression: AD_PRINTLABEL_ID IN (SELECT "AD_PRINTLABEL_ID" FROM ADEMPIERE__AD_PRINTLABEL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.AD_PRINTLABEL_ID
+  transformation:
+  - latest."ad_printlabel_id"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2724
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.NAME
+  transformation:
+  - latest."name"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2725
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.SEQNO
+  transformation:
+  - latest."seqno"
+- name: LABELFORMATTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - F
+  - T
+  rules:
+  - id: DQ-2722
+    expression: LABELFORMATTYPE IN ('F', 'T')
+    dimension: Validity
+  - id: DQ-2723
+    expression: LABELFORMATTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.LABELFORMATTYPE
+  transformation:
+  - latest."labelformattype"
+- name: PRINTNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.PRINTNAME
+  transformation:
+  - latest."printname"
+- name: AD_COLUMN_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2711
+    expression: AD_COLUMN_ID IN (SELECT "AD_COLUMN_ID" FROM ADEMPIERE__AD_COLUMN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.AD_COLUMN_ID
+  transformation:
+  - latest."ad_column_id"
+- name: AD_LABELPRINTERFUNCTION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2712
+    expression: AD_LABELPRINTERFUNCTION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2713
+    expression: AD_LABELPRINTERFUNCTION_ID IN (SELECT "AD_LABELPRINTERFUNCTION_ID" FROM ADEMPIERE__AD_LABELPRINTERFUNCTION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.AD_LABELPRINTERFUNCTION_ID
+  transformation:
+  - latest."ad_labelprinterfunction_id"
+- name: XPOSITION
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2728
+    expression: XPOSITION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.XPOSITION
+  transformation:
+  - latest."xposition"
+- name: YPOSITION
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2729
+    expression: YPOSITION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.YPOSITION
+  transformation:
+  - latest."yposition"
+- name: AD_PRINTLABELLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTLABELLINE.AD_PRINTLABELLINE_UU
+  transformation:
+  - latest."ad_printlabelline_uu"

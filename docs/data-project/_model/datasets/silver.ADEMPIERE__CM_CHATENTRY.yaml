@@ -1,0 +1,299 @@
+name: iceberg.silver_ADEMPIERE.CM_CHATENTRY
+layer: silver
+model: ADEMPIERE__CM_CHATENTRY
+page: target/silver/tables/adempiere__cm_chatentry.md
+doc_id: DM-TGT-PHY
+specification: TR-320
+description: ''
+primary_key:
+- CM_CHATENTRY_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY
+columns:
+- name: CM_CHATENTRY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6310
+    expression: CM_CHATENTRY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6311
+    expression: one row per CM_CHATENTRY_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CM_CHATENTRY_ID
+  transformation:
+  - latest."cm_chatentry_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6303
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6304
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6318
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6316
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6317
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6320
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6321
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: CM_CHAT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6312
+    expression: CM_CHAT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6313
+    expression: CM_CHAT_ID IN (SELECT "CM_CHAT_ID" FROM ADEMPIERE__CM_CHAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CM_CHAT_ID
+  transformation:
+  - latest."cm_chat_id"
+- name: CONFIDENTIALTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - C
+  - I
+  - P
+  rules:
+  - id: DQ-6314
+    expression: CONFIDENTIALTYPE IN ('A', 'C', 'I', 'P')
+    dimension: Validity
+  - id: DQ-6315
+    expression: CONFIDENTIALTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CONFIDENTIALTYPE
+  transformation:
+  - latest."confidentialtype"
+- name: CHARACTERDATA
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CHARACTERDATA
+  transformation:
+  - latest."characterdata"
+- name: CM_CHATENTRYPARENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6309
+    expression: CM_CHATENTRYPARENT_ID IN (SELECT "CM_CHATENTRY_ID" FROM ADEMPIERE__CM_CHATENTRY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CM_CHATENTRYPARENT_ID
+  transformation:
+  - latest."cm_chatentryparent_id"
+- name: CM_CHATENTRYGRANDPARENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6308
+    expression: CM_CHATENTRYGRANDPARENT_ID IN (SELECT "CM_CHATENTRY_ID" FROM ADEMPIERE__CM_CHATENTRY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CM_CHATENTRYGRANDPARENT_ID
+  transformation:
+  - latest."cm_chatentrygrandparent_id"
+- name: CHATENTRYTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - F
+  - N
+  - W
+  rules:
+  - id: DQ-6306
+    expression: CHATENTRYTYPE IN ('F', 'N', 'W')
+    dimension: Validity
+  - id: DQ-6307
+    expression: CHATENTRYTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CHATENTRYTYPE
+  transformation:
+  - latest."chatentrytype"
+- name: MODERATORSTATUS
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - P
+  - R
+  - S
+  rules:
+  - id: DQ-6319
+    expression: MODERATORSTATUS IN ('N', 'P', 'R', 'S')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.MODERATORSTATUS
+  transformation:
+  - latest."moderatorstatus"
+- name: SUBJECT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.SUBJECT
+  transformation:
+  - latest."subject"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6305
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: CM_CHATENTRY_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.CM_CHATENTRY_UU
+  transformation:
+  - latest."cm_chatentry_uu"

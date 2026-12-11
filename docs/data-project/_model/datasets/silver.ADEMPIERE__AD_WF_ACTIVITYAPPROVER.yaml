@@ -1,0 +1,186 @@
+name: iceberg.silver_ADEMPIERE.AD_WF_ACTIVITYAPPROVER
+layer: silver
+model: ADEMPIERE__AD_WF_ACTIVITYAPPROVER
+page: target/silver/tables/adempiere__ad_wf_activityapprover.md
+doc_id: DM-TGT-PHY
+specification: TR-219
+description: ''
+primary_key:
+- AD_WF_ACTIVITYAPPROVER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER
+columns:
+- name: AD_WF_ACTIVITYAPPROVER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4501
+    expression: AD_WF_ACTIVITYAPPROVER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4502
+    expression: one row per AD_WF_ACTIVITYAPPROVER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_WF_ACTIVITYAPPROVER_ID
+  transformation:
+  - latest."ad_wf_activityapprover_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4497
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4498
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4505
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4506
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: AD_WF_ACTIVITYAPPROVER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_WF_ACTIVITYAPPROVER_UU
+  transformation:
+  - latest."ad_wf_activityapprover_uu"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4507
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4508
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4509
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_WF_ACTIVITY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4503
+    expression: AD_WF_ACTIVITY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4504
+    expression: AD_WF_ACTIVITY_ID IN (SELECT "AD_WF_ACTIVITY_ID" FROM ADEMPIERE__AD_WF_ACTIVITY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_WF_ACTIVITY_ID
+  transformation:
+  - latest."ad_wf_activity_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4499
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4500
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"

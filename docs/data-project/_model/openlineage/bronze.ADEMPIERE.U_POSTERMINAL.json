@@ -1,0 +1,793 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "d5e109a8-6705-5a21-acd2-3f900ecf6be8"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "bronze.ADEMPIERE.U_POSTERMINAL",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "TRINO",
+    "jobType": "QUERY"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "idempiere.ADEMPIERE.U_POSTERMINAL"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.U_POSTERMINAL",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AUTOLOCK",
+       "type": "varchar"
+      },
+      {
+       "name": "CARD_BANKACCOUNT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CARDTRANSFERBANKACCOUNT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CARDTRANSFERCASHBOOK_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CARDTRANSFERTYPE",
+       "type": "varchar"
+      },
+      {
+       "name": "CASHBOOKTRANSFERTYPE",
+       "type": "varchar"
+      },
+      {
+       "name": "CASHTRANSFERBANKACCOUNT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CASHTRANSFERCASHBOOK_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_CASHBOOK_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_CASHBPARTNER_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CHECK_BANKACCOUNT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CHECKTRANSFERBANKACCOUNT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CHECKTRANSFERCASHBOOK_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CHECKTRANSFERTYPE",
+       "type": "varchar"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "C_TEMPLATEBPARTNER_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "HELP",
+       "type": "varchar"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "varchar"
+      },
+      {
+       "name": "LASTLOCKTIME",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "LOCKED",
+       "type": "varchar"
+      },
+      {
+       "name": "LOCKTIME",
+       "type": "bigint"
+      },
+      {
+       "name": "M_WAREHOUSE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "NAME",
+       "type": "varchar"
+      },
+      {
+       "name": "PO_PRICELIST_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "PRINTERNAME",
+       "type": "varchar"
+      },
+      {
+       "name": "SALESREP_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "SO_PRICELIST_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "UNLOCKINGTIME",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "U_POSTERMINAL_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "VALUE",
+       "type": "varchar"
+      },
+      {
+       "name": "U_POSTERMINAL_UU",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_CLIENT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_ORG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AUTOLOCK": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "AUTOLOCK",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AUTOLOCK\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "CARDTRANSFERBANKACCOUNT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CARDTRANSFERBANKACCOUNT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CARDTRANSFERBANKACCOUNT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CARDTRANSFERCASHBOOK_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CARDTRANSFERCASHBOOK_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CARDTRANSFERCASHBOOK_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CARDTRANSFERTYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CARDTRANSFERTYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CARDTRANSFERTYPE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "CARD_BANKACCOUNT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CARD_BANKACCOUNT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CARD_BANKACCOUNT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CASHBOOKTRANSFERTYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CASHBOOKTRANSFERTYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CASHBOOKTRANSFERTYPE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "CASHTRANSFERBANKACCOUNT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CASHTRANSFERBANKACCOUNT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CASHTRANSFERBANKACCOUNT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CASHTRANSFERCASHBOOK_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CASHTRANSFERCASHBOOK_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CASHTRANSFERCASHBOOK_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CHECKTRANSFERBANKACCOUNT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CHECKTRANSFERBANKACCOUNT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CHECKTRANSFERBANKACCOUNT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CHECKTRANSFERCASHBOOK_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CHECKTRANSFERCASHBOOK_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CHECKTRANSFERCASHBOOK_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CHECKTRANSFERTYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CHECKTRANSFERTYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CHECKTRANSFERTYPE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "CHECK_BANKACCOUNT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CHECK_BANKACCOUNT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CHECK_BANKACCOUNT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_CASHBOOK_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "C_CASHBOOK_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_CASHBOOK_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_CASHBPARTNER_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "C_CASHBPARTNER_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_CASHBPARTNER_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_TEMPLATEBPARTNER_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "C_TEMPLATEBPARTNER_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_TEMPLATEBPARTNER_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "HELP": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "HELP",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISACTIVE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "LASTLOCKTIME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "LASTLOCKTIME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"LASTLOCKTIME\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "LOCKED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "LOCKED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"LOCKED\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "LOCKTIME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "LOCKTIME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"LOCKTIME\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "M_WAREHOUSE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "M_WAREHOUSE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"M_WAREHOUSE_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "NAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "PO_PRICELIST_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "PO_PRICELIST_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"PO_PRICELIST_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "PRINTERNAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "PRINTERNAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SALESREP_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "SALESREP_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"SALESREP_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "SO_PRICELIST_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "SO_PRICELIST_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"SO_PRICELIST_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "UNLOCKINGTIME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "UNLOCKINGTIME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UNLOCKINGTIME\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "U_POSTERMINAL_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "U_POSTERMINAL_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"U_POSTERMINAL_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "U_POSTERMINAL_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "U_POSTERMINAL_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "VALUE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.U_POSTERMINAL",
+         "field": "VALUE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

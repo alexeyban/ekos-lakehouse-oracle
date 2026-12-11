@@ -1,0 +1,519 @@
+name: iceberg.silver_ADEMPIERE.T_REPORT
+layer: silver
+model: ADEMPIERE__T_REPORT
+page: target/silver/tables/adempiere__t_report.md
+doc_id: DM-TGT-PHY
+specification: TR-826
+description: Temporary Store for Report Data
+primary_key:
+- AD_PINSTANCE_ID
+- PA_REPORTLINE_ID
+- RECORD_ID
+- FACT_ACCT_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-15934
+  expression: one row per (AD_PINSTANCE_ID, PA_REPORTLINE_ID, RECORD_ID, FACT_ACCT_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.T_REPORT
+columns:
+- name: AD_PINSTANCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15928
+    expression: AD_PINSTANCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15929
+    expression: AD_PINSTANCE_ID IN (SELECT "AD_PINSTANCE_ID" FROM ADEMPIERE__AD_PINSTANCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.AD_PINSTANCE_ID
+  transformation:
+  - bronze."ad_pinstance_id"
+- name: PA_REPORTLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15931
+    expression: PA_REPORTLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15932
+    expression: PA_REPORTLINE_ID IN (SELECT "PA_REPORTLINE_ID" FROM ADEMPIERE__PA_REPORTLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.PA_REPORTLINE_ID
+  transformation:
+  - bronze."pa_reportline_id"
+- name: RECORD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15933
+    expression: RECORD_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.RECORD_ID
+  transformation:
+  - bronze."record_id"
+- name: FACT_ACCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15930
+    expression: FACT_ACCT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.FACT_ACCT_ID
+  transformation:
+  - bronze."fact_acct_id"
+- name: SEQNO
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.SEQNO
+  transformation:
+  - bronze."seqno"
+- name: LEVELNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.LEVELNO
+  transformation:
+  - bronze."levelno"
+- name: NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.NAME
+  transformation:
+  - bronze."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: COL_0
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_0
+  transformation:
+  - bronze."col_0"
+- name: COL_2
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_2
+  transformation:
+  - bronze."col_2"
+- name: COL_1
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_1
+  transformation:
+  - bronze."col_1"
+- name: COL_3
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_3
+  transformation:
+  - bronze."col_3"
+- name: COL_4
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_4
+  transformation:
+  - bronze."col_4"
+- name: COL_5
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_5
+  transformation:
+  - bronze."col_5"
+- name: COL_6
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_6
+  transformation:
+  - bronze."col_6"
+- name: COL_7
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_7
+  transformation:
+  - bronze."col_7"
+- name: COL_8
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_8
+  transformation:
+  - bronze."col_8"
+- name: COL_9
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_9
+  transformation:
+  - bronze."col_9"
+- name: COL_10
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_10
+  transformation:
+  - bronze."col_10"
+- name: COL_11
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_11
+  transformation:
+  - bronze."col_11"
+- name: COL_12
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_12
+  transformation:
+  - bronze."col_12"
+- name: COL_13
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_13
+  transformation:
+  - bronze."col_13"
+- name: COL_14
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_14
+  transformation:
+  - bronze."col_14"
+- name: COL_15
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_15
+  transformation:
+  - bronze."col_15"
+- name: COL_16
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_16
+  transformation:
+  - bronze."col_16"
+- name: COL_17
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_17
+  transformation:
+  - bronze."col_17"
+- name: COL_18
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_18
+  transformation:
+  - bronze."col_18"
+- name: COL_19
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_19
+  transformation:
+  - bronze."col_19"
+- name: COL_20
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_20
+  transformation:
+  - bronze."col_20"
+- name: T_REPORT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.T_REPORT_UU
+  transformation:
+  - bronze."t_report_uu"
+- name: COL_21
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_21
+  transformation:
+  - bronze."col_21"
+- name: COL_22
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_22
+  transformation:
+  - bronze."col_22"
+- name: COL_23
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_23
+  transformation:
+  - bronze."col_23"
+- name: COL_24
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_24
+  transformation:
+  - bronze."col_24"
+- name: COL_25
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_25
+  transformation:
+  - bronze."col_25"
+- name: COL_26
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_26
+  transformation:
+  - bronze."col_26"
+- name: COL_27
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_27
+  transformation:
+  - bronze."col_27"
+- name: COL_28
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_28
+  transformation:
+  - bronze."col_28"
+- name: COL_29
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_29
+  transformation:
+  - bronze."col_29"
+- name: COL_30
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.T_REPORT.COL_30
+  transformation:
+  - bronze."col_30"

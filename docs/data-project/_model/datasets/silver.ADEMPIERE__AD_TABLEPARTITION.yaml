@@ -1,0 +1,237 @@
+name: iceberg.silver_ADEMPIERE.AD_TABLEPARTITION
+layer: silver
+model: ADEMPIERE__AD_TABLEPARTITION
+page: target/silver/tables/adempiere__ad_tablepartition.md
+doc_id: DM-TGT-PHY
+specification: TR-167
+description: ''
+primary_key:
+- AD_TABLEPARTITION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3671
+    expression: AD_TABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3672
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"
+- name: AD_TABLEPARTITION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3669
+    expression: AD_TABLEPARTITION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3670
+    expression: one row per AD_TABLEPARTITION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.AD_TABLEPARTITION_ID
+  transformation:
+  - latest."ad_tablepartition_id"
+- name: AD_TABLEPARTITION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.AD_TABLEPARTITION_UU
+  transformation:
+  - latest."ad_tablepartition_uu"
+- name: CREATED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: EXPRESSIONPARTITION
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3673
+    expression: EXPRESSIONPARTITION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.EXPRESSIONPARTITION
+  transformation:
+  - latest."expressionpartition"
+- name: ISACTIVE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3675
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.NAME
+  transformation:
+  - latest."name"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_COLUMN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3667
+    expression: AD_COLUMN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3668
+    expression: AD_COLUMN_ID IN (SELECT "AD_COLUMN_ID" FROM ADEMPIERE__AD_COLUMN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.AD_COLUMN_ID
+  transformation:
+  - latest."ad_column_id"
+- name: ISPARTITIONATTACHED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3674
+    expression: ISPARTITIONATTACHED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.ISPARTITIONATTACHED
+  transformation:
+  - CASE latest."ispartitionattached" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PARENT_TABLEPARTITION_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3676
+    expression: PARENT_TABLEPARTITION_ID IN (SELECT "AD_TABLEPARTITION_ID" FROM ADEMPIERE__AD_TABLEPARTITION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TABLEPARTITION.PARENT_TABLEPARTITION_ID
+  transformation:
+  - latest."parent_tablepartition_id"

@@ -1,0 +1,277 @@
+name: iceberg.silver_ADEMPIERE.AD_PINSTANCE_PARA
+layer: silver
+model: ADEMPIERE__AD_PINSTANCE_PARA
+page: target/silver/tables/adempiere__ad_pinstance_para.md
+doc_id: DM-TGT-PHY
+specification: TR-099
+description: ''
+primary_key:
+- AD_PINSTANCE_ID
+- SEQNO
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-2438
+  expression: one row per (AD_PINSTANCE_ID, SEQNO)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA
+columns:
+- name: AD_PINSTANCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2432
+    expression: AD_PINSTANCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2433
+    expression: AD_PINSTANCE_ID IN (SELECT "AD_PINSTANCE_ID" FROM ADEMPIERE__AD_PINSTANCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.AD_PINSTANCE_ID
+  transformation:
+  - latest."ad_pinstance_id"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2436
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.SEQNO
+  transformation:
+  - latest."seqno"
+- name: PARAMETERNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.PARAMETERNAME
+  transformation:
+  - latest."parametername"
+- name: P_NUMBER
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.P_NUMBER
+  transformation:
+  - latest."p_number"
+- name: P_NUMBER_TO
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.P_NUMBER_TO
+  transformation:
+  - latest."p_number_to"
+- name: P_DATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.P_DATE
+  transformation:
+  - latest."p_date"
+- name: P_DATE_TO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.P_DATE_TO
+  transformation:
+  - latest."p_date_to"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2434
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2437
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ISACTIVE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_PINSTANCE_PARA_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.AD_PINSTANCE_PARA_UU
+  transformation:
+  - latest."ad_pinstance_para_uu"
+- name: INFO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.INFO
+  transformation:
+  - latest."info"
+- name: INFO_TO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.INFO_TO
+  transformation:
+  - latest."info_to"
+- name: P_STRING
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.P_STRING
+  transformation:
+  - latest."p_string"
+- name: P_STRING_TO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.P_STRING_TO
+  transformation:
+  - latest."p_string_to"
+- name: ISNOTCLAUSE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2435
+    expression: ISNOTCLAUSE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA.ISNOTCLAUSE
+  transformation:
+  - CASE latest."isnotclause" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

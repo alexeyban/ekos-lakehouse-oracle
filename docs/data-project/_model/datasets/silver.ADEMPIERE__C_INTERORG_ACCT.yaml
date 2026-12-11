@@ -1,0 +1,212 @@
+name: iceberg.silver_ADEMPIERE.C_INTERORG_ACCT
+layer: silver
+model: ADEMPIERE__C_INTERORG_ACCT
+page: target/silver/tables/adempiere__c_interorg_acct.md
+doc_id: DM-TGT-PHY
+specification: TR-435
+description: ''
+primary_key:
+- C_ACCTSCHEMA_ID
+- AD_ORG_ID
+- AD_ORGTO_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-8480
+  expression: one row per (C_ACCTSCHEMA_ID, AD_ORG_ID, AD_ORGTO_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT
+columns:
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8471
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8472
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.C_ACCTSCHEMA_ID
+  transformation:
+  - latest."c_acctschema_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8467
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8468
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_ORGTO_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8465
+    expression: AD_ORGTO_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8466
+    expression: AD_ORGTO_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.AD_ORGTO_ID
+  transformation:
+  - latest."ad_orgto_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8464
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8477
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8469
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8470
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8478
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8479
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: INTERCOMPANYDUETO_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8475
+    expression: INTERCOMPANYDUETO_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8476
+    expression: INTERCOMPANYDUETO_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.INTERCOMPANYDUETO_ACCT
+  transformation:
+  - latest."intercompanydueto_acct"
+- name: INTERCOMPANYDUEFROM_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8473
+    expression: INTERCOMPANYDUEFROM_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8474
+    expression: INTERCOMPANYDUEFROM_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.INTERCOMPANYDUEFROM_ACCT
+  transformation:
+  - latest."intercompanyduefrom_acct"
+- name: C_INTERORG_ACCT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INTERORG_ACCT.C_INTERORG_ACCT_UU
+  transformation:
+  - latest."c_interorg_acct_uu"

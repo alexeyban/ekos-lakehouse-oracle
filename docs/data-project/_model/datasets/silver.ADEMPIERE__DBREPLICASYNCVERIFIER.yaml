@@ -1,0 +1,26 @@
+name: iceberg.silver_ADEMPIERE.DBREPLICASYNCVERIFIER
+layer: silver
+model: ADEMPIERE__DBREPLICASYNCVERIFIER
+page: target/silver/tables/adempiere__dbreplicasyncverifier.md
+doc_id: DM-TGT-PHY
+specification: TR-541
+description: ''
+primary_key: []
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.DBREPLICASYNCVERIFIER
+columns:
+- name: LASTUPDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DBREPLICASYNCVERIFIER.LASTUPDATE
+  transformation:
+  - bronze."lastupdate"

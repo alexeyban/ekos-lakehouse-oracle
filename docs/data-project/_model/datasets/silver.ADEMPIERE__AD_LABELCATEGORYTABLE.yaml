@@ -1,0 +1,177 @@
+name: iceberg.silver_ADEMPIERE.AD_LABELCATEGORYTABLE
+layer: silver
+model: ADEMPIERE__AD_LABELCATEGORYTABLE
+page: target/silver/tables/adempiere__ad_labelcategorytable.md
+doc_id: DM-TGT-PHY
+specification: TR-067
+description: ''
+primary_key:
+- AD_LABELCATEGORYTABLE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE
+columns:
+- name: AD_LABELCATEGORYTABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1963
+    expression: AD_LABELCATEGORYTABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1964
+    expression: one row per AD_LABELCATEGORYTABLE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.AD_LABELCATEGORYTABLE_ID
+  transformation:
+  - latest."ad_labelcategorytable_id"
+- name: AD_LABELCATEGORYTABLE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.AD_LABELCATEGORYTABLE_UU
+  transformation:
+  - latest."ad_labelcategorytable_uu"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ISACTIVE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: AD_LABELCATEGORY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1965
+    expression: AD_LABELCATEGORY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1966
+    expression: AD_LABELCATEGORY_ID IN (SELECT "AD_LABELCATEGORY_ID" FROM ADEMPIERE__AD_LABELCATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.AD_LABELCATEGORY_ID
+  transformation:
+  - latest."ad_labelcategory_id"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1967
+    expression: AD_TABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1968
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"

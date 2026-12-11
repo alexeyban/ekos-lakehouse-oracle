@@ -1,0 +1,288 @@
+name: iceberg.silver_ADEMPIERE.C_REVENUERECOGNITION_PLAN
+layer: silver
+model: ADEMPIERE__C_REVENUERECOGNITION_PLAN
+page: target/silver/tables/adempiere__c_revenuerecognition_plan.md
+doc_id: DM-TGT-PHY
+specification: TR-495
+description: Based on on Plan, the GL Journals are generated
+primary_key:
+- C_REVENUERECOGNITION_PLAN_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN
+columns:
+- name: C_REVENUERECOGNITION_PLAN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9843
+    expression: C_REVENUERECOGNITION_PLAN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9844
+    expression: one row per C_REVENUERECOGNITION_PLAN_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.C_REVENUERECOGNITION_PLAN_ID
+  transformation:
+  - latest."c_revenuerecognition_plan_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9831
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9832
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9845
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9833
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9834
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9852
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9853
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9835
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9836
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.C_ACCTSCHEMA_ID
+  transformation:
+  - latest."c_acctschema_id"
+- name: C_REVENUERECOGNITION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9841
+    expression: C_REVENUERECOGNITION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9842
+    expression: C_REVENUERECOGNITION_ID IN (SELECT "C_REVENUERECOGNITION_ID" FROM ADEMPIERE__C_REVENUERECOGNITION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.C_REVENUERECOGNITION_ID
+  transformation:
+  - latest."c_revenuerecognition_id"
+- name: C_INVOICELINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9839
+    expression: C_INVOICELINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9840
+    expression: C_INVOICELINE_ID IN (SELECT "C_INVOICELINE_ID" FROM ADEMPIERE__C_INVOICELINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.C_INVOICELINE_ID
+  transformation:
+  - latest."c_invoiceline_id"
+- name: UNEARNEDREVENUE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9850
+    expression: UNEARNEDREVENUE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9851
+    expression: UNEARNEDREVENUE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.UNEARNEDREVENUE_ACCT
+  transformation:
+  - latest."unearnedrevenue_acct"
+- name: P_REVENUE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9846
+    expression: P_REVENUE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9847
+    expression: P_REVENUE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.P_REVENUE_ACCT
+  transformation:
+  - latest."p_revenue_acct"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: Dericed From Invoice
+  value_domain: []
+  rules:
+  - id: DQ-9837
+    expression: C_CURRENCY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9838
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: TOTALAMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9849
+    expression: TOTALAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.TOTALAMT
+  transformation:
+  - latest."totalamt"
+- name: RECOGNIZEDAMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9848
+    expression: RECOGNIZEDAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.RECOGNIZEDAMT
+  transformation:
+  - latest."recognizedamt"
+- name: C_REVENUERECOGNITION_PLAN_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOGNITION_PLAN.C_REVENUERECOGNITION_PLAN_UU
+  transformation:
+  - latest."c_revenuerecognition_plan_uu"

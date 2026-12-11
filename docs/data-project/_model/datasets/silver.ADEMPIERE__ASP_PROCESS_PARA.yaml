@@ -1,0 +1,204 @@
+name: iceberg.silver_ADEMPIERE.ASP_PROCESS_PARA
+layer: silver
+model: ADEMPIERE__ASP_PROCESS_PARA
+page: target/silver/tables/adempiere__asp_process_para.md
+doc_id: DM-TGT-PHY
+specification: TR-251
+description: ''
+primary_key:
+- ASP_PROCESS_PARA_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5052
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5053
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_PROCESS_PARA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5054
+    expression: AD_PROCESS_PARA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5055
+    expression: AD_PROCESS_PARA_ID IN (SELECT "AD_PROCESS_PARA_ID" FROM ADEMPIERE__AD_PROCESS_PARA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.AD_PROCESS_PARA_ID
+  transformation:
+  - latest."ad_process_para_id"
+- name: ASP_STATUS
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - H
+  - S
+  - U
+  rules:
+  - id: DQ-5059
+    expression: ASP_STATUS IN ('H', 'S', 'U')
+    dimension: Validity
+  - id: DQ-5060
+    expression: ASP_STATUS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.ASP_STATUS
+  transformation:
+  - latest."asp_status"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5061
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5062
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5063
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5064
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5065
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ASP_PROCESS_PARA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5057
+    expression: ASP_PROCESS_PARA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5058
+    expression: one row per ASP_PROCESS_PARA_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.ASP_PROCESS_PARA_ID
+  transformation:
+  - latest."asp_process_para_id"
+- name: ASP_PROCESS_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5056
+    expression: ASP_PROCESS_ID IN (SELECT "ASP_PROCESS_ID" FROM ADEMPIERE__ASP_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.ASP_PROCESS_ID
+  transformation:
+  - latest."asp_process_id"
+- name: ASP_PROCESS_PARA_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_PROCESS_PARA.ASP_PROCESS_PARA_UU
+  transformation:
+  - latest."asp_process_para_uu"

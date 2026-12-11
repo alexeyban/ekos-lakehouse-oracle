@@ -1,0 +1,243 @@
+name: iceberg.silver_ADEMPIERE.AD_STATUSLINE
+layer: silver
+model: ADEMPIERE__AD_STATUSLINE
+page: target/silver/tables/adempiere__ad_statusline.md
+doc_id: DM-TGT-PHY
+specification: TR-157
+description: ''
+primary_key:
+- AD_STATUSLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE
+columns:
+- name: AD_STATUSLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3473
+    expression: AD_STATUSLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3474
+    expression: one row per AD_STATUSLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.AD_STATUSLINE_ID
+  transformation:
+  - latest."ad_statusline_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3467
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3468
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3471
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3472
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_STATUSLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.AD_STATUSLINE_UU
+  transformation:
+  - latest."ad_statusline_uu"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3476
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3477
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3478
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3479
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3480
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.ENTITYTYPE
+  transformation:
+  - latest."entitytype"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3481
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3482
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.NAME
+  transformation:
+  - latest."name"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3484
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3485
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3486
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_MESSAGE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3469
+    expression: AD_MESSAGE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3470
+    expression: AD_MESSAGE_ID IN (SELECT "AD_MESSAGE_ID" FROM ADEMPIERE__AD_MESSAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.AD_MESSAGE_ID
+  transformation:
+  - latest."ad_message_id"
+- name: SQLSTATEMENT
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3483
+    expression: SQLSTATEMENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.SQLSTATEMENT
+  transformation:
+  - latest."sqlstatement"
+- name: AD_STYLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3475
+    expression: AD_STYLE_ID IN (SELECT "AD_STYLE_ID" FROM ADEMPIERE__AD_STYLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_STATUSLINE.AD_STYLE_ID
+  transformation:
+  - latest."ad_style_id"

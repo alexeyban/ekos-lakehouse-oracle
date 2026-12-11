@@ -1,0 +1,430 @@
+name: iceberg.silver_ADEMPIERE.C_DUNNINGLEVEL
+layer: silver
+model: ADEMPIERE__C_DUNNINGLEVEL
+page: target/silver/tables/adempiere__c_dunninglevel.md
+doc_id: DM-TGT-PHY
+specification: TR-425
+description: ''
+primary_key:
+- C_DUNNINGLEVEL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL
+columns:
+- name: C_DUNNINGLEVEL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8282
+    expression: C_DUNNINGLEVEL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8283
+    expression: one row per C_DUNNINGLEVEL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.C_DUNNINGLEVEL_ID
+  transformation:
+  - latest."c_dunninglevel_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8276
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8277
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8291
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8280
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8281
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8299
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8300
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_DUNNING_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8284
+    expression: C_DUNNING_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8285
+    expression: C_DUNNING_ID IN (SELECT "C_DUNNING_ID" FROM ADEMPIERE__C_DUNNING)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.C_DUNNING_ID
+  transformation:
+  - latest."c_dunning_id"
+- name: PRINTNAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8298
+    expression: PRINTNAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.PRINTNAME
+  transformation:
+  - latest."printname"
+- name: DAYSAFTERDUE
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8287
+    expression: DAYSAFTERDUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.DAYSAFTERDUE
+  transformation:
+  - latest."daysafterdue"
+- name: DAYSBETWEENDUNNING
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8288
+    expression: DAYSBETWEENDUNNING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.DAYSBETWEENDUNNING
+  transformation:
+  - latest."daysbetweendunning"
+- name: NOTE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.NOTE
+  transformation:
+  - latest."note"
+- name: CHARGEINTEREST
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8279
+    expression: CHARGEINTEREST IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.CHARGEINTEREST
+  transformation:
+  - CASE latest."chargeinterest" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: INTERESTPERCENT
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.INTERESTPERCENT
+  transformation:
+  - latest."interestpercent"
+- name: CHARGEFEE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8278
+    expression: CHARGEFEE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.CHARGEFEE
+  transformation:
+  - CASE latest."chargefee" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: FEEAMT
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.FEEAMT
+  transformation:
+  - latest."feeamt"
+- name: DUNNING_PRINTFORMAT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8289
+    expression: DUNNING_PRINTFORMAT_ID IN (SELECT "AD_PRINTFORMAT_ID" FROM ADEMPIERE__AD_PRINTFORMAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.DUNNING_PRINTFORMAT_ID
+  transformation:
+  - latest."dunning_printformat_id"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8297
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISSHOWALLDUE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8294
+    expression: ISSHOWALLDUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.ISSHOWALLDUE
+  transformation:
+  - CASE latest."isshowalldue" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSHOWNOTDUE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8295
+    expression: ISSHOWNOTDUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.ISSHOWNOTDUE
+  transformation:
+  - CASE latest."isshownotdue" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSETCREDITSTOP
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8292
+    expression: ISSETCREDITSTOP IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.ISSETCREDITSTOP
+  transformation:
+  - CASE latest."issetcreditstop" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSETPAYMENTTERM
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8293
+    expression: ISSETPAYMENTTERM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.ISSETPAYMENTTERM
+  transformation:
+  - CASE latest."issetpaymentterm" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_PAYMENTTERM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8286
+    expression: C_PAYMENTTERM_ID IN (SELECT "C_PAYMENTTERM_ID" FROM ADEMPIERE__C_PAYMENTTERM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.C_PAYMENTTERM_ID
+  transformation:
+  - latest."c_paymentterm_id"
+- name: INVOICECOLLECTIONTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - D
+  - L
+  - U
+  rules:
+  - id: DQ-8290
+    expression: INVOICECOLLECTIONTYPE IN ('C', 'D', 'L', 'U')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.INVOICECOLLECTIONTYPE
+  transformation:
+  - latest."invoicecollectiontype"
+- name: ISSTATEMENT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8296
+    expression: ISSTATEMENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.ISSTATEMENT
+  transformation:
+  - CASE latest."isstatement" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_DUNNINGLEVEL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DUNNINGLEVEL.C_DUNNINGLEVEL_UU
+  transformation:
+  - latest."c_dunninglevel_uu"

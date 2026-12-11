@@ -1,0 +1,261 @@
+name: iceberg.silver_ADEMPIERE.M_DISTRIBUTIONRUNLINE
+layer: silver
+model: ADEMPIERE__M_DISTRIBUTIONRUNLINE
+page: target/silver/tables/adempiere__m_distributionrunline.md
+doc_id: DM-TGT-PHY
+specification: TR-637
+description: ''
+primary_key:
+- M_DISTRIBUTIONRUNLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE
+columns:
+- name: M_DISTRIBUTIONRUNLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12293
+    expression: M_DISTRIBUTIONRUNLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12294
+    expression: one row per M_DISTRIBUTIONRUNLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.M_DISTRIBUTIONRUNLINE_ID
+  transformation:
+  - bronze."m_distributionrunline_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12284
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12285
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12288
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12286
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12287
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12300
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12301
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: M_DISTRIBUTIONRUN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12295
+    expression: M_DISTRIBUTIONRUN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12296
+    expression: M_DISTRIBUTIONRUN_ID IN (SELECT "M_DISTRIBUTIONRUN_ID" FROM ADEMPIERE__M_DISTRIBUTIONRUN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.M_DISTRIBUTIONRUN_ID
+  transformation:
+  - bronze."m_distributionrun_id"
+- name: LINE
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12289
+    expression: LINE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.LINE
+  transformation:
+  - bronze."line"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: M_DISTRIBUTIONLIST_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12291
+    expression: M_DISTRIBUTIONLIST_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12292
+    expression: M_DISTRIBUTIONLIST_ID IN (SELECT "M_DISTRIBUTIONLIST_ID" FROM ADEMPIERE__M_DISTRIBUTIONLIST)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.M_DISTRIBUTIONLIST_ID
+  transformation:
+  - bronze."m_distributionlist_id"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12297
+    expression: M_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12298
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.M_PRODUCT_ID
+  transformation:
+  - bronze."m_product_id"
+- name: TOTALQTY
+  type: decimal(38,0)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12299
+    expression: TOTALQTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.TOTALQTY
+  transformation:
+  - bronze."totalqty"
+- name: MINQTY
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12290
+    expression: MINQTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.MINQTY
+  transformation:
+  - bronze."minqty"
+- name: M_DISTRIBUTIONRUNLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_DISTRIBUTIONRUNLINE.M_DISTRIBUTIONRUNLINE_UU
+  transformation:
+  - bronze."m_distributionrunline_uu"

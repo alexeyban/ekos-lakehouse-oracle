@@ -1,0 +1,240 @@
+name: iceberg.silver_ADEMPIERE.GL_JOURNALGENERATORSOURCE
+layer: silver
+model: ADEMPIERE__GL_JOURNALGENERATORSOURCE
+page: target/silver/tables/adempiere__gl_journalgeneratorsource.md
+doc_id: DM-TGT-PHY
+specification: TR-566
+description: ''
+primary_key:
+- GL_JOURNALGENERATORSOURCE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE
+columns:
+- name: GL_JOURNALGENERATORSOURCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11147
+    expression: GL_JOURNALGENERATORSOURCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11148
+    expression: one row per GL_JOURNALGENERATORSOURCE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.GL_JOURNALGENERATORSOURCE_ID
+  transformation:
+  - latest."gl_journalgeneratorsource_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11137
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11138
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11140
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11141
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.HELP
+  transformation:
+  - latest."help"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11149
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11150
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11151
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: GL_JOURNALGENERATORLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11145
+    expression: GL_JOURNALGENERATORLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11146
+    expression: GL_JOURNALGENERATORLINE_ID IN (SELECT "GL_JOURNALGENERATORLINE_ID" FROM ADEMPIERE__GL_JOURNALGENERATORLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.GL_JOURNALGENERATORLINE_ID
+  transformation:
+  - latest."gl_journalgeneratorline_id"
+- name: C_ELEMENTVALUE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11142
+    expression: C_ELEMENTVALUE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11143
+    expression: C_ELEMENTVALUE_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.C_ELEMENTVALUE_ID
+  transformation:
+  - latest."c_elementvalue_id"
+- name: AMTMULTIPLIER
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11139
+    expression: AMTMULTIPLIER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.AMTMULTIPLIER
+  transformation:
+  - latest."amtmultiplier"
+- name: ROUNDFACTOR
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.ROUNDFACTOR
+  transformation:
+  - latest."roundfactor"
+- name: GL_CATEGORY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11144
+    expression: GL_CATEGORY_ID IN (SELECT "GL_CATEGORY_ID" FROM ADEMPIERE__GL_CATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.GL_CATEGORY_ID
+  transformation:
+  - latest."gl_category_id"
+- name: GL_JOURNALGENERATORSOURCE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE.GL_JOURNALGENERATORSOURCE_UU
+  transformation:
+  - latest."gl_journalgeneratorsource_uu"

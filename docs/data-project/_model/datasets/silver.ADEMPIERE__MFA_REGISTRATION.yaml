@@ -1,0 +1,348 @@
+name: iceberg.silver_ADEMPIERE.MFA_REGISTRATION
+layer: silver
+model: ADEMPIERE__MFA_REGISTRATION
+page: target/silver/tables/adempiere__mfa_registration.md
+doc_id: DM-TGT-PHY
+specification: TR-604
+description: ''
+primary_key:
+- MFA_REGISTRATION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION
+columns:
+- name: MFA_REGISTRATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11745
+    expression: MFA_REGISTRATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11746
+    expression: one row per MFA_REGISTRATION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.MFA_REGISTRATION_ID
+  transformation:
+  - bronze."mfa_registration_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11734
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11735
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11738
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11739
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.NAME
+  transformation:
+  - bronze."name"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.HELP
+  transformation:
+  - bronze."help"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11740
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: MFA_REGISTRATION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.MFA_REGISTRATION_UU
+  transformation:
+  - bronze."mfa_registration_uu"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11747
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11748
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: MFA_METHOD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11743
+    expression: MFA_METHOD_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11744
+    expression: MFA_METHOD_ID IN (SELECT "MFA_METHOD_ID" FROM ADEMPIERE__MFA_METHOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.MFA_METHOD_ID
+  transformation:
+  - bronze."mfa_method_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11736
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11737
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.AD_USER_ID
+  transformation:
+  - bronze."ad_user_id"
+- name: MFASECRET
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.MFASECRET
+  transformation:
+  - bronze."mfasecret"
+- name: ISVALID
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11742
+    expression: ISVALID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.ISVALID
+  transformation:
+  - CASE bronze."isvalid" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: MFAVALIDATEDAT
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.MFAVALIDATEDAT
+  transformation:
+  - bronze."mfavalidatedat"
+- name: MFAUNREGISTEREDAT
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.MFAUNREGISTEREDAT
+  transformation:
+  - bronze."mfaunregisteredat"
+- name: ISUSERMFAPREFERRED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11741
+    expression: ISUSERMFAPREFERRED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.ISUSERMFAPREFERRED
+  transformation:
+  - CASE bronze."isusermfapreferred" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: EXPIRATION
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.EXPIRATION
+  transformation:
+  - bronze."expiration"
+- name: PARAMETERVALUE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.PARAMETERVALUE
+  transformation:
+  - bronze."parametervalue"
+- name: MFALASTSECRET
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.MFALASTSECRET
+  transformation:
+  - bronze."mfalastsecret"
+- name: LASTSUCCESS
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.LASTSUCCESS
+  transformation:
+  - bronze."lastsuccess"
+- name: LASTFAILURE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.LASTFAILURE
+  transformation:
+  - bronze."lastfailure"
+- name: FAILEDLOGINCOUNT
+  type: bigint
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.MFA_REGISTRATION.FAILEDLOGINCOUNT
+  transformation:
+  - bronze."failedlogincount"

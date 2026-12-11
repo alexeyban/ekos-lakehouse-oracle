@@ -1,0 +1,375 @@
+name: iceberg.silver_ADEMPIERE.PA_DOCUMENTSTATUS
+layer: silver
+model: ADEMPIERE__PA_DOCUMENTSTATUS
+page: target/silver/tables/adempiere__pa_documentstatus.md
+doc_id: DM-TGT-PHY
+specification: TR-737
+description: ''
+primary_key:
+- PA_DOCUMENTSTATUS_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS
+columns:
+- name: PA_DOCUMENTSTATUS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14261
+    expression: PA_DOCUMENTSTATUS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14262
+    expression: one row per PA_DOCUMENTSTATUS_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.PA_DOCUMENTSTATUS_ID
+  transformation:
+  - latest."pa_documentstatus_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14242
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14244
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14245
+    expression: AD_ROLE_ID IN (SELECT "AD_ROLE_ID" FROM ADEMPIERE__AD_ROLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14248
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: C_PROJECT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14252
+    expression: C_PROJECT_ID IN (SELECT "C_PROJECT_ID" FROM ADEMPIERE__C_PROJECT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.C_PROJECT_ID
+  transformation:
+  - latest."c_project_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14250
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14251
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14264
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14265
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14256
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14255
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14263
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.SEQNO
+  transformation:
+  - latest."seqno"
+- name: NAME_PRINTCOLOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14257
+    expression: NAME_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.NAME_PRINTCOLOR_ID
+  transformation:
+  - latest."name_printcolor_id"
+- name: NAME_PRINTFONT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14258
+    expression: NAME_PRINTFONT_ID IN (SELECT "AD_PRINTFONT_ID" FROM ADEMPIERE__AD_PRINTFONT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.NAME_PRINTFONT_ID
+  transformation:
+  - latest."name_printfont_id"
+- name: NUMBER_PRINTCOLOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14259
+    expression: NUMBER_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.NUMBER_PRINTCOLOR_ID
+  transformation:
+  - latest."number_printcolor_id"
+- name: NUMBER_PRINTFONT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14260
+    expression: NUMBER_PRINTFONT_ID IN (SELECT "AD_PRINTFONT_ID" FROM ADEMPIERE__AD_PRINTFONT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.NUMBER_PRINTFONT_ID
+  transformation:
+  - latest."number_printfont_id"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14246
+    expression: AD_TABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14247
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"
+- name: WHERECLAUSE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.WHERECLAUSE
+  transformation:
+  - latest."whereclause"
+- name: AD_WINDOW_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14249
+    expression: AD_WINDOW_ID IN (SELECT "AD_WINDOW_ID" FROM ADEMPIERE__AD_WINDOW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.AD_WINDOW_ID
+  transformation:
+  - latest."ad_window_id"
+- name: AD_FORM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14243
+    expression: AD_FORM_ID IN (SELECT "AD_FORM_ID" FROM ADEMPIERE__AD_FORM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.AD_FORM_ID
+  transformation:
+  - latest."ad_form_id"
+- name: PA_DOCUMENTSTATUS_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.PA_DOCUMENTSTATUS_UU
+  transformation:
+  - latest."pa_documentstatus_uu"
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14253
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14254
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS.ENTITYTYPE
+  transformation:
+  - latest."entitytype"

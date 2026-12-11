@@ -1,0 +1,207 @@
+name: iceberg.silver_ADEMPIERE.ASP_TASK
+layer: silver
+model: ADEMPIERE__ASP_TASK
+page: target/silver/tables/adempiere__asp_task.md
+doc_id: DM-TGT-PHY
+specification: TR-254
+description: ''
+primary_key:
+- ASP_TASK_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.ASP_TASK
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5095
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5096
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_TASK_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5097
+    expression: AD_TASK_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5098
+    expression: AD_TASK_ID IN (SELECT "AD_TASK_ID" FROM ADEMPIERE__AD_TASK)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.AD_TASK_ID
+  transformation:
+  - latest."ad_task_id"
+- name: ASP_LEVEL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5099
+    expression: ASP_LEVEL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5100
+    expression: ASP_LEVEL_ID IN (SELECT "ASP_LEVEL_ID" FROM ADEMPIERE__ASP_LEVEL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.ASP_LEVEL_ID
+  transformation:
+  - latest."asp_level_id"
+- name: ASP_STATUS
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - H
+  - S
+  - U
+  rules:
+  - id: DQ-5101
+    expression: ASP_STATUS IN ('H', 'S', 'U')
+    dimension: Validity
+  - id: DQ-5102
+    expression: ASP_STATUS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.ASP_STATUS
+  transformation:
+  - latest."asp_status"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5105
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5106
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5107
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5108
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5109
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ASP_TASK_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5103
+    expression: ASP_TASK_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5104
+    expression: one row per ASP_TASK_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.ASP_TASK_ID
+  transformation:
+  - latest."asp_task_id"
+- name: ASP_TASK_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_TASK.ASP_TASK_UU
+  transformation:
+  - latest."asp_task_uu"

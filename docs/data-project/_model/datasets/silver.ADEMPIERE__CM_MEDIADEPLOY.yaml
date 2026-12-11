@@ -1,0 +1,225 @@
+name: iceberg.silver_ADEMPIERE.CM_MEDIADEPLOY
+layer: silver
+model: ADEMPIERE__CM_MEDIADEPLOY
+page: target/silver/tables/adempiere__cm_mediadeploy.md
+doc_id: DM-TGT-PHY
+specification: TR-336
+description: ''
+primary_key:
+- CM_MEDIADEPLOY_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY
+columns:
+- name: CM_MEDIADEPLOY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6537
+    expression: CM_MEDIADEPLOY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6538
+    expression: one row per CM_MEDIADEPLOY_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIADEPLOY_ID
+  transformation:
+  - latest."cm_mediadeploy_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6535
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6536
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6545
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6543
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6544
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6547
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6548
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: CM_MEDIA_SERVER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6541
+    expression: CM_MEDIA_SERVER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6542
+    expression: CM_MEDIA_SERVER_ID IN (SELECT "CM_MEDIA_SERVER_ID" FROM ADEMPIERE__CM_MEDIA_SERVER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIA_SERVER_ID
+  transformation:
+  - latest."cm_media_server_id"
+- name: CM_MEDIA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6539
+    expression: CM_MEDIA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6540
+    expression: CM_MEDIA_ID IN (SELECT "CM_MEDIA_ID" FROM ADEMPIERE__CM_MEDIA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIA_ID
+  transformation:
+  - latest."cm_media_id"
+- name: ISDEPLOYED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6546
+    expression: ISDEPLOYED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.ISDEPLOYED
+  transformation:
+  - CASE latest."isdeployed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: LASTSYNCHRONIZED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.LASTSYNCHRONIZED
+  transformation:
+  - latest."lastsynchronized"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: CM_MEDIADEPLOY_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIADEPLOY_UU
+  transformation:
+  - latest."cm_mediadeploy_uu"

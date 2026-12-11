@@ -1,0 +1,240 @@
+name: iceberg.silver_ADEMPIERE.AD_SCHEDULERRECIPIENT
+layer: silver
+model: ADEMPIERE__AD_SCHEDULERRECIPIENT
+page: target/silver/tables/adempiere__ad_schedulerrecipient.md
+doc_id: DM-TGT-PHY
+specification: TR-149
+description: ''
+primary_key:
+- AD_SCHEDULERRECIPIENT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT
+columns:
+- name: AD_SCHEDULERRECIPIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3351
+    expression: AD_SCHEDULERRECIPIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3352
+    expression: one row per AD_SCHEDULERRECIPIENT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.AD_SCHEDULERRECIPIENT_ID
+  transformation:
+  - latest."ad_schedulerrecipient_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3348
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3349
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3358
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3356
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3357
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3360
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3361
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_SCHEDULER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3353
+    expression: AD_SCHEDULER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3354
+    expression: AD_SCHEDULER_ID IN (SELECT "AD_SCHEDULER_ID" FROM ADEMPIERE__AD_SCHEDULER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.AD_SCHEDULER_ID
+  transformation:
+  - latest."ad_scheduler_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3355
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3350
+    expression: AD_ROLE_ID IN (SELECT "AD_ROLE_ID" FROM ADEMPIERE__AD_ROLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: AD_SCHEDULERRECIPIENT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.AD_SCHEDULERRECIPIENT_UU
+  transformation:
+  - latest."ad_schedulerrecipient_uu"
+- name: ISUPLOAD
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3359
+    expression: ISUPLOAD IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.ISUPLOAD
+  transformation:
+  - CASE latest."isupload" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_AUTHORIZATIONACCOUNT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3347
+    expression: AD_AUTHORIZATIONACCOUNT_ID IN (SELECT "AD_AUTHORIZATIONACCOUNT_ID" FROM ADEMPIERE__AD_AUTHORIZATIONACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.AD_AUTHORIZATIONACCOUNT_ID
+  transformation:
+  - latest."ad_authorizationaccount_id"
+- name: FILENAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT.FILENAME
+  transformation:
+  - latest."filename"

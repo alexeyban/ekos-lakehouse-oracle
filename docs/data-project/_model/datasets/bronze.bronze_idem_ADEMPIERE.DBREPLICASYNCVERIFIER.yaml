@@ -1,0 +1,27 @@
+name: iceberg.bronze_idem_ADEMPIERE.DBREPLICASYNCVERIFIER
+layer: bronze
+page: source/tables/adempiere.dbreplicasyncverifier.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key: []
+load_mode: full
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-541
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.DBREPLICASYNCVERIFIER
+columns:
+- name: LASTUPDATE
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.DBREPLICASYNCVERIFIER.LASTUPDATE

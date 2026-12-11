@@ -1,0 +1,300 @@
+name: iceberg.silver_ADEMPIERE.PP_ORDER_NODENEXT
+layer: silver
+model: ADEMPIERE__PP_ORDER_NODENEXT
+page: target/silver/tables/adempiere__pp_order_nodenext.md
+doc_id: DM-TGT-PHY
+specification: TR-769
+description: ''
+primary_key:
+- PP_ORDER_NODENEXT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14980
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14981
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_WF_NEXT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14982
+    expression: AD_WF_NEXT_ID IN (SELECT "AD_WF_NODE_ID" FROM ADEMPIERE__AD_WF_NODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.AD_WF_NEXT_ID
+  transformation:
+  - latest."ad_wf_next_id"
+- name: AD_WF_NODE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14983
+    expression: AD_WF_NODE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14984
+    expression: AD_WF_NODE_ID IN (SELECT "AD_WF_NODE_ID" FROM ADEMPIERE__AD_WF_NODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.AD_WF_NODE_ID
+  transformation:
+  - latest."ad_wf_node_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14985
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14986
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14987
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.ENTITYTYPE
+  transformation:
+  - latest."entitytype"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14988
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSTDUSERWORKFLOW
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.ISSTDUSERWORKFLOW
+  transformation:
+  - CASE latest."isstduserworkflow" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PP_ORDER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14989
+    expression: PP_ORDER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14990
+    expression: PP_ORDER_ID IN (SELECT "PP_ORDER_ID" FROM ADEMPIERE__PP_ORDER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.PP_ORDER_ID
+  transformation:
+  - latest."pp_order_id"
+- name: PP_ORDER_NEXT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14991
+    expression: PP_ORDER_NEXT_ID IN (SELECT "PP_ORDER_NODE_ID" FROM ADEMPIERE__PP_ORDER_NODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.PP_ORDER_NEXT_ID
+  transformation:
+  - latest."pp_order_next_id"
+- name: PP_ORDER_NODENEXT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14992
+    expression: PP_ORDER_NODENEXT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14993
+    expression: one row per PP_ORDER_NODENEXT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.PP_ORDER_NODENEXT_ID
+  transformation:
+  - latest."pp_order_nodenext_id"
+- name: PP_ORDER_NODE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14994
+    expression: PP_ORDER_NODE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14995
+    expression: PP_ORDER_NODE_ID IN (SELECT "PP_ORDER_NODE_ID" FROM ADEMPIERE__PP_ORDER_NODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.PP_ORDER_NODE_ID
+  transformation:
+  - latest."pp_order_node_id"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14996
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.SEQNO
+  transformation:
+  - latest."seqno"
+- name: TRANSITIONCODE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.TRANSITIONCODE
+  transformation:
+  - latest."transitioncode"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14997
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14998
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: PP_ORDER_NODENEXT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODENEXT.PP_ORDER_NODENEXT_UU
+  transformation:
+  - latest."pp_order_nodenext_uu"

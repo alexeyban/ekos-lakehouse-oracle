@@ -1,0 +1,216 @@
+name: iceberg.silver_ADEMPIERE.AD_ATTACHMENTNOTE
+layer: silver
+model: ADEMPIERE__AD_ATTACHMENTNOTE
+page: target/silver/tables/adempiere__ad_attachmentnote.md
+doc_id: DM-TGT-PHY
+specification: TR-007
+description: ''
+primary_key:
+- AD_ATTACHMENTNOTE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE
+columns:
+- name: AD_ATTACHMENTNOTE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-945
+    expression: AD_ATTACHMENTNOTE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-946
+    expression: one row per AD_ATTACHMENTNOTE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.AD_ATTACHMENTNOTE_ID
+  transformation:
+  - latest."ad_attachmentnote_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-949
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-950
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-955
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-953
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-954
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-958
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-959
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_ATTACHMENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-947
+    expression: AD_ATTACHMENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-948
+    expression: AD_ATTACHMENT_ID IN (SELECT "AD_ATTACHMENT_ID" FROM ADEMPIERE__AD_ATTACHMENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.AD_ATTACHMENT_ID
+  transformation:
+  - latest."ad_attachment_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-951
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-952
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: TITLE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-957
+    expression: TITLE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.TITLE
+  transformation:
+  - latest."title"
+- name: TEXTMSG
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-956
+    expression: TEXTMSG IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.TEXTMSG
+  transformation:
+  - latest."textmsg"
+- name: AD_ATTACHMENTNOTE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE.AD_ATTACHMENTNOTE_UU
+  transformation:
+  - latest."ad_attachmentnote_uu"

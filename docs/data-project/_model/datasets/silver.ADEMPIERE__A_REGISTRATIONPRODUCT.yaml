@@ -1,0 +1,184 @@
+name: iceberg.silver_ADEMPIERE.A_REGISTRATIONPRODUCT
+layer: silver
+model: ADEMPIERE__A_REGISTRATIONPRODUCT
+page: target/silver/tables/adempiere__a_registrationproduct.md
+doc_id: DM-TGT-PHY
+specification: TR-297
+description: ''
+primary_key:
+- A_REGISTRATIONATTRIBUTE_ID
+- M_PRODUCT_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-5987
+  expression: one row per (A_REGISTRATIONATTRIBUTE_ID, M_PRODUCT_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT
+columns:
+- name: A_REGISTRATIONATTRIBUTE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5978
+    expression: A_REGISTRATIONATTRIBUTE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5979
+    expression: A_REGISTRATIONATTRIBUTE_ID IN (SELECT "A_REGISTRATIONATTRIBUTE_ID" FROM ADEMPIERE__A_REGISTRATIONATTRIBUTE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.A_REGISTRATIONATTRIBUTE_ID
+  transformation:
+  - latest."a_registrationattribute_id"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5983
+    expression: M_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5984
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5976
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5977
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5982
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5980
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5981
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5985
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5986
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: A_REGISTRATIONPRODUCT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONPRODUCT.A_REGISTRATIONPRODUCT_UU
+  transformation:
+  - latest."a_registrationproduct_uu"

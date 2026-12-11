@@ -1,0 +1,291 @@
+name: iceberg.silver_ADEMPIERE.C_ADDRESSVALIDATIONCFG
+layer: silver
+model: ADEMPIERE__C_ADDRESSVALIDATIONCFG
+page: target/silver/tables/adempiere__c_addressvalidationcfg.md
+doc_id: DM-TGT-PHY
+specification: TR-357
+description: ''
+primary_key:
+- C_ADDRESSVALIDATIONCFG_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6989
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6990
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6991
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6992
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ADDRESSVALIDATIONCLASS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.ADDRESSVALIDATIONCLASS
+  transformation:
+  - latest."addressvalidationclass"
+- name: C_ADDRESSVALIDATIONCFG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6996
+    expression: C_ADDRESSVALIDATIONCFG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6997
+    expression: one row per C_ADDRESSVALIDATIONCFG_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.C_ADDRESSVALIDATIONCFG_ID
+  transformation:
+  - latest."c_addressvalidationcfg_id"
+- name: C_ADDRESSVALIDATIONCFG_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.C_ADDRESSVALIDATIONCFG_UU
+  transformation:
+  - latest."c_addressvalidationcfg_uu"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6993
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6994
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6995
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HOSTADDRESS
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6998
+    expression: HOSTADDRESS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.HOSTADDRESS
+  transformation:
+  - latest."hostaddress"
+- name: HOSTPORT
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6999
+    expression: HOSTPORT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.HOSTPORT
+  transformation:
+  - latest."hostport"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7000
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7001
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.NAME
+  transformation:
+  - latest."name"
+- name: PROXYADDRESS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.PROXYADDRESS
+  transformation:
+  - latest."proxyaddress"
+- name: PROXYLOGON
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.PROXYLOGON
+  transformation:
+  - latest."proxylogon"
+- name: PROXYPASSWORD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.PROXYPASSWORD
+  transformation:
+  - latest."proxypassword"
+- name: PROXYPORT
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.PROXYPORT
+  transformation:
+  - latest."proxyport"
+- name: SERVICEPATH
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.SERVICEPATH
+  transformation:
+  - latest."servicepath"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7002
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7003
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7004
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG.UPDATEDBY
+  transformation:
+  - latest."updatedby"

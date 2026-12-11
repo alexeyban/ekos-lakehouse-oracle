@@ -1,0 +1,249 @@
+name: iceberg.silver_ADEMPIERE.CM_CONTAINERTTABLE
+layer: silver
+model: ADEMPIERE__CM_CONTAINERTTABLE
+page: target/silver/tables/adempiere__cm_containerttable.md
+doc_id: DM-TGT-PHY
+specification: TR-325
+description: ''
+primary_key:
+- CM_CONTAINERTTABLE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE
+columns:
+- name: CM_CONTAINERTTABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6381
+    expression: CM_CONTAINERTTABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6382
+    expression: one row per CM_CONTAINERTTABLE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.CM_CONTAINERTTABLE_ID
+  transformation:
+  - latest."cm_containerttable_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6379
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6380
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6389
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6387
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6388
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6391
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6392
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6390
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: CM_CONTAINER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6383
+    expression: CM_CONTAINER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6384
+    expression: CM_CONTAINER_ID IN (SELECT "CM_CONTAINER_ID" FROM ADEMPIERE__CM_CONTAINER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.CM_CONTAINER_ID
+  transformation:
+  - latest."cm_container_id"
+- name: CM_TEMPLATETABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6385
+    expression: CM_TEMPLATETABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6386
+    expression: CM_TEMPLATETABLE_ID IN (SELECT "CM_TEMPLATETABLE_ID" FROM ADEMPIERE__CM_TEMPLATETABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.CM_TEMPLATETABLE_ID
+  transformation:
+  - latest."cm_templatetable_id"
+- name: RECORD_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.RECORD_ID
+  transformation:
+  - latest."record_id"
+- name: WHERECLAUSE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.WHERECLAUSE
+  transformation:
+  - latest."whereclause"
+- name: OTHERCLAUSE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.OTHERCLAUSE
+  transformation:
+  - latest."otherclause"
+- name: CM_CONTAINERTTABLE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINERTTABLE.CM_CONTAINERTTABLE_UU
+  transformation:
+  - latest."cm_containerttable_uu"

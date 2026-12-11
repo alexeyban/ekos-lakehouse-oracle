@@ -1,0 +1,264 @@
+name: iceberg.silver_ADEMPIERE.AD_WF_NODENEXT
+layer: silver
+model: ADEMPIERE__AD_WF_NODENEXT
+page: target/silver/tables/adempiere__ad_wf_nodenext.md
+doc_id: DM-TGT-PHY
+specification: TR-225
+description: ''
+primary_key:
+- AD_WF_NODENEXT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT
+columns:
+- name: AD_WF_NODENEXT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4635
+    expression: AD_WF_NODENEXT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4636
+    expression: one row per AD_WF_NODENEXT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.AD_WF_NODENEXT_ID
+  transformation:
+  - bronze."ad_wf_nodenext_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4629
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4630
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4631
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4632
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4643
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4639
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4640
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4646
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4647
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: AD_WF_NODE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4637
+    expression: AD_WF_NODE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4638
+    expression: AD_WF_NODE_ID IN (SELECT "AD_WF_NODE_ID" FROM ADEMPIERE__AD_WF_NODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.AD_WF_NODE_ID
+  transformation:
+  - bronze."ad_wf_node_id"
+- name: AD_WF_NEXT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4633
+    expression: AD_WF_NEXT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4634
+    expression: AD_WF_NEXT_ID IN (SELECT "AD_WF_NODE_ID" FROM ADEMPIERE__AD_WF_NODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.AD_WF_NEXT_ID
+  transformation:
+  - bronze."ad_wf_next_id"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4645
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.SEQNO
+  transformation:
+  - bronze."seqno"
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4641
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4642
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.ENTITYTYPE
+  transformation:
+  - bronze."entitytype"
+- name: TRANSITIONCODE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.TRANSITIONCODE
+  transformation:
+  - bronze."transitioncode"
+- name: ISSTDUSERWORKFLOW
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4644
+    expression: ISSTDUSERWORKFLOW IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.ISSTDUSERWORKFLOW
+  transformation:
+  - CASE bronze."isstduserworkflow" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_WF_NODENEXT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODENEXT.AD_WF_NODENEXT_UU
+  transformation:
+  - bronze."ad_wf_nodenext_uu"

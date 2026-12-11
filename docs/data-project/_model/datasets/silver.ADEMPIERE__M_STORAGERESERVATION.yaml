@@ -1,0 +1,234 @@
+name: iceberg.silver_ADEMPIERE.M_STORAGERESERVATION
+layer: silver
+model: ADEMPIERE__M_STORAGERESERVATION
+page: target/silver/tables/adempiere__m_storagereservation.md
+doc_id: DM-TGT-PHY
+specification: TR-723
+description: ''
+primary_key:
+- M_PRODUCT_ID
+- M_WAREHOUSE_ID
+- ISSOTRX
+- M_ATTRIBUTESETINSTANCE_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-14011
+  expression: one row per (M_PRODUCT_ID, M_WAREHOUSE_ID, ISSOTRX, M_ATTRIBUTESETINSTANCE_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13996
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13997
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13998
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13999
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: DATELASTINVENTORY
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.DATELASTINVENTORY
+  transformation:
+  - bronze."datelastinventory"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14000
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSOTRX
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14001
+    expression: ISSOTRX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.ISSOTRX
+  transformation:
+  - CASE bronze."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_ATTRIBUTESETINSTANCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14002
+    expression: M_ATTRIBUTESETINSTANCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14003
+    expression: M_ATTRIBUTESETINSTANCE_ID IN (SELECT "M_ATTRIBUTESETINSTANCE_ID" FROM ADEMPIERE__M_ATTRIBUTESETINSTANCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.M_ATTRIBUTESETINSTANCE_ID
+  transformation:
+  - bronze."m_attributesetinstance_id"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14004
+    expression: M_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14005
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.M_PRODUCT_ID
+  transformation:
+  - bronze."m_product_id"
+- name: M_WAREHOUSE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14006
+    expression: M_WAREHOUSE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14007
+    expression: M_WAREHOUSE_ID IN (SELECT "M_WAREHOUSE_ID" FROM ADEMPIERE__M_WAREHOUSE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.M_WAREHOUSE_ID
+  transformation:
+  - bronze."m_warehouse_id"
+- name: QTY
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14008
+    expression: QTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.QTY
+  transformation:
+  - bronze."qty"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14009
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14010
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: M_STORAGERESERVATION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_STORAGERESERVATION.M_STORAGERESERVATION_UU
+  transformation:
+  - bronze."m_storagereservation_uu"

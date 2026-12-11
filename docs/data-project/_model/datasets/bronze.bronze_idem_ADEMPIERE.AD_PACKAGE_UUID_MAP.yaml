@@ -1,0 +1,149 @@
+name: iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_UUID_MAP
+layer: bronze
+page: source/tables/adempiere.ad_package_uuid_map.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- AD_PACKAGE_UUID_MAP_ID
+load_mode: full
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-095
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.AD_ORG_ID
+- name: AD_PACKAGE_UUID_MAP_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.AD_PACKAGE_UUID_MAP_ID
+- name: AD_PACKAGE_UUID_MAP_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.AD_PACKAGE_UUID_MAP_UU
+- name: AD_TABLE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.AD_TABLE_ID
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.CREATEDBY
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.ISACTIVE
+- name: SOURCE_UUID
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.SOURCE_UUID
+- name: TARGET_UUID
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.TARGET_UUID
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_PACKAGE_UUID_MAP.UPDATEDBY

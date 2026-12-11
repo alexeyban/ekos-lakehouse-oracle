@@ -1,0 +1,225 @@
+name: iceberg.silver_ADEMPIERE.C_JOBREMUNERATION
+layer: silver
+model: ADEMPIERE__C_JOBREMUNERATION
+page: target/silver/tables/adempiere__c_jobremuneration.md
+doc_id: DM-TGT-PHY
+specification: TR-446
+description: ''
+primary_key:
+- C_JOBREMUNERATION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION
+columns:
+- name: C_JOBREMUNERATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8748
+    expression: C_JOBREMUNERATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8749
+    expression: one row per C_JOBREMUNERATION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.C_JOBREMUNERATION_ID
+  transformation:
+  - latest."c_jobremuneration_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8744
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8745
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8754
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8746
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8747
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8755
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8756
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_JOB_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8750
+    expression: C_JOB_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8751
+    expression: C_JOB_ID IN (SELECT "C_JOB_ID" FROM ADEMPIERE__C_JOB)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.C_JOB_ID
+  transformation:
+  - latest."c_job_id"
+- name: C_REMUNERATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8752
+    expression: C_REMUNERATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8753
+    expression: C_REMUNERATION_ID IN (SELECT "C_REMUNERATION_ID" FROM ADEMPIERE__C_REMUNERATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.C_REMUNERATION_ID
+  transformation:
+  - latest."c_remuneration_id"
+- name: VALIDFROM
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8757
+    expression: VALIDFROM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.VALIDFROM
+  transformation:
+  - latest."validfrom"
+- name: VALIDTO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.VALIDTO
+  transformation:
+  - latest."validto"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: C_JOBREMUNERATION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_JOBREMUNERATION.C_JOBREMUNERATION_UU
+  transformation:
+  - latest."c_jobremuneration_uu"

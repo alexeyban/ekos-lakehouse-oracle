@@ -1,0 +1,259 @@
+name: iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN
+layer: bronze
+page: source/tables/adempiere.a_asset_info_fin.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- A_ASSET_INFO_FIN_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-268
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.A_ASSET_INFO_FIN
+columns:
+- name: A_ASSET_INFO_FIN_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_ASSET_INFO_FIN_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.AD_ORG_ID
+- name: A_DUE_ON
+  type: varchar
+  source_type: VARCHAR2(22 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_DUE_ON
+- name: A_FINANCE_METH
+  type: varchar
+  source_type: VARCHAR2(2 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_FINANCE_METH
+- name: A_PURCHASE_OPTION
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_PURCHASE_OPTION
+- name: A_PURCHASE_OPTION_CREDIT_PER
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_PURCHASE_OPTION_CREDIT_PER
+- name: C_BPARTNER_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.C_BPARTNER_ID
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.CREATEDBY
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.UPDATEDBY
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.UPDATED
+- name: TEXTMSG
+  type: varchar
+  source_type: VARCHAR2(510 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.TEXTMSG
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.ISACTIVE
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.CREATED
+- name: A_PURCHASE_PRICE
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_PURCHASE_PRICE
+- name: A_PURCHASE_OPTION_CREDIT
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_PURCHASE_OPTION_CREDIT
+- name: A_MONTHLY_PAYMENT
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_MONTHLY_PAYMENT
+- name: A_EXPIRED_DATE
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_EXPIRED_DATE
+- name: A_CONTRACT_DATE
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_CONTRACT_DATE
+- name: A_ASSET_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_ASSET_ID
+- name: A_ASSET_INFO_FIN_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.A_ASSET_INFO_FIN_UU
+- name: PROCESSED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.A_ASSET_INFO_FIN.PROCESSED

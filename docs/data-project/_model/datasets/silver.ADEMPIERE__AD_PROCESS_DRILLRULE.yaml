@@ -1,0 +1,292 @@
+name: iceberg.silver_ADEMPIERE.AD_PROCESS_DRILLRULE
+layer: silver
+model: ADEMPIERE__AD_PROCESS_DRILLRULE
+page: target/silver/tables/adempiere__ad_process_drillrule.md
+doc_id: DM-TGT-PHY
+specification: TR-120
+description: ''
+primary_key:
+- AD_PROCESS_DRILLRULE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE
+columns:
+- name: AD_PROCESS_DRILLRULE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2846
+    expression: AD_PROCESS_DRILLRULE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2847
+    expression: one row per AD_PROCESS_DRILLRULE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.AD_PROCESS_DRILLRULE_ID
+  transformation:
+  - latest."ad_process_drillrule_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2843
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2844
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2856
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2854
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2855
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2860
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2861
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2858
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: SHOWHELP
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - N
+  - S
+  - Y
+  rules:
+  - id: DQ-2859
+    expression: SHOWHELP IN ('A', 'N', 'S', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.SHOWHELP
+  transformation:
+  - latest."showhelp"
+- name: AD_PROCESS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2848
+    expression: AD_PROCESS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2849
+    expression: AD_PROCESS_ID IN (SELECT "AD_PROCESS_ID" FROM ADEMPIERE__AD_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.AD_PROCESS_ID
+  transformation:
+  - latest."ad_process_id"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2853
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"
+- name: AD_REPORTVIEW_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2852
+    expression: AD_REPORTVIEW_ID IN (SELECT "AD_REPORTVIEW_ID" FROM ADEMPIERE__AD_REPORTVIEW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.AD_REPORTVIEW_ID
+  transformation:
+  - latest."ad_reportview_id"
+- name: AD_PRINTFORMAT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2845
+    expression: AD_PRINTFORMAT_ID IN (SELECT "AD_PRINTFORMAT_ID" FROM ADEMPIERE__AD_PRINTFORMAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.AD_PRINTFORMAT_ID
+  transformation:
+  - latest."ad_printformat_id"
+- name: AD_PROCESS_DRILLRULE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.AD_PROCESS_DRILLRULE_UU
+  transformation:
+  - latest."ad_process_drillrule_uu"
+- name: AD_PROCESS_PARA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2850
+    expression: AD_PROCESS_PARA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2851
+    expression: AD_PROCESS_PARA_ID IN (SELECT "AD_PROCESS_PARA_ID" FROM ADEMPIERE__AD_PROCESS_PARA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.AD_PROCESS_PARA_ID
+  transformation:
+  - latest."ad_process_para_id"
+- name: ISVALID
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2857
+    expression: ISVALID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE.ISVALID
+  transformation:
+  - CASE latest."isvalid" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

@@ -1,0 +1,246 @@
+name: iceberg.silver_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION
+layer: silver
+model: ADEMPIERE__C_ORDERLANDEDCOSTALLOCATION
+page: target/silver/tables/adempiere__c_orderlandedcostallocation.md
+doc_id: DM-TGT-PHY
+specification: TR-455
+description: ''
+primary_key:
+- C_ORDERLANDEDCOSTALLOCATION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION
+columns:
+- name: C_ORDERLANDEDCOSTALLOCATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8978
+    expression: C_ORDERLANDEDCOSTALLOCATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8979
+    expression: one row per C_ORDERLANDEDCOSTALLOCATION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.C_ORDERLANDEDCOSTALLOCATION_ID
+  transformation:
+  - latest."c_orderlandedcostallocation_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8972
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8973
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8974
+    expression: AMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.AMT
+  transformation:
+  - latest."amt"
+- name: BASE
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8975
+    expression: BASE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.BASE
+  transformation:
+  - latest."base"
+- name: C_ORDERLANDEDCOSTALLOCATION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.C_ORDERLANDEDCOSTALLOCATION_UU
+  transformation:
+  - latest."c_orderlandedcostallocation_uu"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8976
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8977
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: QTY
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8986
+    expression: QTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.QTY
+  transformation:
+  - latest."qty"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8987
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8988
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_ORDERLANDEDCOST_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8980
+    expression: C_ORDERLANDEDCOST_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8981
+    expression: C_ORDERLANDEDCOST_ID IN (SELECT "C_ORDERLANDEDCOST_ID" FROM ADEMPIERE__C_ORDERLANDEDCOST)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.C_ORDERLANDEDCOST_ID
+  transformation:
+  - latest."c_orderlandedcost_id"
+- name: C_ORDERLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8982
+    expression: C_ORDERLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8983
+    expression: C_ORDERLINE_ID IN (SELECT "C_ORDERLINE_ID" FROM ADEMPIERE__C_ORDERLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.C_ORDERLINE_ID
+  transformation:
+  - latest."c_orderline_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8984
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8985
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

@@ -1,0 +1,315 @@
+name: iceberg.silver_ADEMPIERE.PA_COLORSCHEMA
+layer: silver
+model: ADEMPIERE__PA_COLORSCHEMA
+page: target/silver/tables/adempiere__pa_colorschema.md
+doc_id: DM-TGT-PHY
+specification: TR-732
+description: ''
+primary_key:
+- PA_COLORSCHEMA_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA
+columns:
+- name: PA_COLORSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14170
+    expression: PA_COLORSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14171
+    expression: one row per PA_COLORSCHEMA_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.PA_COLORSCHEMA_ID
+  transformation:
+  - latest."pa_colorschema_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14154
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14155
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14166
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14162
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14163
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14172
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14173
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14169
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: MARK1PERCENT
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14167
+    expression: MARK1PERCENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.MARK1PERCENT
+  transformation:
+  - latest."mark1percent"
+- name: AD_PRINTCOLOR1_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14156
+    expression: AD_PRINTCOLOR1_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14157
+    expression: AD_PRINTCOLOR1_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.AD_PRINTCOLOR1_ID
+  transformation:
+  - latest."ad_printcolor1_id"
+- name: MARK2PERCENT
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14168
+    expression: MARK2PERCENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.MARK2PERCENT
+  transformation:
+  - latest."mark2percent"
+- name: AD_PRINTCOLOR2_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14158
+    expression: AD_PRINTCOLOR2_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14159
+    expression: AD_PRINTCOLOR2_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.AD_PRINTCOLOR2_ID
+  transformation:
+  - latest."ad_printcolor2_id"
+- name: MARK3PERCENT
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.MARK3PERCENT
+  transformation:
+  - latest."mark3percent"
+- name: AD_PRINTCOLOR3_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14160
+    expression: AD_PRINTCOLOR3_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.AD_PRINTCOLOR3_ID
+  transformation:
+  - latest."ad_printcolor3_id"
+- name: MARK4PERCENT
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.MARK4PERCENT
+  transformation:
+  - latest."mark4percent"
+- name: AD_PRINTCOLOR4_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14161
+    expression: AD_PRINTCOLOR4_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.AD_PRINTCOLOR4_ID
+  transformation:
+  - latest."ad_printcolor4_id"
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14164
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14165
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.ENTITYTYPE
+  transformation:
+  - latest."entitytype"
+- name: PA_COLORSCHEMA_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_COLORSCHEMA.PA_COLORSCHEMA_UU
+  transformation:
+  - latest."pa_colorschema_uu"

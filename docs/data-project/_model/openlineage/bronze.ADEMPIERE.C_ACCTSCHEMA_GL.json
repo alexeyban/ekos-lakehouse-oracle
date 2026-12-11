@@ -1,0 +1,493 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "177cbaf9-eb25-5f57-bf6a-a37aa14fa509"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "bronze.ADEMPIERE.C_ACCTSCHEMA_GL",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "TRINO",
+    "jobType": "QUERY"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "C_ACCTSCHEMA_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "varchar"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "USESUSPENSEBALANCING",
+       "type": "varchar"
+      },
+      {
+       "name": "SUSPENSEBALANCING_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "USESUSPENSEERROR",
+       "type": "varchar"
+      },
+      {
+       "name": "SUSPENSEERROR_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "USECURRENCYBALANCING",
+       "type": "varchar"
+      },
+      {
+       "name": "CURRENCYBALANCING_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "RETAINEDEARNING_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "INCOMESUMMARY_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "INTERCOMPANYDUETO_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "INTERCOMPANYDUEFROM_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "PPVOFFSET_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "COMMITMENTOFFSET_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "COMMITMENTOFFSETSALES_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "C_ACCTSCHEMA_GL_UU",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_CLIENT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_ORG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "COMMITMENTOFFSETSALES_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "COMMITMENTOFFSETSALES_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"COMMITMENTOFFSETSALES_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "COMMITMENTOFFSET_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "COMMITMENTOFFSET_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"COMMITMENTOFFSET_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CURRENCYBALANCING_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "CURRENCYBALANCING_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CURRENCYBALANCING_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_ACCTSCHEMA_GL_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "C_ACCTSCHEMA_GL_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "C_ACCTSCHEMA_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "C_ACCTSCHEMA_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_ACCTSCHEMA_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "INCOMESUMMARY_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "INCOMESUMMARY_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"INCOMESUMMARY_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "INTERCOMPANYDUEFROM_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "INTERCOMPANYDUEFROM_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"INTERCOMPANYDUEFROM_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "INTERCOMPANYDUETO_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "INTERCOMPANYDUETO_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"INTERCOMPANYDUETO_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISACTIVE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "PPVOFFSET_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "PPVOFFSET_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"PPVOFFSET_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "RETAINEDEARNING_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "RETAINEDEARNING_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"RETAINEDEARNING_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "SUSPENSEBALANCING_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "SUSPENSEBALANCING_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"SUSPENSEBALANCING_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "SUSPENSEERROR_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "SUSPENSEERROR_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"SUSPENSEERROR_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "USECURRENCYBALANCING": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "USECURRENCYBALANCING",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"USECURRENCYBALANCING\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "USESUSPENSEBALANCING": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "USESUSPENSEBALANCING",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"USESUSPENSEBALANCING\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "USESUSPENSEERROR": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.C_ACCTSCHEMA_GL",
+         "field": "USESUSPENSEERROR",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"USESUSPENSEERROR\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

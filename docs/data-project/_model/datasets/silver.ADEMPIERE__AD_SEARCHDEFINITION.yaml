@@ -1,0 +1,359 @@
+name: iceberg.silver_ADEMPIERE.AD_SEARCHDEFINITION
+layer: silver
+model: ADEMPIERE__AD_SEARCHDEFINITION
+page: target/silver/tables/adempiere__ad_searchdefinition.md
+doc_id: DM-TGT-PHY
+specification: TR-151
+description: ''
+primary_key:
+- AD_SEARCHDEFINITION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3374
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_COLUMN_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3375
+    expression: AD_COLUMN_ID IN (SELECT "AD_COLUMN_ID" FROM ADEMPIERE__AD_COLUMN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.AD_COLUMN_ID
+  transformation:
+  - latest."ad_column_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3377
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_SEARCHDEFINITION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3378
+    expression: AD_SEARCHDEFINITION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3379
+    expression: one row per AD_SEARCHDEFINITION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.AD_SEARCHDEFINITION_ID
+  transformation:
+  - latest."ad_searchdefinition_id"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3381
+    expression: AD_TABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3382
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"
+- name: AD_WINDOW_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3383
+    expression: AD_WINDOW_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3384
+    expression: AD_WINDOW_ID IN (SELECT "AD_WINDOW_ID" FROM ADEMPIERE__AD_WINDOW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.AD_WINDOW_ID
+  transformation:
+  - latest."ad_window_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3385
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DATATYPE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3386
+    expression: DATATYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.DATATYPE
+  transformation:
+  - latest."datatype"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3389
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.NAME
+  transformation:
+  - latest."name"
+- name: QUERY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.QUERY
+  transformation:
+  - latest."query"
+- name: SEARCHTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - Q
+  - T
+  rules:
+  - id: DQ-3392
+    expression: SEARCHTYPE IN ('Q', 'T')
+    dimension: Validity
+  - id: DQ-3393
+    expression: SEARCHTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.SEARCHTYPE
+  transformation:
+  - latest."searchtype"
+- name: TRANSACTIONCODE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.TRANSACTIONCODE
+  transformation:
+  - latest."transactioncode"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3394
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3395
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: PO_WINDOW_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3391
+    expression: PO_WINDOW_ID IN (SELECT "AD_WINDOW_ID" FROM ADEMPIERE__AD_WINDOW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.PO_WINDOW_ID
+  transformation:
+  - latest."po_window_id"
+- name: ISDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3390
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.ISDEFAULT
+  transformation:
+  - CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_SEARCHDEFINITION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.AD_SEARCHDEFINITION_UU
+  transformation:
+  - latest."ad_searchdefinition_uu"
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3387
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3388
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.ENTITYTYPE
+  transformation:
+  - latest."entitytype"
+- name: AD_MESSAGE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3376
+    expression: AD_MESSAGE_ID IN (SELECT "AD_MESSAGE_ID" FROM ADEMPIERE__AD_MESSAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.AD_MESSAGE_ID
+  transformation:
+  - latest."ad_message_id"
+- name: AD_STYLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3380
+    expression: AD_STYLE_ID IN (SELECT "AD_STYLE_ID" FROM ADEMPIERE__AD_STYLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SEARCHDEFINITION.AD_STYLE_ID
+  transformation:
+  - latest."ad_style_id"

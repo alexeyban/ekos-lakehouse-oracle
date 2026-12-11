@@ -1,0 +1,331 @@
+name: iceberg.silver_ADEMPIERE.PA_RATIOELEMENT
+layer: silver
+model: ADEMPIERE__PA_RATIOELEMENT
+page: target/silver/tables/adempiere__pa_ratioelement.md
+doc_id: DM-TGT-PHY
+specification: TR-746
+description: ''
+primary_key:
+- PA_RATIOELEMENT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT
+columns:
+- name: PA_RATIOELEMENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14421
+    expression: PA_RATIOELEMENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14422
+    expression: one row per PA_RATIOELEMENT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.PA_RATIOELEMENT_ID
+  transformation:
+  - latest."pa_ratioelement_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14414
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14415
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14418
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14416
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14417
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14432
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14433
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14419
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: PA_RATIO_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14424
+    expression: PA_RATIO_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14425
+    expression: PA_RATIO_ID IN (SELECT "PA_RATIO_ID" FROM ADEMPIERE__PA_RATIO)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.PA_RATIO_ID
+  transformation:
+  - latest."pa_ratio_id"
+- name: RATIOOPERAND
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - D
+  - M
+  - N
+  - P
+  rules:
+  - id: DQ-14429
+    expression: RATIOOPERAND IN ('D', 'M', 'N', 'P')
+    dimension: Validity
+  - id: DQ-14430
+    expression: RATIOOPERAND IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.RATIOOPERAND
+  transformation:
+  - latest."ratiooperand"
+- name: RATIOELEMENTTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - C
+  - R
+  - X
+  rules:
+  - id: DQ-14427
+    expression: RATIOELEMENTTYPE IN ('A', 'C', 'R', 'X')
+    dimension: Validity
+  - id: DQ-14428
+    expression: RATIOELEMENTTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.RATIOELEMENTTYPE
+  transformation:
+  - latest."ratioelementtype"
+- name: ACCOUNT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14413
+    expression: ACCOUNT_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.ACCOUNT_ID
+  transformation:
+  - latest."account_id"
+- name: PA_RATIOUSED_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14423
+    expression: PA_RATIOUSED_ID IN (SELECT "PA_RATIO_ID" FROM ADEMPIERE__PA_RATIO)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.PA_RATIOUSED_ID
+  transformation:
+  - latest."pa_ratioused_id"
+- name: PA_MEASURECALC_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14420
+    expression: PA_MEASURECALC_ID IN (SELECT "PA_MEASURECALC_ID" FROM ADEMPIERE__PA_MEASURECALC)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.PA_MEASURECALC_ID
+  transformation:
+  - latest."pa_measurecalc_id"
+- name: CONSTANTVALUE
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.CONSTANTVALUE
+  transformation:
+  - latest."constantvalue"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14431
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.SEQNO
+  transformation:
+  - latest."seqno"
+- name: POSTINGTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - E
+  - R
+  - S
+  rules:
+  - id: DQ-14426
+    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.POSTINGTYPE
+  transformation:
+  - latest."postingtype"
+- name: PA_RATIOELEMENT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.PA_RATIOELEMENT_UU
+  transformation:
+  - latest."pa_ratioelement_uu"

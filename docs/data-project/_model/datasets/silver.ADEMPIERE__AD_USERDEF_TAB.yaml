@@ -1,0 +1,399 @@
+name: iceberg.silver_ADEMPIERE.AD_USERDEF_TAB
+layer: silver
+model: ADEMPIERE__AD_USERDEF_TAB
+page: target/silver/tables/adempiere__ad_userdef_tab.md
+doc_id: DM-TGT-PHY
+specification: TR-204
+description: ''
+primary_key:
+- AD_USERDEF_TAB_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB
+columns:
+- name: AD_USERDEF_TAB_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4252
+    expression: AD_USERDEF_TAB_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4253
+    expression: one row per AD_USERDEF_TAB_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.AD_USERDEF_TAB_ID
+  transformation:
+  - latest."ad_userdef_tab_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4247
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4248
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4258
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4256
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4257
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4263
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4264
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_USERDEF_WIN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4254
+    expression: AD_USERDEF_WIN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4255
+    expression: AD_USERDEF_WIN_ID IN (SELECT "AD_USERDEF_WIN_ID" FROM ADEMPIERE__AD_USERDEF_WIN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.AD_USERDEF_WIN_ID
+  transformation:
+  - latest."ad_userdef_win_id"
+- name: AD_TAB_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4250
+    expression: AD_TAB_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4251
+    expression: AD_TAB_ID IN (SELECT "AD_TAB_ID" FROM ADEMPIERE__AD_TAB)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.AD_TAB_ID
+  transformation:
+  - latest."ad_tab_id"
+- name: ISMULTIROWONLY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4262
+    expression: ISMULTIROWONLY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.ISMULTIROWONLY
+  transformation:
+  - CASE latest."ismultirowonly" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.HELP
+  transformation:
+  - latest."help"
+- name: ISREADONLY
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.ISREADONLY
+  transformation:
+  - CASE latest."isreadonly" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSINGLEROW
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.ISSINGLEROW
+  transformation:
+  - CASE latest."issinglerow" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_USERDEF_TAB_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.AD_USERDEF_TAB_UU
+  transformation:
+  - latest."ad_userdef_tab_uu"
+- name: READONLYLOGIC
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.READONLYLOGIC
+  transformation:
+  - latest."readonlylogic"
+- name: WHERECLAUSE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.WHERECLAUSE
+  transformation:
+  - latest."whereclause"
+- name: ORDERBYCLAUSE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.ORDERBYCLAUSE
+  transformation:
+  - latest."orderbyclause"
+- name: SEQNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.SEQNO
+  transformation:
+  - latest."seqno"
+- name: AD_PROCESS_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4249
+    expression: AD_PROCESS_ID IN (SELECT "AD_PROCESS_ID" FROM ADEMPIERE__AD_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.AD_PROCESS_ID
+  transformation:
+  - latest."ad_process_id"
+- name: DISPLAYLOGIC
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.DISPLAYLOGIC
+  transformation:
+  - latest."displaylogic"
+- name: ISLOOKUPONLYSELECTION
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - Y
+  rules:
+  - id: DQ-4261
+    expression: ISLOOKUPONLYSELECTION IN ('N', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.ISLOOKUPONLYSELECTION
+  transformation:
+  - latest."islookuponlyselection"
+- name: ISALLOWADVANCEDLOOKUP
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - Y
+  rules:
+  - id: DQ-4259
+    expression: ISALLOWADVANCEDLOOKUP IN ('N', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.ISALLOWADVANCEDLOOKUP
+  transformation:
+  - latest."isallowadvancedlookup"
+- name: ISHIGHVOLUME
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - Y
+  rules:
+  - id: DQ-4260
+    expression: ISHIGHVOLUME IN ('N', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.ISHIGHVOLUME
+  transformation:
+  - latest."ishighvolume"
+- name: DELETECONFIRMATIONLOGIC
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_TAB.DELETECONFIRMATIONLOGIC
+  transformation:
+  - latest."deleteconfirmationlogic"

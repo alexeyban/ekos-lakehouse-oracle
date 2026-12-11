@@ -1,0 +1,201 @@
+name: iceberg.silver_ADEMPIERE.M_SERNOCTLEXCLUDE
+layer: silver
+model: ADEMPIERE__M_SERNOCTLEXCLUDE
+page: target/silver/tables/adempiere__m_sernoctlexclude.md
+doc_id: DM-TGT-PHY
+specification: TR-709
+description: ''
+primary_key:
+- M_SERNOCTLEXCLUDE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE
+columns:
+- name: M_SERNOCTLEXCLUDE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13754
+    expression: M_SERNOCTLEXCLUDE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13755
+    expression: one row per M_SERNOCTLEXCLUDE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.M_SERNOCTLEXCLUDE_ID
+  transformation:
+  - latest."m_sernoctlexclude_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13746
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13747
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13752
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13750
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13751
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13758
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13759
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_SERNOCTL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13756
+    expression: M_SERNOCTL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13757
+    expression: M_SERNOCTL_ID IN (SELECT "M_SERNOCTL_ID" FROM ADEMPIERE__M_SERNOCTL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.M_SERNOCTL_ID
+  transformation:
+  - latest."m_sernoctl_id"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13748
+    expression: AD_TABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13749
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"
+- name: ISSOTRX
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13753
+    expression: ISSOTRX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.ISSOTRX
+  transformation:
+  - CASE latest."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_SERNOCTLEXCLUDE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE.M_SERNOCTLEXCLUDE_UU
+  transformation:
+  - latest."m_sernoctlexclude_uu"

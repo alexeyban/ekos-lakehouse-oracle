@@ -1,0 +1,633 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "c82f2f33-9b7e-5f56-ac85-0420a87c26ad"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "bronze.ADEMPIERE.M_ATTRIBUTESET",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "TRINO",
+    "jobType": "QUERY"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "M_ATTRIBUTESET_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "varchar"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "NAME",
+       "type": "varchar"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "ISSERNO",
+       "type": "varchar"
+      },
+      {
+       "name": "M_SERNOCTL_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISLOT",
+       "type": "varchar"
+      },
+      {
+       "name": "M_LOTCTL_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISGUARANTEEDATE",
+       "type": "varchar"
+      },
+      {
+       "name": "GUARANTEEDAYS",
+       "type": "bigint"
+      },
+      {
+       "name": "ISINSTANCEATTRIBUTE",
+       "type": "varchar"
+      },
+      {
+       "name": "MANDATORYTYPE",
+       "type": "varchar"
+      },
+      {
+       "name": "ISGUARANTEEDATEMANDATORY",
+       "type": "varchar"
+      },
+      {
+       "name": "ISLOTMANDATORY",
+       "type": "varchar"
+      },
+      {
+       "name": "ISSERNOMANDATORY",
+       "type": "varchar"
+      },
+      {
+       "name": "SERNOCHARSOVERWRITE",
+       "type": "varchar"
+      },
+      {
+       "name": "LOTCHARSOVERWRITE",
+       "type": "varchar"
+      },
+      {
+       "name": "LOTCHAREOVERWRITE",
+       "type": "varchar"
+      },
+      {
+       "name": "SERNOCHAREOVERWRITE",
+       "type": "varchar"
+      },
+      {
+       "name": "M_ATTRIBUTESET_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "USEGUARANTEEDATEFORMPOLICY",
+       "type": "varchar"
+      },
+      {
+       "name": "ISAUTOGENERATELOT",
+       "type": "varchar"
+      },
+      {
+       "name": "M_ATTRIBUTESET_TYPE",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_CLIENT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_ORG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "GUARANTEEDAYS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "GUARANTEEDAYS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"GUARANTEEDAYS\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISACTIVE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISAUTOGENERATELOT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "ISAUTOGENERATELOT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISAUTOGENERATELOT\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISGUARANTEEDATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "ISGUARANTEEDATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISGUARANTEEDATE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISGUARANTEEDATEMANDATORY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "ISGUARANTEEDATEMANDATORY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISGUARANTEEDATEMANDATORY\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISINSTANCEATTRIBUTE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "ISINSTANCEATTRIBUTE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISINSTANCEATTRIBUTE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISLOT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "ISLOT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISLOT\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISLOTMANDATORY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "ISLOTMANDATORY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISLOTMANDATORY\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISSERNO": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "ISSERNO",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISSERNO\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISSERNOMANDATORY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "ISSERNOMANDATORY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISSERNOMANDATORY\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "LOTCHAREOVERWRITE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "LOTCHAREOVERWRITE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"LOTCHAREOVERWRITE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "LOTCHARSOVERWRITE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "LOTCHARSOVERWRITE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"LOTCHARSOVERWRITE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "MANDATORYTYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "MANDATORYTYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"MANDATORYTYPE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "M_ATTRIBUTESET_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "M_ATTRIBUTESET_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"M_ATTRIBUTESET_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "M_ATTRIBUTESET_TYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "M_ATTRIBUTESET_TYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "M_ATTRIBUTESET_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "M_ATTRIBUTESET_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "M_LOTCTL_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "M_LOTCTL_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"M_LOTCTL_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "M_SERNOCTL_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "M_SERNOCTL_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"M_SERNOCTL_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "NAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "SERNOCHAREOVERWRITE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "SERNOCHAREOVERWRITE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"SERNOCHAREOVERWRITE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "SERNOCHARSOVERWRITE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "SERNOCHARSOVERWRITE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"SERNOCHARSOVERWRITE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "USEGUARANTEEDATEFORMPOLICY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.M_ATTRIBUTESET",
+         "field": "USEGUARANTEEDATEFORMPOLICY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"USEGUARANTEEDATEFORMPOLICY\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,474 @@
+name: iceberg.silver_ADEMPIERE.C_ELEMENTVALUE
+layer: silver
+model: ADEMPIERE__C_ELEMENTVALUE
+page: target/silver/tables/adempiere__c_elementvalue.md
+doc_id: DM-TGT-PHY
+specification: TR-431
+description: Element Values
+primary_key:
+- C_ELEMENTVALUE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE
+columns:
+- name: C_ELEMENTVALUE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8408
+    expression: C_ELEMENTVALUE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8409
+    expression: one row per C_ELEMENTVALUE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.C_ELEMENTVALUE_ID
+  transformation:
+  - latest."c_elementvalue_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8399
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8400
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8401
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8402
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8412
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8404
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8405
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8421
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8422
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: VALUE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8423
+    expression: VALUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.VALUE
+  transformation:
+  - latest."value"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8416
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ACCOUNTTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - E
+  - L
+  - M
+  - O
+  - R
+  rules:
+  - id: DQ-8397
+    expression: ACCOUNTTYPE IN ('A', 'E', 'L', 'M', 'O', 'R')
+    dimension: Validity
+  - id: DQ-8398
+    expression: ACCOUNTTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.ACCOUNTTYPE
+  transformation:
+  - latest."accounttype"
+- name: ACCOUNTSIGN
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - D
+  - N
+  rules:
+  - id: DQ-8395
+    expression: ACCOUNTSIGN IN ('C', 'D', 'N')
+    dimension: Validity
+  - id: DQ-8396
+    expression: ACCOUNTSIGN IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.ACCOUNTSIGN
+  transformation:
+  - latest."accountsign"
+- name: ISDOCCONTROLLED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.ISDOCCONTROLLED
+  transformation:
+  - CASE latest."isdoccontrolled" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_ELEMENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8410
+    expression: C_ELEMENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8411
+    expression: C_ELEMENT_ID IN (SELECT "C_ELEMENT_ID" FROM ADEMPIERE__C_ELEMENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.C_ELEMENT_ID
+  transformation:
+  - latest."c_element_id"
+- name: ISSUMMARY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8415
+    expression: ISSUMMARY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.ISSUMMARY
+  transformation:
+  - CASE latest."issummary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: VALIDFROM
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.VALIDFROM
+  transformation:
+  - latest."validfrom"
+- name: VALIDTO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.VALIDTO
+  transformation:
+  - latest."validto"
+- name: POSTACTUAL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8417
+    expression: POSTACTUAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.POSTACTUAL
+  transformation:
+  - CASE latest."postactual" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: POSTBUDGET
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8418
+    expression: POSTBUDGET IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.POSTBUDGET
+  transformation:
+  - CASE latest."postbudget" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: POSTENCUMBRANCE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8419
+    expression: POSTENCUMBRANCE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.POSTENCUMBRANCE
+  transformation:
+  - CASE latest."postencumbrance" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: POSTSTATISTICAL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8420
+    expression: POSTSTATISTICAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.POSTSTATISTICAL
+  transformation:
+  - CASE latest."poststatistical" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISBANKACCOUNT
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.ISBANKACCOUNT
+  transformation:
+  - CASE latest."isbankaccount" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_BANKACCOUNT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8406
+    expression: C_BANKACCOUNT_ID IN (SELECT "C_BANKACCOUNT_ID" FROM ADEMPIERE__C_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.C_BANKACCOUNT_ID
+  transformation:
+  - latest."c_bankaccount_id"
+- name: ISFOREIGNCURRENCY
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.ISFOREIGNCURRENCY
+  transformation:
+  - CASE latest."isforeigncurrency" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8407
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: C_ELEMENTVALUE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.C_ELEMENTVALUE_UU
+  transformation:
+  - latest."c_elementvalue_uu"
+- name: ISDETAILBPARTNER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8413
+    expression: ISDETAILBPARTNER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.ISDETAILBPARTNER
+  transformation:
+  - CASE latest."isdetailbpartner" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISDETAILPRODUCT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8414
+    expression: ISDETAILPRODUCT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.ISDETAILPRODUCT
+  transformation:
+  - CASE latest."isdetailproduct" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: BPARTNERTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - E
+  - V
+  rules:
+  - id: DQ-8403
+    expression: BPARTNERTYPE IN ('C', 'E', 'V')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.BPARTNERTYPE
+  transformation:
+  - latest."bpartnertype"

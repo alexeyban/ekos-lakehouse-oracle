@@ -1,0 +1,285 @@
+name: iceberg.silver_ADEMPIERE.GL_BUDGETCONTROL
+layer: silver
+model: ADEMPIERE__GL_BUDGETCONTROL
+page: target/silver/tables/adempiere__gl_budgetcontrol.md
+doc_id: DM-TGT-PHY
+specification: TR-555
+description: ''
+primary_key:
+- GL_BUDGETCONTROL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL
+columns:
+- name: GL_BUDGETCONTROL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10885
+    expression: GL_BUDGETCONTROL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10886
+    expression: one row per GL_BUDGETCONTROL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.GL_BUDGETCONTROL_ID
+  transformation:
+  - latest."gl_budgetcontrol_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10875
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10876
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10889
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10881
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10882
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10892
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10893
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10891
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.HELP
+  transformation:
+  - latest."help"
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10883
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10884
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.C_ACCTSCHEMA_ID
+  transformation:
+  - latest."c_acctschema_id"
+- name: GL_BUDGET_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10887
+    expression: GL_BUDGET_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10888
+    expression: GL_BUDGET_ID IN (SELECT "GL_BUDGET_ID" FROM ADEMPIERE__GL_BUDGET)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.GL_BUDGET_ID
+  transformation:
+  - latest."gl_budget_id"
+- name: COMMITMENTTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - C
+  - N
+  - O
+  - S
+  rules:
+  - id: DQ-10879
+    expression: COMMITMENTTYPE IN ('A', 'B', 'C', 'N', 'O', 'S')
+    dimension: Validity
+  - id: DQ-10880
+    expression: COMMITMENTTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.COMMITMENTTYPE
+  transformation:
+  - latest."commitmenttype"
+- name: ISBEFOREAPPROVAL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10890
+    expression: ISBEFOREAPPROVAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.ISBEFOREAPPROVAL
+  transformation:
+  - CASE latest."isbeforeapproval" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: BUDGETCONTROLSCOPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - P
+  - T
+  - Y
+  rules:
+  - id: DQ-10877
+    expression: BUDGETCONTROLSCOPE IN ('P', 'T', 'Y')
+    dimension: Validity
+  - id: DQ-10878
+    expression: BUDGETCONTROLSCOPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.BUDGETCONTROLSCOPE
+  transformation:
+  - latest."budgetcontrolscope"
+- name: GL_BUDGETCONTROL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.GL_BUDGETCONTROL.GL_BUDGETCONTROL_UU
+  transformation:
+  - latest."gl_budgetcontrol_uu"

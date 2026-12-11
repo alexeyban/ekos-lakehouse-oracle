@@ -1,0 +1,596 @@
+name: iceberg.silver_ADEMPIERE.AD_SYSTEM
+layer: silver
+model: ADEMPIERE__AD_SYSTEM
+page: target/silver/tables/adempiere__ad_system.md
+doc_id: DM-TGT-PHY
+specification: TR-163
+description: ''
+primary_key:
+- AD_SYSTEM_ID
+- AD_CLIENT_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-3581
+  expression: one row per (AD_SYSTEM_ID, AD_CLIENT_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM
+columns:
+- name: AD_SYSTEM_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3565
+    expression: AD_SYSTEM_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.AD_SYSTEM_ID
+  transformation:
+  - bronze."ad_system_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3563
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3564
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3568
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3566
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3567
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3578
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3579
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3573
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.NAME
+  transformation:
+  - bronze."name"
+- name: USERNAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3580
+    expression: USERNAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.USERNAME
+  transformation:
+  - bronze."username"
+- name: INFO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.INFO
+  transformation:
+  - bronze."info"
+- name: VERSION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.VERSION
+  transformation:
+  - bronze."version"
+- name: RELEASENO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.RELEASENO
+  transformation:
+  - bronze."releaseno"
+- name: SUPPORTUNITS
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.SUPPORTUNITS
+  transformation:
+  - bronze."supportunits"
+- name: PASSWORD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.PASSWORD
+  transformation:
+  - bronze."password"
+- name: REPLICATIONTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - B
+  - L
+  - M
+  - R
+  rules:
+  - id: DQ-3574
+    expression: REPLICATIONTYPE IN ('B', 'L', 'M', 'R')
+    dimension: Validity
+  - id: DQ-3575
+    expression: REPLICATIONTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.REPLICATIONTYPE
+  transformation:
+  - bronze."replicationtype"
+- name: IDRANGESTART
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.IDRANGESTART
+  transformation:
+  - bronze."idrangestart"
+- name: IDRANGEEND
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.IDRANGEEND
+  transformation:
+  - bronze."idrangeend"
+- name: LDAPHOST
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.LDAPHOST
+  transformation:
+  - bronze."ldaphost"
+- name: CUSTOMPREFIX
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.CUSTOMPREFIX
+  transformation:
+  - bronze."customprefix"
+- name: ISJUSTMIGRATED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.ISJUSTMIGRATED
+  transformation:
+  - CASE bronze."isjustmigrated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DBINSTANCE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.DBINSTANCE
+  transformation:
+  - bronze."dbinstance"
+- name: DBADDRESS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.DBADDRESS
+  transformation:
+  - bronze."dbaddress"
+- name: NOPROCESSORS
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.NOPROCESSORS
+  transformation:
+  - bronze."noprocessors"
+- name: SUMMARY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.SUMMARY
+  transformation:
+  - bronze."summary"
+- name: ENCRYPTIONKEY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.ENCRYPTIONKEY
+  transformation:
+  - bronze."encryptionkey"
+- name: LDAPDOMAIN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.LDAPDOMAIN
+  transformation:
+  - bronze."ldapdomain"
+- name: ISAUTOERRORREPORT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3570
+    expression: ISAUTOERRORREPORT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.ISAUTOERRORREPORT
+  transformation:
+  - CASE bronze."isautoerrorreport" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: RECORD_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.RECORD_ID
+  transformation:
+  - bronze."record_id"
+- name: SUPPORTEXPDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.SUPPORTEXPDATE
+  transformation:
+  - bronze."supportexpdate"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.PROCESSING
+  transformation:
+  - CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SUPPORTEMAIL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.SUPPORTEMAIL
+  transformation:
+  - bronze."supportemail"
+- name: ISALLOWSTATISTICS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3569
+    expression: ISALLOWSTATISTICS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.ISALLOWSTATISTICS
+  transformation:
+  - CASE bronze."isallowstatistics" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: STATISTICSINFO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.STATISTICSINFO
+  transformation:
+  - bronze."statisticsinfo"
+- name: PROFILEINFO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.PROFILEINFO
+  transformation:
+  - bronze."profileinfo"
+- name: OLDNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.OLDNAME
+  transformation:
+  - bronze."oldname"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: SYSTEMSTATUS
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - E
+  - I
+  - P
+  rules:
+  - id: DQ-3576
+    expression: SYSTEMSTATUS IN ('E', 'I', 'P')
+    dimension: Validity
+  - id: DQ-3577
+    expression: SYSTEMSTATUS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.SYSTEMSTATUS
+  transformation:
+  - bronze."systemstatus"
+- name: ISFAILONMISSINGMODELVALIDATOR
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3572
+    expression: ISFAILONMISSINGMODELVALIDATOR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.ISFAILONMISSINGMODELVALIDATOR
+  transformation:
+  - CASE bronze."isfailonmissingmodelvalidator" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: LASTBUILDINFO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.LASTBUILDINFO
+  transformation:
+  - bronze."lastbuildinfo"
+- name: ISFAILONBUILDDIFFER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3571
+    expression: ISFAILONBUILDDIFFER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.ISFAILONBUILDDIFFER
+  transformation:
+  - CASE bronze."isfailonbuilddiffer" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_SYSTEM_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.AD_SYSTEM_UU
+  transformation:
+  - bronze."ad_system_uu"
+- name: LASTMIGRATIONSCRIPTAPPLIED
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SYSTEM.LASTMIGRATIONSCRIPTAPPLIED
+  transformation:
+  - bronze."lastmigrationscriptapplied"

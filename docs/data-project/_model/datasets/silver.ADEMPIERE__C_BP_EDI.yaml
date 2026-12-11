@@ -1,0 +1,435 @@
+name: iceberg.silver_ADEMPIERE.C_BP_EDI
+layer: silver
+model: ADEMPIERE__C_BP_EDI
+page: target/silver/tables/adempiere__c_bp_edi.md
+doc_id: DM-TGT-PHY
+specification: TR-375
+description: ''
+primary_key:
+- C_BP_EDI_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_BP_EDI
+columns:
+- name: C_BP_EDI_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7411
+    expression: C_BP_EDI_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7412
+    expression: one row per C_BP_EDI_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.C_BP_EDI_ID
+  transformation:
+  - latest."c_bp_edi_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7402
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7403
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7417
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7406
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7407
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7427
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7428
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7422
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7409
+    expression: C_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7410
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: M_WAREHOUSE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7420
+    expression: M_WAREHOUSE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7421
+    expression: M_WAREHOUSE_ID IN (SELECT "M_WAREHOUSE_ID" FROM ADEMPIERE__M_WAREHOUSE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.M_WAREHOUSE_ID
+  transformation:
+  - latest."m_warehouse_id"
+- name: EDITYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - E
+  - M
+  - X
+  rules:
+  - id: DQ-7413
+    expression: EDITYPE IN ('E', 'M', 'X')
+    dimension: Validity
+  - id: DQ-7414
+    expression: EDITYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.EDITYPE
+  transformation:
+  - latest."editype"
+- name: ISAUDITED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7418
+    expression: ISAUDITED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.ISAUDITED
+  transformation:
+  - CASE latest."isaudited" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CUSTOMERNO
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7408
+    expression: CUSTOMERNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.CUSTOMERNO
+  transformation:
+  - latest."customerno"
+- name: AD_SEQUENCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7404
+    expression: AD_SEQUENCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7405
+    expression: AD_SEQUENCE_ID IN (SELECT "AD_SEQUENCE_ID" FROM ADEMPIERE__AD_SEQUENCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.AD_SEQUENCE_ID
+  transformation:
+  - latest."ad_sequence_id"
+- name: EMAIL_TO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.EMAIL_TO
+  transformation:
+  - latest."email_to"
+- name: EMAIL_FROM
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.EMAIL_FROM
+  transformation:
+  - latest."email_from"
+- name: EMAIL_FROM_UID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.EMAIL_FROM_UID
+  transformation:
+  - latest."email_from_uid"
+- name: EMAIL_FROM_PWD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.EMAIL_FROM_PWD
+  transformation:
+  - latest."email_from_pwd"
+- name: EMAIL_ERROR_TO
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7415
+    expression: EMAIL_ERROR_TO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.EMAIL_ERROR_TO
+  transformation:
+  - latest."email_error_to"
+- name: ISINFOSENT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7419
+    expression: ISINFOSENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.ISINFOSENT
+  transformation:
+  - CASE latest."isinfosent" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: EMAIL_INFO_TO
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7416
+    expression: EMAIL_INFO_TO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.EMAIL_INFO_TO
+  transformation:
+  - latest."email_info_to"
+- name: SENDINQUIRY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7425
+    expression: SENDINQUIRY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.SENDINQUIRY
+  transformation:
+  - CASE latest."sendinquiry" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: RECEIVEINQUIRYREPLY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7423
+    expression: RECEIVEINQUIRYREPLY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.RECEIVEINQUIRYREPLY
+  transformation:
+  - CASE latest."receiveinquiryreply" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SENDORDER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7426
+    expression: SENDORDER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.SENDORDER
+  transformation:
+  - CASE latest."sendorder" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: RECEIVEORDERREPLY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7424
+    expression: RECEIVEORDERREPLY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.RECEIVEORDERREPLY
+  transformation:
+  - CASE latest."receiveorderreply" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_BP_EDI_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_EDI.C_BP_EDI_UU
+  transformation:
+  - latest."c_bp_edi_uu"

@@ -1,0 +1,813 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "78e9638e-6e42-54e4-b302-d1b9f41ff84b"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "bronze.ADEMPIERE.A_DEPRECIATION_EXP",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "TRINO",
+    "jobType": "QUERY"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_EXP",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "A_DEPRECIATION_EXP_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ENTRY_TYPE",
+       "type": "varchar"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "DATEACCT",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "EXPENSE",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "ISDEPRECIATED",
+       "type": "varchar"
+      },
+      {
+       "name": "PROCESSED",
+       "type": "varchar"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "POSTINGTYPE",
+       "type": "varchar"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "varchar"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "A_PERIOD",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ASSET_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "A_DEPRECIATION_EXP_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "DR_ACCOUNT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "CR_ACCOUNT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "EXPENSE_F",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "PROCESSING",
+       "type": "varchar"
+      },
+      {
+       "name": "HELP",
+       "type": "varchar"
+      },
+      {
+       "name": "A_ASSET_COST",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ACCUMULATED_DEPR",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ACCUMULATED_DEPR_F",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "USELIFEMONTHS",
+       "type": "bigint"
+      },
+      {
+       "name": "USELIFEMONTHS_F",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ASSET_REMAINING",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ASSET_REMAINING_F",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ASSET_COST_DELTA",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ACCUMULATED_DEPR_DELTA",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ACCUMULATED_DEPR_F_DELTA",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ASSET_ADDITION_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ASSET_DISPOSED_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "A_DEPRECIATION_ENTRY_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ACCOUNT_NUMBER_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "C_ACCTSCHEMA_ID",
+       "type": "bigint"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_CLIENT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"AD_ORG_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ACCOUNT_NUMBER_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ACCOUNT_NUMBER_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ACCOUNT_NUMBER_ACCT\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ACCUMULATED_DEPR": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ACCUMULATED_DEPR",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ACCUMULATED_DEPR\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ACCUMULATED_DEPR_DELTA": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ACCUMULATED_DEPR_DELTA",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ACCUMULATED_DEPR_DELTA\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ACCUMULATED_DEPR_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ACCUMULATED_DEPR_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ACCUMULATED_DEPR_F\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ACCUMULATED_DEPR_F_DELTA": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ACCUMULATED_DEPR_F_DELTA",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ACCUMULATED_DEPR_F_DELTA\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_ADDITION_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ASSET_ADDITION_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ASSET_ADDITION_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_COST": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ASSET_COST",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ASSET_COST\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_COST_DELTA": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ASSET_COST_DELTA",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ASSET_COST_DELTA\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_DISPOSED_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ASSET_DISPOSED_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ASSET_DISPOSED_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ASSET_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ASSET_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_REMAINING": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ASSET_REMAINING",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ASSET_REMAINING\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_REMAINING_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ASSET_REMAINING_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_ASSET_REMAINING_F\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "A_DEPRECIATION_ENTRY_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_DEPRECIATION_ENTRY_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_DEPRECIATION_ENTRY_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "A_DEPRECIATION_EXP_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_DEPRECIATION_EXP_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_DEPRECIATION_EXP_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "A_DEPRECIATION_EXP_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_DEPRECIATION_EXP_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "A_ENTRY_TYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_ENTRY_TYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "A_PERIOD": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "A_PERIOD",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"A_PERIOD\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CREATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "CR_ACCOUNT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "CR_ACCOUNT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"CR_ACCOUNT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "C_ACCTSCHEMA_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "C_ACCTSCHEMA_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"C_ACCTSCHEMA_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "DATEACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "DATEACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"DATEACCT\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "DR_ACCOUNT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "DR_ACCOUNT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"DR_ACCOUNT_ID\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "EXPENSE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "EXPENSE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"EXPENSE\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "EXPENSE_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "EXPENSE_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"EXPENSE_F\" AS decimal(38,10))"
+          }
+         ]
+        }
+       ]
+      },
+      "HELP": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "HELP",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "IDENTITY",
+           "description": "pass-through"
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISACTIVE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "ISDEPRECIATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "ISDEPRECIATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"ISDEPRECIATED\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "POSTINGTYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "POSTINGTYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"POSTINGTYPE\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "PROCESSED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "PROCESSED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"PROCESSED\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "PROCESSING": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "PROCESSING",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"PROCESSING\" AS varchar)"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATED\" AS timestamp(6))"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"UPDATEDBY\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "USELIFEMONTHS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "USELIFEMONTHS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"USELIFEMONTHS\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      },
+      "USELIFEMONTHS_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "idempiere.ADEMPIERE.A_DEPRECIATION_EXP",
+         "field": "USELIFEMONTHS_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CAST(\"USELIFEMONTHS_F\" AS bigint)"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

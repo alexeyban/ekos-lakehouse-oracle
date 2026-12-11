@@ -1,0 +1,235 @@
+name: iceberg.silver_ADEMPIERE.M_ATTRIBUTEINSTANCE
+layer: silver
+model: ADEMPIERE__M_ATTRIBUTEINSTANCE
+page: target/silver/tables/adempiere__m_attributeinstance.md
+doc_id: DM-TGT-PHY
+specification: TR-607
+description: ''
+primary_key:
+- M_ATTRIBUTESETINSTANCE_ID
+- M_ATTRIBUTE_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-11790
+  expression: one row per (M_ATTRIBUTESETINSTANCE_ID, M_ATTRIBUTE_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE
+columns:
+- name: M_ATTRIBUTESETINSTANCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11783
+    expression: M_ATTRIBUTESETINSTANCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11784
+    expression: M_ATTRIBUTESETINSTANCE_ID IN (SELECT "M_ATTRIBUTESETINSTANCE_ID" FROM ADEMPIERE__M_ATTRIBUTESETINSTANCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.M_ATTRIBUTESETINSTANCE_ID
+  transformation:
+  - latest."m_attributesetinstance_id"
+- name: M_ATTRIBUTE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11786
+    expression: M_ATTRIBUTE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11787
+    expression: M_ATTRIBUTE_ID IN (SELECT "M_ATTRIBUTE_ID" FROM ADEMPIERE__M_ATTRIBUTE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.M_ATTRIBUTE_ID
+  transformation:
+  - latest."m_attribute_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11778
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11779
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11782
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11780
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11781
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11788
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11789
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_ATTRIBUTEVALUE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11785
+    expression: M_ATTRIBUTEVALUE_ID IN (SELECT "M_ATTRIBUTEVALUE_ID" FROM ADEMPIERE__M_ATTRIBUTEVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.M_ATTRIBUTEVALUE_ID
+  transformation:
+  - latest."m_attributevalue_id"
+- name: VALUE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.VALUE
+  transformation:
+  - latest."value"
+- name: VALUENUMBER
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.VALUENUMBER
+  transformation:
+  - latest."valuenumber"
+- name: M_ATTRIBUTEINSTANCE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.M_ATTRIBUTEINSTANCE_UU
+  transformation:
+  - latest."m_attributeinstance_uu"
+- name: VALUEDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.VALUEDATE
+  transformation:
+  - latest."valuedate"
+- name: VALUEMULTIPLESELECTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCE.VALUEMULTIPLESELECTION
+  transformation:
+  - latest."valuemultipleselection"

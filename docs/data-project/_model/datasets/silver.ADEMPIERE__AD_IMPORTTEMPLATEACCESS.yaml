@@ -1,0 +1,213 @@
+name: iceberg.silver_ADEMPIERE.AD_IMPORTTEMPLATEACCESS
+layer: silver
+model: ADEMPIERE__AD_IMPORTTEMPLATEACCESS
+page: target/silver/tables/adempiere__ad_importtemplateaccess.md
+doc_id: DM-TGT-PHY
+specification: TR-054
+description: ''
+primary_key:
+- AD_IMPORTTEMPLATEACCESS_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1756
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_IMPORTTEMPLATEACCESS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1757
+    expression: AD_IMPORTTEMPLATEACCESS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1758
+    expression: one row per AD_IMPORTTEMPLATEACCESS_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.AD_IMPORTTEMPLATEACCESS_ID
+  transformation:
+  - latest."ad_importtemplateaccess_id"
+- name: AD_IMPORTTEMPLATEACCESS_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.AD_IMPORTTEMPLATEACCESS_UU
+  transformation:
+  - latest."ad_importtemplateaccess_uu"
+- name: AD_IMPORTTEMPLATE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1759
+    expression: AD_IMPORTTEMPLATE_ID IN (SELECT "AD_IMPORTTEMPLATE_ID" FROM ADEMPIERE__AD_IMPORTTEMPLATE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.AD_IMPORTTEMPLATE_ID
+  transformation:
+  - latest."ad_importtemplate_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1760
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1761
+    expression: AD_ROLE_ID IN (SELECT "AD_ROLE_ID" FROM ADEMPIERE__AD_ROLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1762
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1763
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISALLOWINSERT
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.ISALLOWINSERT
+  transformation:
+  - CASE latest."isallowinsert" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISALLOWMERGE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.ISALLOWMERGE
+  transformation:
+  - CASE latest."isallowmerge" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISALLOWUPDATE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.ISALLOWUPDATE
+  transformation:
+  - CASE latest."isallowupdate" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1764
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1765
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS.UPDATEDBY
+  transformation:
+  - latest."updatedby"

@@ -1,0 +1,301 @@
+---
+title: "ADEMPIERE.M_INVENTORY"
+order: 748
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.2f6b5c
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.M_INVENTORY
+
+Physical Incentory
+
+<!-- ekos:manual id="source-adempiere.m_inventory" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `M_INVENTORY_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 2 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.AD_ORG.AD_ORG_ID](../../source/tables/adempiere.ad_org.md) |  |  |  |
+| 4 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 5 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 9 | `DOCUMENTNO` | `VARCHAR2(30 CHAR)` | NOT NULL |  |  |  |  |  |  |
+| 10 | `DESCRIPTION` | `VARCHAR2(255 CHAR)` | null |  |  |  |  |  |  |
+| 11 | `M_WAREHOUSE_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.M_WAREHOUSE.M_WAREHOUSE_ID](../../source/tables/adempiere.m_warehouse.md) |  |  |  |
+| 12 | `MOVEMENTDATE` | `DATE` | NOT NULL |  |  |  |  |  |  |
+| 13 | `POSTED` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 14 | `PROCESSED` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 15 | `PROCESSING` | `CHAR(1)` | null |  |  |  |  |  |  |
+| 16 | `UPDATEQTY` | `CHAR(1)` | null | yes |  |  |  |  |  |
+| 17 | `GENERATELIST` | `CHAR(1)` | null | yes |  |  |  |  |  |
+| 18 | `M_PERPETUALINV_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.M_PERPETUALINV.M_PERPETUALINV_ID](../../source/tables/adempiere.m_perpetualinv.md) |  |  |  |
+| 19 | `AD_ORGTRX_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.AD_ORG.AD_ORG_ID](../../source/tables/adempiere.ad_org.md) |  |  |  |
+| 20 | `C_PROJECT_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_PROJECT.C_PROJECT_ID](../../source/tables/adempiere.c_project.md) |  |  |  |
+| 21 | `C_CAMPAIGN_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_CAMPAIGN.C_CAMPAIGN_ID](../../source/tables/adempiere.c_campaign.md) |  |  |  |
+| 22 | `C_ACTIVITY_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_ACTIVITY.C_ACTIVITY_ID](../../source/tables/adempiere.c_activity.md) |  |  |  |
+| 23 | `USER1_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_ELEMENTVALUE.C_ELEMENTVALUE_ID](../../source/tables/adempiere.c_elementvalue.md) |  |  |  |
+| 24 | `USER2_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_ELEMENTVALUE.C_ELEMENTVALUE_ID](../../source/tables/adempiere.c_elementvalue.md) |  |  |  |
+| 25 | `ISAPPROVED` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 26 | `DOCSTATUS` | `CHAR(2)` | NOT NULL |  |  |  |  |  |  |
+| 27 | `DOCACTION` | `CHAR(2)` | NOT NULL |  |  |  |  |  |  |
+| 28 | `APPROVALAMT` | `NUMBER` | null |  |  |  |  |  |  |
+| 29 | `C_DOCTYPE_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_DOCTYPE.C_DOCTYPE_ID](../../source/tables/adempiere.c_doctype.md) |  |  |  |
+| 30 | `REVERSAL_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.M_INVENTORY.M_INVENTORY_ID](../../source/tables/adempiere.m_inventory.md) |  |  |  |
+| 31 | `PROCESSEDON` | `NUMBER` | null | yes |  |  |  |  |  |
+| 32 | `M_INVENTORY_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+| 33 | `COSTINGMETHOD` | `CHAR(1)` | null | yes |  |  |  |  |  |
+| 34 | `C_CONVERSIONTYPE_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.C_CONVERSIONTYPE.C_CONVERSIONTYPE_ID](../../source/tables/adempiere.c_conversiontype.md) |  |  |  |
+| 35 | `C_CURRENCY_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.C_CURRENCY.C_CURRENCY_ID](../../source/tables/adempiere.c_currency.md) |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.AD_ORG](../../source/tables/adempiere.ad_org.md) | AD_ORGTRX_ID → AD_ORG_ID | ADORGTRX_MINVENTORY |
+| → references | [ADEMPIERE.AD_ORG](../../source/tables/adempiere.ad_org.md) | AD_ORG_ID → AD_ORG_ID | ADORG_MINVENTORY |
+| → references | [ADEMPIERE.C_ACTIVITY](../../source/tables/adempiere.c_activity.md) | C_ACTIVITY_ID → C_ACTIVITY_ID | CACTIVITY_MINVENTORY |
+| → references | [ADEMPIERE.C_CAMPAIGN](../../source/tables/adempiere.c_campaign.md) | C_CAMPAIGN_ID → C_CAMPAIGN_ID | CCAMPAIGN_MINVENTORY |
+| → references | [ADEMPIERE.C_CONVERSIONTYPE](../../source/tables/adempiere.c_conversiontype.md) | C_CONVERSIONTYPE_ID → C_CONVERSIONTYPE_ID | CCONVERSIONTYPE_MINVENTORY |
+| → references | [ADEMPIERE.C_CURRENCY](../../source/tables/adempiere.c_currency.md) | C_CURRENCY_ID → C_CURRENCY_ID | CCURRENCY_MINVENTORY |
+| → references | [ADEMPIERE.C_DOCTYPE](../../source/tables/adempiere.c_doctype.md) | C_DOCTYPE_ID → C_DOCTYPE_ID | CDOCTYPE_MINVENTORY |
+| → references | [ADEMPIERE.C_ELEMENTVALUE](../../source/tables/adempiere.c_elementvalue.md) | USER1_ID → C_ELEMENTVALUE_ID | CELEMENTVALUEUSER1_MINVENT |
+| → references | [ADEMPIERE.C_ELEMENTVALUE](../../source/tables/adempiere.c_elementvalue.md) | USER2_ID → C_ELEMENTVALUE_ID | CELEMENTVALUEUSER2_MINVENT |
+| → references | [ADEMPIERE.C_PROJECT](../../source/tables/adempiere.c_project.md) | C_PROJECT_ID → C_PROJECT_ID | CPROJECT_MINVENTORY |
+| → references | [ADEMPIERE.M_PERPETUALINV](../../source/tables/adempiere.m_perpetualinv.md) | M_PERPETUALINV_ID → M_PERPETUALINV_ID | MPERPETUALINV_MINVENTORY |
+| → references | [ADEMPIERE.M_WAREHOUSE](../../source/tables/adempiere.m_warehouse.md) | M_WAREHOUSE_ID → M_WAREHOUSE_ID | MWAREHOUSE_MINVENTORY |
+| → references | [ADEMPIERE.M_INVENTORY](../../source/tables/adempiere.m_inventory.md) | REVERSAL_ID → M_INVENTORY_ID | REVERSAL_MINVENTORY |
+| ← referenced by | [ADEMPIERE.M_INOUTCONFIRM](../../source/tables/adempiere.m_inoutconfirm.md) | M_INVENTORY_ID → M_INVENTORY_ID | MINVENTORY_MINOUTCONFIRM |
+| ← referenced by | [ADEMPIERE.M_INVENTORY](../../source/tables/adempiere.m_inventory.md) | REVERSAL_ID → M_INVENTORY_ID | REVERSAL_MINVENTORY |
+| ← referenced by | [ADEMPIERE.M_INVENTORYLINE](../../source/tables/adempiere.m_inventoryline.md) | M_INVENTORY_ID → M_INVENTORY_ID | MINVENTORY_MINVENTORYLINE |
+| ← referenced by | [ADEMPIERE.M_MOVEMENTCONFIRM](../../source/tables/adempiere.m_movementconfirm.md) | M_INVENTORY_ID → M_INVENTORY_ID | MINVENTORY_MMOVCONFIRM |
+
+```mermaid
+erDiagram
+  ADEMPIERE_M_INVENTORY {
+    NUMBER M_INVENTORY_ID PK
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID FK
+    CHAR ISACTIVE
+    DATE CREATED
+    NUMBER CREATEDBY
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    VARCHAR2 DOCUMENTNO
+    VARCHAR2 DESCRIPTION
+    NUMBER M_WAREHOUSE_ID FK
+    DATE MOVEMENTDATE
+    CHAR POSTED
+    CHAR PROCESSED
+    CHAR PROCESSING
+    CHAR UPDATEQTY
+    CHAR GENERATELIST
+    NUMBER M_PERPETUALINV_ID FK
+    NUMBER AD_ORGTRX_ID FK
+    NUMBER C_PROJECT_ID FK
+    NUMBER C_CAMPAIGN_ID FK
+    NUMBER C_ACTIVITY_ID FK
+    NUMBER USER1_ID FK
+    NUMBER USER2_ID FK
+    CHAR ISAPPROVED
+    CHAR DOCSTATUS
+    CHAR DOCACTION
+    NUMBER APPROVALAMT
+    NUMBER C_DOCTYPE_ID FK
+    NUMBER REVERSAL_ID FK
+    NUMBER PROCESSEDON
+    VARCHAR2 M_INVENTORY_UU
+    CHAR COSTINGMETHOD
+    NUMBER C_CONVERSIONTYPE_ID FK
+    NUMBER C_CURRENCY_ID FK
+  }
+  ADEMPIERE_AD_ORG {
+    NUMBER AD_ORG_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_REPLICATIONSTRATEGY_ID FK
+  }
+  ADEMPIERE_C_ACTIVITY {
+    NUMBER C_ACTIVITY_ID PK
+  }
+  ADEMPIERE_C_CAMPAIGN {
+    NUMBER C_CAMPAIGN_ID PK
+    NUMBER C_CHANNEL_ID FK
+  }
+  ADEMPIERE_C_CONVERSIONTYPE {
+    NUMBER C_CONVERSIONTYPE_ID PK
+  }
+  ADEMPIERE_C_CURRENCY {
+    NUMBER C_CURRENCY_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+  }
+  ADEMPIERE_C_DOCTYPE {
+    NUMBER C_DOCTYPE_ID PK
+    NUMBER C_DOCTYPEPROFORMA_ID FK
+    NUMBER C_DOCTYPESHIPMENT_ID FK
+    NUMBER C_DOCTYPEINVOICE_ID FK
+    NUMBER DOCNOSEQUENCE_ID FK
+    NUMBER GL_CATEGORY_ID FK
+    NUMBER AD_PRINTFORMAT_ID FK
+    NUMBER C_DOCTYPEDIFFERENCE_ID FK
+    NUMBER DEFINITESEQUENCE_ID FK
+  }
+  ADEMPIERE_C_ELEMENTVALUE {
+    NUMBER C_ELEMENTVALUE_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_ELEMENT_ID FK
+    NUMBER C_BANKACCOUNT_ID FK
+    NUMBER C_CURRENCY_ID FK
+  }
+  ADEMPIERE_C_PROJECT {
+    NUMBER C_PROJECT_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER AD_USER_ID FK
+    NUMBER C_BPARTNER_ID FK
+    NUMBER C_BPARTNER_LOCATION_ID FK
+    NUMBER C_PAYMENTTERM_ID FK
+    NUMBER C_CURRENCY_ID FK
+    NUMBER M_PRICELIST_VERSION_ID FK
+    NUMBER C_CAMPAIGN_ID FK
+    NUMBER SALESREP_ID FK
+    NUMBER C_PROJECTTYPE_ID FK
+    NUMBER C_PHASE_ID FK
+    NUMBER M_WAREHOUSE_ID FK
+    NUMBER C_BPARTNERSR_ID FK
+    NUMBER AD_ORGTRX_ID FK
+    NUMBER C_ACTIVITY_ID FK
+  }
+  ADEMPIERE_M_PERPETUALINV {
+    NUMBER M_PERPETUALINV_ID PK
+    NUMBER M_PRODUCT_CATEGORY_ID FK
+    NUMBER M_WAREHOUSE_ID FK
+  }
+  ADEMPIERE_M_WAREHOUSE {
+    NUMBER M_WAREHOUSE_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_LOCATION_ID FK
+    NUMBER M_WAREHOUSESOURCE_ID FK
+    NUMBER M_RESERVELOCATOR_ID FK
+  }
+  ADEMPIERE_M_INOUTCONFIRM {
+    NUMBER M_INOUTCONFIRM_ID PK
+    NUMBER M_INOUT_ID FK
+    NUMBER M_INVENTORY_ID FK
+    NUMBER C_INVOICE_ID FK
+  }
+  ADEMPIERE_M_INVENTORYLINE {
+    NUMBER M_INVENTORYLINE_ID PK
+    NUMBER M_INVENTORY_ID FK
+    NUMBER M_LOCATOR_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER C_CHARGE_ID FK
+    NUMBER REVERSALLINE_ID FK
+  }
+  ADEMPIERE_M_MOVEMENTCONFIRM {
+    NUMBER M_MOVEMENTCONFIRM_ID PK
+    NUMBER M_MOVEMENT_ID FK
+    NUMBER M_INVENTORY_ID FK
+  }
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE_M_INVENTORY }o--|| ADEMPIERE_AD_ORG : "AD_ORG_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE_M_INVENTORY }o--|| ADEMPIERE_C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_M_PERPETUALINV : "M_PERPETUALINV_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE_M_INVENTORY }o--o| ADEMPIERE_M_INVENTORY : "REVERSAL_ID"
+  ADEMPIERE_C_CURRENCY }o--|| ADEMPIERE_AD_ORG : "AD_ORG_ID"
+  ADEMPIERE_C_DOCTYPE }o--o| ADEMPIERE_C_DOCTYPE : "C_DOCTYPEDIFFERENCE_ID"
+  ADEMPIERE_C_DOCTYPE }o--o| ADEMPIERE_C_DOCTYPE : "C_DOCTYPEINVOICE_ID"
+  ADEMPIERE_C_DOCTYPE }o--o| ADEMPIERE_C_DOCTYPE : "C_DOCTYPEPROFORMA_ID"
+  ADEMPIERE_C_DOCTYPE }o--o| ADEMPIERE_C_DOCTYPE : "C_DOCTYPESHIPMENT_ID"
+  ADEMPIERE_C_ELEMENTVALUE }o--|| ADEMPIERE_AD_ORG : "AD_ORG_ID"
+  ADEMPIERE_C_ELEMENTVALUE }o--o| ADEMPIERE_C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE_C_PROJECT }o--o| ADEMPIERE_AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE_C_PROJECT }o--|| ADEMPIERE_AD_ORG : "AD_ORG_ID"
+  ADEMPIERE_C_PROJECT }o--o| ADEMPIERE_C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE_C_PROJECT }o--o| ADEMPIERE_C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE_C_PROJECT }o--|| ADEMPIERE_C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE_C_PROJECT }o--o| ADEMPIERE_M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE_M_PERPETUALINV }o--o| ADEMPIERE_M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE_M_WAREHOUSE }o--o| ADEMPIERE_M_WAREHOUSE : "M_WAREHOUSESOURCE_ID"
+  ADEMPIERE_M_WAREHOUSE }o--|| ADEMPIERE_AD_ORG : "AD_ORG_ID"
+  ADEMPIERE_M_INOUTCONFIRM }o--o| ADEMPIERE_M_INVENTORY : "M_INVENTORY_ID"
+  ADEMPIERE_M_INVENTORYLINE }o--|| ADEMPIERE_M_INVENTORY : "M_INVENTORY_ID"
+  ADEMPIERE_M_INVENTORYLINE }o--o| ADEMPIERE_M_INVENTORYLINE : "REVERSALLINE_ID"
+  ADEMPIERE_M_MOVEMENTCONFIRM }o--o| ADEMPIERE_M_INVENTORY : "M_INVENTORY_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.M_INVENTORY` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__M_INVENTORY](../../target/silver/tables/adempiere__m_inventory.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `M_INVENTORY_ID` | `ADEMPIERE__M_INVENTORY.M_INVENTORY_ID` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__M_INVENTORY.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__M_INVENTORY.AD_ORG_ID` |  |  |
+| `ISACTIVE` | `ADEMPIERE__M_INVENTORY.ISACTIVE` |  |  |
+| `CREATED` | `ADEMPIERE__M_INVENTORY.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__M_INVENTORY.CREATEDBY` |  |  |
+| `UPDATED` | `ADEMPIERE__M_INVENTORY.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__M_INVENTORY.UPDATEDBY` |  |  |
+| `DOCUMENTNO` | `ADEMPIERE__M_INVENTORY.DOCUMENTNO` |  |  |
+| `DESCRIPTION` | `ADEMPIERE__M_INVENTORY.DESCRIPTION` |  |  |
+| `M_WAREHOUSE_ID` | `ADEMPIERE__M_INVENTORY.M_WAREHOUSE_ID` |  |  |
+| `MOVEMENTDATE` | `ADEMPIERE__M_INVENTORY.MOVEMENTDATE` |  |  |
+| `POSTED` | `ADEMPIERE__M_INVENTORY.POSTED` |  |  |
+| `PROCESSED` | `ADEMPIERE__M_INVENTORY.PROCESSED` |  |  |
+| `PROCESSING` | `ADEMPIERE__M_INVENTORY.PROCESSING` |  |  |
+| `UPDATEQTY` | `ADEMPIERE__M_INVENTORY.UPDATEQTY` |  |  |
+| `GENERATELIST` | `ADEMPIERE__M_INVENTORY.GENERATELIST` |  |  |
+| `M_PERPETUALINV_ID` | `ADEMPIERE__M_INVENTORY.M_PERPETUALINV_ID` |  |  |
+| `AD_ORGTRX_ID` | `ADEMPIERE__M_INVENTORY.AD_ORGTRX_ID` |  |  |
+| `C_PROJECT_ID` | `ADEMPIERE__M_INVENTORY.C_PROJECT_ID` |  |  |
+| `C_CAMPAIGN_ID` | `ADEMPIERE__M_INVENTORY.C_CAMPAIGN_ID` |  |  |
+| `C_ACTIVITY_ID` | `ADEMPIERE__M_INVENTORY.C_ACTIVITY_ID` |  |  |
+| `USER1_ID` | `ADEMPIERE__M_INVENTORY.USER1_ID` |  |  |
+| `USER2_ID` | `ADEMPIERE__M_INVENTORY.USER2_ID` |  |  |
+| `ISAPPROVED` | `ADEMPIERE__M_INVENTORY.ISAPPROVED` |  |  |
+| `DOCSTATUS` | `ADEMPIERE__M_INVENTORY.DOCSTATUS` |  |  |
+| `DOCACTION` | `ADEMPIERE__M_INVENTORY.DOCACTION` |  |  |
+| `APPROVALAMT` | `ADEMPIERE__M_INVENTORY.APPROVALAMT` |  |  |
+| `C_DOCTYPE_ID` | `ADEMPIERE__M_INVENTORY.C_DOCTYPE_ID` |  |  |
+| `REVERSAL_ID` | `ADEMPIERE__M_INVENTORY.REVERSAL_ID` |  |  |
+| `PROCESSEDON` | `ADEMPIERE__M_INVENTORY.PROCESSEDON` |  |  |
+| `M_INVENTORY_UU` | `ADEMPIERE__M_INVENTORY.M_INVENTORY_UU` |  |  |
+| `COSTINGMETHOD` | `ADEMPIERE__M_INVENTORY.COSTINGMETHOD` |  |  |
+| `C_CONVERSIONTYPE_ID` | `ADEMPIERE__M_INVENTORY.C_CONVERSIONTYPE_ID` |  |  |
+| `C_CURRENCY_ID` | `ADEMPIERE__M_INVENTORY.C_CURRENCY_ID` |  |  |

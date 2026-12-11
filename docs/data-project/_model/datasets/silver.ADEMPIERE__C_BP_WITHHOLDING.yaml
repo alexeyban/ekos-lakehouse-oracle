@@ -1,0 +1,214 @@
+name: iceberg.silver_ADEMPIERE.C_BP_WITHHOLDING
+layer: silver
+model: ADEMPIERE__C_BP_WITHHOLDING
+page: target/silver/tables/adempiere__c_bp_withholding.md
+doc_id: DM-TGT-PHY
+specification: TR-382
+description: ''
+primary_key:
+- C_BPARTNER_ID
+- C_WITHHOLDING_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-7558
+  expression: one row per (C_BPARTNER_ID, C_WITHHOLDING_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING
+columns:
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7549
+    expression: C_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7550
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.C_BPARTNER_ID
+  transformation:
+  - bronze."c_bpartner_id"
+- name: C_WITHHOLDING_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7551
+    expression: C_WITHHOLDING_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7552
+    expression: C_WITHHOLDING_ID IN (SELECT "C_WITHHOLDING_ID" FROM ADEMPIERE__C_WITHHOLDING)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.C_WITHHOLDING_ID
+  transformation:
+  - bronze."c_withholding_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7545
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7546
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7553
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7547
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7548
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7556
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7557
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: ISMANDATORYWITHHOLDING
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7554
+    expression: ISMANDATORYWITHHOLDING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.ISMANDATORYWITHHOLDING
+  transformation:
+  - CASE bronze."ismandatorywithholding" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISTEMPORARYEXEMPT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7555
+    expression: ISTEMPORARYEXEMPT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.ISTEMPORARYEXEMPT
+  transformation:
+  - CASE bronze."istemporaryexempt" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: EXEMPTREASON
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.EXEMPTREASON
+  transformation:
+  - bronze."exemptreason"
+- name: C_BP_WITHHOLDING_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_WITHHOLDING.C_BP_WITHHOLDING_UU
+  transformation:
+  - bronze."c_bp_withholding_uu"

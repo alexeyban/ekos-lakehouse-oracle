@@ -1,0 +1,318 @@
+name: iceberg.silver_ADEMPIERE.M_FREIGHT
+layer: silver
+model: ADEMPIERE__M_FREIGHT
+page: target/silver/tables/adempiere__m_freight.md
+doc_id: DM-TGT-PHY
+specification: TR-642
+description: ''
+primary_key:
+- M_FREIGHT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_FREIGHT
+columns:
+- name: M_FREIGHT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12386
+    expression: M_FREIGHT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12387
+    expression: one row per M_FREIGHT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.M_FREIGHT_ID
+  transformation:
+  - latest."m_freight_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12374
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12375
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12383
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12376
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12377
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12392
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12393
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_SHIPPER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12388
+    expression: M_SHIPPER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12389
+    expression: M_SHIPPER_ID IN (SELECT "M_SHIPPER_ID" FROM ADEMPIERE__M_SHIPPER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.M_SHIPPER_ID
+  transformation:
+  - latest."m_shipper_id"
+- name: M_FREIGHTCATEGORY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12384
+    expression: M_FREIGHTCATEGORY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12385
+    expression: M_FREIGHTCATEGORY_ID IN (SELECT "M_FREIGHTCATEGORY_ID" FROM ADEMPIERE__M_FREIGHTCATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.M_FREIGHTCATEGORY_ID
+  transformation:
+  - latest."m_freightcategory_id"
+- name: VALIDFROM
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12394
+    expression: VALIDFROM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.VALIDFROM
+  transformation:
+  - latest."validfrom"
+- name: C_COUNTRY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12378
+    expression: C_COUNTRY_ID IN (SELECT "C_COUNTRY_ID" FROM ADEMPIERE__C_COUNTRY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.C_COUNTRY_ID
+  transformation:
+  - latest."c_country_id"
+- name: TO_COUNTRY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12390
+    expression: TO_COUNTRY_ID IN (SELECT "C_COUNTRY_ID" FROM ADEMPIERE__C_COUNTRY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.TO_COUNTRY_ID
+  transformation:
+  - latest."to_country_id"
+- name: C_REGION_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12381
+    expression: C_REGION_ID IN (SELECT "C_REGION_ID" FROM ADEMPIERE__C_REGION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.C_REGION_ID
+  transformation:
+  - latest."c_region_id"
+- name: TO_REGION_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12391
+    expression: TO_REGION_ID IN (SELECT "C_REGION_ID" FROM ADEMPIERE__C_REGION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.TO_REGION_ID
+  transformation:
+  - latest."to_region_id"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12379
+    expression: C_CURRENCY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-12380
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: FREIGHTAMT
+  type: decimal(38,2)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-12382
+    expression: FREIGHTAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.FREIGHTAMT
+  transformation:
+  - latest."freightamt"
+- name: M_FREIGHT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.M_FREIGHT_UU
+  transformation:
+  - latest."m_freight_uu"
+- name: MAXWEIGHT
+  type: decimal(38,3)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.MAXWEIGHT
+  transformation:
+  - latest."maxweight"
+- name: MAXDIMENSION
+  type: decimal(38,1)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_FREIGHT.MAXDIMENSION
+  transformation:
+  - latest."maxdimension"

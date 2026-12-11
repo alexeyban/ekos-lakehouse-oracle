@@ -1,0 +1,387 @@
+name: iceberg.silver_ADEMPIERE.C_BANKSTATEMENTLOADER
+layer: silver
+model: ADEMPIERE__C_BANKSTATEMENTLOADER
+page: target/silver/tables/adempiere__c_bankstatementloader.md
+doc_id: DM-TGT-PHY
+specification: TR-367
+description: ''
+primary_key:
+- C_BANKSTATEMENTLOADER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER
+columns:
+- name: C_BANKSTATEMENTLOADER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7218
+    expression: C_BANKSTATEMENTLOADER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7219
+    expression: one row per C_BANKSTATEMENTLOADER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.C_BANKSTATEMENTLOADER_ID
+  transformation:
+  - latest."c_bankstatementloader_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7212
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7213
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7220
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7214
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7215
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7222
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7223
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7221
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: C_BANKACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7216
+    expression: C_BANKACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7217
+    expression: C_BANKACCOUNT_ID IN (SELECT "C_BANKACCOUNT_ID" FROM ADEMPIERE__C_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.C_BANKACCOUNT_ID
+  transformation:
+  - latest."c_bankaccount_id"
+- name: STMTLOADERCLASS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.STMTLOADERCLASS
+  transformation:
+  - latest."stmtloaderclass"
+- name: FINANCIALINSTITUTIONID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.FINANCIALINSTITUTIONID
+  transformation:
+  - latest."financialinstitutionid"
+- name: BRANCHID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.BRANCHID
+  transformation:
+  - latest."branchid"
+- name: USERID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.USERID
+  transformation:
+  - latest."userid"
+- name: PASSWORD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.PASSWORD
+  transformation:
+  - latest."password"
+- name: PIN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.PIN
+  transformation:
+  - latest."pin"
+- name: ACCOUNTNO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.ACCOUNTNO
+  transformation:
+  - latest."accountno"
+- name: HOSTADDRESS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.HOSTADDRESS
+  transformation:
+  - latest."hostaddress"
+- name: HOSTPORT
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.HOSTPORT
+  transformation:
+  - latest."hostport"
+- name: PROXYADDRESS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.PROXYADDRESS
+  transformation:
+  - latest."proxyaddress"
+- name: PROXYPORT
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.PROXYPORT
+  transformation:
+  - latest."proxyport"
+- name: PROXYLOGON
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.PROXYLOGON
+  transformation:
+  - latest."proxylogon"
+- name: PROXYPASSWORD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.PROXYPASSWORD
+  transformation:
+  - latest."proxypassword"
+- name: FILENAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.FILENAME
+  transformation:
+  - latest."filename"
+- name: DATELASTRUN
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.DATELASTRUN
+  transformation:
+  - latest."datelastrun"
+- name: DATEFORMAT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.DATEFORMAT
+  transformation:
+  - latest."dateformat"
+- name: C_BANKSTATEMENTLOADER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER.C_BANKSTATEMENTLOADER_UU
+  transformation:
+  - latest."c_bankstatementloader_uu"

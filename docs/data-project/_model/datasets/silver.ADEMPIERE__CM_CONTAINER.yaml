@@ -1,0 +1,489 @@
+name: iceberg.silver_ADEMPIERE.CM_CONTAINER
+layer: silver
+model: ADEMPIERE__CM_CONTAINER
+page: target/silver/tables/adempiere__cm_container.md
+doc_id: DM-TGT-PHY
+specification: TR-324
+description: ''
+primary_key:
+- CM_CONTAINER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER
+columns:
+- name: CM_CONTAINER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6364
+    expression: CM_CONTAINER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6365
+    expression: one row per CM_CONTAINER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CM_CONTAINER_ID
+  transformation:
+  - latest."cm_container_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6361
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6362
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6371
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6369
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6370
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6377
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6378
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6376
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.HELP
+  transformation:
+  - latest."help"
+- name: CM_WEBPROJECT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6367
+    expression: CM_WEBPROJECT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6368
+    expression: CM_WEBPROJECT_ID IN (SELECT "CM_WEBPROJECT_ID" FROM ADEMPIERE__CM_WEBPROJECT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CM_WEBPROJECT_ID
+  transformation:
+  - latest."cm_webproject_id"
+- name: CM_TEMPLATE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6366
+    expression: CM_TEMPLATE_ID IN (SELECT "CM_TEMPLATE_ID" FROM ADEMPIERE__CM_TEMPLATE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CM_TEMPLATE_ID
+  transformation:
+  - latest."cm_template_id"
+- name: TITLE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.TITLE
+  transformation:
+  - latest."title"
+- name: NOTICE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.NOTICE
+  transformation:
+  - latest."notice"
+- name: CONTAINERTYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CONTAINERTYPE
+  transformation:
+  - latest."containertype"
+- name: CONTAINERLINKURL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CONTAINERLINKURL
+  transformation:
+  - latest."containerlinkurl"
+- name: RELATIVEURL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.RELATIVEURL
+  transformation:
+  - latest."relativeurl"
+- name: PRIORITY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.PRIORITY
+  transformation:
+  - latest."priority"
+- name: ISINDEXED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6372
+    expression: ISINDEXED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.ISINDEXED
+  transformation:
+  - CASE latest."isindexed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSECURE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6373
+    expression: ISSECURE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.ISSECURE
+  transformation:
+  - CASE latest."issecure" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: META_ROBOTSTAG
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.META_ROBOTSTAG
+  transformation:
+  - latest."meta_robotstag"
+- name: META_AUTHOR
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.META_AUTHOR
+  transformation:
+  - latest."meta_author"
+- name: META_COPYRIGHT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.META_COPYRIGHT
+  transformation:
+  - latest."meta_copyright"
+- name: META_CONTENT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.META_CONTENT
+  transformation:
+  - latest."meta_content"
+- name: META_DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.META_DESCRIPTION
+  transformation:
+  - latest."meta_description"
+- name: META_KEYWORDS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.META_KEYWORDS
+  transformation:
+  - latest."meta_keywords"
+- name: META_PUBLISHER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.META_PUBLISHER
+  transformation:
+  - latest."meta_publisher"
+- name: STRUCTUREXML
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.STRUCTUREXML
+  transformation:
+  - latest."structurexml"
+- name: CONTAINERXML
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CONTAINERXML
+  transformation:
+  - latest."containerxml"
+- name: CM_CONTAINERLINK_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6363
+    expression: CM_CONTAINERLINK_ID IN (SELECT "CM_CONTAINER_ID" FROM ADEMPIERE__CM_CONTAINER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CM_CONTAINERLINK_ID
+  transformation:
+  - latest."cm_containerlink_id"
+- name: ISSUMMARY
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6374
+    expression: ISSUMMARY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.ISSUMMARY
+  transformation:
+  - latest."issummary"
+- name: META_LANGUAGE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.META_LANGUAGE
+  transformation:
+  - latest."meta_language"
+- name: ISVALID
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6375
+    expression: ISVALID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.ISVALID
+  transformation:
+  - latest."isvalid"
+- name: CM_CONTAINER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_CONTAINER.CM_CONTAINER_UU
+  transformation:
+  - latest."cm_container_uu"

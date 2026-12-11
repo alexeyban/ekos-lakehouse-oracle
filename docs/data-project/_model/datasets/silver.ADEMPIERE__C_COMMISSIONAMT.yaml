@@ -1,0 +1,231 @@
+name: iceberg.silver_ADEMPIERE.C_COMMISSIONAMT
+layer: silver
+model: ADEMPIERE__C_COMMISSIONAMT
+page: target/silver/tables/adempiere__c_commissionamt.md
+doc_id: DM-TGT-PHY
+specification: TR-400
+description: ''
+primary_key:
+- C_COMMISSIONAMT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT
+columns:
+- name: C_COMMISSIONAMT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7857
+    expression: C_COMMISSIONAMT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7858
+    expression: one row per C_COMMISSIONAMT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.C_COMMISSIONAMT_ID
+  transformation:
+  - latest."c_commissionamt_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7851
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7852
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7863
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7855
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7856
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7864
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7865
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_COMMISSIONRUN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7861
+    expression: C_COMMISSIONRUN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7862
+    expression: C_COMMISSIONRUN_ID IN (SELECT "C_COMMISSIONRUN_ID" FROM ADEMPIERE__C_COMMISSIONRUN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.C_COMMISSIONRUN_ID
+  transformation:
+  - latest."c_commissionrun_id"
+- name: C_COMMISSIONLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7859
+    expression: C_COMMISSIONLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7860
+    expression: C_COMMISSIONLINE_ID IN (SELECT "C_COMMISSIONLINE_ID" FROM ADEMPIERE__C_COMMISSIONLINE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.C_COMMISSIONLINE_ID
+  transformation:
+  - latest."c_commissionline_id"
+- name: CONVERTEDAMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: Converted Actual Amt for Commission
+  value_domain: []
+  rules:
+  - id: DQ-7854
+    expression: CONVERTEDAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.CONVERTEDAMT
+  transformation:
+  - latest."convertedamt"
+- name: ACTUALQTY
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7850
+    expression: ACTUALQTY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.ACTUALQTY
+  transformation:
+  - latest."actualqty"
+- name: COMMISSIONAMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7853
+    expression: COMMISSIONAMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.COMMISSIONAMT
+  transformation:
+  - latest."commissionamt"
+- name: C_COMMISSIONAMT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COMMISSIONAMT.C_COMMISSIONAMT_UU
+  transformation:
+  - latest."c_commissionamt_uu"

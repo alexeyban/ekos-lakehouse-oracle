@@ -1,0 +1,659 @@
+name: iceberg.silver_ADEMPIERE.A_DEPRECIATION_WORKFILE
+layer: silver
+model: ADEMPIERE__A_DEPRECIATION_WORKFILE
+page: target/silver/tables/adempiere__a_depreciation_workfile.md
+doc_id: DM-TGT-PHY
+specification: TR-292
+description: ''
+primary_key:
+- A_DEPRECIATION_WORKFILE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE
+columns:
+- name: A_DEPRECIATION_WORKFILE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5899
+    expression: A_DEPRECIATION_WORKFILE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5900
+    expression: one row per A_DEPRECIATION_WORKFILE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_DEPRECIATION_WORKFILE_ID
+  transformation:
+  - bronze."a_depreciation_workfile_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5888
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5889
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: A_ACCUMULATED_DEPR
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5890
+    expression: A_ACCUMULATED_DEPR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_ACCUMULATED_DEPR
+  transformation:
+  - bronze."a_accumulated_depr"
+- name: A_ASSET_COST
+  type: decimal(38,10)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5892
+    expression: A_ASSET_COST IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_ASSET_COST
+  transformation:
+  - bronze."a_asset_cost"
+- name: A_ASSET_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5893
+    expression: A_ASSET_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5894
+    expression: A_ASSET_ID IN (SELECT "A_ASSET_ID" FROM ADEMPIERE__A_ASSET)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_ASSET_ID
+  transformation:
+  - bronze."a_asset_id"
+- name: A_ASSET_LIFE_CURRENT_YEAR
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5895
+    expression: A_ASSET_LIFE_CURRENT_YEAR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_ASSET_LIFE_CURRENT_YEAR
+  transformation:
+  - bronze."a_asset_life_current_year"
+- name: A_PERIOD_FORECAST
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_PERIOD_FORECAST
+  transformation:
+  - bronze."a_period_forecast"
+- name: A_PRIOR_YEAR_ACCUMULATED_DEPR
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_PRIOR_YEAR_ACCUMULATED_DEPR
+  transformation:
+  - bronze."a_prior_year_accumulated_depr"
+- name: POSTINGTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - E
+  - R
+  - S
+  rules:
+  - id: DQ-5912
+    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.POSTINGTYPE
+  transformation:
+  - bronze."postingtype"
+- name: ISDEPRECIATED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.ISDEPRECIATED
+  transformation:
+  - CASE bronze."isdepreciated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5911
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DATEACCT
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.DATEACCT
+  transformation:
+  - bronze."dateacct"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5909
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5908
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.CREATED
+  transformation:
+  - bronze."created"
+- name: ASSETDEPRECIATIONDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.ASSETDEPRECIATIONDATE
+  transformation:
+  - bronze."assetdepreciationdate"
+- name: A_SALVAGE_VALUE
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5905
+    expression: A_SALVAGE_VALUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_SALVAGE_VALUE
+  transformation:
+  - bronze."a_salvage_value"
+- name: A_QTY_CURRENT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5904
+    expression: A_QTY_CURRENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_QTY_CURRENT
+  transformation:
+  - bronze."a_qty_current"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5915
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5914
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.UPDATED
+  transformation:
+  - bronze."updated"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.PROCESSING
+  transformation:
+  - CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: A_PERIOD_POSTED
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_PERIOD_POSTED
+  transformation:
+  - bronze."a_period_posted"
+- name: A_LIFE_PERIOD
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5902
+    expression: A_LIFE_PERIOD IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_LIFE_PERIOD
+  transformation:
+  - bronze."a_life_period"
+- name: A_ASSET_LIFE_YEARS
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5896
+    expression: A_ASSET_LIFE_YEARS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_ASSET_LIFE_YEARS
+  transformation:
+  - bronze."a_asset_life_years"
+- name: A_BASE_AMOUNT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_BASE_AMOUNT
+  transformation:
+  - bronze."a_base_amount"
+- name: A_CALC_ACCUMULATED_DEPR
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_CALC_ACCUMULATED_DEPR
+  transformation:
+  - bronze."a_calc_accumulated_depr"
+- name: A_CURR_DEP_EXP
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5898
+    expression: A_CURR_DEP_EXP IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_CURR_DEP_EXP
+  transformation:
+  - bronze."a_curr_dep_exp"
+- name: A_CURRENT_PERIOD
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_CURRENT_PERIOD
+  transformation:
+  - bronze."a_current_period"
+- name: A_DEPRECIATION_WORKFILE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_DEPRECIATION_WORKFILE_UU
+  transformation:
+  - bronze."a_depreciation_workfile_uu"
+- name: A_ACCUMULATED_DEPR_F
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5891
+    expression: A_ACCUMULATED_DEPR_F IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_ACCUMULATED_DEPR_F
+  transformation:
+  - bronze."a_accumulated_depr_f"
+- name: A_ASSET_LIFE_YEARS_F
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5897
+    expression: A_ASSET_LIFE_YEARS_F IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_ASSET_LIFE_YEARS_F
+  transformation:
+  - bronze."a_asset_life_years_f"
+- name: A_LIFE_PERIOD_F
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5903
+    expression: A_LIFE_PERIOD_F IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_LIFE_PERIOD_F
+  transformation:
+  - bronze."a_life_period_f"
+- name: USELIFEYEARS
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5918
+    expression: USELIFEYEARS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.USELIFEYEARS
+  transformation:
+  - bronze."uselifeyears"
+- name: USELIFEMONTHS
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5916
+    expression: USELIFEMONTHS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.USELIFEMONTHS
+  transformation:
+  - bronze."uselifemonths"
+- name: USELIFEYEARS_F
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5919
+    expression: USELIFEYEARS_F IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.USELIFEYEARS_F
+  transformation:
+  - bronze."uselifeyears_f"
+- name: USELIFEMONTHS_F
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5917
+    expression: USELIFEMONTHS_F IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.USELIFEMONTHS_F
+  transformation:
+  - bronze."uselifemonths_f"
+- name: A_ASSET_REMAINING
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_ASSET_REMAINING
+  transformation:
+  - bronze."a_asset_remaining"
+- name: A_ASSET_REMAINING_F
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_ASSET_REMAINING_F
+  transformation:
+  - bronze."a_asset_remaining_f"
+- name: A_TIP_FINANTARE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - P
+  - T
+  rules:
+  - id: DQ-5906
+    expression: A_TIP_FINANTARE IN ('C', 'P', 'T')
+    dimension: Validity
+  - id: DQ-5907
+    expression: A_TIP_FINANTARE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_TIP_FINANTARE
+  transformation:
+  - bronze."a_tip_finantare"
+- name: A_VALOARE_COFINANTARE
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_VALOARE_COFINANTARE
+  transformation:
+  - bronze."a_valoare_cofinantare"
+- name: A_VALOARE_TERT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_VALOARE_TERT
+  transformation:
+  - bronze."a_valoare_tert"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: A_FUNDINGMODE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5901
+    expression: A_FUNDINGMODE_ID IN (SELECT "A_FUNDINGMODE_ID" FROM ADEMPIERE__A_FUNDINGMODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.A_FUNDINGMODE_ID
+  transformation:
+  - bronze."a_fundingmode_id"
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5913
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.PROCESSED
+  transformation:
+  - CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5910
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.C_ACCTSCHEMA_ID
+  transformation:
+  - bronze."c_acctschema_id"

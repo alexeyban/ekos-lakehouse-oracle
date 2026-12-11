@@ -1,0 +1,304 @@
+name: iceberg.silver_ADEMPIERE.C_UOM
+layer: silver
+model: ADEMPIERE__C_UOM
+page: target/silver/tables/adempiere__c_uom.md
+doc_id: DM-TGT-PHY
+specification: TR-533
+description: ''
+primary_key:
+- C_UOM_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_UOM
+columns:
+- name: C_UOM_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10452
+    expression: C_UOM_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10453
+    expression: one row per C_UOM_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.C_UOM_ID
+  transformation:
+  - latest."c_uom_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10445
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10446
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10447
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10448
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10454
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10450
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.CREATED
+  transformation:
+  - latest."created"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10459
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.UPDATED
+  transformation:
+  - latest."updated"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10451
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10460
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: X12DE355
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: EDI X12 Data Element 355 (Unit or Basis for Measurement)
+  value_domain: []
+  rules:
+  - id: DQ-10461
+    expression: X12DE355 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.X12DE355
+  transformation:
+  - latest."x12de355"
+- name: UOMSYMBOL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.UOMSYMBOL
+  transformation:
+  - latest."uomsymbol"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10456
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: STDPRECISION
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10457
+    expression: STDPRECISION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.STDPRECISION
+  transformation:
+  - latest."stdprecision"
+- name: COSTINGPRECISION
+  type: bigint
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10449
+    expression: COSTINGPRECISION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.COSTINGPRECISION
+  transformation:
+  - latest."costingprecision"
+- name: ISDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10455
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.ISDEFAULT
+  transformation:
+  - CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UOMTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - AN
+  - AR
+  - CU
+  - DE
+  - DS
+  - DV
+  - EN
+  - FO
+  - FR
+  - KI
+  - LE
+  - OT
+  - PO
+  - PR
+  - TE
+  - TM
+  - TO
+  - VD
+  - VE
+  - VL
+  - WE
+  rules:
+  - id: DQ-10458
+    expression: UOMTYPE IN ('AN', 'AR', 'CU', 'DE', 'DS', 'DV', 'EN', 'FO', 'FR', 'KI', 'LE', 'OT', 'PO', 'PR', 'TE', 'TM',
+      'TO', 'VD', 'VE', 'VL', 'WE')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.UOMTYPE
+  transformation:
+  - latest."uomtype"
+- name: C_UOM_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.C_UOM_UU
+  transformation:
+  - latest."c_uom_uu"
+- name: UNCEFACT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_UOM.UNCEFACT
+  transformation:
+  - latest."uncefact"

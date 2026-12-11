@@ -1,0 +1,57 @@
+name: iceberg.gold.orders_per_customer
+layer: gold
+model: gold__orders_per_customer
+page: target/gold/marts/orders_per_customer.md
+doc_id: DM-TGT-PHY
+specification: TR-852
+description: number of completed sales orders per customer and month
+primary_key:
+- month
+- customer
+steward: []
+registration_status: approved
+rules:
+- id: DQ-16271
+  expression: one row per (month, customer)
+  dimension: Uniqueness
+- id: DQ-853
+  expression: singular test dbt/tests/gold/gold__orders_per_customer__count_of_c_order_id_reconciles.sql
+  dimension: Validity
+inputs:
+- iceberg.silver_ADEMPIERE.C_BPARTNER
+- iceberg.silver_ADEMPIERE.C_ORDER
+columns:
+- name: month
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: month of C_ORDER.CREATED — `C_ORDER.CREATED` truncated to the month
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.silver_ADEMPIERE.C_ORDER.CREATED
+  transformation:
+  - DATE_TRUNC('MONTH', "c_order"."created")
+- name: customer
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: c_bpartner.name via c_order.c_bpartner_id — column `C_BPARTNER.NAME`, joined via `C_ORDER.C_BPARTNER_ID`
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.silver_ADEMPIERE.C_BPARTNER.NAME
+  transformation:
+  - '"c_bpartner"."name"'
+- name: count_of_c_order_id
+  type: ''
+  nullable: true
+  logical_type: other
+  classification: Internal
+  definition: count of c_order — count of the rows of `C_ORDER`
+  value_domain: []
+  rules: []
+  inputs: []
+  transformation: []

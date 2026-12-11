@@ -1,0 +1,198 @@
+name: iceberg.silver_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION
+layer: silver
+model: ADEMPIERE__AD_WLISTBOX_CUSTOMIZATION
+page: target/silver/tables/adempiere__ad_wlistbox_customization.md
+doc_id: DM-TGT-PHY
+specification: TR-235
+description: ''
+primary_key:
+- AD_WLISTBOX_CUSTOMIZATION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4791
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4792
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4793
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4794
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: AD_WLISTBOX_CUSTOMIZATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4795
+    expression: AD_WLISTBOX_CUSTOMIZATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4796
+    expression: one row per AD_WLISTBOX_CUSTOMIZATION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.AD_WLISTBOX_CUSTOMIZATION_ID
+  transformation:
+  - latest."ad_wlistbox_customization_id"
+- name: AD_WLISTBOX_CUSTOMIZATION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.AD_WLISTBOX_CUSTOMIZATION_UU
+  transformation:
+  - latest."ad_wlistbox_customization_uu"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4797
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4798
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: CUSTOM
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4799
+    expression: CUSTOM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.CUSTOM
+  transformation:
+  - latest."custom"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4800
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4801
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4802
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: WLISTBOXNAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4803
+    expression: WLISTBOXNAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WLISTBOX_CUSTOMIZATION.WLISTBOXNAME
+  transformation:
+  - latest."wlistboxname"

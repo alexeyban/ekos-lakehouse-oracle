@@ -1,0 +1,372 @@
+name: iceberg.silver_ADEMPIERE.AD_WF_EVENTAUDIT
+layer: silver
+model: ADEMPIERE__AD_WF_EVENTAUDIT
+page: target/silver/tables/adempiere__ad_wf_eventaudit.md
+doc_id: DM-TGT-PHY
+specification: TR-222
+description: ''
+primary_key:
+- AD_WF_EVENTAUDIT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT
+columns:
+- name: AD_WF_EVENTAUDIT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4539
+    expression: AD_WF_EVENTAUDIT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4540
+    expression: one row per AD_WF_EVENTAUDIT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.AD_WF_EVENTAUDIT_ID
+  transformation:
+  - latest."ad_wf_eventaudit_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4534
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4535
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4552
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4547
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4548
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4554
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4555
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: EVENTTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - PC
+  - PX
+  - SC
+  rules:
+  - id: DQ-4550
+    expression: EVENTTYPE IN ('PC', 'PX', 'SC')
+    dimension: Validity
+  - id: DQ-4551
+    expression: EVENTTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.EVENTTYPE
+  transformation:
+  - latest."eventtype"
+- name: WFSTATE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - CA
+  - CC
+  - CT
+  - 'ON'
+  - OR
+  - OS
+  rules:
+  - id: DQ-4556
+    expression: WFSTATE IN ('CA', 'CC', 'CT', 'ON', 'OR', 'OS')
+    dimension: Validity
+  - id: DQ-4557
+    expression: WFSTATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.WFSTATE
+  transformation:
+  - latest."wfstate"
+- name: AD_WF_PROCESS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4543
+    expression: AD_WF_PROCESS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4544
+    expression: AD_WF_PROCESS_ID IN (SELECT "AD_WF_PROCESS_ID" FROM ADEMPIERE__AD_WF_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.AD_WF_PROCESS_ID
+  transformation:
+  - latest."ad_wf_process_id"
+- name: AD_WF_NODE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4541
+    expression: AD_WF_NODE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4542
+    expression: AD_WF_NODE_ID IN (SELECT "AD_WF_NODE_ID" FROM ADEMPIERE__AD_WF_NODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.AD_WF_NODE_ID
+  transformation:
+  - latest."ad_wf_node_id"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: AD_Table_ID Definition
+  value_domain: []
+  rules:
+  - id: DQ-4536
+    expression: AD_TABLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4537
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"
+- name: RECORD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4553
+    expression: RECORD_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.RECORD_ID
+  transformation:
+  - latest."record_id"
+- name: AD_WF_RESPONSIBLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4545
+    expression: AD_WF_RESPONSIBLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4546
+    expression: AD_WF_RESPONSIBLE_ID IN (SELECT "AD_WF_RESPONSIBLE_ID" FROM ADEMPIERE__AD_WF_RESPONSIBLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.AD_WF_RESPONSIBLE_ID
+  transformation:
+  - latest."ad_wf_responsible_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4538
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: ELAPSEDTIMEMS
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4549
+    expression: ELAPSEDTIMEMS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.ELAPSEDTIMEMS
+  transformation:
+  - latest."elapsedtimems"
+- name: ATTRIBUTENAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.ATTRIBUTENAME
+  transformation:
+  - latest."attributename"
+- name: OLDVALUE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.OLDVALUE
+  transformation:
+  - latest."oldvalue"
+- name: NEWVALUE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.NEWVALUE
+  transformation:
+  - latest."newvalue"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: TEXTMSG
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.TEXTMSG
+  transformation:
+  - latest."textmsg"
+- name: AD_WF_EVENTAUDIT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT.AD_WF_EVENTAUDIT_UU
+  transformation:
+  - latest."ad_wf_eventaudit_uu"

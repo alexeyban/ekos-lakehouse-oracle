@@ -1,0 +1,326 @@
+name: iceberg.silver_ADEMPIERE.AD_AUTHORIZATIONACCOUNT
+layer: silver
+model: ADEMPIERE__AD_AUTHORIZATIONACCOUNT
+page: target/silver/tables/adempiere__ad_authorizationaccount.md
+doc_id: DM-TGT-PHY
+specification: TR-010
+description: ''
+primary_key:
+- AD_AUTHORIZATIONACCOUNT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT
+columns:
+- name: AD_AUTHORIZATIONACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-987
+    expression: AD_AUTHORIZATIONACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-988
+    expression: one row per AD_AUTHORIZATIONACCOUNT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONACCOUNT_ID
+  transformation:
+  - bronze."ad_authorizationaccount_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-991
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-992
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-994
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-995
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.HELP
+  transformation:
+  - bronze."help"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-997
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_AUTHORIZATIONACCOUNT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONACCOUNT_UU
+  transformation:
+  - bronze."ad_authorizationaccount_uu"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-999
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1000
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: EMAIL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.EMAIL
+  transformation:
+  - bronze."email"
+- name: REFRESHTOKEN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.REFRESHTOKEN
+  transformation:
+  - bronze."refreshtoken"
+- name: EXPIREINSECONDS
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.EXPIREINSECONDS
+  transformation:
+  - bronze."expireinseconds"
+- name: AD_AUTHORIZATIONSCOPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONSCOPE
+  transformation:
+  - bronze."ad_authorizationscope"
+- name: ACCESSTOKENTIMESTAMP
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ACCESSTOKENTIMESTAMP
+  transformation:
+  - bronze."accesstokentimestamp"
+- name: ISAUTHORIZED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-998
+    expression: ISAUTHORIZED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ISAUTHORIZED
+  transformation:
+  - CASE bronze."isauthorized" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_AUTHORIZATIONCREDENTIAL_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-989
+    expression: AD_AUTHORIZATIONCREDENTIAL_ID IN (SELECT "AD_AUTHORIZATIONCREDENTIAL_ID" FROM ADEMPIERE__AD_AUTHORIZATIONCREDENTIAL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONCREDENTIAL_ID
+  transformation:
+  - bronze."ad_authorizationcredential_id"
+- name: ISACCESSREVOKED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-996
+    expression: ISACCESSREVOKED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ISACCESSREVOKED
+  transformation:
+  - CASE bronze."isaccessrevoked" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-993
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_USER_ID
+  transformation:
+  - bronze."ad_user_id"
+- name: AD_AUTHORIZATIONSCOPES
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - Calendar
+  - Document
+  - EMail
+  - Profile
+  - Storage
+  rules:
+  - id: DQ-990
+    expression: AD_AUTHORIZATIONSCOPES IN ('Calendar', 'Document', 'EMail', 'Profile', 'Storage')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONSCOPES
+  transformation:
+  - bronze."ad_authorizationscopes"
+- name: ACCESSTOKEN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ACCESSTOKEN
+  transformation:
+  - bronze."accesstoken"
+- name: PREFERRED_USERNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.PREFERRED_USERNAME
+  transformation:
+  - bronze."preferred_username"

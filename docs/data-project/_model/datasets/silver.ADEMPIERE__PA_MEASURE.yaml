@@ -1,0 +1,348 @@
+name: iceberg.silver_ADEMPIERE.PA_MEASURE
+layer: silver
+model: ADEMPIERE__PA_MEASURE
+page: target/silver/tables/adempiere__pa_measure.md
+doc_id: DM-TGT-PHY
+specification: TR-743
+description: ''
+primary_key:
+- PA_MEASURE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_MEASURE
+columns:
+- name: PA_MEASURE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14376
+    expression: PA_MEASURE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14377
+    expression: one row per PA_MEASURE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.PA_MEASURE_ID
+  transformation:
+  - latest."pa_measure_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14362
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14363
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14367
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14364
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14365
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14380
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14381
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14372
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: MEASURETYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - C
+  - M
+  - P
+  - Q
+  - R
+  - U
+  rules:
+  - id: DQ-14370
+    expression: MEASURETYPE IN ('A', 'C', 'M', 'P', 'Q', 'R', 'U')
+    dimension: Validity
+  - id: DQ-14371
+    expression: MEASURETYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.MEASURETYPE
+  transformation:
+  - latest."measuretype"
+- name: MANUALACTUAL
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.MANUALACTUAL
+  transformation:
+  - latest."manualactual"
+- name: MANUALNOTE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.MANUALNOTE
+  transformation:
+  - latest."manualnote"
+- name: CALCULATIONCLASS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.CALCULATIONCLASS
+  transformation:
+  - latest."calculationclass"
+- name: PA_MEASURECALC_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14375
+    expression: PA_MEASURECALC_ID IN (SELECT "PA_MEASURECALC_ID" FROM ADEMPIERE__PA_MEASURECALC)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.PA_MEASURECALC_ID
+  transformation:
+  - latest."pa_measurecalc_id"
+- name: PA_BENCHMARK_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14373
+    expression: PA_BENCHMARK_ID IN (SELECT "PA_BENCHMARK_ID" FROM ADEMPIERE__PA_BENCHMARK)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.PA_BENCHMARK_ID
+  transformation:
+  - latest."pa_benchmark_id"
+- name: PA_RATIO_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14378
+    expression: PA_RATIO_ID IN (SELECT "PA_RATIO_ID" FROM ADEMPIERE__PA_RATIO)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.PA_RATIO_ID
+  transformation:
+  - latest."pa_ratio_id"
+- name: PA_HIERARCHY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14374
+    expression: PA_HIERARCHY_ID IN (SELECT "PA_HIERARCHY_ID" FROM ADEMPIERE__PA_HIERARCHY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.PA_HIERARCHY_ID
+  transformation:
+  - latest."pa_hierarchy_id"
+- name: MEASUREDATATYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - S
+  - T
+  rules:
+  - id: DQ-14368
+    expression: MEASUREDATATYPE IN ('S', 'T')
+    dimension: Validity
+  - id: DQ-14369
+    expression: MEASUREDATATYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.MEASUREDATATYPE
+  transformation:
+  - latest."measuredatatype"
+- name: R_REQUESTTYPE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14379
+    expression: R_REQUESTTYPE_ID IN (SELECT "R_REQUESTTYPE_ID" FROM ADEMPIERE__R_REQUESTTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.R_REQUESTTYPE_ID
+  transformation:
+  - latest."r_requesttype_id"
+- name: C_PROJECTTYPE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14366
+    expression: C_PROJECTTYPE_ID IN (SELECT "C_PROJECTTYPE_ID" FROM ADEMPIERE__C_PROJECTTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.C_PROJECTTYPE_ID
+  transformation:
+  - latest."c_projecttype_id"
+- name: PA_MEASURE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_MEASURE.PA_MEASURE_UU
+  transformation:
+  - latest."pa_measure_uu"

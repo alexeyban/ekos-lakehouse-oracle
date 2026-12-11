@@ -1,0 +1,327 @@
+name: iceberg.silver_ADEMPIERE.AD_USERPREFERENCE
+layer: silver
+model: ADEMPIERE__AD_USERPREFERENCE
+page: target/silver/tables/adempiere__ad_userpreference.md
+doc_id: DM-TGT-PHY
+specification: TR-209
+description: ''
+primary_key:
+- AD_USERPREFERENCE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4330
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4331
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4332
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4333
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4336
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4337
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: AD_USERPREFERENCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4334
+    expression: AD_USERPREFERENCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4335
+    expression: one row per AD_USERPREFERENCE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.AD_USERPREFERENCE_ID
+  transformation:
+  - latest."ad_userpreference_id"
+- name: AD_USERPREFERENCE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.AD_USERPREFERENCE_UU
+  transformation:
+  - latest."ad_userpreference_uu"
+- name: AUTOCOMMIT
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.AUTOCOMMIT
+  transformation:
+  - CASE latest."autocommit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AUTONEW
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.AUTONEW
+  transformation:
+  - CASE latest."autonew" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4338
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4339
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4340
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4341
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4344
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4345
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4346
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AUTOMATICDECIMALPLACESFORAMOUN
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.AUTOMATICDECIMALPLACESFORAMOUN
+  transformation:
+  - latest."automaticdecimalplacesforamoun"
+- name: TOGGLEONDOUBLECLICK
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.TOGGLEONDOUBLECLICK
+  transformation:
+  - CASE latest."toggleondoubleclick" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISDETAILEDZOOMACROSS
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.ISDETAILEDZOOMACROSS
+  transformation:
+  - CASE latest."isdetailedzoomacross" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISUSESIMILARTO
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.ISUSESIMILARTO
+  transformation:
+  - CASE latest."isusesimilarto" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: VIEWFINDRESULT
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '0'
+  - '1'
+  - '2'
+  rules:
+  - id: DQ-4347
+    expression: VIEWFINDRESULT IN ('0', '1', '2')
+    dimension: Validity
+  - id: DQ-4348
+    expression: VIEWFINDRESULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.VIEWFINDRESULT
+  transformation:
+  - latest."viewfindresult"
+- name: GRIDAFTERFINDTHRESHOLD
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.GRIDAFTERFINDTHRESHOLD
+  transformation:
+  - latest."gridafterfindthreshold"
+- name: MIGRATIONSCRIPTCOMMENT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.MIGRATIONSCRIPTCOMMENT
+  transformation:
+  - latest."migrationscriptcomment"
+- name: ISREADONLYSESSION
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4342
+    expression: ISREADONLYSESSION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.ISREADONLYSESSION
+  transformation:
+  - CASE latest."isreadonlysession" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSHOWTECHNICALINFONHELP
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4343
+    expression: ISSHOWTECHNICALINFONHELP IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERPREFERENCE.ISSHOWTECHNICALINFONHELP
+  transformation:
+  - CASE latest."isshowtechnicalinfonhelp" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

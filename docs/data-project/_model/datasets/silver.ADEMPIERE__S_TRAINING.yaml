@@ -1,0 +1,291 @@
+name: iceberg.silver_ADEMPIERE.S_TRAINING
+layer: silver
+model: ADEMPIERE__S_TRAINING
+page: target/silver/tables/adempiere__s_training.md
+doc_id: DM-TGT-PHY
+specification: TR-820
+description: ''
+primary_key:
+- S_TRAINING_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.S_TRAINING
+columns:
+- name: S_TRAINING_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15841
+    expression: S_TRAINING_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15842
+    expression: one row per S_TRAINING_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.S_TRAINING_ID
+  transformation:
+  - latest."s_training_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15829
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15830
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15837
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15831
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15832
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15844
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15843
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.UPDATED
+  transformation:
+  - latest."updated"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15840
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.HELP
+  transformation:
+  - latest."help"
+- name: DOCUMENTNOTE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: Order/Invoice/.. additional note
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.DOCUMENTNOTE
+  transformation:
+  - latest."documentnote"
+- name: IMAGEURL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.IMAGEURL
+  transformation:
+  - latest."imageurl"
+- name: DESCRIPTIONURL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.DESCRIPTIONURL
+  transformation:
+  - latest."descriptionurl"
+- name: M_PRODUCT_CATEGORY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15838
+    expression: M_PRODUCT_CATEGORY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15839
+    expression: M_PRODUCT_CATEGORY_ID IN (SELECT "M_PRODUCT_CATEGORY_ID" FROM ADEMPIERE__M_PRODUCT_CATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.M_PRODUCT_CATEGORY_ID
+  transformation:
+  - latest."m_product_category_id"
+- name: C_TAXCATEGORY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15833
+    expression: C_TAXCATEGORY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15834
+    expression: C_TAXCATEGORY_ID IN (SELECT "C_TAXCATEGORY_ID" FROM ADEMPIERE__C_TAXCATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.C_TAXCATEGORY_ID
+  transformation:
+  - latest."c_taxcategory_id"
+- name: C_UOM_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15835
+    expression: C_UOM_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15836
+    expression: C_UOM_ID IN (SELECT "C_UOM_ID" FROM ADEMPIERE__C_UOM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.C_UOM_ID
+  transformation:
+  - latest."c_uom_id"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: S_TRAINING_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_TRAINING.S_TRAINING_UU
+  transformation:
+  - latest."s_training_uu"

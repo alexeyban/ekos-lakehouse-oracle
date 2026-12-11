@@ -1,0 +1,324 @@
+name: iceberg.silver_ADEMPIERE.AD_WORKFLOWPROCESSOR
+layer: silver
+model: ADEMPIERE__AD_WORKFLOWPROCESSOR
+page: target/silver/tables/adempiere__ad_workflowprocessor.md
+doc_id: DM-TGT-PHY
+specification: TR-240
+description: ''
+primary_key:
+- AD_WORKFLOWPROCESSOR_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR
+columns:
+- name: AD_WORKFLOWPROCESSOR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4895
+    expression: AD_WORKFLOWPROCESSOR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4896
+    expression: one row per AD_WORKFLOWPROCESSOR_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.AD_WORKFLOWPROCESSOR_ID
+  transformation:
+  - latest."ad_workflowprocessor_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4891
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4892
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4899
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4897
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4898
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4904
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4905
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4901
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: FREQUENCYTYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.FREQUENCYTYPE
+  transformation:
+  - latest."frequencytype"
+- name: FREQUENCY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.FREQUENCY
+  transformation:
+  - latest."frequency"
+- name: DATELASTRUN
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.DATELASTRUN
+  transformation:
+  - latest."datelastrun"
+- name: DATENEXTRUN
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.DATENEXTRUN
+  transformation:
+  - latest."datenextrun"
+- name: SUPERVISOR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4902
+    expression: SUPERVISOR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4903
+    expression: SUPERVISOR_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.SUPERVISOR_ID
+  transformation:
+  - latest."supervisor_id"
+- name: KEEPLOGDAYS
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4900
+    expression: KEEPLOGDAYS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.KEEPLOGDAYS
+  transformation:
+  - latest."keeplogdays"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: INACTIVITYALERTDAYS
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.INACTIVITYALERTDAYS
+  transformation:
+  - latest."inactivityalertdays"
+- name: REMINDDAYS
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.REMINDDAYS
+  transformation:
+  - latest."reminddays"
+- name: ALERTOVERPRIORITY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.ALERTOVERPRIORITY
+  transformation:
+  - latest."alertoverpriority"
+- name: AD_WORKFLOWPROCESSOR_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.AD_WORKFLOWPROCESSOR_UU
+  transformation:
+  - latest."ad_workflowprocessor_uu"
+- name: AD_SCHEDULE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4893
+    expression: AD_SCHEDULE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4894
+    expression: AD_SCHEDULE_ID IN (SELECT "AD_SCHEDULE_ID" FROM ADEMPIERE__AD_SCHEDULE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR.AD_SCHEDULE_ID
+  transformation:
+  - latest."ad_schedule_id"

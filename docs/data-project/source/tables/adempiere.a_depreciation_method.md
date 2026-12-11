@@ -1,0 +1,150 @@
+---
+title: "ADEMPIERE.A_DEPRECIATION_METHOD"
+order: 388
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.b59ed2
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.A_DEPRECIATION_METHOD
+
+<!-- ekos:manual id="source-adempiere.a_depreciation_method" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `A_DEPRECIATION_METHOD_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 2 | `NAME` | `VARCHAR2(120 CHAR)` | null | yes |  |  |  |  |  |
+| 3 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 4 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 5 | `DEPRECIATIONTYPE` | `VARCHAR2(10 CHAR)` | null |  |  |  |  |  |  |
+| 6 | `ISACTIVE` | `CHAR(1)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `PROCESSED` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 9 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 10 | `TEXT` | `VARCHAR2(2000 CHAR)` | null |  |  |  |  |  |  |
+| 11 | `DESCRIPTION` | `VARCHAR2(510 CHAR)` | null |  |  |  |  |  |  |
+| 12 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 13 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 14 | `A_DEPRECIATION_METHOD_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| ← referenced by | [ADEMPIERE.A_ASSET_ACCT](../../source/tables/adempiere.a_asset_acct.md) | A_DEPRECIATION_METHOD_F_ID → A_DEPRECIATION_METHOD_ID | ADEPRECIATIONMETHODF_AASSETACC |
+| ← referenced by | [ADEMPIERE.A_ASSET_ACCT](../../source/tables/adempiere.a_asset_acct.md) | A_DEPRECIATION_METHOD_ID → A_DEPRECIATION_METHOD_ID | ADEPRECIATIONMETHOD_AASSETACCT |
+| ← referenced by | [ADEMPIERE.A_ASSET_GROUP_ACCT](../../source/tables/adempiere.a_asset_group_acct.md) | A_DEPRECIATION_METHOD_F_ID → A_DEPRECIATION_METHOD_ID | ADEPRECIATIONMETHODF_AASSETGRO |
+| ← referenced by | [ADEMPIERE.A_ASSET_GROUP_ACCT](../../source/tables/adempiere.a_asset_group_acct.md) | A_DEPRECIATION_METHOD_ID → A_DEPRECIATION_METHOD_ID | ADEPRECIATIONMETHOD_AASSETGROU |
+
+```mermaid
+erDiagram
+  ADEMPIERE_A_DEPRECIATION_METHOD {
+    NUMBER A_DEPRECIATION_METHOD_ID PK
+    VARCHAR2 NAME
+    NUMBER AD_CLIENT_ID
+    DATE CREATED
+    VARCHAR2 DEPRECIATIONTYPE
+    CHAR ISACTIVE
+    CHAR PROCESSED
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    VARCHAR2 TEXT
+    VARCHAR2 DESCRIPTION
+    NUMBER CREATEDBY
+    NUMBER AD_ORG_ID
+    VARCHAR2 A_DEPRECIATION_METHOD_UU
+  }
+  ADEMPIERE_A_ASSET_ACCT {
+    NUMBER A_ASSET_ID FK
+    NUMBER C_ACCTSCHEMA_ID FK
+    NUMBER A_DEPRECIATION_ID FK
+    NUMBER A_DEPRECIATION_ACCT FK
+    NUMBER A_ACCUMDEPRECIATION_ACCT FK
+    NUMBER A_ASSET_ACCT FK
+    NUMBER A_ASSET_ACCT_ID PK
+    NUMBER A_DEPRECIATION_TABLE_HEADER_ID FK
+    NUMBER A_DEPRECIATION_METHOD_ID FK
+    NUMBER A_DEPRECIATION_CONV_ID FK
+    NUMBER A_ASSET_SPREAD_ID FK
+    NUMBER A_DISPOSAL_GAIN_ACCT FK
+    NUMBER A_REVAL_COST_OFFSET_PRIOR_ACCT FK
+    NUMBER A_REVAL_COST_OFFSET_ACCT FK
+    NUMBER A_REVAL_ADEP_OFFSET_PRIOR_ACCT FK
+    NUMBER A_REVAL_ADEP_OFFSET_CUR_ACCT FK
+    NUMBER A_DISPOSAL_REVENUE_ACCT FK
+    NUMBER A_DISPOSAL_LOSS_ACCT FK
+    NUMBER A_REVAL_DEPEXP_OFFSET_ACCT FK
+    NUMBER A_DEPRECIATION_METHOD_F_ID FK
+    NUMBER A_DEPRECIATION_F_ID FK
+    NUMBER A_DEPRECIATION_CONV_F_ID FK
+  }
+  ADEMPIERE_A_ASSET_GROUP_ACCT {
+    NUMBER A_ASSET_GROUP_ID FK
+    NUMBER C_ACCTSCHEMA_ID FK
+    NUMBER A_ASSET_ACCT FK
+    NUMBER A_DEPRECIATION_ACCT FK
+    NUMBER A_ACCUMDEPRECIATION_ACCT FK
+    NUMBER A_DEPRECIATION_ID FK
+    NUMBER A_ASSET_GROUP_ACCT_ID PK
+    NUMBER A_DEPRECIATION_TABLE_HEADER_ID FK
+    NUMBER A_REVAL_DEPEXP_OFFSET_ACCT FK
+    NUMBER A_REVAL_COST_OFFSET_PRIOR_ACCT FK
+    NUMBER A_REVAL_COST_OFFSET_ACCT FK
+    NUMBER A_REVAL_ADEP_OFFSET_PRIOR_ACCT FK
+    NUMBER A_REVAL_ADEP_OFFSET_CUR_ACCT FK
+    NUMBER A_DISPOSAL_GAIN_ACCT FK
+    NUMBER A_DEPRECIATION_METHOD_ID FK
+    NUMBER A_DEPRECIATION_CONV_F_ID FK
+    NUMBER A_DEPRECIATION_CONV_ID FK
+    NUMBER A_DEPRECIATION_METHOD_F_ID FK
+    NUMBER A_DEPRECIATION_F_ID FK
+    NUMBER A_DISPOSAL_REVENUE_ACCT FK
+    NUMBER A_DISPOSAL_LOSS_ACCT FK
+  }
+  ADEMPIERE_A_ASSET_ACCT }o--o| ADEMPIERE_A_DEPRECIATION_METHOD : "A_DEPRECIATION_METHOD_F_ID"
+  ADEMPIERE_A_ASSET_ACCT }o--o| ADEMPIERE_A_DEPRECIATION_METHOD : "A_DEPRECIATION_METHOD_ID"
+  ADEMPIERE_A_ASSET_GROUP_ACCT }o--o| ADEMPIERE_A_DEPRECIATION_METHOD : "A_DEPRECIATION_METHOD_F_ID"
+  ADEMPIERE_A_ASSET_GROUP_ACCT }o--o| ADEMPIERE_A_DEPRECIATION_METHOD : "A_DEPRECIATION_METHOD_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.A_DEPRECIATION_METHOD` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__A_DEPRECIATION_METHOD](../../target/silver/tables/adempiere__a_depreciation_method.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `A_DEPRECIATION_METHOD_ID` | `ADEMPIERE__A_DEPRECIATION_METHOD.A_DEPRECIATION_METHOD_ID` |  |  |
+| `NAME` | `ADEMPIERE__A_DEPRECIATION_METHOD.NAME` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__A_DEPRECIATION_METHOD.AD_CLIENT_ID` |  |  |
+| `CREATED` | `ADEMPIERE__A_DEPRECIATION_METHOD.CREATED` |  |  |
+| `DEPRECIATIONTYPE` | `ADEMPIERE__A_DEPRECIATION_METHOD.DEPRECIATIONTYPE` |  |  |
+| `ISACTIVE` | `ADEMPIERE__A_DEPRECIATION_METHOD.ISACTIVE` |  |  |
+| `PROCESSED` | `ADEMPIERE__A_DEPRECIATION_METHOD.PROCESSED` |  |  |
+| `UPDATED` | `ADEMPIERE__A_DEPRECIATION_METHOD.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__A_DEPRECIATION_METHOD.UPDATEDBY` |  |  |
+| `TEXT` | `ADEMPIERE__A_DEPRECIATION_METHOD.TEXT` |  |  |
+| `DESCRIPTION` | `ADEMPIERE__A_DEPRECIATION_METHOD.DESCRIPTION` |  |  |
+| `CREATEDBY` | `ADEMPIERE__A_DEPRECIATION_METHOD.CREATEDBY` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__A_DEPRECIATION_METHOD.AD_ORG_ID` |  |  |
+| `A_DEPRECIATION_METHOD_UU` | `ADEMPIERE__A_DEPRECIATION_METHOD.A_DEPRECIATION_METHOD_UU` |  |  |

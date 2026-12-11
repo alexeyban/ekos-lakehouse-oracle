@@ -1,0 +1,597 @@
+name: iceberg.silver_ADEMPIERE.C_COUNTRY
+layer: silver
+model: ADEMPIERE__C_COUNTRY
+page: target/silver/tables/adempiere__c_country.md
+doc_id: DM-TGT-PHY
+specification: TR-406
+description: ''
+primary_key:
+- C_COUNTRY_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_COUNTRY
+columns:
+- name: C_COUNTRY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7961
+    expression: C_COUNTRY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7962
+    expression: C_COUNTRY_ID IN (SELECT "C_COUNTRY_ID" FROM ADEMPIERE__C_COUNTRY)
+    dimension: Consistency
+  - id: DQ-7963
+    expression: one row per C_COUNTRY_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.C_COUNTRY_ID
+  transformation:
+  - latest."c_country_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7953
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7954
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7956
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7957
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7968
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7959
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7960
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7973
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7974
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7972
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: COUNTRYCODE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ISO 3166 2Character code
+  value_domain: []
+  rules:
+  - id: DQ-7958
+    expression: COUNTRYCODE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.COUNTRYCODE
+  transformation:
+  - latest."countrycode"
+- name: HASREGION
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7967
+    expression: HASREGION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.HASREGION
+  transformation:
+  - CASE latest."hasregion" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: REGIONNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.REGIONNAME
+  transformation:
+  - latest."regionname"
+- name: EXPRESSIONPHONE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.EXPRESSIONPHONE
+  transformation:
+  - latest."expressionphone"
+- name: DISPLAYSEQUENCE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7965
+    expression: DISPLAYSEQUENCE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.DISPLAYSEQUENCE
+  transformation:
+  - latest."displaysequence"
+- name: EXPRESSIONPOSTAL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.EXPRESSIONPOSTAL
+  transformation:
+  - latest."expressionpostal"
+- name: HASPOSTAL_ADD
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7966
+    expression: HASPOSTAL_ADD IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.HASPOSTAL_ADD
+  transformation:
+  - CASE latest."haspostal_add" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: EXPRESSIONPOSTAL_ADD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.EXPRESSIONPOSTAL_ADD
+  transformation:
+  - latest."expressionpostal_add"
+- name: AD_LANGUAGE
+  type: varchar
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7955
+    expression: AD_LANGUAGE IN (SELECT "AD_LANGUAGE" FROM ADEMPIERE__AD_LANGUAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.AD_LANGUAGE
+  transformation:
+  - latest."ad_language"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7964
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: DISPLAYSEQUENCELOCAL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.DISPLAYSEQUENCELOCAL
+  transformation:
+  - latest."displaysequencelocal"
+- name: ISADDRESSLINESREVERSE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7970
+    expression: ISADDRESSLINESREVERSE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.ISADDRESSLINESREVERSE
+  transformation:
+  - CASE latest."isaddresslinesreverse" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISADDRESSLINESLOCALREVERSE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7969
+    expression: ISADDRESSLINESLOCALREVERSE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.ISADDRESSLINESLOCALREVERSE
+  transformation:
+  - CASE latest."isaddresslineslocalreverse" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: EXPRESSIONBANKROUTINGNO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.EXPRESSIONBANKROUTINGNO
+  transformation:
+  - latest."expressionbankroutingno"
+- name: EXPRESSIONBANKACCOUNTNO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.EXPRESSIONBANKACCOUNTNO
+  transformation:
+  - latest."expressionbankaccountno"
+- name: MEDIASIZE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.MEDIASIZE
+  transformation:
+  - latest."mediasize"
+- name: ISPOSTCODELOOKUP
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7971
+    expression: ISPOSTCODELOOKUP IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.ISPOSTCODELOOKUP
+  transformation:
+  - CASE latest."ispostcodelookup" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: LOOKUPCLASSNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.LOOKUPCLASSNAME
+  transformation:
+  - latest."lookupclassname"
+- name: LOOKUPCLIENTID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.LOOKUPCLIENTID
+  transformation:
+  - latest."lookupclientid"
+- name: LOOKUPPASSWORD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.LOOKUPPASSWORD
+  transformation:
+  - latest."lookuppassword"
+- name: LOOKUPURL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.LOOKUPURL
+  transformation:
+  - latest."lookupurl"
+- name: ALLOWCITIESOUTOFLIST
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.ALLOWCITIESOUTOFLIST
+  transformation:
+  - CASE latest."allowcitiesoutoflist" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CAPTURESEQUENCE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.CAPTURESEQUENCE
+  transformation:
+  - latest."capturesequence"
+- name: C_COUNTRY_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.C_COUNTRY_UU
+  transformation:
+  - latest."c_country_uu"
+- name: PLACEHOLDERADDRESS1
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS1
+  transformation:
+  - latest."placeholderaddress1"
+- name: PLACEHOLDERADDRESS2
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS2
+  transformation:
+  - latest."placeholderaddress2"
+- name: PLACEHOLDERADDRESS3
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS3
+  transformation:
+  - latest."placeholderaddress3"
+- name: PLACEHOLDERADDRESS4
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS4
+  transformation:
+  - latest."placeholderaddress4"
+- name: PLACEHOLDERADDRESS5
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS5
+  transformation:
+  - latest."placeholderaddress5"
+- name: PLACEHOLDERCITY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.PLACEHOLDERCITY
+  transformation:
+  - latest."placeholdercity"
+- name: PLACEHOLDERCOMMENTS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.PLACEHOLDERCOMMENTS
+  transformation:
+  - latest."placeholdercomments"
+- name: PLACEHOLDERPOSTAL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.PLACEHOLDERPOSTAL
+  transformation:
+  - latest."placeholderpostal"
+- name: PLACEHOLDERPOSTAL_ADD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRY.PLACEHOLDERPOSTAL_ADD
+  transformation:
+  - latest."placeholderpostal_add"

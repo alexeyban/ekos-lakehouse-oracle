@@ -1,0 +1,172 @@
+name: iceberg.silver_ADEMPIERE.CM_ACCESSCONTAINER
+layer: silver
+model: ADEMPIERE__CM_ACCESSCONTAINER
+page: target/silver/tables/adempiere__cm_accesscontainer.md
+doc_id: DM-TGT-PHY
+specification: TR-309
+description: ''
+primary_key:
+- CM_ACCESSPROFILE_ID
+- CM_CONTAINER_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-6168
+  expression: one row per (CM_ACCESSPROFILE_ID, CM_CONTAINER_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER
+columns:
+- name: CM_ACCESSPROFILE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6159
+    expression: CM_ACCESSPROFILE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6160
+    expression: CM_ACCESSPROFILE_ID IN (SELECT "CM_ACCESSPROFILE_ID" FROM ADEMPIERE__CM_ACCESSPROFILE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.CM_ACCESSPROFILE_ID
+  transformation:
+  - latest."cm_accessprofile_id"
+- name: CM_CONTAINER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6161
+    expression: CM_CONTAINER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6162
+    expression: CM_CONTAINER_ID IN (SELECT "CM_CONTAINER_ID" FROM ADEMPIERE__CM_CONTAINER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.CM_CONTAINER_ID
+  transformation:
+  - latest."cm_container_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6157
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6158
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6165
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6163
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6164
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6166
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6167
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: CM_ACCESSCONTAINER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER.CM_ACCESSCONTAINER_UU
+  transformation:
+  - latest."cm_accesscontainer_uu"

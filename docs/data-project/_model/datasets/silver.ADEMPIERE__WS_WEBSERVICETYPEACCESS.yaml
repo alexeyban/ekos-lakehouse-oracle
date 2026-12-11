@@ -1,0 +1,187 @@
+name: iceberg.silver_ADEMPIERE.WS_WEBSERVICETYPEACCESS
+layer: silver
+model: ADEMPIERE__WS_WEBSERVICETYPEACCESS
+page: target/silver/tables/adempiere__ws_webservicetypeaccess.md
+doc_id: DM-TGT-PHY
+specification: TR-837
+description: ''
+primary_key:
+- AD_ROLE_ID
+- WS_WEBSERVICETYPE_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-16086
+  expression: one row per (AD_ROLE_ID, WS_WEBSERVICETYPE_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16074
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16075
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16076
+    expression: AD_ROLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-16077
+    expression: AD_ROLE_ID IN (SELECT "AD_ROLE_ID" FROM ADEMPIERE__AD_ROLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16078
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16079
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16080
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISREADWRITE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16081
+    expression: ISREADWRITE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.ISREADWRITE
+  transformation:
+  - CASE latest."isreadwrite" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16082
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16083
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: WS_WEBSERVICETYPE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16084
+    expression: WS_WEBSERVICETYPE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-16085
+    expression: WS_WEBSERVICETYPE_ID IN (SELECT "WS_WEBSERVICETYPE_ID" FROM ADEMPIERE__WS_WEBSERVICETYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.WS_WEBSERVICETYPE_ID
+  transformation:
+  - latest."ws_webservicetype_id"
+- name: WS_WEBSERVICETYPEACCESS_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS.WS_WEBSERVICETYPEACCESS_UU
+  transformation:
+  - latest."ws_webservicetypeaccess_uu"

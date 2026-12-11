@@ -1,0 +1,219 @@
+---
+title: "ADEMPIERE.C_LANDEDCOST"
+order: 546
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.9b11e7
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.C_LANDEDCOST
+
+<!-- ekos:manual id="source-adempiere.c_landedcost" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `C_LANDEDCOST_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 2 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 4 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 5 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 6 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 7 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 8 | `DESCRIPTION` | `VARCHAR2(255 CHAR)` | null |  |  |  |  |  |  |
+| 9 | `C_INVOICELINE_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_INVOICELINE.C_INVOICELINE_ID](../../source/tables/adempiere.c_invoiceline.md) |  |  |  |
+| 10 | `M_COSTELEMENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.M_COSTELEMENT.M_COSTELEMENT_ID](../../source/tables/adempiere.m_costelement.md) |  |  |  |
+| 11 | `M_INOUTLINE_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.M_INOUTLINE.M_INOUTLINE_ID](../../source/tables/adempiere.m_inoutline.md) |  |  |  |
+| 12 | `M_INOUT_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.M_INOUT.M_INOUT_ID](../../source/tables/adempiere.m_inout.md) |  |  |  |
+| 13 | `M_PRODUCT_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.M_PRODUCT.M_PRODUCT_ID](../../source/tables/adempiere.m_product.md) |  |  |  |
+| 14 | `LANDEDCOSTDISTRIBUTION` | `CHAR(1)` | NOT NULL |  |  |  |  |  |  |
+| 15 | `PROCESSING` | `CHAR(1)` | null |  |  |  |  |  |  |
+| 16 | `C_LANDEDCOST_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.M_COSTELEMENT](../../source/tables/adempiere.m_costelement.md) | M_COSTELEMENT_ID → M_COSTELEMENT_ID | CCOSTELEMENT_CLANDEDCOST |
+| → references | [ADEMPIERE.C_INVOICELINE](../../source/tables/adempiere.c_invoiceline.md) | C_INVOICELINE_ID → C_INVOICELINE_ID | CINVOICELINE_CLANDEDCOST |
+| → references | [ADEMPIERE.M_INOUTLINE](../../source/tables/adempiere.m_inoutline.md) | M_INOUTLINE_ID → M_INOUTLINE_ID | MINOUTLINE_CLANDEDCOST |
+| → references | [ADEMPIERE.M_INOUT](../../source/tables/adempiere.m_inout.md) | M_INOUT_ID → M_INOUT_ID | MINOUT_CLANDEDCOST |
+| → references | [ADEMPIERE.M_PRODUCT](../../source/tables/adempiere.m_product.md) | M_PRODUCT_ID → M_PRODUCT_ID | MPRODUCT_CLANDEDCOST |
+
+```mermaid
+erDiagram
+  ADEMPIERE_C_LANDEDCOST {
+    NUMBER C_LANDEDCOST_ID PK
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    DATE CREATED
+    NUMBER CREATEDBY
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    VARCHAR2 DESCRIPTION
+    NUMBER C_INVOICELINE_ID FK
+    NUMBER M_COSTELEMENT_ID FK
+    NUMBER M_INOUTLINE_ID FK
+    NUMBER M_INOUT_ID FK
+    NUMBER M_PRODUCT_ID FK
+    CHAR LANDEDCOSTDISTRIBUTION
+    CHAR PROCESSING
+    VARCHAR2 C_LANDEDCOST_UU
+  }
+  ADEMPIERE_M_COSTELEMENT {
+    NUMBER M_COSTELEMENT_ID PK
+  }
+  ADEMPIERE_C_INVOICELINE {
+    NUMBER C_INVOICELINE_ID PK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_INVOICE_ID FK
+    NUMBER C_ORDERLINE_ID FK
+    NUMBER M_INOUTLINE_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER C_CHARGE_ID FK
+    NUMBER C_UOM_ID FK
+    NUMBER C_TAX_ID FK
+    NUMBER S_RESOURCEASSIGNMENT_ID FK
+    NUMBER A_ASSET_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER REF_INVOICELINE_ID FK
+    NUMBER C_PROJECT_ID FK
+    NUMBER C_PROJECTPHASE_ID FK
+    NUMBER C_PROJECTTASK_ID FK
+    NUMBER C_CAMPAIGN_ID FK
+    NUMBER C_ACTIVITY_ID FK
+    NUMBER USER1_ID FK
+    NUMBER USER2_ID FK
+    NUMBER AD_ORGTRX_ID FK
+    NUMBER M_RMALINE_ID FK
+    NUMBER A_ASSET_GROUP_ID FK
+    NUMBER C_1099BOX_ID FK
+  }
+  ADEMPIERE_M_INOUTLINE {
+    NUMBER M_INOUTLINE_ID PK
+    NUMBER AD_ORG_ID FK
+    NUMBER M_INOUT_ID FK
+    NUMBER C_ORDERLINE_ID FK
+    NUMBER M_LOCATOR_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER C_UOM_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER REF_INOUTLINE_ID FK
+    NUMBER C_CHARGE_ID FK
+    NUMBER C_PROJECT_ID FK
+    NUMBER C_PROJECTPHASE_ID FK
+    NUMBER C_PROJECTTASK_ID FK
+    NUMBER C_CAMPAIGN_ID FK
+    NUMBER C_ACTIVITY_ID FK
+    NUMBER USER1_ID FK
+    NUMBER USER2_ID FK
+    NUMBER AD_ORGTRX_ID FK
+    NUMBER M_RMALINE_ID FK
+    NUMBER REVERSALLINE_ID FK
+  }
+  ADEMPIERE_M_INOUT {
+    NUMBER M_INOUT_ID PK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_DOCTYPE_ID FK
+    NUMBER C_ORDER_ID FK
+    NUMBER C_BPARTNER_ID FK
+    NUMBER C_BPARTNER_LOCATION_ID FK
+    NUMBER M_WAREHOUSE_ID FK
+    NUMBER M_SHIPPER_ID FK
+    NUMBER C_CHARGE_ID FK
+    NUMBER C_INVOICE_ID FK
+    NUMBER AD_USER_ID FK
+    NUMBER SALESREP_ID FK
+    NUMBER AD_ORGTRX_ID FK
+    NUMBER C_PROJECT_ID FK
+    NUMBER C_CAMPAIGN_ID FK
+    NUMBER C_ACTIVITY_ID FK
+    NUMBER USER1_ID FK
+    NUMBER USER2_ID FK
+    NUMBER REF_INOUT_ID FK
+    NUMBER M_RMA_ID FK
+    NUMBER REVERSAL_ID FK
+    NUMBER DROPSHIP_BPARTNER_ID FK
+    NUMBER DROPSHIP_LOCATION_ID FK
+    NUMBER DROPSHIP_USER_ID FK
+    NUMBER RETURNBPARTNER_ID FK
+    NUMBER RETURNLOCATION_ID FK
+    NUMBER RETURNUSER_ID FK
+  }
+  ADEMPIERE_M_PRODUCT {
+    NUMBER M_PRODUCT_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_UOM_ID FK
+    NUMBER SALESREP_ID FK
+    NUMBER C_REVENUERECOGNITION_ID FK
+    NUMBER M_PRODUCT_CATEGORY_ID FK
+    NUMBER C_TAXCATEGORY_ID FK
+    NUMBER S_RESOURCE_ID FK
+    NUMBER S_EXPENSETYPE_ID FK
+    NUMBER R_MAILTEXT_ID FK
+    NUMBER M_ATTRIBUTESET_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER M_FREIGHTCATEGORY_ID FK
+    NUMBER M_LOCATOR_ID FK
+    NUMBER C_SUBSCRIPTIONTYPE_ID FK
+    NUMBER M_PARTTYPE_ID FK
+  }
+  ADEMPIERE_C_LANDEDCOST }o--|| ADEMPIERE_M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE_C_LANDEDCOST }o--|| ADEMPIERE_C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE_C_LANDEDCOST }o--o| ADEMPIERE_M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE_C_LANDEDCOST }o--o| ADEMPIERE_M_INOUT : "M_INOUT_ID"
+  ADEMPIERE_C_LANDEDCOST }o--o| ADEMPIERE_M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE_C_INVOICELINE }o--o| ADEMPIERE_C_INVOICELINE : "REF_INVOICELINE_ID"
+  ADEMPIERE_C_INVOICELINE }o--o| ADEMPIERE_M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE_C_INVOICELINE }o--o| ADEMPIERE_M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE_M_INOUTLINE }o--o| ADEMPIERE_M_INOUTLINE : "REF_INOUTLINE_ID"
+  ADEMPIERE_M_INOUTLINE }o--|| ADEMPIERE_M_INOUT : "M_INOUT_ID"
+  ADEMPIERE_M_INOUTLINE }o--o| ADEMPIERE_M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE_M_INOUTLINE }o--o| ADEMPIERE_M_INOUTLINE : "REVERSALLINE_ID"
+  ADEMPIERE_M_INOUT }o--o| ADEMPIERE_M_INOUT : "REF_INOUT_ID"
+  ADEMPIERE_M_INOUT }o--o| ADEMPIERE_M_INOUT : "REVERSAL_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.C_LANDEDCOST` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users, deleted_by_cascade) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__C_LANDEDCOST](../../target/silver/tables/adempiere__c_landedcost.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `C_LANDEDCOST_ID` | `ADEMPIERE__C_LANDEDCOST.C_LANDEDCOST_ID` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__C_LANDEDCOST.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__C_LANDEDCOST.AD_ORG_ID` |  |  |
+| `CREATED` | `ADEMPIERE__C_LANDEDCOST.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__C_LANDEDCOST.CREATEDBY` |  |  |
+| `UPDATED` | `ADEMPIERE__C_LANDEDCOST.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__C_LANDEDCOST.UPDATEDBY` |  |  |
+| `DESCRIPTION` | `ADEMPIERE__C_LANDEDCOST.DESCRIPTION` |  |  |
+| `C_INVOICELINE_ID` | `ADEMPIERE__C_LANDEDCOST.C_INVOICELINE_ID` |  |  |
+| `M_COSTELEMENT_ID` | `ADEMPIERE__C_LANDEDCOST.M_COSTELEMENT_ID` |  |  |
+| `M_INOUTLINE_ID` | `ADEMPIERE__C_LANDEDCOST.M_INOUTLINE_ID` |  |  |
+| `M_INOUT_ID` | `ADEMPIERE__C_LANDEDCOST.M_INOUT_ID` |  |  |
+| `M_PRODUCT_ID` | `ADEMPIERE__C_LANDEDCOST.M_PRODUCT_ID` |  |  |
+| `LANDEDCOSTDISTRIBUTION` | `ADEMPIERE__C_LANDEDCOST.LANDEDCOSTDISTRIBUTION` |  |  |
+| `PROCESSING` | `ADEMPIERE__C_LANDEDCOST.PROCESSING` |  |  |
+| `C_LANDEDCOST_UU` | `ADEMPIERE__C_LANDEDCOST.C_LANDEDCOST_UU` |  |  |

@@ -1,0 +1,246 @@
+name: iceberg.silver_ADEMPIERE.AD_LABELPRINTERFUNCTION
+layer: silver
+model: ADEMPIERE__AD_LABELPRINTERFUNCTION
+page: target/silver/tables/adempiere__ad_labelprinterfunction.md
+doc_id: DM-TGT-PHY
+specification: TR-070
+description: ''
+primary_key:
+- AD_LABELPRINTERFUNCTION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION
+columns:
+- name: AD_LABELPRINTERFUNCTION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1998
+    expression: AD_LABELPRINTERFUNCTION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1999
+    expression: one row per AD_LABELPRINTERFUNCTION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.AD_LABELPRINTERFUNCTION_ID
+  transformation:
+  - latest."ad_labelprinterfunction_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1997
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2002
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2005
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2003
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2004
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2008
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2009
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2007
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: AD_LABELPRINTER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2000
+    expression: AD_LABELPRINTER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2001
+    expression: AD_LABELPRINTER_ID IN (SELECT "AD_LABELPRINTER_ID" FROM ADEMPIERE__AD_LABELPRINTER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.AD_LABELPRINTER_ID
+  transformation:
+  - latest."ad_labelprinter_id"
+- name: FUNCTIONPREFIX
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.FUNCTIONPREFIX
+  transformation:
+  - latest."functionprefix"
+- name: FUNCTIONSUFFIX
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.FUNCTIONSUFFIX
+  transformation:
+  - latest."functionsuffix"
+- name: ISXYPOSITION
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2006
+    expression: ISXYPOSITION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.ISXYPOSITION
+  transformation:
+  - CASE latest."isxyposition" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: XYSEPARATOR
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.XYSEPARATOR
+  transformation:
+  - latest."xyseparator"
+- name: AD_LABELPRINTERFUNCTION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION.AD_LABELPRINTERFUNCTION_UU
+  transformation:
+  - latest."ad_labelprinterfunction_uu"

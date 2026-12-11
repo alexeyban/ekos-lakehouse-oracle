@@ -1,0 +1,385 @@
+name: iceberg.silver_ADEMPIERE.R_REQUESTTYPE
+layer: silver
+model: ADEMPIERE__R_REQUESTTYPE
+page: target/silver/tables/adempiere__r_requesttype.md
+doc_id: DM-TGT-PHY
+specification: TR-803
+description: ''
+primary_key:
+- R_REQUESTTYPE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE
+columns:
+- name: R_REQUESTTYPE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15574
+    expression: R_REQUESTTYPE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15575
+    expression: one row per R_REQUESTTYPE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.R_REQUESTTYPE_ID
+  transformation:
+  - latest."r_requesttype_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15558
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15559
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15565
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15562
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15563
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15578
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15579
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15573
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15568
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.ISDEFAULT
+  transformation:
+  - CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSELFSERVICE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15572
+    expression: ISSELFSERVICE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.ISSELFSERVICE
+  transformation:
+  - CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DUEDATETOLERANCE
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15564
+    expression: DUEDATETOLERANCE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.DUEDATETOLERANCE
+  transformation:
+  - latest."duedatetolerance"
+- name: ISEMAILWHENOVERDUE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15570
+    expression: ISEMAILWHENOVERDUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.ISEMAILWHENOVERDUE
+  transformation:
+  - CASE latest."isemailwhenoverdue" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISEMAILWHENDUE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15569
+    expression: ISEMAILWHENDUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.ISEMAILWHENDUE
+  transformation:
+  - CASE latest."isemailwhendue" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISINVOICED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.ISINVOICED
+  transformation:
+  - CASE latest."isinvoiced" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AUTODUEDATEDAYS
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.AUTODUEDATEDAYS
+  transformation:
+  - latest."autoduedatedays"
+- name: CONFIDENTIALTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - C
+  - I
+  - P
+  rules:
+  - id: DQ-15560
+    expression: CONFIDENTIALTYPE IN ('A', 'C', 'I', 'P')
+    dimension: Validity
+  - id: DQ-15561
+    expression: CONFIDENTIALTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.CONFIDENTIALTYPE
+  transformation:
+  - latest."confidentialtype"
+- name: ISAUTOCHANGEREQUEST
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15566
+    expression: ISAUTOCHANGEREQUEST IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.ISAUTOCHANGEREQUEST
+  transformation:
+  - CASE latest."isautochangerequest" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCONFIDENTIALINFO
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15567
+    expression: ISCONFIDENTIALINFO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.ISCONFIDENTIALINFO
+  transformation:
+  - CASE latest."isconfidentialinfo" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: R_STATUSCATEGORY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15576
+    expression: R_STATUSCATEGORY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15577
+    expression: R_STATUSCATEGORY_ID IN (SELECT "R_STATUSCATEGORY_ID" FROM ADEMPIERE__R_STATUSCATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.R_STATUSCATEGORY_ID
+  transformation:
+  - latest."r_statuscategory_id"
+- name: ISINDEXED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15571
+    expression: ISINDEXED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.ISINDEXED
+  transformation:
+  - CASE latest."isindexed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: R_REQUESTTYPE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.R_REQUESTTYPE_UU
+  transformation:
+  - latest."r_requesttype_uu"
+- name: HEADERCOLOR
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.HEADERCOLOR
+  transformation:
+  - latest."headercolor"
+- name: CONTENTCOLOR
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_REQUESTTYPE.CONTENTCOLOR
+  transformation:
+  - latest."contentcolor"

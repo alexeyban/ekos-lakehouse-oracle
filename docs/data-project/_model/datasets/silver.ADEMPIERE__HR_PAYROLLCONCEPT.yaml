@@ -1,0 +1,264 @@
+name: iceberg.silver_ADEMPIERE.HR_PAYROLLCONCEPT
+layer: silver
+model: ADEMPIERE__HR_PAYROLLCONCEPT
+page: target/silver/tables/adempiere__hr_payrollconcept.md
+doc_id: DM-TGT-PHY
+specification: TR-582
+description: ''
+primary_key:
+- HR_PAYROLLCONCEPT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT
+columns:
+- name: NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.NAME
+  transformation:
+  - latest."name"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11422
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_RULE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11423
+    expression: AD_RULE_ID IN (SELECT "AD_RULE_ID" FROM ADEMPIERE__AD_RULE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.AD_RULE_ID
+  transformation:
+  - latest."ad_rule_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11424
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11425
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: HR_CONCEPT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11426
+    expression: HR_CONCEPT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11427
+    expression: HR_CONCEPT_ID IN (SELECT "HR_CONCEPT_ID" FROM ADEMPIERE__HR_CONCEPT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.HR_CONCEPT_ID
+  transformation:
+  - latest."hr_concept_id"
+- name: HR_PAYROLLCONCEPT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11428
+    expression: HR_PAYROLLCONCEPT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11429
+    expression: one row per HR_PAYROLLCONCEPT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.HR_PAYROLLCONCEPT_ID
+  transformation:
+  - latest."hr_payrollconcept_id"
+- name: HR_PAYROLL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11430
+    expression: HR_PAYROLL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11431
+    expression: HR_PAYROLL_ID IN (SELECT "HR_PAYROLL_ID" FROM ADEMPIERE__HR_PAYROLL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.HR_PAYROLL_ID
+  transformation:
+  - latest."hr_payroll_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11432
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISDISPLAYED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.ISDISPLAYED
+  transformation:
+  - CASE latest."isdisplayed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISINCLUDE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.ISINCLUDE
+  transformation:
+  - CASE latest."isinclude" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPRINTED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11433
+    expression: ISPRINTED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.ISPRINTED
+  transformation:
+  - CASE latest."isprinted" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SEQNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.SEQNO
+  transformation:
+  - latest."seqno"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11434
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.UPDATED
+  transformation:
+  - latest."updated"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11421
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11435
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: HR_PAYROLLCONCEPT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT.HR_PAYROLLCONCEPT_UU
+  transformation:
+  - latest."hr_payrollconcept_uu"

@@ -1,0 +1,225 @@
+name: iceberg.silver_ADEMPIERE.AD_INDEXCOLUMN
+layer: silver
+model: ADEMPIERE__AD_INDEXCOLUMN
+page: target/silver/tables/adempiere__ad_indexcolumn.md
+doc_id: DM-TGT-PHY
+specification: TR-055
+description: ''
+primary_key:
+- AD_INDEXCOLUMN_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1766
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_COLUMN_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1767
+    expression: AD_COLUMN_ID IN (SELECT "AD_COLUMN_ID" FROM ADEMPIERE__AD_COLUMN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.AD_COLUMN_ID
+  transformation:
+  - latest."ad_column_id"
+- name: AD_INDEXCOLUMN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1768
+    expression: AD_INDEXCOLUMN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1769
+    expression: one row per AD_INDEXCOLUMN_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.AD_INDEXCOLUMN_ID
+  transformation:
+  - latest."ad_indexcolumn_id"
+- name: AD_INDEXCOLUMN_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.AD_INDEXCOLUMN_UU
+  transformation:
+  - latest."ad_indexcolumn_uu"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1770
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_TABLEINDEX_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1771
+    expression: AD_TABLEINDEX_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1772
+    expression: AD_TABLEINDEX_ID IN (SELECT "AD_TABLEINDEX_ID" FROM ADEMPIERE__AD_TABLEINDEX)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.AD_TABLEINDEX_ID
+  transformation:
+  - latest."ad_tableindex_id"
+- name: COLUMNSQL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.COLUMNSQL
+  transformation:
+  - latest."columnsql"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1773
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1774
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1775
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1776
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.ENTITYTYPE
+  transformation:
+  - latest."entitytype"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1777
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SEQNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.SEQNO
+  transformation:
+  - latest."seqno"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1778
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1779
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_INDEXCOLUMN.UPDATEDBY
+  transformation:
+  - latest."updatedby"

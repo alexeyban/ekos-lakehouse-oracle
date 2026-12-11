@@ -1,0 +1,249 @@
+name: iceberg.silver_ADEMPIERE.S_RESOURCEASSIGNMENT
+layer: silver
+model: ADEMPIERE__S_RESOURCEASSIGNMENT
+page: target/silver/tables/adempiere__s_resourceassignment.md
+doc_id: DM-TGT-PHY
+specification: TR-814
+description: ''
+primary_key:
+- S_RESOURCEASSIGNMENT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT
+columns:
+- name: S_RESOURCEASSIGNMENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15722
+    expression: S_RESOURCEASSIGNMENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15723
+    expression: one row per S_RESOURCEASSIGNMENT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.S_RESOURCEASSIGNMENT_ID
+  transformation:
+  - latest."s_resourceassignment_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15714
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15715
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15719
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15717
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15718
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15726
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15727
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: S_RESOURCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15724
+    expression: S_RESOURCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15725
+    expression: S_RESOURCE_ID IN (SELECT "S_RESOURCE_ID" FROM ADEMPIERE__S_RESOURCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.S_RESOURCE_ID
+  transformation:
+  - latest."s_resource_id"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15721
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ASSIGNDATEFROM
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15716
+    expression: ASSIGNDATEFROM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.ASSIGNDATEFROM
+  transformation:
+  - latest."assigndatefrom"
+- name: ASSIGNDATETO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.ASSIGNDATETO
+  transformation:
+  - latest."assigndateto"
+- name: QTY
+  type: decimal(38,0)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.QTY
+  transformation:
+  - latest."qty"
+- name: ISCONFIRMED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15720
+    expression: ISCONFIRMED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.ISCONFIRMED
+  transformation:
+  - CASE latest."isconfirmed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: S_RESOURCEASSIGNMENT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.S_RESOURCEASSIGNMENT.S_RESOURCEASSIGNMENT_UU
+  transformation:
+  - latest."s_resourceassignment_uu"

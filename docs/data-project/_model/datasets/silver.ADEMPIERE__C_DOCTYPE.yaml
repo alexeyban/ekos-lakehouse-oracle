@@ -1,0 +1,705 @@
+name: iceberg.silver_ADEMPIERE.C_DOCTYPE
+layer: silver
+model: ADEMPIERE__C_DOCTYPE
+page: target/silver/tables/adempiere__c_doctype.md
+doc_id: DM-TGT-PHY
+specification: TR-421
+description: ''
+primary_key:
+- C_DOCTYPE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE
+columns:
+- name: C_DOCTYPE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8202
+    expression: C_DOCTYPE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8203
+    expression: one row per C_DOCTYPE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.C_DOCTYPE_ID
+  transformation:
+  - latest."c_doctype_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8193
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8194
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8214
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8196
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8197
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8230
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8231
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8228
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.NAME
+  transformation:
+  - latest."name"
+- name: PRINTNAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8229
+    expression: PRINTNAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.PRINTNAME
+  transformation:
+  - latest."printname"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: DOCBASETYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - APC
+  - API
+  - APP
+  - ARC
+  - ARF
+  - ARI
+  - ARR
+  - CMA
+  - CMB
+  - CMC
+  - DOO
+  - FAA
+  - FAD
+  - FDP
+  - GLD
+  - GLJ
+  - HRP
+  - MCC
+  - MMI
+  - MMM
+  - MMP
+  - MMR
+  - MMS
+  - MOF
+  - MOP
+  - MQO
+  - MXI
+  - MXP
+  - PJI
+  - POO
+  - POR
+  - SOO
+  rules:
+  - id: DQ-8205
+    expression: DOCBASETYPE IN ('APC', 'API', 'APP', 'ARC', 'ARF', 'ARI', 'ARR', 'CMA', 'CMB', 'CMC', 'DOO', 'FAA', 'FAD',
+      'FDP', 'GLD', 'GLJ', 'HRP', 'MCC', 'MMI', 'MMM', 'MMP', 'MMR', 'MMS', 'MOF', 'MOP', 'MQO', 'MXI', 'MXP', 'PJI', 'POO',
+      'POR', 'SOO')
+    dimension: Validity
+  - id: DQ-8206
+    expression: DOCBASETYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DOCBASETYPE
+  transformation:
+  - latest."docbasetype"
+- name: ISSOTRX
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8226
+    expression: ISSOTRX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISSOTRX
+  transformation:
+  - CASE latest."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DOCSUBTYPESO
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - OB
+  - 'ON'
+  - PR
+  - RM
+  - SO
+  - WI
+  - WP
+  - WR
+  rules:
+  - id: DQ-8209
+    expression: DOCSUBTYPESO IN ('OB', 'ON', 'PR', 'RM', 'SO', 'WI', 'WP', 'WR')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DOCSUBTYPESO
+  transformation:
+  - latest."docsubtypeso"
+- name: HASPROFORMA
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.HASPROFORMA
+  transformation:
+  - CASE latest."hasproforma" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_DOCTYPEPROFORMA_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8200
+    expression: C_DOCTYPEPROFORMA_ID IN (SELECT "C_DOCTYPE_ID" FROM ADEMPIERE__C_DOCTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.C_DOCTYPEPROFORMA_ID
+  transformation:
+  - latest."c_doctypeproforma_id"
+- name: C_DOCTYPESHIPMENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8201
+    expression: C_DOCTYPESHIPMENT_ID IN (SELECT "C_DOCTYPE_ID" FROM ADEMPIERE__C_DOCTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.C_DOCTYPESHIPMENT_ID
+  transformation:
+  - latest."c_doctypeshipment_id"
+- name: C_DOCTYPEINVOICE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8199
+    expression: C_DOCTYPEINVOICE_ID IN (SELECT "C_DOCTYPE_ID" FROM ADEMPIERE__C_DOCTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.C_DOCTYPEINVOICE_ID
+  transformation:
+  - latest."c_doctypeinvoice_id"
+- name: ISDOCNOCONTROLLED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8220
+    expression: ISDOCNOCONTROLLED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISDOCNOCONTROLLED
+  transformation:
+  - CASE latest."isdocnocontrolled" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DOCNOSEQUENCE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8207
+    expression: DOCNOSEQUENCE_ID IN (SELECT "AD_SEQUENCE_ID" FROM ADEMPIERE__AD_SEQUENCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DOCNOSEQUENCE_ID
+  transformation:
+  - latest."docnosequence_id"
+- name: GL_CATEGORY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8211
+    expression: GL_CATEGORY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8212
+    expression: GL_CATEGORY_ID IN (SELECT "GL_CATEGORY_ID" FROM ADEMPIERE__GL_CATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.GL_CATEGORY_ID
+  transformation:
+  - latest."gl_category_id"
+- name: HASCHARGES
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8213
+    expression: HASCHARGES IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.HASCHARGES
+  transformation:
+  - CASE latest."hascharges" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DOCUMENTNOTE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DOCUMENTNOTE
+  transformation:
+  - latest."documentnote"
+- name: ISDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8218
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISDEFAULT
+  transformation:
+  - CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DOCUMENTCOPIES
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8210
+    expression: DOCUMENTCOPIES IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DOCUMENTCOPIES
+  transformation:
+  - latest."documentcopies"
+- name: AD_PRINTFORMAT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8195
+    expression: AD_PRINTFORMAT_ID IN (SELECT "AD_PRINTFORMAT_ID" FROM ADEMPIERE__AD_PRINTFORMAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.AD_PRINTFORMAT_ID
+  transformation:
+  - latest."ad_printformat_id"
+- name: ISDEFAULTCOUNTERDOC
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8219
+    expression: ISDEFAULTCOUNTERDOC IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISDEFAULTCOUNTERDOC
+  transformation:
+  - CASE latest."isdefaultcounterdoc" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSHIPCONFIRM
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8225
+    expression: ISSHIPCONFIRM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISSHIPCONFIRM
+  transformation:
+  - CASE latest."isshipconfirm" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPICKQACONFIRM
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8223
+    expression: ISPICKQACONFIRM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISPICKQACONFIRM
+  transformation:
+  - CASE latest."ispickqaconfirm" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISINTRANSIT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8222
+    expression: ISINTRANSIT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISINTRANSIT
+  transformation:
+  - CASE latest."isintransit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSPLITWHENDIFFERENCE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8227
+    expression: ISSPLITWHENDIFFERENCE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISSPLITWHENDIFFERENCE
+  transformation:
+  - CASE latest."issplitwhendifference" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_DOCTYPEDIFFERENCE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8198
+    expression: C_DOCTYPEDIFFERENCE_ID IN (SELECT "C_DOCTYPE_ID" FROM ADEMPIERE__C_DOCTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.C_DOCTYPEDIFFERENCE_ID
+  transformation:
+  - latest."c_doctypedifference_id"
+- name: ISCREATECOUNTER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8217
+    expression: ISCREATECOUNTER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISCREATECOUNTER
+  transformation:
+  - CASE latest."iscreatecounter" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISINDEXED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8221
+    expression: ISINDEXED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISINDEXED
+  transformation:
+  - CASE latest."isindexed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISOVERWRITESEQONCOMPLETE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISOVERWRITESEQONCOMPLETE
+  transformation:
+  - CASE latest."isoverwriteseqoncomplete" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DEFINITESEQUENCE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8204
+    expression: DEFINITESEQUENCE_ID IN (SELECT "AD_SEQUENCE_ID" FROM ADEMPIERE__AD_SEQUENCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DEFINITESEQUENCE_ID
+  transformation:
+  - latest."definitesequence_id"
+- name: ISOVERWRITEDATEONCOMPLETE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISOVERWRITEDATEONCOMPLETE
+  transformation:
+  - CASE latest."isoverwritedateoncomplete" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPREPARESPLITDOCUMENT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8224
+    expression: ISPREPARESPLITDOCUMENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISPREPARESPLITDOCUMENT
+  transformation:
+  - CASE latest."ispreparesplitdocument" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_DOCTYPE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.C_DOCTYPE_UU
+  transformation:
+  - latest."c_doctype_uu"
+- name: ISCHARGEORPRODUCTMANDATORY
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISCHARGEORPRODUCTMANDATORY
+  transformation:
+  - CASE latest."ischargeorproductmandatory" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DOCSUBTYPEINV
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - CA
+  - IU
+  - PI
+  rules:
+  - id: DQ-8208
+    expression: DOCSUBTYPEINV IN ('CA', 'IU', 'PI')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DOCSUBTYPEINV
+  transformation:
+  - latest."docsubtypeinv"
+- name: ISNOPRICELISTCHECK
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISNOPRICELISTCHECK
+  transformation:
+  - CASE latest."isnopricelistcheck" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISAUTOGENERATEINOUT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8215
+    expression: ISAUTOGENERATEINOUT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISAUTOGENERATEINOUT
+  transformation:
+  - CASE latest."isautogenerateinout" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISAUTOGENERATEINVOICE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8216
+    expression: ISAUTOGENERATEINVOICE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.ISAUTOGENERATEINVOICE
+  transformation:
+  - CASE latest."isautogenerateinvoice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

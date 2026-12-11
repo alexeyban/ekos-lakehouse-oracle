@@ -1,0 +1,586 @@
+name: iceberg.silver_ADEMPIERE.HR_MOVEMENT
+layer: silver
+model: ADEMPIERE__HR_MOVEMENT
+page: target/silver/tables/adempiere__hr_movement.md
+doc_id: DM-TGT-PHY
+specification: TR-580
+description: ''
+primary_key:
+- HR_MOVEMENT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT
+columns:
+- name: ISREGISTERED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.ISREGISTERED
+  transformation:
+  - CASE latest."isregistered" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: HR_CONCEPT_CATEGORY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11389
+    expression: HR_CONCEPT_CATEGORY_ID IN (SELECT "HR_CONCEPT_CATEGORY_ID" FROM ADEMPIERE__HR_CONCEPT_CATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.HR_CONCEPT_CATEGORY_ID
+  transformation:
+  - latest."hr_concept_category_id"
+- name: HR_PROCESS_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11396
+    expression: HR_PROCESS_ID IN (SELECT "HR_PROCESS_ID" FROM ADEMPIERE__HR_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.HR_PROCESS_ID
+  transformation:
+  - latest."hr_process_id"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11382
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: HR_CONCEPT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11390
+    expression: HR_CONCEPT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11391
+    expression: HR_CONCEPT_ID IN (SELECT "HR_CONCEPT_ID" FROM ADEMPIERE__HR_CONCEPT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.HR_CONCEPT_ID
+  transformation:
+  - latest."hr_concept_id"
+- name: COLUMNTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - D
+  - Q
+  - T
+  rules:
+  - id: DQ-11378
+    expression: COLUMNTYPE IN ('A', 'D', 'Q', 'T')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.COLUMNTYPE
+  transformation:
+  - latest."columntype"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11379
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11380
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HR_DEPARTMENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11392
+    expression: HR_DEPARTMENT_ID IN (SELECT "HR_DEPARTMENT_ID" FROM ADEMPIERE__HR_DEPARTMENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.HR_DEPARTMENT_ID
+  transformation:
+  - latest."hr_department_id"
+- name: HR_JOB_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11393
+    expression: HR_JOB_ID IN (SELECT "HR_JOB_ID" FROM ADEMPIERE__HR_JOB)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.HR_JOB_ID
+  transformation:
+  - latest."hr_job_id"
+- name: HR_MOVEMENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11394
+    expression: HR_MOVEMENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11395
+    expression: one row per HR_MOVEMENT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.HR_MOVEMENT_ID
+  transformation:
+  - latest."hr_movement_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11397
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPRINTED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.ISPRINTED
+  transformation:
+  - CASE latest."isprinted" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11399
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: QTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.QTY
+  transformation:
+  - latest."qty"
+- name: SERVICEDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.SERVICEDATE
+  transformation:
+  - latest."servicedate"
+- name: TEXTMSG
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.TEXTMSG
+  transformation:
+  - latest."textmsg"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11400
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11401
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: VALIDFROM
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11404
+    expression: VALIDFROM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.VALIDFROM
+  transformation:
+  - latest."validfrom"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11374
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: VALIDTO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.VALIDTO
+  transformation:
+  - latest."validto"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11376
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_RULE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11377
+    expression: AD_RULE_ID IN (SELECT "AD_RULE_ID" FROM ADEMPIERE__AD_RULE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.AD_RULE_ID
+  transformation:
+  - latest."ad_rule_id"
+- name: AMOUNT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.AMOUNT
+  transformation:
+  - latest."amount"
+- name: C_ACTIVITY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11381
+    expression: C_ACTIVITY_ID IN (SELECT "C_ACTIVITY_ID" FROM ADEMPIERE__C_ACTIVITY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.C_ACTIVITY_ID
+  transformation:
+  - latest."c_activity_id"
+- name: C_CAMPAIGN_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11385
+    expression: C_CAMPAIGN_ID IN (SELECT "C_CAMPAIGN_ID" FROM ADEMPIERE__C_CAMPAIGN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.C_CAMPAIGN_ID
+  transformation:
+  - latest."c_campaign_id"
+- name: AD_ORGTRX_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11375
+    expression: AD_ORGTRX_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.AD_ORGTRX_ID
+  transformation:
+  - latest."ad_orgtrx_id"
+- name: C_PROJECTPHASE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11386
+    expression: C_PROJECTPHASE_ID IN (SELECT "C_PROJECTPHASE_ID" FROM ADEMPIERE__C_PROJECTPHASE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.C_PROJECTPHASE_ID
+  transformation:
+  - latest."c_projectphase_id"
+- name: C_PROJECTTASK_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11387
+    expression: C_PROJECTTASK_ID IN (SELECT "C_PROJECTTASK_ID" FROM ADEMPIERE__C_PROJECTTASK)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.C_PROJECTTASK_ID
+  transformation:
+  - latest."c_projecttask_id"
+- name: C_PROJECT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11388
+    expression: C_PROJECT_ID IN (SELECT "C_PROJECT_ID" FROM ADEMPIERE__C_PROJECT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.C_PROJECT_ID
+  transformation:
+  - latest."c_project_id"
+- name: USER1_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11402
+    expression: USER1_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.USER1_ID
+  transformation:
+  - latest."user1_id"
+- name: USER2_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11403
+    expression: USER2_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.USER2_ID
+  transformation:
+  - latest."user2_id"
+- name: PP_COST_COLLECTOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11398
+    expression: PP_COST_COLLECTOR_ID IN (SELECT "PP_COST_COLLECTOR_ID" FROM ADEMPIERE__PP_COST_COLLECTOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.PP_COST_COLLECTOR_ID
+  transformation:
+  - latest."pp_cost_collector_id"
+- name: C_BP_GROUP_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11384
+    expression: C_BP_GROUP_ID IN (SELECT "C_BP_GROUP_ID" FROM ADEMPIERE__C_BP_GROUP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.C_BP_GROUP_ID
+  transformation:
+  - latest."c_bp_group_id"
+- name: C_BP_BANKACCOUNT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11383
+    expression: C_BP_BANKACCOUNT_ID IN (SELECT "C_BP_BANKACCOUNT_ID" FROM ADEMPIERE__C_BP_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.C_BP_BANKACCOUNT_ID
+  transformation:
+  - latest."c_bp_bankaccount_id"
+- name: ACCOUNTSIGN
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - D
+  - N
+  rules:
+  - id: DQ-11373
+    expression: ACCOUNTSIGN IN ('C', 'D', 'N')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.ACCOUNTSIGN
+  transformation:
+  - latest."accountsign"
+- name: HR_MOVEMENT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.HR_MOVEMENT_UU
+  transformation:
+  - latest."hr_movement_uu"

@@ -1,0 +1,270 @@
+name: iceberg.silver_ADEMPIERE.PP_WF_NODE_PRODUCT
+layer: silver
+model: ADEMPIERE__PP_WF_NODE_PRODUCT
+page: target/silver/tables/adempiere__pp_wf_node_product.md
+doc_id: DM-TGT-PHY
+specification: TR-781
+description: ''
+primary_key:
+- PP_WF_NODE_PRODUCT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT
+columns:
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15205
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15206
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.ENTITYTYPE
+  transformation:
+  - latest."entitytype"
+- name: CONFIGURATIONLEVEL
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - O
+  - S
+  rules:
+  - id: DQ-15202
+    expression: CONFIGURATIONLEVEL IN ('C', 'O', 'S')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.CONFIGURATIONLEVEL
+  transformation:
+  - latest."configurationlevel"
+- name: AD_WF_NODE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15200
+    expression: AD_WF_NODE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15201
+    expression: AD_WF_NODE_ID IN (SELECT "AD_WF_NODE_ID" FROM ADEMPIERE__AD_WF_NODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.AD_WF_NODE_ID
+  transformation:
+  - latest."ad_wf_node_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15203
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15204
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15207
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15208
+    expression: M_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15209
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: PP_WF_NODE_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15210
+    expression: PP_WF_NODE_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15211
+    expression: one row per PP_WF_NODE_PRODUCT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.PP_WF_NODE_PRODUCT_ID
+  transformation:
+  - latest."pp_wf_node_product_id"
+- name: QTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.QTY
+  transformation:
+  - latest."qty"
+- name: SEQNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.SEQNO
+  transformation:
+  - latest."seqno"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15212
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.UPDATED
+  transformation:
+  - latest."updated"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15198
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15213
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15199
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISSUBCONTRACTING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.ISSUBCONTRACTING
+  transformation:
+  - CASE latest."issubcontracting" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: YIELD
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.YIELD
+  transformation:
+  - latest."yield"
+- name: PP_WF_NODE_PRODUCT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT.PP_WF_NODE_PRODUCT_UU
+  transformation:
+  - latest."pp_wf_node_product_uu"

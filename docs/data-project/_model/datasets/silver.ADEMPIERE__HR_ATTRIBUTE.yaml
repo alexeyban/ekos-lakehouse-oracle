@@ -1,0 +1,415 @@
+name: iceberg.silver_ADEMPIERE.HR_ATTRIBUTE
+layer: silver
+model: ADEMPIERE__HR_ATTRIBUTE
+page: target/silver/tables/adempiere__hr_attribute.md
+doc_id: DM-TGT-PHY
+specification: TR-568
+description: ''
+primary_key:
+- HR_ATTRIBUTE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11196
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11197
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_RULE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11198
+    expression: AD_RULE_ID IN (SELECT "AD_RULE_ID" FROM ADEMPIERE__AD_RULE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.AD_RULE_ID
+  transformation:
+  - latest."ad_rule_id"
+- name: AMOUNT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.AMOUNT
+  transformation:
+  - latest."amount"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11202
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: COLUMNTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - D
+  - Q
+  - T
+  rules:
+  - id: DQ-11199
+    expression: COLUMNTYPE IN ('A', 'D', 'Q', 'T')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.COLUMNTYPE
+  transformation:
+  - latest."columntype"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11200
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11201
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HR_ATTRIBUTE_ACCT
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11203
+    expression: HR_ATTRIBUTE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.HR_ATTRIBUTE_ACCT
+  transformation:
+  - latest."hr_attribute_acct"
+- name: HR_ATTRIBUTE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11204
+    expression: HR_ATTRIBUTE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11205
+    expression: one row per HR_ATTRIBUTE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.HR_ATTRIBUTE_ID
+  transformation:
+  - latest."hr_attribute_id"
+- name: HR_CONCEPT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11206
+    expression: HR_CONCEPT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11207
+    expression: HR_CONCEPT_ID IN (SELECT "HR_CONCEPT_ID" FROM ADEMPIERE__HR_CONCEPT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.HR_CONCEPT_ID
+  transformation:
+  - latest."hr_concept_id"
+- name: HR_DEPARTMENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11208
+    expression: HR_DEPARTMENT_ID IN (SELECT "HR_DEPARTMENT_ID" FROM ADEMPIERE__HR_DEPARTMENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.HR_DEPARTMENT_ID
+  transformation:
+  - latest."hr_department_id"
+- name: HR_EMPLOYEE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11209
+    expression: HR_EMPLOYEE_ID IN (SELECT "HR_EMPLOYEE_ID" FROM ADEMPIERE__HR_EMPLOYEE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.HR_EMPLOYEE_ID
+  transformation:
+  - latest."hr_employee_id"
+- name: HR_JOB_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11210
+    expression: HR_JOB_ID IN (SELECT "HR_JOB_ID" FROM ADEMPIERE__HR_JOB)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.HR_JOB_ID
+  transformation:
+  - latest."hr_job_id"
+- name: HR_PAYROLL_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11211
+    expression: HR_PAYROLL_ID IN (SELECT "HR_PAYROLL_ID" FROM ADEMPIERE__HR_PAYROLL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.HR_PAYROLL_ID
+  transformation:
+  - latest."hr_payroll_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11212
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPRINTED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.ISPRINTED
+  transformation:
+  - CASE latest."isprinted" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: MAXVALUE
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.MAXVALUE
+  transformation:
+  - latest."maxvalue"
+- name: MINVALUE
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.MINVALUE
+  transformation:
+  - latest."minvalue"
+- name: QTY
+  type: decimal(38,10)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.QTY
+  transformation:
+  - latest."qty"
+- name: SERVICEDATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.SERVICEDATE
+  transformation:
+  - latest."servicedate"
+- name: TEXTMSG
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.TEXTMSG
+  transformation:
+  - latest."textmsg"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11213
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11214
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: VALIDFROM
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11215
+    expression: VALIDFROM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.VALIDFROM
+  transformation:
+  - latest."validfrom"
+- name: VALIDTO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.VALIDTO
+  transformation:
+  - latest."validto"
+- name: HR_ATTRIBUTE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_ATTRIBUTE.HR_ATTRIBUTE_UU
+  transformation:
+  - latest."hr_attribute_uu"

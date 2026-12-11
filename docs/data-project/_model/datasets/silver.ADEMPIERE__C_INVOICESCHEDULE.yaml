@@ -1,0 +1,321 @@
+name: iceberg.silver_ADEMPIERE.C_INVOICESCHEDULE
+layer: silver
+model: ADEMPIERE__C_INVOICESCHEDULE
+page: target/silver/tables/adempiere__c_invoiceschedule.md
+doc_id: DM-TGT-PHY
+specification: TR-441
+description: ''
+primary_key:
+- C_INVOICESCHEDULE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE
+columns:
+- name: C_INVOICESCHEDULE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8678
+    expression: C_INVOICESCHEDULE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8679
+    expression: one row per C_INVOICESCHEDULE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.C_INVOICESCHEDULE_ID
+  transformation:
+  - latest."c_invoiceschedule_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8674
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8675
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8684
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8676
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8677
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8688
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8689
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8687
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISAMOUNT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8685
+    expression: ISAMOUNT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.ISAMOUNT
+  transformation:
+  - CASE latest."isamount" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AMT
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.AMT
+  transformation:
+  - latest."amt"
+- name: INVOICEFREQUENCY
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - D
+  - M
+  - T
+  - W
+  rules:
+  - id: DQ-8680
+    expression: INVOICEFREQUENCY IN ('D', 'M', 'T', 'W')
+    dimension: Validity
+  - id: DQ-8681
+    expression: INVOICEFREQUENCY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.INVOICEFREQUENCY
+  transformation:
+  - latest."invoicefrequency"
+- name: INVOICEWEEKDAY
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  rules:
+  - id: DQ-8682
+    expression: INVOICEWEEKDAY IN ('1', '2', '3', '4', '5', '6', '7')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.INVOICEWEEKDAY
+  transformation:
+  - latest."invoiceweekday"
+- name: INVOICEWEEKDAYCUTOFF
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  rules:
+  - id: DQ-8683
+    expression: INVOICEWEEKDAYCUTOFF IN ('1', '2', '3', '4', '5', '6', '7')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.INVOICEWEEKDAYCUTOFF
+  transformation:
+  - latest."invoiceweekdaycutoff"
+- name: EVENINVOICEWEEK
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.EVENINVOICEWEEK
+  transformation:
+  - CASE latest."eveninvoiceweek" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: INVOICEDAY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.INVOICEDAY
+  transformation:
+  - latest."invoiceday"
+- name: INVOICEDAYCUTOFF
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.INVOICEDAYCUTOFF
+  transformation:
+  - latest."invoicedaycutoff"
+- name: ISDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8686
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.ISDEFAULT
+  transformation:
+  - CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_INVOICESCHEDULE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.C_INVOICESCHEDULE_UU
+  transformation:
+  - latest."c_invoiceschedule_uu"

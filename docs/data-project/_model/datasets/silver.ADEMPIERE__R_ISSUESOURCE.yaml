@@ -1,0 +1,216 @@
+name: iceberg.silver_ADEMPIERE.R_ISSUESOURCE
+layer: silver
+model: ADEMPIERE__R_ISSUESOURCE
+page: target/silver/tables/adempiere__r_issuesource.md
+doc_id: DM-TGT-PHY
+specification: TR-793
+description: ''
+primary_key:
+- R_ISSUESOURCE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE
+columns:
+- name: R_ISSUESOURCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15364
+    expression: R_ISSUESOURCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15365
+    expression: one row per R_ISSUESOURCE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.R_ISSUESOURCE_ID
+  transformation:
+  - latest."r_issuesource_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15357
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15358
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15361
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15359
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15360
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15370
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15371
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: R_ISSUESYSTEM_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15366
+    expression: R_ISSUESYSTEM_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15367
+    expression: R_ISSUESYSTEM_ID IN (SELECT "R_ISSUESYSTEM_ID" FROM ADEMPIERE__R_ISSUESYSTEM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.R_ISSUESYSTEM_ID
+  transformation:
+  - latest."r_issuesystem_id"
+- name: R_ISSUEPROJECT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15362
+    expression: R_ISSUEPROJECT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15363
+    expression: R_ISSUEPROJECT_ID IN (SELECT "R_ISSUEPROJECT_ID" FROM ADEMPIERE__R_ISSUEPROJECT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.R_ISSUEPROJECT_ID
+  transformation:
+  - latest."r_issueproject_id"
+- name: R_ISSUEUSER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15368
+    expression: R_ISSUEUSER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15369
+    expression: R_ISSUEUSER_ID IN (SELECT "R_ISSUEUSER_ID" FROM ADEMPIERE__R_ISSUEUSER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.R_ISSUEUSER_ID
+  transformation:
+  - latest."r_issueuser_id"
+- name: STATISTICSINFO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.STATISTICSINFO
+  transformation:
+  - latest."statisticsinfo"
+- name: PROFILEINFO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.R_ISSUESOURCE.PROFILEINFO
+  transformation:
+  - latest."profileinfo"

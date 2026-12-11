@@ -1,0 +1,66 @@
+---
+title: "TR-150 ADEMPIERE__AD_SCHEDULER_PARA"
+order: 549
+ekos_generated: true
+doc_id: PR-TR
+purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
+owner: "Data Engineer"
+status: generated
+version: 1.3128d4
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# TR-150 ADEMPIERE__AD_SCHEDULER_PARA
+
+|  |  |
+|---|---|
+| ID | TR-150 |
+| Input | `bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA` (from [ADEMPIERE.AD_SCHEDULER_PARA](../../source/tables/adempiere.ad_scheduler_para.md)) |
+| Output | `silver_ADEMPIERE.AD_SCHEDULER_PARA` — [model page](../../target/silver/tables/adempiere__ad_scheduler_para.md) |
+| Type | deduplication, filter, standardization |
+| Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
+| Owner | _not stated (`owners` in lakehouse-docs.toml)_ |
+| Specification | complete |
+
+## Logic
+
+1. (bronze) Read `bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA`.
+2. (bronze) Keep every input column.
+3. (latest) Read `bronze`.
+4. (latest) Number the rows of each `AD_SCHEDULER_ID`, `AD_PROCESS_PARA_ID` by `_ekos_loaded_at`, newest first.
+5. (latest) Keep every input column.
+6. (result) Read `latest`.
+7. (result) Keep the latest row per `AD_SCHEDULER_ID`, `AD_PROCESS_PARA_ID` by `_ekos_loaded_at`.
+8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
+9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `AD_SCHEDULER_ID`, `AD_PROCESS_PARA_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `PARAMETERDEFAULT`, `DESCRIPTION`, `AD_SCHEDULER_PARA_UU`, `PARAMETERTODEFAULT`.
+
+## Business rules and constraints
+
+| ID | Rule | Checked by |
+|---|---|---|
+| CON-1003 | `silver_ADEMPIERE.AD_SCHEDULER_PARA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PROCESS_PARA_ID`, `AD_SCHEDULER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-1849 | `silver_ADEMPIERE.AD_SCHEDULER_PARA` has one row per `AD_SCHEDULER_ID`, `AD_PROCESS_PARA_ID`. | unique combination (AD_SCHEDULER_ID, AD_PROCESS_PARA_ID): not run |
+| CON-3056 | `ADEMPIERE__AD_SCHEDULER_PARA`.`AD_PROCESS_PARA_ID` references ADEMPIERE__AD_PROCESS_PARA."AD_PROCESS_PARA_ID". | relationships → ADEMPIERE__AD_PROCESS_PARA."AD_PROCESS_PARA_ID": not run |
+| CON-3057 | `ADEMPIERE__AD_SCHEDULER_PARA`.`AD_SCHEDULER_ID` references ADEMPIERE__AD_SCHEDULER."AD_SCHEDULER_ID". | relationships → ADEMPIERE__AD_SCHEDULER."AD_SCHEDULER_ID": not run |
+
+## Error handling
+
+- Rows dropped, not kept anywhere: older versions of each AD_SCHEDULER_ID, AD_PROCESS_PARA_ID; rows deleted in the source (tombstones).
+- 12 test(s) stop the build when they fail: `dbt build` skips the models downstream and the table's health becomes `failing`.
+
+## Outputs
+
+- `silver_ADEMPIERE.AD_SCHEDULER_PARA` — [model page](../../target/silver/tables/adempiere__ad_scheduler_para.md)
+- run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
+- no rejected-records table
+
+## Why
+
+<!-- ekos:manual id="tr-adempiere__ad_scheduler_para-why" -->
+_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- /ekos:manual -->

@@ -1,0 +1,219 @@
+name: iceberg.silver_ADEMPIERE.ASP_REF_LIST
+layer: silver
+model: ADEMPIERE__ASP_REF_LIST
+page: target/silver/tables/adempiere__asp_ref_list.md
+doc_id: DM-TGT-PHY
+specification: TR-252
+description: ''
+primary_key:
+- ASP_REF_LIST_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5066
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5067
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_REFERENCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5068
+    expression: AD_REFERENCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5069
+    expression: AD_REFERENCE_ID IN (SELECT "AD_REFERENCE_ID" FROM ADEMPIERE__AD_REFERENCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.AD_REFERENCE_ID
+  transformation:
+  - latest."ad_reference_id"
+- name: AD_REF_LIST_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5070
+    expression: AD_REF_LIST_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5071
+    expression: AD_REF_LIST_ID IN (SELECT "AD_REF_LIST_ID" FROM ADEMPIERE__AD_REF_LIST)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.AD_REF_LIST_ID
+  transformation:
+  - latest."ad_ref_list_id"
+- name: ASP_LEVEL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5072
+    expression: ASP_LEVEL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5073
+    expression: ASP_LEVEL_ID IN (SELECT "ASP_LEVEL_ID" FROM ADEMPIERE__ASP_LEVEL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.ASP_LEVEL_ID
+  transformation:
+  - latest."asp_level_id"
+- name: ASP_REF_LIST_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5074
+    expression: ASP_REF_LIST_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5075
+    expression: one row per ASP_REF_LIST_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.ASP_REF_LIST_ID
+  transformation:
+  - latest."asp_ref_list_id"
+- name: ASP_REF_LIST_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.ASP_REF_LIST_UU
+  transformation:
+  - latest."asp_ref_list_uu"
+- name: ASP_STATUS
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - H
+  - S
+  - U
+  rules:
+  - id: DQ-5076
+    expression: ASP_STATUS IN ('H', 'S', 'U')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.ASP_STATUS
+  transformation:
+  - latest."asp_status"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5077
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5078
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5079
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5080
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_REF_LIST.UPDATEDBY
+  transformation:
+  - latest."updatedby"

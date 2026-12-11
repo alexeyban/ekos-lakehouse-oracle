@@ -1,0 +1,288 @@
+name: iceberg.silver_ADEMPIERE.M_SHIPPERCFG
+layer: silver
+model: ADEMPIERE__M_SHIPPERCFG
+page: target/silver/tables/adempiere__m_shippercfg.md
+doc_id: DM-TGT-PHY
+specification: TR-711
+description: ''
+primary_key:
+- M_SHIPPERCFG_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13773
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13774
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13775
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13776
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13777
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISINTERNATIONAL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13778
+    expression: ISINTERNATIONAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.ISINTERNATIONAL
+  transformation:
+  - CASE latest."isinternational" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISONLINE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13779
+    expression: ISONLINE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.ISONLINE
+  transformation:
+  - CASE latest."isonline" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISRESIDENTIAL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13780
+    expression: ISRESIDENTIAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.ISRESIDENTIAL
+  transformation:
+  - CASE latest."isresidential" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSATURDAYDELIVERY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13781
+    expression: ISSATURDAYDELIVERY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.ISSATURDAYDELIVERY
+  transformation:
+  - CASE latest."issaturdaydelivery" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13785
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.NAME
+  transformation:
+  - latest."name"
+- name: SHIPPINGSERVICECODE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.SHIPPINGSERVICECODE
+  transformation:
+  - latest."shippingservicecode"
+- name: TRACKINGURL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.TRACKINGURL
+  transformation:
+  - latest."trackingurl"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13786
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13787
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: M_SHIPPERCFG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13782
+    expression: M_SHIPPERCFG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13783
+    expression: one row per M_SHIPPERCFG_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.M_SHIPPERCFG_ID
+  transformation:
+  - latest."m_shippercfg_id"
+- name: M_SHIPPERCFG_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.M_SHIPPERCFG_UU
+  transformation:
+  - latest."m_shippercfg_uu"
+- name: M_SHIPPINGPROCESSORCFG_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13784
+    expression: M_SHIPPINGPROCESSORCFG_ID IN (SELECT "M_SHIPPINGPROCESSORCFG_ID" FROM ADEMPIERE__M_SHIPPINGPROCESSORCFG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.M_SHIPPINGPROCESSORCFG_ID
+  transformation:
+  - latest."m_shippingprocessorcfg_id"
+- name: COPYFROM
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPERCFG.COPYFROM
+  transformation:
+  - latest."copyfrom"

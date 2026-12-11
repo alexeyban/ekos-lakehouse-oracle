@@ -1,0 +1,198 @@
+name: iceberg.silver_ADEMPIERE.ASP_CLIENTLEVEL
+layer: silver
+model: ADEMPIERE__ASP_CLIENTLEVEL
+page: target/silver/tables/adempiere__asp_clientlevel.md
+doc_id: DM-TGT-PHY
+specification: TR-245
+description: ''
+primary_key:
+- ASP_CLIENTLEVEL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4971
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4972
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ASP_CLIENTLEVEL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4973
+    expression: ASP_CLIENTLEVEL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4974
+    expression: one row per ASP_CLIENTLEVEL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.ASP_CLIENTLEVEL_ID
+  transformation:
+  - latest."asp_clientlevel_id"
+- name: ASP_LEVEL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4975
+    expression: ASP_LEVEL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4976
+    expression: ASP_LEVEL_ID IN (SELECT "ASP_LEVEL_ID" FROM ADEMPIERE__ASP_LEVEL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.ASP_LEVEL_ID
+  transformation:
+  - latest."asp_level_id"
+- name: ASP_MODULE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4977
+    expression: ASP_MODULE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4978
+    expression: ASP_MODULE_ID IN (SELECT "ASP_MODULE_ID" FROM ADEMPIERE__ASP_MODULE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.ASP_MODULE_ID
+  transformation:
+  - latest."asp_module_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4979
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4980
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.HELP
+  transformation:
+  - latest."help"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4981
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4982
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4983
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ASP_CLIENTLEVEL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL.ASP_CLIENTLEVEL_UU
+  transformation:
+  - latest."asp_clientlevel_uu"

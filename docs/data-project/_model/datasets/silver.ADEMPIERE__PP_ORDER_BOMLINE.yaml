@@ -1,0 +1,663 @@
+name: iceberg.silver_ADEMPIERE.PP_ORDER_BOMLINE
+layer: silver
+model: ADEMPIERE__PP_ORDER_BOMLINE
+page: target/silver/tables/adempiere__pp_order_bomline.md
+doc_id: DM-TGT-PHY
+specification: TR-764
+description: ''
+primary_key:
+- PP_ORDER_BOMLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE
+columns:
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: FEATURE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.FEATURE
+  transformation:
+  - latest."feature"
+- name: M_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14860
+    expression: M_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14861
+    expression: M_PRODUCT_ID IN (SELECT "M_PRODUCT_ID" FROM ADEMPIERE__M_PRODUCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.M_PRODUCT_ID
+  transformation:
+  - latest."m_product_id"
+- name: BACKFLUSHGROUP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.BACKFLUSHGROUP
+  transformation:
+  - latest."backflushgroup"
+- name: C_UOM_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14851
+    expression: C_UOM_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14852
+    expression: C_UOM_ID IN (SELECT "C_UOM_ID" FROM ADEMPIERE__C_UOM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.C_UOM_ID
+  transformation:
+  - latest."c_uom_id"
+- name: COMPONENTTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - BY
+  - CO
+  - CP
+  - OP
+  - PH
+  - PK
+  - PL
+  - TL
+  - VA
+  rules:
+  - id: DQ-14848
+    expression: COMPONENTTYPE IN ('BY', 'CO', 'CP', 'OP', 'PH', 'PK', 'PL', 'TL', 'VA')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.COMPONENTTYPE
+  transformation:
+  - latest."componenttype"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14849
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14850
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DATEDELIVERED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.DATEDELIVERED
+  transformation:
+  - latest."datedelivered"
+- name: FORECAST
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.FORECAST
+  transformation:
+  - latest."forecast"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.HELP
+  transformation:
+  - latest."help"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14853
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCRITICAL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14854
+    expression: ISCRITICAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.ISCRITICAL
+  transformation:
+  - CASE latest."iscritical" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISQTYPERCENTAGE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.ISQTYPERCENTAGE
+  transformation:
+  - CASE latest."isqtypercentage" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSUEMETHOD
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '0'
+  - '1'
+  - '2'
+  rules:
+  - id: DQ-14855
+    expression: ISSUEMETHOD IN ('0', '1', '2')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.ISSUEMETHOD
+  transformation:
+  - latest."issuemethod"
+- name: LEADTIMEOFFSET
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.LEADTIMEOFFSET
+  transformation:
+  - latest."leadtimeoffset"
+- name: LINE
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14856
+    expression: LINE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.LINE
+  transformation:
+  - latest."line"
+- name: M_ATTRIBUTESETINSTANCE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14857
+    expression: M_ATTRIBUTESETINSTANCE_ID IN (SELECT "M_ATTRIBUTESETINSTANCE_ID" FROM ADEMPIERE__M_ATTRIBUTESETINSTANCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.M_ATTRIBUTESETINSTANCE_ID
+  transformation:
+  - latest."m_attributesetinstance_id"
+- name: M_CHANGENOTICE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14858
+    expression: M_CHANGENOTICE_ID IN (SELECT "M_CHANGENOTICE_ID" FROM ADEMPIERE__M_CHANGENOTICE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.M_CHANGENOTICE_ID
+  transformation:
+  - latest."m_changenotice_id"
+- name: M_LOCATOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14859
+    expression: M_LOCATOR_ID IN (SELECT "M_LOCATOR_ID" FROM ADEMPIERE__M_LOCATOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.M_LOCATOR_ID
+  transformation:
+  - latest."m_locator_id"
+- name: M_WAREHOUSE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14862
+    expression: M_WAREHOUSE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14863
+    expression: M_WAREHOUSE_ID IN (SELECT "M_WAREHOUSE_ID" FROM ADEMPIERE__M_WAREHOUSE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.M_WAREHOUSE_ID
+  transformation:
+  - latest."m_warehouse_id"
+- name: PP_ORDER_BOMLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14864
+    expression: PP_ORDER_BOMLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14865
+    expression: one row per PP_ORDER_BOMLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.PP_ORDER_BOMLINE_ID
+  transformation:
+  - latest."pp_order_bomline_id"
+- name: PP_ORDER_BOM_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14866
+    expression: PP_ORDER_BOM_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14867
+    expression: PP_ORDER_BOM_ID IN (SELECT "PP_ORDER_BOM_ID" FROM ADEMPIERE__PP_ORDER_BOM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.PP_ORDER_BOM_ID
+  transformation:
+  - latest."pp_order_bom_id"
+- name: PP_ORDER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14868
+    expression: PP_ORDER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14869
+    expression: PP_ORDER_ID IN (SELECT "PP_ORDER_ID" FROM ADEMPIERE__PP_ORDER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.PP_ORDER_ID
+  transformation:
+  - latest."pp_order_id"
+- name: QTYBOM
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14871
+    expression: QTYBOM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.QTYBOM
+  transformation:
+  - latest."qtybom"
+- name: QTYBATCH
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14870
+    expression: QTYBATCH IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.QTYBATCH
+  transformation:
+  - latest."qtybatch"
+- name: QTYDELIVERED
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14872
+    expression: QTYDELIVERED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.QTYDELIVERED
+  transformation:
+  - latest."qtydelivered"
+- name: QTYENTERED
+  type: decimal(38,0)
+  nullable: true
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.QTYENTERED
+  transformation:
+  - latest."qtyentered"
+- name: QTYPOST
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14873
+    expression: QTYPOST IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.QTYPOST
+  transformation:
+  - latest."qtypost"
+- name: QTYREJECT
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14874
+    expression: QTYREJECT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.QTYREJECT
+  transformation:
+  - latest."qtyreject"
+- name: QTYREQUIERED
+  type: decimal(38,8)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14875
+    expression: QTYREQUIERED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.QTYREQUIERED
+  transformation:
+  - latest."qtyrequiered"
+- name: QTYRESERVED
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14876
+    expression: QTYRESERVED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.QTYRESERVED
+  transformation:
+  - latest."qtyreserved"
+- name: QTYSCRAP
+  type: decimal(38,0)
+  nullable: false
+  logical_type: quantity
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14877
+    expression: QTYSCRAP IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.QTYSCRAP
+  transformation:
+  - latest."qtyscrap"
+- name: SCRAP
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.SCRAP
+  transformation:
+  - latest."scrap"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14878
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14879
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: VALIDFROM
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14880
+    expression: VALIDFROM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.VALIDFROM
+  transformation:
+  - latest."validfrom"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14845
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: VALIDTO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.VALIDTO
+  transformation:
+  - latest."validto"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14846
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ASSAY
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.ASSAY
+  transformation:
+  - latest."assay"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14847
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: COSTALLOCATIONPERC
+  type: decimal(38,0)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.COSTALLOCATIONPERC
+  transformation:
+  - latest."costallocationperc"
+- name: PP_ORDER_BOMLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE.PP_ORDER_BOMLINE_UU
+  transformation:
+  - latest."pp_order_bomline_uu"

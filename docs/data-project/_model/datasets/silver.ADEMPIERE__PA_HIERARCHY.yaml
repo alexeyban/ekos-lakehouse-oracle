@@ -1,0 +1,333 @@
+name: iceberg.silver_ADEMPIERE.PA_HIERARCHY
+layer: silver
+model: ADEMPIERE__PA_HIERARCHY
+page: target/silver/tables/adempiere__pa_hierarchy.md
+doc_id: DM-TGT-PHY
+specification: TR-742
+description: ''
+primary_key:
+- PA_HIERARCHY_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY
+columns:
+- name: PA_HIERARCHY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14358
+    expression: PA_HIERARCHY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14359
+    expression: one row per PA_HIERARCHY_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.PA_HIERARCHY_ID
+  transformation:
+  - latest."pa_hierarchy_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14336
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14337
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14356
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14354
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14355
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14360
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14361
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14357
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.HELP
+  transformation:
+  - latest."help"
+- name: AD_TREE_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14346
+    expression: AD_TREE_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14347
+    expression: AD_TREE_ORG_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_TREE_ORG_ID
+  transformation:
+  - latest."ad_tree_org_id"
+- name: AD_TREE_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14342
+    expression: AD_TREE_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14343
+    expression: AD_TREE_BPARTNER_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_TREE_BPARTNER_ID
+  transformation:
+  - latest."ad_tree_bpartner_id"
+- name: AD_TREE_PROJECT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14350
+    expression: AD_TREE_PROJECT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14351
+    expression: AD_TREE_PROJECT_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_TREE_PROJECT_ID
+  transformation:
+  - latest."ad_tree_project_id"
+- name: AD_TREE_SALESREGION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14352
+    expression: AD_TREE_SALESREGION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14353
+    expression: AD_TREE_SALESREGION_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_TREE_SALESREGION_ID
+  transformation:
+  - latest."ad_tree_salesregion_id"
+- name: AD_TREE_PRODUCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14348
+    expression: AD_TREE_PRODUCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14349
+    expression: AD_TREE_PRODUCT_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_TREE_PRODUCT_ID
+  transformation:
+  - latest."ad_tree_product_id"
+- name: AD_TREE_CAMPAIGN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14344
+    expression: AD_TREE_CAMPAIGN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14345
+    expression: AD_TREE_CAMPAIGN_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_TREE_CAMPAIGN_ID
+  transformation:
+  - latest."ad_tree_campaign_id"
+- name: AD_TREE_ACTIVITY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14340
+    expression: AD_TREE_ACTIVITY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14341
+    expression: AD_TREE_ACTIVITY_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_TREE_ACTIVITY_ID
+  transformation:
+  - latest."ad_tree_activity_id"
+- name: AD_TREE_ACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14338
+    expression: AD_TREE_ACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14339
+    expression: AD_TREE_ACCOUNT_ID IN (SELECT "AD_TREE_ID" FROM ADEMPIERE__AD_TREE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.AD_TREE_ACCOUNT_ID
+  transformation:
+  - latest."ad_tree_account_id"
+- name: PA_HIERARCHY_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_HIERARCHY.PA_HIERARCHY_UU
+  transformation:
+  - latest."pa_hierarchy_uu"

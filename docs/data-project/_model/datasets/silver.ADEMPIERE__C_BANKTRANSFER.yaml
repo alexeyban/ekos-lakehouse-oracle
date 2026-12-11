@@ -1,0 +1,599 @@
+name: iceberg.silver_ADEMPIERE.C_BANKTRANSFER
+layer: silver
+model: ADEMPIERE__C_BANKTRANSFER
+page: target/silver/tables/adempiere__c_banktransfer.md
+doc_id: DM-TGT-PHY
+specification: TR-369
+description: ''
+primary_key:
+- C_BANKTRANSFER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER
+columns:
+- name: C_BANKTRANSFER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7240
+    expression: C_BANKTRANSFER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7241
+    expression: one row per C_BANKTRANSFER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.C_BANKTRANSFER_ID
+  transformation:
+  - latest."c_banktransfer_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7236
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7237
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7238
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7239
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: DOCACTION
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - --
+  - AP
+  - CL
+  - CO
+  - IN
+  - PO
+  - PR
+  - RA
+  - RC
+  - RE
+  - RJ
+  - VO
+  - WC
+  - XL
+  rules:
+  - id: DQ-7244
+    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    dimension: Validity
+  - id: DQ-7245
+    expression: DOCACTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.DOCACTION
+  transformation:
+  - latest."docaction"
+- name: DOCSTATUS
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - ??
+  - AP
+  - CL
+  - CO
+  - DR
+  - IN
+  - IP
+  - NA
+  - RE
+  - VO
+  - WC
+  - WP
+  rules:
+  - id: DQ-7246
+    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    dimension: Validity
+  - id: DQ-7247
+    expression: DOCSTATUS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.DOCSTATUS
+  transformation:
+  - latest."docstatus"
+- name: DOCUMENTNO
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7248
+    expression: DOCUMENTNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.DOCUMENTNO
+  transformation:
+  - latest."documentno"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7262
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_BANKTRANSFER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.C_BANKTRANSFER_UU
+  transformation:
+  - latest."c_banktransfer_uu"
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7265
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7280
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7281
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: PAYDATE
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7264
+    expression: PAYDATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.PAYDATE
+  transformation:
+  - latest."paydate"
+- name: FROM_C_BANKACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7252
+    expression: FROM_C_BANKACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7253
+    expression: FROM_C_BANKACCOUNT_ID IN (SELECT "C_BANKACCOUNT_ID" FROM ADEMPIERE__C_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.FROM_C_BANKACCOUNT_ID
+  transformation:
+  - latest."from_c_bankaccount_id"
+- name: FROM_AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7249
+    expression: FROM_AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7250
+    expression: FROM_AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.FROM_AD_ORG_ID
+  transformation:
+  - latest."from_ad_org_id"
+- name: FROM_C_CHARGE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7256
+    expression: FROM_C_CHARGE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7257
+    expression: FROM_C_CHARGE_ID IN (SELECT "C_CHARGE_ID" FROM ADEMPIERE__C_CHARGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.FROM_C_CHARGE_ID
+  transformation:
+  - latest."from_c_charge_id"
+- name: FROM_C_CURRENCY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7258
+    expression: FROM_C_CURRENCY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7259
+    expression: FROM_C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.FROM_C_CURRENCY_ID
+  transformation:
+  - latest."from_c_currency_id"
+- name: FROM_AMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7251
+    expression: FROM_AMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.FROM_AMT
+  transformation:
+  - latest."from_amt"
+- name: TO_C_BANKACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7270
+    expression: TO_C_BANKACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7271
+    expression: TO_C_BANKACCOUNT_ID IN (SELECT "C_BANKACCOUNT_ID" FROM ADEMPIERE__C_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.TO_C_BANKACCOUNT_ID
+  transformation:
+  - latest."to_c_bankaccount_id"
+- name: TO_AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7267
+    expression: TO_AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7268
+    expression: TO_AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.TO_AD_ORG_ID
+  transformation:
+  - latest."to_ad_org_id"
+- name: TO_C_CHARGE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7274
+    expression: TO_C_CHARGE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7275
+    expression: TO_C_CHARGE_ID IN (SELECT "C_CHARGE_ID" FROM ADEMPIERE__C_CHARGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.TO_C_CHARGE_ID
+  transformation:
+  - latest."to_c_charge_id"
+- name: TO_C_CURRENCY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7276
+    expression: TO_C_CURRENCY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7277
+    expression: TO_C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.TO_C_CURRENCY_ID
+  transformation:
+  - latest."to_c_currency_id"
+- name: TO_AMT
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7269
+    expression: TO_AMT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.TO_AMT
+  transformation:
+  - latest."to_amt"
+- name: RATE
+  type: decimal(38,10)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7266
+    expression: RATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.RATE
+  transformation:
+  - latest."rate"
+- name: FROM_TENDERTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - C
+  - D
+  - K
+  - T
+  - X
+  rules:
+  - id: DQ-7260
+    expression: FROM_TENDERTYPE IN ('A', 'C', 'D', 'K', 'T', 'X')
+    dimension: Validity
+  - id: DQ-7261
+    expression: FROM_TENDERTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.FROM_TENDERTYPE
+  transformation:
+  - latest."from_tendertype"
+- name: TO_TENDERTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - C
+  - D
+  - K
+  - T
+  - X
+  rules:
+  - id: DQ-7278
+    expression: TO_TENDERTYPE IN ('A', 'C', 'D', 'K', 'T', 'X')
+    dimension: Validity
+  - id: DQ-7279
+    expression: TO_TENDERTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.TO_TENDERTYPE
+  transformation:
+  - latest."to_tendertype"
+- name: TO_C_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7272
+    expression: TO_C_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7273
+    expression: TO_C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.TO_C_BPARTNER_ID
+  transformation:
+  - latest."to_c_bpartner_id"
+- name: FROM_C_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7254
+    expression: FROM_C_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7255
+    expression: FROM_C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.FROM_C_BPARTNER_ID
+  transformation:
+  - latest."from_c_bpartner_id"
+- name: DATEACCT
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7243
+    expression: DATEACCT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.DATEACCT
+  transformation:
+  - latest."dateacct"
+- name: C_CONVERSIONTYPE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7242
+    expression: C_CONVERSIONTYPE_ID IN (SELECT "C_CONVERSIONTYPE_ID" FROM ADEMPIERE__C_CONVERSIONTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.C_CONVERSIONTYPE_ID
+  transformation:
+  - latest."c_conversiontype_id"
+- name: ISOVERRIDECURRENCYRATE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7263
+    expression: ISOVERRIDECURRENCYRATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BANKTRANSFER.ISOVERRIDECURRENCYRATE
+  transformation:
+  - CASE latest."isoverridecurrencyrate" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

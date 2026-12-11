@@ -1,0 +1,216 @@
+name: iceberg.silver_ADEMPIERE.C_REVENUERECOG_SERVICE
+layer: silver
+model: ADEMPIERE__C_REVENUERECOG_SERVICE
+page: target/silver/tables/adempiere__c_revenuerecog_service.md
+doc_id: DM-TGT-PHY
+specification: TR-497
+description: ''
+primary_key:
+- C_REVENUERECOG_SERVICE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9868
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9869
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9870
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9871
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9872
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9873
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9874
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: C_REVENUERECOGNITION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9875
+    expression: C_REVENUERECOGNITION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9876
+    expression: C_REVENUERECOGNITION_ID IN (SELECT "C_REVENUERECOGNITION_ID" FROM ADEMPIERE__C_REVENUERECOGNITION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.C_REVENUERECOGNITION_ID
+  transformation:
+  - latest."c_revenuerecognition_id"
+- name: C_REVENUERECOG_SERVICE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9877
+    expression: C_REVENUERECOG_SERVICE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9878
+    expression: one row per C_REVENUERECOG_SERVICE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.C_REVENUERECOG_SERVICE_ID
+  transformation:
+  - latest."c_revenuerecog_service_id"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9879
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: LINE
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.LINE
+  transformation:
+  - latest."line"
+- name: PERCENT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.PERCENT
+  transformation:
+  - latest."percent"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9880
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9881
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9882
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_REVENUERECOG_SERVICE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_REVENUERECOG_SERVICE.C_REVENUERECOG_SERVICE_UU
+  transformation:
+  - latest."c_revenuerecog_service_uu"

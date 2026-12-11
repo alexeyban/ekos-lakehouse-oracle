@@ -1,0 +1,279 @@
+name: iceberg.silver_ADEMPIERE.HR_CONCEPT_ACCT
+layer: silver
+model: ADEMPIERE__HR_CONCEPT_ACCT
+page: target/silver/tables/adempiere__hr_concept_acct.md
+doc_id: DM-TGT-PHY
+specification: TR-570
+description: ''
+primary_key:
+- HR_CONCEPT_ACCT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT
+columns:
+- name: C_BP_GROUP_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11242
+    expression: C_BP_GROUP_ID IN (SELECT "C_BP_GROUP_ID" FROM ADEMPIERE__C_BP_GROUP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.C_BP_GROUP_ID
+  transformation:
+  - latest."c_bp_group_id"
+- name: ISBALANCING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.ISBALANCING
+  transformation:
+  - CASE latest."isbalancing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: USER1_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11254
+    expression: USER1_ID IN (SELECT "C_ELEMENTVALUE_ID" FROM ADEMPIERE__C_ELEMENTVALUE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.USER1_ID
+  transformation:
+  - latest."user1_id"
+- name: USER2_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11255
+    expression: USER2_ID IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.USER2_ID
+  transformation:
+  - latest."user2_id"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11239
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: HR_CONCEPT_ACCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11243
+    expression: HR_CONCEPT_ACCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11244
+    expression: one row per HR_CONCEPT_ACCT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.HR_CONCEPT_ACCT_ID
+  transformation:
+  - latest."hr_concept_acct_id"
+- name: HR_CONCEPT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11245
+    expression: HR_CONCEPT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11246
+    expression: HR_CONCEPT_ID IN (SELECT "HR_CONCEPT_ID" FROM ADEMPIERE__HR_CONCEPT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.HR_CONCEPT_ID
+  transformation:
+  - latest."hr_concept_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11236
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: HR_REVENUE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11249
+    expression: HR_REVENUE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11250
+    expression: HR_REVENUE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.HR_REVENUE_ACCT
+  transformation:
+  - latest."hr_revenue_acct"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11251
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11252
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11253
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: HR_EXPENSE_ACCT
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11247
+    expression: HR_EXPENSE_ACCT IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11248
+    expression: HR_EXPENSE_ACCT IN (SELECT "C_VALIDCOMBINATION_ID" FROM ADEMPIERE__C_VALIDCOMBINATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.HR_EXPENSE_ACCT
+  transformation:
+  - latest."hr_expense_acct"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11237
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11240
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11241
+    expression: C_ACCTSCHEMA_ID IN (SELECT "C_ACCTSCHEMA_ID" FROM ADEMPIERE__C_ACCTSCHEMA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.C_ACCTSCHEMA_ID
+  transformation:
+  - latest."c_acctschema_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11238
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.CREATED
+  transformation:
+  - latest."created"
+- name: HR_CONCEPT_ACCT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT.HR_CONCEPT_ACCT_UU
+  transformation:
+  - latest."hr_concept_acct_uu"

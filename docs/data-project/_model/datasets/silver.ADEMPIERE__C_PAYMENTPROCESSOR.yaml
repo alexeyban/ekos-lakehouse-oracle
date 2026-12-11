@@ -1,0 +1,534 @@
+name: iceberg.silver_ADEMPIERE.C_PAYMENTPROCESSOR
+layer: silver
+model: ADEMPIERE__C_PAYMENTPROCESSOR
+page: target/silver/tables/adempiere__c_paymentprocessor.md
+doc_id: DM-TGT-PHY
+specification: TR-464
+description: Process Definition for Payments/Receipts (Check, CC, etc.)
+primary_key:
+- C_PAYMENTPROCESSOR_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR
+columns:
+- name: C_PAYMENTPROCESSOR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9221
+    expression: C_PAYMENTPROCESSOR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9222
+    expression: one row per C_PAYMENTPROCESSOR_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.C_PAYMENTPROCESSOR_ID
+  transformation:
+  - latest."c_paymentprocessor_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9212
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9213
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9223
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9217
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9218
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9227
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9228
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9224
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: C_BANKACCOUNT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9219
+    expression: C_BANKACCOUNT_ID IN (SELECT "C_BANKACCOUNT_ID" FROM ADEMPIERE__C_BANKACCOUNT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.C_BANKACCOUNT_ID
+  transformation:
+  - latest."c_bankaccount_id"
+- name: AD_SEQUENCE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9214
+    expression: AD_SEQUENCE_ID IN (SELECT "AD_SEQUENCE_ID" FROM ADEMPIERE__AD_SEQUENCE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.AD_SEQUENCE_ID
+  transformation:
+  - latest."ad_sequence_id"
+- name: PAYPROCESSORCLASS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.PAYPROCESSORCLASS
+  transformation:
+  - latest."payprocessorclass"
+- name: HOSTADDRESS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.HOSTADDRESS
+  transformation:
+  - latest."hostaddress"
+- name: HOSTPORT
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.HOSTPORT
+  transformation:
+  - latest."hostport"
+- name: PROXYADDRESS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.PROXYADDRESS
+  transformation:
+  - latest."proxyaddress"
+- name: PROXYPORT
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.PROXYPORT
+  transformation:
+  - latest."proxyport"
+- name: PROXYLOGON
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.PROXYLOGON
+  transformation:
+  - latest."proxylogon"
+- name: PROXYPASSWORD
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.PROXYPASSWORD
+  transformation:
+  - latest."proxypassword"
+- name: ACCEPTVISA
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9211
+    expression: ACCEPTVISA IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTVISA
+  transformation:
+  - CASE latest."acceptvisa" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTMC
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9210
+    expression: ACCEPTMC IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTMC
+  transformation:
+  - CASE latest."acceptmc" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTAMEX
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9202
+    expression: ACCEPTAMEX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTAMEX
+  transformation:
+  - CASE latest."acceptamex" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTDINERS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9206
+    expression: ACCEPTDINERS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTDINERS
+  transformation:
+  - CASE latest."acceptdiners" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTDISCOVER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9209
+    expression: ACCEPTDISCOVER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTDISCOVER
+  transformation:
+  - CASE latest."acceptdiscover" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTCORPORATE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9205
+    expression: ACCEPTCORPORATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTCORPORATE
+  transformation:
+  - CASE latest."acceptcorporate" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTCHECK
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9204
+    expression: ACCEPTCHECK IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTCHECK
+  transformation:
+  - CASE latest."acceptcheck" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTATM
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9203
+    expression: ACCEPTATM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTATM
+  transformation:
+  - CASE latest."acceptatm" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: REQUIREVV
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: Verification Cide mandatory
+  value_domain: []
+  rules:
+  - id: DQ-9225
+    expression: REQUIREVV IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.REQUIREVV
+  transformation:
+  - CASE latest."requirevv" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9220
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.C_CURRENCY_ID
+  transformation:
+  - latest."c_currency_id"
+- name: COSTPERTRX
+  type: decimal(38,1)
+  nullable: false
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9216
+    expression: COSTPERTRX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.COSTPERTRX
+  transformation:
+  - latest."costpertrx"
+- name: COMMISSION
+  type: decimal(38,2)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9215
+    expression: COMMISSION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.COMMISSION
+  transformation:
+  - latest."commission"
+- name: MINIMUMAMT
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.MINIMUMAMT
+  transformation:
+  - latest."minimumamt"
+- name: ACCEPTDIRECTDEBIT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9207
+    expression: ACCEPTDIRECTDEBIT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTDIRECTDEBIT
+  transformation:
+  - CASE latest."acceptdirectdebit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ACCEPTDIRECTDEPOSIT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9208
+    expression: ACCEPTDIRECTDEPOSIT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.ACCEPTDIRECTDEPOSIT
+  transformation:
+  - CASE latest."acceptdirectdeposit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_PAYMENTPROCESSOR_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.C_PAYMENTPROCESSOR_UU
+  transformation:
+  - latest."c_paymentprocessor_uu"
+- name: TRXTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - C
+  - D
+  - F
+  - S
+  - V
+  rules:
+  - id: DQ-9226
+    expression: TRXTYPE IN ('A', 'C', 'D', 'F', 'S', 'V')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.TRXTYPE
+  transformation:
+  - latest."trxtype"

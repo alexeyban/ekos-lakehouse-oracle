@@ -1,0 +1,182 @@
+---
+title: "ADEMPIERE.AD_PROCESS_DRILLRULE"
+order: 219
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.a5495f
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.AD_PROCESS_DRILLRULE
+
+<!-- ekos:manual id="source-adempiere.ad_process_drillrule" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AD_PROCESS_DRILLRULE_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 2 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 4 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 5 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 9 | `NAME` | `VARCHAR2(255 CHAR)` | NOT NULL |  |  |  |  |  |  |
+| 10 | `DESCRIPTION` | `VARCHAR2(255 CHAR)` | null | yes |  |  |  |  |  |
+| 11 | `SHOWHELP` | `CHAR(1)` | null | yes |  |  |  |  |  |
+| 12 | `AD_PROCESS_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.AD_PROCESS.AD_PROCESS_ID](../../source/tables/adempiere.ad_process.md) |  |  |  |
+| 13 | `AD_TABLE_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.AD_TABLE.AD_TABLE_ID](../../source/tables/adempiere.ad_table.md) |  |  |  |
+| 14 | `AD_REPORTVIEW_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.AD_REPORTVIEW.AD_REPORTVIEW_ID](../../source/tables/adempiere.ad_reportview.md) |  |  |  |
+| 15 | `AD_PRINTFORMAT_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.AD_PRINTFORMAT.AD_PRINTFORMAT_ID](../../source/tables/adempiere.ad_printformat.md) |  |  |  |
+| 16 | `AD_PROCESS_DRILLRULE_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+| 17 | `AD_PROCESS_PARA_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.AD_PROCESS_PARA.AD_PROCESS_PARA_ID](../../source/tables/adempiere.ad_process_para.md) |  |  |  |
+| 18 | `ISVALID` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.AD_PRINTFORMAT](../../source/tables/adempiere.ad_printformat.md) | AD_PRINTFORMAT_ID → AD_PRINTFORMAT_ID | ADPRINTFORMAT_ADDRILLRULE |
+| → references | [ADEMPIERE.AD_PROCESS_PARA](../../source/tables/adempiere.ad_process_para.md) | AD_PROCESS_PARA_ID → AD_PROCESS_PARA_ID | ADPROCESSPARA_ADPROCESSDRILLRU |
+| → references | [ADEMPIERE.AD_PROCESS](../../source/tables/adempiere.ad_process.md) | AD_PROCESS_ID → AD_PROCESS_ID | ADPROCESS_ADDRILLRULE |
+| → references | [ADEMPIERE.AD_REPORTVIEW](../../source/tables/adempiere.ad_reportview.md) | AD_REPORTVIEW_ID → AD_REPORTVIEW_ID | ADREPORTVIEW_ADPROCESSDRILLRUL |
+| → references | [ADEMPIERE.AD_TABLE](../../source/tables/adempiere.ad_table.md) | AD_TABLE_ID → AD_TABLE_ID | ADTABLE_ADDRILLRULE |
+| ← referenced by | [ADEMPIERE.AD_PROCESS_DRILLRULE_PARA](../../source/tables/adempiere.ad_process_drillrule_para.md) | AD_PROCESS_DRILLRULE_ID → AD_PROCESS_DRILLRULE_ID | ADPROCESS_ADDRILLRULEPARA |
+| ← referenced by | [ADEMPIERE.AD_PROCESS_DRILLRULE_TRL](../../source/tables/adempiere.ad_process_drillrule_trl.md) | AD_PROCESS_DRILLRULE_ID → AD_PROCESS_DRILLRULE_ID | ADPROCESSDRILLRULE_TRL |
+
+```mermaid
+erDiagram
+  ADEMPIERE_AD_PROCESS_DRILLRULE {
+    NUMBER AD_PROCESS_DRILLRULE_ID PK
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    CHAR ISACTIVE
+    DATE CREATED
+    NUMBER CREATEDBY
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    VARCHAR2 NAME
+    VARCHAR2 DESCRIPTION
+    CHAR SHOWHELP
+    NUMBER AD_PROCESS_ID FK
+    NUMBER AD_TABLE_ID FK
+    NUMBER AD_REPORTVIEW_ID FK
+    NUMBER AD_PRINTFORMAT_ID FK
+    VARCHAR2 AD_PROCESS_DRILLRULE_UU
+    NUMBER AD_PROCESS_PARA_ID FK
+    CHAR ISVALID
+  }
+  ADEMPIERE_AD_PRINTFORMAT {
+    NUMBER AD_PRINTFORMAT_ID PK
+    NUMBER AD_TABLE_ID FK
+    NUMBER AD_PRINTPAPER_ID FK
+    NUMBER AD_PRINTCOLOR_ID FK
+    NUMBER AD_PRINTFONT_ID FK
+    NUMBER AD_REPORTVIEW_ID FK
+    NUMBER AD_PRINTTABLEFORMAT_ID FK
+    NUMBER JASPERPROCESS_ID FK
+    NUMBER AD_WINDOW_ID FK
+    NUMBER AD_PRINTHEADERFOOTER_ID FK
+  }
+  ADEMPIERE_AD_PROCESS_PARA {
+    NUMBER AD_PROCESS_PARA_ID PK
+    NUMBER AD_PROCESS_ID FK
+    NUMBER AD_REFERENCE_ID FK
+    NUMBER AD_REFERENCE_VALUE_ID FK
+    NUMBER AD_VAL_RULE_ID FK
+    NUMBER AD_ELEMENT_ID FK
+    VARCHAR2 ENTITYTYPE FK
+    NUMBER AD_FIELDGROUP_ID FK
+  }
+  ADEMPIERE_AD_PROCESS {
+    NUMBER AD_PROCESS_ID PK
+    VARCHAR2 ENTITYTYPE FK
+    NUMBER AD_REPORTVIEW_ID FK
+    NUMBER AD_PRINTFORMAT_ID FK
+    NUMBER AD_WORKFLOW_ID FK
+    NUMBER AD_FORM_ID FK
+    NUMBER AD_CTXHELP_ID FK
+  }
+  ADEMPIERE_AD_REPORTVIEW {
+    NUMBER AD_REPORTVIEW_ID PK
+    NUMBER AD_TABLE_ID FK
+    VARCHAR2 ENTITYTYPE FK
+  }
+  ADEMPIERE_AD_TABLE {
+    NUMBER AD_TABLE_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    VARCHAR2 ENTITYTYPE FK
+    NUMBER AD_WINDOW_ID FK
+    NUMBER AD_VAL_RULE_ID FK
+    NUMBER PO_WINDOW_ID FK
+  }
+  ADEMPIERE_AD_PROCESS_DRILLRULE_PARA {
+    NUMBER AD_PROCESS_DRILLRULE_ID PK,FK
+    NUMBER AD_PROCESS_PARA_ID PK,FK
+  }
+  ADEMPIERE_AD_PROCESS_DRILLRULE_TRL {
+    VARCHAR2 AD_LANGUAGE PK,FK
+    NUMBER AD_PROCESS_DRILLRULE_ID PK,FK
+  }
+  ADEMPIERE_AD_PROCESS_DRILLRULE }o--o| ADEMPIERE_AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE_AD_PROCESS_DRILLRULE }o--|| ADEMPIERE_AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE_AD_PROCESS_DRILLRULE }o--|| ADEMPIERE_AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE_AD_PROCESS_DRILLRULE }o--o| ADEMPIERE_AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE_AD_PROCESS_DRILLRULE }o--o| ADEMPIERE_AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE_AD_PRINTFORMAT }o--o| ADEMPIERE_AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE_AD_PRINTFORMAT }o--|| ADEMPIERE_AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE_AD_PRINTFORMAT }o--o| ADEMPIERE_AD_PROCESS : "JASPERPROCESS_ID"
+  ADEMPIERE_AD_PROCESS_PARA }o--|| ADEMPIERE_AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE_AD_PROCESS }o--o| ADEMPIERE_AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE_AD_PROCESS }o--o| ADEMPIERE_AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE_AD_REPORTVIEW }o--|| ADEMPIERE_AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE_AD_PROCESS_DRILLRULE_PARA }o--|| ADEMPIERE_AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE_AD_PROCESS_DRILLRULE_PARA }o--|| ADEMPIERE_AD_PROCESS_DRILLRULE : "AD_PROCESS_DRILLRULE_ID"
+  ADEMPIERE_AD_PROCESS_DRILLRULE_TRL }o--|| ADEMPIERE_AD_PROCESS_DRILLRULE : "AD_PROCESS_DRILLRULE_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.AD_PROCESS_DRILLRULE` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__AD_PROCESS_DRILLRULE](../../target/silver/tables/adempiere__ad_process_drillrule.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `AD_PROCESS_DRILLRULE_ID` | `ADEMPIERE__AD_PROCESS_DRILLRULE.AD_PROCESS_DRILLRULE_ID` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__AD_PROCESS_DRILLRULE.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__AD_PROCESS_DRILLRULE.AD_ORG_ID` |  |  |
+| `ISACTIVE` | `ADEMPIERE__AD_PROCESS_DRILLRULE.ISACTIVE` |  |  |
+| `CREATED` | `ADEMPIERE__AD_PROCESS_DRILLRULE.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__AD_PROCESS_DRILLRULE.CREATEDBY` |  |  |
+| `UPDATED` | `ADEMPIERE__AD_PROCESS_DRILLRULE.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__AD_PROCESS_DRILLRULE.UPDATEDBY` |  |  |
+| `NAME` | `ADEMPIERE__AD_PROCESS_DRILLRULE.NAME` |  |  |
+| `DESCRIPTION` | `ADEMPIERE__AD_PROCESS_DRILLRULE.DESCRIPTION` |  |  |
+| `SHOWHELP` | `ADEMPIERE__AD_PROCESS_DRILLRULE.SHOWHELP` |  |  |
+| `AD_PROCESS_ID` | `ADEMPIERE__AD_PROCESS_DRILLRULE.AD_PROCESS_ID` |  |  |
+| `AD_TABLE_ID` | `ADEMPIERE__AD_PROCESS_DRILLRULE.AD_TABLE_ID` |  |  |
+| `AD_REPORTVIEW_ID` | `ADEMPIERE__AD_PROCESS_DRILLRULE.AD_REPORTVIEW_ID` |  |  |
+| `AD_PRINTFORMAT_ID` | `ADEMPIERE__AD_PROCESS_DRILLRULE.AD_PRINTFORMAT_ID` |  |  |
+| `AD_PROCESS_DRILLRULE_UU` | `ADEMPIERE__AD_PROCESS_DRILLRULE.AD_PROCESS_DRILLRULE_UU` |  |  |
+| `AD_PROCESS_PARA_ID` | `ADEMPIERE__AD_PROCESS_DRILLRULE.AD_PROCESS_PARA_ID` |  |  |
+| `ISVALID` | `ADEMPIERE__AD_PROCESS_DRILLRULE.ISVALID` |  |  |

@@ -1,0 +1,312 @@
+name: iceberg.silver_ADEMPIERE.AD_PRINTGRAPH
+layer: silver
+model: ADEMPIERE__AD_PRINTGRAPH
+page: target/silver/tables/adempiere__ad_printgraph.md
+doc_id: DM-TGT-PHY
+specification: TR-110
+description: ''
+primary_key:
+- AD_PRINTGRAPH_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH
+columns:
+- name: AD_PRINTGRAPH_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2664
+    expression: AD_PRINTGRAPH_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2665
+    expression: one row per AD_PRINTGRAPH_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.AD_PRINTGRAPH_ID
+  transformation:
+  - latest."ad_printgraph_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2660
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2661
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2678
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2666
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2667
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2680
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2681
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2679
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: GRAPHTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - B
+  - L
+  - P
+  rules:
+  - id: DQ-2676
+    expression: GRAPHTYPE IN ('B', 'L', 'P')
+    dimension: Validity
+  - id: DQ-2677
+    expression: GRAPHTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.GRAPHTYPE
+  transformation:
+  - latest."graphtype"
+- name: DESCRIPTION_PRINTFORMATITEM_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2674
+    expression: DESCRIPTION_PRINTFORMATITEM_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2675
+    expression: DESCRIPTION_PRINTFORMATITEM_ID IN (SELECT "AD_PRINTFORMATITEM_ID" FROM ADEMPIERE__AD_PRINTFORMATITEM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.DESCRIPTION_PRINTFORMATITEM_ID
+  transformation:
+  - latest."description_printformatitem_id"
+- name: DATA_PRINTFORMATITEM_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2672
+    expression: DATA_PRINTFORMATITEM_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2673
+    expression: DATA_PRINTFORMATITEM_ID IN (SELECT "AD_PRINTFORMATITEM_ID" FROM ADEMPIERE__AD_PRINTFORMATITEM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.DATA_PRINTFORMATITEM_ID
+  transformation:
+  - latest."data_printformatitem_id"
+- name: DATA1_PRINTFORMATITEM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2668
+    expression: DATA1_PRINTFORMATITEM_ID IN (SELECT "AD_PRINTFORMATITEM_ID" FROM ADEMPIERE__AD_PRINTFORMATITEM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.DATA1_PRINTFORMATITEM_ID
+  transformation:
+  - latest."data1_printformatitem_id"
+- name: DATA2_PRINTFORMATITEM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2669
+    expression: DATA2_PRINTFORMATITEM_ID IN (SELECT "AD_PRINTFORMATITEM_ID" FROM ADEMPIERE__AD_PRINTFORMATITEM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.DATA2_PRINTFORMATITEM_ID
+  transformation:
+  - latest."data2_printformatitem_id"
+- name: DATA3_PRINTFORMATITEM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2670
+    expression: DATA3_PRINTFORMATITEM_ID IN (SELECT "AD_PRINTFORMATITEM_ID" FROM ADEMPIERE__AD_PRINTFORMATITEM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.DATA3_PRINTFORMATITEM_ID
+  transformation:
+  - latest."data3_printformatitem_id"
+- name: DATA4_PRINTFORMATITEM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2671
+    expression: DATA4_PRINTFORMATITEM_ID IN (SELECT "AD_PRINTFORMATITEM_ID" FROM ADEMPIERE__AD_PRINTFORMATITEM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.DATA4_PRINTFORMATITEM_ID
+  transformation:
+  - latest."data4_printformatitem_id"
+- name: AD_PRINTFORMAT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2662
+    expression: AD_PRINTFORMAT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2663
+    expression: AD_PRINTFORMAT_ID IN (SELECT "AD_PRINTFORMAT_ID" FROM ADEMPIERE__AD_PRINTFORMAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.AD_PRINTFORMAT_ID
+  transformation:
+  - latest."ad_printformat_id"
+- name: AD_PRINTGRAPH_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTGRAPH.AD_PRINTGRAPH_UU
+  transformation:
+  - latest."ad_printgraph_uu"

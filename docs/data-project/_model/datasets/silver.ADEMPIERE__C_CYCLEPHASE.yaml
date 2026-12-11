@@ -1,0 +1,172 @@
+name: iceberg.silver_ADEMPIERE.C_CYCLEPHASE
+layer: silver
+model: ADEMPIERE__C_CYCLEPHASE
+page: target/silver/tables/adempiere__c_cyclephase.md
+doc_id: DM-TGT-PHY
+specification: TR-415
+description: ''
+primary_key:
+- C_CYCLESTEP_ID
+- C_PHASE_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-8107
+  expression: one row per (C_CYCLESTEP_ID, C_PHASE_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE
+columns:
+- name: C_CYCLESTEP_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8100
+    expression: C_CYCLESTEP_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8101
+    expression: C_CYCLESTEP_ID IN (SELECT "C_CYCLESTEP_ID" FROM ADEMPIERE__C_CYCLESTEP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.C_CYCLESTEP_ID
+  transformation:
+  - latest."c_cyclestep_id"
+- name: C_PHASE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8102
+    expression: C_PHASE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8103
+    expression: C_PHASE_ID IN (SELECT "C_PHASE_ID" FROM ADEMPIERE__C_PHASE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.C_PHASE_ID
+  transformation:
+  - latest."c_phase_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8096
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8097
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8104
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8098
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8099
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8105
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8106
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_CYCLEPHASE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_CYCLEPHASE.C_CYCLEPHASE_UU
+  transformation:
+  - latest."c_cyclephase_uu"

@@ -1,0 +1,170 @@
+---
+title: "ADEMPIERE.C_ACCTSCHEMA_GL"
+order: 451
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.a640bb
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.C_ACCTSCHEMA_GL
+
+<!-- ekos:manual id="source-adempiere.c_acctschema_gl" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `C_ACCTSCHEMA_ID` | `NUMBER(10,0)` | NOT NULL |  | PK | [ADEMPIERE.C_ACCTSCHEMA.C_ACCTSCHEMA_ID](../../source/tables/adempiere.c_acctschema.md) |  |  |  |
+| 2 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 4 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 5 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 9 | `USESUSPENSEBALANCING` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 10 | `SUSPENSEBALANCING_ACCT` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 11 | `USESUSPENSEERROR` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 12 | `SUSPENSEERROR_ACCT` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 13 | `USECURRENCYBALANCING` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 14 | `CURRENCYBALANCING_ACCT` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 15 | `RETAINEDEARNING_ACCT` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 16 | `INCOMESUMMARY_ACCT` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 17 | `INTERCOMPANYDUETO_ACCT` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 18 | `INTERCOMPANYDUEFROM_ACCT` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 19 | `PPVOFFSET_ACCT` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 20 | `COMMITMENTOFFSET_ACCT` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 21 | `COMMITMENTOFFSETSALES_ACCT` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_VALIDCOMBINATION.C_VALIDCOMBINATION_ID](../../source/tables/adempiere.c_validcombination.md) |  |  |  |
+| 22 | `C_ACCTSCHEMA_GL_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.C_ACCTSCHEMA](../../source/tables/adempiere.c_acctschema.md) | C_ACCTSCHEMA_ID → C_ACCTSCHEMA_ID | CACCTSCHEMA_CACCTSCHEMAGL |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | COMMITMENTOFFSETSALES_ACCT → C_VALIDCOMBINATION_ID | COMMITMENTOFFSETSALES_CACCTSCH |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | COMMITMENTOFFSET_ACCT → C_VALIDCOMBINATION_ID | COMMITMENTOFFSET_CACCTSCHEMAGL |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | CURRENCYBALANCING_ACCT → C_VALIDCOMBINATION_ID | VC_CURRENCYBALANCING_CSCHEMAGL |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | INCOMESUMMARY_ACCT → C_VALIDCOMBINATION_ID | VC_INCOMESUMMARY_CSCHEMAGL |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | INTERCOMPANYDUEFROM_ACCT → C_VALIDCOMBINATION_ID | VC_INTERCOMPANYDUEFROM_CSCHEMA |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | INTERCOMPANYDUETO_ACCT → C_VALIDCOMBINATION_ID | VC_INTERCOMPANYDUETO_CSCHEMAGL |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | PPVOFFSET_ACCT → C_VALIDCOMBINATION_ID | VC_PPVOFFSET_CSCHEMAGL |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | RETAINEDEARNING_ACCT → C_VALIDCOMBINATION_ID | VC_RETAINEDEARNING_CSCHEMAGL |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | SUSPENSEBALANCING_ACCT → C_VALIDCOMBINATION_ID | VC_SUSPENSEBALANCING_CSCHEMAGL |
+| → references | [ADEMPIERE.C_VALIDCOMBINATION](../../source/tables/adempiere.c_validcombination.md) | SUSPENSEERROR_ACCT → C_VALIDCOMBINATION_ID | VC_SUSPENSEERROR_CSCHEMAGL |
+
+```mermaid
+erDiagram
+  ADEMPIERE_C_ACCTSCHEMA_GL {
+    NUMBER C_ACCTSCHEMA_ID PK,FK
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    CHAR ISACTIVE
+    DATE CREATED
+    NUMBER CREATEDBY
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    CHAR USESUSPENSEBALANCING
+    NUMBER SUSPENSEBALANCING_ACCT FK
+    CHAR USESUSPENSEERROR
+    NUMBER SUSPENSEERROR_ACCT FK
+    CHAR USECURRENCYBALANCING
+    NUMBER CURRENCYBALANCING_ACCT FK
+    NUMBER RETAINEDEARNING_ACCT FK
+    NUMBER INCOMESUMMARY_ACCT FK
+    NUMBER INTERCOMPANYDUETO_ACCT FK
+    NUMBER INTERCOMPANYDUEFROM_ACCT FK
+    NUMBER PPVOFFSET_ACCT FK
+    NUMBER COMMITMENTOFFSET_ACCT FK
+    NUMBER COMMITMENTOFFSETSALES_ACCT FK
+    VARCHAR2 C_ACCTSCHEMA_GL_UU
+  }
+  ADEMPIERE_C_ACCTSCHEMA {
+    NUMBER C_ACCTSCHEMA_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_CURRENCY_ID FK
+    NUMBER C_PERIOD_ID FK
+    NUMBER M_COSTTYPE_ID FK
+    NUMBER AD_ORGONLY_ID FK
+  }
+  ADEMPIERE_C_VALIDCOMBINATION {
+    NUMBER C_VALIDCOMBINATION_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_ACCTSCHEMA_ID FK
+    NUMBER ACCOUNT_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER C_BPARTNER_ID FK
+    NUMBER AD_ORGTRX_ID FK
+    NUMBER C_LOCFROM_ID FK
+    NUMBER C_LOCTO_ID FK
+    NUMBER C_SALESREGION_ID FK
+    NUMBER C_PROJECT_ID FK
+    NUMBER C_CAMPAIGN_ID FK
+    NUMBER C_ACTIVITY_ID FK
+    NUMBER USER1_ID FK
+    NUMBER USER2_ID FK
+    NUMBER C_SUBACCT_ID FK
+  }
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--|| ADEMPIERE_C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--|| ADEMPIERE_C_VALIDCOMBINATION : "COMMITMENTOFFSETSALES_ACCT"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--|| ADEMPIERE_C_VALIDCOMBINATION : "COMMITMENTOFFSET_ACCT"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--o| ADEMPIERE_C_VALIDCOMBINATION : "CURRENCYBALANCING_ACCT"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--o| ADEMPIERE_C_VALIDCOMBINATION : "INCOMESUMMARY_ACCT"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--|| ADEMPIERE_C_VALIDCOMBINATION : "INTERCOMPANYDUEFROM_ACCT"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--|| ADEMPIERE_C_VALIDCOMBINATION : "INTERCOMPANYDUETO_ACCT"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--|| ADEMPIERE_C_VALIDCOMBINATION : "PPVOFFSET_ACCT"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--o| ADEMPIERE_C_VALIDCOMBINATION : "RETAINEDEARNING_ACCT"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--o| ADEMPIERE_C_VALIDCOMBINATION : "SUSPENSEBALANCING_ACCT"
+  ADEMPIERE_C_ACCTSCHEMA_GL }o--o| ADEMPIERE_C_VALIDCOMBINATION : "SUSPENSEERROR_ACCT"
+  ADEMPIERE_C_VALIDCOMBINATION }o--|| ADEMPIERE_C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.C_ACCTSCHEMA_GL` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users, deleted_by_cascade) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__C_ACCTSCHEMA_GL](../../target/silver/tables/adempiere__c_acctschema_gl.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `C_ACCTSCHEMA_ID` | `ADEMPIERE__C_ACCTSCHEMA_GL.C_ACCTSCHEMA_ID` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__C_ACCTSCHEMA_GL.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__C_ACCTSCHEMA_GL.AD_ORG_ID` |  |  |
+| `ISACTIVE` | `ADEMPIERE__C_ACCTSCHEMA_GL.ISACTIVE` |  |  |
+| `CREATED` | `ADEMPIERE__C_ACCTSCHEMA_GL.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__C_ACCTSCHEMA_GL.CREATEDBY` |  |  |
+| `UPDATED` | `ADEMPIERE__C_ACCTSCHEMA_GL.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__C_ACCTSCHEMA_GL.UPDATEDBY` |  |  |
+| `USESUSPENSEBALANCING` | `ADEMPIERE__C_ACCTSCHEMA_GL.USESUSPENSEBALANCING` |  |  |
+| `SUSPENSEBALANCING_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.SUSPENSEBALANCING_ACCT` |  |  |
+| `USESUSPENSEERROR` | `ADEMPIERE__C_ACCTSCHEMA_GL.USESUSPENSEERROR` |  |  |
+| `SUSPENSEERROR_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.SUSPENSEERROR_ACCT` |  |  |
+| `USECURRENCYBALANCING` | `ADEMPIERE__C_ACCTSCHEMA_GL.USECURRENCYBALANCING` |  |  |
+| `CURRENCYBALANCING_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.CURRENCYBALANCING_ACCT` |  |  |
+| `RETAINEDEARNING_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.RETAINEDEARNING_ACCT` |  |  |
+| `INCOMESUMMARY_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.INCOMESUMMARY_ACCT` |  |  |
+| `INTERCOMPANYDUETO_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.INTERCOMPANYDUETO_ACCT` |  |  |
+| `INTERCOMPANYDUEFROM_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.INTERCOMPANYDUEFROM_ACCT` |  |  |
+| `PPVOFFSET_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.PPVOFFSET_ACCT` |  |  |
+| `COMMITMENTOFFSET_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.COMMITMENTOFFSET_ACCT` |  |  |
+| `COMMITMENTOFFSETSALES_ACCT` | `ADEMPIERE__C_ACCTSCHEMA_GL.COMMITMENTOFFSETSALES_ACCT` |  |  |
+| `C_ACCTSCHEMA_GL_UU` | `ADEMPIERE__C_ACCTSCHEMA_GL.C_ACCTSCHEMA_GL_UU` |  |  |

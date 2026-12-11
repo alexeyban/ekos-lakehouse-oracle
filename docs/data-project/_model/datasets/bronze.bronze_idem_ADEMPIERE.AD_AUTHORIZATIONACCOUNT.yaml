@@ -1,0 +1,259 @@
+name: iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT
+layer: bronze
+page: source/tables/adempiere.ad_authorizationaccount.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- AD_AUTHORIZATIONACCOUNT_ID
+load_mode: full
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-010
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT
+columns:
+- name: AD_AUTHORIZATIONACCOUNT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONACCOUNT_ID
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_CLIENT_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_ORG_ID
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.CREATEDBY
+- name: HELP
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.HELP
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ISACTIVE
+- name: AD_AUTHORIZATIONACCOUNT_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONACCOUNT_UU
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.UPDATEDBY
+- name: EMAIL
+  type: varchar
+  source_type: VARCHAR2(200 CHAR)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.EMAIL
+- name: REFRESHTOKEN
+  type: varchar
+  source_type: VARCHAR2(4000 CHAR)
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.REFRESHTOKEN
+- name: EXPIREINSECONDS
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.EXPIREINSECONDS
+- name: AD_AUTHORIZATIONSCOPE
+  type: varchar
+  source_type: VARCHAR2(10 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONSCOPE
+- name: ACCESSTOKENTIMESTAMP
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ACCESSTOKENTIMESTAMP
+- name: ISAUTHORIZED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ISAUTHORIZED
+- name: AD_AUTHORIZATIONCREDENTIAL_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONCREDENTIAL_ID
+- name: ISACCESSREVOKED
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ISACCESSREVOKED
+- name: AD_USER_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_USER_ID
+- name: AD_AUTHORIZATIONSCOPES
+  type: varchar
+  source_type: VARCHAR2(255 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONSCOPES
+- name: ACCESSTOKEN
+  type: varchar
+  source_type: CLOB
+  nullable: true
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ACCESSTOKEN
+- name: PREFERRED_USERNAME
+  type: varchar
+  source_type: VARCHAR2(1000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_AUTHORIZATIONACCOUNT.PREFERRED_USERNAME

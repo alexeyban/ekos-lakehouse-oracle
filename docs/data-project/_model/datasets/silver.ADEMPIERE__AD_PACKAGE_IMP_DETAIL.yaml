@@ -1,0 +1,318 @@
+name: iceberg.silver_ADEMPIERE.AD_PACKAGE_IMP_DETAIL
+layer: silver
+model: ADEMPIERE__AD_PACKAGE_IMP_DETAIL
+page: target/silver/tables/adempiere__ad_package_imp_detail.md
+doc_id: DM-TGT-PHY
+specification: TR-092
+description: ''
+primary_key:
+- AD_PACKAGE_IMP_DETAIL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL
+columns:
+- name: AD_PACKAGE_IMP_DETAIL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2353
+    expression: AD_PACKAGE_IMP_DETAIL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2354
+    expression: one row per AD_PACKAGE_IMP_DETAIL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.AD_PACKAGE_IMP_DETAIL_ID
+  transformation:
+  - latest."ad_package_imp_detail_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2351
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2352
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2360
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2358
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2359
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2362
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2363
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.NAME
+  transformation:
+  - latest."name"
+- name: AD_PACKAGE_IMP_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2355
+    expression: AD_PACKAGE_IMP_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2356
+    expression: AD_PACKAGE_IMP_ID IN (SELECT "AD_PACKAGE_IMP_ID" FROM ADEMPIERE__AD_PACKAGE_IMP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.AD_PACKAGE_IMP_ID
+  transformation:
+  - latest."ad_package_imp_id"
+- name: RECORD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2361
+    expression: RECORD_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.RECORD_ID
+  transformation:
+  - latest."record_id"
+- name: AD_BACKUP_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.AD_BACKUP_ID
+  transformation:
+  - latest."ad_backup_id"
+- name: ACTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.ACTION
+  transformation:
+  - latest."action"
+- name: SUCCESS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.SUCCESS
+  transformation:
+  - latest."success"
+- name: TYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.TYPE
+  transformation:
+  - latest."type"
+- name: TABLENAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.TABLENAME
+  transformation:
+  - latest."tablename"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2357
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"
+- name: UNINSTALL
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.UNINSTALL
+  transformation:
+  - CASE latest."uninstall" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_PACKAGE_IMP_DETAIL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.AD_PACKAGE_IMP_DETAIL_UU
+  transformation:
+  - latest."ad_package_imp_detail_uu"
+- name: EXECCODE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.EXECCODE
+  transformation:
+  - latest."execcode"
+- name: RESULT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.RESULT
+  transformation:
+  - latest."result"
+- name: RECORD_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_DETAIL.RECORD_UU
+  transformation:
+  - latest."record_uu"

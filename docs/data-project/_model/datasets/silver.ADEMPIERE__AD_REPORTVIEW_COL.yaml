@@ -1,0 +1,213 @@
+name: iceberg.silver_ADEMPIERE.AD_REPORTVIEW_COL
+layer: silver
+model: ADEMPIERE__AD_REPORTVIEW_COL
+page: target/silver/tables/adempiere__ad_reportview_col.md
+doc_id: DM-TGT-PHY
+specification: TR-141
+description: ''
+primary_key:
+- AD_REPORTVIEW_COL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL
+columns:
+- name: AD_REPORTVIEW_COL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3192
+    expression: AD_REPORTVIEW_COL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3193
+    expression: one row per AD_REPORTVIEW_COL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.AD_REPORTVIEW_COL_ID
+  transformation:
+  - latest."ad_reportview_col_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3189
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3191
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3199
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3196
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3197
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3201
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3202
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_REPORTVIEW_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3194
+    expression: AD_REPORTVIEW_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3195
+    expression: AD_REPORTVIEW_ID IN (SELECT "AD_REPORTVIEW_ID" FROM ADEMPIERE__AD_REPORTVIEW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.AD_REPORTVIEW_ID
+  transformation:
+  - latest."ad_reportview_id"
+- name: AD_COLUMN_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3190
+    expression: AD_COLUMN_ID IN (SELECT "AD_COLUMN_ID" FROM ADEMPIERE__AD_COLUMN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.AD_COLUMN_ID
+  transformation:
+  - latest."ad_column_id"
+- name: FUNCTIONCOLUMN
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3198
+    expression: FUNCTIONCOLUMN IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.FUNCTIONCOLUMN
+  transformation:
+  - latest."functioncolumn"
+- name: ISGROUPFUNCTION
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3200
+    expression: ISGROUPFUNCTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.ISGROUPFUNCTION
+  transformation:
+  - CASE latest."isgroupfunction" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_REPORTVIEW_COL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL.AD_REPORTVIEW_COL_UU
+  transformation:
+  - latest."ad_reportview_col_uu"

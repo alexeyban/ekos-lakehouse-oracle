@@ -1,0 +1,384 @@
+name: iceberg.silver_ADEMPIERE.A_ASSET_SPREAD
+layer: silver
+model: ADEMPIERE__A_ASSET_SPREAD
+page: target/silver/tables/adempiere__a_asset_spread.md
+doc_id: DM-TGT-PHY
+specification: TR-279
+description: ''
+primary_key:
+- A_ASSET_SPREAD_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD
+columns:
+- name: A_ASSET_SPREAD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5644
+    expression: A_ASSET_SPREAD_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5645
+    expression: one row per A_ASSET_SPREAD_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_ASSET_SPREAD_ID
+  transformation:
+  - latest."a_asset_spread_id"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5642
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: A_ASSET_SPREAD_TYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_ASSET_SPREAD_TYPE
+  transformation:
+  - latest."a_asset_spread_type"
+- name: A_PERIOD_10
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5646
+    expression: A_PERIOD_10 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_10
+  transformation:
+  - latest."a_period_10"
+- name: A_PERIOD_12
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5648
+    expression: A_PERIOD_12 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_12
+  transformation:
+  - latest."a_period_12"
+- name: A_PERIOD_14
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5650
+    expression: A_PERIOD_14 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_14
+  transformation:
+  - latest."a_period_14"
+- name: A_PERIOD_3
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5653
+    expression: A_PERIOD_3 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_3
+  transformation:
+  - latest."a_period_3"
+- name: A_PERIOD_5
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5655
+    expression: A_PERIOD_5 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_5
+  transformation:
+  - latest."a_period_5"
+- name: A_PERIOD_7
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5657
+    expression: A_PERIOD_7 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_7
+  transformation:
+  - latest."a_period_7"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5664
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5663
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.UPDATED
+  transformation:
+  - latest."updated"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5662
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5661
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5660
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.CREATED
+  transformation:
+  - latest."created"
+- name: A_PERIOD_9
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5659
+    expression: A_PERIOD_9 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_9
+  transformation:
+  - latest."a_period_9"
+- name: A_PERIOD_8
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5658
+    expression: A_PERIOD_8 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_8
+  transformation:
+  - latest."a_period_8"
+- name: A_PERIOD_6
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5656
+    expression: A_PERIOD_6 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_6
+  transformation:
+  - latest."a_period_6"
+- name: A_PERIOD_4
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5654
+    expression: A_PERIOD_4 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_4
+  transformation:
+  - latest."a_period_4"
+- name: A_PERIOD_2
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5652
+    expression: A_PERIOD_2 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_2
+  transformation:
+  - latest."a_period_2"
+- name: A_PERIOD_13
+  type: decimal(38,0)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5649
+    expression: A_PERIOD_13 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_13
+  transformation:
+  - latest."a_period_13"
+- name: A_PERIOD_11
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5647
+    expression: A_PERIOD_11 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_11
+  transformation:
+  - latest."a_period_11"
+- name: A_PERIOD_1
+  type: decimal(38,5)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5651
+    expression: A_PERIOD_1 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_PERIOD_1
+  transformation:
+  - latest."a_period_1"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5643
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: A_ASSET_SPREAD_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_SPREAD.A_ASSET_SPREAD_UU
+  transformation:
+  - latest."a_asset_spread_uu"

@@ -1,0 +1,38 @@
+name: iceberg.bronze_idem_ADEMPIERE.JAVA$CLASS$MD5$TABLE
+layer: bronze
+page: source/tables/adempiere.java-class-md5-table.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key: []
+load_mode: full
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-589
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.JAVA$CLASS$MD5$TABLE
+columns:
+- name: NAME
+  type: varchar
+  source_type: VARCHAR2(200 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.JAVA$CLASS$MD5$TABLE.NAME
+- name: MD5
+  type: varbinary
+  source_type: RAW(16)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.JAVA$CLASS$MD5$TABLE.MD5

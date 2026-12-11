@@ -1,0 +1,188 @@
+---
+title: "ADEMPIERE.M_PROMOTIONPRECONDITION"
+order: 795
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.6b1da4
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.M_PROMOTIONPRECONDITION
+
+<!-- ekos:manual id="source-adempiere.m_promotionprecondition" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL | yes |  |  |  |  |  |
+| 2 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL | yes |  |  |  |  |  |
+| 3 | `C_BP_GROUP_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_BP_GROUP.C_BP_GROUP_ID](../../source/tables/adempiere.c_bp_group.md) |  |  |  |
+| 4 | `C_BPARTNER_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_BPARTNER.C_BPARTNER_ID](../../source/tables/adempiere.c_bpartner.md) |  |  |  |
+| 5 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `ENDDATE` | `DATE` | null |  |  |  |  |  |  |
+| 8 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 9 | `M_PRICELIST_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.M_PRICELIST.M_PRICELIST_ID](../../source/tables/adempiere.m_pricelist.md) |  |  |  |
+| 10 | `M_PROMOTIONPRECONDITION_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 11 | `M_PROMOTION_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.M_PROMOTION.M_PROMOTION_ID](../../source/tables/adempiere.m_promotion.md) |  |  |  |
+| 12 | `M_WAREHOUSE_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.M_WAREHOUSE.M_WAREHOUSE_ID](../../source/tables/adempiere.m_warehouse.md) |  |  |  |
+| 13 | `PROMOTIONCODE` | `VARCHAR2(30 CHAR)` | null |  |  |  |  |  |  |
+| 14 | `PROMOTIONCOUNTER` | `NUMBER(10,0)` | null | yes |  |  |  |  |  |
+| 15 | `PROMOTIONUSAGELIMIT` | `NUMBER(10,0)` | null | yes |  |  |  |  |  |
+| 16 | `SEQNO` | `NUMBER(10,0)` | NOT NULL | yes |  |  |  |  |  |
+| 17 | `STARTDATE` | `DATE` | NOT NULL |  |  |  |  |  |  |
+| 18 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 19 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 20 | `C_ACTIVITY_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.C_ACTIVITY.C_ACTIVITY_ID](../../source/tables/adempiere.c_activity.md) |  |  |  |
+| 21 | `M_PROMOTIONPRECONDITION_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.C_ACTIVITY](../../source/tables/adempiere.c_activity.md) | C_ACTIVITY_ID → C_ACTIVITY_ID | CACTIVITY_MPROMOTIONPRECONDITI |
+| → references | [ADEMPIERE.C_BPARTNER](../../source/tables/adempiere.c_bpartner.md) | C_BPARTNER_ID → C_BPARTNER_ID | CBPARTNER_MPROMOTIONPRECONDITI |
+| → references | [ADEMPIERE.C_BP_GROUP](../../source/tables/adempiere.c_bp_group.md) | C_BP_GROUP_ID → C_BP_GROUP_ID | CBPGROUP_MPROMOTIONPRECONDITIO |
+| → references | [ADEMPIERE.M_PRICELIST](../../source/tables/adempiere.m_pricelist.md) | M_PRICELIST_ID → M_PRICELIST_ID | MPRICELIST_MPROMOTIONPRECONDIT |
+| → references | [ADEMPIERE.M_PROMOTION](../../source/tables/adempiere.m_promotion.md) | M_PROMOTION_ID → M_PROMOTION_ID | MPROMOTION_MPROMOTIONPRECONDIT |
+| → references | [ADEMPIERE.M_WAREHOUSE](../../source/tables/adempiere.m_warehouse.md) | M_WAREHOUSE_ID → M_WAREHOUSE_ID | MWAREHOUSE_MPROMOTIONPRECONDIT |
+
+```mermaid
+erDiagram
+  ADEMPIERE_M_PROMOTIONPRECONDITION {
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    NUMBER C_BP_GROUP_ID FK
+    NUMBER C_BPARTNER_ID FK
+    DATE CREATED
+    NUMBER CREATEDBY
+    DATE ENDDATE
+    CHAR ISACTIVE
+    NUMBER M_PRICELIST_ID FK
+    NUMBER M_PROMOTIONPRECONDITION_ID PK
+    NUMBER M_PROMOTION_ID FK
+    NUMBER M_WAREHOUSE_ID FK
+    VARCHAR2 PROMOTIONCODE
+    NUMBER PROMOTIONCOUNTER
+    NUMBER PROMOTIONUSAGELIMIT
+    NUMBER SEQNO
+    DATE STARTDATE
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    NUMBER C_ACTIVITY_ID FK
+    VARCHAR2 M_PROMOTIONPRECONDITION_UU
+  }
+  ADEMPIERE_C_ACTIVITY {
+    NUMBER C_ACTIVITY_ID PK
+  }
+  ADEMPIERE_C_BPARTNER {
+    NUMBER C_BPARTNER_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_BP_GROUP_ID FK
+    VARCHAR2 AD_LANGUAGE FK
+    NUMBER C_INVOICESCHEDULE_ID FK
+    NUMBER C_PAYMENTTERM_ID FK
+    NUMBER M_PRICELIST_ID FK
+    NUMBER M_DISCOUNTSCHEMA_ID FK
+    NUMBER C_DUNNING_ID FK
+    NUMBER PO_PRICELIST_ID FK
+    NUMBER PO_DISCOUNTSCHEMA_ID FK
+    NUMBER PO_PAYMENTTERM_ID FK
+    NUMBER C_GREETING_ID FK
+    NUMBER SALESREP_ID FK
+    NUMBER BPARTNER_PARENT_ID FK
+    NUMBER INVOICE_PRINTFORMAT_ID FK
+    NUMBER AD_ORGBP_ID FK
+    NUMBER C_TAXGROUP_ID FK
+    NUMBER LOGO_ID FK
+    NUMBER DEFAULT1099BOX_ID FK
+  }
+  ADEMPIERE_C_BP_GROUP {
+    NUMBER C_BP_GROUP_ID PK
+    NUMBER AD_PRINTCOLOR_ID FK
+    NUMBER M_PRICELIST_ID FK
+    NUMBER PO_PRICELIST_ID FK
+    NUMBER M_DISCOUNTSCHEMA_ID FK
+    NUMBER PO_DISCOUNTSCHEMA_ID FK
+    NUMBER C_DUNNING_ID FK
+  }
+  ADEMPIERE_M_PRICELIST {
+    NUMBER M_PRICELIST_ID PK
+    NUMBER BASEPRICELIST_ID FK
+    NUMBER C_CURRENCY_ID FK
+  }
+  ADEMPIERE_M_PROMOTION {
+    NUMBER M_PROMOTION_ID PK
+    NUMBER C_CAMPAIGN_ID FK
+  }
+  ADEMPIERE_M_WAREHOUSE {
+    NUMBER M_WAREHOUSE_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_LOCATION_ID FK
+    NUMBER M_WAREHOUSESOURCE_ID FK
+    NUMBER M_RESERVELOCATOR_ID FK
+  }
+  ADEMPIERE_M_PROMOTIONPRECONDITION }o--o| ADEMPIERE_C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE_M_PROMOTIONPRECONDITION }o--o| ADEMPIERE_C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE_M_PROMOTIONPRECONDITION }o--o| ADEMPIERE_C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE_M_PROMOTIONPRECONDITION }o--o| ADEMPIERE_M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE_M_PROMOTIONPRECONDITION }o--|| ADEMPIERE_M_PROMOTION : "M_PROMOTION_ID"
+  ADEMPIERE_M_PROMOTIONPRECONDITION }o--o| ADEMPIERE_M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE_C_BPARTNER }o--o| ADEMPIERE_C_BPARTNER : "BPARTNER_PARENT_ID"
+  ADEMPIERE_C_BPARTNER }o--|| ADEMPIERE_C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE_C_BPARTNER }o--o| ADEMPIERE_M_PRICELIST : "PO_PRICELIST_ID"
+  ADEMPIERE_C_BPARTNER }o--o| ADEMPIERE_M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE_C_BP_GROUP }o--o| ADEMPIERE_M_PRICELIST : "PO_PRICELIST_ID"
+  ADEMPIERE_C_BP_GROUP }o--o| ADEMPIERE_M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE_M_PRICELIST }o--o| ADEMPIERE_M_PRICELIST : "BASEPRICELIST_ID"
+  ADEMPIERE_M_WAREHOUSE }o--o| ADEMPIERE_M_WAREHOUSE : "M_WAREHOUSESOURCE_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.M_PROMOTIONPRECONDITION` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__M_PROMOTIONPRECONDITION](../../target/silver/tables/adempiere__m_promotionprecondition.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `AD_CLIENT_ID` | `ADEMPIERE__M_PROMOTIONPRECONDITION.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__M_PROMOTIONPRECONDITION.AD_ORG_ID` |  |  |
+| `C_BP_GROUP_ID` | `ADEMPIERE__M_PROMOTIONPRECONDITION.C_BP_GROUP_ID` |  |  |
+| `C_BPARTNER_ID` | `ADEMPIERE__M_PROMOTIONPRECONDITION.C_BPARTNER_ID` |  |  |
+| `CREATED` | `ADEMPIERE__M_PROMOTIONPRECONDITION.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__M_PROMOTIONPRECONDITION.CREATEDBY` |  |  |
+| `ENDDATE` | `ADEMPIERE__M_PROMOTIONPRECONDITION.ENDDATE` |  |  |
+| `ISACTIVE` | `ADEMPIERE__M_PROMOTIONPRECONDITION.ISACTIVE` |  |  |
+| `M_PRICELIST_ID` | `ADEMPIERE__M_PROMOTIONPRECONDITION.M_PRICELIST_ID` |  |  |
+| `M_PROMOTIONPRECONDITION_ID` | `ADEMPIERE__M_PROMOTIONPRECONDITION.M_PROMOTIONPRECONDITION_ID` |  |  |
+| `M_PROMOTION_ID` | `ADEMPIERE__M_PROMOTIONPRECONDITION.M_PROMOTION_ID` |  |  |
+| `M_WAREHOUSE_ID` | `ADEMPIERE__M_PROMOTIONPRECONDITION.M_WAREHOUSE_ID` |  |  |
+| `PROMOTIONCODE` | `ADEMPIERE__M_PROMOTIONPRECONDITION.PROMOTIONCODE` |  |  |
+| `PROMOTIONCOUNTER` | `ADEMPIERE__M_PROMOTIONPRECONDITION.PROMOTIONCOUNTER` |  |  |
+| `PROMOTIONUSAGELIMIT` | `ADEMPIERE__M_PROMOTIONPRECONDITION.PROMOTIONUSAGELIMIT` |  |  |
+| `SEQNO` | `ADEMPIERE__M_PROMOTIONPRECONDITION.SEQNO` |  |  |
+| `STARTDATE` | `ADEMPIERE__M_PROMOTIONPRECONDITION.STARTDATE` |  |  |
+| `UPDATED` | `ADEMPIERE__M_PROMOTIONPRECONDITION.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__M_PROMOTIONPRECONDITION.UPDATEDBY` |  |  |
+| `C_ACTIVITY_ID` | `ADEMPIERE__M_PROMOTIONPRECONDITION.C_ACTIVITY_ID` |  |  |
+| `M_PROMOTIONPRECONDITION_UU` | `ADEMPIERE__M_PROMOTIONPRECONDITION.M_PROMOTIONPRECONDITION_UU` |  |  |

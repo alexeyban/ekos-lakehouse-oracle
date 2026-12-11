@@ -1,0 +1,235 @@
+name: iceberg.silver_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER
+layer: silver
+model: ADEMPIERE__A_DEPRECIATION_TABLE_HEADER
+page: target/silver/tables/adempiere__a_depreciation_table_header.md
+doc_id: DM-TGT-PHY
+specification: TR-291
+description: ''
+primary_key:
+- A_DEPRECIATION_TABLE_HEADER_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER
+columns:
+- name: A_DEPRECIATION_TABLE_HEADER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5875
+    expression: A_DEPRECIATION_TABLE_HEADER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5876
+    expression: one row per A_DEPRECIATION_TABLE_HEADER_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.A_DEPRECIATION_TABLE_HEADER_ID
+  transformation:
+  - latest."a_depreciation_table_header_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5872
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5873
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: A_TERM
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - PR
+  - YR
+  rules:
+  - id: DQ-5879
+    expression: A_TERM IN ('PR', 'YR')
+    dimension: Validity
+  - id: DQ-5880
+    expression: A_TERM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.A_TERM
+  transformation:
+  - latest."a_term"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5882
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5884
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5886
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5887
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5885
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: DESCRIPTION
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5883
+    expression: DESCRIPTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5881
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.CREATED
+  transformation:
+  - latest."created"
+- name: A_TABLE_RATE_TYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - AM
+  - RT
+  rules:
+  - id: DQ-5877
+    expression: A_TABLE_RATE_TYPE IN ('AM', 'RT')
+    dimension: Validity
+  - id: DQ-5878
+    expression: A_TABLE_RATE_TYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.A_TABLE_RATE_TYPE
+  transformation:
+  - latest."a_table_rate_type"
+- name: A_DEPRECIATION_TABLE_CODE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5874
+    expression: A_DEPRECIATION_TABLE_CODE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.A_DEPRECIATION_TABLE_CODE
+  transformation:
+  - latest."a_depreciation_table_code"
+- name: A_DEPRECIATION_TABLE_HEADER_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_TABLE_HEADER.A_DEPRECIATION_TABLE_HEADER_UU
+  transformation:
+  - latest."a_depreciation_table_header_uu"

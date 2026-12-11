@@ -1,0 +1,913 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "0da196d7-ef08-58fc-87de-acd391151f72"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__C_COUNTRY",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.C_COUNTRY",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "C_COUNTRY_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "NAME",
+       "type": "varchar"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "COUNTRYCODE",
+       "type": "varchar"
+      },
+      {
+       "name": "HASREGION",
+       "type": "boolean"
+      },
+      {
+       "name": "REGIONNAME",
+       "type": "varchar"
+      },
+      {
+       "name": "EXPRESSIONPHONE",
+       "type": "varchar"
+      },
+      {
+       "name": "DISPLAYSEQUENCE",
+       "type": "varchar"
+      },
+      {
+       "name": "EXPRESSIONPOSTAL",
+       "type": "varchar"
+      },
+      {
+       "name": "HASPOSTAL_ADD",
+       "type": "boolean"
+      },
+      {
+       "name": "EXPRESSIONPOSTAL_ADD",
+       "type": "varchar"
+      },
+      {
+       "name": "AD_LANGUAGE",
+       "type": "varchar"
+      },
+      {
+       "name": "C_CURRENCY_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "DISPLAYSEQUENCELOCAL",
+       "type": "varchar"
+      },
+      {
+       "name": "ISADDRESSLINESREVERSE",
+       "type": "boolean"
+      },
+      {
+       "name": "ISADDRESSLINESLOCALREVERSE",
+       "type": "boolean"
+      },
+      {
+       "name": "EXPRESSIONBANKROUTINGNO",
+       "type": "varchar"
+      },
+      {
+       "name": "EXPRESSIONBANKACCOUNTNO",
+       "type": "varchar"
+      },
+      {
+       "name": "MEDIASIZE",
+       "type": "varchar"
+      },
+      {
+       "name": "ISPOSTCODELOOKUP",
+       "type": "boolean"
+      },
+      {
+       "name": "LOOKUPCLASSNAME",
+       "type": "varchar"
+      },
+      {
+       "name": "LOOKUPCLIENTID",
+       "type": "varchar"
+      },
+      {
+       "name": "LOOKUPPASSWORD",
+       "type": "varchar"
+      },
+      {
+       "name": "LOOKUPURL",
+       "type": "varchar"
+      },
+      {
+       "name": "ALLOWCITIESOUTOFLIST",
+       "type": "boolean"
+      },
+      {
+       "name": "CAPTURESEQUENCE",
+       "type": "varchar"
+      },
+      {
+       "name": "C_COUNTRY_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "PLACEHOLDERADDRESS1",
+       "type": "varchar"
+      },
+      {
+       "name": "PLACEHOLDERADDRESS2",
+       "type": "varchar"
+      },
+      {
+       "name": "PLACEHOLDERADDRESS3",
+       "type": "varchar"
+      },
+      {
+       "name": "PLACEHOLDERADDRESS4",
+       "type": "varchar"
+      },
+      {
+       "name": "PLACEHOLDERADDRESS5",
+       "type": "varchar"
+      },
+      {
+       "name": "PLACEHOLDERCITY",
+       "type": "varchar"
+      },
+      {
+       "name": "PLACEHOLDERCOMMENTS",
+       "type": "varchar"
+      },
+      {
+       "name": "PLACEHOLDERPOSTAL",
+       "type": "varchar"
+      },
+      {
+       "name": "PLACEHOLDERPOSTAL_ADD",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_LANGUAGE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "AD_LANGUAGE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_language\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "ALLOWCITIESOUTOFLIST": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "ALLOWCITIESOUTOFLIST",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"allowcitiesoutoflist\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "CAPTURESEQUENCE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "CAPTURESEQUENCE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"capturesequence\""
+          }
+         ]
+        }
+       ]
+      },
+      "COUNTRYCODE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "COUNTRYCODE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"countrycode\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_COUNTRY_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "C_COUNTRY_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"c_country_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_COUNTRY_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "C_COUNTRY_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"c_country_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_CURRENCY_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "C_CURRENCY_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"c_currency_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"description\""
+          }
+         ]
+        }
+       ]
+      },
+      "DISPLAYSEQUENCE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "DISPLAYSEQUENCE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"displaysequence\""
+          }
+         ]
+        }
+       ]
+      },
+      "DISPLAYSEQUENCELOCAL": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "DISPLAYSEQUENCELOCAL",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"displaysequencelocal\""
+          }
+         ]
+        }
+       ]
+      },
+      "EXPRESSIONBANKACCOUNTNO": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "EXPRESSIONBANKACCOUNTNO",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"expressionbankaccountno\""
+          }
+         ]
+        }
+       ]
+      },
+      "EXPRESSIONBANKROUTINGNO": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "EXPRESSIONBANKROUTINGNO",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"expressionbankroutingno\""
+          }
+         ]
+        }
+       ]
+      },
+      "EXPRESSIONPHONE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "EXPRESSIONPHONE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"expressionphone\""
+          }
+         ]
+        }
+       ]
+      },
+      "EXPRESSIONPOSTAL": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "EXPRESSIONPOSTAL",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"expressionpostal\""
+          }
+         ]
+        }
+       ]
+      },
+      "EXPRESSIONPOSTAL_ADD": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "EXPRESSIONPOSTAL_ADD",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"expressionpostal_add\""
+          }
+         ]
+        }
+       ]
+      },
+      "HASPOSTAL_ADD": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "HASPOSTAL_ADD",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"haspostal_add\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "HASREGION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "HASREGION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"hasregion\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISADDRESSLINESLOCALREVERSE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "ISADDRESSLINESLOCALREVERSE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"isaddresslineslocalreverse\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISADDRESSLINESREVERSE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "ISADDRESSLINESREVERSE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"isaddresslinesreverse\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISPOSTCODELOOKUP": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "ISPOSTCODELOOKUP",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE latest.\"ispostcodelookup\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "LOOKUPCLASSNAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "LOOKUPCLASSNAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"lookupclassname\""
+          }
+         ]
+        }
+       ]
+      },
+      "LOOKUPCLIENTID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "LOOKUPCLIENTID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"lookupclientid\""
+          }
+         ]
+        }
+       ]
+      },
+      "LOOKUPPASSWORD": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "LOOKUPPASSWORD",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"lookuppassword\""
+          }
+         ]
+        }
+       ]
+      },
+      "LOOKUPURL": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "LOOKUPURL",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"lookupurl\""
+          }
+         ]
+        }
+       ]
+      },
+      "MEDIASIZE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "MEDIASIZE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"mediasize\""
+          }
+         ]
+        }
+       ]
+      },
+      "NAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "NAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"name\""
+          }
+         ]
+        }
+       ]
+      },
+      "PLACEHOLDERADDRESS1": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "PLACEHOLDERADDRESS1",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"placeholderaddress1\""
+          }
+         ]
+        }
+       ]
+      },
+      "PLACEHOLDERADDRESS2": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "PLACEHOLDERADDRESS2",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"placeholderaddress2\""
+          }
+         ]
+        }
+       ]
+      },
+      "PLACEHOLDERADDRESS3": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "PLACEHOLDERADDRESS3",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"placeholderaddress3\""
+          }
+         ]
+        }
+       ]
+      },
+      "PLACEHOLDERADDRESS4": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "PLACEHOLDERADDRESS4",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"placeholderaddress4\""
+          }
+         ]
+        }
+       ]
+      },
+      "PLACEHOLDERADDRESS5": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "PLACEHOLDERADDRESS5",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"placeholderaddress5\""
+          }
+         ]
+        }
+       ]
+      },
+      "PLACEHOLDERCITY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "PLACEHOLDERCITY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"placeholdercity\""
+          }
+         ]
+        }
+       ]
+      },
+      "PLACEHOLDERCOMMENTS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "PLACEHOLDERCOMMENTS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"placeholdercomments\""
+          }
+         ]
+        }
+       ]
+      },
+      "PLACEHOLDERPOSTAL": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "PLACEHOLDERPOSTAL",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"placeholderpostal\""
+          }
+         ]
+        }
+       ]
+      },
+      "PLACEHOLDERPOSTAL_ADD": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "PLACEHOLDERPOSTAL_ADD",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"placeholderpostal_add\""
+          }
+         ]
+        }
+       ]
+      },
+      "REGIONNAME": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "REGIONNAME",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"regionname\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.C_COUNTRY",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "latest.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

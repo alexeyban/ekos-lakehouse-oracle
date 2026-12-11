@@ -1,0 +1,108 @@
+---
+title: "ADEMPIERE__AD_WF_RESPONSIBLE"
+order: 429
+ekos_generated: true
+doc_id: DM-TGT-PHY
+purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
+owner: "Data Engineer"
+status: generated
+version: 1.f7641c
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE__AD_WF_RESPONSIBLE
+
+|  |  |
+|---|---|
+| Source | [ADEMPIERE.AD_WF_RESPONSIBLE](../../../source/tables/adempiere.ad_wf_responsible.md) |
+| Bronze | `bronze_idem_ADEMPIERE.AD_WF_RESPONSIBLE` |
+| Relation | `silver_ADEMPIERE.AD_WF_RESPONSIBLE` |
+| File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_WF_RESPONSIBLE.sql` |
+| Materialized | table |
+| Key | AD_WF_RESPONSIBLE_ID |
+
+## Columns
+
+| Column | Type | Description | Tests | From source | Transform |
+|---|---|---|---|---|---|
+| `AD_WF_RESPONSIBLE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_WF_RESPONSIBLE.AD_WF_RESPONSIBLE_ID](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."ad_wf_responsible_id"` |
+| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_RESPONSIBLE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_WF_RESPONSIBLE.AD_ORG_ID](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_WF_RESPONSIBLE.ISACTIVE](../../../source/tables/adempiere.ad_wf_responsible.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_WF_RESPONSIBLE.CREATED](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_RESPONSIBLE.CREATEDBY](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_WF_RESPONSIBLE.UPDATED](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_RESPONSIBLE.UPDATEDBY](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."updatedby"` |
+| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_WF_RESPONSIBLE.NAME](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_WF_RESPONSIBLE.DESCRIPTION](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."description"` |
+| `RESPONSIBLETYPE` | `varchar` |  | not_null, accepted_values ['H', 'M', 'O', 'R', 'S'] | [ADEMPIERE.AD_WF_RESPONSIBLE.RESPONSIBLETYPE](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."responsibletype"` |
+| `AD_USER_ID` | `bigint` |  | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_WF_RESPONSIBLE.AD_USER_ID](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."ad_user_id"` |
+| `AD_ROLE_ID` | `bigint` |  | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_WF_RESPONSIBLE.AD_ROLE_ID](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."ad_role_id"` |
+| `ENTITYTYPE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_WF_RESPONSIBLE.ENTITYTYPE](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."entitytype"` |
+| `AD_WF_RESPONSIBLE_UU` | `varchar` |  |  | [ADEMPIERE.AD_WF_RESPONSIBLE.AD_WF_RESPONSIBLE_UU](../../../source/tables/adempiere.ad_wf_responsible.md) | `latest."ad_wf_responsible_uu"` |
+
+## Tests
+
+| Column | Test | Rule | Evidence | Last result |
+|---|---|---|---|---|
+| `AD_WF_RESPONSIBLE_ID` | unique | primary-key | the source's primary key | — |
+| `AD_WF_RESPONSIBLE_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADWFRESPONSIBLE | — |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| `RESPONSIBLETYPE` | not_null | not-null | the source column is NOT NULL | — |
+| `RESPONSIBLETYPE` | accepted_values ['H', 'M', 'O', 'R', 'S'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADWFRESPONSIBLE | — |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADWFRESPONSIBLE | — |
+| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL | — |
+| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADWFRESPONSIBLE | — |
+
+## SQL
+
+```sql
+-- Generated by ekos-lakehouse (RFC 0193). Do not edit: regenerate.
+{{ config(materialized='table', schema='silver_ADEMPIERE', alias='AD_WF_RESPONSIBLE') }}
+
+with bronze as (
+    select * from {{ source('bronze_idem_ADEMPIERE', 'AD_WF_RESPONSIBLE') }}
+),
+
+latest as (
+    select
+        *,
+        row_number() over (
+            partition by "AD_WF_RESPONSIBLE_ID"
+            order by "_ekos_loaded_at" desc
+        ) as "_ekos_rn"
+    from bronze
+)
+
+select
+    "AD_WF_RESPONSIBLE_ID",
+    "AD_CLIENT_ID",
+    "AD_ORG_ID",
+    case "ISACTIVE" when 'Y' then true when 'N' then false end as "ISACTIVE",
+    "CREATED",
+    "CREATEDBY",
+    "UPDATED",
+    "UPDATEDBY",
+    "NAME",
+    "DESCRIPTION",
+    "RESPONSIBLETYPE",
+    "AD_USER_ID",
+    "AD_ROLE_ID",
+    "ENTITYTYPE",
+    "AD_WF_RESPONSIBLE_UU",
+    "_ekos_loaded_at" as "_ekos_bronze_loaded_at"
+from latest
+where "_ekos_rn" = 1 and "_ekos_op" != 'delete'
+```

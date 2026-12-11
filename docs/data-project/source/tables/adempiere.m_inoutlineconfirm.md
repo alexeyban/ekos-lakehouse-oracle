@@ -1,0 +1,189 @@
+---
+title: "ADEMPIERE.M_INOUTLINECONFIRM"
+order: 746
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.224d09
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.M_INOUTLINECONFIRM
+
+<!-- ekos:manual id="source-adempiere.m_inoutlineconfirm" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `M_INOUTLINECONFIRM_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 2 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 4 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 5 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 9 | `M_INOUTCONFIRM_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.M_INOUTCONFIRM.M_INOUTCONFIRM_ID](../../source/tables/adempiere.m_inoutconfirm.md) |  |  |  |
+| 10 | `M_INOUTLINE_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.M_INOUTLINE.M_INOUTLINE_ID](../../source/tables/adempiere.m_inoutline.md) |  |  |  |
+| 11 | `TARGETQTY` | `NUMBER` | NOT NULL | yes |  |  |  |  |  |
+| 12 | `CONFIRMEDQTY` | `NUMBER` | NOT NULL | yes |  |  |  |  |  |
+| 13 | `DESCRIPTION` | `VARCHAR2(255 CHAR)` | null |  |  |  |  |  |  |
+| 14 | `PROCESSED` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 15 | `DIFFERENCEQTY` | `NUMBER` | null |  |  |  |  |  |  |
+| 16 | `SCRAPPEDQTY` | `NUMBER` | null |  |  |  |  |  |  |
+| 17 | `M_INVENTORYLINE_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.M_INVENTORYLINE.M_INVENTORYLINE_ID](../../source/tables/adempiere.m_inventoryline.md) |  |  |  |
+| 18 | `C_INVOICELINE_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.C_INVOICELINE.C_INVOICELINE_ID](../../source/tables/adempiere.c_invoiceline.md) |  |  |  |
+| 19 | `CONFIRMATIONNO` | `VARCHAR2(20 CHAR)` | null |  |  |  |  |  |  |
+| 20 | `M_INOUTLINECONFIRM_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.C_INVOICELINE](../../source/tables/adempiere.c_invoiceline.md) | C_INVOICELINE_ID → C_INVOICELINE_ID | CINVOICELINE_MINOUTLINECONFIRM |
+| → references | [ADEMPIERE.M_INOUTCONFIRM](../../source/tables/adempiere.m_inoutconfirm.md) | M_INOUTCONFIRM_ID → M_INOUTCONFIRM_ID | MINOUTCONFIRM_MINOUTLINECONF |
+| → references | [ADEMPIERE.M_INOUTLINE](../../source/tables/adempiere.m_inoutline.md) | M_INOUTLINE_ID → M_INOUTLINE_ID | MINOUTLINE_MINOUTCONFIRM |
+| → references | [ADEMPIERE.M_INVENTORYLINE](../../source/tables/adempiere.m_inventoryline.md) | M_INVENTORYLINE_ID → M_INVENTORYLINE_ID | MINVENTORYLINE_MINOUTLINECONFI |
+
+```mermaid
+erDiagram
+  ADEMPIERE_M_INOUTLINECONFIRM {
+    NUMBER M_INOUTLINECONFIRM_ID PK
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    CHAR ISACTIVE
+    DATE CREATED
+    NUMBER CREATEDBY
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    NUMBER M_INOUTCONFIRM_ID FK
+    NUMBER M_INOUTLINE_ID FK
+    NUMBER TARGETQTY
+    NUMBER CONFIRMEDQTY
+    VARCHAR2 DESCRIPTION
+    CHAR PROCESSED
+    NUMBER DIFFERENCEQTY
+    NUMBER SCRAPPEDQTY
+    NUMBER M_INVENTORYLINE_ID FK
+    NUMBER C_INVOICELINE_ID FK
+    VARCHAR2 CONFIRMATIONNO
+    VARCHAR2 M_INOUTLINECONFIRM_UU
+  }
+  ADEMPIERE_C_INVOICELINE {
+    NUMBER C_INVOICELINE_ID PK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_INVOICE_ID FK
+    NUMBER C_ORDERLINE_ID FK
+    NUMBER M_INOUTLINE_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER C_CHARGE_ID FK
+    NUMBER C_UOM_ID FK
+    NUMBER C_TAX_ID FK
+    NUMBER S_RESOURCEASSIGNMENT_ID FK
+    NUMBER A_ASSET_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER REF_INVOICELINE_ID FK
+    NUMBER C_PROJECT_ID FK
+    NUMBER C_PROJECTPHASE_ID FK
+    NUMBER C_PROJECTTASK_ID FK
+    NUMBER C_CAMPAIGN_ID FK
+    NUMBER C_ACTIVITY_ID FK
+    NUMBER USER1_ID FK
+    NUMBER USER2_ID FK
+    NUMBER AD_ORGTRX_ID FK
+    NUMBER M_RMALINE_ID FK
+    NUMBER A_ASSET_GROUP_ID FK
+    NUMBER C_1099BOX_ID FK
+  }
+  ADEMPIERE_M_INOUTCONFIRM {
+    NUMBER M_INOUTCONFIRM_ID PK
+    NUMBER M_INOUT_ID FK
+    NUMBER M_INVENTORY_ID FK
+    NUMBER C_INVOICE_ID FK
+  }
+  ADEMPIERE_M_INOUTLINE {
+    NUMBER M_INOUTLINE_ID PK
+    NUMBER AD_ORG_ID FK
+    NUMBER M_INOUT_ID FK
+    NUMBER C_ORDERLINE_ID FK
+    NUMBER M_LOCATOR_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER C_UOM_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER REF_INOUTLINE_ID FK
+    NUMBER C_CHARGE_ID FK
+    NUMBER C_PROJECT_ID FK
+    NUMBER C_PROJECTPHASE_ID FK
+    NUMBER C_PROJECTTASK_ID FK
+    NUMBER C_CAMPAIGN_ID FK
+    NUMBER C_ACTIVITY_ID FK
+    NUMBER USER1_ID FK
+    NUMBER USER2_ID FK
+    NUMBER AD_ORGTRX_ID FK
+    NUMBER M_RMALINE_ID FK
+    NUMBER REVERSALLINE_ID FK
+  }
+  ADEMPIERE_M_INVENTORYLINE {
+    NUMBER M_INVENTORYLINE_ID PK
+    NUMBER M_INVENTORY_ID FK
+    NUMBER M_LOCATOR_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER C_CHARGE_ID FK
+    NUMBER REVERSALLINE_ID FK
+  }
+  ADEMPIERE_M_INOUTLINECONFIRM }o--o| ADEMPIERE_C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE_M_INOUTLINECONFIRM }o--|| ADEMPIERE_M_INOUTCONFIRM : "M_INOUTCONFIRM_ID"
+  ADEMPIERE_M_INOUTLINECONFIRM }o--|| ADEMPIERE_M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE_M_INOUTLINECONFIRM }o--o| ADEMPIERE_M_INVENTORYLINE : "M_INVENTORYLINE_ID"
+  ADEMPIERE_C_INVOICELINE }o--o| ADEMPIERE_C_INVOICELINE : "REF_INVOICELINE_ID"
+  ADEMPIERE_C_INVOICELINE }o--o| ADEMPIERE_M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE_M_INOUTLINE }o--o| ADEMPIERE_M_INOUTLINE : "REF_INOUTLINE_ID"
+  ADEMPIERE_M_INOUTLINE }o--o| ADEMPIERE_M_INOUTLINE : "REVERSALLINE_ID"
+  ADEMPIERE_M_INVENTORYLINE }o--o| ADEMPIERE_M_INVENTORYLINE : "REVERSALLINE_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.M_INOUTLINECONFIRM` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users, deleted_by_cascade) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__M_INOUTLINECONFIRM](../../target/silver/tables/adempiere__m_inoutlineconfirm.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `M_INOUTLINECONFIRM_ID` | `ADEMPIERE__M_INOUTLINECONFIRM.M_INOUTLINECONFIRM_ID` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__M_INOUTLINECONFIRM.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__M_INOUTLINECONFIRM.AD_ORG_ID` |  |  |
+| `ISACTIVE` | `ADEMPIERE__M_INOUTLINECONFIRM.ISACTIVE` |  |  |
+| `CREATED` | `ADEMPIERE__M_INOUTLINECONFIRM.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__M_INOUTLINECONFIRM.CREATEDBY` |  |  |
+| `UPDATED` | `ADEMPIERE__M_INOUTLINECONFIRM.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__M_INOUTLINECONFIRM.UPDATEDBY` |  |  |
+| `M_INOUTCONFIRM_ID` | `ADEMPIERE__M_INOUTLINECONFIRM.M_INOUTCONFIRM_ID` |  |  |
+| `M_INOUTLINE_ID` | `ADEMPIERE__M_INOUTLINECONFIRM.M_INOUTLINE_ID` |  |  |
+| `TARGETQTY` | `ADEMPIERE__M_INOUTLINECONFIRM.TARGETQTY` |  |  |
+| `CONFIRMEDQTY` | `ADEMPIERE__M_INOUTLINECONFIRM.CONFIRMEDQTY` |  |  |
+| `DESCRIPTION` | `ADEMPIERE__M_INOUTLINECONFIRM.DESCRIPTION` |  |  |
+| `PROCESSED` | `ADEMPIERE__M_INOUTLINECONFIRM.PROCESSED` |  |  |
+| `DIFFERENCEQTY` | `ADEMPIERE__M_INOUTLINECONFIRM.DIFFERENCEQTY` |  |  |
+| `SCRAPPEDQTY` | `ADEMPIERE__M_INOUTLINECONFIRM.SCRAPPEDQTY` |  |  |
+| `M_INVENTORYLINE_ID` | `ADEMPIERE__M_INOUTLINECONFIRM.M_INVENTORYLINE_ID` |  |  |
+| `C_INVOICELINE_ID` | `ADEMPIERE__M_INOUTLINECONFIRM.C_INVOICELINE_ID` |  |  |
+| `CONFIRMATIONNO` | `ADEMPIERE__M_INOUTLINECONFIRM.CONFIRMATIONNO` |  |  |
+| `M_INOUTLINECONFIRM_UU` | `ADEMPIERE__M_INOUTLINECONFIRM.M_INOUTLINECONFIRM_UU` |  |  |

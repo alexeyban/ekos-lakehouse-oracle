@@ -1,0 +1,110 @@
+---
+title: "ADEMPIERE__HR_CONTRACT"
+order: 771
+ekos_generated: true
+doc_id: DM-TGT-PHY
+purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
+owner: "Data Engineer"
+status: generated
+version: 1.b41cf0
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE__HR_CONTRACT
+
+|  |  |
+|---|---|
+| Source | [ADEMPIERE.HR_CONTRACT](../../../source/tables/adempiere.hr_contract.md) |
+| Bronze | `bronze_idem_ADEMPIERE.HR_CONTRACT` |
+| Relation | `silver_ADEMPIERE.HR_CONTRACT` |
+| File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__HR_CONTRACT.sql` |
+| Materialized | table |
+| Key | HR_CONTRACT_ID |
+
+## Columns
+
+| Column | Type | Description | Tests | From source | Transform |
+|---|---|---|---|---|---|
+| `NAME` | `varchar` |  | not_null | [ADEMPIERE.HR_CONTRACT.NAME](../../../source/tables/adempiere.hr_contract.md) | `latest."name"` |
+| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_CONTRACT.AD_ORG_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."ad_org_id"` |
+| `C_BPARTNER_ID` | `bigint` |  | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.HR_CONTRACT.C_BPARTNER_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."c_bpartner_id"` |
+| `C_CAMPAIGN_ID` | `bigint` |  | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | [ADEMPIERE.HR_CONTRACT.C_CAMPAIGN_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."c_campaign_id"` |
+| `C_PROJECT_ID` | `bigint` |  | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | [ADEMPIERE.HR_CONTRACT.C_PROJECT_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."c_project_id"` |
+| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_CONTRACT.CREATED](../../../source/tables/adempiere.hr_contract.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_CONTRACT.CREATEDBY](../../../source/tables/adempiere.hr_contract.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.HR_CONTRACT.DESCRIPTION](../../../source/tables/adempiere.hr_contract.md) | `latest."description"` |
+| `HR_CONTRACT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.HR_CONTRACT.HR_CONTRACT_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."hr_contract_id"` |
+| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.HR_CONTRACT.ISACTIVE](../../../source/tables/adempiere.hr_contract.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NETDAYS` | `bigint` |  |  | [ADEMPIERE.HR_CONTRACT.NETDAYS](../../../source/tables/adempiere.hr_contract.md) | `latest."netdays"` |
+| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_CONTRACT.UPDATED](../../../source/tables/adempiere.hr_contract.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_CONTRACT.UPDATEDBY](../../../source/tables/adempiere.hr_contract.md) | `latest."updatedby"` |
+| `VALIDFROM` | `timestamp(6)` |  |  | [ADEMPIERE.HR_CONTRACT.VALIDFROM](../../../source/tables/adempiere.hr_contract.md) | `latest."validfrom"` |
+| `VALIDTO` | `timestamp(6)` |  |  | [ADEMPIERE.HR_CONTRACT.VALIDTO](../../../source/tables/adempiere.hr_contract.md) | `latest."validto"` |
+| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_CONTRACT.AD_CLIENT_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."ad_client_id"` |
+| `VALUE` | `varchar` |  |  | [ADEMPIERE.HR_CONTRACT.VALUE](../../../source/tables/adempiere.hr_contract.md) | `latest."value"` |
+| `HR_CONTRACT_UU` | `varchar` |  |  | [ADEMPIERE.HR_CONTRACT.HR_CONTRACT_UU](../../../source/tables/adempiere.hr_contract.md) | `latest."hr_contract_uu"` |
+
+## Tests
+
+| Column | Test | Rule | Evidence | Last result |
+|---|---|---|---|---|
+| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_HRCONTRACT | — |
+| `C_CAMPAIGN_ID` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | foreign-key | foreign key CCAMPAIGN_HRCONTRACT | — |
+| `C_PROJECT_ID` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | foreign-key | foreign key CPROJECT_HRCONTRACT | — |
+| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `HR_CONTRACT_ID` | unique | primary-key | the source's primary key | — |
+| `HR_CONTRACT_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
+
+## SQL
+
+```sql
+-- Generated by ekos-lakehouse (RFC 0193). Do not edit: regenerate.
+{{ config(materialized='table', schema='silver_ADEMPIERE', alias='HR_CONTRACT') }}
+
+with bronze as (
+    select * from {{ source('bronze_idem_ADEMPIERE', 'HR_CONTRACT') }}
+),
+
+latest as (
+    select
+        *,
+        row_number() over (
+            partition by "HR_CONTRACT_ID"
+            order by "_ekos_loaded_at" desc
+        ) as "_ekos_rn"
+    from bronze
+)
+
+select
+    "NAME",
+    "AD_ORG_ID",
+    "C_BPARTNER_ID",
+    "C_CAMPAIGN_ID",
+    "C_PROJECT_ID",
+    "CREATED",
+    "CREATEDBY",
+    "DESCRIPTION",
+    "HR_CONTRACT_ID",
+    case "ISACTIVE" when 'Y' then true when 'N' then false end as "ISACTIVE",
+    "NETDAYS",
+    "UPDATED",
+    "UPDATEDBY",
+    "VALIDFROM",
+    "VALIDTO",
+    "AD_CLIENT_ID",
+    "VALUE",
+    "HR_CONTRACT_UU",
+    "_ekos_loaded_at" as "_ekos_bronze_loaded_at"
+from latest
+where "_ekos_rn" = 1 and "_ekos_op" != 'delete'
+```

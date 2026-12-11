@@ -1,0 +1,199 @@
+---
+title: "ADEMPIERE.AD_USERDEF_PROC_PARAMETER"
+order: 302
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.8b43f1
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.AD_USERDEF_PROC_PARAMETER
+
+<!-- ekos:manual id="source-adempiere.ad_userdef_proc_parameter" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AD_USERDEF_PROC_PARAMETER_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 2 | `AD_USERDEF_PROC_PARAMETER_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+| 3 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 4 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 5 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATED` | `DATE` | NOT NULL |  |  |  |  |  |  |
+| 7 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 8 | `UPDATED` | `DATE` | NOT NULL |  |  |  |  |  |  |
+| 9 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 10 | `AD_USERDEF_PROC_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.AD_USERDEF_PROC.AD_USERDEF_PROC_ID](../../source/tables/adempiere.ad_userdef_proc.md) |  |  |  |
+| 11 | `DESCRIPTION` | `VARCHAR2(255 CHAR)` | null | yes |  |  |  |  |  |
+| 12 | `HELP` | `VARCHAR2(2000 CHAR)` | null | yes |  |  |  |  |  |
+| 13 | `ISDISPLAYED` | `CHAR(1)` | null | yes |  |  |  |  |  |
+| 14 | `DISPLAYLOGIC` | `VARCHAR2(2000 CHAR)` | null | yes |  |  |  |  |  |
+| 15 | `DEFAULTVALUE` | `VARCHAR2(2000 CHAR)` | null | yes |  |  |  |  |  |
+| 16 | `AD_PROCESS_PARA_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.AD_PROCESS_PARA.AD_PROCESS_PARA_ID](../../source/tables/adempiere.ad_process_para.md) |  |  |  |
+| 17 | `NAME` | `VARCHAR2(60 CHAR)` | null | yes |  |  |  |  |  |
+| 18 | `READONLYLOGIC` | `VARCHAR2(2000 CHAR)` | null | yes |  |  |  |  |  |
+| 19 | `MANDATORYLOGIC` | `VARCHAR2(2000 CHAR)` | null | yes |  |  |  |  |  |
+| 20 | `AD_REFERENCE_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.AD_REFERENCE.AD_REFERENCE_ID](../../source/tables/adempiere.ad_reference.md) |  |  |  |
+| 21 | `AD_REFERENCE_VALUE_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.AD_REFERENCE.AD_REFERENCE_ID](../../source/tables/adempiere.ad_reference.md) |  |  |  |
+| 22 | `AD_VAL_RULE_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.AD_VAL_RULE.AD_VAL_RULE_ID](../../source/tables/adempiere.ad_val_rule.md) |  |  |  |
+| 23 | `DEFAULTVALUE2` | `VARCHAR2(2000 CHAR)` | null | yes |  |  |  |  |  |
+| 24 | `PLACEHOLDER` | `VARCHAR2(255 CHAR)` | null | yes |  |  |  |  |  |
+| 25 | `PLACEHOLDER2` | `VARCHAR2(255 CHAR)` | null | yes |  |  |  |  |  |
+| 26 | `ISRANGE` | `CHAR(1)` | null | yes |  |  |  |  |  |
+| 27 | `ISMANDATORY` | `CHAR(1)` | null | yes |  |  |  |  |  |
+| 28 | `VALUEMIN` | `VARCHAR2(20 CHAR)` | null | yes |  |  |  |  |  |
+| 29 | `VALUEMAX` | `VARCHAR2(20 CHAR)` | null | yes |  |  |  |  |  |
+| 30 | `SEQNO` | `NUMBER(10,0)` | null | yes |  |  |  |  |  |
+| 31 | `VFORMAT` | `VARCHAR2(40 CHAR)` | null | yes |  |  |  |  |  |
+| 32 | `AD_FIELDGROUP_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.AD_FIELDGROUP.AD_FIELDGROUP_ID](../../source/tables/adempiere.ad_fieldgroup.md) |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.AD_FIELDGROUP](../../source/tables/adempiere.ad_fieldgroup.md) | AD_FIELDGROUP_ID → AD_FIELDGROUP_ID | ADFIELDGROUP_ADUSERDEFPROCPARA |
+| → references | [ADEMPIERE.AD_PROCESS_PARA](../../source/tables/adempiere.ad_process_para.md) | AD_PROCESS_PARA_ID → AD_PROCESS_PARA_ID | ADPROCESSPARA_ADUSERDEFPROCPAR |
+| → references | [ADEMPIERE.AD_REFERENCE](../../source/tables/adempiere.ad_reference.md) | AD_REFERENCE_VALUE_ID → AD_REFERENCE_ID | ADREFERENCEVALUE_ADUSERDEFPROC |
+| → references | [ADEMPIERE.AD_REFERENCE](../../source/tables/adempiere.ad_reference.md) | AD_REFERENCE_ID → AD_REFERENCE_ID | ADREFERENCE_ADUSERDEFPROCPARAM |
+| → references | [ADEMPIERE.AD_USERDEF_PROC](../../source/tables/adempiere.ad_userdef_proc.md) | AD_USERDEF_PROC_ID → AD_USERDEF_PROC_ID | ADUSERDEFPROC_ADUSERDEFPROCPAR |
+| → references | [ADEMPIERE.AD_VAL_RULE](../../source/tables/adempiere.ad_val_rule.md) | AD_VAL_RULE_ID → AD_VAL_RULE_ID | ADVALRULE_ADUSERDEFPROCPARAMET |
+
+```mermaid
+erDiagram
+  ADEMPIERE_AD_USERDEF_PROC_PARAMETER {
+    NUMBER AD_USERDEF_PROC_PARAMETER_ID PK
+    VARCHAR2 AD_USERDEF_PROC_PARAMETER_UU
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    CHAR ISACTIVE
+    DATE CREATED
+    NUMBER CREATEDBY
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    NUMBER AD_USERDEF_PROC_ID FK
+    VARCHAR2 DESCRIPTION
+    VARCHAR2 HELP
+    CHAR ISDISPLAYED
+    VARCHAR2 DISPLAYLOGIC
+    VARCHAR2 DEFAULTVALUE
+    NUMBER AD_PROCESS_PARA_ID FK
+    VARCHAR2 NAME
+    VARCHAR2 READONLYLOGIC
+    VARCHAR2 MANDATORYLOGIC
+    NUMBER AD_REFERENCE_ID FK
+    NUMBER AD_REFERENCE_VALUE_ID FK
+    NUMBER AD_VAL_RULE_ID FK
+    VARCHAR2 DEFAULTVALUE2
+    VARCHAR2 PLACEHOLDER
+    VARCHAR2 PLACEHOLDER2
+    CHAR ISRANGE
+    CHAR ISMANDATORY
+    VARCHAR2 VALUEMIN
+    VARCHAR2 VALUEMAX
+    NUMBER SEQNO
+    VARCHAR2 VFORMAT
+    NUMBER AD_FIELDGROUP_ID FK
+  }
+  ADEMPIERE_AD_FIELDGROUP {
+    NUMBER AD_FIELDGROUP_ID PK
+    VARCHAR2 ENTITYTYPE FK
+  }
+  ADEMPIERE_AD_PROCESS_PARA {
+    NUMBER AD_PROCESS_PARA_ID PK
+    NUMBER AD_PROCESS_ID FK
+    NUMBER AD_REFERENCE_ID FK
+    NUMBER AD_REFERENCE_VALUE_ID FK
+    NUMBER AD_VAL_RULE_ID FK
+    NUMBER AD_ELEMENT_ID FK
+    VARCHAR2 ENTITYTYPE FK
+    NUMBER AD_FIELDGROUP_ID FK
+  }
+  ADEMPIERE_AD_REFERENCE {
+    NUMBER AD_REFERENCE_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    VARCHAR2 ENTITYTYPE FK
+    NUMBER AD_ELEMENT_ID FK
+  }
+  ADEMPIERE_AD_USERDEF_PROC {
+    NUMBER AD_USERDEF_PROC_ID PK
+    NUMBER AD_ROLE_ID FK
+    NUMBER AD_USER_ID FK
+    VARCHAR2 AD_LANGUAGE FK
+    NUMBER AD_PROCESS_ID FK
+  }
+  ADEMPIERE_AD_VAL_RULE {
+    NUMBER AD_VAL_RULE_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    VARCHAR2 ENTITYTYPE FK
+  }
+  ADEMPIERE_AD_USERDEF_PROC_PARAMETER }o--o| ADEMPIERE_AD_FIELDGROUP : "AD_FIELDGROUP_ID"
+  ADEMPIERE_AD_USERDEF_PROC_PARAMETER }o--|| ADEMPIERE_AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE_AD_USERDEF_PROC_PARAMETER }o--o| ADEMPIERE_AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE_AD_USERDEF_PROC_PARAMETER }o--o| ADEMPIERE_AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE_AD_USERDEF_PROC_PARAMETER }o--|| ADEMPIERE_AD_USERDEF_PROC : "AD_USERDEF_PROC_ID"
+  ADEMPIERE_AD_USERDEF_PROC_PARAMETER }o--o| ADEMPIERE_AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE_AD_PROCESS_PARA }o--o| ADEMPIERE_AD_FIELDGROUP : "AD_FIELDGROUP_ID"
+  ADEMPIERE_AD_PROCESS_PARA }o--o| ADEMPIERE_AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE_AD_PROCESS_PARA }o--|| ADEMPIERE_AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE_AD_PROCESS_PARA }o--o| ADEMPIERE_AD_VAL_RULE : "AD_VAL_RULE_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.AD_USERDEF_PROC_PARAMETER` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__AD_USERDEF_PROC_PARAMETER](../../target/silver/tables/adempiere__ad_userdef_proc_parameter.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `AD_USERDEF_PROC_PARAMETER_ID` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_USERDEF_PROC_PARAMETER_ID` |  |  |
+| `AD_USERDEF_PROC_PARAMETER_UU` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_USERDEF_PROC_PARAMETER_UU` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_ORG_ID` |  |  |
+| `ISACTIVE` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.ISACTIVE` |  |  |
+| `CREATED` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.CREATEDBY` |  |  |
+| `UPDATED` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.UPDATEDBY` |  |  |
+| `AD_USERDEF_PROC_ID` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_USERDEF_PROC_ID` |  |  |
+| `DESCRIPTION` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.DESCRIPTION` |  |  |
+| `HELP` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.HELP` |  |  |
+| `ISDISPLAYED` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.ISDISPLAYED` |  |  |
+| `DISPLAYLOGIC` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.DISPLAYLOGIC` |  |  |
+| `DEFAULTVALUE` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.DEFAULTVALUE` |  |  |
+| `AD_PROCESS_PARA_ID` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_PROCESS_PARA_ID` |  |  |
+| `NAME` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.NAME` |  |  |
+| `READONLYLOGIC` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.READONLYLOGIC` |  |  |
+| `MANDATORYLOGIC` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.MANDATORYLOGIC` |  |  |
+| `AD_REFERENCE_ID` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_REFERENCE_ID` |  |  |
+| `AD_REFERENCE_VALUE_ID` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_REFERENCE_VALUE_ID` |  |  |
+| `AD_VAL_RULE_ID` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_VAL_RULE_ID` |  |  |
+| `DEFAULTVALUE2` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.DEFAULTVALUE2` |  |  |
+| `PLACEHOLDER` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.PLACEHOLDER` |  |  |
+| `PLACEHOLDER2` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.PLACEHOLDER2` |  |  |
+| `ISRANGE` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.ISRANGE` |  |  |
+| `ISMANDATORY` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.ISMANDATORY` |  |  |
+| `VALUEMIN` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.VALUEMIN` |  |  |
+| `VALUEMAX` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.VALUEMAX` |  |  |
+| `SEQNO` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.SEQNO` |  |  |
+| `VFORMAT` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.VFORMAT` |  |  |
+| `AD_FIELDGROUP_ID` | `ADEMPIERE__AD_USERDEF_PROC_PARAMETER.AD_FIELDGROUP_ID` |  |  |

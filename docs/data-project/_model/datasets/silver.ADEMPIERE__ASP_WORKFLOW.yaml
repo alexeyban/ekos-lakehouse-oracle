@@ -1,0 +1,207 @@
+name: iceberg.silver_ADEMPIERE.ASP_WORKFLOW
+layer: silver
+model: ADEMPIERE__ASP_WORKFLOW
+page: target/silver/tables/adempiere__asp_workflow.md
+doc_id: DM-TGT-PHY
+specification: TR-256
+description: ''
+primary_key:
+- ASP_WORKFLOW_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5125
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5126
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_WORKFLOW_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5127
+    expression: AD_WORKFLOW_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5128
+    expression: AD_WORKFLOW_ID IN (SELECT "AD_WORKFLOW_ID" FROM ADEMPIERE__AD_WORKFLOW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.AD_WORKFLOW_ID
+  transformation:
+  - latest."ad_workflow_id"
+- name: ASP_LEVEL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5129
+    expression: ASP_LEVEL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5130
+    expression: ASP_LEVEL_ID IN (SELECT "ASP_LEVEL_ID" FROM ADEMPIERE__ASP_LEVEL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.ASP_LEVEL_ID
+  transformation:
+  - latest."asp_level_id"
+- name: ASP_STATUS
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - H
+  - S
+  - U
+  rules:
+  - id: DQ-5131
+    expression: ASP_STATUS IN ('H', 'S', 'U')
+    dimension: Validity
+  - id: DQ-5132
+    expression: ASP_STATUS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.ASP_STATUS
+  transformation:
+  - latest."asp_status"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5135
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5136
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5137
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5138
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5139
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ASP_WORKFLOW_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5133
+    expression: ASP_WORKFLOW_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5134
+    expression: one row per ASP_WORKFLOW_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.ASP_WORKFLOW_ID
+  transformation:
+  - latest."asp_workflow_id"
+- name: ASP_WORKFLOW_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.ASP_WORKFLOW.ASP_WORKFLOW_UU
+  transformation:
+  - latest."asp_workflow_uu"

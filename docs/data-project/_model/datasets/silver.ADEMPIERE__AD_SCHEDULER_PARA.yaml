@@ -1,0 +1,208 @@
+name: iceberg.silver_ADEMPIERE.AD_SCHEDULER_PARA
+layer: silver
+model: ADEMPIERE__AD_SCHEDULER_PARA
+page: target/silver/tables/adempiere__ad_scheduler_para.md
+doc_id: DM-TGT-PHY
+specification: TR-150
+description: ''
+primary_key:
+- AD_SCHEDULER_ID
+- AD_PROCESS_PARA_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-3373
+  expression: one row per (AD_SCHEDULER_ID, AD_PROCESS_PARA_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA
+columns:
+- name: AD_SCHEDULER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3366
+    expression: AD_SCHEDULER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3367
+    expression: AD_SCHEDULER_ID IN (SELECT "AD_SCHEDULER_ID" FROM ADEMPIERE__AD_SCHEDULER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.AD_SCHEDULER_ID
+  transformation:
+  - latest."ad_scheduler_id"
+- name: AD_PROCESS_PARA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3364
+    expression: AD_PROCESS_PARA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3365
+    expression: AD_PROCESS_PARA_ID IN (SELECT "AD_PROCESS_PARA_ID" FROM ADEMPIERE__AD_PROCESS_PARA)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.AD_PROCESS_PARA_ID
+  transformation:
+  - latest."ad_process_para_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3362
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3363
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3370
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3368
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3369
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3371
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3372
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: PARAMETERDEFAULT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.PARAMETERDEFAULT
+  transformation:
+  - latest."parameterdefault"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: AD_SCHEDULER_PARA_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.AD_SCHEDULER_PARA_UU
+  transformation:
+  - latest."ad_scheduler_para_uu"
+- name: PARAMETERTODEFAULT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULER_PARA.PARAMETERTODEFAULT
+  transformation:
+  - latest."parametertodefault"

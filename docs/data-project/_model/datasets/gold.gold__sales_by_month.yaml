@@ -1,0 +1,72 @@
+name: iceberg.gold.sales_by_month
+layer: gold
+model: gold__sales_by_month
+page: target/gold/marts/sales_by_month.md
+doc_id: DM-TGT-PHY
+specification: TR-853
+description: Completed sales orders per month and customer.
+primary_key:
+- month
+- customer
+steward: []
+registration_status: approved
+rules:
+- id: DQ-16272
+  expression: one row per (month, customer)
+  dimension: Uniqueness
+- id: DQ-854
+  expression: singular test dbt/tests/gold/gold__sales_by_month__orders_reconciles.sql
+  dimension: Validity
+- id: DQ-855
+  expression: singular test dbt/tests/gold/gold__sales_by_month__total_reconciles.sql
+  dimension: Validity
+inputs:
+- iceberg.silver_ADEMPIERE.C_BPARTNER
+- iceberg.silver_ADEMPIERE.C_ORDER
+columns:
+- name: month
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: month of c_order.dateordered — `C_ORDER.DATEORDERED` truncated to the month
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.silver_ADEMPIERE.C_ORDER.DATEORDERED
+  transformation:
+  - DATE_TRUNC('MONTH', "c_order"."dateordered")
+- name: customer
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: c_bpartner.name via c_order.c_bpartner_id — column `C_BPARTNER.NAME`, joined via `C_ORDER.C_BPARTNER_ID`
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.silver_ADEMPIERE.C_BPARTNER.NAME
+  transformation:
+  - '"c_bpartner"."name"'
+- name: total
+  type: decimal(38,2)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: sum of c_order.grandtotal — sum over `C_ORDER.GRANDTOTAL`
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.silver_ADEMPIERE.C_ORDER.GRANDTOTAL
+  transformation:
+  - SUM("c_order"."grandtotal")
+- name: orders
+  type: ''
+  nullable: true
+  logical_type: other
+  classification: Internal
+  definition: count of c_order — count of the rows of `C_ORDER`
+  value_domain: []
+  rules: []
+  inputs: []
+  transformation: []

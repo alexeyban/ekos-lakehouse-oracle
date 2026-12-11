@@ -1,0 +1,268 @@
+name: iceberg.silver_ADEMPIERE.SSO_PRINCIPALCONFIG
+layer: silver
+model: ADEMPIERE__SSO_PRINCIPALCONFIG
+page: target/silver/tables/adempiere__sso_principalconfig.md
+doc_id: DM-TGT-PHY
+specification: TR-811
+description: ''
+primary_key:
+- SSO_PRINCIPALCONFIG_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.NAME
+  transformation:
+  - latest."name"
+- name: SSO_APPLICATIONCLIENTID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_APPLICATIONCLIENTID
+  transformation:
+  - latest."sso_applicationclientid"
+- name: SSO_APPLICATIONLOGOUTURL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_APPLICATIONLOGOUTURL
+  transformation:
+  - latest."sso_applicationlogouturl"
+- name: SSO_APPLICATIONREDIRECTURIS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_APPLICATIONREDIRECTURIS
+  transformation:
+  - latest."sso_applicationredirecturis"
+- name: SSO_APPLICATIONSECRETKEY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_APPLICATIONSECRETKEY
+  transformation:
+  - latest."sso_applicationsecretkey"
+- name: SSO_AUTHORIZATIONTENANTID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_AUTHORIZATIONTENANTID
+  transformation:
+  - latest."sso_authorizationtenantid"
+- name: SSO_PRINCIPALCONFIG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15673
+    expression: SSO_PRINCIPALCONFIG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15674
+    expression: one row per SSO_PRINCIPALCONFIG_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_PRINCIPALCONFIG_ID
+  transformation:
+  - latest."sso_principalconfig_id"
+- name: SSO_PRINCIPALCONFIG_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_PRINCIPALCONFIG_UU
+  transformation:
+  - latest."sso_principalconfig_uu"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ISDEFAULT
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.ISDEFAULT
+  transformation:
+  - CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SSO_PROVIDER
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - OIDC
+  rules:
+  - id: DQ-15675
+    expression: SSO_PROVIDER IN ('OIDC')
+    dimension: Validity
+  - id: DQ-15676
+    expression: SSO_PROVIDER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_PROVIDER
+  transformation:
+  - latest."sso_provider"
+- name: SSO_APPLICATIONDISCOVERYURI
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_APPLICATIONDISCOVERYURI
+  transformation:
+  - latest."sso_applicationdiscoveryuri"
+- name: SSO_IDEMPMONITORREDIRECTURIS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_IDEMPMONITORREDIRECTURIS
+  transformation:
+  - latest."sso_idempmonitorredirecturis"
+- name: SSO_OSGIREDIRECTURIS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.SSO_PRINCIPALCONFIG.SSO_OSGIREDIRECTURIS
+  transformation:
+  - latest."sso_osgiredirecturis"

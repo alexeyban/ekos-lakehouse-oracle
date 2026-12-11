@@ -1,0 +1,528 @@
+name: iceberg.silver_ADEMPIERE.C_BP_BANKACCOUNT
+layer: silver
+model: ADEMPIERE__C_BP_BANKACCOUNT
+page: target/silver/tables/adempiere__c_bp_bankaccount.md
+doc_id: DM-TGT-PHY
+specification: TR-373
+description: Default Payment Info
+primary_key:
+- C_BP_BANKACCOUNT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT
+columns:
+- name: C_BP_BANKACCOUNT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7378
+    expression: C_BP_BANKACCOUNT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7379
+    expression: one row per C_BP_BANKACCOUNT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.C_BP_BANKACCOUNT_ID
+  transformation:
+  - latest."c_bp_bankaccount_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7367
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7368
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7372
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.CREATED
+  transformation:
+  - latest."created"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7385
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.UPDATED
+  transformation:
+  - latest."updated"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7382
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7373
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7386
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7376
+    expression: C_BPARTNER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7377
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: C_BANK_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7375
+    expression: C_BANK_ID IN (SELECT "C_BANK_ID" FROM ADEMPIERE__C_BANK)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.C_BANK_ID
+  transformation:
+  - latest."c_bank_id"
+- name: ISACH
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7381
+    expression: ISACH IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.ISACH
+  transformation:
+  - CASE latest."isach" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: BANKACCOUNTTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - B
+  - C
+  - D
+  - S
+  rules:
+  - id: DQ-7370
+    expression: BANKACCOUNTTYPE IN ('B', 'C', 'D', 'S')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.BANKACCOUNTTYPE
+  transformation:
+  - latest."bankaccounttype"
+- name: ROUTINGNO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.ROUTINGNO
+  transformation:
+  - latest."routingno"
+- name: ACCOUNTNO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.ACCOUNTNO
+  transformation:
+  - latest."accountno"
+- name: CREDITCARDTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Confidential
+  definition: ''
+  value_domain:
+  - A
+  - C
+  - D
+  - M
+  - N
+  - P
+  - V
+  rules:
+  - id: DQ-7374
+    expression: CREDITCARDTYPE IN ('A', 'C', 'D', 'M', 'N', 'P', 'V')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.CREDITCARDTYPE
+  transformation:
+  - latest."creditcardtype"
+- name: CREDITCARDNUMBER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.CREDITCARDNUMBER
+  transformation:
+  - latest."creditcardnumber"
+- name: CREDITCARDVV
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: Verification Value
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.CREDITCARDVV
+  transformation:
+  - latest."creditcardvv"
+- name: CREDITCARDEXPMM
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.CREDITCARDEXPMM
+  transformation:
+  - latest."creditcardexpmm"
+- name: CREDITCARDEXPYY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.CREDITCARDEXPYY
+  transformation:
+  - latest."creditcardexpyy"
+- name: A_NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.A_NAME
+  transformation:
+  - latest."a_name"
+- name: A_STREET
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.A_STREET
+  transformation:
+  - latest."a_street"
+- name: A_CITY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.A_CITY
+  transformation:
+  - latest."a_city"
+- name: A_STATE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.A_STATE
+  transformation:
+  - latest."a_state"
+- name: A_ZIP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.A_ZIP
+  transformation:
+  - latest."a_zip"
+- name: A_IDENT_DL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.A_IDENT_DL
+  transformation:
+  - latest."a_ident_dl"
+- name: A_EMAIL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.A_EMAIL
+  transformation:
+  - latest."a_email"
+- name: A_IDENT_SSN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.A_IDENT_SSN
+  transformation:
+  - latest."a_ident_ssn"
+- name: R_AVSADDR
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - X
+  - Y
+  rules:
+  - id: DQ-7383
+    expression: R_AVSADDR IN ('N', 'X', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.R_AVSADDR
+  transformation:
+  - latest."r_avsaddr"
+- name: R_AVSZIP
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - X
+  - Y
+  rules:
+  - id: DQ-7384
+    expression: R_AVSZIP IN ('N', 'X', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.R_AVSZIP
+  transformation:
+  - latest."r_avszip"
+- name: A_COUNTRY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.A_COUNTRY
+  transformation:
+  - latest."a_country"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7369
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: BPBANKACCTUSE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - B
+  - D
+  - N
+  - T
+  rules:
+  - id: DQ-7371
+    expression: BPBANKACCTUSE IN ('B', 'D', 'N', 'T')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.BPBANKACCTUSE
+  transformation:
+  - latest."bpbankacctuse"
+- name: C_BP_BANKACCOUNT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.C_BP_BANKACCOUNT_UU
+  transformation:
+  - latest."c_bp_bankaccount_uu"
+- name: CUSTOMERPAYMENTPROFILEID
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.CUSTOMERPAYMENTPROFILEID
+  transformation:
+  - latest."customerpaymentprofileid"
+- name: C_PAYMENTPROCESSOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7380
+    expression: C_PAYMENTPROCESSOR_ID IN (SELECT "C_PAYMENTPROCESSOR_ID" FROM ADEMPIERE__C_PAYMENTPROCESSOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.C_PAYMENTPROCESSOR_ID
+  transformation:
+  - latest."c_paymentprocessor_id"
+- name: IBAN
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.IBAN
+  transformation:
+  - latest."iban"

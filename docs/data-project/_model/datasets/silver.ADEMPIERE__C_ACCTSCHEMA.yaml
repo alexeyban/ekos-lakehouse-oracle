@@ -1,0 +1,570 @@
+name: iceberg.silver_ADEMPIERE.C_ACCTSCHEMA
+layer: silver
+model: ADEMPIERE__C_ACCTSCHEMA
+page: target/silver/tables/adempiere__c_acctschema.md
+doc_id: DM-TGT-PHY
+specification: TR-349
+description: ''
+primary_key:
+- C_ACCTSCHEMA_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA
+columns:
+- name: C_ACCTSCHEMA_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6723
+    expression: C_ACCTSCHEMA_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6724
+    expression: one row per C_ACCTSCHEMA_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.C_ACCTSCHEMA_ID
+  transformation:
+  - bronze."c_acctschema_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6709
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6710
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6712
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6713
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6733
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6721
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6722
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6743
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6744
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6740
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.NAME
+  transformation:
+  - bronze."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: GAAP
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - DE
+  - FR
+  - UN
+  - US
+  - XX
+  rules:
+  - id: DQ-6728
+    expression: GAAP IN ('DE', 'FR', 'UN', 'US', 'XX')
+    dimension: Validity
+  - id: DQ-6729
+    expression: GAAP IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.GAAP
+  transformation:
+  - bronze."gaap"
+- name: ISACCRUAL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6732
+    expression: ISACCRUAL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.ISACCRUAL
+  transformation:
+  - CASE bronze."isaccrual" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: COSTINGMETHOD
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - F
+  - I
+  - L
+  - S
+  - U
+  - i
+  - p
+  - x
+  rules:
+  - id: DQ-6719
+    expression: COSTINGMETHOD IN ('A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x')
+    dimension: Validity
+  - id: DQ-6720
+    expression: COSTINGMETHOD IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.COSTINGMETHOD
+  transformation:
+  - bronze."costingmethod"
+- name: C_CURRENCY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6725
+    expression: C_CURRENCY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-6726
+    expression: C_CURRENCY_ID IN (SELECT "C_CURRENCY_ID" FROM ADEMPIERE__C_CURRENCY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.C_CURRENCY_ID
+  transformation:
+  - bronze."c_currency_id"
+- name: AUTOPERIODCONTROL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6714
+    expression: AUTOPERIODCONTROL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.AUTOPERIODCONTROL
+  transformation:
+  - CASE bronze."autoperiodcontrol" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_PERIOD_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6727
+    expression: C_PERIOD_ID IN (SELECT "C_PERIOD_ID" FROM ADEMPIERE__C_PERIOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.C_PERIOD_ID
+  transformation:
+  - bronze."c_period_id"
+- name: PERIOD_OPENHISTORY
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.PERIOD_OPENHISTORY
+  transformation:
+  - bronze."period_openhistory"
+- name: PERIOD_OPENFUTURE
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.PERIOD_OPENFUTURE
+  transformation:
+  - bronze."period_openfuture"
+- name: SEPARATOR
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6741
+    expression: SEPARATOR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.SEPARATOR
+  transformation:
+  - bronze."separator"
+- name: HASALIAS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6730
+    expression: HASALIAS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.HASALIAS
+  transformation:
+  - CASE bronze."hasalias" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: HASCOMBINATION
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6731
+    expression: HASCOMBINATION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.HASCOMBINATION
+  transformation:
+  - CASE bronze."hascombination" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISTRADEDISCOUNTPOSTED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6738
+    expression: ISTRADEDISCOUNTPOSTED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.ISTRADEDISCOUNTPOSTED
+  transformation:
+  - CASE bronze."istradediscountposted" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISDISCOUNTCORRECTSTAX
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6735
+    expression: ISDISCOUNTCORRECTSTAX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.ISDISCOUNTCORRECTSTAX
+  transformation:
+  - CASE bronze."isdiscountcorrectstax" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_COSTTYPE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6739
+    expression: M_COSTTYPE_ID IN (SELECT "M_COSTTYPE_ID" FROM ADEMPIERE__M_COSTTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.M_COSTTYPE_ID
+  transformation:
+  - bronze."m_costtype_id"
+- name: COSTINGLEVEL
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - B
+  - C
+  - O
+  rules:
+  - id: DQ-6717
+    expression: COSTINGLEVEL IN ('B', 'C', 'O')
+    dimension: Validity
+  - id: DQ-6718
+    expression: COSTINGLEVEL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.COSTINGLEVEL
+  transformation:
+  - bronze."costinglevel"
+- name: ISADJUSTCOGS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6734
+    expression: ISADJUSTCOGS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.ISADJUSTCOGS
+  transformation:
+  - CASE bronze."isadjustcogs" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_ORGONLY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6711
+    expression: AD_ORGONLY_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.AD_ORGONLY_ID
+  transformation:
+  - bronze."ad_orgonly_id"
+- name: ISPOSTSERVICES
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6737
+    expression: ISPOSTSERVICES IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.ISPOSTSERVICES
+  transformation:
+  - CASE bronze."ispostservices" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISEXPLICITCOSTADJUSTMENT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-6736
+    expression: ISEXPLICITCOSTADJUSTMENT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.ISEXPLICITCOSTADJUSTMENT
+  transformation:
+  - CASE bronze."isexplicitcostadjustment" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: COMMITMENTTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - C
+  - N
+  - O
+  - S
+  rules:
+  - id: DQ-6715
+    expression: COMMITMENTTYPE IN ('A', 'B', 'C', 'N', 'O', 'S')
+    dimension: Validity
+  - id: DQ-6716
+    expression: COMMITMENTTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.COMMITMENTTYPE
+  transformation:
+  - bronze."commitmenttype"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.PROCESSING
+  transformation:
+  - CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: TAXCORRECTIONTYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - B
+  - D
+  - N
+  - W
+  rules:
+  - id: DQ-6742
+    expression: TAXCORRECTIONTYPE IN ('B', 'D', 'N', 'W')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.TAXCORRECTIONTYPE
+  transformation:
+  - bronze."taxcorrectiontype"
+- name: ISALLOWNEGATIVEPOSTING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.ISALLOWNEGATIVEPOSTING
+  transformation:
+  - CASE bronze."isallownegativeposting" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPOSTIFCLEARINGEQUAL
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.ISPOSTIFCLEARINGEQUAL
+  transformation:
+  - CASE bronze."ispostifclearingequal" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_ACCTSCHEMA_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.C_ACCTSCHEMA_UU
+  transformation:
+  - bronze."c_acctschema_uu"

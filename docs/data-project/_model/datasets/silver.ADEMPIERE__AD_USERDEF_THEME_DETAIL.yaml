@@ -1,0 +1,210 @@
+name: iceberg.silver_ADEMPIERE.AD_USERDEF_THEME_DETAIL
+layer: silver
+model: ADEMPIERE__AD_USERDEF_THEME_DETAIL
+page: target/silver/tables/adempiere__ad_userdef_theme_detail.md
+doc_id: DM-TGT-PHY
+specification: TR-206
+description: ''
+primary_key:
+- AD_USERDEF_THEME_DETAIL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4282
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4283
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4284
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4285
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_USERDEF_THEME_DETAIL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4286
+    expression: AD_USERDEF_THEME_DETAIL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4287
+    expression: one row per AD_USERDEF_THEME_DETAIL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.AD_USERDEF_THEME_DETAIL_ID
+  transformation:
+  - latest."ad_userdef_theme_detail_id"
+- name: AD_USERDEF_THEME_DETAIL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.AD_USERDEF_THEME_DETAIL_UU
+  transformation:
+  - latest."ad_userdef_theme_detail_uu"
+- name: AD_USERDEF_THEME_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4288
+    expression: AD_USERDEF_THEME_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4289
+    expression: AD_USERDEF_THEME_ID IN (SELECT "AD_USERDEF_THEME_ID" FROM ADEMPIERE__AD_USERDEF_THEME)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.AD_USERDEF_THEME_ID
+  transformation:
+  - latest."ad_userdef_theme_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4290
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4291
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4292
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: CURRENTVALUE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4293
+    expression: CURRENTVALUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.CURRENTVALUE
+  transformation:
+  - latest."currentvalue"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4294
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NEWVALUE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4295
+    expression: NEWVALUE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.NEWVALUE
+  transformation:
+  - latest."newvalue"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4296
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4297
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4298
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERDEF_THEME_DETAIL.UPDATEDBY
+  transformation:
+  - latest."updatedby"

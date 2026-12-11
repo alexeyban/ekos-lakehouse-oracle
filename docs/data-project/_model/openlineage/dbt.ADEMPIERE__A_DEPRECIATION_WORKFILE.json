@@ -1,0 +1,953 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "ec5850ac-3786-5ad5-ad6b-3d4ab8b26133"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__A_DEPRECIATION_WORKFILE",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "A_DEPRECIATION_WORKFILE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ACCUMULATED_DEPR",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ASSET_COST",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ASSET_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ASSET_LIFE_CURRENT_YEAR",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_PERIOD_FORECAST",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_PRIOR_YEAR_ACCUMULATED_DEPR",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "POSTINGTYPE",
+       "type": "varchar"
+      },
+      {
+       "name": "ISDEPRECIATED",
+       "type": "boolean"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "DATEACCT",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "ASSETDEPRECIATIONDATE",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "A_SALVAGE_VALUE",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_QTY_CURRENT",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "PROCESSING",
+       "type": "boolean"
+      },
+      {
+       "name": "A_PERIOD_POSTED",
+       "type": "bigint"
+      },
+      {
+       "name": "A_LIFE_PERIOD",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ASSET_LIFE_YEARS",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_BASE_AMOUNT",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_CALC_ACCUMULATED_DEPR",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_CURR_DEP_EXP",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_CURRENT_PERIOD",
+       "type": "bigint"
+      },
+      {
+       "name": "A_DEPRECIATION_WORKFILE_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "A_ACCUMULATED_DEPR_F",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ASSET_LIFE_YEARS_F",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_LIFE_PERIOD_F",
+       "type": "bigint"
+      },
+      {
+       "name": "USELIFEYEARS",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "USELIFEMONTHS",
+       "type": "bigint"
+      },
+      {
+       "name": "USELIFEYEARS_F",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "USELIFEMONTHS_F",
+       "type": "bigint"
+      },
+      {
+       "name": "A_ASSET_REMAINING",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_ASSET_REMAINING_F",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_TIP_FINANTARE",
+       "type": "varchar"
+      },
+      {
+       "name": "A_VALOARE_COFINANTARE",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "A_VALOARE_TERT",
+       "type": "decimal(38,10)"
+      },
+      {
+       "name": "DESCRIPTION",
+       "type": "varchar"
+      },
+      {
+       "name": "A_FUNDINGMODE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "PROCESSED",
+       "type": "boolean"
+      },
+      {
+       "name": "C_ACCTSCHEMA_ID",
+       "type": "bigint"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "ASSETDEPRECIATIONDATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "ASSETDEPRECIATIONDATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"assetdepreciationdate\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ACCUMULATED_DEPR": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_ACCUMULATED_DEPR",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_accumulated_depr\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ACCUMULATED_DEPR_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_ACCUMULATED_DEPR_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_accumulated_depr_f\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_COST": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_ASSET_COST",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_asset_cost\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_ASSET_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_asset_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_LIFE_CURRENT_YEAR": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_ASSET_LIFE_CURRENT_YEAR",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_asset_life_current_year\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_LIFE_YEARS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_ASSET_LIFE_YEARS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_asset_life_years\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_LIFE_YEARS_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_ASSET_LIFE_YEARS_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_asset_life_years_f\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_REMAINING": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_ASSET_REMAINING",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_asset_remaining\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_ASSET_REMAINING_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_ASSET_REMAINING_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_asset_remaining_f\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_BASE_AMOUNT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_BASE_AMOUNT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_base_amount\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_CALC_ACCUMULATED_DEPR": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_CALC_ACCUMULATED_DEPR",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_calc_accumulated_depr\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_CURRENT_PERIOD": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_CURRENT_PERIOD",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_current_period\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_CURR_DEP_EXP": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_CURR_DEP_EXP",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_curr_dep_exp\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_DEPRECIATION_WORKFILE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_DEPRECIATION_WORKFILE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_depreciation_workfile_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_DEPRECIATION_WORKFILE_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_DEPRECIATION_WORKFILE_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_depreciation_workfile_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_FUNDINGMODE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_FUNDINGMODE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_fundingmode_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_LIFE_PERIOD": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_LIFE_PERIOD",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_life_period\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_LIFE_PERIOD_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_LIFE_PERIOD_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_life_period_f\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_PERIOD_FORECAST": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_PERIOD_FORECAST",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_period_forecast\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_PERIOD_POSTED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_PERIOD_POSTED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_period_posted\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_PRIOR_YEAR_ACCUMULATED_DEPR": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_PRIOR_YEAR_ACCUMULATED_DEPR",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_prior_year_accumulated_depr\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_QTY_CURRENT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_QTY_CURRENT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_qty_current\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_SALVAGE_VALUE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_SALVAGE_VALUE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_salvage_value\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_TIP_FINANTARE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_TIP_FINANTARE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_tip_finantare\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_VALOARE_COFINANTARE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_VALOARE_COFINANTARE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_valoare_cofinantare\""
+          }
+         ]
+        }
+       ]
+      },
+      "A_VALOARE_TERT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "A_VALOARE_TERT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"a_valoare_tert\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_ACCTSCHEMA_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "C_ACCTSCHEMA_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_acctschema_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "DATEACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "DATEACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"dateacct\""
+          }
+         ]
+        }
+       ]
+      },
+      "DESCRIPTION": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "DESCRIPTION",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"description\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISDEPRECIATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "ISDEPRECIATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isdepreciated\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "POSTINGTYPE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "POSTINGTYPE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"postingtype\""
+          }
+         ]
+        }
+       ]
+      },
+      "PROCESSED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "PROCESSED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"processed\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "PROCESSING": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "PROCESSING",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"processing\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      },
+      "USELIFEMONTHS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "USELIFEMONTHS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"uselifemonths\""
+          }
+         ]
+        }
+       ]
+      },
+      "USELIFEMONTHS_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "USELIFEMONTHS_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"uselifemonths_f\""
+          }
+         ]
+        }
+       ]
+      },
+      "USELIFEYEARS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "USELIFEYEARS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"uselifeyears\""
+          }
+         ]
+        }
+       ]
+      },
+      "USELIFEYEARS_F": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE",
+         "field": "USELIFEYEARS_F",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"uselifeyears_f\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

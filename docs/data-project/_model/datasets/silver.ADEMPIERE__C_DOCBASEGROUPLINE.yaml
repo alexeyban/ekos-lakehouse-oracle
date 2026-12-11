@@ -1,0 +1,232 @@
+name: iceberg.silver_ADEMPIERE.C_DOCBASEGROUPLINE
+layer: silver
+model: ADEMPIERE__C_DOCBASEGROUPLINE
+page: target/silver/tables/adempiere__c_docbasegroupline.md
+doc_id: DM-TGT-PHY
+specification: TR-420
+description: ''
+primary_key:
+- C_DOCBASEGROUPLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8176
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8177
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8178
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8179
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: C_DOCBASEGROUPLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8183
+    expression: C_DOCBASEGROUPLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8184
+    expression: one row per C_DOCBASEGROUPLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.C_DOCBASEGROUPLINE_ID
+  transformation:
+  - latest."c_docbasegroupline_id"
+- name: C_DOCBASEGROUPLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.C_DOCBASEGROUPLINE_UU
+  transformation:
+  - latest."c_docbasegroupline_uu"
+- name: C_DOCBASEGROUP_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8185
+    expression: C_DOCBASEGROUP_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8186
+    expression: C_DOCBASEGROUP_ID IN (SELECT "C_DOCBASEGROUP_ID" FROM ADEMPIERE__C_DOCBASEGROUP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.C_DOCBASEGROUP_ID
+  transformation:
+  - latest."c_docbasegroup_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8180
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8181
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8182
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DOCBASETYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - APC
+  - API
+  - APP
+  - ARC
+  - ARF
+  - ARI
+  - ARR
+  - CMA
+  - CMB
+  - CMC
+  - DOO
+  - FAA
+  - FAD
+  - FDP
+  - GLD
+  - GLJ
+  - HRP
+  - MCC
+  - MMI
+  - MMM
+  - MMP
+  - MMR
+  - MMS
+  - MOF
+  - MOP
+  - MQO
+  - MXI
+  - MXP
+  - PJI
+  - POO
+  - POR
+  - SOO
+  rules:
+  - id: DQ-8187
+    expression: DOCBASETYPE IN ('APC', 'API', 'APP', 'ARC', 'ARF', 'ARI', 'ARR', 'CMA', 'CMB', 'CMC', 'DOO', 'FAA', 'FAD',
+      'FDP', 'GLD', 'GLJ', 'HRP', 'MCC', 'MMI', 'MMM', 'MMP', 'MMR', 'MMS', 'MOF', 'MOP', 'MQO', 'MXI', 'MXP', 'PJI', 'POO',
+      'POR', 'SOO')
+    dimension: Validity
+  - id: DQ-8188
+    expression: DOCBASETYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.DOCBASETYPE
+  transformation:
+  - latest."docbasetype"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8189
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8190
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8191
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8192
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_DOCBASEGROUPLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"

@@ -1,0 +1,282 @@
+name: iceberg.silver_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE
+layer: silver
+model: ADEMPIERE__DD_NETWORKDISTRIBUTIONLINE
+page: target/silver/tables/adempiere__dd_networkdistributionline.md
+doc_id: DM-TGT-PHY
+specification: TR-543
+description: ''
+primary_key:
+- DD_NETWORKDISTRIBUTIONLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10597
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10598
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10599
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10600
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DD_NETWORKDISTRIBUTIONLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10601
+    expression: DD_NETWORKDISTRIBUTIONLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10602
+    expression: one row per DD_NETWORKDISTRIBUTIONLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.DD_NETWORKDISTRIBUTIONLINE_ID
+  transformation:
+  - latest."dd_networkdistributionline_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10605
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_SHIPPER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10606
+    expression: M_SHIPPER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10607
+    expression: M_SHIPPER_ID IN (SELECT "M_SHIPPER_ID" FROM ADEMPIERE__M_SHIPPER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.M_SHIPPER_ID
+  transformation:
+  - latest."m_shipper_id"
+- name: M_WAREHOUSESOURCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10608
+    expression: M_WAREHOUSESOURCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10609
+    expression: M_WAREHOUSESOURCE_ID IN (SELECT "M_WAREHOUSE_ID" FROM ADEMPIERE__M_WAREHOUSE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.M_WAREHOUSESOURCE_ID
+  transformation:
+  - latest."m_warehousesource_id"
+- name: PERCENT
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.PERCENT
+  transformation:
+  - latest."percent"
+- name: TRANSFERTTIME
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.TRANSFERTTIME
+  transformation:
+  - latest."transferttime"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10612
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10613
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: VALIDTO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.VALIDTO
+  transformation:
+  - latest."validto"
+- name: PRIORITYNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.PRIORITYNO
+  transformation:
+  - latest."priorityno"
+- name: DD_NETWORKDISTRIBUTION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10603
+    expression: DD_NETWORKDISTRIBUTION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10604
+    expression: DD_NETWORKDISTRIBUTION_ID IN (SELECT "DD_NETWORKDISTRIBUTION_ID" FROM ADEMPIERE__DD_NETWORKDISTRIBUTION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.DD_NETWORKDISTRIBUTION_ID
+  transformation:
+  - latest."dd_networkdistribution_id"
+- name: M_WAREHOUSE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10610
+    expression: M_WAREHOUSE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10611
+    expression: M_WAREHOUSE_ID IN (SELECT "M_WAREHOUSE_ID" FROM ADEMPIERE__M_WAREHOUSE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.M_WAREHOUSE_ID
+  transformation:
+  - latest."m_warehouse_id"
+- name: VALIDFROM
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.VALIDFROM
+  transformation:
+  - latest."validfrom"
+- name: DD_NETWORKDISTRIBUTIONLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTIONLINE.DD_NETWORKDISTRIBUTIONLINE_UU
+  transformation:
+  - latest."dd_networkdistributionline_uu"

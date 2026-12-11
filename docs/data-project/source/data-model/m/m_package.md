@@ -1,0 +1,206 @@
+---
+title: "M_PACKAGE"
+order: 60
+ekos_generated: true
+ekos_estate_version: 5
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.2416af
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# M_PACKAGE
+
+Area [M](../../../source/data-model/m/index.md) · class **business** (proposed) · read from database `idempiere-db` (owner `adempiere`)
+
+Application model: `org.compiere.model.X_M_Package`, access level 1 - Org.
+
+## Columns
+
+| column | type | key | not null | business name | references (code) | nulls | distinct |
+|---|---|---|---|---|---|---|---|
+| `m_package_id` | numeric(10,0) | PK | yes | Package |  |  |  |
+| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
+| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
+| `isactive` | character(1) |  | yes | Active |  |  |  |
+| `created` | timestamp without time zone |  | yes | Created |  |  |  |
+| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
+| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
+| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
+| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
+| `m_inout_id` | numeric(10,0) |  | yes | Shipment/Receipt | [M_INOUT](../../../source/data-model/m/m_inout.md) |  |  |
+| `description` | character varying(255) |  |  | Description |  |  |  |
+| `m_shipper_id` | numeric(10,0) |  | yes | Shipper | [M_SHIPPER](../../../source/data-model/m/m_shipper.md) |  |  |
+| `trackinginfo` | character varying(255) |  |  | Tracking Info |  |  |  |
+| `datereceived` | timestamp without time zone |  |  | Date Received |  |  |  |
+| `receivedinfo` | character varying(255) |  |  | Info Received |  |  |  |
+| `shipdate` | timestamp without time zone |  |  | Ship Date |  |  |  |
+| `m_package_uu` | character varying(36) |  |  | M_Package_UU |  |  |  |
+| `boxcount` | numeric(10,0) |  |  | Box Count |  |  |  |
+| `cashondelivery` | character(1) |  | yes | COD |  |  |  |
+| `c_bpartner_location_id` | numeric(10,0) |  |  | Partner Location | [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  |
+| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
+| `c_uom_length_id` | numeric(10,0) |  |  | UOM for Length | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
+| `c_uom_weight_id` | numeric(10,0) |  |  | UOM for Weight | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
+| `deliveryconfirmation` | character(1) |  | yes | Delivery Confirmation |  |  |  |
+| `dothazardclassordivision` | character varying(30) |  |  | Dot Hazard Class or Division |  |  |  |
+| `handlingcharge` | numeric |  |  | Handling Charge |  |  |  |
+| `height` | numeric |  |  | Height |  |  |  |
+| `homedeliverypremiumdate` | timestamp without time zone |  |  | Date |  |  |  |
+| `homedeliverypremiumtype` | character varying(30) |  |  | Home Delivery Premium Type |  |  |  |
+| `insuredamount` | numeric |  |  | Insured Amount |  |  |  |
+| `isaccessible` | character(1) |  | yes | Accessible |  |  |  |
+| `iscargoaircraftonly` | character(1) |  | yes | Cargo Aircraft Only |  |  |  |
+| `isdryice` | character(1) |  | yes | Dry Ice |  |  |  |
+| `isdutiable` | character(1) |  | yes | Dutiable |  |  |  |
+| `isfuturedayshipment` | character(1) |  | yes | Future Day Shipment |  |  |  |
+| `ishazmat` | character(1) |  | yes | Hazardous Materials |  |  |  |
+| `isholdatlocation` | character(1) |  | yes | Hold At Location |  |  |  |
+| `isignorezipnotfound` | character(1) |  | yes | Ignore Zip Not Found |  |  |  |
+| `isignorezipstatenotmatch` | character(1) |  | yes | Ignore Zip State Not Match |  |  |  |
+| `isresidential` | character(1) |  | yes | Residential |  |  |  |
+| `labelprint` | character(1) |  |  | Label Print |  |  |  |
+| `latestpickuptime` | timestamp without time zone |  |  | Latest Pickup Time |  |  |  |
+| `length` | numeric |  |  | Length |  |  |  |
+| `notificationtype` | character varying(2) |  |  | Notification Type |  |  |  |
+| `oprocessing` | character(1) |  |  | Online Processing |  |  |  |
+| `price` | numeric |  |  | Price |  |  |  |
+| `priceactual` | numeric |  |  | Unit Price |  |  |  |
+| `processed` | character(1) |  | yes | Processed |  |  |  |
+| `rateinquirymessage` | character varying(2000) |  |  | Rate Inquiry Message |  |  |  |
+| `issaturdaydelivery` | character(1) |  | yes | Saturday Delivery |  |  |  |
+| `issaturdaypickup` | character(1) |  | yes | Saturday Pickup |  |  |  |
+| `shippingrateinquiry` | character(1) |  |  | Rate Inquiry |  |  |  |
+| `shippingrespmessage` | character varying(2000) |  |  | Response Message |  |  |  |
+| `surcharges` | numeric |  |  | Surcharges |  |  |  |
+| `trackingno` | character varying(255) |  |  | Tracking No |  |  |  |
+| `voidit` | character(1) |  |  | Void It |  |  |  |
+| `weight` | numeric |  |  | Weight |  |  |  |
+| `width` | numeric |  |  | Width |  |  |  |
+| `c_bp_shippingacct_id` | numeric(10,0) |  |  | Business Partner Shipping Account | [C_BP_SHIPPINGACCT](../../../source/data-model/c/c_bp_shippingacct.md) |  |  |
+| `dutiesshipperaccount` | character varying(40) |  |  | Duties Shipper Account |  |  |  |
+| `m_shipperlabels_id` | numeric(10,0) |  |  | Shipper Labels | [M_SHIPPERLABELS](../../../source/data-model/m/m_shipperlabels.md) |  |  |
+| `m_shipperpackaging_id` | numeric(10,0) |  |  | Shipper Packaging | [M_SHIPPERPACKAGING](../../../source/data-model/m/m_shipperpackaging.md) |  |  |
+| `m_shipperpickuptypes_id` | numeric(10,0) |  |  | Shipper Pickup Types | [M_SHIPPERPICKUPTYPES](../../../source/data-model/m/m_shipperpickuptypes.md) |  |  |
+| `shipperaccount` | character varying(40) |  |  | Shipper Account Number |  |  |  |
+| `homedeliverypremiumphone` | character varying(30) |  |  | Phone Number |  |  |  |
+| `dryiceweight` | numeric |  |  | Dry Ice Weight |  |  |  |
+| `notificationmessage` | character varying(255) |  |  | Notification Message |  |  |  |
+| `isverbalconfirmation` | character(1) |  | yes | Verbal Confirmation |  |  |  |
+| `isaddedhandling` | character(1) |  | yes | Added Handling |  |  |  |
+| `paymentrule` | character(1) |  |  | Payment Rule |  |  |  |
+| `deliveryconfirmationtype` | character varying(30) |  |  | Delivery Confirmation Type |  |  |  |
+| `holdaddress_id` | numeric(10,0) |  |  | Hold Address | [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  |
+
+*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+
+## Check constraints
+
+| name | expression |
+|---|---|
+| `m_package.m_package_cashondelivery_check` | `cashondelivery = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_deliveryconfirmation_check` | `deliveryconfirmation = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isaccessible_check` | `isaccessible = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isaddedhandling_check` | `isaddedhandling = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_iscargoaircraftonly_check` | `iscargoaircraftonly = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isdryice_check` | `isdryice = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isdutiable_check` | `isdutiable = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isfuturedayshipment_check` | `isfuturedayshipment = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_ishazmat_check` | `ishazmat = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isholdatlocation_check` | `isholdatlocation = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isignorezipnotfound_check` | `isignorezipnotfound = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isignorezipstatenotmatch_check` | `isignorezipstatenotmatch = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isresidential_check` | `isresidential = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_issaturdaydelivery_check` | `issaturdaydelivery = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_issaturdaypickup_check` | `issaturdaypickup = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_isverbalconfirmation_check` | `isverbalconfirmation = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| `m_package.m_package_processed_check` | `processed = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+
+## Keys and references
+
+**Declared — references**
+
+| table | columns | on delete |
+|---|---|---|
+| [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) | m_package.c_bpartner_location_id → c_bpartner_location.c_bpartner_location_id | NO ACTION |
+| [C_BP_SHIPPINGACCT](../../../source/data-model/c/c_bp_shippingacct.md) | m_package.c_bp_shippingacct_id → c_bp_shippingacct.c_bp_shippingacct_id | NO ACTION |
+| [C_CURRENCY](../../../source/data-model/c/c_currency.md) | m_package.c_currency_id → c_currency.c_currency_id | NO ACTION |
+| [C_UOM](../../../source/data-model/c/c_uom.md) | m_package.c_uom_length_id → c_uom.c_uom_id | NO ACTION |
+| [M_INOUT](../../../source/data-model/m/m_inout.md) | m_package.m_inout_id → m_inout.m_inout_id | NO ACTION |
+| [M_SHIPPER](../../../source/data-model/m/m_shipper.md) | m_package.m_shipper_id → m_shipper.m_shipper_id | NO ACTION |
+| [M_SHIPPERLABELS](../../../source/data-model/m/m_shipperlabels.md) | m_package.m_shipperlabels_id → m_shipperlabels.m_shipperlabels_id | NO ACTION |
+| [M_SHIPPERPACKAGING](../../../source/data-model/m/m_shipperpackaging.md) | m_package.m_shipperpackaging_id → m_shipperpackaging.m_shipperpackaging_id | NO ACTION |
+| [M_SHIPPERPICKUPTYPES](../../../source/data-model/m/m_shipperpickuptypes.md) | m_package.m_shipperpickuptypes_id → m_shipperpickuptypes.m_shipperpickuptypes_id | NO ACTION |
+
+**Declared — referenced by**
+
+| table | columns | on delete |
+|---|---|---|
+| [M_PACKAGELINE](../../../source/data-model/m/m_packageline.md) | m_packageline.m_package_id → m_package.m_package_id | NO ACTION |
+| [M_PACKAGEMPS](../../../source/data-model/m/m_packagemps.md) | m_packagemps.m_package_id → m_package.m_package_id | NO ACTION |
+| [M_SHIPPINGTRANSACTION](../../../source/data-model/m/m_shippingtransaction.md) | m_shippingtransaction.m_package_id → m_package.m_package_id | NO ACTION |
+
+```mermaid
+erDiagram
+  C_BPARTNER_LOCATION ||--o{ M_PACKAGE : ""
+  C_BP_SHIPPINGACCT ||--o{ M_PACKAGE : ""
+  C_CURRENCY ||--o{ M_PACKAGE : ""
+  C_UOM ||--o{ M_PACKAGE : ""
+  M_INOUT ||--o{ M_PACKAGE : ""
+  M_PACKAGE ||--o{ M_PACKAGELINE : ""
+  M_PACKAGE ||--o{ M_PACKAGEMPS : ""
+  M_PACKAGE ||--o{ M_SHIPPINGTRANSACTION : ""
+  M_SHIPPER ||--o{ M_PACKAGE : ""
+  M_SHIPPERLABELS ||--o{ M_PACKAGE : ""
+  M_SHIPPERPACKAGING ||--o{ M_PACKAGE : ""
+  M_SHIPPERPICKUPTYPES ||--o{ M_PACKAGE : ""
+```
+
+## How it changes
+
+- updates: **po_only**
+- deletes: **never_deleted_in_code**
+- change log: **unknown**
+- evidence: 0 citation(s)
+- status: **hypothesis**
+
+## Writers and readers
+
+_Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
+
+| actor | name | declared | observed | window |
+|---|---|---|---|---|
+| routine | `m_packagelines_avail_v` | read |  |  |
+
+## Schema history
+
+194 change(s); the latest:
+
+| applied | release | operation | column | tickets |
+|---|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_14_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_13_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_16_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_12_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `modify_column` | DOCUMENTNO | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_13_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_8_tmp | IDEMPIERE-3862 |
+
+## Notes
+
+<!-- ekos:manual id="table.m_package.notes" -->
+_Business notes about this table._
+<!-- /ekos:manual -->

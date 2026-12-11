@@ -1,0 +1,199 @@
+---
+title: "ADEMPIERE.A_DEPRECIATION_ENTRY"
+order: 385
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.4373ce
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.A_DEPRECIATION_ENTRY
+
+<!-- ekos:manual id="source-adempiere.a_depreciation_entry" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `A_DEPRECIATION_ENTRY_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 2 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `A_ENTRY_TYPE` | `VARCHAR2(3 CHAR)` | null | yes |  |  |  |  |  |
+| 4 | `C_CURRENCY_ID` | `NUMBER(10,0)` | NOT NULL | yes |  | [ADEMPIERE.C_CURRENCY.C_CURRENCY_ID](../../source/tables/adempiere.c_currency.md) |  |  |  |
+| 5 | `C_PERIOD_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_PERIOD.C_PERIOD_ID](../../source/tables/adempiere.c_period.md) |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `DATEDOC` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `DOCUMENTNO` | `VARCHAR2(60 CHAR)` | NOT NULL |  |  |  |  |  |  |
+| 9 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 10 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 11 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 12 | `PROCESSING` | `CHAR(1)` | NOT NULL |  |  |  |  |  |  |
+| 13 | `PROCESSED` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 14 | `POSTINGTYPE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 15 | `GL_CATEGORY_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.GL_CATEGORY.GL_CATEGORY_ID](../../source/tables/adempiere.gl_category.md) |  |  |  |
+| 16 | `DESCRIPTION` | `VARCHAR2(510 CHAR)` | null | yes |  |  |  |  |  |
+| 17 | `DATEACCT` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 18 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 19 | `C_DOCTYPE_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_DOCTYPE.C_DOCTYPE_ID](../../source/tables/adempiere.c_doctype.md) |  |  |  |
+| 20 | `C_ACCTSCHEMA_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_ACCTSCHEMA.C_ACCTSCHEMA_ID](../../source/tables/adempiere.c_acctschema.md) |  |  |  |
+| 21 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 22 | `A_DEPRECIATION_ENTRY_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+| 23 | `DOCSTATUS` | `VARCHAR2(2 CHAR)` | NOT NULL | yes |  |  |  |  |  |
+| 24 | `DOCACTION` | `CHAR(2)` | NOT NULL | yes |  |  |  |  |  |
+| 25 | `ISAPPROVED` | `CHAR(1)` | NOT NULL |  |  |  |  |  |  |
+| 26 | `POSTED` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 27 | `PROCESSEDON` | `NUMBER` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.C_ACCTSCHEMA](../../source/tables/adempiere.c_acctschema.md) | C_ACCTSCHEMA_ID → C_ACCTSCHEMA_ID | CACCTSCHEMA_ADEPRECIATIONENTRY |
+| → references | [ADEMPIERE.C_CURRENCY](../../source/tables/adempiere.c_currency.md) | C_CURRENCY_ID → C_CURRENCY_ID | CCURRENCY_ADEPRECIATIONENTRY |
+| → references | [ADEMPIERE.C_DOCTYPE](../../source/tables/adempiere.c_doctype.md) | C_DOCTYPE_ID → C_DOCTYPE_ID | CDOCTYPE_ADEPRECIATIONENTRY |
+| → references | [ADEMPIERE.C_PERIOD](../../source/tables/adempiere.c_period.md) | C_PERIOD_ID → C_PERIOD_ID | CPERIOD_ADEPRECIATIONENTRY |
+| → references | [ADEMPIERE.GL_CATEGORY](../../source/tables/adempiere.gl_category.md) | GL_CATEGORY_ID → GL_CATEGORY_ID | GLCATEGORY_ADEPRECIATIONENTRY |
+| ← referenced by | [ADEMPIERE.A_DEPRECIATION_EXP](../../source/tables/adempiere.a_depreciation_exp.md) | A_DEPRECIATION_ENTRY_ID → A_DEPRECIATION_ENTRY_ID | ADEPRECIATIONENTRY_ADEPRECIATI |
+
+```mermaid
+erDiagram
+  ADEMPIERE_A_DEPRECIATION_ENTRY {
+    NUMBER A_DEPRECIATION_ENTRY_ID PK
+    NUMBER AD_CLIENT_ID
+    VARCHAR2 A_ENTRY_TYPE
+    NUMBER C_CURRENCY_ID FK
+    NUMBER C_PERIOD_ID FK
+    NUMBER CREATEDBY
+    DATE DATEDOC
+    VARCHAR2 DOCUMENTNO
+    CHAR ISACTIVE
+    NUMBER UPDATEDBY
+    DATE UPDATED
+    CHAR PROCESSING
+    CHAR PROCESSED
+    CHAR POSTINGTYPE
+    NUMBER GL_CATEGORY_ID FK
+    VARCHAR2 DESCRIPTION
+    DATE DATEACCT
+    DATE CREATED
+    NUMBER C_DOCTYPE_ID FK
+    NUMBER C_ACCTSCHEMA_ID FK
+    NUMBER AD_ORG_ID
+    VARCHAR2 A_DEPRECIATION_ENTRY_UU
+    VARCHAR2 DOCSTATUS
+    CHAR DOCACTION
+    CHAR ISAPPROVED
+    CHAR POSTED
+    NUMBER PROCESSEDON
+  }
+  ADEMPIERE_C_ACCTSCHEMA {
+    NUMBER C_ACCTSCHEMA_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_CURRENCY_ID FK
+    NUMBER C_PERIOD_ID FK
+    NUMBER M_COSTTYPE_ID FK
+    NUMBER AD_ORGONLY_ID FK
+  }
+  ADEMPIERE_C_CURRENCY {
+    NUMBER C_CURRENCY_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+  }
+  ADEMPIERE_C_DOCTYPE {
+    NUMBER C_DOCTYPE_ID PK
+    NUMBER C_DOCTYPEPROFORMA_ID FK
+    NUMBER C_DOCTYPESHIPMENT_ID FK
+    NUMBER C_DOCTYPEINVOICE_ID FK
+    NUMBER DOCNOSEQUENCE_ID FK
+    NUMBER GL_CATEGORY_ID FK
+    NUMBER AD_PRINTFORMAT_ID FK
+    NUMBER C_DOCTYPEDIFFERENCE_ID FK
+    NUMBER DEFINITESEQUENCE_ID FK
+  }
+  ADEMPIERE_C_PERIOD {
+    NUMBER C_PERIOD_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_YEAR_ID FK
+  }
+  ADEMPIERE_GL_CATEGORY {
+    NUMBER GL_CATEGORY_ID PK
+  }
+  ADEMPIERE_A_DEPRECIATION_EXP {
+    NUMBER A_DEPRECIATION_EXP_ID PK
+    NUMBER A_ASSET_ID FK
+    NUMBER DR_ACCOUNT_ID FK
+    NUMBER CR_ACCOUNT_ID FK
+    NUMBER A_ASSET_ADDITION_ID FK
+    NUMBER A_ASSET_DISPOSED_ID FK
+    NUMBER A_DEPRECIATION_ENTRY_ID FK
+    NUMBER A_ACCOUNT_NUMBER_ACCT FK
+    NUMBER C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE_A_DEPRECIATION_ENTRY }o--|| ADEMPIERE_C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE_A_DEPRECIATION_ENTRY }o--|| ADEMPIERE_C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE_A_DEPRECIATION_ENTRY }o--|| ADEMPIERE_C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE_A_DEPRECIATION_ENTRY }o--|| ADEMPIERE_C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE_A_DEPRECIATION_ENTRY }o--o| ADEMPIERE_GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE_C_ACCTSCHEMA }o--o| ADEMPIERE_C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE_C_ACCTSCHEMA }o--|| ADEMPIERE_C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE_C_DOCTYPE }o--o| ADEMPIERE_C_DOCTYPE : "C_DOCTYPEDIFFERENCE_ID"
+  ADEMPIERE_C_DOCTYPE }o--o| ADEMPIERE_C_DOCTYPE : "C_DOCTYPEINVOICE_ID"
+  ADEMPIERE_C_DOCTYPE }o--o| ADEMPIERE_C_DOCTYPE : "C_DOCTYPEPROFORMA_ID"
+  ADEMPIERE_C_DOCTYPE }o--o| ADEMPIERE_C_DOCTYPE : "C_DOCTYPESHIPMENT_ID"
+  ADEMPIERE_C_DOCTYPE }o--|| ADEMPIERE_GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE_A_DEPRECIATION_EXP }o--o| ADEMPIERE_A_DEPRECIATION_ENTRY : "A_DEPRECIATION_ENTRY_ID"
+  ADEMPIERE_A_DEPRECIATION_EXP }o--o| ADEMPIERE_C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.A_DEPRECIATION_ENTRY` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__A_DEPRECIATION_ENTRY](../../target/silver/tables/adempiere__a_depreciation_entry.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `A_DEPRECIATION_ENTRY_ID` | `ADEMPIERE__A_DEPRECIATION_ENTRY.A_DEPRECIATION_ENTRY_ID` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__A_DEPRECIATION_ENTRY.AD_CLIENT_ID` |  |  |
+| `A_ENTRY_TYPE` | `ADEMPIERE__A_DEPRECIATION_ENTRY.A_ENTRY_TYPE` |  |  |
+| `C_CURRENCY_ID` | `ADEMPIERE__A_DEPRECIATION_ENTRY.C_CURRENCY_ID` |  |  |
+| `C_PERIOD_ID` | `ADEMPIERE__A_DEPRECIATION_ENTRY.C_PERIOD_ID` |  |  |
+| `CREATEDBY` | `ADEMPIERE__A_DEPRECIATION_ENTRY.CREATEDBY` |  |  |
+| `DATEDOC` | `ADEMPIERE__A_DEPRECIATION_ENTRY.DATEDOC` |  |  |
+| `DOCUMENTNO` | `ADEMPIERE__A_DEPRECIATION_ENTRY.DOCUMENTNO` |  |  |
+| `ISACTIVE` | `ADEMPIERE__A_DEPRECIATION_ENTRY.ISACTIVE` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__A_DEPRECIATION_ENTRY.UPDATEDBY` |  |  |
+| `UPDATED` | `ADEMPIERE__A_DEPRECIATION_ENTRY.UPDATED` |  |  |
+| `PROCESSING` | `ADEMPIERE__A_DEPRECIATION_ENTRY.PROCESSING` |  |  |
+| `PROCESSED` | `ADEMPIERE__A_DEPRECIATION_ENTRY.PROCESSED` |  |  |
+| `POSTINGTYPE` | `ADEMPIERE__A_DEPRECIATION_ENTRY.POSTINGTYPE` |  |  |
+| `GL_CATEGORY_ID` | `ADEMPIERE__A_DEPRECIATION_ENTRY.GL_CATEGORY_ID` |  |  |
+| `DESCRIPTION` | `ADEMPIERE__A_DEPRECIATION_ENTRY.DESCRIPTION` |  |  |
+| `DATEACCT` | `ADEMPIERE__A_DEPRECIATION_ENTRY.DATEACCT` |  |  |
+| `CREATED` | `ADEMPIERE__A_DEPRECIATION_ENTRY.CREATED` |  |  |
+| `C_DOCTYPE_ID` | `ADEMPIERE__A_DEPRECIATION_ENTRY.C_DOCTYPE_ID` |  |  |
+| `C_ACCTSCHEMA_ID` | `ADEMPIERE__A_DEPRECIATION_ENTRY.C_ACCTSCHEMA_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__A_DEPRECIATION_ENTRY.AD_ORG_ID` |  |  |
+| `A_DEPRECIATION_ENTRY_UU` | `ADEMPIERE__A_DEPRECIATION_ENTRY.A_DEPRECIATION_ENTRY_UU` |  |  |
+| `DOCSTATUS` | `ADEMPIERE__A_DEPRECIATION_ENTRY.DOCSTATUS` |  |  |
+| `DOCACTION` | `ADEMPIERE__A_DEPRECIATION_ENTRY.DOCACTION` |  |  |
+| `ISAPPROVED` | `ADEMPIERE__A_DEPRECIATION_ENTRY.ISAPPROVED` |  |  |
+| `POSTED` | `ADEMPIERE__A_DEPRECIATION_ENTRY.POSTED` |  |  |
+| `PROCESSEDON` | `ADEMPIERE__A_DEPRECIATION_ENTRY.PROCESSEDON` |  |  |

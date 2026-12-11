@@ -1,0 +1,733 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "f4aa9bc7-c256-5265-8958-5dc9d549cf3d"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__M_PRODUCT_ACCT",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.M_PRODUCT_ACCT",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "M_PRODUCT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_ACCTSCHEMA_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "P_REVENUE_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_EXPENSE_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_ASSET_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_PURCHASEPRICEVARIANCE_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_INVOICEPRICEVARIANCE_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_COGS_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_TRADEDISCOUNTREC_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_TRADEDISCOUNTGRANT_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_INVENTORYCLEARING_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_COSTADJUSTMENT_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_WIP_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_METHODCHANGEVARIANCE_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_USAGEVARIANCE_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_RATEVARIANCE_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_MIXVARIANCE_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_FLOORSTOCK_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_COSTOFPRODUCTION_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_LABOR_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_BURDEN_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_OUTSIDEPROCESSING_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_OVERHEAD_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_SCRAP_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "P_AVERAGECOSTVARIANCE_ACCT",
+       "type": "bigint"
+      },
+      {
+       "name": "M_PRODUCT_ACCT_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "P_LANDEDCOSTCLEARING_ACCT",
+       "type": "bigint"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_ACCTSCHEMA_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "C_ACCTSCHEMA_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_acctschema_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "M_PRODUCT_ACCT_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "M_PRODUCT_ACCT_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"m_product_acct_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "M_PRODUCT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "M_PRODUCT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"m_product_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_ASSET_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_ASSET_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_asset_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_AVERAGECOSTVARIANCE_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_AVERAGECOSTVARIANCE_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_averagecostvariance_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_BURDEN_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_BURDEN_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_burden_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_COGS_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_COGS_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_cogs_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_COSTADJUSTMENT_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_COSTADJUSTMENT_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_costadjustment_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_COSTOFPRODUCTION_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_COSTOFPRODUCTION_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_costofproduction_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_EXPENSE_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_EXPENSE_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_expense_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_FLOORSTOCK_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_FLOORSTOCK_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_floorstock_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_INVENTORYCLEARING_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_INVENTORYCLEARING_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_inventoryclearing_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_INVOICEPRICEVARIANCE_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_INVOICEPRICEVARIANCE_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_invoicepricevariance_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_LABOR_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_LABOR_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_labor_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_LANDEDCOSTCLEARING_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_LANDEDCOSTCLEARING_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_landedcostclearing_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_METHODCHANGEVARIANCE_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_METHODCHANGEVARIANCE_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_methodchangevariance_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_MIXVARIANCE_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_MIXVARIANCE_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_mixvariance_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_OUTSIDEPROCESSING_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_OUTSIDEPROCESSING_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_outsideprocessing_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_OVERHEAD_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_OVERHEAD_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_overhead_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_PURCHASEPRICEVARIANCE_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_PURCHASEPRICEVARIANCE_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_purchasepricevariance_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_RATEVARIANCE_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_RATEVARIANCE_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_ratevariance_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_REVENUE_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_REVENUE_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_revenue_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_SCRAP_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_SCRAP_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_scrap_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_TRADEDISCOUNTGRANT_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_TRADEDISCOUNTGRANT_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_tradediscountgrant_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_TRADEDISCOUNTREC_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_TRADEDISCOUNTREC_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_tradediscountrec_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_USAGEVARIANCE_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_USAGEVARIANCE_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_usagevariance_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "P_WIP_ACCT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "P_WIP_ACCT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"p_wip_acct\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_ACCT",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+---
+title: "ADEMPIERE__AD_PINSTANCE_PARA"
+order: 298
+ekos_generated: true
+doc_id: DM-TGT-PHY
+purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
+owner: "Data Engineer"
+status: generated
+version: 1.7c4ab4
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE__AD_PINSTANCE_PARA
+
+|  |  |
+|---|---|
+| Source | [ADEMPIERE.AD_PINSTANCE_PARA](../../../source/tables/adempiere.ad_pinstance_para.md) |
+| Bronze | `bronze_idem_ADEMPIERE.AD_PINSTANCE_PARA` |
+| Relation | `silver_ADEMPIERE.AD_PINSTANCE_PARA` |
+| File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_PINSTANCE_PARA.sql` |
+| Materialized | table |
+| Key | AD_PINSTANCE_ID, SEQNO |
+
+## Columns
+
+| Column | Type | Description | Tests | From source | Transform |
+|---|---|---|---|---|---|
+| `AD_PINSTANCE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_PINSTANCE."AD_PINSTANCE_ID" | [ADEMPIERE.AD_PINSTANCE_PARA.AD_PINSTANCE_ID](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."ad_pinstance_id"` |
+| `SEQNO` | `bigint` |  | not_null | [ADEMPIERE.AD_PINSTANCE_PARA.SEQNO](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."seqno"` |
+| `PARAMETERNAME` | `varchar` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.PARAMETERNAME](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."parametername"` |
+| `P_NUMBER` | `decimal(38,10)` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.P_NUMBER](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."p_number"` |
+| `P_NUMBER_TO` | `decimal(38,10)` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.P_NUMBER_TO](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."p_number_to"` |
+| `P_DATE` | `timestamp(6)` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.P_DATE](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."p_date"` |
+| `P_DATE_TO` | `timestamp(6)` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.P_DATE_TO](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."p_date_to"` |
+| `AD_CLIENT_ID` | `bigint` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.AD_CLIENT_ID](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.AD_ORG_ID](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_PINSTANCE_PARA.CREATED](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.CREATEDBY](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_PINSTANCE_PARA.UPDATED](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.UPDATEDBY](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."updatedby"` |
+| `ISACTIVE` | `boolean` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.ISACTIVE](../../../source/tables/adempiere.ad_pinstance_para.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_PINSTANCE_PARA_UU` | `varchar` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.AD_PINSTANCE_PARA_UU](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."ad_pinstance_para_uu"` |
+| `INFO` | `varchar` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.INFO](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."info"` |
+| `INFO_TO` | `varchar` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.INFO_TO](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."info_to"` |
+| `P_STRING` | `varchar` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.P_STRING](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."p_string"` |
+| `P_STRING_TO` | `varchar` |  |  | [ADEMPIERE.AD_PINSTANCE_PARA.P_STRING_TO](../../../source/tables/adempiere.ad_pinstance_para.md) | `latest."p_string_to"` |
+| `ISNOTCLAUSE` | `boolean` |  | not_null | [ADEMPIERE.AD_PINSTANCE_PARA.ISNOTCLAUSE](../../../source/tables/adempiere.ad_pinstance_para.md) | `CASE latest."isnotclause" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+
+## Tests
+
+| Column | Test | Rule | Evidence | Last result |
+|---|---|---|---|---|
+| _model_ | unique combination (AD_PINSTANCE_ID, SEQNO) | primary-key | the source's primary key | — |
+| `AD_PINSTANCE_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_PINSTANCE_ID` | relationships → ADEMPIERE__AD_PINSTANCE."AD_PINSTANCE_ID" | foreign-key | foreign key ADPINSTANCE_ADPINSTANCEPARA | — |
+| `SEQNO` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
+| `ISNOTCLAUSE` | not_null | not-null | the source column is NOT NULL | — |
+
+## SQL
+
+```sql
+-- Generated by ekos-lakehouse (RFC 0193). Do not edit: regenerate.
+{{ config(materialized='table', schema='silver_ADEMPIERE', alias='AD_PINSTANCE_PARA') }}
+
+with bronze as (
+    select * from {{ source('bronze_idem_ADEMPIERE', 'AD_PINSTANCE_PARA') }}
+),
+
+latest as (
+    select
+        *,
+        row_number() over (
+            partition by "AD_PINSTANCE_ID", "SEQNO"
+            order by "_ekos_loaded_at" desc
+        ) as "_ekos_rn"
+    from bronze
+)
+
+select
+    "AD_PINSTANCE_ID",
+    "SEQNO",
+    "PARAMETERNAME",
+    "P_NUMBER",
+    "P_NUMBER_TO",
+    "P_DATE",
+    "P_DATE_TO",
+    "AD_CLIENT_ID",
+    "AD_ORG_ID",
+    "CREATED",
+    "CREATEDBY",
+    "UPDATED",
+    "UPDATEDBY",
+    case "ISACTIVE" when 'Y' then true when 'N' then false end as "ISACTIVE",
+    "AD_PINSTANCE_PARA_UU",
+    "INFO",
+    "INFO_TO",
+    "P_STRING",
+    "P_STRING_TO",
+    case "ISNOTCLAUSE" when 'Y' then true when 'N' then false end as "ISNOTCLAUSE",
+    "_ekos_loaded_at" as "_ekos_bronze_loaded_at"
+from latest
+where "_ekos_rn" = 1 and "_ekos_op" != 'delete'
+```

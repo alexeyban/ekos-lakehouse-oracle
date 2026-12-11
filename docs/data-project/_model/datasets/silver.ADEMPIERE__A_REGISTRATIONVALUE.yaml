@@ -1,0 +1,199 @@
+name: iceberg.silver_ADEMPIERE.A_REGISTRATIONVALUE
+layer: silver
+model: ADEMPIERE__A_REGISTRATIONVALUE
+page: target/silver/tables/adempiere__a_registrationvalue.md
+doc_id: DM-TGT-PHY
+specification: TR-298
+description: ''
+primary_key:
+- A_REGISTRATION_ID
+- A_REGISTRATIONATTRIBUTE_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-6000
+  expression: one row per (A_REGISTRATION_ID, A_REGISTRATIONATTRIBUTE_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE
+columns:
+- name: A_REGISTRATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5992
+    expression: A_REGISTRATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5993
+    expression: A_REGISTRATION_ID IN (SELECT "A_REGISTRATION_ID" FROM ADEMPIERE__A_REGISTRATION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.A_REGISTRATION_ID
+  transformation:
+  - latest."a_registration_id"
+- name: A_REGISTRATIONATTRIBUTE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5990
+    expression: A_REGISTRATIONATTRIBUTE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5991
+    expression: A_REGISTRATIONATTRIBUTE_ID IN (SELECT "A_REGISTRATIONATTRIBUTE_ID" FROM ADEMPIERE__A_REGISTRATIONATTRIBUTE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.A_REGISTRATIONATTRIBUTE_ID
+  transformation:
+  - latest."a_registrationattribute_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5988
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5989
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5996
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5994
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5995
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5998
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5999
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5997
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: A_REGISTRATIONVALUE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE.A_REGISTRATIONVALUE_UU
+  transformation:
+  - latest."a_registrationvalue_uu"

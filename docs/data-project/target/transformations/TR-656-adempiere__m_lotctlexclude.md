@@ -1,0 +1,67 @@
+---
+title: "TR-656 ADEMPIERE__M_LOTCTLEXCLUDE"
+order: 1055
+ekos_generated: true
+doc_id: PR-TR
+purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
+owner: "Data Engineer"
+status: generated
+version: 1.b55581
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# TR-656 ADEMPIERE__M_LOTCTLEXCLUDE
+
+|  |  |
+|---|---|
+| ID | TR-656 |
+| Input | `bronze_idem_ADEMPIERE.M_LOTCTLEXCLUDE` (from [ADEMPIERE.M_LOTCTLEXCLUDE](../../source/tables/adempiere.m_lotctlexclude.md)) |
+| Output | `silver_ADEMPIERE.M_LOTCTLEXCLUDE` — [model page](../../target/silver/tables/adempiere__m_lotctlexclude.md) |
+| Type | deduplication, filter, standardization |
+| Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
+| Owner | _not stated (`owners` in lakehouse-docs.toml)_ |
+| Specification | complete |
+
+## Logic
+
+1. (bronze) Read `bronze_idem_ADEMPIERE.M_LOTCTLEXCLUDE`.
+2. (bronze) Keep every input column.
+3. (latest) Read `bronze`.
+4. (latest) Number the rows of each `M_LOTCTLEXCLUDE_ID` by `_ekos_loaded_at`, newest first.
+5. (latest) Keep every input column.
+6. (result) Read `latest`.
+7. (result) Keep the latest row per `M_LOTCTLEXCLUDE_ID` by `_ekos_loaded_at`.
+8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
+9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+10. (result) `ISSOTRX` = computed as `CASE "ISSOTRX" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+11. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+12. (result) Pass through `M_LOTCTLEXCLUDE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `M_LOTCTL_ID`, `AD_TABLE_ID`, `M_LOTCTLEXCLUDE_UU`.
+
+## Business rules and constraints
+
+| ID | Rule | Checked by |
+|---|---|---|
+| CON-1506 | `silver_ADEMPIERE.M_LOTCTLEXCLUDE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSOTRX`, `M_LOTCTLEXCLUDE_ID`, `M_LOTCTL_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2349 | `silver_ADEMPIERE.M_LOTCTLEXCLUDE` has one row per `M_LOTCTLEXCLUDE_ID`. | unique: not run |
+| CON-5122 | `ADEMPIERE__M_LOTCTLEXCLUDE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-5123 | `ADEMPIERE__M_LOTCTLEXCLUDE`.`M_LOTCTL_ID` references ADEMPIERE__M_LOTCTL."M_LOTCTL_ID". | relationships → ADEMPIERE__M_LOTCTL."M_LOTCTL_ID": not run |
+
+## Error handling
+
+- Rows dropped, not kept anywhere: older versions of each M_LOTCTLEXCLUDE_ID; rows deleted in the source (tombstones).
+- 14 test(s) stop the build when they fail: `dbt build` skips the models downstream and the table's health becomes `failing`.
+
+## Outputs
+
+- `silver_ADEMPIERE.M_LOTCTLEXCLUDE` — [model page](../../target/silver/tables/adempiere__m_lotctlexclude.md)
+- run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
+- no rejected-records table
+
+## Why
+
+<!-- ekos:manual id="tr-adempiere__m_lotctlexclude-why" -->
+_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- /ekos:manual -->

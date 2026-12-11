@@ -1,0 +1,210 @@
+name: iceberg.silver_ADEMPIERE.TESTUUDET
+layer: silver
+model: ADEMPIERE__TESTUUDET
+page: target/silver/tables/adempiere__testuudet.md
+doc_id: DM-TGT-PHY
+specification: TR-824
+description: ''
+primary_key:
+- TESTUUDET_UU
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.TESTUUDET
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15893
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15894
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15895
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15896
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ALTTESTUU_UU
+  type: varchar
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15897
+    expression: ALTTESTUU_UU IN (SELECT "TESTUU_UU" FROM ADEMPIERE__TESTUU)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.ALTTESTUU_UU
+  transformation:
+  - latest."alttestuu_uu"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15898
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15899
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15900
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15901
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15902
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.NAME
+  transformation:
+  - latest."name"
+- name: TESTUUDET_UU
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15903
+    expression: TESTUUDET_UU IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15904
+    expression: one row per TESTUUDET_UU
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.TESTUUDET_UU
+  transformation:
+  - latest."testuudet_uu"
+- name: TESTUU_UU
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15905
+    expression: TESTUU_UU IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15906
+    expression: TESTUU_UU IN (SELECT "TESTUU_UU" FROM ADEMPIERE__TESTUU)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.TESTUU_UU
+  transformation:
+  - latest."testuu_uu"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15907
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-15908
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-15909
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: TESTUU_UUS
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.TESTUUDET.TESTUU_UUS
+  transformation:
+  - latest."testuu_uus"

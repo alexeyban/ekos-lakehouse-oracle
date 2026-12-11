@@ -1,0 +1,151 @@
+---
+title: "C_PROJECTPHASE"
+order: 142
+ekos_generated: true
+ekos_estate_version: 5
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.2319cf
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# C_PROJECTPHASE
+
+Area [C](../../../source/data-model/c/index.md) · class **business** (proposed) · read from database `idempiere-db` (owner `adempiere`)
+
+Application model: `org.compiere.model.X_C_ProjectPhase`, access level 3 - Client - Org.
+
+## Columns
+
+| column | type | key | not null | business name | references (code) | nulls | distinct |
+|---|---|---|---|---|---|---|---|
+| `c_project_id` | numeric(10,0) |  | yes | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
+| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
+| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
+| `isactive` | character(1) |  | yes | Active |  |  |  |
+| `created` | timestamp without time zone |  | yes | Created |  |  |  |
+| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
+| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
+| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
+| `description` | character varying(255) |  |  | Description |  |  |  |
+| `startdate` | timestamp without time zone |  |  | Start Date |  |  |  |
+| `enddate` | timestamp without time zone |  |  | End Date |  |  |  |
+| `iscomplete` | character(1) |  | yes | Complete |  |  |  |
+| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
+| `priceactual` | numeric |  |  | Unit Price |  |  |  |
+| `generateorder` | character(1) |  |  | Generate Order |  |  |  |
+| `c_order_id` | numeric(10,0) |  |  | Order | [C_ORDER](../../../source/data-model/c/c_order.md) |  |  |
+| `c_phase_id` | numeric(10,0) |  |  | Standard Phase | [C_PHASE](../../../source/data-model/c/c_phase.md) |  |  |
+| `c_projectphase_id` | numeric(10,0) | PK | yes | Project Phase |  |  |  |
+| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
+| `name` | character varying(60) |  | yes | Name |  |  |  |
+| `qty` | numeric |  |  | Quantity |  |  |  |
+| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
+| `committedamt` | numeric |  | yes | Committed Amount |  |  |  |
+| `iscommitceiling` | character(1) |  | yes | Commitment is Ceiling |  |  |  |
+| `projinvoicerule` | character(1) |  |  | Invoice Rule |  |  |  |
+| `plannedamt` | numeric |  | yes | Planned Amount |  |  |  |
+| `c_projectphase_uu` | character varying(36) |  |  | C_ProjectPhase_UU |  |  |  |
+
+*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+
+## Keys and references
+
+**Declared — references**
+
+| table | columns | on delete |
+|---|---|---|
+| [C_ORDER](../../../source/data-model/c/c_order.md) | c_projectphase.c_order_id → c_order.c_order_id | NO ACTION |
+| [C_PHASE](../../../source/data-model/c/c_phase.md) | c_projectphase.c_phase_id → c_phase.c_phase_id | NO ACTION |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | c_projectphase.c_project_id → c_project.c_project_id | NO ACTION |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | c_projectphase.m_product_id → m_product.m_product_id | NO ACTION |
+
+**Declared — referenced by**
+
+| table | columns | on delete |
+|---|---|---|
+| [C_CASHPLANLINE](../../../source/data-model/c/c_cashplanline.md) | c_cashplanline.c_projectphase_id → c_projectphase.c_projectphase_id | NO ACTION |
+| [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) | c_invoiceline.c_projectphase_id → c_projectphase.c_projectphase_id | SET NULL |
+| [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) | c_orderline.c_projectphase_id → c_projectphase.c_projectphase_id | SET NULL |
+| [C_PROJECTLINE](../../../source/data-model/c/c_projectline.md) | c_projectline.c_projectphase_id → c_projectphase.c_projectphase_id | SET NULL |
+| [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) | c_projecttask.c_projectphase_id → c_projectphase.c_projectphase_id | CASCADE |
+| [FACT_ACCT](../../../source/data-model/fact/fact_acct.md) | fact_acct.c_projectphase_id → c_projectphase.c_projectphase_id | SET NULL |
+| [FACT_ACCT_SUMMARY](../../../source/data-model/fact/fact_acct_summary.md) | fact_acct_summary.c_projectphase_id → c_projectphase.c_projectphase_id | NO ACTION |
+| [HR_MOVEMENT](../../../source/data-model/hr/hr_movement.md) | hr_movement.c_projectphase_id → c_projectphase.c_projectphase_id | NO ACTION |
+| [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | m_inoutline.c_projectphase_id → c_projectphase.c_projectphase_id | NO ACTION |
+| [M_PRODUCTION](../../../source/data-model/m/m_production.md) | m_production.c_projectphase_id → c_projectphase.c_projectphase_id | NO ACTION |
+| [S_TIMEEXPENSELINE](../../../source/data-model/s/s_timeexpenseline.md) | s_timeexpenseline.c_projectphase_id → c_projectphase.c_projectphase_id | NO ACTION |
+
+```mermaid
+erDiagram
+  C_ORDER ||--o{ C_PROJECTPHASE : ""
+  C_PHASE ||--o{ C_PROJECTPHASE : ""
+  C_PROJECT ||--o{ C_PROJECTPHASE : ""
+  C_PROJECTPHASE ||--o{ C_CASHPLANLINE : ""
+  C_PROJECTPHASE ||--o{ C_INVOICELINE : ""
+  C_PROJECTPHASE ||--o{ C_ORDERLINE : ""
+  C_PROJECTPHASE ||--o{ C_PROJECTLINE : ""
+  C_PROJECTPHASE ||--o{ C_PROJECTTASK : ""
+  C_PROJECTPHASE ||--o{ FACT_ACCT : ""
+  C_PROJECTPHASE ||--o{ FACT_ACCT_SUMMARY : ""
+  C_PROJECTPHASE ||--o{ HR_MOVEMENT : ""
+  C_PROJECTPHASE ||--o{ M_INOUTLINE : ""
+  C_PROJECTPHASE ||--o{ M_PRODUCTION : ""
+  C_PROJECTPHASE ||--o{ S_TIMEEXPENSELINE : ""
+  M_PRODUCT ||--o{ C_PROJECTPHASE : ""
+```
+
+## How it changes
+
+- updates: **raw_sql_skips_updated**
+- deletes: **never_deleted_in_code**
+- change log: **unknown**
+- evidence: 1 citation(s)
+- status: **hypothesis**
+
+## Writers and readers
+
+_Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
+
+| actor | name | declared | observed | window |
+|---|---|---|---|---|
+| component | `org.adempiere.base` | read, update |  |  |
+
+## Schema history
+
+24 change(s); the latest:
+
+| applied | release | operation | column | tickets |
+|---|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
+
+## Open conflicts
+
+| type | attribute | explanation |
+|---|---|---|
+| `mandatory_but_nullable` | `columns.ProjInvoiceRule.nullable` | unexplained |
+
+## Notes
+
+<!-- ekos:manual id="table.c_projectphase.notes" -->
+_Business notes about this table._
+<!-- /ekos:manual -->

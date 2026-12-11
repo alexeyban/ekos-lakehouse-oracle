@@ -1,0 +1,146 @@
+---
+title: "ADEMPIERE.M_SHIPPINGPROCESSOR"
+order: 817
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.f69eb2
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.M_SHIPPINGPROCESSOR
+
+<!-- ekos:manual id="source-adempiere.m_shippingprocessor" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 2 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `CONNECTIONKEY` | `VARCHAR2(60 CHAR)` | null | yes |  |  |  |  |  |
+| 4 | `CONNECTIONPASSWORD` | `VARCHAR2(60 CHAR)` | NOT NULL |  |  |  |  | credential |  |
+| 5 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `M_SHIPPINGPROCESSOR_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 9 | `M_SHIPPINGPROCESSOR_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+| 10 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 11 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 12 | `USERID` | `VARCHAR2(60 CHAR)` | NOT NULL |  |  |  |  |  |  |
+| 13 | `M_SHIPPINGPROCESSORCFG_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.M_SHIPPINGPROCESSORCFG.M_SHIPPINGPROCESSORCFG_ID](../../source/tables/adempiere.m_shippingprocessorcfg.md) |  |  |  |
+| 14 | `NAME` | `VARCHAR2(60 CHAR)` | NOT NULL | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.M_SHIPPINGPROCESSORCFG](../../source/tables/adempiere.m_shippingprocessorcfg.md) | M_SHIPPINGPROCESSORCFG_ID → M_SHIPPINGPROCESSORCFG_ID | MSHIPPINGPROCESSORCFG_MSHIPPIN |
+| ← referenced by | [ADEMPIERE.C_BP_SHIPPINGACCT](../../source/tables/adempiere.c_bp_shippingacct.md) | M_SHIPPINGPROCESSOR_ID → M_SHIPPINGPROCESSOR_ID | MSHIPPINGPROCESSOR_CBPSHIPPING |
+| ← referenced by | [ADEMPIERE.M_SHIPPER](../../source/tables/adempiere.m_shipper.md) | M_SHIPPINGPROCESSOR_ID → M_SHIPPINGPROCESSOR_ID | MSHIPPINGPROCESSOR_MSHIPPER |
+| ← referenced by | [ADEMPIERE.M_SHIPPINGTRANSACTION](../../source/tables/adempiere.m_shippingtransaction.md) | M_SHIPPINGPROCESSOR_ID → M_SHIPPINGPROCESSOR_ID | MSHIPPINGPROCESSOR_MSHIPPINGTR |
+
+```mermaid
+erDiagram
+  ADEMPIERE_M_SHIPPINGPROCESSOR {
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    VARCHAR2 CONNECTIONKEY
+    VARCHAR2 CONNECTIONPASSWORD
+    DATE CREATED
+    NUMBER CREATEDBY
+    CHAR ISACTIVE
+    NUMBER M_SHIPPINGPROCESSOR_ID PK
+    VARCHAR2 M_SHIPPINGPROCESSOR_UU
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    VARCHAR2 USERID
+    NUMBER M_SHIPPINGPROCESSORCFG_ID FK
+    VARCHAR2 NAME
+  }
+  ADEMPIERE_M_SHIPPINGPROCESSORCFG {
+    NUMBER M_SHIPPINGPROCESSORCFG_ID PK
+  }
+  ADEMPIERE_C_BP_SHIPPINGACCT {
+    NUMBER C_BP_SHIPPINGACCT_ID PK
+    NUMBER C_BPARTNER_ID FK
+    NUMBER C_BPARTNER_LOCATION_ID FK
+    NUMBER M_SHIPPINGPROCESSOR_ID FK
+  }
+  ADEMPIERE_M_SHIPPER {
+    NUMBER M_SHIPPER_ID PK
+    NUMBER C_BPARTNER_ID FK
+    NUMBER M_SHIPPINGPROCESSOR_ID FK
+    NUMBER M_SHIPPERCFG_ID FK
+  }
+  ADEMPIERE_M_SHIPPINGTRANSACTION {
+    NUMBER C_BP_SHIPPINGACCT_ID FK
+    NUMBER C_BPARTNER_LOCATION_ID FK
+    NUMBER C_CURRENCY_ID FK
+    NUMBER C_ORDER_ID FK
+    NUMBER C_UOM_LENGTH_ID FK
+    NUMBER C_UOM_WEIGHT_ID FK
+    NUMBER M_INOUT_ID FK
+    NUMBER M_PACKAGE_ID FK
+    NUMBER M_SHIPPER_ID FK
+    NUMBER M_SHIPPERLABELS_ID FK
+    NUMBER M_SHIPPERPACKAGING_ID FK
+    NUMBER M_SHIPPERPICKUPTYPES_ID FK
+    NUMBER M_SHIPPINGPROCESSOR_ID FK
+    NUMBER M_SHIPPINGTRANSACTION_ID PK
+    NUMBER RETURNBPARTNER_ID FK
+    NUMBER RETURNLOCATION_ID FK
+    NUMBER RETURNUSER_ID FK
+    NUMBER SALESREP_ID FK
+    NUMBER M_WAREHOUSE_ID FK
+    NUMBER C_BPARTNER_ID FK
+    NUMBER AD_USER_ID FK
+    NUMBER C_INVOICE_ID FK
+    NUMBER BILL_LOCATION_ID FK
+    NUMBER HOLDADDRESS_ID FK
+  }
+  ADEMPIERE_M_SHIPPINGPROCESSOR }o--|| ADEMPIERE_M_SHIPPINGPROCESSORCFG : "M_SHIPPINGPROCESSORCFG_ID"
+  ADEMPIERE_C_BP_SHIPPINGACCT }o--o| ADEMPIERE_M_SHIPPINGPROCESSOR : "M_SHIPPINGPROCESSOR_ID"
+  ADEMPIERE_M_SHIPPER }o--o| ADEMPIERE_M_SHIPPINGPROCESSOR : "M_SHIPPINGPROCESSOR_ID"
+  ADEMPIERE_M_SHIPPINGTRANSACTION }o--o| ADEMPIERE_C_BP_SHIPPINGACCT : "C_BP_SHIPPINGACCT_ID"
+  ADEMPIERE_M_SHIPPINGTRANSACTION }o--|| ADEMPIERE_M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE_M_SHIPPINGTRANSACTION }o--o| ADEMPIERE_M_SHIPPINGPROCESSOR : "M_SHIPPINGPROCESSOR_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.M_SHIPPINGPROCESSOR` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__M_SHIPPINGPROCESSOR](../../target/silver/tables/adempiere__m_shippingprocessor.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `AD_CLIENT_ID` | `ADEMPIERE__M_SHIPPINGPROCESSOR.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__M_SHIPPINGPROCESSOR.AD_ORG_ID` |  |  |
+| `CONNECTIONKEY` | `ADEMPIERE__M_SHIPPINGPROCESSOR.CONNECTIONKEY` |  |  |
+| `CONNECTIONPASSWORD` | `ADEMPIERE__M_SHIPPINGPROCESSOR.CONNECTIONPASSWORD` |  |  |
+| `CREATED` | `ADEMPIERE__M_SHIPPINGPROCESSOR.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__M_SHIPPINGPROCESSOR.CREATEDBY` |  |  |
+| `ISACTIVE` | `ADEMPIERE__M_SHIPPINGPROCESSOR.ISACTIVE` |  |  |
+| `M_SHIPPINGPROCESSOR_ID` | `ADEMPIERE__M_SHIPPINGPROCESSOR.M_SHIPPINGPROCESSOR_ID` |  |  |
+| `M_SHIPPINGPROCESSOR_UU` | `ADEMPIERE__M_SHIPPINGPROCESSOR.M_SHIPPINGPROCESSOR_UU` |  |  |
+| `UPDATED` | `ADEMPIERE__M_SHIPPINGPROCESSOR.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__M_SHIPPINGPROCESSOR.UPDATEDBY` |  |  |
+| `USERID` | `ADEMPIERE__M_SHIPPINGPROCESSOR.USERID` |  |  |
+| `M_SHIPPINGPROCESSORCFG_ID` | `ADEMPIERE__M_SHIPPINGPROCESSOR.M_SHIPPINGPROCESSORCFG_ID` |  |  |
+| `NAME` | `ADEMPIERE__M_SHIPPINGPROCESSOR.NAME` |  |  |

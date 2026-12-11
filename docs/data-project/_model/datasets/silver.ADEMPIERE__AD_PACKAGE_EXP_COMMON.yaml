@@ -1,0 +1,456 @@
+name: iceberg.silver_ADEMPIERE.AD_PACKAGE_EXP_COMMON
+layer: silver
+model: ADEMPIERE__AD_PACKAGE_EXP_COMMON
+page: target/silver/tables/adempiere__ad_package_exp_common.md
+doc_id: DM-TGT-PHY
+specification: TR-088
+description: ''
+primary_key:
+- AD_PACKAGE_EXP_COMMON_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON
+columns:
+- name: AD_PACKAGE_EXP_COMMON_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2279
+    expression: AD_PACKAGE_EXP_COMMON_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2280
+    expression: one row per AD_PACKAGE_EXP_COMMON_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_PACKAGE_EXP_COMMON_ID
+  transformation:
+  - latest."ad_package_exp_common_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2274
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2278
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2290
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.ISACTIVE
+  transformation:
+  - latest."isactive"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2288
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2289
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2291
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2292
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_FORM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2275
+    expression: AD_FORM_ID IN (SELECT "AD_FORM_ID" FROM ADEMPIERE__AD_FORM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_FORM_ID
+  transformation:
+  - latest."ad_form_id"
+- name: AD_IMPFORMAT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2276
+    expression: AD_IMPFORMAT_ID IN (SELECT "AD_IMPFORMAT_ID" FROM ADEMPIERE__AD_IMPFORMAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_IMPFORMAT_ID
+  transformation:
+  - latest."ad_impformat_id"
+- name: AD_REPORTVIEW_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2282
+    expression: AD_REPORTVIEW_ID IN (SELECT "AD_REPORTVIEW_ID" FROM ADEMPIERE__AD_REPORTVIEW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_REPORTVIEW_ID
+  transformation:
+  - latest."ad_reportview_id"
+- name: AD_TABLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2284
+    expression: AD_TABLE_ID IN (SELECT "AD_TABLE_ID" FROM ADEMPIERE__AD_TABLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_TABLE_ID
+  transformation:
+  - latest."ad_table_id"
+- name: AD_WORKBENCH_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2286
+    expression: AD_WORKBENCH_ID IN (SELECT "AD_WORKBENCH_ID" FROM ADEMPIERE__AD_WORKBENCH)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_WORKBENCH_ID
+  transformation:
+  - latest."ad_workbench_id"
+- name: DBTYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.DBTYPE
+  transformation:
+  - latest."dbtype"
+- name: PROCESSED
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.PROCESSED
+  transformation:
+  - latest."processed"
+- name: NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.NAME
+  transformation:
+  - latest."name"
+- name: NAME2
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.NAME2
+  transformation:
+  - latest."name2"
+- name: LINE
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.LINE
+  transformation:
+  - latest."line"
+- name: FILE_DIRECTORY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.FILE_DIRECTORY
+  transformation:
+  - latest."file_directory"
+- name: FILENAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.FILENAME
+  transformation:
+  - latest."filename"
+- name: DESTINATION_DIRECTORY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.DESTINATION_DIRECTORY
+  transformation:
+  - latest."destination_directory"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: TYPE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.TYPE
+  transformation:
+  - latest."type"
+- name: TARGET_DIRECTORY
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.TARGET_DIRECTORY
+  transformation:
+  - latest."target_directory"
+- name: SQLSTATEMENT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.SQLSTATEMENT
+  transformation:
+  - latest."sqlstatement"
+- name: PROCESSING
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.PROCESSING
+  transformation:
+  - latest."processing"
+- name: AD_WORKFLOW_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2287
+    expression: AD_WORKFLOW_ID IN (SELECT "AD_WORKFLOW_ID" FROM ADEMPIERE__AD_WORKFLOW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_WORKFLOW_ID
+  transformation:
+  - latest."ad_workflow_id"
+- name: AD_WINDOW_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2285
+    expression: AD_WINDOW_ID IN (SELECT "AD_WINDOW_ID" FROM ADEMPIERE__AD_WINDOW)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_WINDOW_ID
+  transformation:
+  - latest."ad_window_id"
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2283
+    expression: AD_ROLE_ID IN (SELECT "AD_ROLE_ID" FROM ADEMPIERE__AD_ROLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: AD_PROCESS_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2281
+    expression: AD_PROCESS_ID IN (SELECT "AD_PROCESS_ID" FROM ADEMPIERE__AD_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_PROCESS_ID
+  transformation:
+  - latest."ad_process_id"
+- name: AD_MENU_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2277
+    expression: AD_MENU_ID IN (SELECT "AD_MENU_ID" FROM ADEMPIERE__AD_MENU)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_MENU_ID
+  transformation:
+  - latest."ad_menu_id"
+- name: AD_PACKAGE_EXP_COMMON_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_COMMON.AD_PACKAGE_EXP_COMMON_UU
+  transformation:
+  - latest."ad_package_exp_common_uu"

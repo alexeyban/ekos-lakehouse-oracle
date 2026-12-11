@@ -1,0 +1,624 @@
+name: iceberg.silver_ADEMPIERE.W_STORE
+layer: silver
+model: ADEMPIERE__W_STORE
+page: target/silver/tables/adempiere__w_store.md
+doc_id: DM-TGT-PHY
+specification: TR-848
+description: ''
+primary_key:
+- W_STORE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.W_STORE
+columns:
+- name: W_STORE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16254
+    expression: W_STORE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-16255
+    expression: one row per W_STORE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.W_STORE_ID
+  transformation:
+  - latest."w_store_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16225
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-16226
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16227
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16231
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16228
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16229
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16250
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16251
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16247
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.NAME
+  transformation:
+  - latest."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HELP
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.HELP
+  transformation:
+  - latest."help"
+- name: WSTOREEMAIL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WSTOREEMAIL
+  transformation:
+  - latest."wstoreemail"
+- name: WSTOREUSER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WSTOREUSER
+  transformation:
+  - latest."wstoreuser"
+- name: WSTOREUSERPW
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WSTOREUSERPW
+  transformation:
+  - latest."wstoreuserpw"
+- name: WEBINFO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WEBINFO
+  transformation:
+  - latest."webinfo"
+- name: WEBPARAM1
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WEBPARAM1
+  transformation:
+  - latest."webparam1"
+- name: WEBPARAM2
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WEBPARAM2
+  transformation:
+  - latest."webparam2"
+- name: WEBPARAM3
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WEBPARAM3
+  transformation:
+  - latest."webparam3"
+- name: WEBPARAM4
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WEBPARAM4
+  transformation:
+  - latest."webparam4"
+- name: WEBPARAM5
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WEBPARAM5
+  transformation:
+  - latest."webparam5"
+- name: WEBPARAM6
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WEBPARAM6
+  transformation:
+  - latest."webparam6"
+- name: ISMENUASSETS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16233
+    expression: ISMENUASSETS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENUASSETS
+  transformation:
+  - CASE latest."ismenuassets" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISMENUORDERS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16237
+    expression: ISMENUORDERS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENUORDERS
+  transformation:
+  - CASE latest."ismenuorders" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISMENUINVOICES
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16236
+    expression: ISMENUINVOICES IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENUINVOICES
+  transformation:
+  - CASE latest."ismenuinvoices" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISMENUSHIPMENTS
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16242
+    expression: ISMENUSHIPMENTS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENUSHIPMENTS
+  transformation:
+  - latest."ismenushipments"
+- name: ISMENUPAYMENTS
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16238
+    expression: ISMENUPAYMENTS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENUPAYMENTS
+  transformation:
+  - latest."ismenupayments"
+- name: ISMENURFQS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16241
+    expression: ISMENURFQS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENURFQS
+  transformation:
+  - CASE latest."ismenurfqs" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISMENUREQUESTS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16240
+    expression: ISMENUREQUESTS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENUREQUESTS
+  transformation:
+  - CASE latest."ismenurequests" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISMENUINTERESTS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16235
+    expression: ISMENUINTERESTS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENUINTERESTS
+  transformation:
+  - CASE latest."ismenuinterests" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISMENUREGISTRATIONS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16239
+    expression: ISMENUREGISTRATIONS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENUREGISTRATIONS
+  transformation:
+  - CASE latest."ismenuregistrations" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISMENUCONTACT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16234
+    expression: ISMENUCONTACT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISMENUCONTACT
+  transformation:
+  - CASE latest."ismenucontact" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: EMAILHEADER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.EMAILHEADER
+  transformation:
+  - latest."emailheader"
+- name: EMAILFOOTER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.EMAILFOOTER
+  transformation:
+  - latest."emailfooter"
+- name: SALESREP_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16248
+    expression: SALESREP_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-16249
+    expression: SALESREP_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.SALESREP_ID
+  transformation:
+  - latest."salesrep_id"
+- name: M_WAREHOUSE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16245
+    expression: M_WAREHOUSE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-16246
+    expression: M_WAREHOUSE_ID IN (SELECT "M_WAREHOUSE_ID" FROM ADEMPIERE__M_WAREHOUSE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.M_WAREHOUSE_ID
+  transformation:
+  - latest."m_warehouse_id"
+- name: M_PRICELIST_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16243
+    expression: M_PRICELIST_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-16244
+    expression: M_PRICELIST_ID IN (SELECT "M_PRICELIST_ID" FROM ADEMPIERE__M_PRICELIST)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.M_PRICELIST_ID
+  transformation:
+  - latest."m_pricelist_id"
+- name: WEBCONTEXT
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16253
+    expression: WEBCONTEXT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WEBCONTEXT
+  transformation:
+  - latest."webcontext"
+- name: WEBORDEREMAIL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.WEBORDEREMAIL
+  transformation:
+  - latest."weborderemail"
+- name: C_PAYMENTTERM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16230
+    expression: C_PAYMENTTERM_ID IN (SELECT "C_PAYMENTTERM_ID" FROM ADEMPIERE__C_PAYMENTTERM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.C_PAYMENTTERM_ID
+  transformation:
+  - latest."c_paymentterm_id"
+- name: ISDEFAULT
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16232
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.ISDEFAULT
+  transformation:
+  - latest."isdefault"
+- name: URL
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-16252
+    expression: URL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.URL
+  transformation:
+  - latest."url"
+- name: STYLESHEET
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.STYLESHEET
+  transformation:
+  - latest."stylesheet"
+- name: W_STORE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.W_STORE.W_STORE_UU
+  transformation:
+  - latest."w_store_uu"

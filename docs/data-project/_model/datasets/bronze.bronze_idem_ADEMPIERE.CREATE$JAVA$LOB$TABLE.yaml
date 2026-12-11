@@ -1,0 +1,49 @@
+name: iceberg.bronze_idem_ADEMPIERE.CREATE$JAVA$LOB$TABLE
+layer: bronze
+page: source/tables/adempiere.create-java-lob-table.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key: []
+load_mode: full
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-346
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.CREATE$JAVA$LOB$TABLE
+columns:
+- name: NAME
+  type: varchar
+  source_type: VARCHAR2(700 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CREATE$JAVA$LOB$TABLE.NAME
+- name: LOB
+  type: varbinary
+  source_type: BLOB
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CREATE$JAVA$LOB$TABLE.LOB
+- name: LOADTIME
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.CREATE$JAVA$LOB$TABLE.LOADTIME

@@ -1,0 +1,273 @@
+name: iceberg.silver_ADEMPIERE.PA_DASHBOARDPREFERENCE
+layer: silver
+model: ADEMPIERE__PA_DASHBOARDPREFERENCE
+page: target/silver/tables/adempiere__pa_dashboardpreference.md
+doc_id: DM-TGT-PHY
+specification: TR-736
+description: ''
+primary_key:
+- PA_DASHBOARDPREFERENCE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14224
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14225
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14226
+    expression: AD_ROLE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14227
+    expression: AD_ROLE_ID IN (SELECT "AD_ROLE_ID" FROM ADEMPIERE__AD_ROLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14228
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14229
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: COLUMNNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.COLUMNNO
+  transformation:
+  - latest."columnno"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14230
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14231
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14233
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCOLLAPSEDBYDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14234
+    expression: ISCOLLAPSEDBYDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.ISCOLLAPSEDBYDEFAULT
+  transformation:
+  - CASE latest."iscollapsedbydefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSHOWINDASHBOARD
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14235
+    expression: ISSHOWINDASHBOARD IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.ISSHOWINDASHBOARD
+  transformation:
+  - CASE latest."isshowindashboard" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: LINE
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.LINE
+  transformation:
+  - latest."line"
+- name: PA_DASHBOARDCONTENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14236
+    expression: PA_DASHBOARDCONTENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14237
+    expression: PA_DASHBOARDCONTENT_ID IN (SELECT "PA_DASHBOARDCONTENT_ID" FROM ADEMPIERE__PA_DASHBOARDCONTENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.PA_DASHBOARDCONTENT_ID
+  transformation:
+  - latest."pa_dashboardcontent_id"
+- name: PA_DASHBOARDPREFERENCE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14238
+    expression: PA_DASHBOARDPREFERENCE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14239
+    expression: one row per PA_DASHBOARDPREFERENCE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.PA_DASHBOARDPREFERENCE_ID
+  transformation:
+  - latest."pa_dashboardpreference_id"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14240
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14241
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: PA_DASHBOARDPREFERENCE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.PA_DASHBOARDPREFERENCE_UU
+  transformation:
+  - latest."pa_dashboardpreference_uu"
+- name: FLEXGROW
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14232
+    expression: FLEXGROW IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_DASHBOARDPREFERENCE.FLEXGROW
+  transformation:
+  - latest."flexgrow"

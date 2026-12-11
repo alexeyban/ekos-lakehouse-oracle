@@ -1,0 +1,253 @@
+name: iceberg.silver_ADEMPIERE.AD_USERBPACCESS
+layer: silver
+model: ADEMPIERE__AD_USERBPACCESS
+page: target/silver/tables/adempiere__ad_userbpaccess.md
+doc_id: DM-TGT-PHY
+specification: TR-197
+description: ''
+primary_key:
+- AD_USERBPACCESS_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS
+columns:
+- name: AD_USERBPACCESS_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4117
+    expression: AD_USERBPACCESS_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4118
+    expression: one row per AD_USERBPACCESS_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.AD_USERBPACCESS_ID
+  transformation:
+  - latest."ad_userbpaccess_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4115
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4116
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4126
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4123
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4124
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4128
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4129
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4119
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4120
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: BPACCESSTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - B
+  - R
+  rules:
+  - id: DQ-4121
+    expression: BPACCESSTYPE IN ('A', 'B', 'R')
+    dimension: Validity
+  - id: DQ-4122
+    expression: BPACCESSTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.BPACCESSTYPE
+  transformation:
+  - latest."bpaccesstype"
+- name: R_REQUESTTYPE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4127
+    expression: R_REQUESTTYPE_ID IN (SELECT "R_REQUESTTYPE_ID" FROM ADEMPIERE__R_REQUESTTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.R_REQUESTTYPE_ID
+  transformation:
+  - latest."r_requesttype_id"
+- name: DOCBASETYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - APC
+  - API
+  - APP
+  - ARC
+  - ARF
+  - ARI
+  - ARR
+  - CMA
+  - CMB
+  - CMC
+  - DOO
+  - FAA
+  - FAD
+  - FDP
+  - GLD
+  - GLJ
+  - HRP
+  - MCC
+  - MMI
+  - MMM
+  - MMP
+  - MMR
+  - MMS
+  - MOF
+  - MOP
+  - MQO
+  - MXI
+  - MXP
+  - PJI
+  - POO
+  - POR
+  - SOO
+  rules:
+  - id: DQ-4125
+    expression: DOCBASETYPE IN ('APC', 'API', 'APP', 'ARC', 'ARF', 'ARI', 'ARR', 'CMA', 'CMB', 'CMC', 'DOO', 'FAA', 'FAD',
+      'FDP', 'GLD', 'GLJ', 'HRP', 'MCC', 'MMI', 'MMM', 'MMP', 'MMR', 'MMS', 'MOF', 'MOP', 'MQO', 'MXI', 'MXP', 'PJI', 'POO',
+      'POR', 'SOO')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.DOCBASETYPE
+  transformation:
+  - latest."docbasetype"
+- name: AD_USERBPACCESS_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_USERBPACCESS.AD_USERBPACCESS_UU
+  transformation:
+  - latest."ad_userbpaccess_uu"

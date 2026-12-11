@@ -1,0 +1,100 @@
+name: iceberg.silver_ADEMPIERE.AD_ATTRIBUTE_VALUE
+layer: silver
+model: ADEMPIERE__AD_ATTRIBUTE_VALUE
+page: target/silver/tables/adempiere__ad_attribute_value.md
+doc_id: DM-TGT-PHY
+specification: TR-009
+description: Values for user defined attributes
+primary_key:
+- AD_ATTRIBUTE_ID
+- RECORD_ID
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-986
+  expression: one row per (AD_ATTRIBUTE_ID, RECORD_ID)
+  dimension: Uniqueness
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_ATTRIBUTE_VALUE
+columns:
+- name: AD_ATTRIBUTE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-983
+    expression: AD_ATTRIBUTE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-984
+    expression: AD_ATTRIBUTE_ID IN (SELECT "AD_ATTRIBUTE_ID" FROM ADEMPIERE__AD_ATTRIBUTE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTRIBUTE_VALUE.AD_ATTRIBUTE_ID
+  transformation:
+  - bronze."ad_attribute_id"
+- name: RECORD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-985
+    expression: RECORD_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTRIBUTE_VALUE.RECORD_ID
+  transformation:
+  - bronze."record_id"
+- name: V_NUMBER
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTRIBUTE_VALUE.V_NUMBER
+  transformation:
+  - bronze."v_number"
+- name: V_DATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTRIBUTE_VALUE.V_DATE
+  transformation:
+  - bronze."v_date"
+- name: V_STRING
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTRIBUTE_VALUE.V_STRING
+  transformation:
+  - bronze."v_string"
+- name: AD_ATTRIBUTE_VALUE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_ATTRIBUTE_VALUE.AD_ATTRIBUTE_VALUE_UU
+  transformation:
+  - bronze."ad_attribute_value_uu"

@@ -1,0 +1,115 @@
+---
+title: "ADEMPIERE__U_WEBMENU"
+order: 1029
+ekos_generated: true
+doc_id: DM-TGT-PHY
+purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
+owner: "Data Engineer"
+status: generated
+version: 1.900022
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE__U_WEBMENU
+
+|  |  |
+|---|---|
+| Source | [ADEMPIERE.U_WEBMENU](../../../source/tables/adempiere.u_webmenu.md) |
+| Bronze | `bronze_idem_ADEMPIERE.U_WEBMENU` |
+| Relation | `silver_ADEMPIERE.U_WEBMENU` |
+| File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__U_WEBMENU.sql` |
+| Materialized | table |
+| Key | U_WEBMENU_ID |
+
+## Columns
+
+| Column | Type | Description | Tests | From source | Transform |
+|---|---|---|---|---|---|
+| `U_WEBMENU_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.U_WEBMENU.U_WEBMENU_ID](../../../source/tables/adempiere.u_webmenu.md) | `latest."u_webmenu_id"` |
+| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.U_WEBMENU.AD_CLIENT_ID](../../../source/tables/adempiere.u_webmenu.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.U_WEBMENU.AD_ORG_ID](../../../source/tables/adempiere.u_webmenu.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.U_WEBMENU.ISACTIVE](../../../source/tables/adempiere.u_webmenu.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.U_WEBMENU.CREATED](../../../source/tables/adempiere.u_webmenu.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.U_WEBMENU.CREATEDBY](../../../source/tables/adempiere.u_webmenu.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.U_WEBMENU.UPDATED](../../../source/tables/adempiere.u_webmenu.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.U_WEBMENU.UPDATEDBY](../../../source/tables/adempiere.u_webmenu.md) | `latest."updatedby"` |
+| `NAME` | `varchar` |  | not_null | [ADEMPIERE.U_WEBMENU.NAME](../../../source/tables/adempiere.u_webmenu.md) | `latest."name"` |
+| `MENULINK` | `varchar` |  | not_null | [ADEMPIERE.U_WEBMENU.MENULINK](../../../source/tables/adempiere.u_webmenu.md) | `latest."menulink"` |
+| `MODULE` | `varchar` |  | not_null | [ADEMPIERE.U_WEBMENU.MODULE](../../../source/tables/adempiere.u_webmenu.md) | `latest."module"` |
+| `PARENTMENU_ID` | `bigint` |  | relationships → ADEMPIERE__U_WEBMENU."U_WEBMENU_ID" | [ADEMPIERE.U_WEBMENU.PARENTMENU_ID](../../../source/tables/adempiere.u_webmenu.md) | `latest."parentmenu_id"` |
+| `HASSUBMENU` | `boolean` |  | not_null | [ADEMPIERE.U_WEBMENU.HASSUBMENU](../../../source/tables/adempiere.u_webmenu.md) | `CASE latest."hassubmenu" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.U_WEBMENU.DESCRIPTION](../../../source/tables/adempiere.u_webmenu.md) | `latest."description"` |
+| `IMAGELINK` | `varchar` |  |  | [ADEMPIERE.U_WEBMENU.IMAGELINK](../../../source/tables/adempiere.u_webmenu.md) | `latest."imagelink"` |
+| `POSITION` | `varchar` |  |  | [ADEMPIERE.U_WEBMENU.POSITION](../../../source/tables/adempiere.u_webmenu.md) | `latest."position"` |
+| `HELP` | `varchar` |  |  | [ADEMPIERE.U_WEBMENU.HELP](../../../source/tables/adempiere.u_webmenu.md) | `latest."help"` |
+| `CATEGORY` | `varchar` |  |  | [ADEMPIERE.U_WEBMENU.CATEGORY](../../../source/tables/adempiere.u_webmenu.md) | `latest."category"` |
+| `SEQUENCE` | `bigint` |  |  | [ADEMPIERE.U_WEBMENU.SEQUENCE](../../../source/tables/adempiere.u_webmenu.md) | `latest."sequence"` |
+| `U_WEBMENU_UU` | `varchar` |  |  | [ADEMPIERE.U_WEBMENU.U_WEBMENU_UU](../../../source/tables/adempiere.u_webmenu.md) | `latest."u_webmenu_uu"` |
+
+## Tests
+
+| Column | Test | Rule | Evidence | Last result |
+|---|---|---|---|---|
+| `U_WEBMENU_ID` | unique | primary-key | the source's primary key | — |
+| `U_WEBMENU_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| `MENULINK` | not_null | not-null | the source column is NOT NULL | — |
+| `MODULE` | not_null | not-null | the source column is NOT NULL | — |
+| `PARENTMENU_ID` | relationships → ADEMPIERE__U_WEBMENU."U_WEBMENU_ID" | foreign-key | foreign key PARENTMENU_UWEBMENU | — |
+| `HASSUBMENU` | not_null | not-null | the source column is NOT NULL | — |
+
+## SQL
+
+```sql
+-- Generated by ekos-lakehouse (RFC 0193). Do not edit: regenerate.
+{{ config(materialized='table', schema='silver_ADEMPIERE', alias='U_WEBMENU') }}
+
+with bronze as (
+    select * from {{ source('bronze_idem_ADEMPIERE', 'U_WEBMENU') }}
+),
+
+latest as (
+    select
+        *,
+        row_number() over (
+            partition by "U_WEBMENU_ID"
+            order by "_ekos_loaded_at" desc
+        ) as "_ekos_rn"
+    from bronze
+)
+
+select
+    "U_WEBMENU_ID",
+    "AD_CLIENT_ID",
+    "AD_ORG_ID",
+    case "ISACTIVE" when 'Y' then true when 'N' then false end as "ISACTIVE",
+    "CREATED",
+    "CREATEDBY",
+    "UPDATED",
+    "UPDATEDBY",
+    "NAME",
+    "MENULINK",
+    "MODULE",
+    "PARENTMENU_ID",
+    case "HASSUBMENU" when 'Y' then true when 'N' then false end as "HASSUBMENU",
+    "DESCRIPTION",
+    "IMAGELINK",
+    "POSITION",
+    "HELP",
+    "CATEGORY",
+    "SEQUENCE",
+    "U_WEBMENU_UU",
+    "_ekos_loaded_at" as "_ekos_bronze_loaded_at"
+from latest
+where "_ekos_rn" = 1 and "_ekos_op" != 'delete'
+```

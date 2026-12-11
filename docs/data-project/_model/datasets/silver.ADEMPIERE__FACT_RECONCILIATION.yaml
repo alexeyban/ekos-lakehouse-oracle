@@ -1,0 +1,180 @@
+name: iceberg.silver_ADEMPIERE.FACT_RECONCILIATION
+layer: silver
+model: ADEMPIERE__FACT_RECONCILIATION
+page: target/silver/tables/adempiere__fact_reconciliation.md
+doc_id: DM-TGT-PHY
+specification: TR-553
+description: ''
+primary_key:
+- FACT_RECONCILIATION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION
+columns:
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10862
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10852
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10853
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10854
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10855
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10860
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: MATCHCODE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.MATCHCODE
+  transformation:
+  - bronze."matchcode"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10861
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.UPDATED
+  transformation:
+  - bronze."updated"
+- name: FACT_ACCT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10856
+    expression: FACT_ACCT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10857
+    expression: FACT_ACCT_ID IN (SELECT "FACT_ACCT_ID" FROM ADEMPIERE__FACT_ACCT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.FACT_ACCT_ID
+  transformation:
+  - bronze."fact_acct_id"
+- name: FACT_RECONCILIATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10858
+    expression: FACT_RECONCILIATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10859
+    expression: one row per FACT_RECONCILIATION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.FACT_RECONCILIATION_ID
+  transformation:
+  - bronze."fact_reconciliation_id"
+- name: FACT_RECONCILIATION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.FACT_RECONCILIATION.FACT_RECONCILIATION_UU
+  transformation:
+  - bronze."fact_reconciliation_uu"

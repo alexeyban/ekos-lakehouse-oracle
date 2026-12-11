@@ -1,0 +1,793 @@
+{
+ "eventTime": "1970-01-01T00:00:00Z",
+ "eventType": "OTHER",
+ "producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+ "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+ "run": {
+  "runId": "fb1aaf8e-163e-5184-a4d2-04b4eaeab901"
+ },
+ "job": {
+  "namespace": "ekos-lakehouse",
+  "name": "dbt.ADEMPIERE__AD_CLIENTINFO",
+  "facets": {
+   "jobType": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
+    "processingType": "BATCH",
+    "integration": "DBT",
+    "jobType": "MODEL"
+   },
+   "documentation": {
+    "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+    "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
+    "description": "Design-time lineage: compiled by EKOS from the pipeline's code and plan (SQL parsed, the bronze mapping), not an event from a real run."
+   }
+  }
+ },
+ "inputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO"
+  }
+ ],
+ "outputs": [
+  {
+   "namespace": "trino",
+   "name": "iceberg.silver_ADEMPIERE.AD_CLIENTINFO",
+   "facets": {
+    "schema": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+     "fields": [
+      {
+       "name": "AD_CLIENT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "ISACTIVE",
+       "type": "boolean"
+      },
+      {
+       "name": "CREATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "CREATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "UPDATED",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "UPDATEDBY",
+       "type": "bigint"
+      },
+      {
+       "name": "ISDISCOUNTLINEAMT",
+       "type": "boolean"
+      },
+      {
+       "name": "C_CALENDAR_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_ACCTSCHEMA1_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_UOM_VOLUME_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_UOM_WEIGHT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_UOM_LENGTH_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_UOM_TIME_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_TREE_MENU_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_TREE_ORG_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_TREE_BPARTNER_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_TREE_PROJECT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_TREE_SALESREGION_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_TREE_PRODUCT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "M_PRODUCTFREIGHT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_BPARTNERCASHTRX_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "KEEPLOGDAYS",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_TREE_ACTIVITY_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_TREE_CAMPAIGN_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "LOGO_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "LOGOREPORT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "LOGOWEB_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "AD_CLIENTINFO_UU",
+       "type": "varchar"
+      },
+      {
+       "name": "AD_STORAGEPROVIDER_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "STORAGEARCHIVE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "C_CHARGEFREIGHT_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "FY_STARTDATE",
+       "type": "timestamp(6)"
+      },
+      {
+       "name": "ISCONFIRMONDOCCLOSE",
+       "type": "boolean"
+      },
+      {
+       "name": "ISCONFIRMONDOCVOID",
+       "type": "boolean"
+      },
+      {
+       "name": "STORAGEIMAGE_ID",
+       "type": "bigint"
+      },
+      {
+       "name": "TIMEZONE",
+       "type": "varchar"
+      }
+     ]
+    },
+    "columnLineage": {
+     "_producer": "https://github.com/alexeyban/ekos-lakehouse/tree/main/tools/lakehouse-docs",
+     "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+     "fields": {
+      "AD_CLIENTINFO_UU": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_CLIENTINFO_UU",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_clientinfo_uu\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_CLIENT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_CLIENT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_client_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_STORAGEPROVIDER_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_STORAGEPROVIDER_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_storageprovider_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_TREE_ACTIVITY_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_TREE_ACTIVITY_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_tree_activity_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_TREE_BPARTNER_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_TREE_BPARTNER_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_tree_bpartner_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_TREE_CAMPAIGN_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_TREE_CAMPAIGN_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_tree_campaign_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_TREE_MENU_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_TREE_MENU_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_tree_menu_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_TREE_ORG_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_TREE_ORG_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_tree_org_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_TREE_PRODUCT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_TREE_PRODUCT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_tree_product_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_TREE_PROJECT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_TREE_PROJECT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_tree_project_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "AD_TREE_SALESREGION_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "AD_TREE_SALESREGION_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"ad_tree_salesregion_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "CREATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"created\""
+          }
+         ]
+        }
+       ]
+      },
+      "CREATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "CREATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"createdby\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_ACCTSCHEMA1_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "C_ACCTSCHEMA1_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_acctschema1_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_BPARTNERCASHTRX_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "C_BPARTNERCASHTRX_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_bpartnercashtrx_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_CALENDAR_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "C_CALENDAR_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_calendar_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_CHARGEFREIGHT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "C_CHARGEFREIGHT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_chargefreight_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_UOM_LENGTH_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "C_UOM_LENGTH_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_uom_length_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_UOM_TIME_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "C_UOM_TIME_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_uom_time_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_UOM_VOLUME_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "C_UOM_VOLUME_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_uom_volume_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "C_UOM_WEIGHT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "C_UOM_WEIGHT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"c_uom_weight_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "FY_STARTDATE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "FY_STARTDATE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"fy_startdate\""
+          }
+         ]
+        }
+       ]
+      },
+      "ISACTIVE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "ISACTIVE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isactive\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISCONFIRMONDOCCLOSE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "ISCONFIRMONDOCCLOSE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isconfirmondocclose\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISCONFIRMONDOCVOID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "ISCONFIRMONDOCVOID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isconfirmondocvoid\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "ISDISCOUNTLINEAMT": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "ISDISCOUNTLINEAMT",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "CASE bronze.\"isdiscountlineamt\" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END"
+          }
+         ]
+        }
+       ]
+      },
+      "KEEPLOGDAYS": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "KEEPLOGDAYS",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"keeplogdays\""
+          }
+         ]
+        }
+       ]
+      },
+      "LOGOREPORT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "LOGOREPORT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"logoreport_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "LOGOWEB_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "LOGOWEB_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"logoweb_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "LOGO_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "LOGO_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"logo_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "M_PRODUCTFREIGHT_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "M_PRODUCTFREIGHT_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"m_productfreight_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "STORAGEARCHIVE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "STORAGEARCHIVE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"storagearchive_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "STORAGEIMAGE_ID": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "STORAGEIMAGE_ID",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"storageimage_id\""
+          }
+         ]
+        }
+       ]
+      },
+      "TIMEZONE": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "TIMEZONE",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"timezone\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATED": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "UPDATED",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updated\""
+          }
+         ]
+        }
+       ]
+      },
+      "UPDATEDBY": {
+       "inputFields": [
+        {
+         "namespace": "trino",
+         "name": "iceberg.bronze_idem_ADEMPIERE.AD_CLIENTINFO",
+         "field": "UPDATEDBY",
+         "transformations": [
+          {
+           "type": "DIRECT",
+           "subtype": "TRANSFORMATION",
+           "description": "bronze.\"updatedby\""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+name: iceberg.silver_ADEMPIERE.A_ASSET_INFO_FIN
+layer: silver
+model: ADEMPIERE__A_ASSET_INFO_FIN
+page: target/silver/tables/adempiere__a_asset_info_fin.md
+doc_id: DM-TGT-PHY
+specification: TR-268
+description: ''
+primary_key:
+- A_ASSET_INFO_FIN_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN
+columns:
+- name: A_ASSET_INFO_FIN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5468
+    expression: A_ASSET_INFO_FIN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5469
+    expression: one row per A_ASSET_INFO_FIN_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_ASSET_INFO_FIN_ID
+  transformation:
+  - latest."a_asset_info_fin_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5464
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5465
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: A_DUE_ON
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - 15T
+  - 1st
+  - BEG
+  - YER
+  rules:
+  - id: DQ-5470
+    expression: A_DUE_ON IN ('15T', '1st', 'BEG', 'YER')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_DUE_ON
+  transformation:
+  - latest."a_due_on"
+- name: A_FINANCE_METH
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - CL
+  - NL
+  - OW
+  - RE
+  rules:
+  - id: DQ-5471
+    expression: A_FINANCE_METH IN ('CL', 'NL', 'OW', 'RE')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_FINANCE_METH
+  transformation:
+  - latest."a_finance_meth"
+- name: A_PURCHASE_OPTION
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_PURCHASE_OPTION
+  transformation:
+  - CASE latest."a_purchase_option" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: A_PURCHASE_OPTION_CREDIT_PER
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_PURCHASE_OPTION_CREDIT_PER
+  transformation:
+  - latest."a_purchase_option_credit_per"
+- name: C_BPARTNER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5474
+    expression: C_BPARTNER_ID IN (SELECT "C_BPARTNER_ID" FROM ADEMPIERE__C_BPARTNER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.C_BPARTNER_ID
+  transformation:
+  - latest."c_bpartner_id"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5473
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5477
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5476
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.UPDATED
+  transformation:
+  - latest."updated"
+- name: TEXTMSG
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.TEXTMSG
+  transformation:
+  - latest."textmsg"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5475
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5472
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.CREATED
+  transformation:
+  - latest."created"
+- name: A_PURCHASE_PRICE
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_PURCHASE_PRICE
+  transformation:
+  - latest."a_purchase_price"
+- name: A_PURCHASE_OPTION_CREDIT
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_PURCHASE_OPTION_CREDIT
+  transformation:
+  - latest."a_purchase_option_credit"
+- name: A_MONTHLY_PAYMENT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_MONTHLY_PAYMENT
+  transformation:
+  - latest."a_monthly_payment"
+- name: A_EXPIRED_DATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_EXPIRED_DATE
+  transformation:
+  - latest."a_expired_date"
+- name: A_CONTRACT_DATE
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_CONTRACT_DATE
+  transformation:
+  - latest."a_contract_date"
+- name: A_ASSET_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-5466
+    expression: A_ASSET_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-5467
+    expression: A_ASSET_ID IN (SELECT "A_ASSET_ID" FROM ADEMPIERE__A_ASSET)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_ASSET_ID
+  transformation:
+  - latest."a_asset_id"
+- name: A_ASSET_INFO_FIN_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_ASSET_INFO_FIN_UU
+  transformation:
+  - latest."a_asset_info_fin_uu"
+- name: PROCESSED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

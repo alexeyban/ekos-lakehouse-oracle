@@ -1,0 +1,336 @@
+name: iceberg.silver_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE
+layer: silver
+model: ADEMPIERE__M_SHIPPINGTRANSACTIONLINE
+page: target/silver/tables/adempiere__m_shippingtransactionline.md
+doc_id: DM-TGT-PHY
+specification: TR-721
+description: ''
+primary_key:
+- M_SHIPPINGTRANSACTIONLINE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13965
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13966
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: C_UOM_LENGTH_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13969
+    expression: C_UOM_LENGTH_ID IN (SELECT "C_UOM_ID" FROM ADEMPIERE__C_UOM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.C_UOM_LENGTH_ID
+  transformation:
+  - latest."c_uom_length_id"
+- name: C_UOM_WEIGHT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13970
+    expression: C_UOM_WEIGHT_ID IN (SELECT "C_UOM_ID" FROM ADEMPIERE__C_UOM)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.C_UOM_WEIGHT_ID
+  transformation:
+  - latest."c_uom_weight_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13967
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13968
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: HEIGHT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.HEIGHT
+  transformation:
+  - latest."height"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13971
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: LENGTH
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.LENGTH
+  transformation:
+  - latest."length"
+- name: M_SHIPPINGTRANSACTION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13975
+    expression: M_SHIPPINGTRANSACTION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13976
+    expression: M_SHIPPINGTRANSACTION_ID IN (SELECT "M_SHIPPINGTRANSACTION_ID" FROM ADEMPIERE__M_SHIPPINGTRANSACTION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.M_SHIPPINGTRANSACTION_ID
+  transformation:
+  - latest."m_shippingtransaction_id"
+- name: M_SHIPPINGTRANSACTIONLINE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13973
+    expression: M_SHIPPINGTRANSACTIONLINE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-13974
+    expression: one row per M_SHIPPINGTRANSACTIONLINE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.M_SHIPPINGTRANSACTIONLINE_ID
+  transformation:
+  - latest."m_shippingtransactionline_id"
+- name: M_SHIPPINGTRANSACTIONLINE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.M_SHIPPINGTRANSACTIONLINE_UU
+  transformation:
+  - latest."m_shippingtransactionline_uu"
+- name: MASTERTRACKINGNO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.MASTERTRACKINGNO
+  transformation:
+  - latest."mastertrackingno"
+- name: PRICE
+  type: decimal(38,10)
+  nullable: true
+  logical_type: amount
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.PRICE
+  transformation:
+  - latest."price"
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13977
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SEQNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.SEQNO
+  transformation:
+  - latest."seqno"
+- name: TRACKINGNO
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.TRACKINGNO
+  transformation:
+  - latest."trackingno"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13978
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13979
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: WEIGHT
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.WEIGHT
+  transformation:
+  - latest."weight"
+- name: WIDTH
+  type: decimal(38,10)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.WIDTH
+  transformation:
+  - latest."width"
+- name: M_PACKAGEMPS_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-13972
+    expression: M_PACKAGEMPS_ID IN (SELECT "M_PACKAGEMPS_ID" FROM ADEMPIERE__M_PACKAGEMPS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_SHIPPINGTRANSACTIONLINE.M_PACKAGEMPS_ID
+  transformation:
+  - latest."m_packagemps_id"

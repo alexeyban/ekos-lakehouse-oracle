@@ -1,0 +1,423 @@
+name: iceberg.silver_ADEMPIERE.PA_REPORTCUBE
+layer: silver
+model: ADEMPIERE__PA_REPORTCUBE
+page: target/silver/tables/adempiere__pa_reportcube.md
+doc_id: DM-TGT-PHY
+specification: TR-751
+description: ''
+primary_key:
+- PA_REPORTCUBE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14535
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14536
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: C_CALENDAR_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14539
+    expression: C_CALENDAR_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14540
+    expression: C_CALENDAR_ID IN (SELECT "C_CALENDAR_ID" FROM ADEMPIERE__C_CALENDAR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.C_CALENDAR_ID
+  transformation:
+  - bronze."c_calendar_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14537
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14538
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: ISACTIVE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISACTIVITYDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISACTIVITYDIM
+  transformation:
+  - CASE bronze."isactivitydim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISBPARTNERDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISBPARTNERDIM
+  transformation:
+  - CASE bronze."isbpartnerdim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCAMPAIGNDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISCAMPAIGNDIM
+  transformation:
+  - CASE bronze."iscampaigndim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISGLBUDGETDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISGLBUDGETDIM
+  transformation:
+  - CASE bronze."isglbudgetdim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISLOCFROMDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISLOCFROMDIM
+  transformation:
+  - CASE bronze."islocfromdim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISLOCTODIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISLOCTODIM
+  transformation:
+  - CASE bronze."isloctodim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISORGTRXDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISORGTRXDIM
+  transformation:
+  - CASE bronze."isorgtrxdim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPRODUCTDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISPRODUCTDIM
+  transformation:
+  - CASE bronze."isproductdim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPROJECTDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISPROJECTDIM
+  transformation:
+  - CASE bronze."isprojectdim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPROJECTPHASEDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISPROJECTPHASEDIM
+  transformation:
+  - CASE bronze."isprojectphasedim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPROJECTTASKDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISPROJECTTASKDIM
+  transformation:
+  - CASE bronze."isprojecttaskdim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSALESREGIONDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISSALESREGIONDIM
+  transformation:
+  - CASE bronze."issalesregiondim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSUBACCTDIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISSUBACCTDIM
+  transformation:
+  - CASE bronze."issubacctdim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISUSER1DIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISUSER1DIM
+  transformation:
+  - CASE bronze."isuser1dim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISUSER2DIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISUSER2DIM
+  transformation:
+  - CASE bronze."isuser2dim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14541
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.NAME
+  transformation:
+  - bronze."name"
+- name: PA_REPORTCUBE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14542
+    expression: PA_REPORTCUBE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-14543
+    expression: one row per PA_REPORTCUBE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.PA_REPORTCUBE_ID
+  transformation:
+  - bronze."pa_reportcube_id"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14545
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14546
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: PROCESSING
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-14544
+    expression: PROCESSING IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.PROCESSING
+  transformation:
+  - CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: LASTRECALCULATED
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.LASTRECALCULATED
+  transformation:
+  - bronze."lastrecalculated"
+- name: ISUSERELEMENT2DIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISUSERELEMENT2DIM
+  transformation:
+  - CASE bronze."isuserelement2dim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISUSERELEMENT1DIM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.ISUSERELEMENT1DIM
+  transformation:
+  - CASE bronze."isuserelement1dim" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PA_REPORTCUBE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.PA_REPORTCUBE.PA_REPORTCUBE_UU
+  transformation:
+  - bronze."pa_reportcube_uu"

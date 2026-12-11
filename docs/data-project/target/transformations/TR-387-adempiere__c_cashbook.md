@@ -1,0 +1,66 @@
+---
+title: "TR-387 ADEMPIERE__C_CASHBOOK"
+order: 786
+ekos_generated: true
+doc_id: PR-TR
+purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
+owner: "Data Engineer"
+status: generated
+version: 1.20552a
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# TR-387 ADEMPIERE__C_CASHBOOK
+
+|  |  |
+|---|---|
+| ID | TR-387 |
+| Input | `bronze_idem_ADEMPIERE.C_CASHBOOK` (from [ADEMPIERE.C_CASHBOOK](../../source/tables/adempiere.c_cashbook.md)) |
+| Output | `silver_ADEMPIERE.C_CASHBOOK` — [model page](../../target/silver/tables/adempiere__c_cashbook.md) |
+| Type | deduplication, filter, standardization |
+| Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
+| Owner | _not stated (`owners` in lakehouse-docs.toml)_ |
+| Specification | complete |
+
+## Logic
+
+1. (bronze) Read `bronze_idem_ADEMPIERE.C_CASHBOOK`.
+2. (bronze) Keep every input column.
+3. (latest) Read `bronze`.
+4. (latest) Number the rows of each `C_CASHBOOK_ID` by `_ekos_loaded_at`, newest first.
+5. (latest) Keep every input column.
+6. (result) Read `latest`.
+7. (result) Keep the latest row per `C_CASHBOOK_ID` by `_ekos_loaded_at`.
+8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
+9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+10. (result) `ISDEFAULT` = computed as `CASE "ISDEFAULT" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+11. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+12. (result) Pass through `C_CASHBOOK_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `C_CURRENCY_ID`, `C_CASHBOOK_UU`.
+
+## Business rules and constraints
+
+| ID | Rule | Checked by |
+|---|---|---|
+| CON-1239 | `silver_ADEMPIERE.C_CASHBOOK`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_CASHBOOK_ID`, `C_CURRENCY_ID`, `ISACTIVE`, `ISDEFAULT`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2083 | `silver_ADEMPIERE.C_CASHBOOK` has one row per `C_CASHBOOK_ID`. | unique: not run |
+| CON-3965 | `ADEMPIERE__C_CASHBOOK`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
+
+## Error handling
+
+- Rows dropped, not kept anywhere: older versions of each C_CASHBOOK_ID; rows deleted in the source (tombstones).
+- 13 test(s) stop the build when they fail: `dbt build` skips the models downstream and the table's health becomes `failing`.
+
+## Outputs
+
+- `silver_ADEMPIERE.C_CASHBOOK` — [model page](../../target/silver/tables/adempiere__c_cashbook.md)
+- run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
+- no rejected-records table
+
+## Why
+
+<!-- ekos:manual id="tr-adempiere__c_cashbook-why" -->
+_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- /ekos:manual -->

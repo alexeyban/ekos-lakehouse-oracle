@@ -1,0 +1,575 @@
+name: iceberg.silver_ADEMPIERE.AD_PRINTTABLEFORMAT
+layer: silver
+model: ADEMPIERE__AD_PRINTTABLEFORMAT
+page: target/silver/tables/adempiere__ad_printtableformat.md
+doc_id: DM-TGT-PHY
+specification: TR-116
+description: ''
+primary_key:
+- AD_PRINTTABLEFORMAT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT
+columns:
+- name: AD_PRINTTABLEFORMAT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2764
+    expression: AD_PRINTTABLEFORMAT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2765
+    expression: one row per AD_PRINTTABLEFORMAT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.AD_PRINTTABLEFORMAT_ID
+  transformation:
+  - latest."ad_printtableformat_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2761
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2763
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2776
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2766
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2767
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2787
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2788
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: HDR_PRINTFONT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2775
+    expression: HDR_PRINTFONT_ID IN (SELECT "AD_PRINTFONT_ID" FROM ADEMPIERE__AD_PRINTFONT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.HDR_PRINTFONT_ID
+  transformation:
+  - latest."hdr_printfont_id"
+- name: HDRTEXTFG_PRINTCOLOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2774
+    expression: HDRTEXTFG_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.HDRTEXTFG_PRINTCOLOR_ID
+  transformation:
+  - latest."hdrtextfg_printcolor_id"
+- name: HDRTEXTBG_PRINTCOLOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2773
+    expression: HDRTEXTBG_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.HDRTEXTBG_PRINTCOLOR_ID
+  transformation:
+  - latest."hdrtextbg_printcolor_id"
+- name: HDRLINE_PRINTCOLOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2771
+    expression: HDRLINE_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.HDRLINE_PRINTCOLOR_ID
+  transformation:
+  - latest."hdrline_printcolor_id"
+- name: FUNCT_PRINTFONT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2770
+    expression: FUNCT_PRINTFONT_ID IN (SELECT "AD_PRINTFONT_ID" FROM ADEMPIERE__AD_PRINTFONT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.FUNCT_PRINTFONT_ID
+  transformation:
+  - latest."funct_printfont_id"
+- name: FUNCTBG_PRINTCOLOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2768
+    expression: FUNCTBG_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.FUNCTBG_PRINTCOLOR_ID
+  transformation:
+  - latest."functbg_printcolor_id"
+- name: FUNCTFG_PRINTCOLOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2769
+    expression: FUNCTFG_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.FUNCTFG_PRINTCOLOR_ID
+  transformation:
+  - latest."functfg_printcolor_id"
+- name: LINE_PRINTCOLOR_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2785
+    expression: LINE_PRINTCOLOR_ID IN (SELECT "AD_PRINTCOLOR_ID" FROM ADEMPIERE__AD_PRINTCOLOR)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.LINE_PRINTCOLOR_ID
+  transformation:
+  - latest."line_printcolor_id"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: ISPAINTBOUNDARYLINES
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2779
+    expression: ISPAINTBOUNDARYLINES IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.ISPAINTBOUNDARYLINES
+  transformation:
+  - CASE latest."ispaintboundarylines" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPAINTHLINES
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2781
+    expression: ISPAINTHLINES IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.ISPAINTHLINES
+  transformation:
+  - CASE latest."ispainthlines" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPAINTVLINES
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2782
+    expression: ISPAINTVLINES IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.ISPAINTVLINES
+  transformation:
+  - CASE latest."ispaintvlines" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISPRINTFUNCTIONSYMBOLS
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2783
+    expression: ISPRINTFUNCTIONSYMBOLS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.ISPRINTFUNCTIONSYMBOLS
+  transformation:
+  - CASE latest."isprintfunctionsymbols" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2786
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.NAME
+  transformation:
+  - latest."name"
+- name: ISDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2777
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.ISDEFAULT
+  transformation:
+  - CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: IMAGEURL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.IMAGEURL
+  transformation:
+  - latest."imageurl"
+- name: HEADERLEFT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.HEADERLEFT
+  transformation:
+  - latest."headerleft"
+- name: HEADERCENTER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.HEADERCENTER
+  transformation:
+  - latest."headercenter"
+- name: HEADERRIGHT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.HEADERRIGHT
+  transformation:
+  - latest."headerright"
+- name: FOOTERLEFT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.FOOTERLEFT
+  transformation:
+  - latest."footerleft"
+- name: FOOTERCENTER
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.FOOTERCENTER
+  transformation:
+  - latest."footercenter"
+- name: FOOTERRIGHT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.FOOTERRIGHT
+  transformation:
+  - latest."footerright"
+- name: IMAGEISATTACHED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.IMAGEISATTACHED
+  transformation:
+  - CASE latest."imageisattached" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: HDRSTROKE
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.HDRSTROKE
+  transformation:
+  - latest."hdrstroke"
+- name: LINESTROKE
+  type: decimal(38,0)
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.LINESTROKE
+  transformation:
+  - latest."linestroke"
+- name: HDRSTROKETYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '2'
+  - D
+  - S
+  - d
+  rules:
+  - id: DQ-2772
+    expression: HDRSTROKETYPE IN ('2', 'D', 'S', 'd')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.HDRSTROKETYPE
+  transformation:
+  - latest."hdrstroketype"
+- name: LINESTROKETYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '2'
+  - D
+  - S
+  - d
+  rules:
+  - id: DQ-2784
+    expression: LINESTROKETYPE IN ('2', 'D', 'S', 'd')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.LINESTROKETYPE
+  transformation:
+  - latest."linestroketype"
+- name: ISPAINTHEADERLINES
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2780
+    expression: ISPAINTHEADERLINES IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.ISPAINTHEADERLINES
+  transformation:
+  - CASE latest."ispaintheaderlines" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_IMAGE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2762
+    expression: AD_IMAGE_ID IN (SELECT "AD_IMAGE_ID" FROM ADEMPIERE__AD_IMAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.AD_IMAGE_ID
+  transformation:
+  - latest."ad_image_id"
+- name: ISMULTILINEHEADER
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2778
+    expression: ISMULTILINEHEADER IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.ISMULTILINEHEADER
+  transformation:
+  - CASE latest."ismultilineheader" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_PRINTTABLEFORMAT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_PRINTTABLEFORMAT.AD_PRINTTABLEFORMAT_UU
+  transformation:
+  - latest."ad_printtableformat_uu"

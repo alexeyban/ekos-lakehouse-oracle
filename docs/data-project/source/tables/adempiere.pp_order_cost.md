@@ -1,0 +1,215 @@
+---
+title: "ADEMPIERE.PP_ORDER_COST"
+order: 866
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.8ca7d3
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.PP_ORDER_COST
+
+<!-- ekos:manual id="source-adempiere.pp_order_cost" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 2 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `AD_WORKFLOW_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.AD_WORKFLOW.AD_WORKFLOW_ID](../../source/tables/adempiere.ad_workflow.md) |  |  |  |
+| 4 | `C_ACCTSCHEMA_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.C_ACCTSCHEMA.C_ACCTSCHEMA_ID](../../source/tables/adempiere.c_acctschema.md) |  |  |  |
+| 5 | `COSTINGMETHOD` | `CHAR(1)` | null | yes |  |  |  |  |  |
+| 6 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 7 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 8 | `CUMULATEDAMT` | `NUMBER` | null |  |  |  |  |  |  |
+| 9 | `CUMULATEDAMTPOST` | `NUMBER` | null |  |  |  |  |  |  |
+| 10 | `CUMULATEDQTY` | `NUMBER` | null |  |  |  |  |  |  |
+| 11 | `CUMULATEDQTYPOST` | `NUMBER` | null |  |  |  |  |  |  |
+| 12 | `CURRENTCOSTPRICE` | `NUMBER` | null |  |  |  |  |  |  |
+| 13 | `CURRENTCOSTPRICELL` | `NUMBER` | null |  |  |  |  |  |  |
+| 14 | `CURRENTQTY` | `NUMBER` | null |  |  |  |  |  |  |
+| 15 | `ISACTIVE` | `CHAR(1)` | NOT NULL |  |  |  |  |  |  |
+| 16 | `M_ATTRIBUTESETINSTANCE_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.M_ATTRIBUTESETINSTANCE_ID](../../source/tables/adempiere.m_attributesetinstance.md) |  |  |  |
+| 17 | `M_COSTELEMENT_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.M_COSTELEMENT.M_COSTELEMENT_ID](../../source/tables/adempiere.m_costelement.md) |  |  |  |
+| 18 | `M_COSTTYPE_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.M_COSTTYPE.M_COSTTYPE_ID](../../source/tables/adempiere.m_costtype.md) |  |  |  |
+| 19 | `M_PRODUCT_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.M_PRODUCT.M_PRODUCT_ID](../../source/tables/adempiere.m_product.md) |  |  |  |
+| 20 | `PP_ORDER_COST_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 21 | `PP_ORDER_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.PP_ORDER.PP_ORDER_ID](../../source/tables/adempiere.pp_order.md) |  |  |  |
+| 22 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 23 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 24 | `PP_ORDER_COST_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.AD_WORKFLOW](../../source/tables/adempiere.ad_workflow.md) | AD_WORKFLOW_ID → AD_WORKFLOW_ID | ADWORKFLOW_PPORDERCOST |
+| → references | [ADEMPIERE.C_ACCTSCHEMA](../../source/tables/adempiere.c_acctschema.md) | C_ACCTSCHEMA_ID → C_ACCTSCHEMA_ID | CACCTSCHEMA_PPORDERCOST |
+| → references | [ADEMPIERE.M_ATTRIBUTESETINSTANCE](../../source/tables/adempiere.m_attributesetinstance.md) | M_ATTRIBUTESETINSTANCE_ID → M_ATTRIBUTESETINSTANCE_ID | MATTRIBUTESETINSTANCE_PPORDERC |
+| → references | [ADEMPIERE.M_COSTELEMENT](../../source/tables/adempiere.m_costelement.md) | M_COSTELEMENT_ID → M_COSTELEMENT_ID | MCOSTELEMENT_PPORDERCOST |
+| → references | [ADEMPIERE.M_COSTTYPE](../../source/tables/adempiere.m_costtype.md) | M_COSTTYPE_ID → M_COSTTYPE_ID | MCOSTTYPE_PPORDERCOST |
+| → references | [ADEMPIERE.M_PRODUCT](../../source/tables/adempiere.m_product.md) | M_PRODUCT_ID → M_PRODUCT_ID | MPRODUCT_PPORDERCOST |
+| → references | [ADEMPIERE.PP_ORDER](../../source/tables/adempiere.pp_order.md) | PP_ORDER_ID → PP_ORDER_ID | PPORDER_PPORDERCOST |
+
+```mermaid
+erDiagram
+  ADEMPIERE_PP_ORDER_COST {
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    NUMBER AD_WORKFLOW_ID FK
+    NUMBER C_ACCTSCHEMA_ID FK
+    CHAR COSTINGMETHOD
+    DATE CREATED
+    NUMBER CREATEDBY
+    NUMBER CUMULATEDAMT
+    NUMBER CUMULATEDAMTPOST
+    NUMBER CUMULATEDQTY
+    NUMBER CUMULATEDQTYPOST
+    NUMBER CURRENTCOSTPRICE
+    NUMBER CURRENTCOSTPRICELL
+    NUMBER CURRENTQTY
+    CHAR ISACTIVE
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER M_COSTELEMENT_ID FK
+    NUMBER M_COSTTYPE_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER PP_ORDER_COST_ID PK
+    NUMBER PP_ORDER_ID FK
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    VARCHAR2 PP_ORDER_COST_UU
+  }
+  ADEMPIERE_AD_WORKFLOW {
+    NUMBER AD_WORKFLOW_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER AD_WF_NODE_ID FK
+    VARCHAR2 ENTITYTYPE FK
+    NUMBER AD_WF_RESPONSIBLE_ID FK
+    NUMBER AD_WORKFLOWPROCESSOR_ID FK
+    NUMBER AD_TABLE_ID FK
+    NUMBER S_RESOURCE_ID FK
+    NUMBER AD_CTXHELP_ID FK
+  }
+  ADEMPIERE_C_ACCTSCHEMA {
+    NUMBER C_ACCTSCHEMA_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_CURRENCY_ID FK
+    NUMBER C_PERIOD_ID FK
+    NUMBER M_COSTTYPE_ID FK
+    NUMBER AD_ORGONLY_ID FK
+  }
+  ADEMPIERE_M_ATTRIBUTESETINSTANCE {
+    NUMBER M_ATTRIBUTESETINSTANCE_ID PK
+    NUMBER M_ATTRIBUTESET_ID FK
+    NUMBER M_LOT_ID FK
+  }
+  ADEMPIERE_M_COSTELEMENT {
+    NUMBER M_COSTELEMENT_ID PK
+  }
+  ADEMPIERE_M_COSTTYPE {
+    NUMBER M_COSTTYPE_ID PK
+  }
+  ADEMPIERE_M_PRODUCT {
+    NUMBER M_PRODUCT_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_UOM_ID FK
+    NUMBER SALESREP_ID FK
+    NUMBER C_REVENUERECOGNITION_ID FK
+    NUMBER M_PRODUCT_CATEGORY_ID FK
+    NUMBER C_TAXCATEGORY_ID FK
+    NUMBER S_RESOURCE_ID FK
+    NUMBER S_EXPENSETYPE_ID FK
+    NUMBER R_MAILTEXT_ID FK
+    NUMBER M_ATTRIBUTESET_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER M_FREIGHTCATEGORY_ID FK
+    NUMBER M_LOCATOR_ID FK
+    NUMBER C_SUBSCRIPTIONTYPE_ID FK
+    NUMBER M_PARTTYPE_ID FK
+  }
+  ADEMPIERE_PP_ORDER {
+    NUMBER S_RESOURCE_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER M_WAREHOUSE_ID FK
+    NUMBER C_ACTIVITY_ID FK
+    NUMBER C_CAMPAIGN_ID FK
+    NUMBER C_DOCTYPETARGET_ID FK
+    NUMBER C_DOCTYPE_ID FK
+    NUMBER C_ORDERLINE_ID FK
+    NUMBER C_PROJECT_ID FK
+    NUMBER C_UOM_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER PP_ORDER_ID PK
+    NUMBER PP_PRODUCT_BOM_ID FK
+    NUMBER PLANNER_ID FK
+    NUMBER USER1_ID FK
+    NUMBER USER2_ID FK
+    NUMBER AD_ORGTRX_ID FK
+    NUMBER AD_WORKFLOW_ID FK
+  }
+  ADEMPIERE_PP_ORDER_COST }o--o| ADEMPIERE_AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE_PP_ORDER_COST }o--|| ADEMPIERE_C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE_PP_ORDER_COST }o--o| ADEMPIERE_M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE_PP_ORDER_COST }o--o| ADEMPIERE_M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE_PP_ORDER_COST }o--|| ADEMPIERE_M_COSTTYPE : "M_COSTTYPE_ID"
+  ADEMPIERE_PP_ORDER_COST }o--|| ADEMPIERE_M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE_PP_ORDER_COST }o--|| ADEMPIERE_PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE_C_ACCTSCHEMA }o--o| ADEMPIERE_M_COSTTYPE : "M_COSTTYPE_ID"
+  ADEMPIERE_M_PRODUCT }o--o| ADEMPIERE_M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE_PP_ORDER }o--|| ADEMPIERE_AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE_PP_ORDER }o--o| ADEMPIERE_M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE_PP_ORDER }o--|| ADEMPIERE_M_PRODUCT : "M_PRODUCT_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.PP_ORDER_COST` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__PP_ORDER_COST](../../target/silver/tables/adempiere__pp_order_cost.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `AD_CLIENT_ID` | `ADEMPIERE__PP_ORDER_COST.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__PP_ORDER_COST.AD_ORG_ID` |  |  |
+| `AD_WORKFLOW_ID` | `ADEMPIERE__PP_ORDER_COST.AD_WORKFLOW_ID` |  |  |
+| `C_ACCTSCHEMA_ID` | `ADEMPIERE__PP_ORDER_COST.C_ACCTSCHEMA_ID` |  |  |
+| `COSTINGMETHOD` | `ADEMPIERE__PP_ORDER_COST.COSTINGMETHOD` |  |  |
+| `CREATED` | `ADEMPIERE__PP_ORDER_COST.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__PP_ORDER_COST.CREATEDBY` |  |  |
+| `CUMULATEDAMT` | `ADEMPIERE__PP_ORDER_COST.CUMULATEDAMT` |  |  |
+| `CUMULATEDAMTPOST` | `ADEMPIERE__PP_ORDER_COST.CUMULATEDAMTPOST` |  |  |
+| `CUMULATEDQTY` | `ADEMPIERE__PP_ORDER_COST.CUMULATEDQTY` |  |  |
+| `CUMULATEDQTYPOST` | `ADEMPIERE__PP_ORDER_COST.CUMULATEDQTYPOST` |  |  |
+| `CURRENTCOSTPRICE` | `ADEMPIERE__PP_ORDER_COST.CURRENTCOSTPRICE` |  |  |
+| `CURRENTCOSTPRICELL` | `ADEMPIERE__PP_ORDER_COST.CURRENTCOSTPRICELL` |  |  |
+| `CURRENTQTY` | `ADEMPIERE__PP_ORDER_COST.CURRENTQTY` |  |  |
+| `ISACTIVE` | `ADEMPIERE__PP_ORDER_COST.ISACTIVE` |  |  |
+| `M_ATTRIBUTESETINSTANCE_ID` | `ADEMPIERE__PP_ORDER_COST.M_ATTRIBUTESETINSTANCE_ID` |  |  |
+| `M_COSTELEMENT_ID` | `ADEMPIERE__PP_ORDER_COST.M_COSTELEMENT_ID` |  |  |
+| `M_COSTTYPE_ID` | `ADEMPIERE__PP_ORDER_COST.M_COSTTYPE_ID` |  |  |
+| `M_PRODUCT_ID` | `ADEMPIERE__PP_ORDER_COST.M_PRODUCT_ID` |  |  |
+| `PP_ORDER_COST_ID` | `ADEMPIERE__PP_ORDER_COST.PP_ORDER_COST_ID` |  |  |
+| `PP_ORDER_ID` | `ADEMPIERE__PP_ORDER_COST.PP_ORDER_ID` |  |  |
+| `UPDATED` | `ADEMPIERE__PP_ORDER_COST.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__PP_ORDER_COST.UPDATEDBY` |  |  |
+| `PP_ORDER_COST_UU` | `ADEMPIERE__PP_ORDER_COST.PP_ORDER_COST_UU` |  |  |

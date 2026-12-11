@@ -1,0 +1,204 @@
+name: iceberg.bronze_idem_ADEMPIERE.WS_WEBSERVICEFIELDINPUT
+layer: bronze
+page: source/tables/adempiere.ws_webservicefieldinput.md
+doc_id: DM-SRC-PHY
+description: ''
+primary_key:
+- WS_WEBSERVICEFIELDINPUT_ID
+load_mode: incremental
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-833
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.AD_CLIENT_ID
+- name: AD_COLUMN_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.AD_COLUMN_ID
+- name: AD_ORG_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.AD_ORG_ID
+- name: CREATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.CREATED
+- name: CREATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.CREATEDBY
+- name: ISACTIVE
+  type: varchar
+  source_type: CHAR(1)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.ISACTIVE
+- name: UPDATED
+  type: timestamp(6)
+  source_type: DATE
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.UPDATED
+- name: UPDATEDBY
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.UPDATEDBY
+- name: WS_WEBSERVICEFIELDINPUT_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.WS_WEBSERVICEFIELDINPUT_ID
+- name: WS_WEBSERVICETYPE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.WS_WEBSERVICETYPE_ID
+- name: AD_REFERENCE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.AD_REFERENCE_ID
+- name: COLUMNNAME
+  type: varchar
+  source_type: VARCHAR2(63 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.COLUMNNAME
+- name: IDENTIFIERLOGIC
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.IDENTIFIERLOGIC
+- name: ISIDENTIFIER
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.ISIDENTIFIER
+- name: ISNULLIDENTIFIER
+  type: varchar
+  source_type: CHAR(1)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: as_text
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.ISNULLIDENTIFIER
+- name: WS_WEBSERVICEFIELDINPUT_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.WS_WEBSERVICEFIELDINPUT_UU
+- name: AD_REFERENCE_VALUE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.WS_WEBSERVICEFIELDINPUT.AD_REFERENCE_VALUE_ID

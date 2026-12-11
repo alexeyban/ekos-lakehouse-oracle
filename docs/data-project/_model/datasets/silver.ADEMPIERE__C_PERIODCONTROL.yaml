@@ -1,0 +1,275 @@
+name: iceberg.silver_ADEMPIERE.C_PERIODCONTROL
+layer: silver
+model: ADEMPIERE__C_PERIODCONTROL
+page: target/silver/tables/adempiere__c_periodcontrol.md
+doc_id: DM-TGT-PHY
+specification: TR-473
+description: ''
+primary_key:
+- C_PERIODCONTROL_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL
+columns:
+- name: C_PERIODCONTROL_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9419
+    expression: C_PERIODCONTROL_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9420
+    expression: one row per C_PERIODCONTROL_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.C_PERIODCONTROL_ID
+  transformation:
+  - latest."c_periodcontrol_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9415
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9416
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9425
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9417
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9418
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9429
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9430
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: C_PERIOD_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-9421
+    expression: C_PERIOD_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-9422
+    expression: C_PERIOD_ID IN (SELECT "C_PERIOD_ID" FROM ADEMPIERE__C_PERIOD)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.C_PERIOD_ID
+  transformation:
+  - latest."c_period_id"
+- name: DOCBASETYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: C_Reference_ID=183
+  value_domain:
+  - APC
+  - API
+  - APP
+  - ARC
+  - ARF
+  - ARI
+  - ARR
+  - CMA
+  - CMB
+  - CMC
+  - DOO
+  - FAA
+  - FAD
+  - FDP
+  - GLD
+  - GLJ
+  - HRP
+  - MCC
+  - MMI
+  - MMM
+  - MMP
+  - MMR
+  - MMS
+  - MOF
+  - MOP
+  - MQO
+  - MXI
+  - MXP
+  - PJI
+  - POO
+  - POR
+  - SOO
+  rules:
+  - id: DQ-9423
+    expression: DOCBASETYPE IN ('APC', 'API', 'APP', 'ARC', 'ARF', 'ARI', 'ARR', 'CMA', 'CMB', 'CMC', 'DOO', 'FAA', 'FAD',
+      'FDP', 'GLD', 'GLJ', 'HRP', 'MCC', 'MMI', 'MMM', 'MMP', 'MMR', 'MMS', 'MOF', 'MOP', 'MQO', 'MXI', 'MXP', 'PJI', 'POO',
+      'POR', 'SOO')
+    dimension: Validity
+  - id: DQ-9424
+    expression: DOCBASETYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.DOCBASETYPE
+  transformation:
+  - latest."docbasetype"
+- name: PERIODSTATUS
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - D
+  - N
+  - O
+  - P
+  rules:
+  - id: DQ-9428
+    expression: PERIODSTATUS IN ('C', 'D', 'N', 'O', 'P')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.PERIODSTATUS
+  transformation:
+  - latest."periodstatus"
+- name: PERIODACTION
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - D
+  - N
+  - O
+  - P
+  rules:
+  - id: DQ-9426
+    expression: PERIODACTION IN ('C', 'D', 'N', 'O', 'P')
+    dimension: Validity
+  - id: DQ-9427
+    expression: PERIODACTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.PERIODACTION
+  transformation:
+  - latest."periodaction"
+- name: PROCESSING
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.PROCESSING
+  transformation:
+  - CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: C_PERIODCONTROL_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.C_PERIODCONTROL_UU
+  transformation:
+  - latest."c_periodcontrol_uu"

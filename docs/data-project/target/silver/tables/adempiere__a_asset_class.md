@@ -1,0 +1,112 @@
+---
+title: "ADEMPIERE__A_ASSET_CLASS"
+order: 461
+ekos_generated: true
+doc_id: DM-TGT-PHY
+purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
+owner: "Data Engineer"
+status: generated
+version: 1.50a86b
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE__A_ASSET_CLASS
+
+|  |  |
+|---|---|
+| Source | [ADEMPIERE.A_ASSET_CLASS](../../../source/tables/adempiere.a_asset_class.md) |
+| Bronze | `bronze_idem_ADEMPIERE.A_ASSET_CLASS` |
+| Relation | `silver_ADEMPIERE.A_ASSET_CLASS` |
+| File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__A_ASSET_CLASS.sql` |
+| Materialized | table |
+| Key | A_ASSET_CLASS_ID |
+
+## Columns
+
+| Column | Type | Description | Tests | From source | Transform |
+|---|---|---|---|---|---|
+| `A_ASSET_CLASS_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.A_ASSET_CLASS.A_ASSET_CLASS_ID](../../../source/tables/adempiere.a_asset_class.md) | `latest."a_asset_class_id"` |
+| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.A_ASSET_CLASS.DESCRIPTION](../../../source/tables/adempiere.a_asset_class.md) | `latest."description"` |
+| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_CLASS.AD_CLIENT_ID](../../../source/tables/adempiere.a_asset_class.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  |  | [ADEMPIERE.A_ASSET_CLASS.AD_ORG_ID](../../../source/tables/adempiere.a_asset_class.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_CLASS.CREATED](../../../source/tables/adempiere.a_asset_class.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_CLASS.CREATEDBY](../../../source/tables/adempiere.a_asset_class.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_CLASS.UPDATED](../../../source/tables/adempiere.a_asset_class.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_CLASS.UPDATEDBY](../../../source/tables/adempiere.a_asset_class.md) | `latest."updatedby"` |
+| `ISACTIVE` | `boolean` |  |  | [ADEMPIERE.A_ASSET_CLASS.ISACTIVE](../../../source/tables/adempiere.a_asset_class.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.A_ASSET_CLASS.VALUE](../../../source/tables/adempiere.a_asset_class.md) | `latest."value"` |
+| `NAME` | `varchar` |  | not_null | [ADEMPIERE.A_ASSET_CLASS.NAME](../../../source/tables/adempiere.a_asset_class.md) | `latest."name"` |
+| `A_LIFE_PERIOD_MIN` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_CLASS.A_LIFE_PERIOD_MIN](../../../source/tables/adempiere.a_asset_class.md) | `latest."a_life_period_min"` |
+| `A_LIFE_PERIOD_MAX` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_CLASS.A_LIFE_PERIOD_MAX](../../../source/tables/adempiere.a_asset_class.md) | `latest."a_life_period_max"` |
+| `A_VALUE_2004` | `varchar` |  |  | [ADEMPIERE.A_ASSET_CLASS.A_VALUE_2004](../../../source/tables/adempiere.a_asset_class.md) | `latest."a_value_2004"` |
+| `A_LIFE_PERIOD_2004` | `bigint` |  |  | [ADEMPIERE.A_ASSET_CLASS.A_LIFE_PERIOD_2004](../../../source/tables/adempiere.a_asset_class.md) | `latest."a_life_period_2004"` |
+| `MFX_GRUPA` | `bigint` |  |  | [ADEMPIERE.A_ASSET_CLASS.MFX_GRUPA](../../../source/tables/adempiere.a_asset_class.md) | `latest."mfx_grupa"` |
+| `MFX_SUBGRUPA` | `bigint` |  |  | [ADEMPIERE.A_ASSET_CLASS.MFX_SUBGRUPA](../../../source/tables/adempiere.a_asset_class.md) | `latest."mfx_subgrupa"` |
+| `MFX_CLASA` | `bigint` |  |  | [ADEMPIERE.A_ASSET_CLASS.MFX_CLASA](../../../source/tables/adempiere.a_asset_class.md) | `latest."mfx_clasa"` |
+| `MFX_SUBCLASA` | `bigint` |  |  | [ADEMPIERE.A_ASSET_CLASS.MFX_SUBCLASA](../../../source/tables/adempiere.a_asset_class.md) | `latest."mfx_subclasa"` |
+| `A_ASSET_CLASS_UU` | `varchar` |  |  | [ADEMPIERE.A_ASSET_CLASS.A_ASSET_CLASS_UU](../../../source/tables/adempiere.a_asset_class.md) | `latest."a_asset_class_uu"` |
+
+## Tests
+
+| Column | Test | Rule | Evidence | Last result |
+|---|---|---|---|---|
+| `A_ASSET_CLASS_ID` | unique | primary-key | the source's primary key | — |
+| `A_ASSET_CLASS_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| `A_LIFE_PERIOD_MIN` | not_null | not-null | the source column is NOT NULL | — |
+| `A_LIFE_PERIOD_MAX` | not_null | not-null | the source column is NOT NULL | — |
+
+## SQL
+
+```sql
+-- Generated by ekos-lakehouse (RFC 0193). Do not edit: regenerate.
+{{ config(materialized='table', schema='silver_ADEMPIERE', alias='A_ASSET_CLASS') }}
+
+with bronze as (
+    select * from {{ source('bronze_idem_ADEMPIERE', 'A_ASSET_CLASS') }}
+),
+
+latest as (
+    select
+        *,
+        row_number() over (
+            partition by "A_ASSET_CLASS_ID"
+            order by "_ekos_loaded_at" desc
+        ) as "_ekos_rn"
+    from bronze
+)
+
+select
+    "A_ASSET_CLASS_ID",
+    "DESCRIPTION",
+    "AD_CLIENT_ID",
+    "AD_ORG_ID",
+    "CREATED",
+    "CREATEDBY",
+    "UPDATED",
+    "UPDATEDBY",
+    case "ISACTIVE" when 'Y' then true when 'N' then false end as "ISACTIVE",
+    "VALUE",
+    "NAME",
+    "A_LIFE_PERIOD_MIN",
+    "A_LIFE_PERIOD_MAX",
+    "A_VALUE_2004",
+    "A_LIFE_PERIOD_2004",
+    "MFX_GRUPA",
+    "MFX_SUBGRUPA",
+    "MFX_CLASA",
+    "MFX_SUBCLASA",
+    "A_ASSET_CLASS_UU",
+    "_ekos_loaded_at" as "_ekos_bronze_loaded_at"
+from latest
+where "_ekos_rn" = 1 and "_ekos_op" != 'delete'
+```

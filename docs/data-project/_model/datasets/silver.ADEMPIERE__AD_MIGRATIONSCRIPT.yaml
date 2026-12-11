@@ -1,0 +1,318 @@
+name: iceberg.silver_ADEMPIERE.AD_MIGRATIONSCRIPT
+layer: silver
+model: ADEMPIERE__AD_MIGRATIONSCRIPT
+page: target/silver/tables/adempiere__ad_migrationscript.md
+doc_id: DM-TGT-PHY
+specification: TR-079
+description: ''
+primary_key:
+- AD_MIGRATIONSCRIPT_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2143
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_MIGRATIONSCRIPT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2144
+    expression: AD_MIGRATIONSCRIPT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-2145
+    expression: one row per AD_MIGRATIONSCRIPT_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.AD_MIGRATIONSCRIPT_ID
+  transformation:
+  - bronze."ad_migrationscript_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2146
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2147
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2148
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: DEVELOPERNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.DEVELOPERNAME
+  transformation:
+  - bronze."developername"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2150
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2152
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.NAME
+  transformation:
+  - bronze."name"
+- name: PROJECTNAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2153
+    expression: PROJECTNAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.PROJECTNAME
+  transformation:
+  - bronze."projectname"
+- name: REFERENCE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.REFERENCE
+  transformation:
+  - bronze."reference"
+- name: RELEASENO
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2154
+    expression: RELEASENO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.RELEASENO
+  transformation:
+  - bronze."releaseno"
+- name: SCRIPTROLL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.SCRIPTROLL
+  transformation:
+  - bronze."scriptroll"
+- name: STATUS
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - CO
+  - ER
+  - IP
+  rules:
+  - id: DQ-2155
+    expression: STATUS IN ('CO', 'ER', 'IP')
+    dimension: Validity
+  - id: DQ-2156
+    expression: STATUS IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.STATUS
+  transformation:
+  - bronze."status"
+- name: URL
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.URL
+  transformation:
+  - bronze."url"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2157
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2158
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: ISAPPLY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2151
+    expression: ISAPPLY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.ISAPPLY
+  transformation:
+  - CASE bronze."isapply" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: FILENAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-2149
+    expression: FILENAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.FILENAME
+  transformation:
+  - bronze."filename"
+- name: SCRIPT
+  type: varbinary
+  nullable: true
+  logical_type: other
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.SCRIPT
+  transformation:
+  - bronze."script"
+- name: AD_MIGRATIONSCRIPT_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT.AD_MIGRATIONSCRIPT_UU
+  transformation:
+  - bronze."ad_migrationscript_uu"

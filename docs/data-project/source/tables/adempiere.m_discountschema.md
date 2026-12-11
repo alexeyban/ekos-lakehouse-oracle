@@ -1,0 +1,182 @@
+---
+title: "ADEMPIERE.M_DISCOUNTSCHEMA"
+order: 730
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.6b31de
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.M_DISCOUNTSCHEMA
+
+Trade Discount
+
+<!-- ekos:manual id="source-adempiere.m_discountschema" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `M_DISCOUNTSCHEMA_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 2 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 4 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 5 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 9 | `NAME` | `VARCHAR2(60 CHAR)` | NOT NULL |  |  |  |  |  |  |
+| 10 | `DESCRIPTION` | `VARCHAR2(255 CHAR)` | null |  |  |  |  |  |  |
+| 11 | `VALIDFROM` | `DATE` | NOT NULL |  |  |  |  |  |  |
+| 12 | `DISCOUNTTYPE` | `CHAR(1)` | NOT NULL |  |  |  |  |  |  |
+| 13 | `SCRIPT` | `VARCHAR2(2000 CHAR)` | null |  |  |  |  |  |  |
+| 14 | `FLATDISCOUNT` | `NUMBER` | null |  |  |  |  |  |  |
+| 15 | `ISQUANTITYBASED` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 16 | `CUMULATIVELEVEL` | `CHAR(1)` | null |  |  |  |  |  |  |
+| 17 | `PROCESSING` | `CHAR(1)` | null |  |  |  |  |  |  |
+| 18 | `ISBPARTNERFLATDISCOUNT` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 19 | `M_DISCOUNTSCHEMA_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| ← referenced by | [ADEMPIERE.C_BPARTNER](../../source/tables/adempiere.c_bpartner.md) | PO_DISCOUNTSCHEMA_ID → M_DISCOUNTSCHEMA_ID | MDISCOUNTSPO_CBPARTNER |
+| ← referenced by | [ADEMPIERE.C_BPARTNER](../../source/tables/adempiere.c_bpartner.md) | M_DISCOUNTSCHEMA_ID → M_DISCOUNTSCHEMA_ID | MDISCOUNTS_CBPARTNER |
+| ← referenced by | [ADEMPIERE.C_BP_GROUP](../../source/tables/adempiere.c_bp_group.md) | PO_DISCOUNTSCHEMA_ID → M_DISCOUNTSCHEMA_ID | MDISCOUNTSCHEMAPO_CBPGROUP |
+| ← referenced by | [ADEMPIERE.C_BP_GROUP](../../source/tables/adempiere.c_bp_group.md) | M_DISCOUNTSCHEMA_ID → M_DISCOUNTSCHEMA_ID | MDISCOUNTSCHEMA_CBPGROUP |
+| ← referenced by | [ADEMPIERE.M_DISCOUNTSCHEMABREAK](../../source/tables/adempiere.m_discountschemabreak.md) | M_DISCOUNTSCHEMA_ID → M_DISCOUNTSCHEMA_ID | MDISCOUNTS_MDSBREAK |
+| ← referenced by | [ADEMPIERE.M_DISCOUNTSCHEMALINE](../../source/tables/adempiere.m_discountschemaline.md) | M_DISCOUNTSCHEMA_ID → M_DISCOUNTSCHEMA_ID | MDISCOUNTSCHEMA_MDSLINE |
+| ← referenced by | [ADEMPIERE.M_PRICELIST_VERSION](../../source/tables/adempiere.m_pricelist_version.md) | M_DISCOUNTSCHEMA_ID → M_DISCOUNTSCHEMA_ID | MDISCOUNTS_MPLVERSION |
+
+```mermaid
+erDiagram
+  ADEMPIERE_M_DISCOUNTSCHEMA {
+    NUMBER M_DISCOUNTSCHEMA_ID PK
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    CHAR ISACTIVE
+    DATE CREATED
+    NUMBER CREATEDBY
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    VARCHAR2 NAME
+    VARCHAR2 DESCRIPTION
+    DATE VALIDFROM
+    CHAR DISCOUNTTYPE
+    VARCHAR2 SCRIPT
+    NUMBER FLATDISCOUNT
+    CHAR ISQUANTITYBASED
+    CHAR CUMULATIVELEVEL
+    CHAR PROCESSING
+    CHAR ISBPARTNERFLATDISCOUNT
+    VARCHAR2 M_DISCOUNTSCHEMA_UU
+  }
+  ADEMPIERE_C_BPARTNER {
+    NUMBER C_BPARTNER_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_BP_GROUP_ID FK
+    VARCHAR2 AD_LANGUAGE FK
+    NUMBER C_INVOICESCHEDULE_ID FK
+    NUMBER C_PAYMENTTERM_ID FK
+    NUMBER M_PRICELIST_ID FK
+    NUMBER M_DISCOUNTSCHEMA_ID FK
+    NUMBER C_DUNNING_ID FK
+    NUMBER PO_PRICELIST_ID FK
+    NUMBER PO_DISCOUNTSCHEMA_ID FK
+    NUMBER PO_PAYMENTTERM_ID FK
+    NUMBER C_GREETING_ID FK
+    NUMBER SALESREP_ID FK
+    NUMBER BPARTNER_PARENT_ID FK
+    NUMBER INVOICE_PRINTFORMAT_ID FK
+    NUMBER AD_ORGBP_ID FK
+    NUMBER C_TAXGROUP_ID FK
+    NUMBER LOGO_ID FK
+    NUMBER DEFAULT1099BOX_ID FK
+  }
+  ADEMPIERE_C_BP_GROUP {
+    NUMBER C_BP_GROUP_ID PK
+    NUMBER AD_PRINTCOLOR_ID FK
+    NUMBER M_PRICELIST_ID FK
+    NUMBER PO_PRICELIST_ID FK
+    NUMBER M_DISCOUNTSCHEMA_ID FK
+    NUMBER PO_DISCOUNTSCHEMA_ID FK
+    NUMBER C_DUNNING_ID FK
+  }
+  ADEMPIERE_M_DISCOUNTSCHEMABREAK {
+    NUMBER M_DISCOUNTSCHEMABREAK_ID PK
+    NUMBER M_DISCOUNTSCHEMA_ID FK
+    NUMBER M_PRODUCT_CATEGORY_ID FK
+    NUMBER M_PRODUCT_ID FK
+  }
+  ADEMPIERE_M_DISCOUNTSCHEMALINE {
+    NUMBER M_DISCOUNTSCHEMALINE_ID PK
+    NUMBER M_DISCOUNTSCHEMA_ID FK
+    NUMBER M_PRODUCT_CATEGORY_ID FK
+    NUMBER C_BPARTNER_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER C_CONVERSIONTYPE_ID FK
+  }
+  ADEMPIERE_M_PRICELIST_VERSION {
+    NUMBER M_PRICELIST_VERSION_ID PK
+    NUMBER M_PRICELIST_ID FK
+    NUMBER M_DISCOUNTSCHEMA_ID FK
+    NUMBER M_PRICELIST_VERSION_BASE_ID FK
+  }
+  ADEMPIERE_C_BPARTNER }o--o| ADEMPIERE_C_BPARTNER : "BPARTNER_PARENT_ID"
+  ADEMPIERE_C_BPARTNER }o--|| ADEMPIERE_C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE_C_BPARTNER }o--o| ADEMPIERE_M_DISCOUNTSCHEMA : "PO_DISCOUNTSCHEMA_ID"
+  ADEMPIERE_C_BPARTNER }o--o| ADEMPIERE_M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE_C_BP_GROUP }o--o| ADEMPIERE_M_DISCOUNTSCHEMA : "PO_DISCOUNTSCHEMA_ID"
+  ADEMPIERE_C_BP_GROUP }o--o| ADEMPIERE_M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE_M_DISCOUNTSCHEMABREAK }o--|| ADEMPIERE_M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE_M_DISCOUNTSCHEMALINE }o--o| ADEMPIERE_C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE_M_DISCOUNTSCHEMALINE }o--|| ADEMPIERE_M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE_M_PRICELIST_VERSION }o--|| ADEMPIERE_M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE_M_PRICELIST_VERSION }o--o| ADEMPIERE_M_PRICELIST_VERSION : "M_PRICELIST_VERSION_BASE_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMA` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__M_DISCOUNTSCHEMA](../../target/silver/tables/adempiere__m_discountschema.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `M_DISCOUNTSCHEMA_ID` | `ADEMPIERE__M_DISCOUNTSCHEMA.M_DISCOUNTSCHEMA_ID` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__M_DISCOUNTSCHEMA.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__M_DISCOUNTSCHEMA.AD_ORG_ID` |  |  |
+| `ISACTIVE` | `ADEMPIERE__M_DISCOUNTSCHEMA.ISACTIVE` |  |  |
+| `CREATED` | `ADEMPIERE__M_DISCOUNTSCHEMA.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__M_DISCOUNTSCHEMA.CREATEDBY` |  |  |
+| `UPDATED` | `ADEMPIERE__M_DISCOUNTSCHEMA.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__M_DISCOUNTSCHEMA.UPDATEDBY` |  |  |
+| `NAME` | `ADEMPIERE__M_DISCOUNTSCHEMA.NAME` |  |  |
+| `DESCRIPTION` | `ADEMPIERE__M_DISCOUNTSCHEMA.DESCRIPTION` |  |  |
+| `VALIDFROM` | `ADEMPIERE__M_DISCOUNTSCHEMA.VALIDFROM` |  |  |
+| `DISCOUNTTYPE` | `ADEMPIERE__M_DISCOUNTSCHEMA.DISCOUNTTYPE` |  |  |
+| `SCRIPT` | `ADEMPIERE__M_DISCOUNTSCHEMA.SCRIPT` |  |  |
+| `FLATDISCOUNT` | `ADEMPIERE__M_DISCOUNTSCHEMA.FLATDISCOUNT` |  |  |
+| `ISQUANTITYBASED` | `ADEMPIERE__M_DISCOUNTSCHEMA.ISQUANTITYBASED` |  |  |
+| `CUMULATIVELEVEL` | `ADEMPIERE__M_DISCOUNTSCHEMA.CUMULATIVELEVEL` |  |  |
+| `PROCESSING` | `ADEMPIERE__M_DISCOUNTSCHEMA.PROCESSING` |  |  |
+| `ISBPARTNERFLATDISCOUNT` | `ADEMPIERE__M_DISCOUNTSCHEMA.ISBPARTNERFLATDISCOUNT` |  |  |
+| `M_DISCOUNTSCHEMA_UU` | `ADEMPIERE__M_DISCOUNTSCHEMA.M_DISCOUNTSCHEMA_UU` |  |  |

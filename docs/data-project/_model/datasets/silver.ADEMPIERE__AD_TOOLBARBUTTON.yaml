@@ -1,0 +1,420 @@
+name: iceberg.silver_ADEMPIERE.AD_TOOLBARBUTTON
+layer: silver
+model: ADEMPIERE__AD_TOOLBARBUTTON
+page: target/silver/tables/adempiere__ad_toolbarbutton.md
+doc_id: DM-TGT-PHY
+specification: TR-178
+description: ''
+primary_key:
+- AD_TOOLBARBUTTON_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON
+columns:
+- name: ACTIONCLASSNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.ACTIONCLASSNAME
+  transformation:
+  - latest."actionclassname"
+- name: ACTIONNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.ACTIONNAME
+  transformation:
+  - latest."actionname"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3832
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3833
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_TOOLBARBUTTON_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3836
+    expression: AD_TOOLBARBUTTON_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3837
+    expression: one row per AD_TOOLBARBUTTON_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.AD_TOOLBARBUTTON_ID
+  transformation:
+  - latest."ad_toolbarbutton_id"
+- name: CLASSNAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Confidential
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.CLASSNAME
+  transformation:
+  - latest."classname"
+- name: COMPONENTNAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3838
+    expression: COMPONENTNAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.COMPONENTNAME
+  transformation:
+  - latest."componentname"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3839
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3840
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3843
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCUSTOMIZATION
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3846
+    expression: ISCUSTOMIZATION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.ISCUSTOMIZATION
+  transformation:
+  - CASE latest."iscustomization" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: KEYSTROKE_KEYCODE
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.KEYSTROKE_KEYCODE
+  transformation:
+  - latest."keystroke_keycode"
+- name: KEYSTROKE_MODIFIERS
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.KEYSTROKE_MODIFIERS
+  transformation:
+  - latest."keystroke_modifiers"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3847
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.NAME
+  transformation:
+  - latest."name"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3848
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3849
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_TOOLBARBUTTON_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.AD_TOOLBARBUTTON_UU
+  transformation:
+  - latest."ad_toolbarbutton_uu"
+- name: ACTION
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - B
+  - D
+  - F
+  - I
+  - P
+  - R
+  - T
+  - W
+  - X
+  rules:
+  - id: DQ-3830
+    expression: ACTION IN ('B', 'D', 'F', 'I', 'P', 'R', 'T', 'W', 'X')
+    dimension: Validity
+  - id: DQ-3831
+    expression: ACTION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.ACTION
+  transformation:
+  - latest."action"
+- name: AD_TAB_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3835
+    expression: AD_TAB_ID IN (SELECT "AD_TAB_ID" FROM ADEMPIERE__AD_TAB)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.AD_TAB_ID
+  transformation:
+  - latest."ad_tab_id"
+- name: AD_PROCESS_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3834
+    expression: AD_PROCESS_ID IN (SELECT "AD_PROCESS_ID" FROM ADEMPIERE__AD_PROCESS)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.AD_PROCESS_ID
+  transformation:
+  - latest."ad_process_id"
+- name: DISPLAYLOGIC
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.DISPLAYLOGIC
+  transformation:
+  - latest."displaylogic"
+- name: SEQNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.SEQNO
+  transformation:
+  - latest."seqno"
+- name: ISADVANCEDBUTTON
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3845
+    expression: ISADVANCEDBUTTON IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.ISADVANCEDBUTTON
+  transformation:
+  - CASE latest."isadvancedbutton" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISADDSEPARATOR
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3844
+    expression: ISADDSEPARATOR IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.ISADDSEPARATOR
+  transformation:
+  - CASE latest."isaddseparator" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ENTITYTYPE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3841
+    expression: ENTITYTYPE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3842
+    expression: ENTITYTYPE IN (SELECT "ENTITYTYPE" FROM ADEMPIERE__AD_ENTITYTYPE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.ENTITYTYPE
+  transformation:
+  - latest."entitytype"
+- name: ISSHOWMORE
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.ISSHOWMORE
+  transformation:
+  - CASE latest."isshowmore" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: READONLYLOGIC
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.READONLYLOGIC
+  transformation:
+  - latest."readonlylogic"
+- name: PRESSEDLOGIC
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TOOLBARBUTTON.PRESSEDLOGIC
+  transformation:
+  - latest."pressedlogic"

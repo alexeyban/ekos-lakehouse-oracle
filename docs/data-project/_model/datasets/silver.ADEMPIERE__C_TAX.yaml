@@ -1,0 +1,500 @@
+name: iceberg.silver_ADEMPIERE.C_TAX
+layer: silver
+model: ADEMPIERE__C_TAX
+page: target/silver/tables/adempiere__c_tax.md
+doc_id: DM-TGT-PHY
+specification: TR-518
+description: ''
+primary_key:
+- C_TAX_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_TAX
+columns:
+- name: C_TAX_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10214
+    expression: C_TAX_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10215
+    expression: one row per C_TAX_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.C_TAX_ID
+  transformation:
+  - latest."c_tax_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10202
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10203
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10216
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10205
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10206
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10231
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.UPDATED
+  transformation:
+  - latest."updated"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10222
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.NAME
+  transformation:
+  - latest."name"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10232
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.DESCRIPTION
+  transformation:
+  - latest."description"
+- name: TAXINDICATOR
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: Tax Indicator to print on Invoices, etc.
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.TAXINDICATOR
+  transformation:
+  - latest."taxindicator"
+- name: ISDOCUMENTLEVEL
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10218
+    expression: ISDOCUMENTLEVEL IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.ISDOCUMENTLEVEL
+  transformation:
+  - CASE latest."isdocumentlevel" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: VALIDFROM
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10233
+    expression: VALIDFROM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.VALIDFROM
+  transformation:
+  - latest."validfrom"
+- name: ISSUMMARY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10220
+    expression: ISSUMMARY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.ISSUMMARY
+  transformation:
+  - CASE latest."issummary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: REQUIRESTAXCERTIFICATE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10225
+    expression: REQUIRESTAXCERTIFICATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.REQUIRESTAXCERTIFICATE
+  transformation:
+  - CASE latest."requirestaxcertificate" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: RATE
+  type: decimal(38,1)
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10224
+    expression: RATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.RATE
+  transformation:
+  - latest."rate"
+- name: PARENT_TAX_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10223
+    expression: PARENT_TAX_ID IN (SELECT "C_TAX_ID" FROM ADEMPIERE__C_TAX)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.PARENT_TAX_ID
+  transformation:
+  - latest."parent_tax_id"
+- name: C_COUNTRY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10209
+    expression: C_COUNTRY_ID IN (SELECT "C_COUNTRY_ID" FROM ADEMPIERE__C_COUNTRY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.C_COUNTRY_ID
+  transformation:
+  - latest."c_country_id"
+- name: C_REGION_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10210
+    expression: C_REGION_ID IN (SELECT "C_REGION_ID" FROM ADEMPIERE__C_REGION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.C_REGION_ID
+  transformation:
+  - latest."c_region_id"
+- name: TO_COUNTRY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10229
+    expression: TO_COUNTRY_ID IN (SELECT "C_COUNTRY_ID" FROM ADEMPIERE__C_COUNTRY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.TO_COUNTRY_ID
+  transformation:
+  - latest."to_country_id"
+- name: TO_REGION_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10230
+    expression: TO_REGION_ID IN (SELECT "C_REGION_ID" FROM ADEMPIERE__C_REGION)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.TO_REGION_ID
+  transformation:
+  - latest."to_region_id"
+- name: C_TAXCATEGORY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10211
+    expression: C_TAXCATEGORY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-10212
+    expression: C_TAXCATEGORY_ID IN (SELECT "C_TAXCATEGORY_ID" FROM ADEMPIERE__C_TAXCATEGORY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.C_TAXCATEGORY_ID
+  transformation:
+  - latest."c_taxcategory_id"
+- name: ISDEFAULT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10217
+    expression: ISDEFAULT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.ISDEFAULT
+  transformation:
+  - CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISTAXEXEMPT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10221
+    expression: ISTAXEXEMPT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.ISTAXEXEMPT
+  transformation:
+  - CASE latest."istaxexempt" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SOPOTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - B
+  - P
+  - S
+  rules:
+  - id: DQ-10226
+    expression: SOPOTYPE IN ('B', 'P', 'S')
+    dimension: Validity
+  - id: DQ-10227
+    expression: SOPOTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.SOPOTYPE
+  transformation:
+  - latest."sopotype"
+- name: ISSALESTAX
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10219
+    expression: ISSALESTAX IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.ISSALESTAX
+  transformation:
+  - CASE latest."issalestax" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_RULE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10204
+    expression: AD_RULE_ID IN (SELECT "AD_RULE_ID" FROM ADEMPIERE__AD_RULE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.AD_RULE_ID
+  transformation:
+  - latest."ad_rule_id"
+- name: C_TAX_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.C_TAX_UU
+  transformation:
+  - latest."c_tax_uu"
+- name: C_TAXPROVIDER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10213
+    expression: C_TAXPROVIDER_ID IN (SELECT "C_TAXPROVIDER_ID" FROM ADEMPIERE__C_TAXPROVIDER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.C_TAXPROVIDER_ID
+  transformation:
+  - latest."c_taxprovider_id"
+- name: C_COUNTRYGROUPFROM_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10207
+    expression: C_COUNTRYGROUPFROM_ID IN (SELECT "C_COUNTRYGROUP_ID" FROM ADEMPIERE__C_COUNTRYGROUP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.C_COUNTRYGROUPFROM_ID
+  transformation:
+  - latest."c_countrygroupfrom_id"
+- name: C_COUNTRYGROUPTO_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-10208
+    expression: C_COUNTRYGROUPTO_ID IN (SELECT "C_COUNTRYGROUP_ID" FROM ADEMPIERE__C_COUNTRYGROUP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.C_COUNTRYGROUPTO_ID
+  transformation:
+  - latest."c_countrygroupto_id"
+- name: TAXPOSTINGINDICATOR
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - '0'
+  - '1'
+  rules:
+  - id: DQ-10228
+    expression: TAXPOSTINGINDICATOR IN ('0', '1')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_TAX.TAXPOSTINGINDICATOR
+  transformation:
+  - latest."taxpostingindicator"

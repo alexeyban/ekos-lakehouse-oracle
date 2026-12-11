@@ -1,0 +1,216 @@
+name: iceberg.silver_ADEMPIERE.C_COUNTRYGROUPCOUNTRY
+layer: silver
+model: ADEMPIERE__C_COUNTRYGROUPCOUNTRY
+page: target/silver/tables/adempiere__c_countrygroupcountry.md
+doc_id: DM-TGT-PHY
+specification: TR-408
+description: ''
+primary_key:
+- C_COUNTRYGROUPCOUNTRY_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7990
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7991
+    expression: AD_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7992
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7993
+    expression: AD_ORG_ID IN (SELECT "AD_ORG_ID" FROM ADEMPIERE__AD_ORG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: C_COUNTRYGROUPCOUNTRY_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7997
+    expression: C_COUNTRYGROUPCOUNTRY_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7998
+    expression: one row per C_COUNTRYGROUPCOUNTRY_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.C_COUNTRYGROUPCOUNTRY_ID
+  transformation:
+  - latest."c_countrygroupcountry_id"
+- name: C_COUNTRYGROUPCOUNTRY_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.C_COUNTRYGROUPCOUNTRY_UU
+  transformation:
+  - latest."c_countrygroupcountry_uu"
+- name: C_COUNTRYGROUP_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7999
+    expression: C_COUNTRYGROUP_ID IN (SELECT "C_COUNTRYGROUP_ID" FROM ADEMPIERE__C_COUNTRYGROUP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.C_COUNTRYGROUP_ID
+  transformation:
+  - latest."c_countrygroup_id"
+- name: C_COUNTRY_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8000
+    expression: C_COUNTRY_ID IN (SELECT "C_COUNTRY_ID" FROM ADEMPIERE__C_COUNTRY)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.C_COUNTRY_ID
+  transformation:
+  - latest."c_country_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7994
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-7995
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-7996
+    expression: CREATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: DATEFROM
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.DATEFROM
+  transformation:
+  - latest."datefrom"
+- name: DATETO
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.DATETO
+  transformation:
+  - latest."dateto"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8001
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8002
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-8003
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  - id: DQ-8004
+    expression: UPDATEDBY IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.C_COUNTRYGROUPCOUNTRY.UPDATEDBY
+  transformation:
+  - latest."updatedby"

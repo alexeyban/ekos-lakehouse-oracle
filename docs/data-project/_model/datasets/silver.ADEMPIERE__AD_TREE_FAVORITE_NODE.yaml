@@ -1,0 +1,282 @@
+name: iceberg.silver_ADEMPIERE.AD_TREE_FAVORITE_NODE
+layer: silver
+model: ADEMPIERE__AD_TREE_FAVORITE_NODE
+page: target/silver/tables/adempiere__ad_tree_favorite_node.md
+doc_id: DM-TGT-PHY
+specification: TR-195
+description: ''
+primary_key:
+- AD_TREE_FAVORITE_NODE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4056
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_MENU_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4057
+    expression: AD_MENU_ID IN (SELECT "AD_MENU_ID" FROM ADEMPIERE__AD_MENU)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.AD_MENU_ID
+  transformation:
+  - bronze."ad_menu_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4058
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: AD_TREE_FAVORITE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4059
+    expression: AD_TREE_FAVORITE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4060
+    expression: AD_TREE_FAVORITE_ID IN (SELECT "AD_TREE_FAVORITE_ID" FROM ADEMPIERE__AD_TREE_FAVORITE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.AD_TREE_FAVORITE_ID
+  transformation:
+  - bronze."ad_tree_favorite_id"
+- name: AD_TREE_FAVORITE_NODE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4061
+    expression: AD_TREE_FAVORITE_NODE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-4062
+    expression: one row per AD_TREE_FAVORITE_NODE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.AD_TREE_FAVORITE_NODE_ID
+  transformation:
+  - bronze."ad_tree_favorite_node_id"
+- name: AD_TREE_FAVORITE_NODE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.AD_TREE_FAVORITE_NODE_UU
+  transformation:
+  - bronze."ad_tree_favorite_node_uu"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4063
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4064
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4065
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISCOLLAPSIBLE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4066
+    expression: ISCOLLAPSIBLE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.ISCOLLAPSIBLE
+  transformation:
+  - CASE bronze."iscollapsible" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSUMMARY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4068
+    expression: ISSUMMARY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.ISSUMMARY
+  transformation:
+  - CASE bronze."issummary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: NAME
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.NAME
+  transformation:
+  - bronze."name"
+- name: PARENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4069
+    expression: PARENT_ID IN (SELECT "AD_TREE_FAVORITE_NODE_ID" FROM ADEMPIERE__AD_TREE_FAVORITE_NODE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.PARENT_ID
+  transformation:
+  - bronze."parent_id"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4070
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.SEQNO
+  transformation:
+  - bronze."seqno"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4071
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4072
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: ISFAVOURITE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-4067
+    expression: ISFAVOURITE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.ISFAVOURITE
+  transformation:
+  - CASE bronze."isfavourite" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: LOGINOPENSEQNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TREE_FAVORITE_NODE.LOGINOPENSEQNO
+  transformation:
+  - bronze."loginopenseqno"

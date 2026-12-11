@@ -1,0 +1,434 @@
+name: iceberg.silver_ADEMPIERE.M_ATTRIBUTESET
+layer: silver
+model: ADEMPIERE__M_ATTRIBUTESET
+page: target/silver/tables/adempiere__m_attributeset.md
+doc_id: DM-TGT-PHY
+specification: TR-610
+description: ''
+primary_key:
+- M_ATTRIBUTESET_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET
+columns:
+- name: M_ATTRIBUTESET_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11834
+    expression: M_ATTRIBUTESET_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-11835
+    expression: one row per M_ATTRIBUTESET_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.M_ATTRIBUTESET_ID
+  transformation:
+  - bronze."m_attributeset_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11820
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.AD_CLIENT_ID
+  transformation:
+  - bronze."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11821
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.AD_ORG_ID
+  transformation:
+  - bronze."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11824
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.ISACTIVE
+  transformation:
+  - CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11822
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.CREATED
+  transformation:
+  - bronze."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11823
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.CREATEDBY
+  transformation:
+  - bronze."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11840
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.UPDATED
+  transformation:
+  - bronze."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11841
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.UPDATEDBY
+  transformation:
+  - bronze."updatedby"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11839
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.NAME
+  transformation:
+  - bronze."name"
+- name: DESCRIPTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.DESCRIPTION
+  transformation:
+  - bronze."description"
+- name: ISSERNO
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11830
+    expression: ISSERNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.ISSERNO
+  transformation:
+  - CASE bronze."isserno" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_SERNOCTL_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11838
+    expression: M_SERNOCTL_ID IN (SELECT "M_SERNOCTL_ID" FROM ADEMPIERE__M_SERNOCTL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.M_SERNOCTL_ID
+  transformation:
+  - bronze."m_sernoctl_id"
+- name: ISLOT
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11828
+    expression: ISLOT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.ISLOT
+  transformation:
+  - CASE bronze."islot" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_LOTCTL_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11837
+    expression: M_LOTCTL_ID IN (SELECT "M_LOTCTL_ID" FROM ADEMPIERE__M_LOTCTL)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.M_LOTCTL_ID
+  transformation:
+  - bronze."m_lotctl_id"
+- name: ISGUARANTEEDATE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11825
+    expression: ISGUARANTEEDATE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.ISGUARANTEEDATE
+  transformation:
+  - CASE bronze."isguaranteedate" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: GUARANTEEDAYS
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.GUARANTEEDAYS
+  transformation:
+  - bronze."guaranteedays"
+- name: ISINSTANCEATTRIBUTE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11827
+    expression: ISINSTANCEATTRIBUTE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.ISINSTANCEATTRIBUTE
+  transformation:
+  - CASE bronze."isinstanceattribute" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: MANDATORYTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - S
+  - Y
+  rules:
+  - id: DQ-11832
+    expression: MANDATORYTYPE IN ('N', 'S', 'Y')
+    dimension: Validity
+  - id: DQ-11833
+    expression: MANDATORYTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.MANDATORYTYPE
+  transformation:
+  - bronze."mandatorytype"
+- name: ISGUARANTEEDATEMANDATORY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11826
+    expression: ISGUARANTEEDATEMANDATORY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.ISGUARANTEEDATEMANDATORY
+  transformation:
+  - CASE bronze."isguaranteedatemandatory" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISLOTMANDATORY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11829
+    expression: ISLOTMANDATORY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.ISLOTMANDATORY
+  transformation:
+  - CASE bronze."islotmandatory" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISSERNOMANDATORY
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-11831
+    expression: ISSERNOMANDATORY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.ISSERNOMANDATORY
+  transformation:
+  - CASE bronze."issernomandatory" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: SERNOCHARSOVERWRITE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.SERNOCHARSOVERWRITE
+  transformation:
+  - bronze."sernocharsoverwrite"
+- name: LOTCHARSOVERWRITE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.LOTCHARSOVERWRITE
+  transformation:
+  - bronze."lotcharsoverwrite"
+- name: LOTCHAREOVERWRITE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.LOTCHAREOVERWRITE
+  transformation:
+  - bronze."lotchareoverwrite"
+- name: SERNOCHAREOVERWRITE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.SERNOCHAREOVERWRITE
+  transformation:
+  - bronze."sernochareoverwrite"
+- name: M_ATTRIBUTESET_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.M_ATTRIBUTESET_UU
+  transformation:
+  - bronze."m_attributeset_uu"
+- name: USEGUARANTEEDATEFORMPOLICY
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.USEGUARANTEEDATEFORMPOLICY
+  transformation:
+  - CASE bronze."useguaranteedateformpolicy" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISAUTOGENERATELOT
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.ISAUTOGENERATELOT
+  transformation:
+  - CASE bronze."isautogeneratelot" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: M_ATTRIBUTESET_TYPE
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - MMS
+  - TA
+  rules:
+  - id: DQ-11836
+    expression: M_ATTRIBUTESET_TYPE IN ('MMS', 'TA')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.M_ATTRIBUTESET_TYPE
+  transformation:
+  - bronze."m_attributeset_type"

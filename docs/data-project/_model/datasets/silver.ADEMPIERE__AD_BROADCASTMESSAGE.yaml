@@ -1,0 +1,383 @@
+name: iceberg.silver_ADEMPIERE.AD_BROADCASTMESSAGE
+layer: silver
+model: ADEMPIERE__AD_BROADCASTMESSAGE
+page: target/silver/tables/adempiere__ad_broadcastmessage.md
+doc_id: DM-TGT-PHY
+specification: TR-014
+description: ''
+primary_key:
+- AD_BROADCASTMESSAGE_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1047
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1048
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1057
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1055
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1056
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1062
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1063
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: BROADCASTFREQUENCY
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - A
+  - E
+  - J
+  - O
+  rules:
+  - id: DQ-1051
+    expression: BROADCASTFREQUENCY IN ('A', 'E', 'J', 'O')
+    dimension: Validity
+  - id: DQ-1052
+    expression: BROADCASTFREQUENCY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.BROADCASTFREQUENCY
+  transformation:
+  - latest."broadcastfrequency"
+- name: BROADCASTTYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - I
+  - IL
+  - L
+  rules:
+  - id: DQ-1053
+    expression: BROADCASTTYPE IN ('I', 'IL', 'L')
+    dimension: Validity
+  - id: DQ-1054
+    expression: BROADCASTTYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.BROADCASTTYPE
+  transformation:
+  - latest."broadcasttype"
+- name: EXPIRATION
+  type: timestamp(6)
+  nullable: true
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.EXPIRATION
+  transformation:
+  - latest."expiration"
+- name: LOGACKNOWLEDGE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1058
+    expression: LOGACKNOWLEDGE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.LOGACKNOWLEDGE
+  transformation:
+  - CASE latest."logacknowledge" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: TARGET
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - C
+  - E
+  - R
+  - U
+  rules:
+  - id: DQ-1060
+    expression: TARGET IN ('C', 'E', 'R', 'U')
+    dimension: Validity
+  - id: DQ-1061
+    expression: TARGET IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.TARGET
+  transformation:
+  - latest."target"
+- name: AD_ROLE_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1049
+    expression: AD_ROLE_ID IN (SELECT "AD_ROLE_ID" FROM ADEMPIERE__AD_ROLE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.AD_ROLE_ID
+  transformation:
+  - latest."ad_role_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1050
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: TESTMESSAGE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.TESTMESSAGE
+  transformation:
+  - latest."testmessage"
+- name: PUBLISH
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.PUBLISH
+  transformation:
+  - latest."publish"
+- name: EXPIRENOW
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.EXPIRENOW
+  transformation:
+  - latest."expirenow"
+- name: AD_BROADCASTMESSAGE_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1045
+    expression: AD_BROADCASTMESSAGE_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1046
+    expression: one row per AD_BROADCASTMESSAGE_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.AD_BROADCASTMESSAGE_ID
+  transformation:
+  - latest."ad_broadcastmessage_id"
+- name: ISPUBLISHED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.ISPUBLISHED
+  transformation:
+  - CASE latest."ispublished" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: EXPIRED
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.EXPIRED
+  transformation:
+  - CASE latest."expired" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: AD_BROADCASTMESSAGE_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.AD_BROADCASTMESSAGE_UU
+  transformation:
+  - latest."ad_broadcastmessage_uu"
+- name: NOTIFICATION_CLIENT_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1059
+    expression: NOTIFICATION_CLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.NOTIFICATION_CLIENT_ID
+  transformation:
+  - latest."notification_client_id"
+- name: TITLE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.TITLE
+  transformation:
+  - latest."title"
+- name: BROADCASTMESSAGE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE.BROADCASTMESSAGE
+  transformation:
+  - latest."broadcastmessage"

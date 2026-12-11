@@ -1,0 +1,352 @@
+name: iceberg.silver_ADEMPIERE.AD_IMPFORMAT_ROW
+layer: silver
+model: ADEMPIERE__AD_IMPFORMAT_ROW
+page: target/silver/tables/adempiere__ad_impformat_row.md
+doc_id: DM-TGT-PHY
+specification: TR-052
+description: ''
+primary_key:
+- AD_IMPFORMAT_ROW_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW
+columns:
+- name: AD_IMPFORMAT_ROW_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1718
+    expression: AD_IMPFORMAT_ROW_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1719
+    expression: one row per AD_IMPFORMAT_ROW_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.AD_IMPFORMAT_ROW_ID
+  transformation:
+  - latest."ad_impformat_row_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1713
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1720
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1727
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1721
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1722
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1730
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1731
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_IMPFORMAT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1716
+    expression: AD_IMPFORMAT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1717
+    expression: AD_IMPFORMAT_ID IN (SELECT "AD_IMPFORMAT_ID" FROM ADEMPIERE__AD_IMPFORMAT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.AD_IMPFORMAT_ID
+  transformation:
+  - latest."ad_impformat_id"
+- name: SEQNO
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1729
+    expression: SEQNO IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.SEQNO
+  transformation:
+  - latest."seqno"
+- name: NAME
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1728
+    expression: NAME IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.NAME
+  transformation:
+  - latest."name"
+- name: AD_COLUMN_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1714
+    expression: AD_COLUMN_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1715
+    expression: AD_COLUMN_ID IN (SELECT "AD_COLUMN_ID" FROM ADEMPIERE__AD_COLUMN)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.AD_COLUMN_ID
+  transformation:
+  - latest."ad_column_id"
+- name: STARTNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.STARTNO
+  transformation:
+  - latest."startno"
+- name: ENDNO
+  type: bigint
+  nullable: true
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.ENDNO
+  transformation:
+  - latest."endno"
+- name: DATATYPE
+  type: varchar
+  nullable: false
+  logical_type: code
+  classification: Internal
+  definition: (S)tring, (N)umber, (D)ate
+  value_domain:
+  - C
+  - D
+  - N
+  - S
+  rules:
+  - id: DQ-1723
+    expression: DATATYPE IN ('C', 'D', 'N', 'S')
+    dimension: Validity
+  - id: DQ-1724
+    expression: DATATYPE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.DATATYPE
+  transformation:
+  - latest."datatype"
+- name: DATAFORMAT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ddMMyy - Java Date Format String
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.DATAFORMAT
+  transformation:
+  - latest."dataformat"
+- name: DECIMALPOINT
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: Default .
+  value_domain: []
+  rules:
+  - id: DQ-1725
+    expression: DECIMALPOINT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.DECIMALPOINT
+  transformation:
+  - latest."decimalpoint"
+- name: DIVIDEBY100
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: If number - divide by 100
+  value_domain: []
+  rules:
+  - id: DQ-1726
+    expression: DIVIDEBY100 IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.DIVIDEBY100
+  transformation:
+  - CASE latest."divideby100" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: CONSTANTVALUE
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.CONSTANTVALUE
+  transformation:
+  - latest."constantvalue"
+- name: CALLOUT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.CALLOUT
+  transformation:
+  - latest."callout"
+- name: SCRIPT
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.SCRIPT
+  transformation:
+  - latest."script"
+- name: AD_IMPFORMAT_ROW_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.AD_IMPFORMAT_ROW_UU
+  transformation:
+  - latest."ad_impformat_row_uu"
+- name: IMPORTPREFIX
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_IMPFORMAT_ROW.IMPORTPREFIX
+  transformation:
+  - latest."importprefix"

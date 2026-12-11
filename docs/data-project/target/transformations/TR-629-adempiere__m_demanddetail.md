@@ -1,0 +1,68 @@
+---
+title: "TR-629 ADEMPIERE__M_DEMANDDETAIL"
+order: 1028
+ekos_generated: true
+doc_id: PR-TR
+purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
+owner: "Data Engineer"
+status: generated
+version: 1.e90a1b
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# TR-629 ADEMPIERE__M_DEMANDDETAIL
+
+|  |  |
+|---|---|
+| ID | TR-629 |
+| Input | `bronze_idem_ADEMPIERE.M_DEMANDDETAIL` (from [ADEMPIERE.M_DEMANDDETAIL](../../source/tables/adempiere.m_demanddetail.md)) |
+| Output | `silver_ADEMPIERE.M_DEMANDDETAIL` — [model page](../../target/silver/tables/adempiere__m_demanddetail.md) |
+| Type | deduplication, filter, standardization |
+| Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
+| Owner | _not stated (`owners` in lakehouse-docs.toml)_ |
+| Specification | complete |
+
+## Logic
+
+1. (bronze) Read `bronze_idem_ADEMPIERE.M_DEMANDDETAIL`.
+2. (bronze) Keep every input column.
+3. (latest) Read `bronze`.
+4. (latest) Number the rows of each `M_DEMANDDETAIL_ID` by `_ekos_loaded_at`, newest first.
+5. (latest) Keep every input column.
+6. (result) Read `latest`.
+7. (result) Keep the latest row per `M_DEMANDDETAIL_ID` by `_ekos_loaded_at`.
+8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
+9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `M_DEMANDDETAIL_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `M_DEMANDLINE_ID`, `M_FORECASTLINE_ID`, `M_REQUISITIONLINE_ID`, `C_ORDERLINE_ID`, `M_DEMANDDETAIL_UU`.
+
+## Business rules and constraints
+
+| ID | Rule | Checked by |
+|---|---|---|
+| CON-1479 | `silver_ADEMPIERE.M_DEMANDDETAIL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_DEMANDDETAIL_ID`, `M_DEMANDLINE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2322 | `silver_ADEMPIERE.M_DEMANDDETAIL` has one row per `M_DEMANDDETAIL_ID`. | unique: not run |
+| CON-4995 | `ADEMPIERE__M_DEMANDDETAIL`.`C_ORDERLINE_ID` references ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID". | relationships → ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID": not run |
+| CON-4996 | `ADEMPIERE__M_DEMANDDETAIL`.`M_DEMANDLINE_ID` references ADEMPIERE__M_DEMANDLINE."M_DEMANDLINE_ID". | relationships → ADEMPIERE__M_DEMANDLINE."M_DEMANDLINE_ID": not run |
+| CON-4997 | `ADEMPIERE__M_DEMANDDETAIL`.`M_FORECASTLINE_ID` references ADEMPIERE__M_FORECASTLINE."M_FORECASTLINE_ID". | relationships → ADEMPIERE__M_FORECASTLINE."M_FORECASTLINE_ID": not run |
+| CON-4998 | `ADEMPIERE__M_DEMANDDETAIL`.`M_REQUISITIONLINE_ID` references ADEMPIERE__M_REQUISITIONLINE."M_REQUISITIONLINE_ID". | relationships → ADEMPIERE__M_REQUISITIONLINE."M_REQUISITIONLINE_ID": not run |
+
+## Error handling
+
+- Rows dropped, not kept anywhere: older versions of each M_DEMANDDETAIL_ID; rows deleted in the source (tombstones).
+- 14 test(s) stop the build when they fail: `dbt build` skips the models downstream and the table's health becomes `failing`.
+
+## Outputs
+
+- `silver_ADEMPIERE.M_DEMANDDETAIL` — [model page](../../target/silver/tables/adempiere__m_demanddetail.md)
+- run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
+- no rejected-records table
+
+## Why
+
+<!-- ekos:manual id="tr-adempiere__m_demanddetail-why" -->
+_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- /ekos:manual -->

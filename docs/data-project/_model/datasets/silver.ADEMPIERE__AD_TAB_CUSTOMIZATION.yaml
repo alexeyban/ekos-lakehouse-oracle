@@ -1,0 +1,244 @@
+name: iceberg.silver_ADEMPIERE.AD_TAB_CUSTOMIZATION
+layer: silver
+model: ADEMPIERE__AD_TAB_CUSTOMIZATION
+page: target/silver/tables/adempiere__ad_tab_customization.md
+doc_id: DM-TGT-PHY
+specification: TR-172
+description: ''
+primary_key:
+- AD_TAB_CUSTOMIZATION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION
+columns:
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3743
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3744
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_TAB_CUSTOMIZATION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3745
+    expression: AD_TAB_CUSTOMIZATION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3746
+    expression: one row per AD_TAB_CUSTOMIZATION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.AD_TAB_CUSTOMIZATION_ID
+  transformation:
+  - latest."ad_tab_customization_id"
+- name: AD_TAB_ID
+  type: bigint
+  nullable: true
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3747
+    expression: AD_TAB_ID IN (SELECT "AD_TAB_ID" FROM ADEMPIERE__AD_TAB)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.AD_TAB_ID
+  transformation:
+  - latest."ad_tab_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3748
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-3749
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3750
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3751
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: CUSTOM
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3752
+    expression: CUSTOM IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.CUSTOM
+  transformation:
+  - latest."custom"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3753
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3756
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-3757
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: AD_TAB_CUSTOMIZATION_UU
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.AD_TAB_CUSTOMIZATION_UU
+  transformation:
+  - latest."ad_tab_customization_uu"
+- name: ISDISPLAYEDGRID
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - Y
+  rules:
+  - id: DQ-3755
+    expression: ISDISPLAYEDGRID IN ('N', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.ISDISPLAYEDGRID
+  transformation:
+  - latest."isdisplayedgrid"
+- name: ISQUICKFORM
+  type: boolean
+  nullable: true
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.ISQUICKFORM
+  transformation:
+  - CASE latest."isquickform" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISAUTOHIDEEMPTYCOLUMN
+  type: varchar
+  nullable: true
+  logical_type: code
+  classification: Internal
+  definition: ''
+  value_domain:
+  - N
+  - Y
+  rules:
+  - id: DQ-3754
+    expression: ISAUTOHIDEEMPTYCOLUMN IN ('N', 'Y')
+    dimension: Validity
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION.ISAUTOHIDEEMPTYCOLUMN
+  transformation:
+  - latest."isautohideemptycolumn"

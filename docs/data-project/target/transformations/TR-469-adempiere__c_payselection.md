@@ -1,0 +1,64 @@
+---
+title: "TR-469 ADEMPIERE__C_PAYSELECTION"
+order: 868
+ekos_generated: true
+doc_id: PR-TR
+purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
+owner: "Data Engineer"
+status: generated
+version: 1.552bc0
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# TR-469 ADEMPIERE__C_PAYSELECTION
+
+|  |  |
+|---|---|
+| ID | TR-469 |
+| Input | `bronze_idem_ADEMPIERE.C_PAYSELECTION` (from [ADEMPIERE.C_PAYSELECTION](../../source/tables/adempiere.c_payselection.md)) |
+| Output | `silver_ADEMPIERE.C_PAYSELECTION` — [model page](../../target/silver/tables/adempiere__c_payselection.md) |
+| Type | standardization |
+| Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
+| Owner | _not stated (`owners` in lakehouse-docs.toml)_ |
+| Specification | complete |
+
+## Logic
+
+1. (bronze) Read `bronze_idem_ADEMPIERE.C_PAYSELECTION`.
+2. (bronze) Keep every input column.
+3. (result) Read `bronze`.
+4. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+5. (result) `ISAPPROVED` = computed as `CASE "ISAPPROVED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+6. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+7. (result) `PROCESSED` = computed as `CASE "PROCESSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+8. (result) `ISONEPAYMENTPERINVOICE` = computed as `CASE "ISONEPAYMENTPERINVOICE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
+9. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+10. (result) Pass through `C_PAYSELECTION_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `C_BANKACCOUNT_ID`, `PAYDATE`, `TOTALAMT` and 3 more.
+
+## Business rules and constraints
+
+| ID | Rule | Checked by |
+|---|---|---|
+| CON-1321 | `silver_ADEMPIERE.C_PAYSELECTION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BANKACCOUNT_ID`, `C_PAYSELECTION_ID`, `ISACTIVE`, `ISAPPROVED`, `NAME`, `PAYDATE`, `PROCESSED`, `TOTALAMT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2165 | `silver_ADEMPIERE.C_PAYSELECTION` has one row per `C_PAYSELECTION_ID`. | unique: not run |
+| CON-4372 | `ADEMPIERE__C_PAYSELECTION`.`C_BANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
+
+## Error handling
+
+- No row is dropped by a filter.
+- 16 test(s) stop the build when they fail: `dbt build` skips the models downstream and the table's health becomes `failing`.
+
+## Outputs
+
+- `silver_ADEMPIERE.C_PAYSELECTION` — [model page](../../target/silver/tables/adempiere__c_payselection.md)
+- run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
+- no rejected-records table
+
+## Why
+
+<!-- ekos:manual id="tr-adempiere__c_payselection-why" -->
+_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- /ekos:manual -->

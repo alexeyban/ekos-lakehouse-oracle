@@ -1,0 +1,339 @@
+name: iceberg.silver_ADEMPIERE.AD_CTXHELPSUGGESTION
+layer: silver
+model: ADEMPIERE__AD_CTXHELPSUGGESTION
+page: target/silver/tables/adempiere__ad_ctxhelpsuggestion.md
+doc_id: DM-TGT-PHY
+specification: TR-031
+description: ''
+primary_key:
+- AD_CTXHELPSUGGESTION_ID
+steward: []
+registration_status: recorded
+rules: []
+inputs:
+- iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION
+columns:
+- name: AD_CTXHELPSUGGESTION_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1379
+    expression: AD_CTXHELPSUGGESTION_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1380
+    expression: one row per AD_CTXHELPSUGGESTION_ID
+    dimension: Uniqueness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.AD_CTXHELPSUGGESTION_ID
+  transformation:
+  - latest."ad_ctxhelpsuggestion_id"
+- name: AD_CLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1376
+    expression: AD_CLIENT_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.AD_CLIENT_ID
+  transformation:
+  - latest."ad_client_id"
+- name: AD_CTXHELP_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1382
+    expression: AD_CTXHELP_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1383
+    expression: AD_CTXHELP_ID IN (SELECT "AD_CTXHELP_ID" FROM ADEMPIERE__AD_CTXHELP)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.AD_CTXHELP_ID
+  transformation:
+  - latest."ad_ctxhelp_id"
+- name: AD_CTXHELPMSG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1377
+    expression: AD_CTXHELPMSG_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1378
+    expression: AD_CTXHELPMSG_ID IN (SELECT "AD_CTXHELPMSG_ID" FROM ADEMPIERE__AD_CTXHELPMSG)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.AD_CTXHELPMSG_ID
+  transformation:
+  - latest."ad_ctxhelpmsg_id"
+- name: AD_CTXHELPSUGGESTION_UU
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1381
+    expression: AD_CTXHELPSUGGESTION_UU IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.AD_CTXHELPSUGGESTION_UU
+  transformation:
+  - latest."ad_ctxhelpsuggestion_uu"
+- name: AD_LANGUAGE
+  type: varchar
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1384
+    expression: AD_LANGUAGE IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1385
+    expression: AD_LANGUAGE IN (SELECT "AD_LANGUAGE" FROM ADEMPIERE__AD_LANGUAGE)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.AD_LANGUAGE
+  transformation:
+  - latest."ad_language"
+- name: AD_ORG_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1386
+    expression: AD_ORG_ID IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.AD_ORG_ID
+  transformation:
+  - latest."ad_org_id"
+- name: AD_USERCLIENT_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1387
+    expression: AD_USERCLIENT_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1388
+    expression: AD_USERCLIENT_ID IN (SELECT "AD_CLIENT_ID" FROM ADEMPIERE__AD_CLIENT)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.AD_USERCLIENT_ID
+  transformation:
+  - latest."ad_userclient_id"
+- name: AD_USER_ID
+  type: bigint
+  nullable: false
+  logical_type: identifier
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1389
+    expression: AD_USER_ID IS NOT NULL
+    dimension: Completeness
+  - id: DQ-1390
+    expression: AD_USER_ID IN (SELECT "AD_USER_ID" FROM ADEMPIERE__AD_USER)
+    dimension: Consistency
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.AD_USER_ID
+  transformation:
+  - latest."ad_user_id"
+- name: CREATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1391
+    expression: CREATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.CREATED
+  transformation:
+  - latest."created"
+- name: CREATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1392
+    expression: CREATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.CREATEDBY
+  transformation:
+  - latest."createdby"
+- name: MSGTEXT
+  type: varchar
+  nullable: false
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1396
+    expression: MSGTEXT IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.MSGTEXT
+  transformation:
+  - latest."msgtext"
+- name: ISACTIVE
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1393
+    expression: ISACTIVE IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.ISACTIVE
+  transformation:
+  - CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: ISAPPROVED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1394
+    expression: ISAPPROVED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.ISAPPROVED
+  transformation:
+  - CASE latest."isapproved" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: PROCESSED
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1397
+    expression: PROCESSED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.PROCESSED
+  transformation:
+  - CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+- name: UPDATED
+  type: timestamp(6)
+  nullable: false
+  logical_type: timestamp
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1398
+    expression: UPDATED IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.UPDATED
+  transformation:
+  - latest."updated"
+- name: UPDATEDBY
+  type: bigint
+  nullable: false
+  logical_type: number
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1399
+    expression: UPDATEDBY IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.UPDATEDBY
+  transformation:
+  - latest."updatedby"
+- name: ACCEPTSUGGESTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.ACCEPTSUGGESTION
+  transformation:
+  - latest."acceptsuggestion"
+- name: REJECTSUGGESTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.REJECTSUGGESTION
+  transformation:
+  - latest."rejectsuggestion"
+- name: COMPARESUGGESTION
+  type: varchar
+  nullable: true
+  logical_type: text
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules: []
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.COMPARESUGGESTION
+  transformation:
+  - latest."comparesuggestion"
+- name: ISSAVEASTENANTCUSTOMIZATION
+  type: boolean
+  nullable: false
+  logical_type: flag
+  classification: Internal
+  definition: ''
+  value_domain: []
+  rules:
+  - id: DQ-1395
+    expression: ISSAVEASTENANTCUSTOMIZATION IS NOT NULL
+    dimension: Completeness
+  inputs:
+  - iceberg.bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION.ISSAVEASTENANTCUSTOMIZATION
+  transformation:
+  - CASE latest."issaveastenantcustomization" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END

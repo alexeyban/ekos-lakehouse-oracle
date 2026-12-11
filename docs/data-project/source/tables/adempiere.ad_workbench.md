@@ -1,0 +1,223 @@
+---
+title: "ADEMPIERE.AD_WORKBENCH"
+order: 335
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.d3d655
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.AD_WORKBENCH
+
+<!-- ekos:manual id="source-adempiere.ad_workbench" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AD_WORKBENCH_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 2 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 4 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 5 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 9 | `NAME` | `VARCHAR2(60 CHAR)` | NOT NULL |  |  |  |  |  |  |
+| 10 | `DESCRIPTION` | `VARCHAR2(255 CHAR)` | null |  |  |  |  |  |  |
+| 11 | `HELP` | `VARCHAR2(2000 CHAR)` | null |  |  |  |  |  |  |
+| 12 | `AD_COLUMN_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.AD_COLUMN.AD_COLUMN_ID](../../source/tables/adempiere.ad_column.md) |  |  |  |
+| 13 | `AD_IMAGE_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.AD_IMAGE.AD_IMAGE_ID](../../source/tables/adempiere.ad_image.md) |  |  |  |
+| 14 | `AD_COLOR_ID` | `NUMBER(10,0)` | null |  |  | [ADEMPIERE.AD_COLOR.AD_COLOR_ID](../../source/tables/adempiere.ad_color.md) |  |  |  |
+| 15 | `ENTITYTYPE` | `VARCHAR2(40 CHAR)` | NOT NULL | yes |  | [ADEMPIERE.AD_ENTITYTYPE.ENTITYTYPE](../../source/tables/adempiere.ad_entitytype.md) |  |  |  |
+| 16 | `AD_WORKBENCH_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.AD_COLOR](../../source/tables/adempiere.ad_color.md) | AD_COLOR_ID → AD_COLOR_ID | ADCOLOR_ADWORKBENCH |
+| → references | [ADEMPIERE.AD_COLUMN](../../source/tables/adempiere.ad_column.md) | AD_COLUMN_ID → AD_COLUMN_ID | ADCOLUMN_ADWORKBENCH |
+| → references | [ADEMPIERE.AD_IMAGE](../../source/tables/adempiere.ad_image.md) | AD_IMAGE_ID → AD_IMAGE_ID | ADIMAGE_ADWORKBENCH |
+| → references | [ADEMPIERE.AD_ENTITYTYPE](../../source/tables/adempiere.ad_entitytype.md) | ENTITYTYPE → ENTITYTYPE | ENTITYT_ADWORKBENCH |
+| ← referenced by | [ADEMPIERE.AD_DESKTOPWORKBENCH](../../source/tables/adempiere.ad_desktopworkbench.md) | AD_WORKBENCH_ID → AD_WORKBENCH_ID | ADWORKBENCH_ADDESKTOPWB |
+| ← referenced by | [ADEMPIERE.AD_MENU](../../source/tables/adempiere.ad_menu.md) | AD_WORKBENCH_ID → AD_WORKBENCH_ID | ADMENU_ADWORKBENCH |
+| ← referenced by | [ADEMPIERE.AD_PACKAGE_EXP_COMMON](../../source/tables/adempiere.ad_package_exp_common.md) | AD_WORKBENCH_ID → AD_WORKBENCH_ID | ADWORKBENCH_ADPACKAGEEXPCOMMON |
+| ← referenced by | [ADEMPIERE.AD_PACKAGE_EXP_DETAIL](../../source/tables/adempiere.ad_package_exp_detail.md) | AD_WORKBENCH_ID → AD_WORKBENCH_ID | ADWORKBENCH_ADPACKAGEEXPDETAIL |
+| ← referenced by | [ADEMPIERE.AD_WORKBENCHWINDOW](../../source/tables/adempiere.ad_workbenchwindow.md) | AD_WORKBENCH_ID → AD_WORKBENCH_ID | ADWORKBENCH_ADWORKBENCHWINDOW |
+| ← referenced by | [ADEMPIERE.AD_WORKBENCH_TRL](../../source/tables/adempiere.ad_workbench_trl.md) | AD_WORKBENCH_ID → AD_WORKBENCH_ID | ADWORKBENCH_ADWORKBENCHTRL |
+
+```mermaid
+erDiagram
+  ADEMPIERE_AD_WORKBENCH {
+    NUMBER AD_WORKBENCH_ID PK
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    CHAR ISACTIVE
+    DATE CREATED
+    NUMBER CREATEDBY
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    VARCHAR2 NAME
+    VARCHAR2 DESCRIPTION
+    VARCHAR2 HELP
+    NUMBER AD_COLUMN_ID FK
+    NUMBER AD_IMAGE_ID FK
+    NUMBER AD_COLOR_ID FK
+    VARCHAR2 ENTITYTYPE FK
+    VARCHAR2 AD_WORKBENCH_UU
+  }
+  ADEMPIERE_AD_COLOR {
+    NUMBER AD_COLOR_ID PK
+    NUMBER AD_IMAGE_ID FK
+  }
+  ADEMPIERE_AD_COLUMN {
+    NUMBER AD_COLUMN_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    VARCHAR2 ENTITYTYPE FK
+    NUMBER AD_TABLE_ID FK
+    NUMBER AD_REFERENCE_ID FK
+    NUMBER AD_REFERENCE_VALUE_ID FK
+    NUMBER AD_VAL_RULE_ID FK
+    NUMBER AD_ELEMENT_ID FK
+    NUMBER AD_PROCESS_ID FK
+    NUMBER AD_CHART_ID FK
+    NUMBER PA_DASHBOARDCONTENT_ID FK
+    NUMBER AD_VAL_RULE_LOOKUP_ID FK
+    NUMBER AD_INFOWINDOW_ID FK
+    NUMBER FKCONSTRAINTMSG_ID FK
+  }
+  ADEMPIERE_AD_IMAGE {
+    NUMBER AD_IMAGE_ID PK
+    VARCHAR2 ENTITYTYPE FK
+    NUMBER AD_STORAGEPROVIDER_ID FK
+  }
+  ADEMPIERE_AD_ENTITYTYPE {
+    VARCHAR2 ENTITYTYPE PK
+  }
+  ADEMPIERE_AD_DESKTOPWORKBENCH {
+    NUMBER AD_DESKTOPWORKBENCH_ID PK
+    NUMBER AD_WORKBENCH_ID FK
+    NUMBER AD_DESKTOP_ID FK
+  }
+  ADEMPIERE_AD_MENU {
+    NUMBER AD_MENU_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER AD_WINDOW_ID FK
+    NUMBER AD_WORKFLOW_ID FK
+    NUMBER AD_TASK_ID FK
+    NUMBER AD_PROCESS_ID FK
+    NUMBER AD_FORM_ID FK
+    NUMBER AD_WORKBENCH_ID FK
+    VARCHAR2 ENTITYTYPE FK
+    NUMBER AD_INFOWINDOW_ID FK
+  }
+  ADEMPIERE_AD_PACKAGE_EXP_COMMON {
+    NUMBER AD_PACKAGE_EXP_COMMON_ID PK
+    NUMBER AD_FORM_ID FK
+    NUMBER AD_IMPFORMAT_ID FK
+    NUMBER AD_REPORTVIEW_ID FK
+    NUMBER AD_TABLE_ID FK
+    NUMBER AD_WORKBENCH_ID FK
+    NUMBER AD_WORKFLOW_ID FK
+    NUMBER AD_WINDOW_ID FK
+    NUMBER AD_ROLE_ID FK
+    NUMBER AD_PROCESS_ID FK
+    NUMBER AD_MENU_ID FK
+  }
+  ADEMPIERE_AD_PACKAGE_EXP_DETAIL {
+    NUMBER AD_PACKAGE_EXP_DETAIL_ID PK
+    NUMBER AD_FORM_ID FK
+    NUMBER AD_IMPFORMAT_ID FK
+    NUMBER AD_MENU_ID FK
+    NUMBER AD_PROCESS_ID FK
+    NUMBER AD_ROLE_ID FK
+    NUMBER AD_WINDOW_ID FK
+    NUMBER AD_WORKFLOW_ID FK
+    NUMBER AD_WORKBENCH_ID FK
+    NUMBER AD_TABLE_ID FK
+    NUMBER AD_REPORTVIEW_ID FK
+    NUMBER AD_PACKAGE_EXP_ID FK
+    NUMBER AD_VAL_RULE_ID FK
+    NUMBER AD_MESSAGE_ID FK
+    NUMBER AD_PRINTFORMAT_ID FK
+    NUMBER AD_REFERENCE_ID FK
+    NUMBER AD_MODELVALIDATOR_ID FK
+    NUMBER AD_ENTITYTYPE_ID FK
+    NUMBER AD_INFOWINDOW_ID FK
+  }
+  ADEMPIERE_AD_WORKBENCHWINDOW {
+    NUMBER AD_WORKBENCHWINDOW_ID PK
+    NUMBER AD_WORKBENCH_ID FK
+    NUMBER AD_WINDOW_ID FK
+    NUMBER AD_FORM_ID FK
+    NUMBER AD_PROCESS_ID FK
+    NUMBER AD_TASK_ID FK
+    VARCHAR2 ENTITYTYPE FK
+  }
+  ADEMPIERE_AD_WORKBENCH_TRL {
+    NUMBER AD_WORKBENCH_ID PK,FK
+    VARCHAR2 AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE_AD_WORKBENCH }o--o| ADEMPIERE_AD_COLOR : "AD_COLOR_ID"
+  ADEMPIERE_AD_WORKBENCH }o--|| ADEMPIERE_AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE_AD_WORKBENCH }o--o| ADEMPIERE_AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE_AD_WORKBENCH }o--|| ADEMPIERE_AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE_AD_COLOR }o--o| ADEMPIERE_AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE_AD_COLUMN }o--|| ADEMPIERE_AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE_AD_IMAGE }o--|| ADEMPIERE_AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE_AD_DESKTOPWORKBENCH }o--|| ADEMPIERE_AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE_AD_MENU }o--o| ADEMPIERE_AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE_AD_MENU }o--|| ADEMPIERE_AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE_AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE_AD_MENU : "AD_MENU_ID"
+  ADEMPIERE_AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE_AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE_AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE_AD_ENTITYTYPE : "AD_ENTITYTYPE_ID"
+  ADEMPIERE_AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE_AD_MENU : "AD_MENU_ID"
+  ADEMPIERE_AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE_AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE_AD_WORKBENCHWINDOW }o--|| ADEMPIERE_AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE_AD_WORKBENCHWINDOW }o--|| ADEMPIERE_AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE_AD_WORKBENCH_TRL }o--|| ADEMPIERE_AD_WORKBENCH : "AD_WORKBENCH_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.AD_WORKBENCH` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__AD_WORKBENCH](../../target/silver/tables/adempiere__ad_workbench.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `AD_WORKBENCH_ID` | `ADEMPIERE__AD_WORKBENCH.AD_WORKBENCH_ID` |  |  |
+| `AD_CLIENT_ID` | `ADEMPIERE__AD_WORKBENCH.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__AD_WORKBENCH.AD_ORG_ID` |  |  |
+| `ISACTIVE` | `ADEMPIERE__AD_WORKBENCH.ISACTIVE` |  |  |
+| `CREATED` | `ADEMPIERE__AD_WORKBENCH.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__AD_WORKBENCH.CREATEDBY` |  |  |
+| `UPDATED` | `ADEMPIERE__AD_WORKBENCH.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__AD_WORKBENCH.UPDATEDBY` |  |  |
+| `NAME` | `ADEMPIERE__AD_WORKBENCH.NAME` |  |  |
+| `DESCRIPTION` | `ADEMPIERE__AD_WORKBENCH.DESCRIPTION` |  |  |
+| `HELP` | `ADEMPIERE__AD_WORKBENCH.HELP` |  |  |
+| `AD_COLUMN_ID` | `ADEMPIERE__AD_WORKBENCH.AD_COLUMN_ID` |  |  |
+| `AD_IMAGE_ID` | `ADEMPIERE__AD_WORKBENCH.AD_IMAGE_ID` |  |  |
+| `AD_COLOR_ID` | `ADEMPIERE__AD_WORKBENCH.AD_COLOR_ID` |  |  |
+| `ENTITYTYPE` | `ADEMPIERE__AD_WORKBENCH.ENTITYTYPE` |  |  |
+| `AD_WORKBENCH_UU` | `ADEMPIERE__AD_WORKBENCH.AD_WORKBENCH_UU` |  |  |

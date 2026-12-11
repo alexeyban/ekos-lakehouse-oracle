@@ -1,0 +1,9235 @@
+---
+title: "Silver ER diagram"
+order: 43
+ekos_generated: true
+doc_id: DM-TGT-PHY
+purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
+owner: "Data Engineer"
+status: generated
+version: 1.d3b4bb
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# Silver ER diagram
+
+Relationships are the `relationships` tests generated from declared foreign keys — the same constraints the source declares, now verified on every run.
+
+```mermaid
+erDiagram
+  ADEMPIERE__AD_ALERT {
+    bigint AD_ALERT_ID PK
+    bigint AD_ALERTPROCESSOR_ID FK
+  }
+  ADEMPIERE__AD_ALERTPROCESSOR {
+    bigint AD_ALERTPROCESSOR_ID PK
+    bigint SUPERVISOR_ID FK
+    bigint AD_SCHEDULE_ID FK
+  }
+  ADEMPIERE__AD_ALERTRECIPIENT {
+    bigint AD_ALERTRECIPIENT_ID PK
+    bigint AD_ALERT_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_ROLE_ID FK
+  }
+  ADEMPIERE__AD_ALERTRULE {
+    bigint AD_ALERTRULE_ID PK
+    bigint AD_ALERT_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_ARCHIVE {
+    bigint AD_ARCHIVE_ID PK
+    bigint AD_TABLE_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint AD_STORAGEPROVIDER_ID FK
+  }
+  ADEMPIERE__AD_ATTACHMENT {
+    bigint AD_ATTACHMENT_ID PK
+    bigint AD_TABLE_ID FK
+    bigint AD_STORAGEPROVIDER_ID FK
+  }
+  ADEMPIERE__AD_ATTACHMENTNOTE {
+    bigint AD_ATTACHMENTNOTE_ID PK
+    bigint AD_ATTACHMENT_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_ATTRIBUTE {
+    bigint AD_ATTRIBUTE_ID PK
+    bigint AD_TABLE_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+    bigint AD_VAL_RULE_ID FK
+  }
+  ADEMPIERE__AD_ATTRIBUTE_VALUE {
+    bigint AD_ATTRIBUTE_ID PK,FK
+    bigint RECORD_ID PK
+  }
+  ADEMPIERE__AD_AUTHORIZATIONACCOUNT {
+    bigint AD_AUTHORIZATIONACCOUNT_ID PK
+    bigint AD_AUTHORIZATIONCREDENTIAL_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_AUTHORIZATIONCREDENTIAL {
+    bigint AD_AUTHORIZATIONCREDENTIAL_ID PK
+    bigint AD_AUTHORIZATIONPROVIDER_ID FK
+  }
+  ADEMPIERE__AD_AUTHORIZATIONPROVIDER {
+    bigint AD_AUTHORIZATIONPROVIDER_ID PK
+  }
+  ADEMPIERE__AD_AUTHORIZATIONSCOPEPROV {
+    bigint AD_AUTHORIZATIONSCOPEPROV_ID PK
+    bigint AD_AUTHORIZATIONPROVIDER_ID FK
+  }
+  ADEMPIERE__AD_BROADCASTMESSAGE {
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_BROADCASTMESSAGE_ID PK
+    bigint NOTIFICATION_CLIENT_ID FK
+  }
+  ADEMPIERE__AD_BROADCASTMESSAGE_TRL {
+    bigint AD_BROADCASTMESSAGE_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_CHART {
+    bigint AD_CHART_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_CHARTDATASOURCE {
+    bigint AD_CHARTDATASOURCE_ID PK
+    bigint AD_CHART_ID FK
+    bigint AD_TABLE_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_CHARTDATASOURCE_TRL {
+    bigint AD_CHARTDATASOURCE_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_CHART_TRL {
+    bigint AD_CHART_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_CLIENT {
+    bigint AD_CLIENT_ID PK
+    varchar AD_LANGUAGE FK
+    bigint AD_REPLICATIONSTRATEGY_ID FK
+    bigint AD_PASSWORDRULE_ID FK
+  }
+  ADEMPIERE__AD_CLIENTINFO {
+    bigint AD_CLIENT_ID PK,FK
+    bigint C_CALENDAR_ID FK
+    bigint C_ACCTSCHEMA1_ID FK
+    bigint C_UOM_VOLUME_ID FK
+    bigint C_UOM_WEIGHT_ID FK
+    bigint C_UOM_LENGTH_ID FK
+    bigint C_UOM_TIME_ID FK
+    bigint AD_TREE_MENU_ID FK
+    bigint AD_TREE_ORG_ID FK
+    bigint AD_TREE_BPARTNER_ID FK
+    bigint AD_TREE_PROJECT_ID FK
+    bigint AD_TREE_SALESREGION_ID FK
+    bigint AD_TREE_PRODUCT_ID FK
+    bigint M_PRODUCTFREIGHT_ID FK
+    bigint C_BPARTNERCASHTRX_ID FK
+    bigint AD_TREE_ACTIVITY_ID FK
+    bigint AD_TREE_CAMPAIGN_ID FK
+    bigint LOGO_ID FK
+    bigint LOGOREPORT_ID FK
+    bigint LOGOWEB_ID FK
+    bigint AD_STORAGEPROVIDER_ID FK
+    bigint STORAGEARCHIVE_ID FK
+    bigint C_CHARGEFREIGHT_ID FK
+    bigint STORAGEIMAGE_ID FK
+  }
+  ADEMPIERE__AD_CLIENTSHARE {
+    bigint AD_CLIENTSHARE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_COLOR {
+    bigint AD_COLOR_ID PK
+    bigint AD_IMAGE_ID FK
+  }
+  ADEMPIERE__AD_COLOR_TRL {
+    bigint AD_CLIENT_ID FK
+    bigint AD_COLOR_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_COLUMN {
+    bigint AD_COLUMN_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_TABLE_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+    bigint AD_VAL_RULE_ID FK
+    bigint AD_ELEMENT_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_CHART_ID FK
+    bigint PA_DASHBOARDCONTENT_ID FK
+    bigint AD_VAL_RULE_LOOKUP_ID FK
+    bigint AD_INFOWINDOW_ID FK
+    bigint FKCONSTRAINTMSG_ID FK
+  }
+  ADEMPIERE__AD_COLUMN_ACCESS {
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_COLUMN_ID PK,FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_COLUMN_TRL {
+    bigint AD_COLUMN_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_CTXHELP {
+    bigint AD_CTXHELP_ID PK
+  }
+  ADEMPIERE__AD_CTXHELPMSG {
+    bigint AD_CTXHELP_ID FK
+    bigint AD_CTXHELPMSG_ID PK
+  }
+  ADEMPIERE__AD_CTXHELPMSG_TRL {
+    bigint AD_CTXHELPMSG_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_CTXHELPSUGGESTION {
+    bigint AD_CTXHELPSUGGESTION_ID PK
+    bigint AD_CTXHELP_ID FK
+    bigint AD_CTXHELPMSG_ID FK
+    varchar AD_LANGUAGE FK
+    bigint AD_USERCLIENT_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_DESKTOP {
+    bigint AD_DESKTOP_ID PK
+    bigint AD_IMAGE_ID FK
+    bigint AD_COLOR_ID FK
+  }
+  ADEMPIERE__AD_DESKTOPWORKBENCH {
+    bigint AD_DESKTOPWORKBENCH_ID PK
+    bigint AD_WORKBENCH_ID FK
+    bigint AD_DESKTOP_ID FK
+  }
+  ADEMPIERE__AD_DESKTOP_TRL {
+    bigint AD_DESKTOP_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS {
+    bigint C_DOCTYPE_ID PK,FK
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_REF_LIST_ID PK,FK
+  }
+  ADEMPIERE__AD_ELEMENT {
+    bigint AD_ELEMENT_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_ELEMENT_TRL {
+    bigint AD_ELEMENT_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_ENTITYTYPE {
+    varchar ENTITYTYPE PK
+  }
+  ADEMPIERE__AD_ERROR {
+    bigint AD_ERROR_ID PK
+    varchar AD_LANGUAGE FK
+  }
+  ADEMPIERE__AD_FIELD {
+    bigint AD_FIELD_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_TAB_ID FK
+    bigint AD_COLUMN_ID FK
+    bigint AD_FIELDGROUP_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_REFERENCE_ID FK
+    bigint INCLUDED_TAB_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+    bigint AD_VAL_RULE_ID FK
+    bigint AD_LABELSTYLE_ID FK
+    bigint AD_FIELDSTYLE_ID FK
+    bigint AD_VAL_RULE_LOOKUP_ID FK
+    bigint AD_CHART_ID FK
+  }
+  ADEMPIERE__AD_FIELDGROUP {
+    bigint AD_FIELDGROUP_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_FIELDGROUP_TRL {
+    bigint AD_FIELDGROUP_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_FIELDSUGGESTION {
+    bigint AD_FIELD_ID FK
+    bigint AD_FIELDSUGGESTION_ID PK
+    varchar AD_LANGUAGE FK
+    bigint AD_USERCLIENT_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_FIELD_TRL {
+    bigint AD_FIELD_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_FIND {
+    bigint AD_FIND_ID PK
+    bigint AD_COLUMN_ID FK
+  }
+  ADEMPIERE__AD_FORM {
+    bigint AD_FORM_ID PK
+    varchar ENTITYTYPE FK
+    bigint AD_CTXHELP_ID FK
+  }
+  ADEMPIERE__AD_FORM_ACCESS {
+    bigint AD_FORM_ID PK,FK
+    bigint AD_ROLE_ID PK,FK
+  }
+  ADEMPIERE__AD_FORM_TRL {
+    bigint AD_FORM_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_HOUSEKEEPING {
+    bigint AD_HOUSEKEEPING_ID PK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_IMAGE {
+    bigint AD_IMAGE_ID PK
+    varchar ENTITYTYPE FK
+    bigint AD_STORAGEPROVIDER_ID FK
+  }
+  ADEMPIERE__AD_IMPFORMAT {
+    bigint AD_IMPFORMAT_ID PK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_IMPFORMAT_ROW {
+    bigint AD_IMPFORMAT_ROW_ID PK
+    bigint AD_IMPFORMAT_ID FK
+    bigint AD_COLUMN_ID FK
+  }
+  ADEMPIERE__AD_IMPORTTEMPLATE {
+    bigint AD_CLIENT_ID FK
+    bigint AD_IMPORTTEMPLATE_ID PK
+    bigint AD_ORG_ID FK
+    bigint AD_TAB_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_IMPORTTEMPLATEACCESS {
+    bigint AD_CLIENT_ID FK
+    bigint AD_IMPORTTEMPLATEACCESS_ID PK
+    bigint AD_IMPORTTEMPLATE_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_ROLE_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_INDEXCOLUMN {
+    bigint AD_COLUMN_ID FK
+    bigint AD_INDEXCOLUMN_ID PK
+    bigint AD_TABLEINDEX_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_INFOCOLUMN {
+    bigint AD_INFOCOLUMN_ID PK
+    bigint AD_INFOWINDOW_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_ELEMENT_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+    bigint AD_VAL_RULE_ID FK
+    bigint AD_FIELDSTYLE_ID FK
+  }
+  ADEMPIERE__AD_INFOCOLUMN_TRL {
+    bigint AD_INFOCOLUMN_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_INFOPROCESS {
+    bigint AD_INFOPROCESS_ID PK
+    bigint AD_PROCESS_ID FK
+    bigint AD_INFOWINDOW_ID FK
+    bigint AD_INFOCOLUMN_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_INFORELATED {
+    bigint AD_INFORELATED_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+    bigint AD_INFOWINDOW_ID FK
+    bigint RELATEDINFO_ID FK
+    bigint RELATEDCOLUMN_ID FK
+    bigint PARENTRELATEDCOLUMN_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_INFOWINDOW {
+    bigint AD_INFOWINDOW_ID PK
+    bigint AD_TABLE_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_CTXHELP_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint PO_WINDOW_ID FK
+  }
+  ADEMPIERE__AD_INFOWINDOW_ACCESS {
+    bigint AD_INFOWINDOW_ID PK,FK
+    bigint AD_ROLE_ID PK,FK
+  }
+  ADEMPIERE__AD_INFOWINDOW_TRL {
+    bigint AD_INFOWINDOW_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_ISSUE {
+    bigint AD_ISSUE_ID PK
+    bigint A_ASSET_ID FK
+    bigint R_REQUEST_ID FK
+    bigint R_ISSUEKNOWN_ID FK
+    bigint R_ISSUEPROJECT_ID FK
+    bigint R_ISSUEUSER_ID FK
+    bigint R_ISSUESYSTEM_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_FORM_ID FK
+  }
+  ADEMPIERE__AD_LABEL {
+    bigint AD_LABEL_ID PK
+    bigint AD_LABELCATEGORY_ID FK
+    bigint AD_LABELSTYLE_ID FK
+  }
+  ADEMPIERE__AD_LABELASSIGNMENT {
+    bigint AD_LABELASSIGNMENT_ID PK
+    bigint AD_LABEL_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_LABELCATEGORY {
+    bigint AD_LABELCATEGORY_ID PK
+    bigint AD_LABELSTYLE_ID FK
+  }
+  ADEMPIERE__AD_LABELCATEGORYTABLE {
+    bigint AD_LABELCATEGORYTABLE_ID PK
+    bigint AD_LABELCATEGORY_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_LABELCATEGORY_TRL {
+    bigint AD_CLIENT_ID FK
+    bigint AD_LABELCATEGORY_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_LABELPRINTER {
+    bigint AD_LABELPRINTER_ID PK
+  }
+  ADEMPIERE__AD_LABELPRINTERFUNCTION {
+    bigint AD_LABELPRINTERFUNCTION_ID PK
+    bigint AD_LABELPRINTER_ID FK
+  }
+  ADEMPIERE__AD_LABEL_TRL {
+    bigint AD_CLIENT_ID FK
+    bigint AD_LABEL_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_LANGUAGE {
+    varchar AD_LANGUAGE PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_PRINTPAPER_ID FK
+  }
+  ADEMPIERE__AD_LDAPACCESS {
+    bigint AD_LDAPACCESS_ID PK
+    bigint AD_LDAPPROCESSOR_ID FK
+    bigint AD_USER_ID FK
+    bigint R_INTERESTAREA_ID FK
+  }
+  ADEMPIERE__AD_LDAPPROCESSOR {
+    bigint AD_LDAPPROCESSOR_ID PK
+    bigint SUPERVISOR_ID FK
+  }
+  ADEMPIERE__AD_MENU {
+    bigint AD_MENU_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint AD_TASK_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_FORM_ID FK
+    bigint AD_WORKBENCH_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_INFOWINDOW_ID FK
+  }
+  ADEMPIERE__AD_MENU_TRL {
+    bigint AD_MENU_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_MESSAGE {
+    bigint AD_MESSAGE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_MESSAGE_TRL {
+    bigint AD_MESSAGE_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_CLIENT_ID PK
+  }
+  ADEMPIERE__AD_MIGRATIONSCRIPT {
+    bigint AD_MIGRATIONSCRIPT_ID PK
+  }
+  ADEMPIERE__AD_MODELGENERATORTEMPLATE {
+    bigint AD_CLIENT_ID FK
+    bigint AD_MODELGENERATORTEMPLATE_ID PK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_MODELVALIDATOR {
+    bigint AD_MODELVALIDATOR_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_MODIFICATION {
+    bigint AD_MODIFICATION_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_NOTE {
+    bigint AD_NOTE_ID PK
+    bigint AD_USER_ID FK
+    bigint AD_MESSAGE_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_WF_ACTIVITY_ID FK
+    bigint AD_BROADCASTMESSAGE_ID FK
+  }
+  ADEMPIERE__AD_ORG {
+    bigint AD_ORG_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_REPLICATIONSTRATEGY_ID FK
+  }
+  ADEMPIERE__AD_ORGINFO {
+    bigint AD_ORG_ID PK,FK
+    bigint C_LOCATION_ID FK
+    bigint SUPERVISOR_ID FK
+    bigint PARENT_ORG_ID FK
+    bigint AD_ORGTYPE_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint TRANSFERBANK_ID FK
+    bigint TRANSFERCASHBOOK_ID FK
+    bigint DROPSHIP_WAREHOUSE_ID FK
+    bigint C_CALENDAR_ID FK
+    bigint LOGO_ID FK
+  }
+  ADEMPIERE__AD_ORGTYPE {
+    bigint AD_ORGTYPE_ID PK
+    bigint AD_PRINTCOLOR_ID FK
+  }
+  ADEMPIERE__AD_PACKAGE_EXP {
+    bigint AD_PACKAGE_EXP_ID PK
+  }
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON {
+    bigint AD_PACKAGE_EXP_COMMON_ID PK
+    bigint AD_FORM_ID FK
+    bigint AD_IMPFORMAT_ID FK
+    bigint AD_REPORTVIEW_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_WORKBENCH_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_ROLE_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_MENU_ID FK
+  }
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL {
+    bigint AD_PACKAGE_EXP_DETAIL_ID PK
+    bigint AD_FORM_ID FK
+    bigint AD_IMPFORMAT_ID FK
+    bigint AD_MENU_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_ROLE_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint AD_WORKBENCH_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_REPORTVIEW_ID FK
+    bigint AD_PACKAGE_EXP_ID FK
+    bigint AD_VAL_RULE_ID FK
+    bigint AD_MESSAGE_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_MODELVALIDATOR_ID FK
+    bigint AD_ENTITYTYPE_ID FK
+    bigint AD_INFOWINDOW_ID FK
+  }
+  ADEMPIERE__AD_PACKAGE_IMP {
+    bigint AD_PACKAGE_IMP_ID PK
+    bigint AD_PACKAGE_IMP_PROC_ID FK
+  }
+  ADEMPIERE__AD_PACKAGE_IMP_BACKUP {
+    bigint AD_PACKAGE_IMP_BACKUP_ID PK
+    bigint AD_COLUMN_ID FK
+    bigint AD_REFERENCE_ID FK
+  }
+  ADEMPIERE__AD_PACKAGE_IMP_DETAIL {
+    bigint AD_PACKAGE_IMP_DETAIL_ID PK
+    bigint AD_PACKAGE_IMP_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_PACKAGE_IMP_INST {
+    bigint AD_PACKAGE_IMP_INST_ID PK
+  }
+  ADEMPIERE__AD_PACKAGE_IMP_PROC {
+    bigint AD_PACKAGE_IMP_PROC_ID PK
+  }
+  ADEMPIERE__AD_PACKAGE_UUID_MAP {
+    bigint AD_PACKAGE_UUID_MAP_ID PK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_PASSWORDRULE {
+    bigint AD_PASSWORDRULE_ID PK
+  }
+  ADEMPIERE__AD_PASSWORD_HISTORY {
+    bigint AD_PASSWORD_HISTORY_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_USER_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_PINSTANCE {
+    bigint AD_PINSTANCE_ID PK
+    bigint AD_PROCESS_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+    bigint AD_LANGUAGE_ID FK
+    bigint AD_SESSION_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_PINSTANCE_PARA {
+    bigint AD_PINSTANCE_ID PK,FK
+    bigint SEQNO PK
+  }
+  ADEMPIERE__AD_POSTIT {
+    bigint AD_POSTIT_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_TABLE_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_PREFERENCE {
+    bigint AD_PREFERENCE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_INFOWINDOW_ID FK
+    bigint AD_FORM_ID FK
+  }
+  ADEMPIERE__AD_PRINTCOLOR {
+    bigint AD_PRINTCOLOR_ID PK
+  }
+  ADEMPIERE__AD_PRINTCOLOR_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint AD_PRINTCOLOR_ID PK,FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_PRINTFONT {
+    bigint AD_PRINTFONT_ID PK
+  }
+  ADEMPIERE__AD_PRINTFORM {
+    bigint AD_PRINTFORM_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint INVOICE_PRINTFORMAT_ID FK
+    bigint ORDER_PRINTFORMAT_ID FK
+    bigint REMITTANCE_PRINTFORMAT_ID FK
+    bigint SHIPMENT_PRINTFORMAT_ID FK
+    bigint INVOICE_MAILTEXT_ID FK
+    bigint ORDER_MAILTEXT_ID FK
+    bigint REMITTANCE_MAILTEXT_ID FK
+    bigint SHIPMENT_MAILTEXT_ID FK
+    bigint PROJECT_MAILTEXT_ID FK
+    bigint PROJECT_PRINTFORMAT_ID FK
+    bigint MANUF_ORDER_MAILTEXT_ID FK
+    bigint MANUF_ORDER_PRINTFORMAT_ID FK
+    bigint DISTRIB_ORDER_MAILTEXT_ID FK
+    bigint DISTRIB_ORDER_PRINTFORMAT_ID FK
+  }
+  ADEMPIERE__AD_PRINTFORMAT {
+    bigint AD_PRINTFORMAT_ID PK
+    bigint AD_TABLE_ID FK
+    bigint AD_PRINTPAPER_ID FK
+    bigint AD_PRINTCOLOR_ID FK
+    bigint AD_PRINTFONT_ID FK
+    bigint AD_REPORTVIEW_ID FK
+    bigint AD_PRINTTABLEFORMAT_ID FK
+    bigint JASPERPROCESS_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_PRINTHEADERFOOTER_ID FK
+  }
+  ADEMPIERE__AD_PRINTFORMATITEM {
+    bigint AD_PRINTFORMATITEM_ID PK
+    bigint AD_PRINTFORMAT_ID FK
+    bigint AD_COLUMN_ID FK
+    bigint AD_PRINTFORMATCHILD_ID FK
+    bigint AD_PRINTCOLOR_ID FK
+    bigint AD_PRINTFONT_ID FK
+    bigint AD_PRINTGRAPH_ID FK
+    bigint AD_FIELDSTYLE_ID FK
+  }
+  ADEMPIERE__AD_PRINTFORMATITEM_TRL {
+    bigint AD_PRINTFORMATITEM_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_PRINTFORMAT_TRL {
+    bigint AD_PRINTFORMAT_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_PRINTGRAPH {
+    bigint AD_PRINTGRAPH_ID PK
+    bigint DESCRIPTION_PRINTFORMATITEM_ID FK
+    bigint DATA_PRINTFORMATITEM_ID FK
+    bigint DATA1_PRINTFORMATITEM_ID FK
+    bigint DATA2_PRINTFORMATITEM_ID FK
+    bigint DATA3_PRINTFORMATITEM_ID FK
+    bigint DATA4_PRINTFORMATITEM_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+  }
+  ADEMPIERE__AD_PRINTHEADERFOOTER {
+    bigint AD_PRINTHEADERFOOTER_ID PK
+  }
+  ADEMPIERE__AD_PRINTLABEL {
+    bigint AD_PRINTLABEL_ID PK
+    bigint AD_TABLE_ID FK
+    bigint AD_LABELPRINTER_ID FK
+  }
+  ADEMPIERE__AD_PRINTLABELLINE {
+    bigint AD_PRINTLABELLINE_ID PK
+    bigint AD_PRINTLABEL_ID FK
+    bigint AD_COLUMN_ID FK
+    bigint AD_LABELPRINTERFUNCTION_ID FK
+  }
+  ADEMPIERE__AD_PRINTLABELLINE_TRL {
+    bigint AD_PRINTLABELLINE_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_PRINTPAPER {
+    bigint AD_PRINTPAPER_ID PK
+  }
+  ADEMPIERE__AD_PRINTTABLEFORMAT {
+    bigint AD_PRINTTABLEFORMAT_ID PK
+    bigint HDR_PRINTFONT_ID FK
+    bigint HDRTEXTFG_PRINTCOLOR_ID FK
+    bigint HDRTEXTBG_PRINTCOLOR_ID FK
+    bigint HDRLINE_PRINTCOLOR_ID FK
+    bigint FUNCT_PRINTFONT_ID FK
+    bigint FUNCTBG_PRINTCOLOR_ID FK
+    bigint FUNCTFG_PRINTCOLOR_ID FK
+    bigint LINE_PRINTCOLOR_ID FK
+    bigint AD_IMAGE_ID FK
+  }
+  ADEMPIERE__AD_PRIVATE_ACCESS {
+    bigint AD_USER_ID PK,FK
+    bigint AD_TABLE_ID PK,FK
+    bigint RECORD_ID PK
+  }
+  ADEMPIERE__AD_PROCESS {
+    bigint AD_PROCESS_ID PK
+    varchar ENTITYTYPE FK
+    bigint AD_REPORTVIEW_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint AD_FORM_ID FK
+    bigint AD_CTXHELP_ID FK
+  }
+  ADEMPIERE__AD_PROCESS_ACCESS {
+    bigint AD_PROCESS_ID PK,FK
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__AD_PROCESS_DRILLRULE {
+    bigint AD_PROCESS_DRILLRULE_ID PK
+    bigint AD_PROCESS_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_REPORTVIEW_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+    bigint AD_PROCESS_PARA_ID FK
+  }
+  ADEMPIERE__AD_PROCESS_DRILLRULE_PARA {
+    bigint AD_PROCESS_DRILLRULE_ID PK,FK
+    bigint AD_PROCESS_PARA_ID PK,FK
+  }
+  ADEMPIERE__AD_PROCESS_DRILLRULE_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_PROCESS_DRILLRULE_ID PK,FK
+  }
+  ADEMPIERE__AD_PROCESS_PARA {
+    bigint AD_PROCESS_PARA_ID PK
+    bigint AD_PROCESS_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+    bigint AD_VAL_RULE_ID FK
+    bigint AD_ELEMENT_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_FIELDGROUP_ID FK
+  }
+  ADEMPIERE__AD_PROCESS_PARA_TRL {
+    bigint AD_PROCESS_PARA_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_PROCESS_TRL {
+    bigint AD_PROCESS_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_RECENTITEM {
+    bigint AD_RECENTITEM_ID PK
+    bigint AD_ROLE_ID FK
+    bigint AD_TAB_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_WINDOW_ID FK
+  }
+  ADEMPIERE__AD_RECORD_ACCESS {
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_TABLE_ID PK,FK
+    bigint RECORD_ID PK
+  }
+  ADEMPIERE__AD_REFERENCE {
+    bigint AD_REFERENCE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_ELEMENT_ID FK
+  }
+  ADEMPIERE__AD_REFERENCE_TRL {
+    bigint AD_REFERENCE_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_REF_LIST {
+    bigint AD_REF_LIST_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_REFERENCE_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_REF_LIST_TRL {
+    bigint AD_REF_LIST_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_REF_TABLE {
+    bigint AD_REFERENCE_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_KEY FK
+    bigint AD_DISPLAY FK
+    varchar ENTITYTYPE FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_INFOWINDOW_ID FK
+  }
+  ADEMPIERE__AD_REGISTRATION {
+    bigint AD_REGISTRATION_ID PK
+    bigint AD_CLIENT_ID PK
+    bigint AD_SYSTEM_ID PK
+    bigint C_LOCATION_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__AD_RELATIONTYPE {
+    bigint AD_REFERENCE_SOURCE_ID FK
+    bigint AD_REFERENCE_TARGET_ID FK
+    bigint AD_RELATIONTYPE_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_REPLICATION {
+    bigint AD_REPLICATION_ID PK
+    bigint AD_REPLICATIONSTRATEGY_ID FK
+    bigint REMOTE_CLIENT_ID FK
+    bigint REMOTE_ORG_ID FK
+  }
+  ADEMPIERE__AD_REPLICATIONDOCUMENT {
+    bigint AD_REPLICATIONDOCUMENT_ID PK
+    bigint C_DOCTYPE_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_REPLICATIONSTRATEGY {
+    bigint AD_REPLICATIONSTRATEGY_ID PK
+    varchar ENTITYTYPE FK
+    bigint EXP_PROCESSOR_ID FK
+  }
+  ADEMPIERE__AD_REPLICATIONTABLE {
+    bigint AD_REPLICATIONTABLE_ID PK
+    bigint AD_REPLICATIONSTRATEGY_ID FK
+    bigint AD_TABLE_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_REPLICATION_RUN {
+    bigint AD_REPLICATION_RUN_ID PK
+    bigint AD_REPLICATION_ID FK
+  }
+  ADEMPIERE__AD_REPORTVIEW {
+    bigint AD_REPORTVIEW_ID PK
+    bigint AD_TABLE_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_REPORTVIEW_COL {
+    bigint AD_REPORTVIEW_COL_ID PK
+    bigint AD_REPORTVIEW_ID FK
+    bigint AD_COLUMN_ID FK
+  }
+  ADEMPIERE__AD_REPORTVIEW_COLUMN {
+    bigint AD_CLIENT_ID FK
+    bigint AD_COLUMN_ID PK,FK
+    bigint AD_ORG_ID FK
+    bigint AD_REPORTVIEW_ID PK,FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_ROLE {
+    bigint AD_ROLE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint AD_TREE_MENU_ID FK
+    bigint SUPERVISOR_ID FK
+    bigint AD_TREE_ORG_ID FK
+  }
+  ADEMPIERE__AD_ROLE_INCLUDED {
+    bigint AD_ROLE_ID PK,FK
+    bigint INCLUDED_ROLE_ID PK,FK
+  }
+  ADEMPIERE__AD_ROLE_ORGACCESS {
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_ORG_ID PK,FK
+  }
+  ADEMPIERE__AD_RULE {
+    bigint AD_RULE_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_SCHEDULE {
+    bigint AD_SCHEDULE_ID PK
+  }
+  ADEMPIERE__AD_SCHEDULER {
+    bigint AD_SCHEDULER_ID PK
+    bigint AD_PROCESS_ID FK
+    bigint SUPERVISOR_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_SCHEDULE_ID FK
+    bigint R_MAILTEXT_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+  }
+  ADEMPIERE__AD_SCHEDULERRECIPIENT {
+    bigint AD_SCHEDULERRECIPIENT_ID PK
+    bigint AD_SCHEDULER_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_ROLE_ID FK
+    bigint AD_AUTHORIZATIONACCOUNT_ID FK
+  }
+  ADEMPIERE__AD_SCHEDULER_PARA {
+    bigint AD_SCHEDULER_ID PK,FK
+    bigint AD_PROCESS_PARA_ID PK,FK
+  }
+  ADEMPIERE__AD_SEARCHDEFINITION {
+    bigint AD_COLUMN_ID FK
+    bigint AD_SEARCHDEFINITION_ID PK
+    bigint AD_TABLE_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint PO_WINDOW_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_MESSAGE_ID FK
+    bigint AD_STYLE_ID FK
+  }
+  ADEMPIERE__AD_SEQUENCE {
+    bigint AD_SEQUENCE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__AD_SEQUENCE_AUDIT {
+    bigint AD_SEQUENCE_ID PK,FK
+    varchar DOCUMENTNO PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_SEQUENCE_NO {
+    bigint AD_SEQUENCE_ID PK,FK
+    varchar CALENDARYEARMONTH PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID PK,FK
+  }
+  ADEMPIERE__AD_SESSION {
+    bigint AD_SESSION_ID PK
+    bigint AD_ROLE_ID FK
+  }
+  ADEMPIERE__AD_SMTP {
+    bigint AD_SMTP_ID PK
+  }
+  ADEMPIERE__AD_STATUSLINE {
+    bigint AD_STATUSLINE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    varchar ENTITYTYPE FK
+    bigint UPDATEDBY FK
+    bigint AD_MESSAGE_ID FK
+    bigint AD_STYLE_ID FK
+  }
+  ADEMPIERE__AD_STATUSLINEUSEDIN {
+    bigint AD_STATUSLINEUSEDIN_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_STATUSLINE_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_TAB_ID FK
+    bigint AD_TABLE_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_INFOWINDOW_ID FK
+  }
+  ADEMPIERE__AD_STORAGEPROVIDER {
+    bigint AD_STORAGEPROVIDER_ID PK
+  }
+  ADEMPIERE__AD_STYLE {
+    bigint AD_STYLE_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_STYLELINE {
+    bigint AD_STYLE_ID FK
+    bigint AD_STYLELINE_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_SYSCONFIG {
+    bigint AD_SYSCONFIG_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_SYSTEM {
+    bigint AD_SYSTEM_ID PK
+    bigint AD_CLIENT_ID PK
+  }
+  ADEMPIERE__AD_TAB {
+    bigint AD_TAB_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_COLUMN_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_IMAGE_ID FK
+    bigint AD_COLUMNSORTORDER_ID FK
+    bigint AD_COLUMNSORTYESNO_ID FK
+    varchar ENTITYTYPE FK
+    bigint INCLUDED_TAB_ID FK
+    bigint PARENT_COLUMN_ID FK
+    bigint AD_CTXHELP_ID FK
+  }
+  ADEMPIERE__AD_TABLE {
+    bigint AD_TABLE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_VAL_RULE_ID FK
+    bigint PO_WINDOW_ID FK
+  }
+  ADEMPIERE__AD_TABLEINDEX {
+    bigint AD_TABLE_ID FK
+    bigint AD_TABLEINDEX_ID PK
+    varchar ENTITYTYPE FK
+    bigint AD_MESSAGE_ID FK
+  }
+  ADEMPIERE__AD_TABLEPARTITION {
+    bigint AD_TABLE_ID FK
+    bigint AD_TABLEPARTITION_ID PK
+    bigint AD_COLUMN_ID FK
+    bigint PARENT_TABLEPARTITION_ID FK
+  }
+  ADEMPIERE__AD_TABLEVALRULE {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+    bigint AD_TABLE_ID FK
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_TABLE_ACCESS {
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_TABLE_ID PK,FK
+    varchar ACCESSTYPERULE PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR {
+    bigint AD_RULE_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_TABLE_SCRIPTVALIDATOR_ID PK
+  }
+  ADEMPIERE__AD_TABLE_TRL {
+    bigint AD_TABLE_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_TAB_CUSTOMIZATION {
+    bigint AD_TAB_CUSTOMIZATION_ID PK
+    bigint AD_TAB_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_TAB_TRL {
+    bigint AD_TAB_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_TASK {
+    bigint AD_TASK_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_CTXHELP_ID FK
+  }
+  ADEMPIERE__AD_TASKINSTANCE {
+    bigint AD_TASKINSTANCE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_TASK_ID FK
+  }
+  ADEMPIERE__AD_TASK_ACCESS {
+    bigint AD_TASK_ID PK,FK
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__AD_TASK_TRL {
+    bigint AD_TASK_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_TOOLBARBUTTON {
+    bigint AD_TOOLBARBUTTON_ID PK
+    bigint AD_TAB_ID FK
+    bigint AD_PROCESS_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_TOOLBARBUTTONRESTRICT {
+    bigint AD_ROLE_ID FK
+    bigint AD_TOOLBARBUTTON_ID FK
+    bigint AD_TOOLBARBUTTONRESTRICT_ID PK
+    bigint AD_WINDOW_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_TAB_ID FK
+  }
+  ADEMPIERE__AD_TREE {
+    bigint AD_TREE_ID PK
+    bigint AD_TABLE_ID FK
+    bigint PARENT_COLUMN_ID FK
+  }
+  ADEMPIERE__AD_TREEBAR {
+    bigint AD_TREE_ID PK,FK
+    bigint AD_USER_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODE {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODEBP {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODECMC {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODECMM {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODECMS {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODECMT {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODEMM {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODEPR {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODEU1 {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODEU2 {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODEU3 {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREENODEU4 {
+    bigint AD_TREE_ID PK,FK
+    bigint NODE_ID PK
+  }
+  ADEMPIERE__AD_TREE_FAVORITE {
+    bigint AD_TREE_FAVORITE_ID PK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_TREE_FAVORITE_NODE {
+    bigint AD_MENU_ID FK
+    bigint AD_TREE_FAVORITE_ID FK
+    bigint AD_TREE_FAVORITE_NODE_ID PK
+    bigint PARENT_ID FK
+  }
+  ADEMPIERE__AD_USER {
+    bigint AD_USER_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint SUPERVISOR_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_GREETING_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_JOB_ID FK
+    bigint C_LOCATION_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint SALESREP_ID FK
+    bigint BP_LOCATION_ID FK
+    bigint R_DEFAULTMAILTEXT_ID FK
+    bigint AD_IMAGE_ID FK
+  }
+  ADEMPIERE__AD_USERBPACCESS {
+    bigint AD_USERBPACCESS_ID PK
+    bigint AD_USER_ID FK
+    bigint R_REQUESTTYPE_ID FK
+  }
+  ADEMPIERE__AD_USERDEF_FIELD {
+    bigint AD_USERDEF_FIELD_ID PK
+    bigint AD_USERDEF_TAB_ID FK
+    bigint AD_FIELD_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_VAL_RULE_ID FK
+    bigint AD_LABELSTYLE_ID FK
+    bigint AD_FIELDSTYLE_ID FK
+    bigint PA_DASHBOARDCONTENT_ID FK
+    bigint AD_VAL_RULE_LOOKUP_ID FK
+    bigint AD_FIELDGROUP_ID FK
+    bigint AD_CHART_ID FK
+  }
+  ADEMPIERE__AD_USERDEF_INFO {
+    bigint AD_USERDEF_INFO_ID PK
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_INFOWINDOW_ID FK
+    varchar AD_LANGUAGE FK
+    bigint AD_WINDOW_ID FK
+    bigint PO_WINDOW_ID FK
+  }
+  ADEMPIERE__AD_USERDEF_INFO_COLUMN {
+    bigint AD_USERDEF_INFO_COLUMN_ID PK
+    bigint AD_INFOCOLUMN_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+    bigint AD_VAL_RULE_ID FK
+    bigint AD_FIELDSTYLE_ID FK
+    bigint AD_USERDEF_INFO_ID FK
+  }
+  ADEMPIERE__AD_USERDEF_INFO_RELATED {
+    bigint AD_USERDEF_INFO_RELATED_ID PK
+    bigint AD_USERDEF_INFO_ID FK
+    bigint AD_INFORELATED_ID FK
+  }
+  ADEMPIERE__AD_USERDEF_PROC {
+    bigint AD_USERDEF_PROC_ID PK
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+    varchar AD_LANGUAGE FK
+    bigint AD_PROCESS_ID FK
+  }
+  ADEMPIERE__AD_USERDEF_PROC_PARAMETER {
+    bigint AD_USERDEF_PROC_PARAMETER_ID PK
+    bigint AD_USERDEF_PROC_ID FK
+    bigint AD_PROCESS_PARA_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+    bigint AD_VAL_RULE_ID FK
+    bigint AD_FIELDGROUP_ID FK
+  }
+  ADEMPIERE__AD_USERDEF_TAB {
+    bigint AD_USERDEF_TAB_ID PK
+    bigint AD_USERDEF_WIN_ID FK
+    bigint AD_TAB_ID FK
+    bigint AD_PROCESS_ID FK
+  }
+  ADEMPIERE__AD_USERDEF_THEME {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_USERDEF_THEME_ID PK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_USERDEF_THEME_DETAIL {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_USERDEF_THEME_DETAIL_ID PK
+    bigint AD_USERDEF_THEME_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_USERDEF_WIN {
+    bigint AD_USERDEF_WIN_ID PK
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_WINDOW_ID FK
+    varchar AD_LANGUAGE FK
+  }
+  ADEMPIERE__AD_USERMAIL {
+    bigint AD_USERMAIL_ID PK
+    bigint AD_USER_ID FK
+    bigint R_MAILTEXT_ID FK
+    bigint W_MAILMSG_ID FK
+  }
+  ADEMPIERE__AD_USERPREFERENCE {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_USERPREFERENCE_ID PK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__AD_USERQUERY {
+    bigint AD_USERQUERY_ID PK
+    bigint AD_USER_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_TAB_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_ROLE_ID FK
+  }
+  ADEMPIERE__AD_USER_ORGACCESS {
+    bigint AD_USER_ID PK,FK
+    bigint AD_ORG_ID PK,FK
+  }
+  ADEMPIERE__AD_USER_ROLES {
+    bigint AD_USER_ID PK,FK
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__AD_USER_SUBSTITUTE {
+    bigint AD_USER_SUBSTITUTE_ID PK
+    bigint AD_USER_ID FK
+    bigint SUBSTITUTE_ID FK
+  }
+  ADEMPIERE__AD_VAL_RULE {
+    bigint AD_VAL_RULE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_VERIFYMIGRATION {
+    bigint AD_VERIFYMIGRATION_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+    bigint AD_PINSTANCE_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_COLUMN_ID FK
+  }
+  ADEMPIERE__AD_VIEWCOLUMN {
+    bigint AD_VIEWCOLUMN_ID PK
+    bigint AD_VIEWCOMPONENT_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_VIEWCOMPONENT {
+    bigint AD_TABLE_ID FK
+    bigint AD_VIEWCOMPONENT_ID PK
+    varchar ENTITYTYPE FK
+    bigint REFERENCED_TABLE_ID FK
+  }
+  ADEMPIERE__AD_WF_ACTIVITY {
+    bigint AD_WF_ACTIVITY_ID PK
+    bigint AD_WF_PROCESS_ID FK
+    bigint AD_WF_NODE_ID FK
+    bigint AD_WF_RESPONSIBLE_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_MESSAGE_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_WF_ACTIVITYAPPROVER {
+    bigint AD_WF_ACTIVITYAPPROVER_ID PK
+    bigint AD_WF_ACTIVITY_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_WF_ACTIVITYRESULT {
+    bigint AD_WF_ACTIVITYRESULT_ID PK
+    bigint AD_WF_ACTIVITY_ID FK
+  }
+  ADEMPIERE__AD_WF_BLOCK {
+    bigint AD_WF_BLOCK_ID PK
+    bigint AD_WORKFLOW_ID FK
+  }
+  ADEMPIERE__AD_WF_EVENTAUDIT {
+    bigint AD_WF_EVENTAUDIT_ID PK
+    bigint AD_WF_PROCESS_ID FK
+    bigint AD_WF_NODE_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_WF_RESPONSIBLE_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_WF_NEXTCONDITION {
+    bigint AD_WF_NEXTCONDITION_ID PK
+    bigint AD_WF_NODENEXT_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_COLUMN_ID FK
+  }
+  ADEMPIERE__AD_WF_NODE {
+    bigint AD_WF_NODE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint WORKFLOW_ID FK
+    bigint AD_TASK_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_FORM_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_WF_BLOCK_ID FK
+    bigint AD_WF_RESPONSIBLE_ID FK
+    bigint AD_IMAGE_ID FK
+    bigint AD_COLUMN_ID FK
+    bigint R_MAILTEXT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint S_RESOURCE_ID FK
+    bigint AD_CTXHELP_ID FK
+    bigint AD_INFOWINDOW_ID FK
+  }
+  ADEMPIERE__AD_WF_NODENEXT {
+    bigint AD_WF_NODENEXT_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_WF_NODE_ID FK
+    bigint AD_WF_NEXT_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_WF_NODE_PARA {
+    bigint AD_WF_NODE_PARA_ID PK
+    bigint AD_WF_NODE_ID FK
+    bigint AD_PROCESS_PARA_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_WF_NODE_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_WF_NODE_ID PK,FK
+  }
+  ADEMPIERE__AD_WF_PROCESS {
+    bigint AD_WF_PROCESS_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint AD_WF_RESPONSIBLE_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_MESSAGE_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__AD_WF_PROCESSDATA {
+    bigint AD_WF_PROCESSDATA_ID PK
+    bigint AD_WF_PROCESS_ID FK
+  }
+  ADEMPIERE__AD_WF_RESPONSIBLE {
+    bigint AD_WF_RESPONSIBLE_ID PK
+    bigint AD_ORG_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_ROLE_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_WINDOW {
+    bigint AD_WINDOW_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_IMAGE_ID FK
+    bigint AD_COLOR_ID FK
+  }
+  ADEMPIERE__AD_WINDOW_ACCESS {
+    bigint AD_WINDOW_ID PK,FK
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__AD_WINDOW_TRL {
+    bigint AD_WINDOW_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_WIZARDPROCESS {
+    bigint AD_WF_NODE_ID FK
+    bigint AD_WIZARDPROCESS_ID PK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__AD_WLISTBOX_CUSTOMIZATION {
+    bigint AD_USER_ID FK
+    bigint AD_WLISTBOX_CUSTOMIZATION_ID PK
+  }
+  ADEMPIERE__AD_WORKBENCH {
+    bigint AD_WORKBENCH_ID PK
+    bigint AD_COLUMN_ID FK
+    bigint AD_IMAGE_ID FK
+    bigint AD_COLOR_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_WORKBENCHWINDOW {
+    bigint AD_WORKBENCHWINDOW_ID PK
+    bigint AD_WORKBENCH_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_FORM_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_TASK_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__AD_WORKBENCH_TRL {
+    bigint AD_WORKBENCH_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_WORKFLOW {
+    bigint AD_WORKFLOW_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_WF_NODE_ID FK
+    varchar ENTITYTYPE FK
+    bigint AD_WF_RESPONSIBLE_ID FK
+    bigint AD_WORKFLOWPROCESSOR_ID FK
+    bigint AD_TABLE_ID FK
+    bigint S_RESOURCE_ID FK
+    bigint AD_CTXHELP_ID FK
+  }
+  ADEMPIERE__AD_WORKFLOWPROCESSOR {
+    bigint AD_WORKFLOWPROCESSOR_ID PK
+    bigint SUPERVISOR_ID FK
+    bigint AD_SCHEDULE_ID FK
+  }
+  ADEMPIERE__AD_WORKFLOW_ACCESS {
+    bigint AD_WORKFLOW_ID PK,FK
+    bigint AD_ROLE_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__AD_WORKFLOW_TRL {
+    bigint AD_WORKFLOW_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_ZOOMCONDITION {
+    bigint AD_TABLE_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_ZOOMCONDITION_ID PK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__ASP_CLIENTEXCEPTION {
+    bigint AD_FIELD_ID FK
+    bigint AD_FORM_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_PROCESS_PARA_ID FK
+    bigint AD_TAB_ID FK
+    bigint AD_TASK_ID FK
+    bigint AD_WF_NODE_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint ASP_CLIENTEXCEPTION_ID PK
+  }
+  ADEMPIERE__ASP_CLIENTLEVEL {
+    bigint ASP_CLIENTLEVEL_ID PK
+    bigint ASP_LEVEL_ID FK
+    bigint ASP_MODULE_ID FK
+  }
+  ADEMPIERE__ASP_FIELD {
+    bigint AD_FIELD_ID FK
+    bigint ASP_FIELD_ID PK
+    bigint ASP_TAB_ID FK
+  }
+  ADEMPIERE__ASP_FORM {
+    bigint AD_FORM_ID FK
+    bigint ASP_LEVEL_ID FK
+    bigint ASP_FORM_ID PK
+  }
+  ADEMPIERE__ASP_LEVEL {
+    bigint ASP_LEVEL_ID PK
+    bigint ASP_MODULE_ID FK
+  }
+  ADEMPIERE__ASP_MODULE {
+    bigint ASP_MODULE_ID PK
+  }
+  ADEMPIERE__ASP_PROCESS {
+    bigint AD_PROCESS_ID FK
+    bigint ASP_LEVEL_ID FK
+    bigint ASP_PROCESS_ID PK
+  }
+  ADEMPIERE__ASP_PROCESS_PARA {
+    bigint AD_PROCESS_PARA_ID FK
+    bigint ASP_PROCESS_PARA_ID PK
+    bigint ASP_PROCESS_ID FK
+  }
+  ADEMPIERE__ASP_REF_LIST {
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REF_LIST_ID FK
+    bigint ASP_LEVEL_ID FK
+    bigint ASP_REF_LIST_ID PK
+  }
+  ADEMPIERE__ASP_TAB {
+    bigint AD_TAB_ID FK
+    bigint ASP_TAB_ID PK
+    bigint ASP_WINDOW_ID FK
+  }
+  ADEMPIERE__ASP_TASK {
+    bigint AD_TASK_ID FK
+    bigint ASP_LEVEL_ID FK
+    bigint ASP_TASK_ID PK
+  }
+  ADEMPIERE__ASP_WINDOW {
+    bigint AD_WINDOW_ID FK
+    bigint ASP_LEVEL_ID FK
+    bigint ASP_WINDOW_ID PK
+  }
+  ADEMPIERE__ASP_WORKFLOW {
+    bigint AD_WORKFLOW_ID FK
+    bigint ASP_LEVEL_ID FK
+    bigint ASP_WORKFLOW_ID PK
+  }
+  ADEMPIERE__A_ASSET {
+    bigint A_ASSET_ID PK
+    bigint A_ASSET_GROUP_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_LOCATION_ID FK
+    bigint AD_USER_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_BPARTNERSR_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint LEASE_BPARTNER_ID FK
+    bigint A_PARENT_ASSET_ID FK
+    bigint A_ASSET_CLASS_ID FK
+    bigint A_ASSET_TYPE_ID FK
+    bigint C_ACTIVITY_ID FK
+  }
+  ADEMPIERE__A_ASSET_ACCT {
+    bigint A_ASSET_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint A_DEPRECIATION_ID FK
+    bigint A_DEPRECIATION_ACCT FK
+    bigint A_ACCUMDEPRECIATION_ACCT FK
+    bigint A_ASSET_ACCT FK
+    bigint A_ASSET_ACCT_ID PK
+    bigint A_DEPRECIATION_TABLE_HEADER_ID FK
+    bigint A_DEPRECIATION_METHOD_ID FK
+    bigint A_DEPRECIATION_CONV_ID FK
+    bigint A_ASSET_SPREAD_ID FK
+    bigint A_DISPOSAL_GAIN_ACCT FK
+    bigint A_REVAL_COST_OFFSET_PRIOR_ACCT FK
+    bigint A_REVAL_COST_OFFSET_ACCT FK
+    bigint A_REVAL_ADEP_OFFSET_PRIOR_ACCT FK
+    bigint A_REVAL_ADEP_OFFSET_CUR_ACCT FK
+    bigint A_DISPOSAL_REVENUE_ACCT FK
+    bigint A_DISPOSAL_LOSS_ACCT FK
+    bigint A_REVAL_DEPEXP_OFFSET_ACCT FK
+    bigint A_DEPRECIATION_METHOD_F_ID FK
+    bigint A_DEPRECIATION_F_ID FK
+    bigint A_DEPRECIATION_CONV_F_ID FK
+  }
+  ADEMPIERE__A_ASSET_ADDITION {
+    bigint A_ASSET_ADDITION_ID PK
+    bigint A_ASSET_ID FK
+    bigint C_INVOICELINE_ID FK
+    bigint GL_JOURNALBATCH_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint C_INVOICE_ID FK
+    bigint M_MATCHINV_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_DOCTYPE_ID FK
+  }
+  ADEMPIERE__A_ASSET_CHANGE {
+    bigint A_ASSET_CHANGE_ID PK
+    bigint A_ASSET_ID FK
+    bigint A_ASSET_RETIREMENT_ID FK
+    bigint A_ASSET_ADDITION_ID FK
+    bigint A_ACCUMDEPRECIATION_ACCT FK
+    bigint A_PARENT_ASSET_ID FK
+    bigint A_DEPRECIATION_TABLE_HEADER_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint AD_USER_ID FK
+    bigint C_VALIDCOMBINATION_ID FK
+    bigint C_LOCATION_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint A_DEPRECIATION_ACCT FK
+    bigint A_ASSET_ACCT FK
+    bigint A_DISPOSAL_REVENUE_ACCT FK
+    bigint A_DISPOSAL_LOSS_ACCT FK
+  }
+  ADEMPIERE__A_ASSET_CHANGE_AMT {
+    bigint A_ASSET_CHANGE_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+  }
+  ADEMPIERE__A_ASSET_CLASS {
+    bigint A_ASSET_CLASS_ID PK
+  }
+  ADEMPIERE__A_ASSET_DELIVERY {
+    bigint A_ASSET_DELIVERY_ID PK
+    bigint A_ASSET_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint AD_USER_ID FK
+    bigint M_PRODUCTDOWNLOAD_ID FK
+  }
+  ADEMPIERE__A_ASSET_DISPOSED {
+    bigint A_ASSET_DISPOSED_ID PK
+    bigint A_ASSET_ID FK
+    bigint C_PERIOD_ID FK
+    bigint A_ASSET_TRADE_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_INVOICELINE_ID FK
+    bigint C_DOCTYPE_ID FK
+  }
+  ADEMPIERE__A_ASSET_GROUP {
+    bigint A_ASSET_GROUP_ID PK
+    bigint A_ASSET_CLASS_ID FK
+    bigint A_ASSET_TYPE_ID FK
+  }
+  ADEMPIERE__A_ASSET_GROUP_ACCT {
+    bigint A_ASSET_GROUP_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint A_ASSET_ACCT FK
+    bigint A_DEPRECIATION_ACCT FK
+    bigint A_ACCUMDEPRECIATION_ACCT FK
+    bigint A_DEPRECIATION_ID FK
+    bigint A_ASSET_GROUP_ACCT_ID PK
+    bigint A_DEPRECIATION_TABLE_HEADER_ID FK
+    bigint A_REVAL_DEPEXP_OFFSET_ACCT FK
+    bigint A_REVAL_COST_OFFSET_PRIOR_ACCT FK
+    bigint A_REVAL_COST_OFFSET_ACCT FK
+    bigint A_REVAL_ADEP_OFFSET_PRIOR_ACCT FK
+    bigint A_REVAL_ADEP_OFFSET_CUR_ACCT FK
+    bigint A_DISPOSAL_GAIN_ACCT FK
+    bigint A_DEPRECIATION_METHOD_ID FK
+    bigint A_DEPRECIATION_CONV_F_ID FK
+    bigint A_DEPRECIATION_CONV_ID FK
+    bigint A_DEPRECIATION_METHOD_F_ID FK
+    bigint A_DEPRECIATION_F_ID FK
+    bigint A_DISPOSAL_REVENUE_ACCT FK
+    bigint A_DISPOSAL_LOSS_ACCT FK
+  }
+  ADEMPIERE__A_ASSET_GROUP_TRL {
+    bigint A_ASSET_GROUP_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__A_ASSET_INFO_FIN {
+    bigint A_ASSET_INFO_FIN_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint A_ASSET_ID FK
+  }
+  ADEMPIERE__A_ASSET_INFO_INS {
+    bigint A_ASSET_INFO_INS_ID PK
+  }
+  ADEMPIERE__A_ASSET_INFO_LIC {
+    bigint A_ASSET_INFO_LIC_ID PK
+    bigint A_ASSET_ID FK
+  }
+  ADEMPIERE__A_ASSET_INFO_OTH {
+    bigint AD_CLIENT_ID PK
+  }
+  ADEMPIERE__A_ASSET_INFO_TAX {
+    bigint A_ASSET_INFO_TAX_ID PK
+  }
+  ADEMPIERE__A_ASSET_PRODUCT {
+    bigint A_ASSET_PRODUCT_ID PK
+    bigint A_ASSET_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_LOCATOR_ID FK
+  }
+  ADEMPIERE__A_ASSET_RETIREMENT {
+    bigint A_ASSET_RETIREMENT_ID PK
+    bigint A_ASSET_ID FK
+    bigint C_INVOICELINE_ID FK
+  }
+  ADEMPIERE__A_ASSET_REVAL {
+    bigint A_ASSET_REVAL_ID PK
+    bigint A_ASSET_ID FK
+  }
+  ADEMPIERE__A_ASSET_REVAL_ENTRY {
+    bigint A_ASSET_REVAL_ENTRY_ID PK
+    bigint C_CURRENCY_ID FK
+    bigint C_PERIOD_ID FK
+    bigint GL_CATEGORY_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE__A_ASSET_REVAL_INDEX {
+    bigint A_ASSET_REVAL_INDEX_ID PK
+  }
+  ADEMPIERE__A_ASSET_SPLIT {
+    bigint A_ASSET_SPLIT_ID PK
+    bigint C_PERIOD_ID FK
+    bigint A_ASSET_ID_TO FK
+  }
+  ADEMPIERE__A_ASSET_SPREAD {
+    bigint A_ASSET_SPREAD_ID PK
+  }
+  ADEMPIERE__A_ASSET_TRANSFER {
+    bigint A_ASSET_TRANSFER_ID PK
+    bigint A_ACCUMDEPRECIATION_ACCT FK
+    bigint A_DEPRECIATION_ACCT FK
+    bigint C_PERIOD_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint A_ASSET_ID FK
+    bigint A_ASSET_ACCT FK
+    bigint A_ACCUMDEPRECIATION_NEW_ACCT FK
+    bigint A_DEPRECIATION_NEW_ACCT FK
+    bigint A_DISPOSAL_LOSS_ACCT FK
+    bigint A_DISPOSAL_REVENUE_NEW_ACCT FK
+    bigint A_DISPOSAL_REVENUE_ACCT FK
+    bigint A_DISPOSAL_LOSS_NEW_ACCT FK
+    bigint A_ASSET_NEW_ACCT FK
+  }
+  ADEMPIERE__A_ASSET_TYPE {
+    bigint A_ASSET_TYPE_ID PK
+  }
+  ADEMPIERE__A_ASSET_USE {
+    bigint A_ASSET_USE_ID PK
+    bigint A_ASSET_ID FK
+  }
+  ADEMPIERE__A_DEPRECIATION {
+    bigint A_DEPRECIATION_ID PK
+  }
+  ADEMPIERE__A_DEPRECIATION_BUILD {
+    bigint A_DEPRECIATION_BUILD_ID PK
+    bigint A_END_ASSET_ID FK
+    bigint C_PERIOD_ID FK
+    bigint A_START_ASSET_ID FK
+  }
+  ADEMPIERE__A_DEPRECIATION_CONVENTION {
+    bigint A_DEPRECIATION_CONVENTION_ID PK
+  }
+  ADEMPIERE__A_DEPRECIATION_ENTRY {
+    bigint A_DEPRECIATION_ENTRY_ID PK
+    bigint C_CURRENCY_ID FK
+    bigint C_PERIOD_ID FK
+    bigint GL_CATEGORY_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE__A_DEPRECIATION_EXP {
+    bigint A_DEPRECIATION_EXP_ID PK
+    bigint A_ASSET_ID FK
+    bigint DR_ACCOUNT_ID FK
+    bigint CR_ACCOUNT_ID FK
+    bigint A_ASSET_ADDITION_ID FK
+    bigint A_ASSET_DISPOSED_ID FK
+    bigint A_DEPRECIATION_ENTRY_ID FK
+    bigint A_ACCOUNT_NUMBER_ACCT FK
+    bigint C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE__A_DEPRECIATION_FORECAST {
+    bigint A_DEPRECIATION_FORECAST_ID PK
+    bigint A_END_ASSET_ID FK
+    bigint A_START_ASSET_ID FK
+  }
+  ADEMPIERE__A_DEPRECIATION_METHOD {
+    bigint A_DEPRECIATION_METHOD_ID PK
+  }
+  ADEMPIERE__A_DEPRECIATION_TABLE_DETAIL {
+    bigint A_DEPRECIATION_TABLE_DETAIL_ID PK
+  }
+  ADEMPIERE__A_DEPRECIATION_TABLE_HEADER {
+    bigint A_DEPRECIATION_TABLE_HEADER_ID PK
+  }
+  ADEMPIERE__A_DEPRECIATION_WORKFILE {
+    bigint A_DEPRECIATION_WORKFILE_ID PK
+    bigint A_ASSET_ID FK
+    bigint A_FUNDINGMODE_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE__A_FUNDINGMODE {
+    bigint A_FUNDINGMODE_ID PK
+  }
+  ADEMPIERE__A_FUNDINGMODE_ACCT {
+    bigint A_FUNDINGMODE_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint A_FUNDINGMODE_ACCT FK
+  }
+  ADEMPIERE__A_REGISTRATION {
+    bigint A_REGISTRATION_ID PK
+    bigint A_ASSET_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__A_REGISTRATIONATTRIBUTE {
+    bigint A_REGISTRATIONATTRIBUTE_ID PK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+  }
+  ADEMPIERE__A_REGISTRATIONPRODUCT {
+    bigint A_REGISTRATIONATTRIBUTE_ID PK,FK
+    bigint M_PRODUCT_ID PK,FK
+  }
+  ADEMPIERE__A_REGISTRATIONVALUE {
+    bigint A_REGISTRATION_ID PK,FK
+    bigint A_REGISTRATIONATTRIBUTE_ID PK,FK
+  }
+  ADEMPIERE__B_BID {
+    bigint B_BID_ID PK
+    bigint B_TOPIC_ID FK
+    bigint AD_USER_ID FK
+    bigint B_BUYERFUNDS_ID FK
+  }
+  ADEMPIERE__B_BIDCOMMENT {
+    bigint B_TOPIC_ID PK,FK
+    bigint B_BIDCOMMENT_ID PK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__B_BUYER {
+    bigint AD_USER_ID PK,FK
+  }
+  ADEMPIERE__B_BUYERFUNDS {
+    bigint B_BUYERFUNDS_ID PK
+    bigint AD_USER_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_PAYMENT_ID FK
+  }
+  ADEMPIERE__B_OFFER {
+    bigint B_OFFER_ID PK
+    bigint B_TOPIC_ID FK
+    bigint AD_USER_ID FK
+    bigint B_SELLERFUNDS_ID FK
+  }
+  ADEMPIERE__B_SELLER {
+    bigint AD_USER_ID PK,FK
+  }
+  ADEMPIERE__B_SELLERFUNDS {
+    bigint B_SELLERFUNDS_ID PK
+    bigint AD_USER_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_PAYMENT_ID FK
+  }
+  ADEMPIERE__B_TOPIC {
+    bigint B_TOPIC_ID PK
+    bigint B_TOPICTYPE_ID FK
+    bigint B_TOPICCATEGORY_ID FK
+  }
+  ADEMPIERE__B_TOPICCATEGORY {
+    bigint B_TOPICCATEGORY_ID PK
+    bigint B_TOPICTYPE_ID FK
+  }
+  ADEMPIERE__B_TOPICTYPE {
+    bigint B_TOPICTYPE_ID PK
+    bigint M_PRICELIST_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_PRODUCTMEMBER_ID FK
+  }
+  ADEMPIERE__CM_ACCESSCONTAINER {
+    bigint CM_ACCESSPROFILE_ID PK,FK
+    bigint CM_CONTAINER_ID PK,FK
+  }
+  ADEMPIERE__CM_ACCESSLISTBPGROUP {
+    bigint CM_ACCESSPROFILE_ID PK,FK
+    bigint C_BP_GROUP_ID PK,FK
+  }
+  ADEMPIERE__CM_ACCESSLISTROLE {
+    bigint CM_ACCESSPROFILE_ID PK,FK
+    bigint AD_ROLE_ID PK,FK
+  }
+  ADEMPIERE__CM_ACCESSMEDIA {
+    bigint CM_MEDIA_ID PK,FK
+    bigint CM_ACCESSPROFILE_ID PK,FK
+  }
+  ADEMPIERE__CM_ACCESSNEWSCHANNEL {
+    bigint CM_ACCESSPROFILE_ID PK,FK
+    bigint CM_NEWSCHANNEL_ID PK,FK
+  }
+  ADEMPIERE__CM_ACCESSPROFILE {
+    bigint CM_ACCESSPROFILE_ID PK
+  }
+  ADEMPIERE__CM_ACCESSSTAGE {
+    bigint CM_ACCESSPROFILE_ID PK,FK
+    bigint CM_CSTAGE_ID PK,FK
+  }
+  ADEMPIERE__CM_AD {
+    bigint CM_AD_ID PK
+    bigint CM_AD_CAT_ID FK
+    bigint CM_MEDIA_ID FK
+  }
+  ADEMPIERE__CM_AD_CAT {
+    bigint CM_AD_CAT_ID PK
+    bigint CM_WEBPROJECT_ID FK
+  }
+  ADEMPIERE__CM_BROADCASTSERVER {
+    bigint CM_BROADCASTSERVER_ID PK
+    bigint CM_WEBPROJECT_ID FK
+  }
+  ADEMPIERE__CM_CHAT {
+    bigint CM_CHAT_ID PK
+    bigint AD_TABLE_ID FK
+    bigint CM_CHATTYPE_ID FK
+  }
+  ADEMPIERE__CM_CHATENTRY {
+    bigint CM_CHATENTRY_ID PK
+    bigint CM_CHAT_ID FK
+    bigint CM_CHATENTRYPARENT_ID FK
+    bigint CM_CHATENTRYGRANDPARENT_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__CM_CHATTYPE {
+    bigint CM_CHATTYPE_ID PK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__CM_CHATTYPEUPDATE {
+    bigint CM_CHATTYPE_ID PK,FK
+    bigint AD_USER_ID PK,FK
+  }
+  ADEMPIERE__CM_CHATUPDATE {
+    bigint CM_CHAT_ID PK,FK
+    bigint AD_USER_ID PK,FK
+  }
+  ADEMPIERE__CM_CONTAINER {
+    bigint CM_CONTAINER_ID PK
+    bigint CM_WEBPROJECT_ID FK
+    bigint CM_TEMPLATE_ID FK
+    bigint CM_CONTAINERLINK_ID FK
+  }
+  ADEMPIERE__CM_CONTAINERTTABLE {
+    bigint CM_CONTAINERTTABLE_ID PK
+    bigint CM_CONTAINER_ID FK
+    bigint CM_TEMPLATETABLE_ID FK
+  }
+  ADEMPIERE__CM_CONTAINER_ELEMENT {
+    bigint CM_CONTAINER_ELEMENT_ID PK
+    bigint CM_CONTAINER_ID FK
+  }
+  ADEMPIERE__CM_CONTAINER_ELEMENT_TRL {
+    bigint CM_CONTAINER_ELEMENT_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__CM_CONTAINER_TRL {
+    bigint CM_CONTAINER_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__CM_CONTAINER_URL {
+    bigint CM_CONTAINER_URL_ID PK
+    bigint CM_CONTAINER_ID FK
+  }
+  ADEMPIERE__CM_CSTAGE {
+    bigint CM_CSTAGE_ID PK
+    bigint CM_WEBPROJECT_ID FK
+    bigint CM_TEMPLATE_ID FK
+    bigint CM_CSTAGELINK_ID FK
+  }
+  ADEMPIERE__CM_CSTAGETTABLE {
+    bigint CM_CSTAGETTABLE_ID PK
+    bigint CM_CSTAGE_ID FK
+    bigint CM_TEMPLATETABLE_ID FK
+  }
+  ADEMPIERE__CM_CSTAGE_ELEMENT {
+    bigint CM_CSTAGE_ELEMENT_ID PK
+    bigint CM_CSTAGE_ID FK
+  }
+  ADEMPIERE__CM_CSTAGE_ELEMENT_TRL {
+    bigint CM_CSTAGE_ELEMENT_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__CM_CSTAGE_TRL {
+    bigint CM_CSTAGE_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__CM_MEDIA {
+    bigint CM_MEDIA_ID PK
+    bigint CM_WEBPROJECT_ID FK
+    bigint AD_IMAGE_ID FK
+  }
+  ADEMPIERE__CM_MEDIADEPLOY {
+    bigint CM_MEDIADEPLOY_ID PK
+    bigint CM_MEDIA_SERVER_ID FK
+    bigint CM_MEDIA_ID FK
+  }
+  ADEMPIERE__CM_MEDIA_SERVER {
+    bigint CM_MEDIA_SERVER_ID PK
+    bigint CM_WEBPROJECT_ID FK
+  }
+  ADEMPIERE__CM_NEWSCHANNEL {
+    bigint CM_NEWSCHANNEL_ID PK
+    varchar AD_LANGUAGE FK
+    bigint CM_WEBPROJECT_ID FK
+  }
+  ADEMPIERE__CM_NEWSITEM {
+    bigint CM_NEWSITEM_ID PK
+    bigint CM_NEWSCHANNEL_ID FK
+  }
+  ADEMPIERE__CM_TEMPLATE {
+    bigint CM_TEMPLATE_ID PK
+    bigint CM_WEBPROJECT_ID FK
+  }
+  ADEMPIERE__CM_TEMPLATETABLE {
+    bigint CM_TEMPLATETABLE_ID PK
+    bigint CM_TEMPLATE_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__CM_TEMPLATE_AD_CAT {
+    bigint CM_AD_CAT_ID PK,FK
+    bigint CM_TEMPLATE_ID PK,FK
+  }
+  ADEMPIERE__CM_WEBPROJECT {
+    bigint CM_WEBPROJECT_ID PK
+    bigint AD_TREECMC_ID FK
+    bigint AD_TREECMS_ID FK
+    bigint AD_TREECMM_ID FK
+    bigint AD_TREECMT_ID FK
+  }
+  ADEMPIERE__CM_WEBPROJECT_DOMAIN {
+    bigint CM_WEBPROJECT_DOMAIN_ID PK
+    bigint CM_WEBPROJECT_ID FK
+    bigint CM_CONTAINER_ID FK
+  }
+  ADEMPIERE__CM_WIKITOKEN {
+    bigint CM_WIKITOKEN_ID PK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__CREATE_JAVA_LOB_TABLE_7c31827c {
+    key none
+  }
+  ADEMPIERE__C_1099BOX {
+    bigint C_1099BOX_ID PK
+  }
+  ADEMPIERE__C_ACCTPROCESSOR {
+    bigint C_ACCTPROCESSOR_ID PK
+    bigint SUPERVISOR_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_SCHEDULE_ID FK
+  }
+  ADEMPIERE__C_ACCTSCHEMA {
+    bigint C_ACCTSCHEMA_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_PERIOD_ID FK
+    bigint M_COSTTYPE_ID FK
+    bigint AD_ORGONLY_ID FK
+  }
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT {
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint W_INVENTORY_ACCT FK
+    bigint W_INVACTUALADJUST_ACCT FK
+    bigint W_DIFFERENCES_ACCT FK
+    bigint W_REVALUATION_ACCT FK
+    bigint P_REVENUE_ACCT FK
+    bigint P_EXPENSE_ACCT FK
+    bigint P_ASSET_ACCT FK
+    bigint P_PURCHASEPRICEVARIANCE_ACCT FK
+    bigint P_INVOICEPRICEVARIANCE_ACCT FK
+    bigint P_TRADEDISCOUNTREC_ACCT FK
+    bigint P_TRADEDISCOUNTGRANT_ACCT FK
+    bigint P_COGS_ACCT FK
+    bigint C_RECEIVABLE_ACCT FK
+    bigint C_PREPAYMENT_ACCT FK
+    bigint V_LIABILITY_ACCT FK
+    bigint V_LIABILITY_SERVICES_ACCT FK
+    bigint V_PREPAYMENT_ACCT FK
+    bigint PAYDISCOUNT_EXP_ACCT FK
+    bigint WRITEOFF_ACCT FK
+    bigint PAYDISCOUNT_REV_ACCT FK
+    bigint UNREALIZEDGAIN_ACCT FK
+    bigint UNREALIZEDLOSS_ACCT FK
+    bigint REALIZEDGAIN_ACCT FK
+    bigint REALIZEDLOSS_ACCT FK
+    bigint WITHHOLDING_ACCT FK
+    bigint E_PREPAYMENT_ACCT FK
+    bigint E_EXPENSE_ACCT FK
+    bigint PJ_ASSET_ACCT FK
+    bigint PJ_WIP_ACCT FK
+    bigint T_EXPENSE_ACCT FK
+    bigint T_LIABILITY_ACCT FK
+    bigint T_RECEIVABLES_ACCT FK
+    bigint T_DUE_ACCT FK
+    bigint T_CREDIT_ACCT FK
+    bigint B_INTRANSIT_ACCT FK
+    bigint B_ASSET_ACCT FK
+    bigint B_EXPENSE_ACCT FK
+    bigint B_INTERESTREV_ACCT FK
+    bigint B_INTERESTEXP_ACCT FK
+    bigint B_UNIDENTIFIED_ACCT FK
+    bigint B_UNALLOCATEDCASH_ACCT FK
+    bigint B_PAYMENTSELECT_ACCT FK
+    bigint B_SETTLEMENTGAIN_ACCT FK
+    bigint B_SETTLEMENTLOSS_ACCT FK
+    bigint B_REVALUATIONGAIN_ACCT FK
+    bigint B_REVALUATIONLOSS_ACCT FK
+    bigint CH_EXPENSE_ACCT FK
+    bigint CH_REVENUE_ACCT FK
+    bigint UNEARNEDREVENUE_ACCT FK
+    bigint NOTINVOICEDRECEIVABLES_ACCT FK
+    bigint NOTINVOICEDREVENUE_ACCT FK
+    bigint NOTINVOICEDRECEIPTS_ACCT FK
+    bigint CB_ASSET_ACCT FK
+    bigint CB_CASHTRANSFER_ACCT FK
+    bigint CB_DIFFERENCES_ACCT FK
+    bigint CB_EXPENSE_ACCT FK
+    bigint CB_RECEIPT_ACCT FK
+    bigint C_RECEIVABLE_SERVICES_ACCT FK
+    bigint P_INVENTORYCLEARING_ACCT FK
+    bigint P_COSTADJUSTMENT_ACCT FK
+    bigint P_WIP_ACCT FK
+    bigint P_METHODCHANGEVARIANCE_ACCT FK
+    bigint P_USAGEVARIANCE_ACCT FK
+    bigint P_RATEVARIANCE_ACCT FK
+    bigint P_MIXVARIANCE_ACCT FK
+    bigint P_FLOORSTOCK_ACCT FK
+    bigint P_COSTOFPRODUCTION_ACCT FK
+    bigint P_LABOR_ACCT FK
+    bigint P_BURDEN_ACCT FK
+    bigint P_OUTSIDEPROCESSING_ACCT FK
+    bigint P_OVERHEAD_ACCT FK
+    bigint P_SCRAP_ACCT FK
+    bigint P_AVERAGECOSTVARIANCE_ACCT FK
+    bigint P_LANDEDCOSTCLEARING_ACCT FK
+  }
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT {
+    bigint C_ACCTSCHEMA_ELEMENT_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint C_ELEMENT_ID FK
+    bigint AD_CLIENT_ID FK
+    bigint ORG_ID FK
+    bigint C_ELEMENTVALUE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_LOCATION_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint AD_COLUMN_ID FK
+  }
+  ADEMPIERE__C_ACCTSCHEMA_GL {
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint SUSPENSEBALANCING_ACCT FK
+    bigint SUSPENSEERROR_ACCT FK
+    bigint CURRENCYBALANCING_ACCT FK
+    bigint RETAINEDEARNING_ACCT FK
+    bigint INCOMESUMMARY_ACCT FK
+    bigint INTERCOMPANYDUETO_ACCT FK
+    bigint INTERCOMPANYDUEFROM_ACCT FK
+    bigint PPVOFFSET_ACCT FK
+    bigint COMMITMENTOFFSET_ACCT FK
+    bigint COMMITMENTOFFSETSALES_ACCT FK
+  }
+  ADEMPIERE__C_ACTIVITY {
+    bigint C_ACTIVITY_ID PK
+  }
+  ADEMPIERE__C_ACTIVITY_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint C_ACTIVITY_ID PK,FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_ADDRESSTRANSACTION {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_ADDRESSTRANSACTION_ID PK
+    bigint C_ADDRESSVALIDATION_ID FK
+    bigint C_LOCATION_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_ADDRESSVALIDATION {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_ADDRESSVALIDATION_ID PK
+    bigint C_ADDRESSVALIDATIONCFG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_ADDRESSVALIDATIONCFG {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_ADDRESSVALIDATIONCFG_ID PK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_ALLOCATIONHDR {
+    bigint C_ALLOCATIONHDR_ID PK
+    bigint C_CURRENCY_ID FK
+    bigint REVERSAL_ID FK
+    bigint C_DOCTYPE_ID FK
+  }
+  ADEMPIERE__C_ALLOCATIONLINE {
+    bigint C_ALLOCATIONLINE_ID PK
+    bigint C_INVOICE_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint C_CASHLINE_ID FK
+    bigint C_ALLOCATIONHDR_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_BANKTRANSFER_ID FK
+  }
+  ADEMPIERE__C_BANK {
+    bigint C_BANK_ID PK
+    bigint C_LOCATION_ID FK
+  }
+  ADEMPIERE__C_BANKACCOUNT {
+    bigint C_BANKACCOUNT_ID PK
+    bigint C_BANK_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_BANKACCOUNTDOC {
+    bigint C_BANKACCOUNTDOC_ID PK
+    bigint C_BANKACCOUNT_ID FK
+    bigint CHECK_PRINTFORMAT_ID FK
+  }
+  ADEMPIERE__C_BANKACCOUNT_ACCT {
+    bigint C_BANKACCOUNT_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint B_INTRANSIT_ACCT FK
+    bigint B_ASSET_ACCT FK
+    bigint B_EXPENSE_ACCT FK
+    bigint B_INTERESTREV_ACCT FK
+    bigint B_INTERESTEXP_ACCT FK
+    bigint B_UNIDENTIFIED_ACCT FK
+    bigint B_UNALLOCATEDCASH_ACCT FK
+    bigint B_PAYMENTSELECT_ACCT FK
+    bigint B_SETTLEMENTGAIN_ACCT FK
+    bigint B_SETTLEMENTLOSS_ACCT FK
+    bigint B_REVALUATIONGAIN_ACCT FK
+    bigint B_REVALUATIONLOSS_ACCT FK
+  }
+  ADEMPIERE__C_BANKACCOUNT_PROCESSOR {
+    bigint C_BANKACCOUNT_ID PK,FK
+    bigint C_PAYMENTPROCESSOR_ID PK,FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_BANKSTATEMENT {
+    bigint C_BANKSTATEMENT_ID PK
+    bigint C_BANKACCOUNT_ID FK
+    bigint C_DOCTYPE_ID FK
+  }
+  ADEMPIERE__C_BANKSTATEMENTLINE {
+    bigint C_BANKSTATEMENTLINE_ID PK
+    bigint C_BANKSTATEMENT_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_DEPOSITBATCH_ID FK
+  }
+  ADEMPIERE__C_BANKSTATEMENTLOADER {
+    bigint C_BANKSTATEMENTLOADER_ID PK
+    bigint C_BANKACCOUNT_ID FK
+  }
+  ADEMPIERE__C_BANKSTATEMENTMATCHER {
+    bigint C_BANKSTATEMENTMATCHER_ID PK
+  }
+  ADEMPIERE__C_BANKTRANSFER {
+    bigint C_BANKTRANSFER_ID PK
+    bigint FROM_C_BANKACCOUNT_ID FK
+    bigint FROM_AD_ORG_ID FK
+    bigint FROM_C_CHARGE_ID FK
+    bigint FROM_C_CURRENCY_ID FK
+    bigint TO_C_BANKACCOUNT_ID FK
+    bigint TO_AD_ORG_ID FK
+    bigint TO_C_CHARGE_ID FK
+    bigint TO_C_CURRENCY_ID FK
+    bigint TO_C_BPARTNER_ID FK
+    bigint FROM_C_BPARTNER_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+  }
+  ADEMPIERE__C_BPARTNER {
+    bigint C_BPARTNER_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_BP_GROUP_ID FK
+    varchar AD_LANGUAGE FK
+    bigint C_INVOICESCHEDULE_ID FK
+    bigint C_PAYMENTTERM_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint M_DISCOUNTSCHEMA_ID FK
+    bigint C_DUNNING_ID FK
+    bigint PO_PRICELIST_ID FK
+    bigint PO_DISCOUNTSCHEMA_ID FK
+    bigint PO_PAYMENTTERM_ID FK
+    bigint C_GREETING_ID FK
+    bigint SALESREP_ID FK
+    bigint BPARTNER_PARENT_ID FK
+    bigint INVOICE_PRINTFORMAT_ID FK
+    bigint AD_ORGBP_ID FK
+    bigint C_TAXGROUP_ID FK
+    bigint LOGO_ID FK
+    bigint DEFAULT1099BOX_ID FK
+  }
+  ADEMPIERE__C_BPARTNER_LOCATION {
+    bigint C_BPARTNER_LOCATION_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_LOCATION_ID FK
+  }
+  ADEMPIERE__C_BPARTNER_PRODUCT {
+    bigint C_BPARTNER_ID PK,FK
+    bigint M_PRODUCT_ID PK,FK
+  }
+  ADEMPIERE__C_BP_BANKACCOUNT {
+    bigint C_BP_BANKACCOUNT_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint C_BANK_ID FK
+    bigint AD_USER_ID FK
+    bigint C_PAYMENTPROCESSOR_ID FK
+  }
+  ADEMPIERE__C_BP_CUSTOMER_ACCT {
+    bigint C_BPARTNER_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint C_RECEIVABLE_ACCT FK
+    bigint C_PREPAYMENT_ACCT FK
+    bigint C_RECEIVABLE_SERVICES_ACCT FK
+  }
+  ADEMPIERE__C_BP_EDI {
+    bigint C_BP_EDI_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint AD_SEQUENCE_ID FK
+  }
+  ADEMPIERE__C_BP_EMPLOYEE_ACCT {
+    bigint C_BPARTNER_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint E_EXPENSE_ACCT FK
+    bigint E_PREPAYMENT_ACCT FK
+  }
+  ADEMPIERE__C_BP_GROUP {
+    bigint C_BP_GROUP_ID PK
+    bigint AD_PRINTCOLOR_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint PO_PRICELIST_ID FK
+    bigint M_DISCOUNTSCHEMA_ID FK
+    bigint PO_DISCOUNTSCHEMA_ID FK
+    bigint C_DUNNING_ID FK
+  }
+  ADEMPIERE__C_BP_GROUP_ACCT {
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint C_BP_GROUP_ID PK,FK
+    bigint C_RECEIVABLE_ACCT FK
+    bigint C_PREPAYMENT_ACCT FK
+    bigint V_LIABILITY_ACCT FK
+    bigint V_LIABILITY_SERVICES_ACCT FK
+    bigint V_PREPAYMENT_ACCT FK
+    bigint PAYDISCOUNT_EXP_ACCT FK
+    bigint PAYDISCOUNT_REV_ACCT FK
+    bigint WRITEOFF_ACCT FK
+    bigint NOTINVOICEDRECEIPTS_ACCT FK
+    bigint UNEARNEDREVENUE_ACCT FK
+    bigint NOTINVOICEDREVENUE_ACCT FK
+    bigint NOTINVOICEDRECEIVABLES_ACCT FK
+    bigint C_RECEIVABLE_SERVICES_ACCT FK
+  }
+  ADEMPIERE__C_BP_RELATION {
+    bigint C_BP_RELATION_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_BPARTNERRELATION_ID FK
+    bigint C_BPARTNERRELATION_LOCATION_ID FK
+  }
+  ADEMPIERE__C_BP_SHIPPINGACCT {
+    bigint C_BP_SHIPPINGACCT_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint M_SHIPPINGPROCESSOR_ID FK
+  }
+  ADEMPIERE__C_BP_VENDOR_ACCT {
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint C_BPARTNER_ID PK,FK
+    bigint V_LIABILITY_ACCT FK
+    bigint V_LIABILITY_SERVICES_ACCT FK
+    bigint V_PREPAYMENT_ACCT FK
+  }
+  ADEMPIERE__C_BP_WITHHOLDING {
+    bigint C_BPARTNER_ID PK,FK
+    bigint C_WITHHOLDING_ID PK,FK
+  }
+  ADEMPIERE__C_CALENDAR {
+    bigint C_CALENDAR_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__C_CAMPAIGN {
+    bigint C_CAMPAIGN_ID PK
+    bigint C_CHANNEL_ID FK
+  }
+  ADEMPIERE__C_CAMPAIGN_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint C_CAMPAIGN_ID PK,FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_CASH {
+    bigint C_CASH_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_CASHBOOK_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+  }
+  ADEMPIERE__C_CASHBOOK {
+    bigint C_CASHBOOK_ID PK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_CASHBOOK_ACCT {
+    bigint C_CASHBOOK_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint CB_ASSET_ACCT FK
+    bigint CB_CASHTRANSFER_ACCT FK
+    bigint CB_DIFFERENCES_ACCT FK
+    bigint CB_EXPENSE_ACCT FK
+    bigint CB_RECEIPT_ACCT FK
+  }
+  ADEMPIERE__C_CASHLINE {
+    bigint C_CASHLINE_ID PK
+    bigint C_CASH_ID FK
+    bigint C_BANKACCOUNT_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_PAYMENT_ID FK
+  }
+  ADEMPIERE__C_CASHPLAN {
+    bigint AD_ORGTRX_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_CASHPLAN_ID PK
+    bigint C_PROJECT_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+  }
+  ADEMPIERE__C_CASHPLANLINE {
+    bigint AD_ORGTRX_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_CASHPLAN_ID FK
+    bigint C_CASHPLANLINE_ID PK
+    bigint C_CHARGE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+  }
+  ADEMPIERE__C_CHANNEL {
+    bigint C_CHANNEL_ID PK
+    bigint AD_PRINTCOLOR_ID FK
+  }
+  ADEMPIERE__C_CHARGE {
+    bigint C_CHARGE_ID PK
+    bigint C_TAXCATEGORY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_CHARGETYPE_ID FK
+  }
+  ADEMPIERE__C_CHARGETYPE {
+    bigint C_CHARGETYPE_ID PK
+  }
+  ADEMPIERE__C_CHARGETYPE_DOCTYPE {
+    bigint C_CHARGETYPE_ID PK,FK
+    bigint C_DOCTYPE_ID PK,FK
+  }
+  ADEMPIERE__C_CHARGE_ACCT {
+    bigint C_CHARGE_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint CH_EXPENSE_ACCT FK
+    bigint CH_REVENUE_ACCT FK
+  }
+  ADEMPIERE__C_CHARGE_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint C_CHARGE_ID PK,FK
+  }
+  ADEMPIERE__C_CITY {
+    bigint C_CITY_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_COUNTRY_ID FK
+    bigint C_REGION_ID FK
+  }
+  ADEMPIERE__C_COMMISSION {
+    bigint C_COMMISSION_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_CHARGE_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__C_COMMISSIONAMT {
+    bigint C_COMMISSIONAMT_ID PK
+    bigint C_COMMISSIONRUN_ID FK
+    bigint C_COMMISSIONLINE_ID FK
+  }
+  ADEMPIERE__C_COMMISSIONDETAIL {
+    bigint C_COMMISSIONDETAIL_ID PK
+    bigint C_COMMISSIONAMT_ID FK
+    bigint C_ORDERLINE_ID FK
+    bigint C_INVOICELINE_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_COMMISSIONLINE {
+    bigint C_COMMISSIONLINE_ID PK
+    bigint C_COMMISSION_ID FK
+    bigint ORG_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_BP_GROUP_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_SALESREGION_ID FK
+  }
+  ADEMPIERE__C_COMMISSIONRUN {
+    bigint C_COMMISSIONRUN_ID PK
+    bigint C_COMMISSION_ID FK
+    bigint C_INVOICE_ID FK
+  }
+  ADEMPIERE__C_CONTACTACTIVITY {
+    bigint C_CONTACTACTIVITY_ID PK
+    bigint SALESREP_ID FK
+    bigint AD_USER_ID FK
+    bigint C_OPPORTUNITY_ID FK
+  }
+  ADEMPIERE__C_CONVERSIONTYPE {
+    bigint C_CONVERSIONTYPE_ID PK
+  }
+  ADEMPIERE__C_COUNTRY {
+    bigint C_COUNTRY_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    varchar AD_LANGUAGE FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_COUNTRYGROUP {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_COUNTRYGROUP_ID PK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_COUNTRYGROUPCOUNTRY {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_COUNTRYGROUPCOUNTRY_ID PK
+    bigint C_COUNTRYGROUP_ID FK
+    bigint C_COUNTRY_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_COUNTRYGROUP_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint C_COUNTRYGROUP_ID PK,FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_COUNTRY_TRL {
+    bigint C_COUNTRY_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__C_CURRENCY {
+    bigint C_CURRENCY_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__C_CURRENCY_ACCT {
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint C_CURRENCY_ID PK,FK
+    bigint UNREALIZEDGAIN_ACCT FK
+    bigint UNREALIZEDLOSS_ACCT FK
+    bigint REALIZEDGAIN_ACCT FK
+    bigint REALIZEDLOSS_ACCT FK
+  }
+  ADEMPIERE__C_CURRENCY_TRL {
+    bigint C_CURRENCY_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__C_CYCLE {
+    bigint C_CYCLE_ID PK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_CYCLEPHASE {
+    bigint C_CYCLESTEP_ID PK,FK
+    bigint C_PHASE_ID PK,FK
+  }
+  ADEMPIERE__C_CYCLESTEP {
+    bigint C_CYCLESTEP_ID PK
+    bigint C_CYCLE_ID FK
+  }
+  ADEMPIERE__C_DEPOSITBATCH {
+    bigint C_BANKACCOUNT_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_DEPOSITBATCH_ID PK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_DEPOSITBATCHLINE {
+    bigint C_PAYMENT_ID FK
+    bigint C_DEPOSITBATCH_ID FK
+    bigint C_DEPOSITBATCHLINE_ID PK
+  }
+  ADEMPIERE__C_DOCBASEGROUP {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_DOCBASEGROUP_ID PK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_DOCBASEGROUPLINE {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_DOCBASEGROUPLINE_ID PK
+    bigint C_DOCBASEGROUP_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_DOCTYPE {
+    bigint C_DOCTYPE_ID PK
+    bigint C_DOCTYPEPROFORMA_ID FK
+    bigint C_DOCTYPESHIPMENT_ID FK
+    bigint C_DOCTYPEINVOICE_ID FK
+    bigint DOCNOSEQUENCE_ID FK
+    bigint GL_CATEGORY_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+    bigint C_DOCTYPEDIFFERENCE_ID FK
+    bigint DEFINITESEQUENCE_ID FK
+  }
+  ADEMPIERE__C_DOCTYPECOUNTER {
+    bigint C_DOCTYPECOUNTER_ID PK
+    bigint C_DOCTYPE_ID FK
+    bigint COUNTER_C_DOCTYPE_ID FK
+  }
+  ADEMPIERE__C_DOCTYPE_TRL {
+    bigint C_DOCTYPE_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__C_DUNNING {
+    bigint C_DUNNING_ID PK
+  }
+  ADEMPIERE__C_DUNNINGLEVEL {
+    bigint C_DUNNINGLEVEL_ID PK
+    bigint C_DUNNING_ID FK
+    bigint DUNNING_PRINTFORMAT_ID FK
+    bigint C_PAYMENTTERM_ID FK
+  }
+  ADEMPIERE__C_DUNNINGLEVEL_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint C_DUNNINGLEVEL_ID PK,FK
+  }
+  ADEMPIERE__C_DUNNINGRUN {
+    bigint C_DUNNINGRUN_ID PK
+    bigint C_DUNNINGLEVEL_ID FK
+    bigint C_DUNNING_ID FK
+  }
+  ADEMPIERE__C_DUNNINGRUNENTRY {
+    bigint C_DUNNINGRUNENTRY_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint AD_USER_ID FK
+    bigint C_DUNNINGRUN_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint SALESREP_ID FK
+    bigint C_DUNNINGLEVEL_ID FK
+  }
+  ADEMPIERE__C_DUNNINGRUNLINE {
+    bigint C_DUNNINGRUNLINE_ID PK
+    bigint C_DUNNINGRUNENTRY_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint C_INVOICEPAYSCHEDULE_ID FK
+  }
+  ADEMPIERE__C_ELEMENT {
+    bigint C_ELEMENT_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_TREE_ID FK
+  }
+  ADEMPIERE__C_ELEMENTVALUE {
+    bigint C_ELEMENTVALUE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_ELEMENT_ID FK
+    bigint C_BANKACCOUNT_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_ELEMENTVALUE_TRL {
+    bigint C_ELEMENTVALUE_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__C_GREETING {
+    bigint C_GREETING_ID PK
+  }
+  ADEMPIERE__C_GREETING_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint C_GREETING_ID PK,FK
+  }
+  ADEMPIERE__C_INTERORG_ACCT {
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint AD_ORG_ID PK,FK
+    bigint AD_ORGTO_ID PK,FK
+    bigint INTERCOMPANYDUETO_ACCT FK
+    bigint INTERCOMPANYDUEFROM_ACCT FK
+  }
+  ADEMPIERE__C_INVOICE {
+    bigint C_INVOICE_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_DOCTYPETARGET_ID FK
+    bigint C_ORDER_ID FK
+    bigint SALESREP_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_PAYMENTTERM_ID FK
+    bigint C_CHARGE_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint C_CASHLINE_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+    bigint REF_INVOICE_ID FK
+    bigint M_RMA_ID FK
+    bigint C_DUNNINGLEVEL_ID FK
+    bigint REVERSAL_ID FK
+    bigint C_CASHPLANLINE_ID FK
+    bigint RELATEDINVOICE_ID FK
+  }
+  ADEMPIERE__C_INVOICEBATCH {
+    bigint C_INVOICEBATCH_ID PK
+    bigint SALESREP_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+  }
+  ADEMPIERE__C_INVOICEBATCHLINE {
+    bigint C_INVOICEBATCHLINE_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_INVOICEBATCH_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint AD_USER_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_TAX_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_INVOICELINE_ID FK
+  }
+  ADEMPIERE__C_INVOICELINE {
+    bigint C_INVOICELINE_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_ORDERLINE_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_UOM_ID FK
+    bigint C_TAX_ID FK
+    bigint S_RESOURCEASSIGNMENT_ID FK
+    bigint A_ASSET_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint REF_INVOICELINE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint M_RMALINE_ID FK
+    bigint A_ASSET_GROUP_ID FK
+    bigint C_1099BOX_ID FK
+  }
+  ADEMPIERE__C_INVOICEPAYSCHEDULE {
+    bigint C_INVOICEPAYSCHEDULE_ID PK
+    bigint C_INVOICE_ID FK
+    bigint C_PAYSCHEDULE_ID FK
+  }
+  ADEMPIERE__C_INVOICESCHEDULE {
+    bigint C_INVOICESCHEDULE_ID PK
+  }
+  ADEMPIERE__C_INVOICETAX {
+    bigint C_TAX_ID PK,FK
+    bigint C_INVOICE_ID PK,FK
+    bigint C_TAXPROVIDER_ID FK
+  }
+  ADEMPIERE__C_JOB {
+    bigint C_JOB_ID PK
+    bigint C_JOBCATEGORY_ID FK
+  }
+  ADEMPIERE__C_JOBASSIGNMENT {
+    bigint C_JOBASSIGNMENT_ID PK
+    bigint AD_USER_ID FK
+    bigint C_JOB_ID FK
+  }
+  ADEMPIERE__C_JOBCATEGORY {
+    bigint C_JOBCATEGORY_ID PK
+  }
+  ADEMPIERE__C_JOBREMUNERATION {
+    bigint C_JOBREMUNERATION_ID PK
+    bigint C_JOB_ID FK
+    bigint C_REMUNERATION_ID FK
+  }
+  ADEMPIERE__C_LANDEDCOST {
+    bigint C_LANDEDCOST_ID PK
+    bigint C_INVOICELINE_ID FK
+    bigint M_COSTELEMENT_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint M_INOUT_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__C_LANDEDCOSTALLOCATION {
+    bigint C_LANDEDCOSTALLOCATION_ID PK
+    bigint C_INVOICELINE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_COSTELEMENT_ID FK
+    bigint M_INOUTLINE_ID FK
+  }
+  ADEMPIERE__C_LOCATION {
+    bigint C_LOCATION_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_COUNTRY_ID FK
+    bigint C_REGION_ID FK
+    bigint C_CITY_ID FK
+    bigint C_ADDRESSVALIDATION_ID FK
+  }
+  ADEMPIERE__C_NONBUSINESSDAY {
+    bigint C_NONBUSINESSDAY_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_CALENDAR_ID FK
+    bigint C_COUNTRY_ID FK
+  }
+  ADEMPIERE__C_ONLINETRXHISTORY {
+    bigint AD_TABLE_ID FK
+    bigint C_ONLINETRXHISTORY_ID PK
+  }
+  ADEMPIERE__C_OPPORTUNITY {
+    bigint C_OPPORTUNITY_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint AD_USER_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint SALESREP_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_SALESSTAGE_ID FK
+    bigint C_ORDER_ID FK
+  }
+  ADEMPIERE__C_ORDER {
+    bigint C_ORDER_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_DOCTYPETARGET_ID FK
+    bigint SALESREP_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_PAYMENTTERM_ID FK
+    bigint M_SHIPPER_ID FK
+    bigint C_CHARGE_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint C_CASHLINE_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+    bigint BILL_BPARTNER_ID FK
+    bigint BILL_LOCATION_ID FK
+    bigint BILL_USER_ID FK
+    bigint PAY_BPARTNER_ID FK
+    bigint PAY_LOCATION_ID FK
+    bigint REF_ORDER_ID FK
+    bigint C_POS_ID FK
+    bigint LINK_ORDER_ID FK
+    bigint M_FREIGHTCATEGORY_ID FK
+    bigint DROPSHIP_BPARTNER_ID FK
+    bigint DROPSHIP_LOCATION_ID FK
+    bigint DROPSHIP_USER_ID FK
+    bigint C_ORDERSOURCE_ID FK
+    bigint C_CASHPLANLINE_ID FK
+    bigint C_OPPORTUNITY_ID FK
+    bigint QUOTATIONORDER_ID FK
+  }
+  ADEMPIERE__C_ORDERLANDEDCOST {
+    bigint C_ORDERLANDEDCOST_ID PK
+    bigint M_COSTELEMENT_ID FK
+    bigint C_ORDER_ID FK
+  }
+  ADEMPIERE__C_ORDERLANDEDCOSTALLOCATION {
+    bigint C_ORDERLANDEDCOSTALLOCATION_ID PK
+    bigint C_ORDERLANDEDCOST_ID FK
+    bigint C_ORDERLINE_ID FK
+  }
+  ADEMPIERE__C_ORDERLINE {
+    bigint C_ORDERLINE_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint C_UOM_ID FK
+    bigint M_SHIPPER_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_TAX_ID FK
+    bigint S_RESOURCEASSIGNMENT_ID FK
+    bigint REF_ORDERLINE_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint LINK_ORDERLINE_ID FK
+    bigint PP_COST_COLLECTOR_ID FK
+    bigint M_PROMOTION_ID FK
+  }
+  ADEMPIERE__C_ORDERPAYSCHEDULE {
+    bigint C_ORDER_ID FK
+    bigint C_ORDERPAYSCHEDULE_ID PK
+    bigint C_PAYSCHEDULE_ID FK
+  }
+  ADEMPIERE__C_ORDERSOURCE {
+    bigint C_ORDERSOURCE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_ORDERTAX {
+    bigint C_ORDER_ID PK,FK
+    bigint C_TAX_ID PK,FK
+    bigint C_TAXPROVIDER_ID FK
+  }
+  ADEMPIERE__C_ORGASSIGNMENT {
+    bigint C_ORGASSIGNMENT_ID PK
+    bigint AD_ORG_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__C_PAYMENT {
+    bigint C_PAYMENT_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_BANKACCOUNT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_BP_BANKACCOUNT_ID FK
+    bigint C_PAYMENTBATCH_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CHARGE_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+    bigint C_ORDER_ID FK
+    bigint REF_PAYMENT_ID FK
+    bigint REVERSAL_ID FK
+    bigint C_CASHBOOK_ID FK
+    bigint C_POSTENDERTYPE_ID FK
+    bigint C_PAYMENTPROCESSOR_ID FK
+    bigint C_DEPOSITBATCH_ID FK
+    bigint C_BANKTRANSFER_ID FK
+  }
+  ADEMPIERE__C_PAYMENTALLOCATE {
+    bigint C_PAYMENTALLOCATE_ID PK
+    bigint C_PAYMENT_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_ALLOCATIONLINE_ID FK
+  }
+  ADEMPIERE__C_PAYMENTBATCH {
+    bigint C_PAYMENTBATCH_ID PK
+    bigint C_PAYMENTPROCESSOR_ID FK
+  }
+  ADEMPIERE__C_PAYMENTPROCESSOR {
+    bigint C_PAYMENTPROCESSOR_ID PK
+    bigint C_BANKACCOUNT_ID FK
+    bigint AD_SEQUENCE_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_PAYMENTTERM {
+    bigint C_PAYMENTTERM_ID PK
+  }
+  ADEMPIERE__C_PAYMENTTERM_TRL {
+    bigint C_PAYMENTTERM_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__C_PAYMENTTRANSACTION {
+    bigint AD_ORGTRX_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_BANKACCOUNT_ID FK
+    bigint C_BP_BANKACCOUNT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_CASHBOOK_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint C_PAYMENTBATCH_ID FK
+    bigint C_PAYMENTPROCESSOR_ID FK
+    bigint C_PAYMENTTRANSACTION_ID PK
+    bigint C_POSTENDERTYPE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint REF_PAYMENTTRANSACTION_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+  }
+  ADEMPIERE__C_PAYSCHEDULE {
+    bigint C_PAYSCHEDULE_ID PK
+    bigint C_PAYMENTTERM_ID FK
+  }
+  ADEMPIERE__C_PAYSELECTION {
+    bigint C_PAYSELECTION_ID PK
+    bigint C_BANKACCOUNT_ID FK
+  }
+  ADEMPIERE__C_PAYSELECTIONCHECK {
+    bigint C_PAYSELECTIONCHECK_ID PK
+    bigint C_PAYSELECTION_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint C_BP_BANKACCOUNT_ID FK
+  }
+  ADEMPIERE__C_PAYSELECTIONLINE {
+    bigint C_PAYSELECTIONLINE_ID PK
+    bigint C_PAYSELECTION_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_PAYSELECTIONCHECK_ID FK
+  }
+  ADEMPIERE__C_PERIOD {
+    bigint C_PERIOD_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_YEAR_ID FK
+  }
+  ADEMPIERE__C_PERIODCONTROL {
+    bigint C_PERIODCONTROL_ID PK
+    bigint C_PERIOD_ID FK
+  }
+  ADEMPIERE__C_PHASE {
+    bigint C_PROJECTTYPE_ID FK
+    bigint C_PHASE_ID PK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__C_POS {
+    bigint C_POS_ID PK
+    bigint SALESREP_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint C_CASHBOOK_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint C_POSKEYLAYOUT_ID FK
+    bigint C_BPARTNERCASHTRX_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_BANKACCOUNT_ID FK
+    bigint OSK_KEYLAYOUT_ID FK
+    bigint OSNP_KEYLAYOUT_ID FK
+  }
+  ADEMPIERE__C_POSKEY {
+    bigint C_POSKEY_ID PK
+    bigint C_POSKEYLAYOUT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint AD_PRINTCOLOR_ID FK
+    bigint SUBKEYLAYOUT_ID FK
+    bigint AD_IMAGE_ID FK
+    bigint AD_PRINTFONT_ID FK
+  }
+  ADEMPIERE__C_POSKEYLAYOUT {
+    bigint C_POSKEYLAYOUT_ID PK
+    bigint AD_PRINTCOLOR_ID FK
+    bigint AD_PRINTFONT_ID FK
+  }
+  ADEMPIERE__C_POSPAYMENT {
+    bigint C_ORDER_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint C_POSPAYMENT_ID PK
+    bigint C_POSTENDERTYPE_ID FK
+  }
+  ADEMPIERE__C_POSTENDERTYPE {
+    bigint C_POSTENDERTYPE_ID PK
+  }
+  ADEMPIERE__C_PROJECT {
+    bigint C_PROJECT_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_USER_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_PAYMENTTERM_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint M_PRICELIST_VERSION_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint SALESREP_ID FK
+    bigint C_PROJECTTYPE_ID FK
+    bigint C_PHASE_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint C_BPARTNERSR_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_ACTIVITY_ID FK
+  }
+  ADEMPIERE__C_PROJECTISSUE {
+    bigint C_PROJECTISSUE_ID PK
+    bigint C_PROJECT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint S_TIMEEXPENSELINE_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint REVERSAL_ID FK
+  }
+  ADEMPIERE__C_PROJECTISSUEMA {
+    bigint C_PROJECTISSUE_ID PK,FK
+    bigint M_ATTRIBUTESETINSTANCE_ID PK,FK
+  }
+  ADEMPIERE__C_PROJECTLINE {
+    bigint C_PROJECTLINE_ID PK
+    bigint C_PROJECT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint C_PROJECTISSUE_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_ORDERPO_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+    bigint M_PRODUCTION_ID FK
+  }
+  ADEMPIERE__C_PROJECTPHASE {
+    bigint C_PROJECT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_PHASE_ID FK
+    bigint C_PROJECTPHASE_ID PK
+  }
+  ADEMPIERE__C_PROJECTTASK {
+    bigint C_PROJECTTASK_ID PK
+    bigint C_TASK_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_PROJECTPHASE_ID FK
+  }
+  ADEMPIERE__C_PROJECTTYPE {
+    bigint C_PROJECTTYPE_ID PK
+  }
+  ADEMPIERE__C_PROJECT_ACCT {
+    bigint C_PROJECT_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint PJ_ASSET_ACCT FK
+    bigint PJ_WIP_ACCT FK
+  }
+  ADEMPIERE__C_RECURRING {
+    bigint C_RECURRING_ID PK
+    bigint C_ORDER_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint C_PROJECT_ID FK
+    bigint GL_JOURNALBATCH_ID FK
+    bigint C_RECURRINGGROUP_ID FK
+  }
+  ADEMPIERE__C_RECURRINGGROUP {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint C_RECURRINGGROUP_ID PK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_RECURRING_RUN {
+    bigint C_RECURRING_RUN_ID PK
+    bigint C_PAYMENT_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint GL_JOURNALBATCH_ID FK
+    bigint C_RECURRING_ID FK
+  }
+  ADEMPIERE__C_REGION {
+    bigint C_REGION_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_COUNTRY_ID FK
+  }
+  ADEMPIERE__C_REGION_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint C_REGION_ID PK,FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_REMUNERATION {
+    bigint C_REMUNERATION_ID PK
+  }
+  ADEMPIERE__C_REVENUERECOGNITION {
+    bigint C_REVENUERECOGNITION_ID PK
+  }
+  ADEMPIERE__C_REVENUERECOGNITION_PLAN {
+    bigint C_REVENUERECOGNITION_PLAN_ID PK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint C_REVENUERECOGNITION_ID FK
+    bigint C_INVOICELINE_ID FK
+    bigint UNEARNEDREVENUE_ACCT FK
+    bigint P_REVENUE_ACCT FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_REVENUERECOGNITION_RUN {
+    bigint C_REVENUERECOGNITION_RUN_ID PK
+    bigint C_REVENUERECOGNITION_PLAN_ID FK
+    bigint GL_JOURNAL_ID FK
+    bigint C_REVENUERECOG_SERVICE_ID FK
+  }
+  ADEMPIERE__C_REVENUERECOG_SERVICE {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint C_REVENUERECOGNITION_ID FK
+    bigint C_REVENUERECOG_SERVICE_ID PK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_RFQ {
+    bigint C_RFQ_ID PK
+    bigint C_RFQ_TOPIC_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint AD_USER_ID FK
+    bigint SALESREP_ID FK
+    bigint C_ORDER_ID FK
+  }
+  ADEMPIERE__C_RFQLINE {
+    bigint C_RFQLINE_ID PK
+    bigint C_RFQ_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+  }
+  ADEMPIERE__C_RFQLINEQTY {
+    bigint C_RFQLINEQTY_ID PK
+    bigint C_RFQLINE_ID FK
+    bigint C_UOM_ID FK
+  }
+  ADEMPIERE__C_RFQRESPONSE {
+    bigint C_RFQRESPONSE_ID PK
+    bigint C_RFQ_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint AD_USER_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_ORDER_ID FK
+  }
+  ADEMPIERE__C_RFQRESPONSELINE {
+    bigint C_RFQRESPONSELINE_ID PK
+    bigint C_RFQLINE_ID FK
+    bigint C_RFQRESPONSE_ID FK
+  }
+  ADEMPIERE__C_RFQRESPONSELINEQTY {
+    bigint C_RFQRESPONSELINEQTY_ID PK
+    bigint C_RFQRESPONSELINE_ID FK
+    bigint C_RFQLINEQTY_ID FK
+  }
+  ADEMPIERE__C_RFQ_TOPIC {
+    bigint C_RFQ_TOPIC_ID PK
+    bigint AD_PRINTFORMAT_ID FK
+  }
+  ADEMPIERE__C_RFQ_TOPICSUBSCRIBER {
+    bigint C_RFQ_TOPICSUBSCRIBER_ID PK
+    bigint C_RFQ_TOPIC_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__C_RFQ_TOPICSUBSCRIBERONLY {
+    bigint C_RFQ_TOPICSUBSCRIBERONLY_ID PK
+    bigint C_RFQ_TOPICSUBSCRIBER_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+  }
+  ADEMPIERE__C_SALESREGION {
+    bigint C_SALESREGION_ID PK
+    bigint SALESREP_ID FK
+  }
+  ADEMPIERE__C_SALESREGION_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint C_SALESREGION_ID PK,FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_SALESSTAGE {
+    bigint C_SALESSTAGE_ID PK
+  }
+  ADEMPIERE__C_SALESSTAGE_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint C_SALESSTAGE_ID PK,FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_SERVICELEVEL {
+    bigint C_SERVICELEVEL_ID PK
+    bigint M_PRODUCT_ID FK
+    bigint C_REVENUERECOGNITION_PLAN_ID FK
+  }
+  ADEMPIERE__C_SERVICELEVELLINE {
+    bigint C_SERVICELEVELLINE_ID PK
+    bigint C_SERVICELEVEL_ID FK
+  }
+  ADEMPIERE__C_SUBACCT {
+    bigint C_SUBACCT_ID PK
+    bigint C_ELEMENTVALUE_ID FK
+  }
+  ADEMPIERE__C_SUBSCRIPTION {
+    bigint C_SUBSCRIPTION_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_SUBSCRIPTIONTYPE_ID FK
+  }
+  ADEMPIERE__C_SUBSCRIPTIONTYPE {
+    bigint C_SUBSCRIPTIONTYPE_ID PK
+  }
+  ADEMPIERE__C_SUBSCRIPTION_DELIVERY {
+    bigint C_SUBSCRIPTION_DELIVERY_ID PK
+    bigint C_SUBSCRIPTION_ID FK
+  }
+  ADEMPIERE__C_TASK {
+    bigint C_TASK_ID PK
+    bigint C_PHASE_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__C_TAX {
+    bigint C_TAX_ID PK
+    bigint PARENT_TAX_ID FK
+    bigint C_COUNTRY_ID FK
+    bigint C_REGION_ID FK
+    bigint TO_COUNTRY_ID FK
+    bigint TO_REGION_ID FK
+    bigint C_TAXCATEGORY_ID FK
+    bigint AD_RULE_ID FK
+    bigint C_TAXPROVIDER_ID FK
+    bigint C_COUNTRYGROUPFROM_ID FK
+    bigint C_COUNTRYGROUPTO_ID FK
+  }
+  ADEMPIERE__C_TAXBASE {
+    bigint C_TAXBASE_ID PK
+  }
+  ADEMPIERE__C_TAXCATEGORY {
+    bigint C_TAXCATEGORY_ID PK
+  }
+  ADEMPIERE__C_TAXCATEGORY_TRL {
+    bigint C_TAXCATEGORY_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__C_TAXDECLARATION {
+    bigint C_TAXDECLARATION_ID PK
+  }
+  ADEMPIERE__C_TAXDECLARATIONACCT {
+    bigint C_TAXDECLARATIONACCT_ID PK
+    bigint C_TAXDECLARATION_ID FK
+    bigint FACT_ACCT_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE__C_TAXDECLARATIONLINE {
+    bigint C_TAXDECLARATIONLINE_ID PK
+    bigint C_TAXDECLARATION_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_TAX_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_INVOICELINE_ID FK
+    bigint C_ALLOCATIONLINE_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__C_TAXDEFINITION {
+    bigint C_BP_GROUP_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_TAXBASE_ID FK
+    bigint C_TAXCATEGORY_ID FK
+    bigint C_TAXDEFINITION_ID PK
+    bigint C_TAXGROUP_ID FK
+    bigint C_TAXTYPE_ID FK
+    bigint C_TAX_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint AD_ORGTYPE_ID FK
+  }
+  ADEMPIERE__C_TAXGROUP {
+    bigint C_TAXGROUP_ID PK
+  }
+  ADEMPIERE__C_TAXPOSTAL {
+    bigint C_TAXPOSTAL_ID PK
+    bigint C_TAX_ID FK
+  }
+  ADEMPIERE__C_TAXPROVIDER {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_TAXPROVIDER_ID PK
+    bigint C_TAXPROVIDERCFG_ID FK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_TAXPROVIDERCFG {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_TAXPROVIDERCFG_ID PK
+    bigint CREATEDBY FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__C_TAXTYPE {
+    bigint C_TAXTYPE_ID PK
+  }
+  ADEMPIERE__C_TAX_ACCT {
+    bigint C_TAX_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint T_DUE_ACCT FK
+    bigint T_LIABILITY_ACCT FK
+    bigint T_CREDIT_ACCT FK
+    bigint T_RECEIVABLES_ACCT FK
+    bigint T_EXPENSE_ACCT FK
+  }
+  ADEMPIERE__C_TAX_TRL {
+    bigint C_TAX_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__C_UOM {
+    bigint C_UOM_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__C_UOM_CONVERSION {
+    bigint C_UOM_CONVERSION_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_UOM_ID FK
+    bigint C_UOM_TO_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__C_UOM_TRL {
+    bigint C_UOM_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__C_USERREMUNERATION {
+    bigint C_USERREMUNERATION_ID PK
+    bigint AD_USER_ID FK
+    bigint C_REMUNERATION_ID FK
+  }
+  ADEMPIERE__C_VALIDCOMBINATION {
+    bigint C_VALIDCOMBINATION_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint ACCOUNT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_LOCFROM_ID FK
+    bigint C_LOCTO_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint C_SUBACCT_ID FK
+  }
+  ADEMPIERE__C_WITHHOLDING {
+    bigint C_WITHHOLDING_ID PK
+    bigint C_PAYMENTTERM_ID FK
+    bigint BENEFICIARY FK
+  }
+  ADEMPIERE__C_WITHHOLDING_ACCT {
+    bigint C_WITHHOLDING_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint WITHHOLDING_ACCT FK
+  }
+  ADEMPIERE__C_YEAR {
+    bigint C_YEAR_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_CALENDAR_ID FK
+  }
+  ADEMPIERE__DBREPLICASYNCVERIFIER {
+    key none
+  }
+  ADEMPIERE__DD_NETWORKDISTRIBUTION {
+    bigint DD_NETWORKDISTRIBUTION_ID PK
+    bigint M_CHANGENOTICE_ID FK
+  }
+  ADEMPIERE__DD_NETWORKDISTRIBUTIONLINE {
+    bigint DD_NETWORKDISTRIBUTIONLINE_ID PK
+    bigint M_SHIPPER_ID FK
+    bigint M_WAREHOUSESOURCE_ID FK
+    bigint DD_NETWORKDISTRIBUTION_ID FK
+    bigint M_WAREHOUSE_ID FK
+  }
+  ADEMPIERE__DD_ORDER {
+    bigint AD_ORGTRX_ID FK
+    bigint AD_USER_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_PROJECT_ID FK
+    bigint DD_ORDER_ID PK
+    bigint M_SHIPPER_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint REF_ORDER_ID FK
+    bigint SALESREP_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+  }
+  ADEMPIERE__DD_ORDERLINE {
+    bigint M_PRODUCT_ID FK
+    bigint DD_ORDER_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_UOM_ID FK
+    bigint DD_ORDERLINE_ID PK
+    bigint M_ATTRIBUTESETINSTANCETO_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_LOCATORTO_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint M_SHIPPER_ID FK
+  }
+  ADEMPIERE__EXP_FORMAT {
+    bigint EXP_FORMAT_ID PK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__EXP_FORMATLINE {
+    bigint EXP_FORMATLINE_ID PK
+    bigint EXP_FORMAT_ID FK
+    bigint AD_COLUMN_ID FK
+    bigint EXP_EMBEDDEDFORMAT_ID FK
+  }
+  ADEMPIERE__EXP_PROCESSOR {
+    bigint EXP_PROCESSOR_ID PK
+    bigint EXP_PROCESSOR_TYPE_ID FK
+  }
+  ADEMPIERE__EXP_PROCESSORPARAMETER {
+    bigint EXP_PROCESSORPARAMETER_ID PK
+    bigint EXP_PROCESSOR_ID FK
+  }
+  ADEMPIERE__EXP_PROCESSOR_TYPE {
+    bigint EXP_PROCESSOR_TYPE_ID PK
+  }
+  ADEMPIERE__FACT_ACCT {
+    bigint FACT_ACCT_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint ACCOUNT_ID FK
+    bigint C_PERIOD_ID FK
+    bigint AD_TABLE_ID FK
+    bigint GL_CATEGORY_ID FK
+    bigint GL_BUDGET_ID FK
+    bigint C_TAX_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_UOM_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_LOCFROM_ID FK
+    bigint C_LOCTO_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint A_ASSET_ID FK
+    bigint C_SUBACCT_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+  }
+  ADEMPIERE__FACT_ACCT_SUMMARY {
+    bigint AD_ORGTRX_ID FK
+    bigint ACCOUNT_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_LOCFROM_ID FK
+    bigint C_LOCTO_ID FK
+    bigint C_PERIOD_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint C_SUBACCT_ID FK
+    bigint GL_BUDGET_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint PA_REPORTCUBE_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+  }
+  ADEMPIERE__FACT_RECONCILIATION {
+    bigint FACT_ACCT_ID FK
+    bigint FACT_RECONCILIATION_ID PK
+  }
+  ADEMPIERE__GL_BUDGET {
+    bigint GL_BUDGET_ID PK
+  }
+  ADEMPIERE__GL_BUDGETCONTROL {
+    bigint GL_BUDGETCONTROL_ID PK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint GL_BUDGET_ID FK
+  }
+  ADEMPIERE__GL_CATEGORY {
+    bigint GL_CATEGORY_ID PK
+  }
+  ADEMPIERE__GL_CATEGORY_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint GL_CATEGORY_ID PK,FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__GL_DISTRIBUTION {
+    bigint GL_DISTRIBUTION_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint ORG_ID FK
+    bigint ACCOUNT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_LOCTO_ID FK
+    bigint C_LOCFROM_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+  }
+  ADEMPIERE__GL_DISTRIBUTIONLINE {
+    bigint GL_DISTRIBUTIONLINE_ID PK
+    bigint AD_ORG_ID FK
+    bigint GL_DISTRIBUTION_ID FK
+    bigint ORG_ID FK
+    bigint ACCOUNT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_LOCTO_ID FK
+    bigint C_LOCFROM_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+  }
+  ADEMPIERE__GL_FUND {
+    bigint GL_FUND_ID PK
+    bigint C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE__GL_FUNDRESTRICTION {
+    bigint GL_FUNDRESTRICTION_ID PK
+    bigint GL_FUND_ID FK
+    bigint C_ELEMENTVALUE_ID FK
+  }
+  ADEMPIERE__GL_JOURNAL {
+    bigint GL_JOURNAL_ID PK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint GL_BUDGET_ID FK
+    bigint GL_CATEGORY_ID FK
+    bigint C_PERIOD_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint GL_JOURNALBATCH_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+    bigint REVERSAL_ID FK
+  }
+  ADEMPIERE__GL_JOURNALBATCH {
+    bigint GL_JOURNALBATCH_ID PK
+    bigint GL_CATEGORY_ID FK
+    bigint C_PERIOD_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint REVERSAL_ID FK
+  }
+  ADEMPIERE__GL_JOURNALGENERATOR {
+    bigint GL_JOURNALGENERATOR_ID PK
+    bigint C_ELEMENTVALUEADJUSTDR_ID FK
+    bigint C_ELEMENTVALUEADJUSTCR_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint GL_CATEGORY_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE__GL_JOURNALGENERATORLINE {
+    bigint GL_JOURNALGENERATORLINE_ID PK
+    bigint GL_JOURNALGENERATOR_ID FK
+    bigint C_ELEMENTVALUEDR_ID FK
+    bigint C_ELEMENTVALUECR_ID FK
+    bigint C_BPARTNER_ID FK
+  }
+  ADEMPIERE__GL_JOURNALGENERATORSOURCE {
+    bigint GL_JOURNALGENERATORSOURCE_ID PK
+    bigint GL_JOURNALGENERATORLINE_ID FK
+    bigint C_ELEMENTVALUE_ID FK
+    bigint GL_CATEGORY_ID FK
+  }
+  ADEMPIERE__GL_JOURNALLINE {
+    bigint GL_JOURNALLINE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint GL_JOURNAL_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_UOM_ID FK
+    bigint C_VALIDCOMBINATION_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+    bigint A_ASSET_GROUP_ID FK
+    bigint A_ASSET_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint ACCOUNT_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_LOCFROM_ID FK
+    bigint C_LOCTO_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint C_SUBACCT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint ALIAS_VALIDCOMBINATION_ID FK
+  }
+  ADEMPIERE__HR_ATTRIBUTE {
+    bigint AD_RULE_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint HR_ATTRIBUTE_ACCT FK
+    bigint HR_ATTRIBUTE_ID PK
+    bigint HR_CONCEPT_ID FK
+    bigint HR_DEPARTMENT_ID FK
+    bigint HR_EMPLOYEE_ID FK
+    bigint HR_JOB_ID FK
+    bigint HR_PAYROLL_ID FK
+  }
+  ADEMPIERE__HR_CONCEPT {
+    bigint HR_CONCEPT_CATEGORY_ID FK
+    bigint HR_CONCEPT_ID PK
+    bigint HR_DEPARTMENT_ID FK
+    bigint HR_JOB_ID FK
+    bigint HR_PAYROLL_ID FK
+    bigint AD_REFERENCE_ID FK
+  }
+  ADEMPIERE__HR_CONCEPT_ACCT {
+    bigint C_BP_GROUP_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint HR_CONCEPT_ACCT_ID PK
+    bigint HR_CONCEPT_ID FK
+    bigint HR_REVENUE_ACCT FK
+    bigint HR_EXPENSE_ACCT FK
+    bigint C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE__HR_CONCEPT_CATEGORY {
+    bigint HR_CONCEPT_ACCT FK
+    bigint HR_CONCEPT_CATEGORY_ID PK
+  }
+  ADEMPIERE__HR_CONTRACT {
+    bigint C_BPARTNER_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_PROJECT_ID FK
+    bigint HR_CONTRACT_ID PK
+  }
+  ADEMPIERE__HR_DEPARTMENT {
+    bigint HR_DEPARTMENT_ID PK
+    bigint C_ACTIVITY_ID FK
+  }
+  ADEMPIERE__HR_EMPLOYEE {
+    bigint C_ACTIVITY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint HR_DEPARTMENT_ID FK
+    bigint HR_EMPLOYEE_ID PK
+    bigint HR_JOB_ID FK
+    bigint HR_PAYROLL_ID FK
+  }
+  ADEMPIERE__HR_JOB {
+    bigint HR_DEPARTMENT_ID FK
+    bigint HR_JOB_ID PK
+    bigint NEXT_JOB_ID FK
+    bigint SUPERVISOR_ID FK
+  }
+  ADEMPIERE__HR_LIST {
+    bigint HR_DEPARTMENT_ID FK
+    bigint HR_EMPLOYEE_ID FK
+    bigint HR_LISTTYPE_ID FK
+    bigint HR_LIST_ID PK
+    bigint HR_PAYROLL_ID FK
+  }
+  ADEMPIERE__HR_LISTLINE {
+    bigint HR_LISTLINE_ID PK
+    bigint HR_LISTVERSION_ID FK
+  }
+  ADEMPIERE__HR_LISTTYPE {
+    bigint HR_LISTTYPE_ID PK
+  }
+  ADEMPIERE__HR_LISTVERSION {
+    bigint HR_LISTBASE_ID FK
+    bigint HR_LISTVERSION_ID PK
+    bigint HR_LIST_ID FK
+  }
+  ADEMPIERE__HR_MOVEMENT {
+    bigint HR_CONCEPT_CATEGORY_ID FK
+    bigint HR_PROCESS_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint HR_CONCEPT_ID FK
+    bigint HR_DEPARTMENT_ID FK
+    bigint HR_JOB_ID FK
+    bigint HR_MOVEMENT_ID PK
+    bigint AD_RULE_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+    bigint C_PROJECT_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint PP_COST_COLLECTOR_ID FK
+    bigint C_BP_GROUP_ID FK
+    bigint C_BP_BANKACCOUNT_ID FK
+  }
+  ADEMPIERE__HR_PAYROLL {
+    bigint AD_PRINTFORMAT_ID FK
+    bigint C_CHARGE_ID FK
+    bigint HR_CONTRACT_ID FK
+    bigint HR_PAYROLL_ID PK
+  }
+  ADEMPIERE__HR_PAYROLLCONCEPT {
+    bigint AD_RULE_ID FK
+    bigint HR_CONCEPT_ID FK
+    bigint HR_PAYROLLCONCEPT_ID PK
+    bigint HR_PAYROLL_ID FK
+  }
+  ADEMPIERE__HR_PERIOD {
+    bigint C_PERIOD_ID FK
+    bigint C_YEAR_ID FK
+    bigint HR_PAYROLL_ID FK
+    bigint HR_PERIOD_ID PK
+    bigint HR_YEAR_ID FK
+  }
+  ADEMPIERE__HR_PROCESS {
+    bigint HR_JOB_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_PAYSELECTION_ID FK
+    bigint HR_PROCESS_ID PK
+    bigint HR_EMPLOYEE_ID FK
+    bigint C_DOCTYPETARGET_ID FK
+    bigint HR_DEPARTMENT_ID FK
+    bigint HR_PAYROLL_ID FK
+    bigint HR_PERIOD_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_CHARGE_ID FK
+    bigint REVERSAL_ID FK
+  }
+  ADEMPIERE__HR_YEAR {
+    bigint C_YEAR_ID FK
+    bigint HR_PAYROLL_ID FK
+    bigint HR_YEAR_ID PK
+  }
+  ADEMPIERE__IMP_PROCESSOR {
+    bigint IMP_PROCESSOR_ID PK
+    bigint IMP_PROCESSOR_TYPE_ID FK
+  }
+  ADEMPIERE__IMP_PROCESSORPARAMETER {
+    bigint IMP_PROCESSORPARAMETER_ID PK
+    bigint IMP_PROCESSOR_ID FK
+  }
+  ADEMPIERE__IMP_PROCESSOR_TYPE {
+    bigint IMP_PROCESSOR_TYPE_ID PK
+  }
+  ADEMPIERE__JAVA_CLASS_MD5_TABLE_e0ebfb63 {
+    key none
+  }
+  ADEMPIERE__K_CATEGORY {
+    bigint K_CATEGORY_ID PK
+  }
+  ADEMPIERE__K_CATEGORYVALUE {
+    bigint K_CATEGORYVALUE_ID PK
+    bigint K_CATEGORY_ID FK
+  }
+  ADEMPIERE__K_COMMENT {
+    bigint K_COMMENT_ID PK
+    bigint K_ENTRY_ID FK
+    bigint AD_SESSION_ID FK
+  }
+  ADEMPIERE__K_ENTRY {
+    bigint K_ENTRY_ID PK
+    bigint K_TOPIC_ID FK
+    bigint K_SOURCE_ID FK
+    bigint AD_SESSION_ID FK
+  }
+  ADEMPIERE__K_ENTRYCATEGORY {
+    bigint K_CATEGORY_ID PK,FK
+    bigint K_ENTRY_ID PK,FK
+    bigint K_CATEGORYVALUE_ID FK
+  }
+  ADEMPIERE__K_ENTRYRELATED {
+    bigint K_ENTRY_ID PK,FK
+    bigint K_ENTRYRELATED_ID PK,FK
+  }
+  ADEMPIERE__K_INDEX {
+    bigint K_INDEX_ID PK
+    bigint AD_TABLE_ID FK
+    bigint CM_WEBPROJECT_ID FK
+    bigint R_REQUESTTYPE_ID FK
+    bigint C_DOCTYPE_ID FK
+  }
+  ADEMPIERE__K_INDEXSTOP {
+    bigint K_INDEXSTOP_ID PK
+    bigint CM_WEBPROJECT_ID FK
+    bigint R_REQUESTTYPE_ID FK
+    bigint C_DOCTYPE_ID FK
+  }
+  ADEMPIERE__K_SOURCE {
+    bigint K_SOURCE_ID PK
+  }
+  ADEMPIERE__K_SYNONYM {
+    bigint K_SYNONYM_ID PK
+    varchar AD_LANGUAGE FK
+  }
+  ADEMPIERE__K_TOPIC {
+    bigint K_TOPIC_ID PK
+    bigint K_TYPE_ID FK
+  }
+  ADEMPIERE__K_TYPE {
+    bigint K_TYPE_ID PK
+  }
+  ADEMPIERE__MFA_METHOD {
+    bigint MFA_METHOD_ID PK
+    bigint R_MAILTEXT_ID FK
+    bigint MFA_ELEMENTPRM_ID FK
+  }
+  ADEMPIERE__MFA_REGISTEREDDEVICE {
+    bigint MFA_REGISTEREDDEVICE_ID PK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__MFA_REGISTRATION {
+    bigint MFA_REGISTRATION_ID PK
+    bigint MFA_METHOD_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__MFA_RULE {
+    bigint MFA_RULE_ID PK
+    bigint MFA_METHOD_ID FK
+  }
+  ADEMPIERE__M_ATTRIBUTE {
+    bigint M_ATTRIBUTE_ID PK
+    bigint M_ATTRIBUTESEARCH_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+    bigint AD_VAL_RULE_ID FK
+  }
+  ADEMPIERE__M_ATTRIBUTEINSTANCE {
+    bigint M_ATTRIBUTESETINSTANCE_ID PK,FK
+    bigint M_ATTRIBUTE_ID PK,FK
+    bigint M_ATTRIBUTEVALUE_ID FK
+  }
+  ADEMPIERE__M_ATTRIBUTEINSTANCELINE {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint M_ATTRIBUTEINSTANCELINE_ID PK
+    varchar M_ATTRIBUTEINSTANCE_UU FK
+    bigint M_ATTRIBUTEVALUE_ID FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__M_ATTRIBUTESEARCH {
+    bigint M_ATTRIBUTESEARCH_ID PK
+  }
+  ADEMPIERE__M_ATTRIBUTESET {
+    bigint M_ATTRIBUTESET_ID PK
+    bigint M_SERNOCTL_ID FK
+    bigint M_LOTCTL_ID FK
+  }
+  ADEMPIERE__M_ATTRIBUTESETEXCLUDE {
+    bigint M_ATTRIBUTESETEXCLUDE_ID PK
+    bigint M_ATTRIBUTESET_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__M_ATTRIBUTESETINSTANCE {
+    bigint M_ATTRIBUTESETINSTANCE_ID PK
+    bigint M_ATTRIBUTESET_ID FK
+    bigint M_LOT_ID FK
+  }
+  ADEMPIERE__M_ATTRIBUTEUSE {
+    bigint M_ATTRIBUTE_ID PK,FK
+    bigint M_ATTRIBUTESET_ID PK,FK
+  }
+  ADEMPIERE__M_ATTRIBUTEVALUE {
+    bigint M_ATTRIBUTEVALUE_ID PK
+    bigint M_ATTRIBUTE_ID FK
+  }
+  ADEMPIERE__M_BOM {
+    bigint M_BOM_ID PK
+    bigint M_PRODUCT_ID FK
+    bigint M_CHANGENOTICE_ID FK
+  }
+  ADEMPIERE__M_BOMALTERNATIVE {
+    bigint M_BOMALTERNATIVE_ID PK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__M_BOMPRODUCT {
+    bigint M_BOMPRODUCT_ID PK
+    bigint M_BOM_ID FK
+    bigint M_PRODUCTBOM_ID FK
+    bigint M_CHANGENOTICE_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_BOMALTERNATIVE_ID FK
+    bigint M_PRODUCTOPERATION_ID FK
+  }
+  ADEMPIERE__M_BP_PRICE {
+    bigint M_BP_PRICE_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__M_CHANGENOTICE {
+    bigint M_CHANGENOTICE_ID PK
+  }
+  ADEMPIERE__M_CHANGEREQUEST {
+    bigint M_CHANGEREQUEST_ID PK
+    bigint M_CHANGENOTICE_ID FK
+    bigint M_FIXCHANGENOTICE_ID FK
+    bigint PP_PRODUCT_BOM_ID FK
+  }
+  ADEMPIERE__M_COMMODITYSHIPMENT {
+    bigint M_PRODUCT_ID FK
+    bigint M_COMMODITYSHIPMENT_ID PK
+    bigint COUNTRYOFMANUFACTURE_ID FK
+  }
+  ADEMPIERE__M_COST {
+    bigint AD_CLIENT_ID PK,FK
+    bigint AD_ORG_ID PK,FK
+    bigint M_PRODUCT_ID PK,FK
+    bigint M_COSTTYPE_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint M_COSTELEMENT_ID PK,FK
+    bigint M_ATTRIBUTESETINSTANCE_ID PK,FK
+  }
+  ADEMPIERE__M_COSTDETAIL {
+    bigint M_COSTDETAIL_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_COSTELEMENT_ID FK
+    bigint C_ORDERLINE_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint C_INVOICELINE_ID FK
+    bigint M_MOVEMENTLINE_ID FK
+    bigint M_INVENTORYLINE_ID FK
+    bigint M_PRODUCTIONLINE_ID FK
+    bigint C_PROJECTISSUE_ID FK
+    bigint PP_COST_COLLECTOR_ID FK
+    bigint M_MATCHINV_ID FK
+  }
+  ADEMPIERE__M_COSTELEMENT {
+    bigint M_COSTELEMENT_ID PK
+  }
+  ADEMPIERE__M_COSTHISTORY {
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_COSTDETAIL_ID FK
+    bigint M_COSTELEMENT_ID FK
+    bigint M_COSTHISTORY_ID PK
+    bigint M_COSTTYPE_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__M_COSTQUEUE {
+    bigint M_COSTQUEUE_ID PK
+    bigint M_COSTTYPE_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_COSTELEMENT_ID FK
+  }
+  ADEMPIERE__M_COSTTYPE {
+    bigint M_COSTTYPE_ID PK
+  }
+  ADEMPIERE__M_DEMAND {
+    bigint M_DEMAND_ID PK
+    bigint C_CALENDAR_ID FK
+    bigint C_YEAR_ID FK
+  }
+  ADEMPIERE__M_DEMANDDETAIL {
+    bigint M_DEMANDDETAIL_ID PK
+    bigint M_DEMANDLINE_ID FK
+    bigint M_FORECASTLINE_ID FK
+    bigint M_REQUISITIONLINE_ID FK
+    bigint C_ORDERLINE_ID FK
+  }
+  ADEMPIERE__M_DEMANDLINE {
+    bigint M_DEMANDLINE_ID PK
+    bigint M_DEMAND_ID FK
+    bigint C_PERIOD_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__M_DISCOUNTSCHEMA {
+    bigint M_DISCOUNTSCHEMA_ID PK
+  }
+  ADEMPIERE__M_DISCOUNTSCHEMABREAK {
+    bigint M_DISCOUNTSCHEMABREAK_ID PK
+    bigint M_DISCOUNTSCHEMA_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__M_DISCOUNTSCHEMALINE {
+    bigint M_DISCOUNTSCHEMALINE_ID PK
+    bigint M_DISCOUNTSCHEMA_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+  }
+  ADEMPIERE__M_DISTRIBUTIONLIST {
+    bigint M_DISTRIBUTIONLIST_ID PK
+  }
+  ADEMPIERE__M_DISTRIBUTIONLISTLINE {
+    bigint M_DISTRIBUTIONLISTLINE_ID PK
+    bigint M_DISTRIBUTIONLIST_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+  }
+  ADEMPIERE__M_DISTRIBUTIONRUN {
+    bigint M_DISTRIBUTIONRUN_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+  }
+  ADEMPIERE__M_DISTRIBUTIONRUNLINE {
+    bigint M_DISTRIBUTIONRUNLINE_ID PK
+    bigint M_DISTRIBUTIONRUN_ID FK
+    bigint M_DISTRIBUTIONLIST_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__M_EDI {
+    bigint M_EDI_ID PK
+    bigint C_BP_EDI_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__M_EDI_INFO {
+    bigint M_EDI_INFO_ID PK
+    bigint M_EDI_ID FK
+  }
+  ADEMPIERE__M_FORECAST {
+    bigint M_FORECAST_ID PK
+    bigint C_CALENDAR_ID FK
+    bigint C_YEAR_ID FK
+    bigint M_PRICELIST_ID FK
+  }
+  ADEMPIERE__M_FORECASTLINE {
+    bigint M_FORECASTLINE_ID PK
+    bigint M_FORECAST_ID FK
+    bigint C_PERIOD_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint SALESREP_ID FK
+  }
+  ADEMPIERE__M_FREIGHT {
+    bigint M_FREIGHT_ID PK
+    bigint M_SHIPPER_ID FK
+    bigint M_FREIGHTCATEGORY_ID FK
+    bigint C_COUNTRY_ID FK
+    bigint TO_COUNTRY_ID FK
+    bigint C_REGION_ID FK
+    bigint TO_REGION_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__M_FREIGHTCATEGORY {
+    bigint M_FREIGHTCATEGORY_ID PK
+  }
+  ADEMPIERE__M_INOUT {
+    bigint M_INOUT_ID PK
+    bigint AD_ORG_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint M_SHIPPER_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_INVOICE_ID FK
+    bigint AD_USER_ID FK
+    bigint SALESREP_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint REF_INOUT_ID FK
+    bigint M_RMA_ID FK
+    bigint REVERSAL_ID FK
+    bigint DROPSHIP_BPARTNER_ID FK
+    bigint DROPSHIP_LOCATION_ID FK
+    bigint DROPSHIP_USER_ID FK
+    bigint RETURNBPARTNER_ID FK
+    bigint RETURNLOCATION_ID FK
+    bigint RETURNUSER_ID FK
+  }
+  ADEMPIERE__M_INOUTCONFIRM {
+    bigint M_INOUTCONFIRM_ID PK
+    bigint M_INOUT_ID FK
+    bigint M_INVENTORY_ID FK
+    bigint C_INVOICE_ID FK
+  }
+  ADEMPIERE__M_INOUTLINE {
+    bigint M_INOUTLINE_ID PK
+    bigint AD_ORG_ID FK
+    bigint M_INOUT_ID FK
+    bigint C_ORDERLINE_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_UOM_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint REF_INOUTLINE_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint M_RMALINE_ID FK
+    bigint REVERSALLINE_ID FK
+  }
+  ADEMPIERE__M_INOUTLINECONFIRM {
+    bigint M_INOUTLINECONFIRM_ID PK
+    bigint M_INOUTCONFIRM_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint M_INVENTORYLINE_ID FK
+    bigint C_INVOICELINE_ID FK
+  }
+  ADEMPIERE__M_INOUTLINEMA {
+    bigint M_INOUTLINE_ID PK,FK
+    bigint M_ATTRIBUTESETINSTANCE_ID PK,FK
+    timestamp DATEMATERIALPOLICY PK
+  }
+  ADEMPIERE__M_INVENTORY {
+    bigint M_INVENTORY_ID PK
+    bigint AD_ORG_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint M_PERPETUALINV_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint REVERSAL_ID FK
+    bigint C_CONVERSIONTYPE_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__M_INVENTORYLINE {
+    bigint M_INVENTORYLINE_ID PK
+    bigint M_INVENTORY_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint C_CHARGE_ID FK
+    bigint REVERSALLINE_ID FK
+  }
+  ADEMPIERE__M_INVENTORYLINEMA {
+    bigint M_INVENTORYLINE_ID PK,FK
+    bigint M_ATTRIBUTESETINSTANCE_ID PK,FK
+    timestamp DATEMATERIALPOLICY PK
+  }
+  ADEMPIERE__M_LOCATOR {
+    bigint M_LOCATOR_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint M_LOCATORTYPE_ID FK
+  }
+  ADEMPIERE__M_LOCATORTYPE {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint M_LOCATORTYPE_ID PK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__M_LOT {
+    bigint M_LOT_ID PK
+    bigint M_PRODUCT_ID FK
+    bigint M_LOTCTL_ID FK
+  }
+  ADEMPIERE__M_LOTCTL {
+    bigint M_LOTCTL_ID PK
+  }
+  ADEMPIERE__M_LOTCTLEXCLUDE {
+    bigint M_LOTCTLEXCLUDE_ID PK
+    bigint M_LOTCTL_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__M_MATCHINV {
+    bigint M_MATCHINV_ID PK
+    bigint M_INOUTLINE_ID FK
+    bigint C_INVOICELINE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint REVERSAL_ID FK
+    bigint REF_MATCHINV_ID FK
+  }
+  ADEMPIERE__M_MATCHPO {
+    bigint M_MATCHPO_ID PK
+    bigint C_ORDERLINE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint C_INVOICELINE_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint REVERSAL_ID FK
+    bigint REF_MATCHPO_ID FK
+  }
+  ADEMPIERE__M_MOVEMENT {
+    bigint M_MOVEMENT_ID PK
+    bigint AD_ORG_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint M_SHIPPER_ID FK
+    bigint SALESREP_ID FK
+    bigint AD_USER_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_CHARGE_ID FK
+    bigint DD_ORDER_ID FK
+    bigint REVERSAL_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint M_WAREHOUSETO_ID FK
+  }
+  ADEMPIERE__M_MOVEMENTCONFIRM {
+    bigint M_MOVEMENTCONFIRM_ID PK
+    bigint M_MOVEMENT_ID FK
+    bigint M_INVENTORY_ID FK
+  }
+  ADEMPIERE__M_MOVEMENTLINE {
+    bigint M_MOVEMENTLINE_ID PK
+    bigint M_MOVEMENT_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint M_LOCATORTO_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_ATTRIBUTESETINSTANCETO_ID FK
+    bigint DD_ORDERLINE_ID FK
+    bigint REVERSALLINE_ID FK
+  }
+  ADEMPIERE__M_MOVEMENTLINECONFIRM {
+    bigint M_MOVEMENTLINECONFIRM_ID PK
+    bigint M_MOVEMENTCONFIRM_ID FK
+    bigint M_MOVEMENTLINE_ID FK
+    bigint M_INVENTORYLINE_ID FK
+  }
+  ADEMPIERE__M_MOVEMENTLINEMA {
+    bigint M_MOVEMENTLINE_ID PK,FK
+    bigint M_ATTRIBUTESETINSTANCE_ID PK,FK
+    timestamp DATEMATERIALPOLICY PK
+  }
+  ADEMPIERE__M_OPERATIONRESOURCE {
+    bigint M_OPERATIONRESOURCE_ID PK
+    bigint M_PRODUCTOPERATION_ID FK
+    bigint A_ASSET_ID FK
+    bigint C_JOB_ID FK
+  }
+  ADEMPIERE__M_PACKAGE {
+    bigint M_PACKAGE_ID PK
+    bigint M_INOUT_ID FK
+    bigint M_SHIPPER_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_UOM_LENGTH_ID FK
+    bigint C_UOM_WEIGHT_ID FK
+    bigint C_BP_SHIPPINGACCT_ID FK
+    bigint M_SHIPPERLABELS_ID FK
+    bigint M_SHIPPERPACKAGING_ID FK
+    bigint M_SHIPPERPICKUPTYPES_ID FK
+    bigint HOLDADDRESS_ID FK
+  }
+  ADEMPIERE__M_PACKAGELINE {
+    bigint M_PACKAGELINE_ID PK
+    bigint M_PACKAGE_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_PACKAGEMPS_ID FK
+  }
+  ADEMPIERE__M_PACKAGEMPS {
+    bigint C_UOM_LENGTH_ID FK
+    bigint C_UOM_WEIGHT_ID FK
+    bigint M_PACKAGE_ID FK
+    bigint M_PACKAGEMPS_ID PK
+  }
+  ADEMPIERE__M_PARTTYPE {
+    bigint M_PARTTYPE_ID PK
+  }
+  ADEMPIERE__M_PERPETUALINV {
+    bigint M_PERPETUALINV_ID PK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint M_WAREHOUSE_ID FK
+  }
+  ADEMPIERE__M_PRICELIST {
+    bigint M_PRICELIST_ID PK
+    bigint BASEPRICELIST_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__M_PRICELIST_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint M_PRICELIST_ID PK,FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__M_PRICELIST_VERSION {
+    bigint M_PRICELIST_VERSION_ID PK
+    bigint M_PRICELIST_ID FK
+    bigint M_DISCOUNTSCHEMA_ID FK
+    bigint M_PRICELIST_VERSION_BASE_ID FK
+  }
+  ADEMPIERE__M_PRICELIST_VERSION_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint M_PRICELIST_VERSION_ID PK,FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__M_PRODUCT {
+    bigint M_PRODUCT_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_UOM_ID FK
+    bigint SALESREP_ID FK
+    bigint C_REVENUERECOGNITION_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint C_TAXCATEGORY_ID FK
+    bigint S_RESOURCE_ID FK
+    bigint S_EXPENSETYPE_ID FK
+    bigint R_MAILTEXT_ID FK
+    bigint M_ATTRIBUTESET_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_FREIGHTCATEGORY_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint C_SUBSCRIPTIONTYPE_ID FK
+    bigint M_PARTTYPE_ID FK
+  }
+  ADEMPIERE__M_PRODUCTDOWNLOAD {
+    bigint M_PRODUCTDOWNLOAD_ID PK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__M_PRODUCTION {
+    bigint M_PRODUCTION_ID PK
+    bigint AD_ORG_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint C_ORDERLINE_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint REVERSAL_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+    bigint PP_PRODUCT_BOM_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint C_DOCTYPE_ID FK
+  }
+  ADEMPIERE__M_PRODUCTIONLINE {
+    bigint M_PRODUCTIONLINE_ID PK
+    bigint M_PRODUCTIONPLAN_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_PRODUCTION_ID FK
+  }
+  ADEMPIERE__M_PRODUCTIONLINEMA {
+    bigint M_PRODUCTIONLINE_ID PK,FK
+    bigint M_ATTRIBUTESETINSTANCE_ID PK,FK
+    timestamp DATEMATERIALPOLICY PK
+  }
+  ADEMPIERE__M_PRODUCTIONPLAN {
+    bigint M_PRODUCTIONPLAN_ID PK
+    bigint M_PRODUCTION_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_LOCATOR_ID FK
+  }
+  ADEMPIERE__M_PRODUCTOPERATION {
+    bigint M_PRODUCTOPERATION_ID PK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__M_PRODUCTPRICE {
+    bigint M_PRICELIST_VERSION_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_PRODUCTPRICE_ID PK
+  }
+  ADEMPIERE__M_PRODUCTPRICEVENDORBREAK {
+    bigint C_BPARTNER_ID FK
+    bigint M_PRICELIST_VERSION_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_PRODUCTPRICEVENDORBREAK_ID PK
+  }
+  ADEMPIERE__M_PRODUCT_ACCT {
+    bigint M_PRODUCT_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint P_REVENUE_ACCT FK
+    bigint P_EXPENSE_ACCT FK
+    bigint P_ASSET_ACCT FK
+    bigint P_PURCHASEPRICEVARIANCE_ACCT FK
+    bigint P_INVOICEPRICEVARIANCE_ACCT FK
+    bigint P_COGS_ACCT FK
+    bigint P_TRADEDISCOUNTREC_ACCT FK
+    bigint P_TRADEDISCOUNTGRANT_ACCT FK
+    bigint P_INVENTORYCLEARING_ACCT FK
+    bigint P_COSTADJUSTMENT_ACCT FK
+    bigint P_WIP_ACCT FK
+    bigint P_METHODCHANGEVARIANCE_ACCT FK
+    bigint P_USAGEVARIANCE_ACCT FK
+    bigint P_RATEVARIANCE_ACCT FK
+    bigint P_MIXVARIANCE_ACCT FK
+    bigint P_FLOORSTOCK_ACCT FK
+    bigint P_COSTOFPRODUCTION_ACCT FK
+    bigint P_LABOR_ACCT FK
+    bigint P_BURDEN_ACCT FK
+    bigint P_OUTSIDEPROCESSING_ACCT FK
+    bigint P_OVERHEAD_ACCT FK
+    bigint P_SCRAP_ACCT FK
+    bigint P_AVERAGECOSTVARIANCE_ACCT FK
+    bigint P_LANDEDCOSTCLEARING_ACCT FK
+  }
+  ADEMPIERE__M_PRODUCT_BOM_OLD {
+    bigint M_PRODUCT_BOM_ID PK
+    bigint M_PRODUCT_ID FK
+    bigint M_PRODUCTBOM_ID FK
+  }
+  ADEMPIERE__M_PRODUCT_CATEGORY {
+    bigint M_PRODUCT_CATEGORY_ID PK
+    bigint A_ASSET_GROUP_ID FK
+    bigint AD_PRINTCOLOR_ID FK
+    bigint M_PRODUCT_CATEGORY_PARENT_ID FK
+  }
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT {
+    bigint M_PRODUCT_CATEGORY_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint P_REVENUE_ACCT FK
+    bigint P_EXPENSE_ACCT FK
+    bigint P_ASSET_ACCT FK
+    bigint P_COGS_ACCT FK
+    bigint P_PURCHASEPRICEVARIANCE_ACCT FK
+    bigint P_INVOICEPRICEVARIANCE_ACCT FK
+    bigint P_TRADEDISCOUNTREC_ACCT FK
+    bigint P_TRADEDISCOUNTGRANT_ACCT FK
+    bigint P_INVENTORYCLEARING_ACCT FK
+    bigint P_COSTADJUSTMENT_ACCT FK
+    bigint P_FLOORSTOCK_ACCT FK
+    bigint P_WIP_ACCT FK
+    bigint P_METHODCHANGEVARIANCE_ACCT FK
+    bigint P_USAGEVARIANCE_ACCT FK
+    bigint P_RATEVARIANCE_ACCT FK
+    bigint P_MIXVARIANCE_ACCT FK
+    bigint P_COSTOFPRODUCTION_ACCT FK
+    bigint P_LABOR_ACCT FK
+    bigint P_BURDEN_ACCT FK
+    bigint P_OUTSIDEPROCESSING_ACCT FK
+    bigint P_OVERHEAD_ACCT FK
+    bigint P_SCRAP_ACCT FK
+    bigint P_AVERAGECOSTVARIANCE_ACCT FK
+    bigint P_LANDEDCOSTCLEARING_ACCT FK
+  }
+  ADEMPIERE__M_PRODUCT_CATEGORY_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    bigint M_PRODUCT_CATEGORY_ID PK,FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__M_PRODUCT_PO {
+    bigint M_PRODUCT_ID PK,FK
+    bigint C_BPARTNER_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_UOM_ID FK
+    bigint C_CURRENCY_ID FK
+  }
+  ADEMPIERE__M_PRODUCT_QUALITYTEST {
+    bigint M_PRODUCT_QUALITYTEST_ID PK
+    bigint M_PRODUCT_ID FK
+    bigint M_QUALITYTEST_ID FK
+  }
+  ADEMPIERE__M_PRODUCT_TRL {
+    bigint M_PRODUCT_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__M_PROMOTION {
+    bigint M_PROMOTION_ID PK
+    bigint C_CAMPAIGN_ID FK
+  }
+  ADEMPIERE__M_PROMOTIONDISTRIBUTION {
+    bigint M_PROMOTIONDISTRIBUTION_ID PK
+    bigint M_PROMOTIONLINE_ID FK
+    bigint M_PROMOTION_ID FK
+  }
+  ADEMPIERE__M_PROMOTIONGROUP {
+    bigint M_PROMOTIONGROUP_ID PK
+  }
+  ADEMPIERE__M_PROMOTIONGROUPLINE {
+    bigint M_PRODUCT_ID FK
+    bigint M_PROMOTIONGROUPLINE_ID PK
+    bigint M_PROMOTIONGROUP_ID FK
+  }
+  ADEMPIERE__M_PROMOTIONLINE {
+    bigint M_PROMOTIONGROUP_ID FK
+    bigint M_PROMOTIONLINE_ID PK
+    bigint M_PROMOTION_ID FK
+  }
+  ADEMPIERE__M_PROMOTIONPRECONDITION {
+    bigint C_BP_GROUP_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint M_PROMOTIONPRECONDITION_ID PK
+    bigint M_PROMOTION_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint C_ACTIVITY_ID FK
+  }
+  ADEMPIERE__M_PROMOTIONREWARD {
+    bigint C_CHARGE_ID FK
+    bigint M_PROMOTIONDISTRIBUTION_ID FK
+    bigint M_PROMOTIONREWARD_ID PK
+    bigint M_PROMOTION_ID FK
+    bigint M_TARGETDISTRIBUTION_ID FK
+  }
+  ADEMPIERE__M_QUALITYTEST {
+    bigint M_QUALITYTEST_ID PK
+  }
+  ADEMPIERE__M_QUALITYTESTRESULT {
+    bigint M_QUALITYTESTRESULT_ID PK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_QUALITYTEST_ID FK
+  }
+  ADEMPIERE__M_RELATEDPRODUCT {
+    bigint M_PRODUCT_ID PK,FK
+    bigint RELATEDPRODUCT_ID PK,FK
+    varchar RELATEDPRODUCTTYPE PK
+  }
+  ADEMPIERE__M_REPLENISH {
+    bigint M_PRODUCT_ID PK,FK
+    bigint M_WAREHOUSE_ID PK,FK
+    bigint M_WAREHOUSESOURCE_ID FK
+    bigint M_LOCATOR_ID FK
+  }
+  ADEMPIERE__M_REQUISITION {
+    bigint M_REQUISITION_ID PK
+    bigint AD_USER_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint C_DOCTYPE_ID FK
+  }
+  ADEMPIERE__M_REQUISITIONLINE {
+    bigint M_REQUISITIONLINE_ID PK
+    bigint M_REQUISITION_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_ORDERLINE_ID FK
+    decimal M_ATTRIBUTESETINSTANCE_ID FK
+    bigint C_CHARGE_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_UOM_ID FK
+  }
+  ADEMPIERE__M_RMA {
+    bigint M_RMA_ID PK
+    bigint INOUT_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint SALESREP_ID FK
+    bigint M_RMATYPE_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint REF_RMA_ID FK
+  }
+  ADEMPIERE__M_RMALINE {
+    bigint M_RMALINE_ID PK
+    bigint M_RMA_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint C_CHARGE_ID FK
+    bigint REF_RMALINE_ID FK
+    bigint C_TAX_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__M_RMATAX {
+    bigint C_TAX_ID PK,FK
+    bigint M_RMA_ID PK,FK
+    bigint C_TAXPROVIDER_ID FK
+  }
+  ADEMPIERE__M_RMATYPE {
+    bigint M_RMATYPE_ID PK
+  }
+  ADEMPIERE__M_SERNOCTL {
+    bigint M_SERNOCTL_ID PK
+  }
+  ADEMPIERE__M_SERNOCTLEXCLUDE {
+    bigint M_SERNOCTLEXCLUDE_ID PK
+    bigint M_SERNOCTL_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__M_SHIPPER {
+    bigint M_SHIPPER_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint M_SHIPPINGPROCESSOR_ID FK
+    bigint M_SHIPPERCFG_ID FK
+  }
+  ADEMPIERE__M_SHIPPERCFG {
+    bigint M_SHIPPERCFG_ID PK
+    bigint M_SHIPPINGPROCESSORCFG_ID FK
+  }
+  ADEMPIERE__M_SHIPPERLABELS {
+    bigint M_SHIPPER_ID FK
+    bigint M_SHIPPERLABELS_ID PK
+    bigint M_SHIPPERLABELSCFG_ID FK
+  }
+  ADEMPIERE__M_SHIPPERLABELSCFG {
+    bigint M_SHIPPERCFG_ID FK
+    bigint M_SHIPPERLABELSCFG_ID PK
+  }
+  ADEMPIERE__M_SHIPPERPACKAGING {
+    bigint M_SHIPPER_ID FK
+    bigint M_SHIPPERPACKAGING_ID PK
+    bigint M_SHIPPERPACKAGINGCFG_ID FK
+  }
+  ADEMPIERE__M_SHIPPERPACKAGINGCFG {
+    bigint M_SHIPPERCFG_ID FK
+    bigint M_SHIPPERPACKAGINGCFG_ID PK
+  }
+  ADEMPIERE__M_SHIPPERPICKUPTYPES {
+    bigint M_SHIPPER_ID FK
+    bigint M_SHIPPERPICKUPTYPES_ID PK
+    bigint M_SHIPPERPICKUPTYPESCFG_ID FK
+  }
+  ADEMPIERE__M_SHIPPERPICKUPTYPESCFG {
+    bigint M_SHIPPERCFG_ID FK
+    bigint M_SHIPPERPICKUPTYPESCFG_ID PK
+  }
+  ADEMPIERE__M_SHIPPINGPROCESSOR {
+    bigint M_SHIPPINGPROCESSOR_ID PK
+    bigint M_SHIPPINGPROCESSORCFG_ID FK
+  }
+  ADEMPIERE__M_SHIPPINGPROCESSORCFG {
+    bigint M_SHIPPINGPROCESSORCFG_ID PK
+  }
+  ADEMPIERE__M_SHIPPINGTRANSACTION {
+    bigint C_BP_SHIPPINGACCT_ID FK
+    bigint C_BPARTNER_LOCATION_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_UOM_LENGTH_ID FK
+    bigint C_UOM_WEIGHT_ID FK
+    bigint M_INOUT_ID FK
+    bigint M_PACKAGE_ID FK
+    bigint M_SHIPPER_ID FK
+    bigint M_SHIPPERLABELS_ID FK
+    bigint M_SHIPPERPACKAGING_ID FK
+    bigint M_SHIPPERPICKUPTYPES_ID FK
+    bigint M_SHIPPINGPROCESSOR_ID FK
+    bigint M_SHIPPINGTRANSACTION_ID PK
+    bigint RETURNBPARTNER_ID FK
+    bigint RETURNLOCATION_ID FK
+    bigint RETURNUSER_ID FK
+    bigint SALESREP_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint AD_USER_ID FK
+    bigint C_INVOICE_ID FK
+    bigint BILL_LOCATION_ID FK
+    bigint HOLDADDRESS_ID FK
+  }
+  ADEMPIERE__M_SHIPPINGTRANSACTIONLINE {
+    bigint C_UOM_LENGTH_ID FK
+    bigint C_UOM_WEIGHT_ID FK
+    bigint M_SHIPPINGTRANSACTION_ID FK
+    bigint M_SHIPPINGTRANSACTIONLINE_ID PK
+    bigint M_PACKAGEMPS_ID FK
+  }
+  ADEMPIERE__M_STORAGEONHAND {
+    bigint M_ATTRIBUTESETINSTANCE_ID PK,FK
+    bigint M_LOCATOR_ID PK,FK
+    bigint M_PRODUCT_ID PK,FK
+    timestamp DATEMATERIALPOLICY PK
+  }
+  ADEMPIERE__M_STORAGERESERVATION {
+    boolean ISSOTRX PK
+    bigint M_ATTRIBUTESETINSTANCE_ID PK,FK
+    bigint M_PRODUCT_ID PK,FK
+    bigint M_WAREHOUSE_ID PK,FK
+  }
+  ADEMPIERE__M_SUBSTITUTE {
+    bigint M_PRODUCT_ID PK,FK
+    bigint SUBSTITUTE_ID PK,FK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+  }
+  ADEMPIERE__M_TRANSACTION {
+    bigint M_TRANSACTION_ID PK
+    bigint M_LOCATOR_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_INVENTORYLINE_ID FK
+    bigint M_MOVEMENTLINE_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint M_PRODUCTIONLINE_ID FK
+    bigint C_PROJECTISSUE_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint PP_COST_COLLECTOR_ID FK
+  }
+  ADEMPIERE__M_TRANSACTIONALLOCATION {
+    bigint M_TRANSACTION_ID PK,FK
+    varchar ALLOCATIONSTRATEGYTYPE PK
+    bigint M_PRODUCT_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_INOUTLINE_ID FK
+    bigint M_PRODUCTIONLINE_ID FK
+    bigint M_INVENTORYLINE_ID FK
+    bigint OUT_M_TRANSACTION_ID FK
+    bigint OUT_M_INOUTLINE_ID FK
+    bigint OUT_M_PRODUCTIONLINE_ID FK
+    bigint OUT_M_INVENTORYLINE_ID FK
+  }
+  ADEMPIERE__M_WAREHOUSE {
+    bigint M_WAREHOUSE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint C_LOCATION_ID FK
+    bigint M_WAREHOUSESOURCE_ID FK
+    bigint M_RESERVELOCATOR_ID FK
+  }
+  ADEMPIERE__M_WAREHOUSE_ACCT {
+    bigint M_WAREHOUSE_ID PK,FK
+    bigint C_ACCTSCHEMA_ID PK,FK
+    bigint W_INVENTORY_ACCT FK
+    bigint W_INVACTUALADJUST_ACCT FK
+    bigint W_DIFFERENCES_ACCT FK
+    bigint W_REVALUATION_ACCT FK
+  }
+  ADEMPIERE__PA_ACHIEVEMENT {
+    bigint PA_ACHIEVEMENT_ID PK
+    bigint PA_MEASURE_ID FK
+  }
+  ADEMPIERE__PA_BENCHMARK {
+    bigint PA_BENCHMARK_ID PK
+  }
+  ADEMPIERE__PA_BENCHMARKDATA {
+    bigint PA_BENCHMARKDATA_ID PK
+    bigint PA_BENCHMARK_ID FK
+  }
+  ADEMPIERE__PA_COLORSCHEMA {
+    bigint PA_COLORSCHEMA_ID PK
+    bigint AD_PRINTCOLOR1_ID FK
+    bigint AD_PRINTCOLOR2_ID FK
+    bigint AD_PRINTCOLOR3_ID FK
+    bigint AD_PRINTCOLOR4_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__PA_DASHBOARDCONTENT {
+    bigint PA_DASHBOARDCONTENT_ID PK
+    bigint AD_WINDOW_ID FK
+    bigint PA_GOAL_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_USER_ID FK
+    bigint AD_ROLE_ID FK
+    bigint AD_CHART_ID FK
+    bigint AD_STATUSLINE_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+  }
+  ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+    bigint CREATEDBY FK
+    bigint PA_DASHBOARDCONTENT_ACCESS_ID PK
+    bigint PA_DASHBOARDCONTENT_ID FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__PA_DASHBOARDCONTENT_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint PA_DASHBOARDCONTENT_ID PK,FK
+  }
+  ADEMPIERE__PA_DASHBOARDPREFERENCE {
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+    bigint PA_DASHBOARDCONTENT_ID FK
+    bigint PA_DASHBOARDPREFERENCE_ID PK
+  }
+  ADEMPIERE__PA_DOCUMENTSTATUS {
+    bigint PA_DOCUMENTSTATUS_ID PK
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+    bigint C_PROJECT_ID FK
+    bigint NAME_PRINTCOLOR_ID FK
+    bigint NAME_PRINTFONT_ID FK
+    bigint NUMBER_PRINTCOLOR_ID FK
+    bigint NUMBER_PRINTFONT_ID FK
+    bigint AD_TABLE_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_FORM_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__PA_DOCUMENTSTATUSACCESS {
+    bigint PA_DOCUMENTSTATUSACCESS_ID PK
+    bigint AD_ROLE_ID FK
+    bigint AD_USER_ID FK
+    bigint PA_DOCUMENTSTATUS_ID FK
+  }
+  ADEMPIERE__PA_DOCUMENTSTATUS_TRL {
+    bigint PA_DOCUMENTSTATUS_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__PA_GOAL {
+    bigint PA_GOAL_ID PK
+    bigint AD_USER_ID FK
+    bigint PA_COLORSCHEMA_ID FK
+    bigint PA_GOALPARENT_ID FK
+    bigint PA_MEASURE_ID FK
+    bigint AD_ROLE_ID FK
+  }
+  ADEMPIERE__PA_GOALRESTRICTION {
+    bigint PA_GOALRESTRICTION_ID PK
+    bigint AD_ORG_ID FK
+    bigint PA_GOAL_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint ORG_ID FK
+    bigint C_BP_GROUP_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+  }
+  ADEMPIERE__PA_HIERARCHY {
+    bigint PA_HIERARCHY_ID PK
+    bigint AD_TREE_ORG_ID FK
+    bigint AD_TREE_BPARTNER_ID FK
+    bigint AD_TREE_PROJECT_ID FK
+    bigint AD_TREE_SALESREGION_ID FK
+    bigint AD_TREE_PRODUCT_ID FK
+    bigint AD_TREE_CAMPAIGN_ID FK
+    bigint AD_TREE_ACTIVITY_ID FK
+    bigint AD_TREE_ACCOUNT_ID FK
+  }
+  ADEMPIERE__PA_MEASURE {
+    bigint PA_MEASURE_ID PK
+    bigint PA_MEASURECALC_ID FK
+    bigint PA_BENCHMARK_ID FK
+    bigint PA_RATIO_ID FK
+    bigint PA_HIERARCHY_ID FK
+    bigint R_REQUESTTYPE_ID FK
+    bigint C_PROJECTTYPE_ID FK
+  }
+  ADEMPIERE__PA_MEASURECALC {
+    bigint PA_MEASURECALC_ID PK
+    bigint AD_TABLE_ID FK
+    varchar ENTITYTYPE FK
+  }
+  ADEMPIERE__PA_RATIO {
+    bigint PA_RATIO_ID PK
+    bigint C_ACCTSCHEMA_ID FK
+  }
+  ADEMPIERE__PA_RATIOELEMENT {
+    bigint PA_RATIOELEMENT_ID PK
+    bigint PA_RATIO_ID FK
+    bigint ACCOUNT_ID FK
+    bigint PA_RATIOUSED_ID FK
+    bigint PA_MEASURECALC_ID FK
+  }
+  ADEMPIERE__PA_REPORT {
+    bigint PA_REPORT_ID PK
+    bigint AD_ORG_ID FK
+    bigint PA_REPORTLINESET_ID FK
+    bigint PA_REPORTCOLUMNSET_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint C_CALENDAR_ID FK
+    bigint AD_PRINTFORMAT_ID FK
+    bigint JASPERPROCESS_ID FK
+    bigint PA_REPORTCUBE_ID FK
+  }
+  ADEMPIERE__PA_REPORTCOLUMN {
+    bigint PA_REPORTCOLUMN_ID PK
+    bigint PA_REPORTCOLUMNSET_ID FK
+    bigint GL_BUDGET_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint OPER_1_ID FK
+    bigint OPER_2_ID FK
+    bigint ORG_ID FK
+    bigint C_ELEMENTVALUE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_LOCATION_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint AD_ORGTRX_ID FK
+  }
+  ADEMPIERE__PA_REPORTCOLUMNSET {
+    bigint PA_REPORTCOLUMNSET_ID PK
+  }
+  ADEMPIERE__PA_REPORTCOLUMN_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint PA_REPORTCOLUMN_ID PK,FK
+  }
+  ADEMPIERE__PA_REPORTCUBE {
+    bigint C_CALENDAR_ID FK
+    bigint PA_REPORTCUBE_ID PK
+  }
+  ADEMPIERE__PA_REPORTLINE {
+    bigint PA_REPORTLINE_ID PK
+    bigint PA_REPORTLINESET_ID FK
+    bigint PARENT_ID FK
+    bigint OPER_1_ID FK
+    bigint OPER_2_ID FK
+    bigint GL_BUDGET_ID FK
+  }
+  ADEMPIERE__PA_REPORTLINESET {
+    bigint PA_REPORTLINESET_ID PK
+  }
+  ADEMPIERE__PA_REPORTLINE_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint PA_REPORTLINE_ID PK,FK
+  }
+  ADEMPIERE__PA_REPORTSOURCE {
+    bigint PA_REPORTSOURCE_ID PK
+    bigint PA_REPORTLINE_ID FK
+    bigint ORG_ID FK
+    bigint C_ELEMENTVALUE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_LOCATION_ID FK
+    bigint C_SALESREGION_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint AD_ORGTRX_ID FK
+  }
+  ADEMPIERE__PA_SLA_CRITERIA {
+    bigint PA_SLA_CRITERIA_ID PK
+  }
+  ADEMPIERE__PA_SLA_GOAL {
+    bigint PA_SLA_GOAL_ID PK
+    bigint PA_SLA_CRITERIA_ID FK
+    bigint C_BPARTNER_ID FK
+  }
+  ADEMPIERE__PA_SLA_MEASURE {
+    bigint PA_SLA_MEASURE_ID PK
+    bigint PA_SLA_GOAL_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__PP_COST_COLLECTOR {
+    bigint M_PRODUCT_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint AD_USER_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_DOCTYPETARGET_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_UOM_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint PP_COST_COLLECTOR_ID PK
+    bigint PP_ORDER_BOMLINE_ID FK
+    bigint PP_ORDER_ID FK
+    bigint PP_ORDER_NODE_ID FK
+    bigint PP_ORDER_WORKFLOW_ID FK
+    bigint S_RESOURCE_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint REVERSAL_ID FK
+  }
+  ADEMPIERE__PP_COST_COLLECTORMA {
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint PP_COST_COLLECTORMA_ID PK
+    bigint PP_COST_COLLECTOR_ID FK
+  }
+  ADEMPIERE__PP_MRP {
+    bigint C_BPARTNER_ID FK
+    bigint C_ORDERLINE_ID FK
+    bigint C_ORDER_ID FK
+    bigint M_FORECASTLINE_ID FK
+    bigint M_FORECAST_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_REQUISITIONLINE_ID FK
+    bigint M_REQUISITION_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint PP_MRP_ID PK
+    bigint PP_ORDER_BOMLINE_ID FK
+    bigint PP_ORDER_ID FK
+    bigint PLANNER_ID FK
+    bigint S_RESOURCE_ID FK
+    bigint DD_ORDER_ID FK
+    bigint DD_ORDERLINE_ID FK
+  }
+  ADEMPIERE__PP_ORDER {
+    bigint S_RESOURCE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_DOCTYPETARGET_ID FK
+    bigint C_DOCTYPE_ID FK
+    bigint C_ORDERLINE_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_UOM_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint PP_ORDER_ID PK
+    bigint PP_PRODUCT_BOM_ID FK
+    bigint PLANNER_ID FK
+    bigint USER1_ID FK
+    bigint USER2_ID FK
+    bigint AD_ORGTRX_ID FK
+    bigint AD_WORKFLOW_ID FK
+  }
+  ADEMPIERE__PP_ORDER_BOM {
+    bigint C_UOM_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_CHANGENOTICE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint PP_ORDER_BOM_ID PK
+    bigint PP_ORDER_ID FK
+  }
+  ADEMPIERE__PP_ORDER_BOMLINE {
+    bigint M_PRODUCT_ID FK
+    bigint C_UOM_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_CHANGENOTICE_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint PP_ORDER_BOMLINE_ID PK
+    bigint PP_ORDER_BOM_ID FK
+    bigint PP_ORDER_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__PP_ORDER_BOMLINE_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint PP_ORDER_BOMLINE_ID PK,FK
+  }
+  ADEMPIERE__PP_ORDER_BOM_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint PP_ORDER_BOM_ID PK,FK
+  }
+  ADEMPIERE__PP_ORDER_COST {
+    bigint AD_WORKFLOW_ID FK
+    bigint C_ACCTSCHEMA_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_COSTELEMENT_ID FK
+    bigint M_COSTTYPE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint PP_ORDER_COST_ID PK
+    bigint PP_ORDER_ID FK
+  }
+  ADEMPIERE__PP_ORDER_NODE {
+    bigint AD_COLUMN_ID FK
+    bigint AD_FORM_ID FK
+    bigint AD_IMAGE_ID FK
+    bigint AD_PROCESS_ID FK
+    bigint AD_TASK_ID FK
+    bigint AD_WF_BLOCK_ID FK
+    bigint AD_WF_NODE_ID FK
+    bigint AD_WF_RESPONSIBLE_ID FK
+    bigint AD_WINDOW_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint C_BPARTNER_ID FK
+    varchar ENTITYTYPE FK
+    bigint PP_ORDER_ID FK
+    bigint PP_ORDER_NODE_ID PK
+    bigint PP_ORDER_WORKFLOW_ID FK
+    bigint S_RESOURCE_ID FK
+    bigint WORKFLOW_ID FK
+  }
+  ADEMPIERE__PP_ORDER_NODENEXT {
+    bigint AD_WF_NEXT_ID FK
+    bigint AD_WF_NODE_ID FK
+    varchar ENTITYTYPE FK
+    bigint PP_ORDER_ID FK
+    bigint PP_ORDER_NEXT_ID FK
+    bigint PP_ORDER_NODENEXT_ID PK
+    bigint PP_ORDER_NODE_ID FK
+  }
+  ADEMPIERE__PP_ORDER_NODE_ASSET {
+    bigint A_ASSET_ID FK
+    bigint PP_ORDER_ID FK
+    bigint PP_ORDER_NODE_ASSET_ID PK
+    bigint PP_ORDER_NODE_ID FK
+    bigint PP_ORDER_WORKFLOW_ID FK
+  }
+  ADEMPIERE__PP_ORDER_NODE_PRODUCT {
+    bigint M_PRODUCT_ID FK
+    bigint PP_ORDER_ID FK
+    bigint PP_ORDER_NODE_ID FK
+    bigint PP_ORDER_NODE_PRODUCT_ID PK
+    bigint PP_ORDER_WORKFLOW_ID FK
+  }
+  ADEMPIERE__PP_ORDER_NODE_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint PP_ORDER_NODE_ID PK,FK
+  }
+  ADEMPIERE__PP_ORDER_WORKFLOW {
+    bigint AD_TABLE_ID FK
+    bigint AD_WF_NODE_ID FK
+    bigint AD_WF_RESPONSIBLE_ID FK
+    bigint AD_WORKFLOWPROCESSOR_ID FK
+    bigint AD_WORKFLOW_ID FK
+    varchar ENTITYTYPE FK
+    bigint PP_ORDER_ID FK
+    bigint PP_ORDER_NODE_ID FK
+    bigint PP_ORDER_WORKFLOW_ID PK
+    bigint S_RESOURCE_ID FK
+  }
+  ADEMPIERE__PP_ORDER_WORKFLOW_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint PP_ORDER_WORKFLOW_ID PK,FK
+  }
+  ADEMPIERE__PP_PRODUCT_BOM {
+    bigint M_CHANGENOTICE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint PP_PRODUCT_BOM_ID PK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint C_UOM_ID FK
+  }
+  ADEMPIERE__PP_PRODUCT_BOMLINE {
+    bigint C_UOM_ID FK
+    bigint M_ATTRIBUTESETINSTANCE_ID FK
+    bigint M_CHANGENOTICE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint PP_PRODUCT_BOMLINE_ID PK
+    bigint PP_PRODUCT_BOM_ID FK
+  }
+  ADEMPIERE__PP_PRODUCT_BOMLINE_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint PP_PRODUCT_BOMLINE_ID PK,FK
+  }
+  ADEMPIERE__PP_PRODUCT_BOM_TRL {
+    varchar AD_LANGUAGE PK,FK
+    bigint PP_PRODUCT_BOM_ID PK,FK
+  }
+  ADEMPIERE__PP_PRODUCT_PLANNING {
+    bigint AD_WORKFLOW_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint PP_PRODUCT_BOM_ID FK
+    bigint PP_PRODUCT_PLANNING_ID PK
+    bigint PLANNER_ID FK
+    bigint S_RESOURCE_ID FK
+    bigint DD_NETWORKDISTRIBUTION_ID FK
+  }
+  ADEMPIERE__PP_WF_NODE_ASSET {
+    bigint PP_WF_NODE_ASSET_ID PK
+    bigint AD_WF_NODE_ID FK
+    bigint A_ASSET_ID FK
+  }
+  ADEMPIERE__PP_WF_NODE_PRODUCT {
+    varchar ENTITYTYPE FK
+    bigint AD_WF_NODE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint PP_WF_NODE_PRODUCT_ID PK
+  }
+  ADEMPIERE__QM_SPECIFICATION {
+    bigint QM_SPECIFICATION_ID PK
+    bigint M_PRODUCT_ID FK
+    bigint PP_PRODUCT_BOM_ID FK
+    bigint AD_WORKFLOW_ID FK
+    bigint M_ATTRIBUTESET_ID FK
+  }
+  ADEMPIERE__QM_SPECIFICATIONLINE {
+    bigint QM_SPECIFICATIONLINE_ID PK
+    bigint M_ATTRIBUTE_ID FK
+    bigint QM_SPECIFICATION_ID FK
+  }
+  ADEMPIERE__R_CATEGORY {
+    bigint R_CATEGORY_ID PK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__R_CATEGORYUPDATES {
+    bigint AD_USER_ID PK,FK
+    bigint R_CATEGORY_ID PK,FK
+  }
+  ADEMPIERE__R_CONTACTINTEREST {
+    bigint R_INTERESTAREA_ID PK,FK
+    bigint AD_USER_ID PK,FK
+  }
+  ADEMPIERE__R_GROUP {
+    bigint R_GROUP_ID PK
+    bigint M_BOM_ID FK
+    bigint M_CHANGENOTICE_ID FK
+    bigint PP_PRODUCT_BOM_ID FK
+  }
+  ADEMPIERE__R_GROUPUPDATES {
+    bigint AD_USER_ID PK,FK
+    bigint R_GROUP_ID PK,FK
+  }
+  ADEMPIERE__R_INTERESTAREA {
+    bigint R_INTERESTAREA_ID PK
+  }
+  ADEMPIERE__R_ISSUEKNOWN {
+    bigint R_ISSUEKNOWN_ID PK
+    bigint R_ISSUESTATUS_ID FK
+    bigint R_REQUEST_ID FK
+    bigint R_ISSUERECOMMENDATION_ID FK
+  }
+  ADEMPIERE__R_ISSUEPROJECT {
+    bigint R_ISSUEPROJECT_ID PK
+    bigint A_ASSET_ID FK
+    bigint C_PROJECT_ID FK
+  }
+  ADEMPIERE__R_ISSUERECOMMENDATION {
+    bigint R_ISSUERECOMMENDATION_ID PK
+  }
+  ADEMPIERE__R_ISSUESOURCE {
+    bigint R_ISSUESOURCE_ID PK
+    bigint R_ISSUESYSTEM_ID FK
+    bigint R_ISSUEPROJECT_ID FK
+    bigint R_ISSUEUSER_ID FK
+  }
+  ADEMPIERE__R_ISSUESTATUS {
+    bigint R_ISSUESTATUS_ID PK
+  }
+  ADEMPIERE__R_ISSUESYSTEM {
+    bigint R_ISSUESYSTEM_ID PK
+    bigint A_ASSET_ID FK
+  }
+  ADEMPIERE__R_ISSUEUSER {
+    bigint R_ISSUEUSER_ID PK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__R_MAILTEXT {
+    bigint R_MAILTEXT_ID PK
+  }
+  ADEMPIERE__R_MAILTEXT_TRL {
+    bigint R_MAILTEXT_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__R_REQUEST {
+    bigint R_REQUEST_ID PK
+    bigint R_REQUESTTYPE_ID FK
+    bigint R_GROUP_ID FK
+    bigint R_CATEGORY_ID FK
+    bigint R_STATUS_ID FK
+    bigint R_RESOLUTION_ID FK
+    bigint R_REQUESTRELATED_ID FK
+    bigint SALESREP_ID FK
+    bigint AD_ROLE_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint AD_USER_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_PROJECT_ID FK
+    bigint A_ASSET_ID FK
+    bigint M_INOUT_ID FK
+    bigint M_RMA_ID FK
+    bigint AD_TABLE_ID FK
+    bigint R_MAILTEXT_ID FK
+    bigint R_STANDARDRESPONSE_ID FK
+    bigint M_PRODUCTSPENT_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_INVOICEREQUEST_ID FK
+    bigint M_CHANGEREQUEST_ID FK
+    bigint M_FIXCHANGENOTICE_ID FK
+  }
+  ADEMPIERE__R_REQUESTACTION {
+    bigint R_REQUESTACTION_ID PK
+    bigint R_REQUEST_ID FK
+    bigint R_GROUP_ID FK
+    bigint R_CATEGORY_ID FK
+    bigint R_STATUS_ID FK
+    bigint R_RESOLUTION_ID FK
+    bigint SALESREP_ID FK
+    bigint AD_ROLE_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint AD_USER_ID FK
+    bigint C_ORDER_ID FK
+    bigint C_INVOICE_ID FK
+    bigint C_PAYMENT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint R_REQUESTTYPE_ID FK
+    bigint A_ASSET_ID FK
+    bigint M_INOUT_ID FK
+    bigint M_RMA_ID FK
+    bigint M_PRODUCTSPENT_ID FK
+  }
+  ADEMPIERE__R_REQUESTPROCESSOR {
+    bigint R_REQUESTPROCESSOR_ID PK
+    bigint SUPERVISOR_ID FK
+    bigint R_REQUESTTYPE_ID FK
+    bigint AD_SCHEDULE_ID FK
+  }
+  ADEMPIERE__R_REQUESTPROCESSOR_ROUTE {
+    bigint R_REQUESTPROCESSOR_ROUTE_ID PK
+    bigint R_REQUESTPROCESSOR_ID FK
+    bigint AD_USER_ID FK
+    bigint R_REQUESTTYPE_ID FK
+  }
+  ADEMPIERE__R_REQUESTTYPE {
+    bigint R_REQUESTTYPE_ID PK
+    bigint R_STATUSCATEGORY_ID FK
+  }
+  ADEMPIERE__R_REQUESTTYPEUPDATES {
+    bigint AD_USER_ID PK,FK
+    bigint R_REQUESTTYPE_ID PK,FK
+  }
+  ADEMPIERE__R_REQUESTUPDATE {
+    bigint R_REQUESTUPDATE_ID PK
+    bigint R_REQUEST_ID FK
+    bigint M_PRODUCTSPENT_ID FK
+  }
+  ADEMPIERE__R_REQUESTUPDATES {
+    bigint AD_USER_ID PK,FK
+    bigint R_REQUEST_ID PK,FK
+  }
+  ADEMPIERE__R_RESOLUTION {
+    bigint R_RESOLUTION_ID PK
+  }
+  ADEMPIERE__R_STANDARDRESPONSE {
+    bigint R_STANDARDRESPONSE_ID PK
+  }
+  ADEMPIERE__R_STATUS {
+    bigint R_STATUS_ID PK
+    bigint NEXT_STATUS_ID FK
+    bigint UPDATE_STATUS_ID FK
+    bigint R_STATUSCATEGORY_ID FK
+  }
+  ADEMPIERE__R_STATUSCATEGORY {
+    bigint R_STATUSCATEGORY_ID PK
+  }
+  ADEMPIERE__SSO_PRINCIPALCONFIG {
+    bigint SSO_PRINCIPALCONFIG_ID PK
+  }
+  ADEMPIERE__S_EXPENSETYPE {
+    bigint S_EXPENSETYPE_ID PK
+    bigint C_UOM_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint C_TAXCATEGORY_ID FK
+  }
+  ADEMPIERE__S_RESOURCE {
+    bigint S_RESOURCE_ID PK
+    bigint S_RESOURCETYPE_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__S_RESOURCEASSIGNMENT {
+    bigint S_RESOURCEASSIGNMENT_ID PK
+    bigint S_RESOURCE_ID FK
+  }
+  ADEMPIERE__S_RESOURCETYPE {
+    bigint S_RESOURCETYPE_ID PK
+    bigint C_UOM_ID FK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint C_TAXCATEGORY_ID FK
+  }
+  ADEMPIERE__S_RESOURCEUNAVAILABLE {
+    bigint S_RESOURCEUNAVAILABLE_ID PK
+    bigint S_RESOURCE_ID FK
+  }
+  ADEMPIERE__S_TIMEEXPENSE {
+    bigint S_TIMEEXPENSE_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint M_WAREHOUSE_ID FK
+  }
+  ADEMPIERE__S_TIMEEXPENSELINE {
+    bigint S_TIMEEXPENSELINE_ID PK
+    bigint S_TIMEEXPENSE_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint S_RESOURCEASSIGNMENT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint C_PROJECT_ID FK
+    bigint C_ACTIVITY_ID FK
+    bigint C_CAMPAIGN_ID FK
+    bigint C_INVOICELINE_ID FK
+    bigint C_UOM_ID FK
+    bigint C_ORDERLINE_ID FK
+    bigint C_PROJECTPHASE_ID FK
+    bigint C_PROJECTTASK_ID FK
+    bigint S_TIMETYPE_ID FK
+  }
+  ADEMPIERE__S_TIMETYPE {
+    bigint S_TIMETYPE_ID PK
+  }
+  ADEMPIERE__S_TRAINING {
+    bigint S_TRAINING_ID PK
+    bigint M_PRODUCT_CATEGORY_ID FK
+    bigint C_TAXCATEGORY_ID FK
+    bigint C_UOM_ID FK
+  }
+  ADEMPIERE__S_TRAINING_CLASS {
+    bigint S_TRAINING_CLASS_ID PK
+    bigint S_TRAINING_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__TEST {
+    bigint TEST_ID PK
+    bigint C_UOM_ID FK
+    bigint C_CURRENCY_ID FK
+    bigint C_LOCATION_ID FK
+    bigint ACCOUNT_ACCT FK
+    bigint C_PAYMENT_ID FK
+    bigint M_PRODUCT_ID FK
+    bigint C_BPARTNER_ID FK
+    bigint M_LOCATOR_ID FK
+    bigint AD_TABLE_ID FK
+  }
+  ADEMPIERE__TESTUU {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    varchar TESTUU_UU PK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__TESTUUDET {
+    bigint AD_CLIENT_ID FK
+    bigint AD_ORG_ID FK
+    varchar ALTTESTUU_UU FK
+    bigint CREATEDBY FK
+    varchar TESTUUDET_UU PK
+    varchar TESTUU_UU FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__TESTUU_TRL {
+    bigint AD_CLIENT_ID FK
+    varchar AD_LANGUAGE PK,FK
+    bigint AD_ORG_ID FK
+    bigint CREATEDBY FK
+    varchar TESTUU_UU PK,FK
+    bigint UPDATEDBY FK
+  }
+  ADEMPIERE__T_REPORT {
+    bigint AD_PINSTANCE_ID PK,FK
+    bigint PA_REPORTLINE_ID PK,FK
+    bigint RECORD_ID PK
+    bigint FACT_ACCT_ID PK
+  }
+  ADEMPIERE__U_BLACKLISTCHEQUE {
+    bigint U_BLACKLISTCHEQUE_ID PK
+  }
+  ADEMPIERE__U_POSTERMINAL {
+    bigint CARD_BANKACCOUNT_ID FK
+    bigint CARDTRANSFERBANKACCOUNT_ID FK
+    bigint CARDTRANSFERCASHBOOK_ID FK
+    bigint CASHTRANSFERBANKACCOUNT_ID FK
+    bigint CASHTRANSFERCASHBOOK_ID FK
+    bigint C_CASHBOOK_ID FK
+    bigint C_CASHBPARTNER_ID FK
+    bigint CHECK_BANKACCOUNT_ID FK
+    bigint CHECKTRANSFERBANKACCOUNT_ID FK
+    bigint CHECKTRANSFERCASHBOOK_ID FK
+    bigint C_TEMPLATEBPARTNER_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint PO_PRICELIST_ID FK
+    bigint SALESREP_ID FK
+    bigint SO_PRICELIST_ID FK
+    bigint U_POSTERMINAL_ID PK
+  }
+  ADEMPIERE__U_ROLEMENU {
+    bigint U_ROLEMENU_ID PK
+    bigint AD_ROLE_ID FK
+    bigint U_WEBMENU_ID FK
+  }
+  ADEMPIERE__U_WEBMENU {
+    bigint U_WEBMENU_ID PK
+    bigint PARENTMENU_ID FK
+  }
+  ADEMPIERE__U_WEB_PROPERTIES {
+    bigint U_WEB_PROPERTIES_ID PK
+  }
+  ADEMPIERE__WS_WEBSERVICE {
+    bigint WS_WEBSERVICE_ID PK
+  }
+  ADEMPIERE__WS_WEBSERVICEFIELDINPUT {
+    bigint AD_COLUMN_ID FK
+    bigint WS_WEBSERVICEFIELDINPUT_ID PK
+    bigint WS_WEBSERVICETYPE_ID FK
+    bigint AD_REFERENCE_ID FK
+    bigint AD_REFERENCE_VALUE_ID FK
+  }
+  ADEMPIERE__WS_WEBSERVICEFIELDOUTPUT {
+    bigint AD_COLUMN_ID FK
+    bigint WS_WEBSERVICEFIELDOUTPUT_ID PK
+    bigint WS_WEBSERVICETYPE_ID FK
+  }
+  ADEMPIERE__WS_WEBSERVICEMETHOD {
+    bigint WS_WEBSERVICE_ID FK
+    bigint WS_WEBSERVICEMETHOD_ID PK
+  }
+  ADEMPIERE__WS_WEBSERVICETYPE {
+    bigint AD_TABLE_ID FK
+    bigint WS_WEBSERVICE_ID FK
+    bigint WS_WEBSERVICEMETHOD_ID FK
+    bigint WS_WEBSERVICETYPE_ID PK
+  }
+  ADEMPIERE__WS_WEBSERVICETYPEACCESS {
+    bigint AD_ROLE_ID PK,FK
+    bigint WS_WEBSERVICETYPE_ID PK,FK
+  }
+  ADEMPIERE__WS_WEBSERVICE_PARA {
+    bigint WS_WEBSERVICE_PARA_ID PK
+    bigint WS_WEBSERVICETYPE_ID FK
+  }
+  ADEMPIERE__W_ADVERTISEMENT {
+    bigint W_ADVERTISEMENT_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint AD_USER_ID FK
+    bigint W_CLICKCOUNT_ID FK
+    bigint W_COUNTERCOUNT_ID FK
+  }
+  ADEMPIERE__W_BASKET {
+    bigint W_BASKET_ID PK
+    bigint C_BPARTNER_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__W_BASKETLINE {
+    bigint W_BASKETLINE_ID PK
+    bigint W_BASKET_ID FK
+    bigint M_PRODUCT_ID FK
+  }
+  ADEMPIERE__W_CLICK {
+    bigint W_CLICK_ID PK
+    bigint W_CLICKCOUNT_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__W_CLICKCOUNT {
+    bigint W_CLICKCOUNT_ID PK
+    bigint C_BPARTNER_ID FK
+  }
+  ADEMPIERE__W_COUNTER {
+    bigint W_COUNTER_ID PK
+    bigint W_COUNTERCOUNT_ID FK
+    bigint AD_USER_ID FK
+  }
+  ADEMPIERE__W_COUNTERCOUNT {
+    bigint W_COUNTERCOUNT_ID PK
+    bigint C_BPARTNER_ID FK
+  }
+  ADEMPIERE__W_MAILMSG {
+    bigint W_MAILMSG_ID PK
+    bigint W_STORE_ID FK
+  }
+  ADEMPIERE__W_MAILMSG_TRL {
+    bigint W_MAILMSG_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__W_STORE {
+    bigint W_STORE_ID PK
+    bigint AD_CLIENT_ID FK
+    bigint SALESREP_ID FK
+    bigint M_WAREHOUSE_ID FK
+    bigint M_PRICELIST_ID FK
+    bigint C_PAYMENTTERM_ID FK
+  }
+  ADEMPIERE__W_STORE_TRL {
+    bigint W_STORE_ID PK,FK
+    varchar AD_LANGUAGE PK,FK
+  }
+  ADEMPIERE__AD_ALERT }o--o| ADEMPIERE__AD_ALERTPROCESSOR : "AD_ALERTPROCESSOR_ID"
+  ADEMPIERE__AD_ALERTPROCESSOR }o--|| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__AD_ALERTPROCESSOR }o--|| ADEMPIERE__AD_SCHEDULE : "AD_SCHEDULE_ID"
+  ADEMPIERE__AD_ALERTRECIPIENT }o--|| ADEMPIERE__AD_ALERT : "AD_ALERT_ID"
+  ADEMPIERE__AD_ALERTRECIPIENT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_ALERTRECIPIENT }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_ALERTRULE }o--|| ADEMPIERE__AD_ALERT : "AD_ALERT_ID"
+  ADEMPIERE__AD_ALERTRULE }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_ARCHIVE }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_ARCHIVE }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_ARCHIVE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__AD_ARCHIVE }o--o| ADEMPIERE__AD_STORAGEPROVIDER : "AD_STORAGEPROVIDER_ID"
+  ADEMPIERE__AD_ATTACHMENT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_ATTACHMENT }o--o| ADEMPIERE__AD_STORAGEPROVIDER : "AD_STORAGEPROVIDER_ID"
+  ADEMPIERE__AD_ATTACHMENTNOTE }o--|| ADEMPIERE__AD_ATTACHMENT : "AD_ATTACHMENT_ID"
+  ADEMPIERE__AD_ATTACHMENTNOTE }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_ATTRIBUTE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_ATTRIBUTE }o--|| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_ATTRIBUTE }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__AD_ATTRIBUTE }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_ATTRIBUTE_VALUE }o--|| ADEMPIERE__AD_ATTRIBUTE : "AD_ATTRIBUTE_ID"
+  ADEMPIERE__AD_AUTHORIZATIONACCOUNT }o--o| ADEMPIERE__AD_AUTHORIZATIONCREDENTIAL : "AD_AUTHORIZATIONCREDENTIAL_ID"
+  ADEMPIERE__AD_AUTHORIZATIONACCOUNT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_AUTHORIZATIONCREDENTIAL }o--|| ADEMPIERE__AD_AUTHORIZATIONPROVIDER : "AD_AUTHORIZATIONPROVIDER_ID"
+  ADEMPIERE__AD_AUTHORIZATIONSCOPEPROV }o--o| ADEMPIERE__AD_AUTHORIZATIONPROVIDER : "AD_AUTHORIZATIONPROVIDER_ID"
+  ADEMPIERE__AD_BROADCASTMESSAGE }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_BROADCASTMESSAGE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_BROADCASTMESSAGE }o--o| ADEMPIERE__AD_CLIENT : "NOTIFICATION_CLIENT_ID"
+  ADEMPIERE__AD_BROADCASTMESSAGE_TRL }o--|| ADEMPIERE__AD_BROADCASTMESSAGE : "AD_BROADCASTMESSAGE_ID"
+  ADEMPIERE__AD_BROADCASTMESSAGE_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_BROADCASTMESSAGE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_BROADCASTMESSAGE_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_BROADCASTMESSAGE_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_BROADCASTMESSAGE_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_CHART }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_CHARTDATASOURCE }o--|| ADEMPIERE__AD_CHART : "AD_CHART_ID"
+  ADEMPIERE__AD_CHARTDATASOURCE }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_CHARTDATASOURCE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_CHARTDATASOURCE_TRL }o--|| ADEMPIERE__AD_CHARTDATASOURCE : "AD_CHARTDATASOURCE_ID"
+  ADEMPIERE__AD_CHARTDATASOURCE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_CHART_TRL }o--|| ADEMPIERE__AD_CHART : "AD_CHART_ID"
+  ADEMPIERE__AD_CHART_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_CHART_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_CHART_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_CHART_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_CHART_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_CLIENT }o--o| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_CLIENT }o--o| ADEMPIERE__AD_REPLICATIONSTRATEGY : "AD_REPLICATIONSTRATEGY_ID"
+  ADEMPIERE__AD_CLIENT }o--o| ADEMPIERE__AD_PASSWORDRULE : "AD_PASSWORDRULE_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__C_CALENDAR : "C_CALENDAR_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA1_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__C_UOM : "C_UOM_VOLUME_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__C_UOM : "C_UOM_WEIGHT_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__C_UOM : "C_UOM_LENGTH_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__C_UOM : "C_UOM_TIME_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_TREE : "AD_TREE_MENU_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_TREE : "AD_TREE_ORG_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_TREE : "AD_TREE_BPARTNER_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_TREE : "AD_TREE_PROJECT_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_TREE : "AD_TREE_SALESREGION_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_TREE : "AD_TREE_PRODUCT_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCTFREIGHT_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNERCASHTRX_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_TREE : "AD_TREE_ACTIVITY_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_TREE : "AD_TREE_CAMPAIGN_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_IMAGE : "LOGO_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_IMAGE : "LOGOREPORT_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_IMAGE : "LOGOWEB_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_STORAGEPROVIDER : "AD_STORAGEPROVIDER_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_STORAGEPROVIDER : "STORAGEARCHIVE_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__C_CHARGE : "C_CHARGEFREIGHT_ID"
+  ADEMPIERE__AD_CLIENTINFO }o--o| ADEMPIERE__AD_STORAGEPROVIDER : "STORAGEIMAGE_ID"
+  ADEMPIERE__AD_CLIENTSHARE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_CLIENTSHARE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_CLIENTSHARE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_COLOR }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__AD_COLOR_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_COLOR_TRL }o--|| ADEMPIERE__AD_COLOR : "AD_COLOR_ID"
+  ADEMPIERE__AD_COLOR_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_COLOR_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_COLOR_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_COLOR_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_COLUMN }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_COLUMN }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_COLUMN }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_COLUMN }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_COLUMN }o--|| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_COLUMN }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__AD_COLUMN }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_COLUMN }o--o| ADEMPIERE__AD_ELEMENT : "AD_ELEMENT_ID"
+  ADEMPIERE__AD_COLUMN }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_COLUMN }o--o| ADEMPIERE__AD_CHART : "AD_CHART_ID"
+  ADEMPIERE__AD_COLUMN }o--o| ADEMPIERE__PA_DASHBOARDCONTENT : "PA_DASHBOARDCONTENT_ID"
+  ADEMPIERE__AD_COLUMN }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_LOOKUP_ID"
+  ADEMPIERE__AD_COLUMN }o--o| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_COLUMN }o--o| ADEMPIERE__AD_MESSAGE : "FKCONSTRAINTMSG_ID"
+  ADEMPIERE__AD_COLUMN_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_COLUMN_ACCESS }o--|| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_COLUMN_ACCESS }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_COLUMN_TRL }o--|| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_COLUMN_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_CTXHELPMSG }o--|| ADEMPIERE__AD_CTXHELP : "AD_CTXHELP_ID"
+  ADEMPIERE__AD_CTXHELPMSG_TRL }o--|| ADEMPIERE__AD_CTXHELPMSG : "AD_CTXHELPMSG_ID"
+  ADEMPIERE__AD_CTXHELPMSG_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_CTXHELPSUGGESTION }o--|| ADEMPIERE__AD_CTXHELP : "AD_CTXHELP_ID"
+  ADEMPIERE__AD_CTXHELPSUGGESTION }o--|| ADEMPIERE__AD_CTXHELPMSG : "AD_CTXHELPMSG_ID"
+  ADEMPIERE__AD_CTXHELPSUGGESTION }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_CTXHELPSUGGESTION }o--|| ADEMPIERE__AD_CLIENT : "AD_USERCLIENT_ID"
+  ADEMPIERE__AD_CTXHELPSUGGESTION }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_DESKTOP }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__AD_DESKTOP }o--o| ADEMPIERE__AD_COLOR : "AD_COLOR_ID"
+  ADEMPIERE__AD_DESKTOPWORKBENCH }o--|| ADEMPIERE__AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE__AD_DESKTOPWORKBENCH }o--|| ADEMPIERE__AD_DESKTOP : "AD_DESKTOP_ID"
+  ADEMPIERE__AD_DESKTOP_TRL }o--|| ADEMPIERE__AD_DESKTOP : "AD_DESKTOP_ID"
+  ADEMPIERE__AD_DESKTOP_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS }o--|| ADEMPIERE__AD_REF_LIST : "AD_REF_LIST_ID"
+  ADEMPIERE__AD_ELEMENT }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_ELEMENT_TRL }o--|| ADEMPIERE__AD_ELEMENT : "AD_ELEMENT_ID"
+  ADEMPIERE__AD_ELEMENT_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_ERROR }o--o| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_FIELD }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_FIELD }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_FIELD }o--|| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_FIELDGROUP : "AD_FIELDGROUP_ID"
+  ADEMPIERE__AD_FIELD }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_TAB : "INCLUDED_TAB_ID"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_STYLE : "AD_LABELSTYLE_ID"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_STYLE : "AD_FIELDSTYLE_ID"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_LOOKUP_ID"
+  ADEMPIERE__AD_FIELD }o--o| ADEMPIERE__AD_CHART : "AD_CHART_ID"
+  ADEMPIERE__AD_FIELDGROUP }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_FIELDGROUP_TRL }o--|| ADEMPIERE__AD_FIELDGROUP : "AD_FIELDGROUP_ID"
+  ADEMPIERE__AD_FIELDGROUP_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_FIELDSUGGESTION }o--|| ADEMPIERE__AD_FIELD : "AD_FIELD_ID"
+  ADEMPIERE__AD_FIELDSUGGESTION }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_FIELDSUGGESTION }o--|| ADEMPIERE__AD_CLIENT : "AD_USERCLIENT_ID"
+  ADEMPIERE__AD_FIELDSUGGESTION }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_FIELD_TRL }o--|| ADEMPIERE__AD_FIELD : "AD_FIELD_ID"
+  ADEMPIERE__AD_FIELD_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_FIND }o--|| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_FORM }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_FORM }o--o| ADEMPIERE__AD_CTXHELP : "AD_CTXHELP_ID"
+  ADEMPIERE__AD_FORM_ACCESS }o--|| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_FORM_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_FORM_TRL }o--|| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_FORM_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_HOUSEKEEPING }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_IMAGE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_IMAGE }o--o| ADEMPIERE__AD_STORAGEPROVIDER : "AD_STORAGEPROVIDER_ID"
+  ADEMPIERE__AD_IMPFORMAT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_IMPFORMAT_ROW }o--|| ADEMPIERE__AD_IMPFORMAT : "AD_IMPFORMAT_ID"
+  ADEMPIERE__AD_IMPFORMAT_ROW }o--|| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_IMPORTTEMPLATE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_IMPORTTEMPLATE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_IMPORTTEMPLATE }o--|| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_IMPORTTEMPLATE }o--|| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_IMPORTTEMPLATE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_IMPORTTEMPLATE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_IMPORTTEMPLATEACCESS }o--o| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_IMPORTTEMPLATEACCESS }o--o| ADEMPIERE__AD_IMPORTTEMPLATE : "AD_IMPORTTEMPLATE_ID"
+  ADEMPIERE__AD_IMPORTTEMPLATEACCESS }o--o| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_IMPORTTEMPLATEACCESS }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_IMPORTTEMPLATEACCESS }o--o| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_IMPORTTEMPLATEACCESS }o--o| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_INDEXCOLUMN }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_INDEXCOLUMN }o--|| ADEMPIERE__AD_TABLEINDEX : "AD_TABLEINDEX_ID"
+  ADEMPIERE__AD_INDEXCOLUMN }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_INFOCOLUMN }o--|| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_INFOCOLUMN }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_INFOCOLUMN }o--o| ADEMPIERE__AD_ELEMENT : "AD_ELEMENT_ID"
+  ADEMPIERE__AD_INFOCOLUMN }o--|| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_INFOCOLUMN }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__AD_INFOCOLUMN }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_INFOCOLUMN }o--o| ADEMPIERE__AD_STYLE : "AD_FIELDSTYLE_ID"
+  ADEMPIERE__AD_INFOCOLUMN_TRL }o--|| ADEMPIERE__AD_INFOCOLUMN : "AD_INFOCOLUMN_ID"
+  ADEMPIERE__AD_INFOCOLUMN_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_INFOPROCESS }o--|| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_INFOPROCESS }o--o| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_INFOPROCESS }o--o| ADEMPIERE__AD_INFOCOLUMN : "AD_INFOCOLUMN_ID"
+  ADEMPIERE__AD_INFOPROCESS }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_INFORELATED }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_INFORELATED }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_INFORELATED }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_INFORELATED }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_INFORELATED }o--|| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_INFORELATED }o--|| ADEMPIERE__AD_INFOWINDOW : "RELATEDINFO_ID"
+  ADEMPIERE__AD_INFORELATED }o--|| ADEMPIERE__AD_INFOCOLUMN : "RELATEDCOLUMN_ID"
+  ADEMPIERE__AD_INFORELATED }o--o| ADEMPIERE__AD_INFOCOLUMN : "PARENTRELATEDCOLUMN_ID"
+  ADEMPIERE__AD_INFORELATED }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_INFOWINDOW }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_INFOWINDOW }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_INFOWINDOW }o--o| ADEMPIERE__AD_CTXHELP : "AD_CTXHELP_ID"
+  ADEMPIERE__AD_INFOWINDOW }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_INFOWINDOW }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_INFOWINDOW }o--o| ADEMPIERE__AD_WINDOW : "PO_WINDOW_ID"
+  ADEMPIERE__AD_INFOWINDOW_ACCESS }o--|| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_INFOWINDOW_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_INFOWINDOW_TRL }o--|| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_INFOWINDOW_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_ISSUE }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__AD_ISSUE }o--o| ADEMPIERE__R_REQUEST : "R_REQUEST_ID"
+  ADEMPIERE__AD_ISSUE }o--o| ADEMPIERE__R_ISSUEKNOWN : "R_ISSUEKNOWN_ID"
+  ADEMPIERE__AD_ISSUE }o--o| ADEMPIERE__R_ISSUEPROJECT : "R_ISSUEPROJECT_ID"
+  ADEMPIERE__AD_ISSUE }o--o| ADEMPIERE__R_ISSUEUSER : "R_ISSUEUSER_ID"
+  ADEMPIERE__AD_ISSUE }o--o| ADEMPIERE__R_ISSUESYSTEM : "R_ISSUESYSTEM_ID"
+  ADEMPIERE__AD_ISSUE }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_ISSUE }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_ISSUE }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_LABEL }o--o| ADEMPIERE__AD_LABELCATEGORY : "AD_LABELCATEGORY_ID"
+  ADEMPIERE__AD_LABEL }o--o| ADEMPIERE__AD_STYLE : "AD_LABELSTYLE_ID"
+  ADEMPIERE__AD_LABELASSIGNMENT }o--|| ADEMPIERE__AD_LABEL : "AD_LABEL_ID"
+  ADEMPIERE__AD_LABELASSIGNMENT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_LABELCATEGORY }o--o| ADEMPIERE__AD_STYLE : "AD_LABELSTYLE_ID"
+  ADEMPIERE__AD_LABELCATEGORYTABLE }o--|| ADEMPIERE__AD_LABELCATEGORY : "AD_LABELCATEGORY_ID"
+  ADEMPIERE__AD_LABELCATEGORYTABLE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_LABELCATEGORY_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_LABELCATEGORY_TRL }o--|| ADEMPIERE__AD_LABELCATEGORY : "AD_LABELCATEGORY_ID"
+  ADEMPIERE__AD_LABELCATEGORY_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_LABELCATEGORY_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_LABELCATEGORY_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_LABELCATEGORY_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_LABELPRINTERFUNCTION }o--|| ADEMPIERE__AD_LABELPRINTER : "AD_LABELPRINTER_ID"
+  ADEMPIERE__AD_LABEL_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_LABEL_TRL }o--|| ADEMPIERE__AD_LABEL : "AD_LABEL_ID"
+  ADEMPIERE__AD_LABEL_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_LABEL_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_LABEL_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_LABEL_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_LANGUAGE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_LANGUAGE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_LANGUAGE }o--o| ADEMPIERE__AD_PRINTPAPER : "AD_PRINTPAPER_ID"
+  ADEMPIERE__AD_LDAPACCESS }o--|| ADEMPIERE__AD_LDAPPROCESSOR : "AD_LDAPPROCESSOR_ID"
+  ADEMPIERE__AD_LDAPACCESS }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_LDAPACCESS }o--o| ADEMPIERE__R_INTERESTAREA : "R_INTERESTAREA_ID"
+  ADEMPIERE__AD_LDAPPROCESSOR }o--|| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__AD_MENU }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_MENU }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_MENU }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_MENU }o--o| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_MENU }o--o| ADEMPIERE__AD_TASK : "AD_TASK_ID"
+  ADEMPIERE__AD_MENU }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_MENU }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_MENU }o--o| ADEMPIERE__AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE__AD_MENU }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_MENU }o--o| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_MENU_TRL }o--|| ADEMPIERE__AD_MENU : "AD_MENU_ID"
+  ADEMPIERE__AD_MENU_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_MESSAGE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_MESSAGE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_MESSAGE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_MESSAGE_TRL }o--|| ADEMPIERE__AD_MESSAGE : "AD_MESSAGE_ID"
+  ADEMPIERE__AD_MESSAGE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_MODELGENERATORTEMPLATE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_MODELGENERATORTEMPLATE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_MODELGENERATORTEMPLATE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_MODELGENERATORTEMPLATE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_MODELVALIDATOR }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_MODIFICATION }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_NOTE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_NOTE }o--|| ADEMPIERE__AD_MESSAGE : "AD_MESSAGE_ID"
+  ADEMPIERE__AD_NOTE }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_NOTE }o--o| ADEMPIERE__AD_WF_ACTIVITY : "AD_WF_ACTIVITY_ID"
+  ADEMPIERE__AD_NOTE }o--o| ADEMPIERE__AD_BROADCASTMESSAGE : "AD_BROADCASTMESSAGE_ID"
+  ADEMPIERE__AD_ORG }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_ORG }o--o| ADEMPIERE__AD_REPLICATIONSTRATEGY : "AD_REPLICATIONSTRATEGY_ID"
+  ADEMPIERE__AD_ORGINFO }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__AD_ORG : "PARENT_ORG_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__AD_ORGTYPE : "AD_ORGTYPE_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__C_BANK : "TRANSFERBANK_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__C_CASHBOOK : "TRANSFERCASHBOOK_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__M_WAREHOUSE : "DROPSHIP_WAREHOUSE_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__C_CALENDAR : "C_CALENDAR_ID"
+  ADEMPIERE__AD_ORGINFO }o--o| ADEMPIERE__AD_IMAGE : "LOGO_ID"
+  ADEMPIERE__AD_ORGTYPE }o--o| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_IMPFORMAT : "AD_IMPFORMAT_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_COMMON }o--o| ADEMPIERE__AD_MENU : "AD_MENU_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_IMPFORMAT : "AD_IMPFORMAT_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_MENU : "AD_MENU_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--|| ADEMPIERE__AD_PACKAGE_EXP : "AD_PACKAGE_EXP_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_MESSAGE : "AD_MESSAGE_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_MODELVALIDATOR : "AD_MODELVALIDATOR_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_ENTITYTYPE : "AD_ENTITYTYPE_ID"
+  ADEMPIERE__AD_PACKAGE_EXP_DETAIL }o--o| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_PACKAGE_IMP }o--o| ADEMPIERE__AD_PACKAGE_IMP_PROC : "AD_PACKAGE_IMP_PROC_ID"
+  ADEMPIERE__AD_PACKAGE_IMP_BACKUP }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_PACKAGE_IMP_BACKUP }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_PACKAGE_IMP_DETAIL }o--|| ADEMPIERE__AD_PACKAGE_IMP : "AD_PACKAGE_IMP_ID"
+  ADEMPIERE__AD_PACKAGE_IMP_DETAIL }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_PACKAGE_UUID_MAP }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_PASSWORD_HISTORY }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_PASSWORD_HISTORY }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_PASSWORD_HISTORY }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_PASSWORD_HISTORY }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_PASSWORD_HISTORY }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_PINSTANCE }o--|| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_PINSTANCE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_PINSTANCE }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PINSTANCE }o--o| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE_ID"
+  ADEMPIERE__AD_PINSTANCE }o--o| ADEMPIERE__AD_SESSION : "AD_SESSION_ID"
+  ADEMPIERE__AD_PINSTANCE }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_PINSTANCE_PARA }o--|| ADEMPIERE__AD_PINSTANCE : "AD_PINSTANCE_ID"
+  ADEMPIERE__AD_POSTIT }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_POSTIT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_POSTIT }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_POSTIT }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_POSTIT }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_PREFERENCE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_PREFERENCE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_PREFERENCE }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_PREFERENCE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_PREFERENCE }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_PREFERENCE }o--o| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_PREFERENCE }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_PRINTCOLOR_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_PRINTCOLOR_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_PRINTCOLOR_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_PRINTCOLOR_TRL }o--|| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PRINTCOLOR_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_PRINTCOLOR_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__AD_PRINTFORMAT : "INVOICE_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__AD_PRINTFORMAT : "ORDER_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__AD_PRINTFORMAT : "REMITTANCE_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__AD_PRINTFORMAT : "SHIPMENT_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__R_MAILTEXT : "INVOICE_MAILTEXT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__R_MAILTEXT : "ORDER_MAILTEXT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__R_MAILTEXT : "REMITTANCE_MAILTEXT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__R_MAILTEXT : "SHIPMENT_MAILTEXT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__R_MAILTEXT : "PROJECT_MAILTEXT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__AD_PRINTFORMAT : "PROJECT_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__R_MAILTEXT : "MANUF_ORDER_MAILTEXT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__AD_PRINTFORMAT : "MANUF_ORDER_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__R_MAILTEXT : "DISTRIB_ORDER_MAILTEXT_ID"
+  ADEMPIERE__AD_PRINTFORM }o--o| ADEMPIERE__AD_PRINTFORMAT : "DISTRIB_ORDER_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORMAT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_PRINTFORMAT }o--|| ADEMPIERE__AD_PRINTPAPER : "AD_PRINTPAPER_ID"
+  ADEMPIERE__AD_PRINTFORMAT }o--|| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PRINTFORMAT }o--|| ADEMPIERE__AD_PRINTFONT : "AD_PRINTFONT_ID"
+  ADEMPIERE__AD_PRINTFORMAT }o--o| ADEMPIERE__AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE__AD_PRINTFORMAT }o--o| ADEMPIERE__AD_PRINTTABLEFORMAT : "AD_PRINTTABLEFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORMAT }o--o| ADEMPIERE__AD_PROCESS : "JASPERPROCESS_ID"
+  ADEMPIERE__AD_PRINTFORMAT }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_PRINTFORMAT }o--o| ADEMPIERE__AD_PRINTHEADERFOOTER : "AD_PRINTHEADERFOOTER_ID"
+  ADEMPIERE__AD_PRINTFORMATITEM }o--|| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORMATITEM }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_PRINTFORMATITEM }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMATCHILD_ID"
+  ADEMPIERE__AD_PRINTFORMATITEM }o--o| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PRINTFORMATITEM }o--o| ADEMPIERE__AD_PRINTFONT : "AD_PRINTFONT_ID"
+  ADEMPIERE__AD_PRINTFORMATITEM }o--o| ADEMPIERE__AD_PRINTGRAPH : "AD_PRINTGRAPH_ID"
+  ADEMPIERE__AD_PRINTFORMATITEM }o--o| ADEMPIERE__AD_STYLE : "AD_FIELDSTYLE_ID"
+  ADEMPIERE__AD_PRINTFORMATITEM_TRL }o--|| ADEMPIERE__AD_PRINTFORMATITEM : "AD_PRINTFORMATITEM_ID"
+  ADEMPIERE__AD_PRINTFORMATITEM_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_PRINTFORMAT_TRL }o--|| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTFORMAT_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_PRINTGRAPH }o--|| ADEMPIERE__AD_PRINTFORMATITEM : "DESCRIPTION_PRINTFORMATITEM_ID"
+  ADEMPIERE__AD_PRINTGRAPH }o--|| ADEMPIERE__AD_PRINTFORMATITEM : "DATA_PRINTFORMATITEM_ID"
+  ADEMPIERE__AD_PRINTGRAPH }o--o| ADEMPIERE__AD_PRINTFORMATITEM : "DATA1_PRINTFORMATITEM_ID"
+  ADEMPIERE__AD_PRINTGRAPH }o--o| ADEMPIERE__AD_PRINTFORMATITEM : "DATA2_PRINTFORMATITEM_ID"
+  ADEMPIERE__AD_PRINTGRAPH }o--o| ADEMPIERE__AD_PRINTFORMATITEM : "DATA3_PRINTFORMATITEM_ID"
+  ADEMPIERE__AD_PRINTGRAPH }o--o| ADEMPIERE__AD_PRINTFORMATITEM : "DATA4_PRINTFORMATITEM_ID"
+  ADEMPIERE__AD_PRINTGRAPH }o--|| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PRINTLABEL }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_PRINTLABEL }o--|| ADEMPIERE__AD_LABELPRINTER : "AD_LABELPRINTER_ID"
+  ADEMPIERE__AD_PRINTLABELLINE }o--|| ADEMPIERE__AD_PRINTLABEL : "AD_PRINTLABEL_ID"
+  ADEMPIERE__AD_PRINTLABELLINE }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_PRINTLABELLINE }o--|| ADEMPIERE__AD_LABELPRINTERFUNCTION : "AD_LABELPRINTERFUNCTION_ID"
+  ADEMPIERE__AD_PRINTLABELLINE_TRL }o--|| ADEMPIERE__AD_PRINTLABELLINE : "AD_PRINTLABELLINE_ID"
+  ADEMPIERE__AD_PRINTLABELLINE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_PRINTTABLEFORMAT }o--o| ADEMPIERE__AD_PRINTFONT : "HDR_PRINTFONT_ID"
+  ADEMPIERE__AD_PRINTTABLEFORMAT }o--o| ADEMPIERE__AD_PRINTCOLOR : "HDRTEXTFG_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PRINTTABLEFORMAT }o--o| ADEMPIERE__AD_PRINTCOLOR : "HDRTEXTBG_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PRINTTABLEFORMAT }o--o| ADEMPIERE__AD_PRINTCOLOR : "HDRLINE_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PRINTTABLEFORMAT }o--o| ADEMPIERE__AD_PRINTFONT : "FUNCT_PRINTFONT_ID"
+  ADEMPIERE__AD_PRINTTABLEFORMAT }o--o| ADEMPIERE__AD_PRINTCOLOR : "FUNCTBG_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PRINTTABLEFORMAT }o--o| ADEMPIERE__AD_PRINTCOLOR : "FUNCTFG_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PRINTTABLEFORMAT }o--o| ADEMPIERE__AD_PRINTCOLOR : "LINE_PRINTCOLOR_ID"
+  ADEMPIERE__AD_PRINTTABLEFORMAT }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__AD_PRIVATE_ACCESS }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_PRIVATE_ACCESS }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_PROCESS }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_PROCESS }o--o| ADEMPIERE__AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE__AD_PROCESS }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PROCESS }o--o| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_PROCESS }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_PROCESS }o--o| ADEMPIERE__AD_CTXHELP : "AD_CTXHELP_ID"
+  ADEMPIERE__AD_PROCESS_ACCESS }o--|| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_PROCESS_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_PROCESS_ACCESS }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_PROCESS_ACCESS }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_PROCESS_DRILLRULE }o--|| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_PROCESS_DRILLRULE }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_PROCESS_DRILLRULE }o--o| ADEMPIERE__AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE__AD_PROCESS_DRILLRULE }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__AD_PROCESS_DRILLRULE }o--|| ADEMPIERE__AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE__AD_PROCESS_DRILLRULE_PARA }o--|| ADEMPIERE__AD_PROCESS_DRILLRULE : "AD_PROCESS_DRILLRULE_ID"
+  ADEMPIERE__AD_PROCESS_DRILLRULE_PARA }o--|| ADEMPIERE__AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE__AD_PROCESS_DRILLRULE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_PROCESS_DRILLRULE_TRL }o--|| ADEMPIERE__AD_PROCESS_DRILLRULE : "AD_PROCESS_DRILLRULE_ID"
+  ADEMPIERE__AD_PROCESS_PARA }o--|| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_PROCESS_PARA }o--|| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_PROCESS_PARA }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__AD_PROCESS_PARA }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_PROCESS_PARA }o--o| ADEMPIERE__AD_ELEMENT : "AD_ELEMENT_ID"
+  ADEMPIERE__AD_PROCESS_PARA }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_PROCESS_PARA }o--o| ADEMPIERE__AD_FIELDGROUP : "AD_FIELDGROUP_ID"
+  ADEMPIERE__AD_PROCESS_PARA_TRL }o--|| ADEMPIERE__AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE__AD_PROCESS_PARA_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_PROCESS_TRL }o--|| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_PROCESS_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_RECENTITEM }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_RECENTITEM }o--o| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_RECENTITEM }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_RECENTITEM }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_RECENTITEM }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_RECORD_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_RECORD_ACCESS }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_REFERENCE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_REFERENCE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_REFERENCE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_REFERENCE }o--o| ADEMPIERE__AD_ELEMENT : "AD_ELEMENT_ID"
+  ADEMPIERE__AD_REFERENCE_TRL }o--|| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_REFERENCE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_REF_LIST }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_REF_LIST }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_REF_LIST }o--|| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_REF_LIST }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_REF_LIST_TRL }o--|| ADEMPIERE__AD_REF_LIST : "AD_REF_LIST_ID"
+  ADEMPIERE__AD_REF_LIST_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_REF_TABLE }o--|| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_REF_TABLE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_REF_TABLE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_REF_TABLE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_REF_TABLE }o--|| ADEMPIERE__AD_COLUMN : "AD_KEY"
+  ADEMPIERE__AD_REF_TABLE }o--|| ADEMPIERE__AD_COLUMN : "AD_DISPLAY"
+  ADEMPIERE__AD_REF_TABLE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_REF_TABLE }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_REF_TABLE }o--o| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_REGISTRATION }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__AD_REGISTRATION }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__AD_RELATIONTYPE }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_SOURCE_ID"
+  ADEMPIERE__AD_RELATIONTYPE }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_TARGET_ID"
+  ADEMPIERE__AD_RELATIONTYPE }o--o| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_REPLICATION }o--|| ADEMPIERE__AD_REPLICATIONSTRATEGY : "AD_REPLICATIONSTRATEGY_ID"
+  ADEMPIERE__AD_REPLICATION }o--o| ADEMPIERE__AD_CLIENT : "REMOTE_CLIENT_ID"
+  ADEMPIERE__AD_REPLICATION }o--o| ADEMPIERE__AD_ORG : "REMOTE_ORG_ID"
+  ADEMPIERE__AD_REPLICATIONDOCUMENT }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__AD_REPLICATIONDOCUMENT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_REPLICATIONSTRATEGY }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_REPLICATIONSTRATEGY }o--o| ADEMPIERE__EXP_PROCESSOR : "EXP_PROCESSOR_ID"
+  ADEMPIERE__AD_REPLICATIONTABLE }o--|| ADEMPIERE__AD_REPLICATIONSTRATEGY : "AD_REPLICATIONSTRATEGY_ID"
+  ADEMPIERE__AD_REPLICATIONTABLE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_REPLICATIONTABLE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_REPLICATION_RUN }o--|| ADEMPIERE__AD_REPLICATION : "AD_REPLICATION_ID"
+  ADEMPIERE__AD_REPORTVIEW }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_REPORTVIEW }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_REPORTVIEW_COL }o--|| ADEMPIERE__AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE__AD_REPORTVIEW_COL }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_REPORTVIEW_COLUMN }o--o| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_REPORTVIEW_COLUMN }o--|| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_REPORTVIEW_COLUMN }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_REPORTVIEW_COLUMN }o--|| ADEMPIERE__AD_REPORTVIEW : "AD_REPORTVIEW_ID"
+  ADEMPIERE__AD_REPORTVIEW_COLUMN }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_REPORTVIEW_COLUMN }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_ROLE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_ROLE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_ROLE }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__AD_ROLE }o--o| ADEMPIERE__AD_TREE : "AD_TREE_MENU_ID"
+  ADEMPIERE__AD_ROLE }o--o| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__AD_ROLE }o--o| ADEMPIERE__AD_TREE : "AD_TREE_ORG_ID"
+  ADEMPIERE__AD_ROLE_INCLUDED }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_ROLE_INCLUDED }o--|| ADEMPIERE__AD_ROLE : "INCLUDED_ROLE_ID"
+  ADEMPIERE__AD_ROLE_ORGACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_ROLE_ORGACCESS }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_RULE }o--o| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_SCHEDULER }o--|| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_SCHEDULER }o--|| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__AD_SCHEDULER }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_SCHEDULER }o--|| ADEMPIERE__AD_SCHEDULE : "AD_SCHEDULE_ID"
+  ADEMPIERE__AD_SCHEDULER }o--o| ADEMPIERE__R_MAILTEXT : "R_MAILTEXT_ID"
+  ADEMPIERE__AD_SCHEDULER }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__AD_SCHEDULERRECIPIENT }o--|| ADEMPIERE__AD_SCHEDULER : "AD_SCHEDULER_ID"
+  ADEMPIERE__AD_SCHEDULERRECIPIENT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_SCHEDULERRECIPIENT }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_SCHEDULERRECIPIENT }o--o| ADEMPIERE__AD_AUTHORIZATIONACCOUNT : "AD_AUTHORIZATIONACCOUNT_ID"
+  ADEMPIERE__AD_SCHEDULER_PARA }o--|| ADEMPIERE__AD_SCHEDULER : "AD_SCHEDULER_ID"
+  ADEMPIERE__AD_SCHEDULER_PARA }o--|| ADEMPIERE__AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE__AD_SEARCHDEFINITION }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_SEARCHDEFINITION }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_SEARCHDEFINITION }o--|| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_SEARCHDEFINITION }o--o| ADEMPIERE__AD_WINDOW : "PO_WINDOW_ID"
+  ADEMPIERE__AD_SEARCHDEFINITION }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_SEARCHDEFINITION }o--o| ADEMPIERE__AD_MESSAGE : "AD_MESSAGE_ID"
+  ADEMPIERE__AD_SEARCHDEFINITION }o--o| ADEMPIERE__AD_STYLE : "AD_STYLE_ID"
+  ADEMPIERE__AD_SEQUENCE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_SEQUENCE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_SEQUENCE_AUDIT }o--|| ADEMPIERE__AD_SEQUENCE : "AD_SEQUENCE_ID"
+  ADEMPIERE__AD_SEQUENCE_AUDIT }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_SEQUENCE_AUDIT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_SEQUENCE_AUDIT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_SEQUENCE_NO }o--|| ADEMPIERE__AD_SEQUENCE : "AD_SEQUENCE_ID"
+  ADEMPIERE__AD_SEQUENCE_NO }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_SEQUENCE_NO }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_SESSION }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_STATUSLINE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_STATUSLINE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_STATUSLINE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_STATUSLINE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_STATUSLINE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_STATUSLINE }o--|| ADEMPIERE__AD_MESSAGE : "AD_MESSAGE_ID"
+  ADEMPIERE__AD_STATUSLINE }o--o| ADEMPIERE__AD_STYLE : "AD_STYLE_ID"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--|| ADEMPIERE__AD_STATUSLINE : "AD_STATUSLINE_ID"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--o| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--o| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_STATUSLINEUSEDIN }o--o| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_STYLE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_STYLELINE }o--|| ADEMPIERE__AD_STYLE : "AD_STYLE_ID"
+  ADEMPIERE__AD_STYLELINE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_SYSCONFIG }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_TAB }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_TAB }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_TAB }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_TAB }o--|| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_TAB }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_TAB }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_TAB }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__AD_TAB }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMNSORTORDER_ID"
+  ADEMPIERE__AD_TAB }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMNSORTYESNO_ID"
+  ADEMPIERE__AD_TAB }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_TAB }o--o| ADEMPIERE__AD_TAB : "INCLUDED_TAB_ID"
+  ADEMPIERE__AD_TAB }o--o| ADEMPIERE__AD_COLUMN : "PARENT_COLUMN_ID"
+  ADEMPIERE__AD_TAB }o--o| ADEMPIERE__AD_CTXHELP : "AD_CTXHELP_ID"
+  ADEMPIERE__AD_TABLE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_TABLE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_TABLE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_TABLE }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_TABLE }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_TABLE }o--o| ADEMPIERE__AD_WINDOW : "PO_WINDOW_ID"
+  ADEMPIERE__AD_TABLEINDEX }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_TABLEINDEX }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_TABLEINDEX }o--o| ADEMPIERE__AD_MESSAGE : "AD_MESSAGE_ID"
+  ADEMPIERE__AD_TABLEPARTITION }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_TABLEPARTITION }o--|| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_TABLEPARTITION }o--o| ADEMPIERE__AD_TABLEPARTITION : "PARENT_TABLEPARTITION_ID"
+  ADEMPIERE__AD_TABLEVALRULE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_TABLEVALRULE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_TABLEVALRULE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_TABLEVALRULE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_TABLEVALRULE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_TABLEVALRULE }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_TABLEVALRULE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_TABLE_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_TABLE_ACCESS }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_TABLE_ACCESS }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_TABLE_ACCESS }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR }o--|| ADEMPIERE__AD_RULE : "AD_RULE_ID"
+  ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_TABLE_TRL }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_TABLE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_TAB_CUSTOMIZATION }o--o| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_TAB_CUSTOMIZATION }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_TAB_TRL }o--|| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_TAB_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_TASK }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_TASK }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_TASK }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_TASK }o--o| ADEMPIERE__AD_CTXHELP : "AD_CTXHELP_ID"
+  ADEMPIERE__AD_TASKINSTANCE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_TASKINSTANCE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_TASKINSTANCE }o--|| ADEMPIERE__AD_TASK : "AD_TASK_ID"
+  ADEMPIERE__AD_TASK_ACCESS }o--|| ADEMPIERE__AD_TASK : "AD_TASK_ID"
+  ADEMPIERE__AD_TASK_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_TASK_ACCESS }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_TASK_ACCESS }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_TASK_TRL }o--|| ADEMPIERE__AD_TASK : "AD_TASK_ID"
+  ADEMPIERE__AD_TASK_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_TOOLBARBUTTON }o--o| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_TOOLBARBUTTON }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_TOOLBARBUTTON }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_TOOLBARBUTTONRESTRICT }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_TOOLBARBUTTONRESTRICT }o--o| ADEMPIERE__AD_TOOLBARBUTTON : "AD_TOOLBARBUTTON_ID"
+  ADEMPIERE__AD_TOOLBARBUTTONRESTRICT }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_TOOLBARBUTTONRESTRICT }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_TOOLBARBUTTONRESTRICT }o--o| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_TREE }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_TREE }o--o| ADEMPIERE__AD_COLUMN : "PARENT_COLUMN_ID"
+  ADEMPIERE__AD_TREEBAR }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREEBAR }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_TREENODE }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODEBP }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODECMC }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODECMM }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODECMS }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODECMT }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODEMM }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODEPR }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODEU1 }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODEU2 }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODEU3 }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREENODEU4 }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__AD_TREE_FAVORITE }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_TREE_FAVORITE_NODE }o--o| ADEMPIERE__AD_MENU : "AD_MENU_ID"
+  ADEMPIERE__AD_TREE_FAVORITE_NODE }o--|| ADEMPIERE__AD_TREE_FAVORITE : "AD_TREE_FAVORITE_ID"
+  ADEMPIERE__AD_TREE_FAVORITE_NODE }o--o| ADEMPIERE__AD_TREE_FAVORITE_NODE : "PARENT_ID"
+  ADEMPIERE__AD_USER }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_USER }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__C_GREETING : "C_GREETING_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__C_JOB : "C_JOB_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__C_LOCATION : "BP_LOCATION_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__R_MAILTEXT : "R_DEFAULTMAILTEXT_ID"
+  ADEMPIERE__AD_USER }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__AD_USERBPACCESS }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USERBPACCESS }o--o| ADEMPIERE__R_REQUESTTYPE : "R_REQUESTTYPE_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--|| ADEMPIERE__AD_USERDEF_TAB : "AD_USERDEF_TAB_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--|| ADEMPIERE__AD_FIELD : "AD_FIELD_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--o| ADEMPIERE__AD_STYLE : "AD_LABELSTYLE_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--o| ADEMPIERE__AD_STYLE : "AD_FIELDSTYLE_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--o| ADEMPIERE__PA_DASHBOARDCONTENT : "PA_DASHBOARDCONTENT_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_LOOKUP_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--o| ADEMPIERE__AD_FIELDGROUP : "AD_FIELDGROUP_ID"
+  ADEMPIERE__AD_USERDEF_FIELD }o--o| ADEMPIERE__AD_CHART : "AD_CHART_ID"
+  ADEMPIERE__AD_USERDEF_INFO }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_USERDEF_INFO }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USERDEF_INFO }o--|| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_USERDEF_INFO }o--o| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_USERDEF_INFO }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_USERDEF_INFO }o--o| ADEMPIERE__AD_WINDOW : "PO_WINDOW_ID"
+  ADEMPIERE__AD_USERDEF_INFO_COLUMN }o--|| ADEMPIERE__AD_INFOCOLUMN : "AD_INFOCOLUMN_ID"
+  ADEMPIERE__AD_USERDEF_INFO_COLUMN }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_USERDEF_INFO_COLUMN }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__AD_USERDEF_INFO_COLUMN }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_USERDEF_INFO_COLUMN }o--o| ADEMPIERE__AD_STYLE : "AD_FIELDSTYLE_ID"
+  ADEMPIERE__AD_USERDEF_INFO_COLUMN }o--|| ADEMPIERE__AD_USERDEF_INFO : "AD_USERDEF_INFO_ID"
+  ADEMPIERE__AD_USERDEF_INFO_RELATED }o--|| ADEMPIERE__AD_USERDEF_INFO : "AD_USERDEF_INFO_ID"
+  ADEMPIERE__AD_USERDEF_INFO_RELATED }o--|| ADEMPIERE__AD_INFORELATED : "AD_INFORELATED_ID"
+  ADEMPIERE__AD_USERDEF_PROC }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_USERDEF_PROC }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USERDEF_PROC }o--o| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_USERDEF_PROC }o--|| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_USERDEF_PROC_PARAMETER }o--|| ADEMPIERE__AD_USERDEF_PROC : "AD_USERDEF_PROC_ID"
+  ADEMPIERE__AD_USERDEF_PROC_PARAMETER }o--|| ADEMPIERE__AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE__AD_USERDEF_PROC_PARAMETER }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__AD_USERDEF_PROC_PARAMETER }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__AD_USERDEF_PROC_PARAMETER }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__AD_USERDEF_PROC_PARAMETER }o--o| ADEMPIERE__AD_FIELDGROUP : "AD_FIELDGROUP_ID"
+  ADEMPIERE__AD_USERDEF_TAB }o--|| ADEMPIERE__AD_USERDEF_WIN : "AD_USERDEF_WIN_ID"
+  ADEMPIERE__AD_USERDEF_TAB }o--|| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_USERDEF_TAB }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_USERDEF_THEME }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_USERDEF_THEME }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_USERDEF_THEME }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_USERDEF_THEME }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USERDEF_THEME }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_USERDEF_THEME }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_USERDEF_THEME_DETAIL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_USERDEF_THEME_DETAIL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_USERDEF_THEME_DETAIL }o--|| ADEMPIERE__AD_USERDEF_THEME : "AD_USERDEF_THEME_ID"
+  ADEMPIERE__AD_USERDEF_THEME_DETAIL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_USERDEF_THEME_DETAIL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_USERDEF_WIN }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_USERDEF_WIN }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USERDEF_WIN }o--|| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_USERDEF_WIN }o--o| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_USERMAIL }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USERMAIL }o--o| ADEMPIERE__R_MAILTEXT : "R_MAILTEXT_ID"
+  ADEMPIERE__AD_USERMAIL }o--o| ADEMPIERE__W_MAILMSG : "W_MAILMSG_ID"
+  ADEMPIERE__AD_USERPREFERENCE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_USERPREFERENCE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_USERPREFERENCE }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USERPREFERENCE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_USERPREFERENCE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_USERQUERY }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USERQUERY }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_USERQUERY }o--o| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__AD_USERQUERY }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_USERQUERY }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_USER_ORGACCESS }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USER_ORGACCESS }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_USER_ROLES }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USER_ROLES }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_USER_ROLES }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_USER_ROLES }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_USER_SUBSTITUTE }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_USER_SUBSTITUTE }o--|| ADEMPIERE__AD_USER : "SUBSTITUTE_ID"
+  ADEMPIERE__AD_VAL_RULE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_VAL_RULE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_VAL_RULE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_VERIFYMIGRATION }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_VERIFYMIGRATION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_VERIFYMIGRATION }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__AD_VERIFYMIGRATION }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__AD_VERIFYMIGRATION }o--|| ADEMPIERE__AD_PINSTANCE : "AD_PINSTANCE_ID"
+  ADEMPIERE__AD_VERIFYMIGRATION }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_VERIFYMIGRATION }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_VIEWCOLUMN }o--|| ADEMPIERE__AD_VIEWCOMPONENT : "AD_VIEWCOMPONENT_ID"
+  ADEMPIERE__AD_VIEWCOLUMN }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_VIEWCOMPONENT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_VIEWCOMPONENT }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_VIEWCOMPONENT }o--o| ADEMPIERE__AD_TABLE : "REFERENCED_TABLE_ID"
+  ADEMPIERE__AD_WF_ACTIVITY }o--|| ADEMPIERE__AD_WF_PROCESS : "AD_WF_PROCESS_ID"
+  ADEMPIERE__AD_WF_ACTIVITY }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__AD_WF_ACTIVITY }o--o| ADEMPIERE__AD_WF_RESPONSIBLE : "AD_WF_RESPONSIBLE_ID"
+  ADEMPIERE__AD_WF_ACTIVITY }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_WF_ACTIVITY }o--o| ADEMPIERE__AD_MESSAGE : "AD_MESSAGE_ID"
+  ADEMPIERE__AD_WF_ACTIVITY }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_WF_ACTIVITY }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_WF_ACTIVITYAPPROVER }o--|| ADEMPIERE__AD_WF_ACTIVITY : "AD_WF_ACTIVITY_ID"
+  ADEMPIERE__AD_WF_ACTIVITYAPPROVER }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_WF_ACTIVITYRESULT }o--|| ADEMPIERE__AD_WF_ACTIVITY : "AD_WF_ACTIVITY_ID"
+  ADEMPIERE__AD_WF_BLOCK }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_WF_EVENTAUDIT }o--|| ADEMPIERE__AD_WF_PROCESS : "AD_WF_PROCESS_ID"
+  ADEMPIERE__AD_WF_EVENTAUDIT }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__AD_WF_EVENTAUDIT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_WF_EVENTAUDIT }o--|| ADEMPIERE__AD_WF_RESPONSIBLE : "AD_WF_RESPONSIBLE_ID"
+  ADEMPIERE__AD_WF_EVENTAUDIT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_WF_NEXTCONDITION }o--|| ADEMPIERE__AD_WF_NODENEXT : "AD_WF_NODENEXT_ID"
+  ADEMPIERE__AD_WF_NEXTCONDITION }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_WF_NEXTCONDITION }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_WF_NODE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_WF_NODE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_WF_NODE }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_WORKFLOW : "WORKFLOW_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_TASK : "AD_TASK_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_WF_NODE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_WF_BLOCK : "AD_WF_BLOCK_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_WF_RESPONSIBLE : "AD_WF_RESPONSIBLE_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__R_MAILTEXT : "R_MAILTEXT_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_CTXHELP : "AD_CTXHELP_ID"
+  ADEMPIERE__AD_WF_NODE }o--o| ADEMPIERE__AD_INFOWINDOW : "AD_INFOWINDOW_ID"
+  ADEMPIERE__AD_WF_NODENEXT }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_WF_NODENEXT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_WF_NODENEXT }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__AD_WF_NODENEXT }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NEXT_ID"
+  ADEMPIERE__AD_WF_NODENEXT }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_WF_NODE_PARA }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__AD_WF_NODE_PARA }o--o| ADEMPIERE__AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE__AD_WF_NODE_PARA }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_WF_NODE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_WF_NODE_TRL }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__AD_WF_PROCESS }o--|| ADEMPIERE__AD_WF_PROCESS : "AD_WF_PROCESS_ID"
+  ADEMPIERE__AD_WF_PROCESS }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_WF_PROCESS }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_WF_PROCESS }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_WF_PROCESS }o--|| ADEMPIERE__AD_WF_RESPONSIBLE : "AD_WF_RESPONSIBLE_ID"
+  ADEMPIERE__AD_WF_PROCESS }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_WF_PROCESS }o--o| ADEMPIERE__AD_MESSAGE : "AD_MESSAGE_ID"
+  ADEMPIERE__AD_WF_PROCESS }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_WF_PROCESSDATA }o--|| ADEMPIERE__AD_WF_PROCESS : "AD_WF_PROCESS_ID"
+  ADEMPIERE__AD_WF_RESPONSIBLE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_WF_RESPONSIBLE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_WF_RESPONSIBLE }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_WF_RESPONSIBLE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_WINDOW }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_WINDOW }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_WINDOW }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_WINDOW }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__AD_WINDOW }o--o| ADEMPIERE__AD_COLOR : "AD_COLOR_ID"
+  ADEMPIERE__AD_WINDOW_ACCESS }o--|| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_WINDOW_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_WINDOW_ACCESS }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_WINDOW_ACCESS }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_WINDOW_TRL }o--|| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_WINDOW_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_WIZARDPROCESS }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__AD_WIZARDPROCESS }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_WLISTBOX_CUSTOMIZATION }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__AD_WORKBENCH }o--|| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__AD_WORKBENCH }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__AD_WORKBENCH }o--o| ADEMPIERE__AD_COLOR : "AD_COLOR_ID"
+  ADEMPIERE__AD_WORKBENCH }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_WORKBENCHWINDOW }o--|| ADEMPIERE__AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE__AD_WORKBENCHWINDOW }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_WORKBENCHWINDOW }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__AD_WORKBENCHWINDOW }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__AD_WORKBENCHWINDOW }o--o| ADEMPIERE__AD_TASK : "AD_TASK_ID"
+  ADEMPIERE__AD_WORKBENCHWINDOW }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_WORKBENCH_TRL }o--|| ADEMPIERE__AD_WORKBENCH : "AD_WORKBENCH_ID"
+  ADEMPIERE__AD_WORKBENCH_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_WORKFLOW }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_WORKFLOW }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_WORKFLOW }o--o| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__AD_WORKFLOW }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__AD_WORKFLOW }o--o| ADEMPIERE__AD_WF_RESPONSIBLE : "AD_WF_RESPONSIBLE_ID"
+  ADEMPIERE__AD_WORKFLOW }o--o| ADEMPIERE__AD_WORKFLOWPROCESSOR : "AD_WORKFLOWPROCESSOR_ID"
+  ADEMPIERE__AD_WORKFLOW }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_WORKFLOW }o--o| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__AD_WORKFLOW }o--o| ADEMPIERE__AD_CTXHELP : "AD_CTXHELP_ID"
+  ADEMPIERE__AD_WORKFLOWPROCESSOR }o--|| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__AD_WORKFLOWPROCESSOR }o--|| ADEMPIERE__AD_SCHEDULE : "AD_SCHEDULE_ID"
+  ADEMPIERE__AD_WORKFLOW_ACCESS }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_WORKFLOW_ACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__AD_WORKFLOW_ACCESS }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__AD_WORKFLOW_ACCESS }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__AD_WORKFLOW_TRL }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__AD_WORKFLOW_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__AD_ZOOMCONDITION }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__AD_ZOOMCONDITION }o--|| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__AD_ZOOMCONDITION }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__ASP_CLIENTEXCEPTION }o--o| ADEMPIERE__AD_FIELD : "AD_FIELD_ID"
+  ADEMPIERE__ASP_CLIENTEXCEPTION }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__ASP_CLIENTEXCEPTION }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__ASP_CLIENTEXCEPTION }o--o| ADEMPIERE__AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE__ASP_CLIENTEXCEPTION }o--o| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__ASP_CLIENTEXCEPTION }o--o| ADEMPIERE__AD_TASK : "AD_TASK_ID"
+  ADEMPIERE__ASP_CLIENTEXCEPTION }o--o| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__ASP_CLIENTEXCEPTION }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__ASP_CLIENTEXCEPTION }o--o| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__ASP_CLIENTLEVEL }o--|| ADEMPIERE__ASP_LEVEL : "ASP_LEVEL_ID"
+  ADEMPIERE__ASP_CLIENTLEVEL }o--|| ADEMPIERE__ASP_MODULE : "ASP_MODULE_ID"
+  ADEMPIERE__ASP_FIELD }o--|| ADEMPIERE__AD_FIELD : "AD_FIELD_ID"
+  ADEMPIERE__ASP_FIELD }o--o| ADEMPIERE__ASP_TAB : "ASP_TAB_ID"
+  ADEMPIERE__ASP_FORM }o--|| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__ASP_FORM }o--|| ADEMPIERE__ASP_LEVEL : "ASP_LEVEL_ID"
+  ADEMPIERE__ASP_LEVEL }o--|| ADEMPIERE__ASP_MODULE : "ASP_MODULE_ID"
+  ADEMPIERE__ASP_PROCESS }o--|| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__ASP_PROCESS }o--|| ADEMPIERE__ASP_LEVEL : "ASP_LEVEL_ID"
+  ADEMPIERE__ASP_PROCESS_PARA }o--|| ADEMPIERE__AD_PROCESS_PARA : "AD_PROCESS_PARA_ID"
+  ADEMPIERE__ASP_PROCESS_PARA }o--o| ADEMPIERE__ASP_PROCESS : "ASP_PROCESS_ID"
+  ADEMPIERE__ASP_REF_LIST }o--|| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__ASP_REF_LIST }o--|| ADEMPIERE__AD_REF_LIST : "AD_REF_LIST_ID"
+  ADEMPIERE__ASP_REF_LIST }o--|| ADEMPIERE__ASP_LEVEL : "ASP_LEVEL_ID"
+  ADEMPIERE__ASP_TAB }o--|| ADEMPIERE__AD_TAB : "AD_TAB_ID"
+  ADEMPIERE__ASP_TAB }o--o| ADEMPIERE__ASP_WINDOW : "ASP_WINDOW_ID"
+  ADEMPIERE__ASP_TASK }o--|| ADEMPIERE__AD_TASK : "AD_TASK_ID"
+  ADEMPIERE__ASP_TASK }o--|| ADEMPIERE__ASP_LEVEL : "ASP_LEVEL_ID"
+  ADEMPIERE__ASP_WINDOW }o--|| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__ASP_WINDOW }o--|| ADEMPIERE__ASP_LEVEL : "ASP_LEVEL_ID"
+  ADEMPIERE__ASP_WORKFLOW }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__ASP_WORKFLOW }o--|| ADEMPIERE__ASP_LEVEL : "ASP_LEVEL_ID"
+  ADEMPIERE__A_ASSET }o--|| ADEMPIERE__A_ASSET_GROUP : "A_ASSET_GROUP_ID"
+  ADEMPIERE__A_ASSET }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNERSR_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__C_BPARTNER : "LEASE_BPARTNER_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__A_ASSET : "A_PARENT_ASSET_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__A_ASSET_CLASS : "A_ASSET_CLASS_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__A_ASSET_TYPE : "A_ASSET_TYPE_ID"
+  ADEMPIERE__A_ASSET }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--|| ADEMPIERE__A_DEPRECIATION : "A_DEPRECIATION_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_DEPRECIATION_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_ACCUMDEPRECIATION_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_ASSET_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_TABLE_HEADER : "A_DEPRECIATION_TABLE_HEADER_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_METHOD : "A_DEPRECIATION_METHOD_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_CONVENTION : "A_DEPRECIATION_CONV_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__A_ASSET_SPREAD : "A_ASSET_SPREAD_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_GAIN_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_COST_OFFSET_PRIOR_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_COST_OFFSET_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_ADEP_OFFSET_PRIOR_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_ADEP_OFFSET_CUR_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_REVENUE_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_LOSS_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_DEPEXP_OFFSET_ACCT"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_METHOD : "A_DEPRECIATION_METHOD_F_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--|| ADEMPIERE__A_DEPRECIATION : "A_DEPRECIATION_F_ID"
+  ADEMPIERE__A_ASSET_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_CONVENTION : "A_DEPRECIATION_CONV_F_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__GL_JOURNALBATCH : "GL_JOURNALBATCH_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__M_MATCHINV : "M_MATCHINV_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--|| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__A_ASSET_ADDITION }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__A_ASSET_RETIREMENT : "A_ASSET_RETIREMENT_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__A_ASSET_ADDITION : "A_ASSET_ADDITION_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_ACCUMDEPRECIATION_ACCT"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__A_ASSET : "A_PARENT_ASSET_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__A_DEPRECIATION_TABLE_HEADER : "A_DEPRECIATION_TABLE_HEADER_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_VALIDCOMBINATION : "C_VALIDCOMBINATION_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DEPRECIATION_ACCT"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_ASSET_ACCT"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_REVENUE_ACCT"
+  ADEMPIERE__A_ASSET_CHANGE }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_LOSS_ACCT"
+  ADEMPIERE__A_ASSET_CHANGE_AMT }o--|| ADEMPIERE__A_ASSET_CHANGE : "A_ASSET_CHANGE_ID"
+  ADEMPIERE__A_ASSET_CHANGE_AMT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_ASSET_DELIVERY }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_DELIVERY }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__A_ASSET_DELIVERY }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__A_ASSET_DELIVERY }o--o| ADEMPIERE__M_PRODUCTDOWNLOAD : "M_PRODUCTDOWNLOAD_ID"
+  ADEMPIERE__A_ASSET_DISPOSED }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_DISPOSED }o--o| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__A_ASSET_DISPOSED }o--o| ADEMPIERE__A_ASSET : "A_ASSET_TRADE_ID"
+  ADEMPIERE__A_ASSET_DISPOSED }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__A_ASSET_DISPOSED }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__A_ASSET_DISPOSED }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__A_ASSET_GROUP }o--o| ADEMPIERE__A_ASSET_CLASS : "A_ASSET_CLASS_ID"
+  ADEMPIERE__A_ASSET_GROUP }o--o| ADEMPIERE__A_ASSET_TYPE : "A_ASSET_TYPE_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--|| ADEMPIERE__A_ASSET_GROUP : "A_ASSET_GROUP_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_ASSET_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_DEPRECIATION_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_ACCUMDEPRECIATION_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--|| ADEMPIERE__A_DEPRECIATION : "A_DEPRECIATION_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_TABLE_HEADER : "A_DEPRECIATION_TABLE_HEADER_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_DEPEXP_OFFSET_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_COST_OFFSET_PRIOR_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_COST_OFFSET_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_ADEP_OFFSET_PRIOR_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_REVAL_ADEP_OFFSET_CUR_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_GAIN_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_METHOD : "A_DEPRECIATION_METHOD_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_CONVENTION : "A_DEPRECIATION_CONV_F_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_CONVENTION : "A_DEPRECIATION_CONV_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__A_DEPRECIATION_METHOD : "A_DEPRECIATION_METHOD_F_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--|| ADEMPIERE__A_DEPRECIATION : "A_DEPRECIATION_F_ID"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_REVENUE_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_LOSS_ACCT"
+  ADEMPIERE__A_ASSET_GROUP_TRL }o--|| ADEMPIERE__A_ASSET_GROUP : "A_ASSET_GROUP_ID"
+  ADEMPIERE__A_ASSET_GROUP_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__A_ASSET_GROUP_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__A_ASSET_GROUP_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__A_ASSET_GROUP_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__A_ASSET_GROUP_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__A_ASSET_INFO_FIN }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__A_ASSET_INFO_FIN }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_INFO_LIC }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_PRODUCT }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_PRODUCT }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__A_ASSET_PRODUCT }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__A_ASSET_PRODUCT }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__A_ASSET_RETIREMENT }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_RETIREMENT }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__A_ASSET_REVAL }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_REVAL_ENTRY }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__A_ASSET_REVAL_ENTRY }o--o| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__A_ASSET_REVAL_ENTRY }o--o| ADEMPIERE__GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE__A_ASSET_REVAL_ENTRY }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__A_ASSET_REVAL_ENTRY }o--o| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_ASSET_SPLIT }o--|| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__A_ASSET_SPLIT }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID_TO"
+  ADEMPIERE__A_ASSET_TRANSFER }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_ACCUMDEPRECIATION_ACCT"
+  ADEMPIERE__A_ASSET_TRANSFER }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DEPRECIATION_ACCT"
+  ADEMPIERE__A_ASSET_TRANSFER }o--o| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__A_ASSET_TRANSFER }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_ASSET_TRANSFER }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_ASSET_TRANSFER }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_ASSET_ACCT"
+  ADEMPIERE__A_ASSET_TRANSFER }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_ACCUMDEPRECIATION_NEW_ACCT"
+  ADEMPIERE__A_ASSET_TRANSFER }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_DEPRECIATION_NEW_ACCT"
+  ADEMPIERE__A_ASSET_TRANSFER }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_LOSS_ACCT"
+  ADEMPIERE__A_ASSET_TRANSFER }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_REVENUE_NEW_ACCT"
+  ADEMPIERE__A_ASSET_TRANSFER }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_REVENUE_ACCT"
+  ADEMPIERE__A_ASSET_TRANSFER }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_DISPOSAL_LOSS_NEW_ACCT"
+  ADEMPIERE__A_ASSET_TRANSFER }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_ASSET_NEW_ACCT"
+  ADEMPIERE__A_ASSET_USE }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_DEPRECIATION_BUILD }o--o| ADEMPIERE__A_ASSET : "A_END_ASSET_ID"
+  ADEMPIERE__A_DEPRECIATION_BUILD }o--o| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__A_DEPRECIATION_BUILD }o--o| ADEMPIERE__A_ASSET : "A_START_ASSET_ID"
+  ADEMPIERE__A_DEPRECIATION_ENTRY }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__A_DEPRECIATION_ENTRY }o--|| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__A_DEPRECIATION_ENTRY }o--o| ADEMPIERE__GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE__A_DEPRECIATION_ENTRY }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__A_DEPRECIATION_ENTRY }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_DEPRECIATION_EXP }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_DEPRECIATION_EXP }o--o| ADEMPIERE__C_VALIDCOMBINATION : "DR_ACCOUNT_ID"
+  ADEMPIERE__A_DEPRECIATION_EXP }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CR_ACCOUNT_ID"
+  ADEMPIERE__A_DEPRECIATION_EXP }o--o| ADEMPIERE__A_ASSET_ADDITION : "A_ASSET_ADDITION_ID"
+  ADEMPIERE__A_DEPRECIATION_EXP }o--o| ADEMPIERE__A_ASSET_DISPOSED : "A_ASSET_DISPOSED_ID"
+  ADEMPIERE__A_DEPRECIATION_EXP }o--o| ADEMPIERE__A_DEPRECIATION_ENTRY : "A_DEPRECIATION_ENTRY_ID"
+  ADEMPIERE__A_DEPRECIATION_EXP }o--o| ADEMPIERE__C_VALIDCOMBINATION : "A_ACCOUNT_NUMBER_ACCT"
+  ADEMPIERE__A_DEPRECIATION_EXP }o--o| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_DEPRECIATION_FORECAST }o--|| ADEMPIERE__A_ASSET : "A_END_ASSET_ID"
+  ADEMPIERE__A_DEPRECIATION_FORECAST }o--|| ADEMPIERE__A_ASSET : "A_START_ASSET_ID"
+  ADEMPIERE__A_DEPRECIATION_WORKFILE }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_DEPRECIATION_WORKFILE }o--o| ADEMPIERE__A_FUNDINGMODE : "A_FUNDINGMODE_ID"
+  ADEMPIERE__A_DEPRECIATION_WORKFILE }o--o| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_FUNDINGMODE_ACCT }o--|| ADEMPIERE__A_FUNDINGMODE : "A_FUNDINGMODE_ID"
+  ADEMPIERE__A_FUNDINGMODE_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__A_FUNDINGMODE_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "A_FUNDINGMODE_ACCT"
+  ADEMPIERE__A_REGISTRATION }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__A_REGISTRATION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__A_REGISTRATION }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__A_REGISTRATION }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__A_REGISTRATIONATTRIBUTE }o--|| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__A_REGISTRATIONATTRIBUTE }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__A_REGISTRATIONPRODUCT }o--|| ADEMPIERE__A_REGISTRATIONATTRIBUTE : "A_REGISTRATIONATTRIBUTE_ID"
+  ADEMPIERE__A_REGISTRATIONPRODUCT }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__A_REGISTRATIONVALUE }o--|| ADEMPIERE__A_REGISTRATION : "A_REGISTRATION_ID"
+  ADEMPIERE__A_REGISTRATIONVALUE }o--|| ADEMPIERE__A_REGISTRATIONATTRIBUTE : "A_REGISTRATIONATTRIBUTE_ID"
+  ADEMPIERE__B_BID }o--|| ADEMPIERE__B_TOPIC : "B_TOPIC_ID"
+  ADEMPIERE__B_BID }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__B_BID }o--|| ADEMPIERE__B_BUYER : "AD_USER_ID"
+  ADEMPIERE__B_BID }o--|| ADEMPIERE__B_BUYERFUNDS : "B_BUYERFUNDS_ID"
+  ADEMPIERE__B_BIDCOMMENT }o--|| ADEMPIERE__B_TOPIC : "B_TOPIC_ID"
+  ADEMPIERE__B_BIDCOMMENT }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__B_BUYER }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__B_BUYERFUNDS }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__B_BUYERFUNDS }o--|| ADEMPIERE__B_BUYER : "AD_USER_ID"
+  ADEMPIERE__B_BUYERFUNDS }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__B_BUYERFUNDS }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__B_OFFER }o--|| ADEMPIERE__B_TOPIC : "B_TOPIC_ID"
+  ADEMPIERE__B_OFFER }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__B_OFFER }o--|| ADEMPIERE__B_SELLER : "AD_USER_ID"
+  ADEMPIERE__B_OFFER }o--|| ADEMPIERE__B_SELLERFUNDS : "B_SELLERFUNDS_ID"
+  ADEMPIERE__B_SELLER }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__B_SELLERFUNDS }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__B_SELLERFUNDS }o--|| ADEMPIERE__B_SELLER : "AD_USER_ID"
+  ADEMPIERE__B_SELLERFUNDS }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__B_SELLERFUNDS }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__B_TOPIC }o--|| ADEMPIERE__B_TOPICTYPE : "B_TOPICTYPE_ID"
+  ADEMPIERE__B_TOPIC }o--|| ADEMPIERE__B_TOPICCATEGORY : "B_TOPICCATEGORY_ID"
+  ADEMPIERE__B_TOPICCATEGORY }o--|| ADEMPIERE__B_TOPICTYPE : "B_TOPICTYPE_ID"
+  ADEMPIERE__B_TOPICTYPE }o--|| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__B_TOPICTYPE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__B_TOPICTYPE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCTMEMBER_ID"
+  ADEMPIERE__CM_ACCESSCONTAINER }o--|| ADEMPIERE__CM_ACCESSPROFILE : "CM_ACCESSPROFILE_ID"
+  ADEMPIERE__CM_ACCESSCONTAINER }o--|| ADEMPIERE__CM_CONTAINER : "CM_CONTAINER_ID"
+  ADEMPIERE__CM_ACCESSLISTBPGROUP }o--|| ADEMPIERE__CM_ACCESSPROFILE : "CM_ACCESSPROFILE_ID"
+  ADEMPIERE__CM_ACCESSLISTBPGROUP }o--|| ADEMPIERE__C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE__CM_ACCESSLISTROLE }o--|| ADEMPIERE__CM_ACCESSPROFILE : "CM_ACCESSPROFILE_ID"
+  ADEMPIERE__CM_ACCESSLISTROLE }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__CM_ACCESSMEDIA }o--|| ADEMPIERE__CM_MEDIA : "CM_MEDIA_ID"
+  ADEMPIERE__CM_ACCESSMEDIA }o--|| ADEMPIERE__CM_ACCESSPROFILE : "CM_ACCESSPROFILE_ID"
+  ADEMPIERE__CM_ACCESSNEWSCHANNEL }o--|| ADEMPIERE__CM_ACCESSPROFILE : "CM_ACCESSPROFILE_ID"
+  ADEMPIERE__CM_ACCESSNEWSCHANNEL }o--|| ADEMPIERE__CM_NEWSCHANNEL : "CM_NEWSCHANNEL_ID"
+  ADEMPIERE__CM_ACCESSSTAGE }o--|| ADEMPIERE__CM_ACCESSPROFILE : "CM_ACCESSPROFILE_ID"
+  ADEMPIERE__CM_ACCESSSTAGE }o--|| ADEMPIERE__CM_CSTAGE : "CM_CSTAGE_ID"
+  ADEMPIERE__CM_AD }o--|| ADEMPIERE__CM_AD_CAT : "CM_AD_CAT_ID"
+  ADEMPIERE__CM_AD }o--|| ADEMPIERE__CM_MEDIA : "CM_MEDIA_ID"
+  ADEMPIERE__CM_AD_CAT }o--|| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__CM_BROADCASTSERVER }o--o| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__CM_CHAT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__CM_CHAT }o--o| ADEMPIERE__CM_CHATTYPE : "CM_CHATTYPE_ID"
+  ADEMPIERE__CM_CHATENTRY }o--|| ADEMPIERE__CM_CHAT : "CM_CHAT_ID"
+  ADEMPIERE__CM_CHATENTRY }o--o| ADEMPIERE__CM_CHATENTRY : "CM_CHATENTRYPARENT_ID"
+  ADEMPIERE__CM_CHATENTRY }o--o| ADEMPIERE__CM_CHATENTRY : "CM_CHATENTRYGRANDPARENT_ID"
+  ADEMPIERE__CM_CHATENTRY }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__CM_CHATTYPE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__CM_CHATTYPEUPDATE }o--|| ADEMPIERE__CM_CHATTYPE : "CM_CHATTYPE_ID"
+  ADEMPIERE__CM_CHATTYPEUPDATE }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__CM_CHATUPDATE }o--|| ADEMPIERE__CM_CHAT : "CM_CHAT_ID"
+  ADEMPIERE__CM_CHATUPDATE }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__CM_CONTAINER }o--|| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__CM_CONTAINER }o--o| ADEMPIERE__CM_TEMPLATE : "CM_TEMPLATE_ID"
+  ADEMPIERE__CM_CONTAINER }o--o| ADEMPIERE__CM_CONTAINER : "CM_CONTAINERLINK_ID"
+  ADEMPIERE__CM_CONTAINERTTABLE }o--|| ADEMPIERE__CM_CONTAINER : "CM_CONTAINER_ID"
+  ADEMPIERE__CM_CONTAINERTTABLE }o--|| ADEMPIERE__CM_TEMPLATETABLE : "CM_TEMPLATETABLE_ID"
+  ADEMPIERE__CM_CONTAINER_ELEMENT }o--|| ADEMPIERE__CM_CONTAINER : "CM_CONTAINER_ID"
+  ADEMPIERE__CM_CONTAINER_ELEMENT_TRL }o--|| ADEMPIERE__CM_CONTAINER_ELEMENT : "CM_CONTAINER_ELEMENT_ID"
+  ADEMPIERE__CM_CONTAINER_ELEMENT_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__CM_CONTAINER_TRL }o--|| ADEMPIERE__CM_CONTAINER : "CM_CONTAINER_ID"
+  ADEMPIERE__CM_CONTAINER_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__CM_CONTAINER_URL }o--|| ADEMPIERE__CM_CONTAINER : "CM_CONTAINER_ID"
+  ADEMPIERE__CM_CSTAGE }o--|| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__CM_CSTAGE }o--o| ADEMPIERE__CM_TEMPLATE : "CM_TEMPLATE_ID"
+  ADEMPIERE__CM_CSTAGE }o--o| ADEMPIERE__CM_CSTAGE : "CM_CSTAGELINK_ID"
+  ADEMPIERE__CM_CSTAGETTABLE }o--|| ADEMPIERE__CM_CSTAGE : "CM_CSTAGE_ID"
+  ADEMPIERE__CM_CSTAGETTABLE }o--|| ADEMPIERE__CM_TEMPLATETABLE : "CM_TEMPLATETABLE_ID"
+  ADEMPIERE__CM_CSTAGE_ELEMENT }o--|| ADEMPIERE__CM_CSTAGE : "CM_CSTAGE_ID"
+  ADEMPIERE__CM_CSTAGE_ELEMENT_TRL }o--|| ADEMPIERE__CM_CSTAGE_ELEMENT : "CM_CSTAGE_ELEMENT_ID"
+  ADEMPIERE__CM_CSTAGE_ELEMENT_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__CM_CSTAGE_TRL }o--|| ADEMPIERE__CM_CSTAGE : "CM_CSTAGE_ID"
+  ADEMPIERE__CM_CSTAGE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__CM_MEDIA }o--|| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__CM_MEDIA }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__CM_MEDIADEPLOY }o--|| ADEMPIERE__CM_MEDIA_SERVER : "CM_MEDIA_SERVER_ID"
+  ADEMPIERE__CM_MEDIADEPLOY }o--|| ADEMPIERE__CM_MEDIA : "CM_MEDIA_ID"
+  ADEMPIERE__CM_MEDIA_SERVER }o--|| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__CM_NEWSCHANNEL }o--o| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__CM_NEWSCHANNEL }o--|| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__CM_NEWSITEM }o--|| ADEMPIERE__CM_NEWSCHANNEL : "CM_NEWSCHANNEL_ID"
+  ADEMPIERE__CM_TEMPLATE }o--o| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__CM_TEMPLATETABLE }o--|| ADEMPIERE__CM_TEMPLATE : "CM_TEMPLATE_ID"
+  ADEMPIERE__CM_TEMPLATETABLE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__CM_TEMPLATE_AD_CAT }o--|| ADEMPIERE__CM_AD_CAT : "CM_AD_CAT_ID"
+  ADEMPIERE__CM_TEMPLATE_AD_CAT }o--|| ADEMPIERE__CM_TEMPLATE : "CM_TEMPLATE_ID"
+  ADEMPIERE__CM_WEBPROJECT }o--|| ADEMPIERE__AD_TREE : "AD_TREECMC_ID"
+  ADEMPIERE__CM_WEBPROJECT }o--|| ADEMPIERE__AD_TREE : "AD_TREECMS_ID"
+  ADEMPIERE__CM_WEBPROJECT }o--|| ADEMPIERE__AD_TREE : "AD_TREECMM_ID"
+  ADEMPIERE__CM_WEBPROJECT }o--|| ADEMPIERE__AD_TREE : "AD_TREECMT_ID"
+  ADEMPIERE__CM_WEBPROJECT_DOMAIN }o--|| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__CM_WEBPROJECT_DOMAIN }o--o| ADEMPIERE__CM_CONTAINER : "CM_CONTAINER_ID"
+  ADEMPIERE__CM_WIKITOKEN }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__C_ACCTPROCESSOR }o--|| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__C_ACCTPROCESSOR }o--o| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_ACCTPROCESSOR }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__C_ACCTPROCESSOR }o--|| ADEMPIERE__AD_SCHEDULE : "AD_SCHEDULE_ID"
+  ADEMPIERE__C_ACCTSCHEMA }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_ACCTSCHEMA }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ACCTSCHEMA }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_ACCTSCHEMA }o--o| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__C_ACCTSCHEMA }o--o| ADEMPIERE__M_COSTTYPE : "M_COSTTYPE_ID"
+  ADEMPIERE__C_ACCTSCHEMA }o--o| ADEMPIERE__AD_ORG : "AD_ORGONLY_ID"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "W_INVENTORY_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "W_INVACTUALADJUST_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "W_DIFFERENCES_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "W_REVALUATION_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_REVENUE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_EXPENSE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_ASSET_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_PURCHASEPRICEVARIANCE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_INVOICEPRICEVARIANCE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_TRADEDISCOUNTREC_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_TRADEDISCOUNTGRANT_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_COGS_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "C_RECEIVABLE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "C_PREPAYMENT_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "V_LIABILITY_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "V_LIABILITY_SERVICES_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "V_PREPAYMENT_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "PAYDISCOUNT_EXP_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "WRITEOFF_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "PAYDISCOUNT_REV_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "UNREALIZEDGAIN_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "UNREALIZEDLOSS_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "REALIZEDGAIN_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "REALIZEDLOSS_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "WITHHOLDING_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "E_PREPAYMENT_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "E_EXPENSE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "PJ_ASSET_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "PJ_WIP_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "T_EXPENSE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "T_LIABILITY_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "T_RECEIVABLES_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "T_DUE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "T_CREDIT_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_INTRANSIT_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_ASSET_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_EXPENSE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_INTERESTREV_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_INTERESTEXP_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_UNIDENTIFIED_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_UNALLOCATEDCASH_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_PAYMENTSELECT_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_SETTLEMENTGAIN_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_SETTLEMENTLOSS_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_REVALUATIONGAIN_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_REVALUATIONLOSS_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "CH_EXPENSE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CH_REVENUE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "UNEARNEDREVENUE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "NOTINVOICEDRECEIVABLES_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "NOTINVOICEDREVENUE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "NOTINVOICEDRECEIPTS_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_ASSET_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_CASHTRANSFER_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_DIFFERENCES_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_EXPENSE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_RECEIPT_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "C_RECEIVABLE_SERVICES_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_INVENTORYCLEARING_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_COSTADJUSTMENT_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_WIP_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_METHODCHANGEVARIANCE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_USAGEVARIANCE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_RATEVARIANCE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_MIXVARIANCE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_FLOORSTOCK_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_COSTOFPRODUCTION_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_LABOR_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_BURDEN_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_OUTSIDEPROCESSING_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_OVERHEAD_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_SCRAP_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_AVERAGECOSTVARIANCE_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_DEFAULT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_LANDEDCOSTCLEARING_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__C_ELEMENT : "C_ELEMENT_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__AD_ORG : "ORG_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUE_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_ACCTSCHEMA_ELEMENT }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--o| ADEMPIERE__C_VALIDCOMBINATION : "SUSPENSEBALANCING_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--o| ADEMPIERE__C_VALIDCOMBINATION : "SUSPENSEERROR_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CURRENCYBALANCING_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--o| ADEMPIERE__C_VALIDCOMBINATION : "RETAINEDEARNING_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--o| ADEMPIERE__C_VALIDCOMBINATION : "INCOMESUMMARY_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--|| ADEMPIERE__C_VALIDCOMBINATION : "INTERCOMPANYDUETO_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--|| ADEMPIERE__C_VALIDCOMBINATION : "INTERCOMPANYDUEFROM_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--|| ADEMPIERE__C_VALIDCOMBINATION : "PPVOFFSET_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--|| ADEMPIERE__C_VALIDCOMBINATION : "COMMITMENTOFFSET_ACCT"
+  ADEMPIERE__C_ACCTSCHEMA_GL }o--|| ADEMPIERE__C_VALIDCOMBINATION : "COMMITMENTOFFSETSALES_ACCT"
+  ADEMPIERE__C_ACTIVITY_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_ACTIVITY_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_ACTIVITY_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ACTIVITY_TRL }o--|| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_ACTIVITY_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_ACTIVITY_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_ADDRESSTRANSACTION }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_ADDRESSTRANSACTION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ADDRESSTRANSACTION }o--|| ADEMPIERE__C_ADDRESSVALIDATION : "C_ADDRESSVALIDATION_ID"
+  ADEMPIERE__C_ADDRESSTRANSACTION }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__C_ADDRESSTRANSACTION }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_ADDRESSTRANSACTION }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_ADDRESSVALIDATION }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_ADDRESSVALIDATION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ADDRESSVALIDATION }o--|| ADEMPIERE__C_ADDRESSVALIDATIONCFG : "C_ADDRESSVALIDATIONCFG_ID"
+  ADEMPIERE__C_ADDRESSVALIDATION }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_ADDRESSVALIDATION }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_ADDRESSVALIDATIONCFG }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_ADDRESSVALIDATIONCFG }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ADDRESSVALIDATIONCFG }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_ADDRESSVALIDATIONCFG }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_ALLOCATIONHDR }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_ALLOCATIONHDR }o--o| ADEMPIERE__C_ALLOCATIONHDR : "REVERSAL_ID"
+  ADEMPIERE__C_ALLOCATIONHDR }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_ALLOCATIONLINE }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_ALLOCATIONLINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_ALLOCATIONLINE }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_ALLOCATIONLINE }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_ALLOCATIONLINE }o--o| ADEMPIERE__C_CASHLINE : "C_CASHLINE_ID"
+  ADEMPIERE__C_ALLOCATIONLINE }o--|| ADEMPIERE__C_ALLOCATIONHDR : "C_ALLOCATIONHDR_ID"
+  ADEMPIERE__C_ALLOCATIONLINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_ALLOCATIONLINE }o--o| ADEMPIERE__C_BANKTRANSFER : "C_BANKTRANSFER_ID"
+  ADEMPIERE__C_BANK }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__C_BANKACCOUNT }o--|| ADEMPIERE__C_BANK : "C_BANK_ID"
+  ADEMPIERE__C_BANKACCOUNT }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_BANKACCOUNTDOC }o--|| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_BANKACCOUNTDOC }o--o| ADEMPIERE__AD_PRINTFORMAT : "CHECK_PRINTFORMAT_ID"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--|| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_INTRANSIT_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_ASSET_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_EXPENSE_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_INTERESTREV_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_INTERESTEXP_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_UNIDENTIFIED_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_UNALLOCATEDCASH_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "B_PAYMENTSELECT_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_SETTLEMENTGAIN_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_SETTLEMENTLOSS_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_REVALUATIONGAIN_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "B_REVALUATIONLOSS_ACCT"
+  ADEMPIERE__C_BANKACCOUNT_PROCESSOR }o--|| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_BANKACCOUNT_PROCESSOR }o--|| ADEMPIERE__C_PAYMENTPROCESSOR : "C_PAYMENTPROCESSOR_ID"
+  ADEMPIERE__C_BANKACCOUNT_PROCESSOR }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_BANKSTATEMENT }o--|| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_BANKSTATEMENT }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_BANKSTATEMENTLINE }o--|| ADEMPIERE__C_BANKSTATEMENT : "C_BANKSTATEMENT_ID"
+  ADEMPIERE__C_BANKSTATEMENTLINE }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_BANKSTATEMENTLINE }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_BANKSTATEMENTLINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_BANKSTATEMENTLINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BANKSTATEMENTLINE }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_BANKSTATEMENTLINE }o--o| ADEMPIERE__C_DEPOSITBATCH : "C_DEPOSITBATCH_ID"
+  ADEMPIERE__C_BANKSTATEMENTLOADER }o--|| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__C_BANKACCOUNT : "FROM_C_BANKACCOUNT_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__AD_ORG : "FROM_AD_ORG_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__C_CHARGE : "FROM_C_CHARGE_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__C_CURRENCY : "FROM_C_CURRENCY_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__C_BANKACCOUNT : "TO_C_BANKACCOUNT_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__AD_ORG : "TO_AD_ORG_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__C_CHARGE : "TO_C_CHARGE_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__C_CURRENCY : "TO_C_CURRENCY_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__C_BPARTNER : "TO_C_BPARTNER_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--|| ADEMPIERE__C_BPARTNER : "FROM_C_BPARTNER_ID"
+  ADEMPIERE__C_BANKTRANSFER }o--o| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__C_BPARTNER }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_BPARTNER }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_BPARTNER }o--|| ADEMPIERE__C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__C_INVOICESCHEDULE : "C_INVOICESCHEDULE_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__C_PAYMENTTERM : "C_PAYMENTTERM_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__C_DUNNING : "C_DUNNING_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__M_PRICELIST : "PO_PRICELIST_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__M_DISCOUNTSCHEMA : "PO_DISCOUNTSCHEMA_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__C_PAYMENTTERM : "PO_PAYMENTTERM_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__C_GREETING : "C_GREETING_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__C_BPARTNER : "BPARTNER_PARENT_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__AD_PRINTFORMAT : "INVOICE_PRINTFORMAT_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__AD_ORG : "AD_ORGBP_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__C_TAXGROUP : "C_TAXGROUP_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__AD_IMAGE : "LOGO_ID"
+  ADEMPIERE__C_BPARTNER }o--o| ADEMPIERE__C_1099BOX : "DEFAULT1099BOX_ID"
+  ADEMPIERE__C_BPARTNER_LOCATION }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_BPARTNER_LOCATION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_BPARTNER_LOCATION }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__C_BPARTNER_LOCATION }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BPARTNER_LOCATION }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__C_BPARTNER_PRODUCT }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BPARTNER_PRODUCT }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_BP_BANKACCOUNT }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BP_BANKACCOUNT }o--o| ADEMPIERE__C_BANK : "C_BANK_ID"
+  ADEMPIERE__C_BP_BANKACCOUNT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_BP_BANKACCOUNT }o--o| ADEMPIERE__C_PAYMENTPROCESSOR : "C_PAYMENTPROCESSOR_ID"
+  ADEMPIERE__C_BP_CUSTOMER_ACCT }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BP_CUSTOMER_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_BP_CUSTOMER_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "C_RECEIVABLE_ACCT"
+  ADEMPIERE__C_BP_CUSTOMER_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "C_PREPAYMENT_ACCT"
+  ADEMPIERE__C_BP_CUSTOMER_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "C_RECEIVABLE_SERVICES_ACCT"
+  ADEMPIERE__C_BP_EDI }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BP_EDI }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__C_BP_EDI }o--|| ADEMPIERE__AD_SEQUENCE : "AD_SEQUENCE_ID"
+  ADEMPIERE__C_BP_EMPLOYEE_ACCT }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BP_EMPLOYEE_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_BP_EMPLOYEE_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "E_EXPENSE_ACCT"
+  ADEMPIERE__C_BP_EMPLOYEE_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "E_PREPAYMENT_ACCT"
+  ADEMPIERE__C_BP_GROUP }o--o| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR_ID"
+  ADEMPIERE__C_BP_GROUP }o--o| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__C_BP_GROUP }o--o| ADEMPIERE__M_PRICELIST : "PO_PRICELIST_ID"
+  ADEMPIERE__C_BP_GROUP }o--o| ADEMPIERE__M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE__C_BP_GROUP }o--o| ADEMPIERE__M_DISCOUNTSCHEMA : "PO_DISCOUNTSCHEMA_ID"
+  ADEMPIERE__C_BP_GROUP }o--o| ADEMPIERE__C_DUNNING : "C_DUNNING_ID"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "C_RECEIVABLE_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "C_PREPAYMENT_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "V_LIABILITY_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "V_LIABILITY_SERVICES_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "V_PREPAYMENT_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "PAYDISCOUNT_EXP_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "PAYDISCOUNT_REV_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "WRITEOFF_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "NOTINVOICEDRECEIPTS_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "UNEARNEDREVENUE_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "NOTINVOICEDREVENUE_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "NOTINVOICEDRECEIVABLES_ACCT"
+  ADEMPIERE__C_BP_GROUP_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "C_RECEIVABLE_SERVICES_ACCT"
+  ADEMPIERE__C_BP_RELATION }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BP_RELATION }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_BP_RELATION }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNERRELATION_ID"
+  ADEMPIERE__C_BP_RELATION }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNERRELATION_LOCATION_ID"
+  ADEMPIERE__C_BP_SHIPPINGACCT }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BP_SHIPPINGACCT }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_BP_SHIPPINGACCT }o--o| ADEMPIERE__M_SHIPPINGPROCESSOR : "M_SHIPPINGPROCESSOR_ID"
+  ADEMPIERE__C_BP_VENDOR_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_BP_VENDOR_ACCT }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BP_VENDOR_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "V_LIABILITY_ACCT"
+  ADEMPIERE__C_BP_VENDOR_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "V_LIABILITY_SERVICES_ACCT"
+  ADEMPIERE__C_BP_VENDOR_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "V_PREPAYMENT_ACCT"
+  ADEMPIERE__C_BP_WITHHOLDING }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_BP_WITHHOLDING }o--|| ADEMPIERE__C_WITHHOLDING : "C_WITHHOLDING_ID"
+  ADEMPIERE__C_CALENDAR }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_CALENDAR }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_CAMPAIGN }o--o| ADEMPIERE__C_CHANNEL : "C_CHANNEL_ID"
+  ADEMPIERE__C_CAMPAIGN_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_CAMPAIGN_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_CAMPAIGN_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_CAMPAIGN_TRL }o--|| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_CAMPAIGN_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_CAMPAIGN_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_CASH }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_CASH }o--|| ADEMPIERE__C_CASHBOOK : "C_CASHBOOK_ID"
+  ADEMPIERE__C_CASH }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_CASH }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_CASH }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_CASH }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_CASH }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_CASH }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_CASHBOOK }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_CASHBOOK_ACCT }o--|| ADEMPIERE__C_CASHBOOK : "C_CASHBOOK_ID"
+  ADEMPIERE__C_CASHBOOK_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_CASHBOOK_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_ASSET_ACCT"
+  ADEMPIERE__C_CASHBOOK_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_CASHTRANSFER_ACCT"
+  ADEMPIERE__C_CASHBOOK_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_DIFFERENCES_ACCT"
+  ADEMPIERE__C_CASHBOOK_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_EXPENSE_ACCT"
+  ADEMPIERE__C_CASHBOOK_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CB_RECEIPT_ACCT"
+  ADEMPIERE__C_CASHLINE }o--|| ADEMPIERE__C_CASH : "C_CASH_ID"
+  ADEMPIERE__C_CASHLINE }o--o| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_CASHLINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_CASHLINE }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_CASHLINE }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_CASHLINE }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_CASHPLAN }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_CASHPLAN }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_CASHPLAN }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_CASHPLAN }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_CASHPLAN }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_CASHPLAN }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_CASHPLAN }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--|| ADEMPIERE__C_CASHPLAN : "C_CASHPLAN_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_CASHPLANLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_CHANNEL }o--o| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR_ID"
+  ADEMPIERE__C_CHARGE }o--o| ADEMPIERE__C_TAXCATEGORY : "C_TAXCATEGORY_ID"
+  ADEMPIERE__C_CHARGE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_CHARGE }o--o| ADEMPIERE__C_CHARGETYPE : "C_CHARGETYPE_ID"
+  ADEMPIERE__C_CHARGETYPE_DOCTYPE }o--|| ADEMPIERE__C_CHARGETYPE : "C_CHARGETYPE_ID"
+  ADEMPIERE__C_CHARGETYPE_DOCTYPE }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_CHARGE_ACCT }o--|| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_CHARGE_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_CHARGE_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "CH_EXPENSE_ACCT"
+  ADEMPIERE__C_CHARGE_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "CH_REVENUE_ACCT"
+  ADEMPIERE__C_CHARGE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_CHARGE_TRL }o--|| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_CITY }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_CITY }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_CITY }o--o| ADEMPIERE__C_COUNTRY : "C_COUNTRY_ID"
+  ADEMPIERE__C_CITY }o--o| ADEMPIERE__C_REGION : "C_REGION_ID"
+  ADEMPIERE__C_COMMISSION }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_COMMISSION }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_COMMISSION }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_COMMISSION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_COMMISSIONAMT }o--|| ADEMPIERE__C_COMMISSIONRUN : "C_COMMISSIONRUN_ID"
+  ADEMPIERE__C_COMMISSIONAMT }o--|| ADEMPIERE__C_COMMISSIONLINE : "C_COMMISSIONLINE_ID"
+  ADEMPIERE__C_COMMISSIONDETAIL }o--|| ADEMPIERE__C_COMMISSIONAMT : "C_COMMISSIONAMT_ID"
+  ADEMPIERE__C_COMMISSIONDETAIL }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__C_COMMISSIONDETAIL }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__C_COMMISSIONDETAIL }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_COMMISSIONLINE }o--|| ADEMPIERE__C_COMMISSION : "C_COMMISSION_ID"
+  ADEMPIERE__C_COMMISSIONLINE }o--o| ADEMPIERE__AD_ORG : "ORG_ID"
+  ADEMPIERE__C_COMMISSIONLINE }o--o| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__C_COMMISSIONLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_COMMISSIONLINE }o--o| ADEMPIERE__C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE__C_COMMISSIONLINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_COMMISSIONLINE }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__C_COMMISSIONRUN }o--|| ADEMPIERE__C_COMMISSION : "C_COMMISSION_ID"
+  ADEMPIERE__C_COMMISSIONRUN }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_CONTACTACTIVITY }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_CONTACTACTIVITY }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_CONTACTACTIVITY }o--o| ADEMPIERE__C_OPPORTUNITY : "C_OPPORTUNITY_ID"
+  ADEMPIERE__C_COUNTRY }o--|| ADEMPIERE__C_COUNTRY : "C_COUNTRY_ID"
+  ADEMPIERE__C_COUNTRY }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_COUNTRY }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_COUNTRY }o--o| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_COUNTRY }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_COUNTRYGROUP }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_COUNTRYGROUP }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_COUNTRYGROUP }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_COUNTRYGROUP }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_COUNTRYGROUPCOUNTRY }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_COUNTRYGROUPCOUNTRY }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_COUNTRYGROUPCOUNTRY }o--o| ADEMPIERE__C_COUNTRYGROUP : "C_COUNTRYGROUP_ID"
+  ADEMPIERE__C_COUNTRYGROUPCOUNTRY }o--o| ADEMPIERE__C_COUNTRY : "C_COUNTRY_ID"
+  ADEMPIERE__C_COUNTRYGROUPCOUNTRY }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_COUNTRYGROUPCOUNTRY }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_COUNTRYGROUP_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_COUNTRYGROUP_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_COUNTRYGROUP_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_COUNTRYGROUP_TRL }o--|| ADEMPIERE__C_COUNTRYGROUP : "C_COUNTRYGROUP_ID"
+  ADEMPIERE__C_COUNTRYGROUP_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_COUNTRYGROUP_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_COUNTRY_TRL }o--|| ADEMPIERE__C_COUNTRY : "C_COUNTRY_ID"
+  ADEMPIERE__C_COUNTRY_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_CURRENCY }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_CURRENCY }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_CURRENCY_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_CURRENCY_ACCT }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_CURRENCY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "UNREALIZEDGAIN_ACCT"
+  ADEMPIERE__C_CURRENCY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "UNREALIZEDLOSS_ACCT"
+  ADEMPIERE__C_CURRENCY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "REALIZEDGAIN_ACCT"
+  ADEMPIERE__C_CURRENCY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "REALIZEDLOSS_ACCT"
+  ADEMPIERE__C_CURRENCY_TRL }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_CURRENCY_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_CYCLE }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_CYCLEPHASE }o--|| ADEMPIERE__C_CYCLESTEP : "C_CYCLESTEP_ID"
+  ADEMPIERE__C_CYCLEPHASE }o--|| ADEMPIERE__C_PHASE : "C_PHASE_ID"
+  ADEMPIERE__C_CYCLESTEP }o--|| ADEMPIERE__C_CYCLE : "C_CYCLE_ID"
+  ADEMPIERE__C_DEPOSITBATCH }o--|| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_DEPOSITBATCH }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_DEPOSITBATCH }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_DEPOSITBATCHLINE }o--|| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_DEPOSITBATCHLINE }o--|| ADEMPIERE__C_DEPOSITBATCH : "C_DEPOSITBATCH_ID"
+  ADEMPIERE__C_DOCBASEGROUP }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_DOCBASEGROUP }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_DOCBASEGROUP }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_DOCBASEGROUP }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_DOCBASEGROUPLINE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_DOCBASEGROUPLINE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_DOCBASEGROUPLINE }o--|| ADEMPIERE__C_DOCBASEGROUP : "C_DOCBASEGROUP_ID"
+  ADEMPIERE__C_DOCBASEGROUPLINE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_DOCBASEGROUPLINE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_DOCTYPE }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPEPROFORMA_ID"
+  ADEMPIERE__C_DOCTYPE }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPESHIPMENT_ID"
+  ADEMPIERE__C_DOCTYPE }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPEINVOICE_ID"
+  ADEMPIERE__C_DOCTYPE }o--o| ADEMPIERE__AD_SEQUENCE : "DOCNOSEQUENCE_ID"
+  ADEMPIERE__C_DOCTYPE }o--|| ADEMPIERE__GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE__C_DOCTYPE }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__C_DOCTYPE }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPEDIFFERENCE_ID"
+  ADEMPIERE__C_DOCTYPE }o--o| ADEMPIERE__AD_SEQUENCE : "DEFINITESEQUENCE_ID"
+  ADEMPIERE__C_DOCTYPECOUNTER }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_DOCTYPECOUNTER }o--o| ADEMPIERE__C_DOCTYPE : "COUNTER_C_DOCTYPE_ID"
+  ADEMPIERE__C_DOCTYPE_TRL }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_DOCTYPE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_DUNNINGLEVEL }o--|| ADEMPIERE__C_DUNNING : "C_DUNNING_ID"
+  ADEMPIERE__C_DUNNINGLEVEL }o--o| ADEMPIERE__AD_PRINTFORMAT : "DUNNING_PRINTFORMAT_ID"
+  ADEMPIERE__C_DUNNINGLEVEL }o--o| ADEMPIERE__C_PAYMENTTERM : "C_PAYMENTTERM_ID"
+  ADEMPIERE__C_DUNNINGLEVEL_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_DUNNINGLEVEL_TRL }o--|| ADEMPIERE__C_DUNNINGLEVEL : "C_DUNNINGLEVEL_ID"
+  ADEMPIERE__C_DUNNINGRUN }o--o| ADEMPIERE__C_DUNNINGLEVEL : "C_DUNNINGLEVEL_ID"
+  ADEMPIERE__C_DUNNINGRUN }o--|| ADEMPIERE__C_DUNNING : "C_DUNNING_ID"
+  ADEMPIERE__C_DUNNINGRUNENTRY }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_DUNNINGRUNENTRY }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_DUNNINGRUNENTRY }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_DUNNINGRUNENTRY }o--|| ADEMPIERE__C_DUNNINGRUN : "C_DUNNINGRUN_ID"
+  ADEMPIERE__C_DUNNINGRUNENTRY }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_DUNNINGRUNENTRY }o--|| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_DUNNINGRUNENTRY }o--|| ADEMPIERE__C_DUNNINGLEVEL : "C_DUNNINGLEVEL_ID"
+  ADEMPIERE__C_DUNNINGRUNLINE }o--|| ADEMPIERE__C_DUNNINGRUNENTRY : "C_DUNNINGRUNENTRY_ID"
+  ADEMPIERE__C_DUNNINGRUNLINE }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_DUNNINGRUNLINE }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_DUNNINGRUNLINE }o--o| ADEMPIERE__C_INVOICEPAYSCHEDULE : "C_INVOICEPAYSCHEDULE_ID"
+  ADEMPIERE__C_ELEMENT }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_ELEMENT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ELEMENT }o--o| ADEMPIERE__AD_TREE : "AD_TREE_ID"
+  ADEMPIERE__C_ELEMENTVALUE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_ELEMENTVALUE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ELEMENTVALUE }o--|| ADEMPIERE__C_ELEMENT : "C_ELEMENT_ID"
+  ADEMPIERE__C_ELEMENTVALUE }o--o| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_ELEMENTVALUE }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_ELEMENTVALUE_TRL }o--|| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUE_ID"
+  ADEMPIERE__C_ELEMENTVALUE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_GREETING_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_GREETING_TRL }o--|| ADEMPIERE__C_GREETING : "C_GREETING_ID"
+  ADEMPIERE__C_INTERORG_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_INTERORG_ACCT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_INTERORG_ACCT }o--|| ADEMPIERE__AD_ORG : "AD_ORGTO_ID"
+  ADEMPIERE__C_INTERORG_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "INTERCOMPANYDUETO_ACCT"
+  ADEMPIERE__C_INTERORG_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "INTERCOMPANYDUEFROM_ACCT"
+  ADEMPIERE__C_INVOICE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_INVOICE }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_INVOICE }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPETARGET_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_INVOICE }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_INVOICE }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_INVOICE }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_INVOICE }o--|| ADEMPIERE__C_PAYMENTTERM : "C_PAYMENTTERM_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_INVOICE }o--|| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_CASHLINE : "C_CASHLINE_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_INVOICE : "REF_INVOICE_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__M_RMA : "M_RMA_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_DUNNINGLEVEL : "C_DUNNINGLEVEL_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_INVOICE : "REVERSAL_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_CASHPLANLINE : "C_CASHPLANLINE_ID"
+  ADEMPIERE__C_INVOICE }o--o| ADEMPIERE__C_INVOICE : "RELATEDINVOICE_ID"
+  ADEMPIERE__C_INVOICEBATCH }o--|| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_INVOICEBATCH }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_INVOICEBATCH }o--o| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--|| ADEMPIERE__C_INVOICEBATCH : "C_INVOICEBATCH_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--|| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_INVOICEBATCHLINE }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__C_INVOICELINE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_INVOICELINE }o--|| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__S_RESOURCEASSIGNMENT : "S_RESOURCEASSIGNMENT_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_INVOICELINE : "REF_INVOICELINE_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__M_RMALINE : "M_RMALINE_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__A_ASSET_GROUP : "A_ASSET_GROUP_ID"
+  ADEMPIERE__C_INVOICELINE }o--o| ADEMPIERE__C_1099BOX : "C_1099BOX_ID"
+  ADEMPIERE__C_INVOICEPAYSCHEDULE }o--|| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_INVOICEPAYSCHEDULE }o--o| ADEMPIERE__C_PAYSCHEDULE : "C_PAYSCHEDULE_ID"
+  ADEMPIERE__C_INVOICETAX }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_INVOICETAX }o--|| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_INVOICETAX }o--o| ADEMPIERE__C_TAXPROVIDER : "C_TAXPROVIDER_ID"
+  ADEMPIERE__C_JOB }o--|| ADEMPIERE__C_JOBCATEGORY : "C_JOBCATEGORY_ID"
+  ADEMPIERE__C_JOBASSIGNMENT }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_JOBASSIGNMENT }o--|| ADEMPIERE__C_JOB : "C_JOB_ID"
+  ADEMPIERE__C_JOBREMUNERATION }o--|| ADEMPIERE__C_JOB : "C_JOB_ID"
+  ADEMPIERE__C_JOBREMUNERATION }o--|| ADEMPIERE__C_REMUNERATION : "C_REMUNERATION_ID"
+  ADEMPIERE__C_LANDEDCOST }o--|| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__C_LANDEDCOST }o--|| ADEMPIERE__M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE__C_LANDEDCOST }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__C_LANDEDCOST }o--o| ADEMPIERE__M_INOUT : "M_INOUT_ID"
+  ADEMPIERE__C_LANDEDCOST }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_LANDEDCOSTALLOCATION }o--|| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__C_LANDEDCOSTALLOCATION }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_LANDEDCOSTALLOCATION }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__C_LANDEDCOSTALLOCATION }o--|| ADEMPIERE__M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE__C_LANDEDCOSTALLOCATION }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__C_LOCATION }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_LOCATION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_LOCATION }o--|| ADEMPIERE__C_COUNTRY : "C_COUNTRY_ID"
+  ADEMPIERE__C_LOCATION }o--o| ADEMPIERE__C_REGION : "C_REGION_ID"
+  ADEMPIERE__C_LOCATION }o--o| ADEMPIERE__C_CITY : "C_CITY_ID"
+  ADEMPIERE__C_LOCATION }o--o| ADEMPIERE__C_ADDRESSVALIDATION : "C_ADDRESSVALIDATION_ID"
+  ADEMPIERE__C_NONBUSINESSDAY }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_NONBUSINESSDAY }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_NONBUSINESSDAY }o--|| ADEMPIERE__C_CALENDAR : "C_CALENDAR_ID"
+  ADEMPIERE__C_NONBUSINESSDAY }o--o| ADEMPIERE__C_COUNTRY : "C_COUNTRY_ID"
+  ADEMPIERE__C_ONLINETRXHISTORY }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__C_OPPORTUNITY }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_OPPORTUNITY }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_OPPORTUNITY }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_OPPORTUNITY }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_OPPORTUNITY }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_OPPORTUNITY }o--|| ADEMPIERE__C_SALESSTAGE : "C_SALESSTAGE_ID"
+  ADEMPIERE__C_OPPORTUNITY }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_ORDER }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ORDER }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_ORDER }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPETARGET_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_ORDER }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_ORDER }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_ORDER }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_ORDER }o--|| ADEMPIERE__C_PAYMENTTERM : "C_PAYMENTTERM_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_ORDER }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__C_ORDER }o--|| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_CASHLINE : "C_CASHLINE_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_BPARTNER : "BILL_BPARTNER_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "BILL_LOCATION_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__AD_USER : "BILL_USER_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_BPARTNER : "PAY_BPARTNER_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "PAY_LOCATION_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_ORDER : "REF_ORDER_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_POS : "C_POS_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_ORDER : "LINK_ORDER_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__M_FREIGHTCATEGORY : "M_FREIGHTCATEGORY_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_BPARTNER : "DROPSHIP_BPARTNER_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "DROPSHIP_LOCATION_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__AD_USER : "DROPSHIP_USER_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_ORDERSOURCE : "C_ORDERSOURCE_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_CASHPLANLINE : "C_CASHPLANLINE_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_OPPORTUNITY : "C_OPPORTUNITY_ID"
+  ADEMPIERE__C_ORDER }o--o| ADEMPIERE__C_ORDER : "QUOTATIONORDER_ID"
+  ADEMPIERE__C_ORDERLANDEDCOST }o--|| ADEMPIERE__M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE__C_ORDERLANDEDCOST }o--|| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_ORDERLANDEDCOSTALLOCATION }o--|| ADEMPIERE__C_ORDERLANDEDCOST : "C_ORDERLANDEDCOST_ID"
+  ADEMPIERE__C_ORDERLANDEDCOSTALLOCATION }o--|| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__C_ORDERLINE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ORDERLINE }o--|| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_ORDERLINE }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__C_ORDERLINE }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__C_ORDERLINE }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_ORDERLINE }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__S_RESOURCEASSIGNMENT : "S_RESOURCEASSIGNMENT_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_ORDERLINE : "REF_ORDERLINE_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__C_ORDERLINE : "LINK_ORDERLINE_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__PP_COST_COLLECTOR : "PP_COST_COLLECTOR_ID"
+  ADEMPIERE__C_ORDERLINE }o--o| ADEMPIERE__M_PROMOTION : "M_PROMOTION_ID"
+  ADEMPIERE__C_ORDERPAYSCHEDULE }o--|| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_ORDERPAYSCHEDULE }o--o| ADEMPIERE__C_PAYSCHEDULE : "C_PAYSCHEDULE_ID"
+  ADEMPIERE__C_ORDERSOURCE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_ORDERSOURCE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ORDERSOURCE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_ORDERSOURCE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_ORDERTAX }o--|| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_ORDERTAX }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_ORDERTAX }o--o| ADEMPIERE__C_TAXPROVIDER : "C_TAXPROVIDER_ID"
+  ADEMPIERE__C_ORGASSIGNMENT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_ORGASSIGNMENT }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_PAYMENT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_PAYMENT }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_BP_BANKACCOUNT : "C_BP_BANKACCOUNT_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_PAYMENTBATCH : "C_PAYMENTBATCH_ID"
+  ADEMPIERE__C_PAYMENT }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_PAYMENT : "REF_PAYMENT_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_PAYMENT : "REVERSAL_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_CASHBOOK : "C_CASHBOOK_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_POSTENDERTYPE : "C_POSTENDERTYPE_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_PAYMENTPROCESSOR : "C_PAYMENTPROCESSOR_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_DEPOSITBATCH : "C_DEPOSITBATCH_ID"
+  ADEMPIERE__C_PAYMENT }o--o| ADEMPIERE__C_BANKTRANSFER : "C_BANKTRANSFER_ID"
+  ADEMPIERE__C_PAYMENTALLOCATE }o--|| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_PAYMENTALLOCATE }o--|| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_PAYMENTALLOCATE }o--o| ADEMPIERE__C_ALLOCATIONLINE : "C_ALLOCATIONLINE_ID"
+  ADEMPIERE__C_PAYMENTBATCH }o--o| ADEMPIERE__C_PAYMENTPROCESSOR : "C_PAYMENTPROCESSOR_ID"
+  ADEMPIERE__C_PAYMENTPROCESSOR }o--o| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_PAYMENTPROCESSOR }o--o| ADEMPIERE__AD_SEQUENCE : "AD_SEQUENCE_ID"
+  ADEMPIERE__C_PAYMENTPROCESSOR }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_PAYMENTTERM_TRL }o--|| ADEMPIERE__C_PAYMENTTERM : "C_PAYMENTTERM_ID"
+  ADEMPIERE__C_PAYMENTTERM_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_BP_BANKACCOUNT : "C_BP_BANKACCOUNT_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_CASHBOOK : "C_CASHBOOK_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_PAYMENTBATCH : "C_PAYMENTBATCH_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_PAYMENTPROCESSOR : "C_PAYMENTPROCESSOR_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_POSTENDERTYPE : "C_POSTENDERTYPE_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_PAYMENTTRANSACTION : "REF_PAYMENTTRANSACTION_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_PAYMENTTRANSACTION }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_PAYSCHEDULE }o--|| ADEMPIERE__C_PAYMENTTERM : "C_PAYMENTTERM_ID"
+  ADEMPIERE__C_PAYSELECTION }o--|| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_PAYSELECTIONCHECK }o--|| ADEMPIERE__C_PAYSELECTION : "C_PAYSELECTION_ID"
+  ADEMPIERE__C_PAYSELECTIONCHECK }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_PAYSELECTIONCHECK }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_PAYSELECTIONCHECK }o--o| ADEMPIERE__C_BP_BANKACCOUNT : "C_BP_BANKACCOUNT_ID"
+  ADEMPIERE__C_PAYSELECTIONLINE }o--|| ADEMPIERE__C_PAYSELECTION : "C_PAYSELECTION_ID"
+  ADEMPIERE__C_PAYSELECTIONLINE }o--|| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_PAYSELECTIONLINE }o--o| ADEMPIERE__C_PAYSELECTIONCHECK : "C_PAYSELECTIONCHECK_ID"
+  ADEMPIERE__C_PERIOD }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_PERIOD }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_PERIOD }o--|| ADEMPIERE__C_YEAR : "C_YEAR_ID"
+  ADEMPIERE__C_PERIODCONTROL }o--|| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__C_PHASE }o--|| ADEMPIERE__C_PROJECTTYPE : "C_PROJECTTYPE_ID"
+  ADEMPIERE__C_PHASE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_POS }o--|| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_POS }o--|| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__C_POS }o--o| ADEMPIERE__C_CASHBOOK : "C_CASHBOOK_ID"
+  ADEMPIERE__C_POS }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__C_POS }o--o| ADEMPIERE__C_POSKEYLAYOUT : "C_POSKEYLAYOUT_ID"
+  ADEMPIERE__C_POS }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNERCASHTRX_ID"
+  ADEMPIERE__C_POS }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__C_POS }o--o| ADEMPIERE__C_BANKACCOUNT : "C_BANKACCOUNT_ID"
+  ADEMPIERE__C_POS }o--o| ADEMPIERE__C_POSKEYLAYOUT : "OSK_KEYLAYOUT_ID"
+  ADEMPIERE__C_POS }o--o| ADEMPIERE__C_POSKEYLAYOUT : "OSNP_KEYLAYOUT_ID"
+  ADEMPIERE__C_POSKEY }o--|| ADEMPIERE__C_POSKEYLAYOUT : "C_POSKEYLAYOUT_ID"
+  ADEMPIERE__C_POSKEY }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_POSKEY }o--o| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR_ID"
+  ADEMPIERE__C_POSKEY }o--o| ADEMPIERE__C_POSKEYLAYOUT : "SUBKEYLAYOUT_ID"
+  ADEMPIERE__C_POSKEY }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__C_POSKEY }o--o| ADEMPIERE__AD_PRINTFONT : "AD_PRINTFONT_ID"
+  ADEMPIERE__C_POSKEYLAYOUT }o--o| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR_ID"
+  ADEMPIERE__C_POSKEYLAYOUT }o--o| ADEMPIERE__AD_PRINTFONT : "AD_PRINTFONT_ID"
+  ADEMPIERE__C_POSPAYMENT }o--|| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_POSPAYMENT }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_POSPAYMENT }o--|| ADEMPIERE__C_POSTENDERTYPE : "C_POSTENDERTYPE_ID"
+  ADEMPIERE__C_PROJECT }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_PROJECT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__C_PAYMENTTERM : "C_PAYMENTTERM_ID"
+  ADEMPIERE__C_PROJECT }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__M_PRICELIST_VERSION : "M_PRICELIST_VERSION_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__C_PROJECTTYPE : "C_PROJECTTYPE_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__C_PHASE : "C_PHASE_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNERSR_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_PROJECT }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_PROJECTISSUE }o--|| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_PROJECTISSUE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_PROJECTISSUE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__C_PROJECTISSUE }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__C_PROJECTISSUE }o--o| ADEMPIERE__S_TIMEEXPENSELINE : "S_TIMEEXPENSELINE_ID"
+  ADEMPIERE__C_PROJECTISSUE }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__C_PROJECTISSUE }o--o| ADEMPIERE__C_PROJECTISSUE : "REVERSAL_ID"
+  ADEMPIERE__C_PROJECTISSUEMA }o--|| ADEMPIERE__C_PROJECTISSUE : "C_PROJECTISSUE_ID"
+  ADEMPIERE__C_PROJECTISSUEMA }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__C_PROJECTLINE }o--|| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_PROJECTLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_PROJECTLINE }o--o| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__C_PROJECTLINE }o--o| ADEMPIERE__C_PROJECTISSUE : "C_PROJECTISSUE_ID"
+  ADEMPIERE__C_PROJECTLINE }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_PROJECTLINE }o--o| ADEMPIERE__C_ORDER : "C_ORDERPO_ID"
+  ADEMPIERE__C_PROJECTLINE }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__C_PROJECTLINE }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__C_PROJECTLINE }o--o| ADEMPIERE__M_PRODUCTION : "M_PRODUCTION_ID"
+  ADEMPIERE__C_PROJECTPHASE }o--|| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_PROJECTPHASE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_PROJECTPHASE }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_PROJECTPHASE }o--o| ADEMPIERE__C_PHASE : "C_PHASE_ID"
+  ADEMPIERE__C_PROJECTTASK }o--o| ADEMPIERE__C_TASK : "C_TASK_ID"
+  ADEMPIERE__C_PROJECTTASK }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_PROJECTTASK }o--|| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__C_PROJECT_ACCT }o--|| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_PROJECT_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_PROJECT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "PJ_ASSET_ACCT"
+  ADEMPIERE__C_PROJECT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "PJ_WIP_ACCT"
+  ADEMPIERE__C_RECURRING }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_RECURRING }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_RECURRING }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_RECURRING }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_RECURRING }o--o| ADEMPIERE__GL_JOURNALBATCH : "GL_JOURNALBATCH_ID"
+  ADEMPIERE__C_RECURRING }o--o| ADEMPIERE__C_RECURRINGGROUP : "C_RECURRINGGROUP_ID"
+  ADEMPIERE__C_RECURRINGGROUP }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_RECURRINGGROUP }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_RECURRINGGROUP }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_RECURRINGGROUP }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_RECURRING_RUN }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__C_RECURRING_RUN }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_RECURRING_RUN }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_RECURRING_RUN }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_RECURRING_RUN }o--o| ADEMPIERE__GL_JOURNALBATCH : "GL_JOURNALBATCH_ID"
+  ADEMPIERE__C_RECURRING_RUN }o--|| ADEMPIERE__C_RECURRING : "C_RECURRING_ID"
+  ADEMPIERE__C_REGION }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_REGION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_REGION }o--|| ADEMPIERE__C_COUNTRY : "C_COUNTRY_ID"
+  ADEMPIERE__C_REGION_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_REGION_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_REGION_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_REGION_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_REGION_TRL }o--|| ADEMPIERE__C_REGION : "C_REGION_ID"
+  ADEMPIERE__C_REGION_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_REVENUERECOGNITION_PLAN }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_REVENUERECOGNITION_PLAN }o--|| ADEMPIERE__C_REVENUERECOGNITION : "C_REVENUERECOGNITION_ID"
+  ADEMPIERE__C_REVENUERECOGNITION_PLAN }o--|| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__C_REVENUERECOGNITION_PLAN }o--|| ADEMPIERE__C_VALIDCOMBINATION : "UNEARNEDREVENUE_ACCT"
+  ADEMPIERE__C_REVENUERECOGNITION_PLAN }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_REVENUE_ACCT"
+  ADEMPIERE__C_REVENUERECOGNITION_PLAN }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_REVENUERECOGNITION_RUN }o--|| ADEMPIERE__C_REVENUERECOGNITION_PLAN : "C_REVENUERECOGNITION_PLAN_ID"
+  ADEMPIERE__C_REVENUERECOGNITION_RUN }o--o| ADEMPIERE__GL_JOURNAL : "GL_JOURNAL_ID"
+  ADEMPIERE__C_REVENUERECOGNITION_RUN }o--o| ADEMPIERE__C_REVENUERECOG_SERVICE : "C_REVENUERECOG_SERVICE_ID"
+  ADEMPIERE__C_REVENUERECOG_SERVICE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_REVENUERECOG_SERVICE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_REVENUERECOG_SERVICE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_REVENUERECOG_SERVICE }o--|| ADEMPIERE__C_REVENUERECOGNITION : "C_REVENUERECOGNITION_ID"
+  ADEMPIERE__C_REVENUERECOG_SERVICE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_RFQ }o--|| ADEMPIERE__C_RFQ_TOPIC : "C_RFQ_TOPIC_ID"
+  ADEMPIERE__C_RFQ }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_RFQ }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_RFQ }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_RFQ }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_RFQ }o--|| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_RFQ }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_RFQLINE }o--|| ADEMPIERE__C_RFQ : "C_RFQ_ID"
+  ADEMPIERE__C_RFQLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_RFQLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__C_RFQLINEQTY }o--|| ADEMPIERE__C_RFQLINE : "C_RFQLINE_ID"
+  ADEMPIERE__C_RFQLINEQTY }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__C_RFQRESPONSE }o--|| ADEMPIERE__C_RFQ : "C_RFQ_ID"
+  ADEMPIERE__C_RFQRESPONSE }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_RFQRESPONSE }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_RFQRESPONSE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_RFQRESPONSE }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_RFQRESPONSE }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__C_RFQRESPONSELINE }o--|| ADEMPIERE__C_RFQLINE : "C_RFQLINE_ID"
+  ADEMPIERE__C_RFQRESPONSELINE }o--|| ADEMPIERE__C_RFQRESPONSE : "C_RFQRESPONSE_ID"
+  ADEMPIERE__C_RFQRESPONSELINEQTY }o--|| ADEMPIERE__C_RFQRESPONSELINE : "C_RFQRESPONSELINE_ID"
+  ADEMPIERE__C_RFQRESPONSELINEQTY }o--|| ADEMPIERE__C_RFQLINEQTY : "C_RFQLINEQTY_ID"
+  ADEMPIERE__C_RFQ_TOPIC }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__C_RFQ_TOPICSUBSCRIBER }o--|| ADEMPIERE__C_RFQ_TOPIC : "C_RFQ_TOPIC_ID"
+  ADEMPIERE__C_RFQ_TOPICSUBSCRIBER }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_RFQ_TOPICSUBSCRIBER }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__C_RFQ_TOPICSUBSCRIBER }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_RFQ_TOPICSUBSCRIBERONLY }o--|| ADEMPIERE__C_RFQ_TOPICSUBSCRIBER : "C_RFQ_TOPICSUBSCRIBER_ID"
+  ADEMPIERE__C_RFQ_TOPICSUBSCRIBERONLY }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_RFQ_TOPICSUBSCRIBERONLY }o--o| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__C_SALESREGION }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__C_SALESREGION_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_SALESREGION_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_SALESREGION_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_SALESREGION_TRL }o--|| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__C_SALESREGION_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_SALESREGION_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_SALESSTAGE_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_SALESSTAGE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_SALESSTAGE_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_SALESSTAGE_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_SALESSTAGE_TRL }o--|| ADEMPIERE__C_SALESSTAGE : "C_SALESSTAGE_ID"
+  ADEMPIERE__C_SALESSTAGE_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_SERVICELEVEL }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_SERVICELEVEL }o--|| ADEMPIERE__C_REVENUERECOGNITION_PLAN : "C_REVENUERECOGNITION_PLAN_ID"
+  ADEMPIERE__C_SERVICELEVELLINE }o--|| ADEMPIERE__C_SERVICELEVEL : "C_SERVICELEVEL_ID"
+  ADEMPIERE__C_SUBACCT }o--|| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUE_ID"
+  ADEMPIERE__C_SUBSCRIPTION }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_SUBSCRIPTION }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_SUBSCRIPTION }o--|| ADEMPIERE__C_SUBSCRIPTIONTYPE : "C_SUBSCRIPTIONTYPE_ID"
+  ADEMPIERE__C_SUBSCRIPTION_DELIVERY }o--|| ADEMPIERE__C_SUBSCRIPTION : "C_SUBSCRIPTION_ID"
+  ADEMPIERE__C_TASK }o--|| ADEMPIERE__C_PHASE : "C_PHASE_ID"
+  ADEMPIERE__C_TASK }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_TAX }o--o| ADEMPIERE__C_TAX : "PARENT_TAX_ID"
+  ADEMPIERE__C_TAX }o--o| ADEMPIERE__C_COUNTRY : "C_COUNTRY_ID"
+  ADEMPIERE__C_TAX }o--o| ADEMPIERE__C_REGION : "C_REGION_ID"
+  ADEMPIERE__C_TAX }o--o| ADEMPIERE__C_COUNTRY : "TO_COUNTRY_ID"
+  ADEMPIERE__C_TAX }o--o| ADEMPIERE__C_REGION : "TO_REGION_ID"
+  ADEMPIERE__C_TAX }o--|| ADEMPIERE__C_TAXCATEGORY : "C_TAXCATEGORY_ID"
+  ADEMPIERE__C_TAX }o--o| ADEMPIERE__AD_RULE : "AD_RULE_ID"
+  ADEMPIERE__C_TAX }o--o| ADEMPIERE__C_TAXPROVIDER : "C_TAXPROVIDER_ID"
+  ADEMPIERE__C_TAX }o--o| ADEMPIERE__C_COUNTRYGROUP : "C_COUNTRYGROUPFROM_ID"
+  ADEMPIERE__C_TAX }o--o| ADEMPIERE__C_COUNTRYGROUP : "C_COUNTRYGROUPTO_ID"
+  ADEMPIERE__C_TAXCATEGORY_TRL }o--|| ADEMPIERE__C_TAXCATEGORY : "C_TAXCATEGORY_ID"
+  ADEMPIERE__C_TAXCATEGORY_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_TAXDECLARATIONACCT }o--|| ADEMPIERE__C_TAXDECLARATION : "C_TAXDECLARATION_ID"
+  ADEMPIERE__C_TAXDECLARATIONACCT }o--|| ADEMPIERE__FACT_ACCT : "FACT_ACCT_ID"
+  ADEMPIERE__C_TAXDECLARATIONACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_TAXDECLARATIONLINE }o--|| ADEMPIERE__C_TAXDECLARATION : "C_TAXDECLARATION_ID"
+  ADEMPIERE__C_TAXDECLARATIONLINE }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_TAXDECLARATIONLINE }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_TAXDECLARATIONLINE }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__C_TAXDECLARATIONLINE }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__C_TAXDECLARATIONLINE }o--o| ADEMPIERE__C_ALLOCATIONLINE : "C_ALLOCATIONLINE_ID"
+  ADEMPIERE__C_TAXDECLARATIONLINE }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__C_TAXBASE : "C_TAXBASE_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__C_TAXCATEGORY : "C_TAXCATEGORY_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__C_TAXGROUP : "C_TAXGROUP_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__C_TAXTYPE : "C_TAXTYPE_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_TAXDEFINITION }o--o| ADEMPIERE__AD_ORGTYPE : "AD_ORGTYPE_ID"
+  ADEMPIERE__C_TAXPOSTAL }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_TAXPROVIDER }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_TAXPROVIDER }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_TAXPROVIDER }o--|| ADEMPIERE__C_TAXPROVIDERCFG : "C_TAXPROVIDERCFG_ID"
+  ADEMPIERE__C_TAXPROVIDER }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_TAXPROVIDER }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_TAXPROVIDERCFG }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_TAXPROVIDERCFG }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_TAXPROVIDERCFG }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__C_TAXPROVIDERCFG }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__C_TAX_ACCT }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_TAX_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_TAX_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "T_DUE_ACCT"
+  ADEMPIERE__C_TAX_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "T_LIABILITY_ACCT"
+  ADEMPIERE__C_TAX_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "T_CREDIT_ACCT"
+  ADEMPIERE__C_TAX_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "T_RECEIVABLES_ACCT"
+  ADEMPIERE__C_TAX_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "T_EXPENSE_ACCT"
+  ADEMPIERE__C_TAX_TRL }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__C_TAX_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_UOM }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_UOM }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_UOM_CONVERSION }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_UOM_CONVERSION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_UOM_CONVERSION }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__C_UOM_CONVERSION }o--|| ADEMPIERE__C_UOM : "C_UOM_TO_ID"
+  ADEMPIERE__C_UOM_CONVERSION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_UOM_TRL }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__C_UOM_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__C_USERREMUNERATION }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__C_USERREMUNERATION }o--|| ADEMPIERE__C_REMUNERATION : "C_REMUNERATION_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--|| ADEMPIERE__C_ELEMENTVALUE : "ACCOUNT_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_LOCATION : "C_LOCFROM_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_LOCATION : "C_LOCTO_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__C_VALIDCOMBINATION }o--o| ADEMPIERE__C_SUBACCT : "C_SUBACCT_ID"
+  ADEMPIERE__C_WITHHOLDING }o--|| ADEMPIERE__C_PAYMENTTERM : "C_PAYMENTTERM_ID"
+  ADEMPIERE__C_WITHHOLDING }o--o| ADEMPIERE__C_BPARTNER : "BENEFICIARY"
+  ADEMPIERE__C_WITHHOLDING_ACCT }o--|| ADEMPIERE__C_WITHHOLDING : "C_WITHHOLDING_ID"
+  ADEMPIERE__C_WITHHOLDING_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__C_WITHHOLDING_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "WITHHOLDING_ACCT"
+  ADEMPIERE__C_YEAR }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__C_YEAR }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__C_YEAR }o--|| ADEMPIERE__C_CALENDAR : "C_CALENDAR_ID"
+  ADEMPIERE__DD_NETWORKDISTRIBUTION }o--o| ADEMPIERE__M_CHANGENOTICE : "M_CHANGENOTICE_ID"
+  ADEMPIERE__DD_NETWORKDISTRIBUTIONLINE }o--|| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__DD_NETWORKDISTRIBUTIONLINE }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSESOURCE_ID"
+  ADEMPIERE__DD_NETWORKDISTRIBUTIONLINE }o--|| ADEMPIERE__DD_NETWORKDISTRIBUTION : "DD_NETWORKDISTRIBUTION_ID"
+  ADEMPIERE__DD_NETWORKDISTRIBUTIONLINE }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__DD_ORDER }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__DD_ORDER }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__DD_ORDER }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__DD_ORDER }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__C_ORDER : "REF_ORDER_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__DD_ORDER }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__DD_ORDERLINE }o--|| ADEMPIERE__DD_ORDER : "DD_ORDER_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__DD_ORDERLINE }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCETO_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__DD_ORDERLINE }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATORTO_ID"
+  ADEMPIERE__DD_ORDERLINE }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__DD_ORDERLINE }o--o| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__EXP_FORMAT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__EXP_FORMATLINE }o--o| ADEMPIERE__EXP_FORMAT : "EXP_FORMAT_ID"
+  ADEMPIERE__EXP_FORMATLINE }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__EXP_FORMATLINE }o--o| ADEMPIERE__EXP_FORMAT : "EXP_EMBEDDEDFORMAT_ID"
+  ADEMPIERE__EXP_PROCESSOR }o--|| ADEMPIERE__EXP_PROCESSOR_TYPE : "EXP_PROCESSOR_TYPE_ID"
+  ADEMPIERE__EXP_PROCESSORPARAMETER }o--|| ADEMPIERE__EXP_PROCESSOR : "EXP_PROCESSOR_ID"
+  ADEMPIERE__FACT_ACCT }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__FACT_ACCT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__FACT_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__FACT_ACCT }o--|| ADEMPIERE__C_ELEMENTVALUE : "ACCOUNT_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__FACT_ACCT }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__GL_BUDGET : "GL_BUDGET_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__FACT_ACCT }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_LOCATION : "C_LOCFROM_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_LOCATION : "C_LOCTO_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_SUBACCT : "C_SUBACCT_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__FACT_ACCT }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--|| ADEMPIERE__C_ELEMENTVALUE : "ACCOUNT_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_LOCATION : "C_LOCFROM_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_LOCATION : "C_LOCTO_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--|| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_SUBACCT : "C_SUBACCT_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__GL_BUDGET : "GL_BUDGET_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--|| ADEMPIERE__PA_REPORTCUBE : "PA_REPORTCUBE_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__FACT_ACCT_SUMMARY }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__FACT_RECONCILIATION }o--|| ADEMPIERE__FACT_ACCT : "FACT_ACCT_ID"
+  ADEMPIERE__GL_BUDGETCONTROL }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__GL_BUDGETCONTROL }o--|| ADEMPIERE__GL_BUDGET : "GL_BUDGET_ID"
+  ADEMPIERE__GL_CATEGORY_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__GL_CATEGORY_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__GL_CATEGORY_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__GL_CATEGORY_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__GL_CATEGORY_TRL }o--|| ADEMPIERE__GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE__GL_CATEGORY_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__GL_DISTRIBUTION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__AD_ORG : "ORG_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_ELEMENTVALUE : "ACCOUNT_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_LOCATION : "C_LOCTO_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_LOCATION : "C_LOCFROM_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__GL_DISTRIBUTION }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--|| ADEMPIERE__GL_DISTRIBUTION : "GL_DISTRIBUTION_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__AD_ORG : "ORG_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "ACCOUNT_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_LOCATION : "C_LOCTO_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_LOCATION : "C_LOCFROM_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__GL_DISTRIBUTIONLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__GL_FUND }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__GL_FUNDRESTRICTION }o--|| ADEMPIERE__GL_FUND : "GL_FUND_ID"
+  ADEMPIERE__GL_FUNDRESTRICTION }o--|| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUE_ID"
+  ADEMPIERE__GL_JOURNAL }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__GL_JOURNAL }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__GL_JOURNAL }o--o| ADEMPIERE__GL_BUDGET : "GL_BUDGET_ID"
+  ADEMPIERE__GL_JOURNAL }o--|| ADEMPIERE__GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE__GL_JOURNAL }o--|| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__GL_JOURNAL }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__GL_JOURNAL }o--o| ADEMPIERE__GL_JOURNALBATCH : "GL_JOURNALBATCH_ID"
+  ADEMPIERE__GL_JOURNAL }o--|| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__GL_JOURNAL }o--o| ADEMPIERE__GL_JOURNAL : "REVERSAL_ID"
+  ADEMPIERE__GL_JOURNALBATCH }o--o| ADEMPIERE__GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE__GL_JOURNALBATCH }o--o| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__GL_JOURNALBATCH }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__GL_JOURNALBATCH }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__GL_JOURNALBATCH }o--o| ADEMPIERE__GL_JOURNALBATCH : "REVERSAL_ID"
+  ADEMPIERE__GL_JOURNALGENERATOR }o--o| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUEADJUSTDR_ID"
+  ADEMPIERE__GL_JOURNALGENERATOR }o--o| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUEADJUSTCR_ID"
+  ADEMPIERE__GL_JOURNALGENERATOR }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__GL_JOURNALGENERATOR }o--o| ADEMPIERE__GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE__GL_JOURNALGENERATOR }o--o| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__GL_JOURNALGENERATORLINE }o--|| ADEMPIERE__GL_JOURNALGENERATOR : "GL_JOURNALGENERATOR_ID"
+  ADEMPIERE__GL_JOURNALGENERATORLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUEDR_ID"
+  ADEMPIERE__GL_JOURNALGENERATORLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUECR_ID"
+  ADEMPIERE__GL_JOURNALGENERATORLINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__GL_JOURNALGENERATORSOURCE }o--|| ADEMPIERE__GL_JOURNALGENERATORLINE : "GL_JOURNALGENERATORLINE_ID"
+  ADEMPIERE__GL_JOURNALGENERATORSOURCE }o--|| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUE_ID"
+  ADEMPIERE__GL_JOURNALGENERATORSOURCE }o--o| ADEMPIERE__GL_CATEGORY : "GL_CATEGORY_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--|| ADEMPIERE__GL_JOURNAL : "GL_JOURNAL_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_VALIDCOMBINATION : "C_VALIDCOMBINATION_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--|| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__A_ASSET_GROUP : "A_ASSET_GROUP_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "ACCOUNT_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_LOCATION : "C_LOCFROM_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_LOCATION : "C_LOCTO_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_SUBACCT : "C_SUBACCT_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__GL_JOURNALLINE }o--o| ADEMPIERE__C_VALIDCOMBINATION : "ALIAS_VALIDCOMBINATION_ID"
+  ADEMPIERE__HR_ATTRIBUTE }o--o| ADEMPIERE__AD_RULE : "AD_RULE_ID"
+  ADEMPIERE__HR_ATTRIBUTE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__HR_ATTRIBUTE }o--o| ADEMPIERE__C_VALIDCOMBINATION : "HR_ATTRIBUTE_ACCT"
+  ADEMPIERE__HR_ATTRIBUTE }o--|| ADEMPIERE__HR_CONCEPT : "HR_CONCEPT_ID"
+  ADEMPIERE__HR_ATTRIBUTE }o--o| ADEMPIERE__HR_DEPARTMENT : "HR_DEPARTMENT_ID"
+  ADEMPIERE__HR_ATTRIBUTE }o--o| ADEMPIERE__HR_EMPLOYEE : "HR_EMPLOYEE_ID"
+  ADEMPIERE__HR_ATTRIBUTE }o--o| ADEMPIERE__HR_JOB : "HR_JOB_ID"
+  ADEMPIERE__HR_ATTRIBUTE }o--o| ADEMPIERE__HR_PAYROLL : "HR_PAYROLL_ID"
+  ADEMPIERE__HR_CONCEPT }o--o| ADEMPIERE__HR_CONCEPT_CATEGORY : "HR_CONCEPT_CATEGORY_ID"
+  ADEMPIERE__HR_CONCEPT }o--o| ADEMPIERE__HR_DEPARTMENT : "HR_DEPARTMENT_ID"
+  ADEMPIERE__HR_CONCEPT }o--o| ADEMPIERE__HR_JOB : "HR_JOB_ID"
+  ADEMPIERE__HR_CONCEPT }o--o| ADEMPIERE__HR_PAYROLL : "HR_PAYROLL_ID"
+  ADEMPIERE__HR_CONCEPT }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__HR_CONCEPT_ACCT }o--o| ADEMPIERE__C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE__HR_CONCEPT_ACCT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__HR_CONCEPT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "USER2_ID"
+  ADEMPIERE__HR_CONCEPT_ACCT }o--|| ADEMPIERE__HR_CONCEPT : "HR_CONCEPT_ID"
+  ADEMPIERE__HR_CONCEPT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "HR_REVENUE_ACCT"
+  ADEMPIERE__HR_CONCEPT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "HR_EXPENSE_ACCT"
+  ADEMPIERE__HR_CONCEPT_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__HR_CONCEPT_CATEGORY }o--o| ADEMPIERE__C_VALIDCOMBINATION : "HR_CONCEPT_ACCT"
+  ADEMPIERE__HR_CONTRACT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__HR_CONTRACT }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__HR_CONTRACT }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__HR_DEPARTMENT }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__HR_EMPLOYEE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__HR_EMPLOYEE }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__HR_EMPLOYEE }o--|| ADEMPIERE__HR_DEPARTMENT : "HR_DEPARTMENT_ID"
+  ADEMPIERE__HR_EMPLOYEE }o--|| ADEMPIERE__HR_JOB : "HR_JOB_ID"
+  ADEMPIERE__HR_EMPLOYEE }o--o| ADEMPIERE__HR_PAYROLL : "HR_PAYROLL_ID"
+  ADEMPIERE__HR_JOB }o--o| ADEMPIERE__HR_DEPARTMENT : "HR_DEPARTMENT_ID"
+  ADEMPIERE__HR_JOB }o--o| ADEMPIERE__HR_JOB : "NEXT_JOB_ID"
+  ADEMPIERE__HR_JOB }o--o| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__HR_LIST }o--o| ADEMPIERE__HR_DEPARTMENT : "HR_DEPARTMENT_ID"
+  ADEMPIERE__HR_LIST }o--o| ADEMPIERE__HR_EMPLOYEE : "HR_EMPLOYEE_ID"
+  ADEMPIERE__HR_LIST }o--o| ADEMPIERE__HR_LISTTYPE : "HR_LISTTYPE_ID"
+  ADEMPIERE__HR_LIST }o--o| ADEMPIERE__HR_PAYROLL : "HR_PAYROLL_ID"
+  ADEMPIERE__HR_LISTLINE }o--o| ADEMPIERE__HR_LISTVERSION : "HR_LISTVERSION_ID"
+  ADEMPIERE__HR_LISTVERSION }o--o| ADEMPIERE__HR_LIST : "HR_LISTBASE_ID"
+  ADEMPIERE__HR_LISTVERSION }o--|| ADEMPIERE__HR_LIST : "HR_LIST_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__HR_CONCEPT_CATEGORY : "HR_CONCEPT_CATEGORY_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__HR_PROCESS : "HR_PROCESS_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__HR_MOVEMENT }o--|| ADEMPIERE__HR_CONCEPT : "HR_CONCEPT_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__HR_DEPARTMENT : "HR_DEPARTMENT_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__HR_JOB : "HR_JOB_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__AD_RULE : "AD_RULE_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__PP_COST_COLLECTOR : "PP_COST_COLLECTOR_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE__HR_MOVEMENT }o--o| ADEMPIERE__C_BP_BANKACCOUNT : "C_BP_BANKACCOUNT_ID"
+  ADEMPIERE__HR_PAYROLL }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__HR_PAYROLL }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__HR_PAYROLL }o--|| ADEMPIERE__HR_CONTRACT : "HR_CONTRACT_ID"
+  ADEMPIERE__HR_PAYROLLCONCEPT }o--o| ADEMPIERE__AD_RULE : "AD_RULE_ID"
+  ADEMPIERE__HR_PAYROLLCONCEPT }o--|| ADEMPIERE__HR_CONCEPT : "HR_CONCEPT_ID"
+  ADEMPIERE__HR_PAYROLLCONCEPT }o--|| ADEMPIERE__HR_PAYROLL : "HR_PAYROLL_ID"
+  ADEMPIERE__HR_PERIOD }o--|| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__HR_PERIOD }o--|| ADEMPIERE__C_YEAR : "C_YEAR_ID"
+  ADEMPIERE__HR_PERIOD }o--|| ADEMPIERE__HR_PAYROLL : "HR_PAYROLL_ID"
+  ADEMPIERE__HR_PERIOD }o--o| ADEMPIERE__HR_YEAR : "HR_YEAR_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__HR_JOB : "HR_JOB_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__C_PAYSELECTION : "C_PAYSELECTION_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__HR_EMPLOYEE : "HR_EMPLOYEE_ID"
+  ADEMPIERE__HR_PROCESS }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPETARGET_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__HR_DEPARTMENT : "HR_DEPARTMENT_ID"
+  ADEMPIERE__HR_PROCESS }o--|| ADEMPIERE__HR_PAYROLL : "HR_PAYROLL_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__HR_PERIOD : "HR_PERIOD_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__HR_PROCESS }o--o| ADEMPIERE__HR_PROCESS : "REVERSAL_ID"
+  ADEMPIERE__HR_YEAR }o--|| ADEMPIERE__C_YEAR : "C_YEAR_ID"
+  ADEMPIERE__HR_YEAR }o--|| ADEMPIERE__HR_PAYROLL : "HR_PAYROLL_ID"
+  ADEMPIERE__IMP_PROCESSOR }o--|| ADEMPIERE__IMP_PROCESSOR_TYPE : "IMP_PROCESSOR_TYPE_ID"
+  ADEMPIERE__IMP_PROCESSORPARAMETER }o--|| ADEMPIERE__IMP_PROCESSOR : "IMP_PROCESSOR_ID"
+  ADEMPIERE__K_CATEGORYVALUE }o--|| ADEMPIERE__K_CATEGORY : "K_CATEGORY_ID"
+  ADEMPIERE__K_COMMENT }o--|| ADEMPIERE__K_ENTRY : "K_ENTRY_ID"
+  ADEMPIERE__K_COMMENT }o--o| ADEMPIERE__AD_SESSION : "AD_SESSION_ID"
+  ADEMPIERE__K_ENTRY }o--|| ADEMPIERE__K_TOPIC : "K_TOPIC_ID"
+  ADEMPIERE__K_ENTRY }o--o| ADEMPIERE__K_SOURCE : "K_SOURCE_ID"
+  ADEMPIERE__K_ENTRY }o--o| ADEMPIERE__AD_SESSION : "AD_SESSION_ID"
+  ADEMPIERE__K_ENTRYCATEGORY }o--|| ADEMPIERE__K_CATEGORY : "K_CATEGORY_ID"
+  ADEMPIERE__K_ENTRYCATEGORY }o--|| ADEMPIERE__K_ENTRY : "K_ENTRY_ID"
+  ADEMPIERE__K_ENTRYCATEGORY }o--|| ADEMPIERE__K_CATEGORYVALUE : "K_CATEGORYVALUE_ID"
+  ADEMPIERE__K_ENTRYRELATED }o--|| ADEMPIERE__K_ENTRY : "K_ENTRY_ID"
+  ADEMPIERE__K_ENTRYRELATED }o--|| ADEMPIERE__K_ENTRY : "K_ENTRYRELATED_ID"
+  ADEMPIERE__K_INDEX }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__K_INDEX }o--o| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__K_INDEX }o--o| ADEMPIERE__R_REQUESTTYPE : "R_REQUESTTYPE_ID"
+  ADEMPIERE__K_INDEX }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__K_INDEXSTOP }o--o| ADEMPIERE__CM_WEBPROJECT : "CM_WEBPROJECT_ID"
+  ADEMPIERE__K_INDEXSTOP }o--o| ADEMPIERE__R_REQUESTTYPE : "R_REQUESTTYPE_ID"
+  ADEMPIERE__K_INDEXSTOP }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__K_SYNONYM }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__K_TOPIC }o--|| ADEMPIERE__K_TYPE : "K_TYPE_ID"
+  ADEMPIERE__MFA_METHOD }o--o| ADEMPIERE__R_MAILTEXT : "R_MAILTEXT_ID"
+  ADEMPIERE__MFA_METHOD }o--o| ADEMPIERE__AD_ELEMENT : "MFA_ELEMENTPRM_ID"
+  ADEMPIERE__MFA_REGISTEREDDEVICE }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__MFA_REGISTRATION }o--|| ADEMPIERE__MFA_METHOD : "MFA_METHOD_ID"
+  ADEMPIERE__MFA_REGISTRATION }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__MFA_RULE }o--|| ADEMPIERE__MFA_METHOD : "MFA_METHOD_ID"
+  ADEMPIERE__M_ATTRIBUTE }o--o| ADEMPIERE__M_ATTRIBUTESEARCH : "M_ATTRIBUTESEARCH_ID"
+  ADEMPIERE__M_ATTRIBUTE }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__M_ATTRIBUTE }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__M_ATTRIBUTE }o--o| ADEMPIERE__AD_VAL_RULE : "AD_VAL_RULE_ID"
+  ADEMPIERE__M_ATTRIBUTEINSTANCE }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_ATTRIBUTEINSTANCE }o--|| ADEMPIERE__M_ATTRIBUTE : "M_ATTRIBUTE_ID"
+  ADEMPIERE__M_ATTRIBUTEINSTANCE }o--o| ADEMPIERE__M_ATTRIBUTEVALUE : "M_ATTRIBUTEVALUE_ID"
+  ADEMPIERE__M_ATTRIBUTEINSTANCELINE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_ATTRIBUTEINSTANCELINE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_ATTRIBUTEINSTANCELINE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__M_ATTRIBUTEINSTANCELINE }o--|| ADEMPIERE__M_ATTRIBUTEINSTANCE : "M_ATTRIBUTEINSTANCE_UU"
+  ADEMPIERE__M_ATTRIBUTEINSTANCELINE }o--|| ADEMPIERE__M_ATTRIBUTEVALUE : "M_ATTRIBUTEVALUE_ID"
+  ADEMPIERE__M_ATTRIBUTEINSTANCELINE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__M_ATTRIBUTESET }o--o| ADEMPIERE__M_SERNOCTL : "M_SERNOCTL_ID"
+  ADEMPIERE__M_ATTRIBUTESET }o--o| ADEMPIERE__M_LOTCTL : "M_LOTCTL_ID"
+  ADEMPIERE__M_ATTRIBUTESETEXCLUDE }o--|| ADEMPIERE__M_ATTRIBUTESET : "M_ATTRIBUTESET_ID"
+  ADEMPIERE__M_ATTRIBUTESETEXCLUDE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__M_ATTRIBUTESETINSTANCE }o--o| ADEMPIERE__M_ATTRIBUTESET : "M_ATTRIBUTESET_ID"
+  ADEMPIERE__M_ATTRIBUTESETINSTANCE }o--o| ADEMPIERE__M_LOT : "M_LOT_ID"
+  ADEMPIERE__M_ATTRIBUTEUSE }o--|| ADEMPIERE__M_ATTRIBUTE : "M_ATTRIBUTE_ID"
+  ADEMPIERE__M_ATTRIBUTEUSE }o--|| ADEMPIERE__M_ATTRIBUTESET : "M_ATTRIBUTESET_ID"
+  ADEMPIERE__M_ATTRIBUTEVALUE }o--|| ADEMPIERE__M_ATTRIBUTE : "M_ATTRIBUTE_ID"
+  ADEMPIERE__M_BOM }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_BOM }o--o| ADEMPIERE__M_CHANGENOTICE : "M_CHANGENOTICE_ID"
+  ADEMPIERE__M_BOMALTERNATIVE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_BOMPRODUCT }o--|| ADEMPIERE__M_BOM : "M_BOM_ID"
+  ADEMPIERE__M_BOMPRODUCT }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCTBOM_ID"
+  ADEMPIERE__M_BOMPRODUCT }o--o| ADEMPIERE__M_CHANGENOTICE : "M_CHANGENOTICE_ID"
+  ADEMPIERE__M_BOMPRODUCT }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_BOMPRODUCT }o--o| ADEMPIERE__M_BOMALTERNATIVE : "M_BOMALTERNATIVE_ID"
+  ADEMPIERE__M_BOMPRODUCT }o--o| ADEMPIERE__M_PRODUCTOPERATION : "M_PRODUCTOPERATION_ID"
+  ADEMPIERE__M_BP_PRICE }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_BP_PRICE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_BP_PRICE }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__M_CHANGEREQUEST }o--o| ADEMPIERE__M_CHANGENOTICE : "M_CHANGENOTICE_ID"
+  ADEMPIERE__M_CHANGEREQUEST }o--o| ADEMPIERE__M_CHANGENOTICE : "M_FIXCHANGENOTICE_ID"
+  ADEMPIERE__M_CHANGEREQUEST }o--o| ADEMPIERE__PP_PRODUCT_BOM : "PP_PRODUCT_BOM_ID"
+  ADEMPIERE__M_COMMODITYSHIPMENT }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_COMMODITYSHIPMENT }o--|| ADEMPIERE__C_COUNTRY : "COUNTRYOFMANUFACTURE_ID"
+  ADEMPIERE__M_COST }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_COST }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_COST }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_COST }o--|| ADEMPIERE__M_COSTTYPE : "M_COSTTYPE_ID"
+  ADEMPIERE__M_COST }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__M_COST }o--|| ADEMPIERE__M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE__M_COST }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_COSTDETAIL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_COSTDETAIL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_COSTDETAIL }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__M_COSTDETAIL }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_COSTDETAIL }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__M_MOVEMENTLINE : "M_MOVEMENTLINE_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__M_INVENTORYLINE : "M_INVENTORYLINE_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__M_PRODUCTIONLINE : "M_PRODUCTIONLINE_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__C_PROJECTISSUE : "C_PROJECTISSUE_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__PP_COST_COLLECTOR : "PP_COST_COLLECTOR_ID"
+  ADEMPIERE__M_COSTDETAIL }o--o| ADEMPIERE__M_MATCHINV : "M_MATCHINV_ID"
+  ADEMPIERE__M_COSTHISTORY }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_COSTHISTORY }o--|| ADEMPIERE__M_COSTDETAIL : "M_COSTDETAIL_ID"
+  ADEMPIERE__M_COSTHISTORY }o--|| ADEMPIERE__M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE__M_COSTHISTORY }o--|| ADEMPIERE__M_COSTTYPE : "M_COSTTYPE_ID"
+  ADEMPIERE__M_COSTHISTORY }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_COSTQUEUE }o--|| ADEMPIERE__M_COSTTYPE : "M_COSTTYPE_ID"
+  ADEMPIERE__M_COSTQUEUE }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__M_COSTQUEUE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_COSTQUEUE }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_COSTQUEUE }o--|| ADEMPIERE__M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE__M_DEMAND }o--|| ADEMPIERE__C_CALENDAR : "C_CALENDAR_ID"
+  ADEMPIERE__M_DEMAND }o--|| ADEMPIERE__C_YEAR : "C_YEAR_ID"
+  ADEMPIERE__M_DEMANDDETAIL }o--|| ADEMPIERE__M_DEMANDLINE : "M_DEMANDLINE_ID"
+  ADEMPIERE__M_DEMANDDETAIL }o--o| ADEMPIERE__M_FORECASTLINE : "M_FORECASTLINE_ID"
+  ADEMPIERE__M_DEMANDDETAIL }o--o| ADEMPIERE__M_REQUISITIONLINE : "M_REQUISITIONLINE_ID"
+  ADEMPIERE__M_DEMANDDETAIL }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__M_DEMANDLINE }o--|| ADEMPIERE__M_DEMAND : "M_DEMAND_ID"
+  ADEMPIERE__M_DEMANDLINE }o--|| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__M_DEMANDLINE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_DISCOUNTSCHEMABREAK }o--|| ADEMPIERE__M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE__M_DISCOUNTSCHEMABREAK }o--o| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__M_DISCOUNTSCHEMABREAK }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_DISCOUNTSCHEMALINE }o--|| ADEMPIERE__M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE__M_DISCOUNTSCHEMALINE }o--o| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__M_DISCOUNTSCHEMALINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_DISCOUNTSCHEMALINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_DISCOUNTSCHEMALINE }o--|| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__M_DISTRIBUTIONLISTLINE }o--|| ADEMPIERE__M_DISTRIBUTIONLIST : "M_DISTRIBUTIONLIST_ID"
+  ADEMPIERE__M_DISTRIBUTIONLISTLINE }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_DISTRIBUTIONLISTLINE }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__M_DISTRIBUTIONRUN }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_DISTRIBUTIONRUN }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__M_DISTRIBUTIONRUNLINE }o--|| ADEMPIERE__M_DISTRIBUTIONRUN : "M_DISTRIBUTIONRUN_ID"
+  ADEMPIERE__M_DISTRIBUTIONRUNLINE }o--|| ADEMPIERE__M_DISTRIBUTIONLIST : "M_DISTRIBUTIONLIST_ID"
+  ADEMPIERE__M_DISTRIBUTIONRUNLINE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_EDI }o--|| ADEMPIERE__C_BP_EDI : "C_BP_EDI_ID"
+  ADEMPIERE__M_EDI }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_EDI }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_EDI_INFO }o--|| ADEMPIERE__M_EDI : "M_EDI_ID"
+  ADEMPIERE__M_FORECAST }o--|| ADEMPIERE__C_CALENDAR : "C_CALENDAR_ID"
+  ADEMPIERE__M_FORECAST }o--|| ADEMPIERE__C_YEAR : "C_YEAR_ID"
+  ADEMPIERE__M_FORECAST }o--o| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__M_FORECASTLINE }o--|| ADEMPIERE__M_FORECAST : "M_FORECAST_ID"
+  ADEMPIERE__M_FORECASTLINE }o--|| ADEMPIERE__C_PERIOD : "C_PERIOD_ID"
+  ADEMPIERE__M_FORECASTLINE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_FORECASTLINE }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_FORECASTLINE }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__M_FREIGHT }o--|| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__M_FREIGHT }o--|| ADEMPIERE__M_FREIGHTCATEGORY : "M_FREIGHTCATEGORY_ID"
+  ADEMPIERE__M_FREIGHT }o--o| ADEMPIERE__C_COUNTRY : "C_COUNTRY_ID"
+  ADEMPIERE__M_FREIGHT }o--o| ADEMPIERE__C_COUNTRY : "TO_COUNTRY_ID"
+  ADEMPIERE__M_FREIGHT }o--o| ADEMPIERE__C_REGION : "C_REGION_ID"
+  ADEMPIERE__M_FREIGHT }o--o| ADEMPIERE__C_REGION : "TO_REGION_ID"
+  ADEMPIERE__M_FREIGHT }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__M_INOUT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_INOUT }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__M_INOUT }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_INOUT }o--|| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__M_INOUT }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__M_INOUT : "REF_INOUT_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__M_RMA : "M_RMA_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__M_INOUT : "REVERSAL_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_BPARTNER : "DROPSHIP_BPARTNER_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "DROPSHIP_LOCATION_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__AD_USER : "DROPSHIP_USER_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_BPARTNER : "RETURNBPARTNER_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "RETURNLOCATION_ID"
+  ADEMPIERE__M_INOUT }o--o| ADEMPIERE__AD_USER : "RETURNUSER_ID"
+  ADEMPIERE__M_INOUTCONFIRM }o--|| ADEMPIERE__M_INOUT : "M_INOUT_ID"
+  ADEMPIERE__M_INOUTCONFIRM }o--o| ADEMPIERE__M_INVENTORY : "M_INVENTORY_ID"
+  ADEMPIERE__M_INOUTCONFIRM }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__M_INOUTLINE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_INOUTLINE }o--|| ADEMPIERE__M_INOUT : "M_INOUT_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_INOUTLINE }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__M_INOUTLINE : "REF_INOUTLINE_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__M_RMALINE : "M_RMALINE_ID"
+  ADEMPIERE__M_INOUTLINE }o--o| ADEMPIERE__M_INOUTLINE : "REVERSALLINE_ID"
+  ADEMPIERE__M_INOUTLINECONFIRM }o--|| ADEMPIERE__M_INOUTCONFIRM : "M_INOUTCONFIRM_ID"
+  ADEMPIERE__M_INOUTLINECONFIRM }o--|| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_INOUTLINECONFIRM }o--o| ADEMPIERE__M_INVENTORYLINE : "M_INVENTORYLINE_ID"
+  ADEMPIERE__M_INOUTLINECONFIRM }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__M_INOUTLINEMA }o--|| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_INOUTLINEMA }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_INVENTORY }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__M_PERPETUALINV : "M_PERPETUALINV_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__M_INVENTORY }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__M_INVENTORY : "REVERSAL_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__C_CONVERSIONTYPE : "C_CONVERSIONTYPE_ID"
+  ADEMPIERE__M_INVENTORY }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__M_INVENTORYLINE }o--|| ADEMPIERE__M_INVENTORY : "M_INVENTORY_ID"
+  ADEMPIERE__M_INVENTORYLINE }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_INVENTORYLINE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_INVENTORYLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_INVENTORYLINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__M_INVENTORYLINE }o--o| ADEMPIERE__M_INVENTORYLINE : "REVERSALLINE_ID"
+  ADEMPIERE__M_INVENTORYLINEMA }o--|| ADEMPIERE__M_INVENTORYLINE : "M_INVENTORYLINE_ID"
+  ADEMPIERE__M_INVENTORYLINEMA }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_LOCATOR }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_LOCATOR }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_LOCATOR }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_LOCATOR }o--o| ADEMPIERE__M_LOCATORTYPE : "M_LOCATORTYPE_ID"
+  ADEMPIERE__M_LOCATORTYPE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_LOCATORTYPE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_LOCATORTYPE }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__M_LOCATORTYPE }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__M_LOT }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_LOT }o--o| ADEMPIERE__M_LOTCTL : "M_LOTCTL_ID"
+  ADEMPIERE__M_LOTCTLEXCLUDE }o--|| ADEMPIERE__M_LOTCTL : "M_LOTCTL_ID"
+  ADEMPIERE__M_LOTCTLEXCLUDE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__M_MATCHINV }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_MATCHINV }o--|| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__M_MATCHINV }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_MATCHINV }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_MATCHINV }o--o| ADEMPIERE__M_MATCHINV : "REVERSAL_ID"
+  ADEMPIERE__M_MATCHINV }o--o| ADEMPIERE__M_MATCHINV : "REF_MATCHINV_ID"
+  ADEMPIERE__M_MATCHPO }o--|| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__M_MATCHPO }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_MATCHPO }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_MATCHPO }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__M_MATCHPO }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_MATCHPO }o--o| ADEMPIERE__M_MATCHPO : "REVERSAL_ID"
+  ADEMPIERE__M_MATCHPO }o--o| ADEMPIERE__M_MATCHPO : "REF_MATCHPO_ID"
+  ADEMPIERE__M_MOVEMENT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__M_MOVEMENT }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__DD_ORDER : "DD_ORDER_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__M_MOVEMENT : "REVERSAL_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_MOVEMENT }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSETO_ID"
+  ADEMPIERE__M_MOVEMENTCONFIRM }o--|| ADEMPIERE__M_MOVEMENT : "M_MOVEMENT_ID"
+  ADEMPIERE__M_MOVEMENTCONFIRM }o--o| ADEMPIERE__M_INVENTORY : "M_INVENTORY_ID"
+  ADEMPIERE__M_MOVEMENTLINE }o--|| ADEMPIERE__M_MOVEMENT : "M_MOVEMENT_ID"
+  ADEMPIERE__M_MOVEMENTLINE }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_MOVEMENTLINE }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATORTO_ID"
+  ADEMPIERE__M_MOVEMENTLINE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_MOVEMENTLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_MOVEMENTLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCETO_ID"
+  ADEMPIERE__M_MOVEMENTLINE }o--o| ADEMPIERE__DD_ORDERLINE : "DD_ORDERLINE_ID"
+  ADEMPIERE__M_MOVEMENTLINE }o--o| ADEMPIERE__M_MOVEMENTLINE : "REVERSALLINE_ID"
+  ADEMPIERE__M_MOVEMENTLINECONFIRM }o--|| ADEMPIERE__M_MOVEMENTCONFIRM : "M_MOVEMENTCONFIRM_ID"
+  ADEMPIERE__M_MOVEMENTLINECONFIRM }o--|| ADEMPIERE__M_MOVEMENTLINE : "M_MOVEMENTLINE_ID"
+  ADEMPIERE__M_MOVEMENTLINECONFIRM }o--o| ADEMPIERE__M_INVENTORYLINE : "M_INVENTORYLINE_ID"
+  ADEMPIERE__M_MOVEMENTLINEMA }o--|| ADEMPIERE__M_MOVEMENTLINE : "M_MOVEMENTLINE_ID"
+  ADEMPIERE__M_MOVEMENTLINEMA }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_OPERATIONRESOURCE }o--|| ADEMPIERE__M_PRODUCTOPERATION : "M_PRODUCTOPERATION_ID"
+  ADEMPIERE__M_OPERATIONRESOURCE }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__M_OPERATIONRESOURCE }o--o| ADEMPIERE__C_JOB : "C_JOB_ID"
+  ADEMPIERE__M_PACKAGE }o--|| ADEMPIERE__M_INOUT : "M_INOUT_ID"
+  ADEMPIERE__M_PACKAGE }o--|| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__M_PACKAGE }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__M_PACKAGE }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__M_PACKAGE }o--o| ADEMPIERE__C_UOM : "C_UOM_LENGTH_ID"
+  ADEMPIERE__M_PACKAGE }o--o| ADEMPIERE__C_UOM : "C_UOM_WEIGHT_ID"
+  ADEMPIERE__M_PACKAGE }o--o| ADEMPIERE__C_BP_SHIPPINGACCT : "C_BP_SHIPPINGACCT_ID"
+  ADEMPIERE__M_PACKAGE }o--o| ADEMPIERE__M_SHIPPERLABELS : "M_SHIPPERLABELS_ID"
+  ADEMPIERE__M_PACKAGE }o--o| ADEMPIERE__M_SHIPPERPACKAGING : "M_SHIPPERPACKAGING_ID"
+  ADEMPIERE__M_PACKAGE }o--o| ADEMPIERE__M_SHIPPERPICKUPTYPES : "M_SHIPPERPICKUPTYPES_ID"
+  ADEMPIERE__M_PACKAGE }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "HOLDADDRESS_ID"
+  ADEMPIERE__M_PACKAGELINE }o--|| ADEMPIERE__M_PACKAGE : "M_PACKAGE_ID"
+  ADEMPIERE__M_PACKAGELINE }o--|| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_PACKAGELINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PACKAGELINE }o--o| ADEMPIERE__M_PACKAGEMPS : "M_PACKAGEMPS_ID"
+  ADEMPIERE__M_PACKAGEMPS }o--o| ADEMPIERE__C_UOM : "C_UOM_LENGTH_ID"
+  ADEMPIERE__M_PACKAGEMPS }o--o| ADEMPIERE__C_UOM : "C_UOM_WEIGHT_ID"
+  ADEMPIERE__M_PACKAGEMPS }o--|| ADEMPIERE__M_PACKAGE : "M_PACKAGE_ID"
+  ADEMPIERE__M_PERPETUALINV }o--o| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__M_PERPETUALINV }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_PRICELIST }o--o| ADEMPIERE__M_PRICELIST : "BASEPRICELIST_ID"
+  ADEMPIERE__M_PRICELIST }o--|| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__M_PRICELIST_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_PRICELIST_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__M_PRICELIST_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_PRICELIST_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__M_PRICELIST_TRL }o--|| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__M_PRICELIST_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__M_PRICELIST_VERSION }o--|| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__M_PRICELIST_VERSION }o--|| ADEMPIERE__M_DISCOUNTSCHEMA : "M_DISCOUNTSCHEMA_ID"
+  ADEMPIERE__M_PRICELIST_VERSION }o--o| ADEMPIERE__M_PRICELIST_VERSION : "M_PRICELIST_VERSION_BASE_ID"
+  ADEMPIERE__M_PRICELIST_VERSION_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_PRICELIST_VERSION_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__M_PRICELIST_VERSION_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_PRICELIST_VERSION_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__M_PRICELIST_VERSION_TRL }o--|| ADEMPIERE__M_PRICELIST_VERSION : "M_PRICELIST_VERSION_ID"
+  ADEMPIERE__M_PRICELIST_VERSION_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__M_PRODUCT }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_PRODUCT }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_PRODUCT }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__C_REVENUERECOGNITION : "C_REVENUERECOGNITION_ID"
+  ADEMPIERE__M_PRODUCT }o--|| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__M_PRODUCT }o--|| ADEMPIERE__C_TAXCATEGORY : "C_TAXCATEGORY_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__S_EXPENSETYPE : "S_EXPENSETYPE_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__R_MAILTEXT : "R_MAILTEXT_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__M_ATTRIBUTESET : "M_ATTRIBUTESET_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__M_FREIGHTCATEGORY : "M_FREIGHTCATEGORY_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__C_SUBSCRIPTIONTYPE : "C_SUBSCRIPTIONTYPE_ID"
+  ADEMPIERE__M_PRODUCT }o--o| ADEMPIERE__M_PARTTYPE : "M_PARTTYPE_ID"
+  ADEMPIERE__M_PRODUCTDOWNLOAD }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCTION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__M_PRODUCTION }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCTION }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__M_PRODUCTION : "REVERSAL_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__PP_PRODUCT_BOM : "PP_PRODUCT_BOM_ID"
+  ADEMPIERE__M_PRODUCTION }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_PRODUCTION }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__M_PRODUCTIONLINE }o--o| ADEMPIERE__M_PRODUCTIONPLAN : "M_PRODUCTIONPLAN_ID"
+  ADEMPIERE__M_PRODUCTIONLINE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCTIONLINE }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_PRODUCTIONLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_PRODUCTIONLINE }o--|| ADEMPIERE__M_PRODUCTION : "M_PRODUCTION_ID"
+  ADEMPIERE__M_PRODUCTIONLINEMA }o--|| ADEMPIERE__M_PRODUCTIONLINE : "M_PRODUCTIONLINE_ID"
+  ADEMPIERE__M_PRODUCTIONLINEMA }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_PRODUCTIONPLAN }o--|| ADEMPIERE__M_PRODUCTION : "M_PRODUCTION_ID"
+  ADEMPIERE__M_PRODUCTIONPLAN }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCTIONPLAN }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_PRODUCTOPERATION }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCTPRICE }o--|| ADEMPIERE__M_PRICELIST_VERSION : "M_PRICELIST_VERSION_ID"
+  ADEMPIERE__M_PRODUCTPRICE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCTPRICEVENDORBREAK }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_PRODUCTPRICEVENDORBREAK }o--|| ADEMPIERE__M_PRICELIST_VERSION : "M_PRICELIST_VERSION_ID"
+  ADEMPIERE__M_PRODUCTPRICEVENDORBREAK }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_REVENUE_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_EXPENSE_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_ASSET_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_PURCHASEPRICEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_INVOICEPRICEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_COGS_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_TRADEDISCOUNTREC_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_TRADEDISCOUNTGRANT_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_INVENTORYCLEARING_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_COSTADJUSTMENT_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_WIP_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_METHODCHANGEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_USAGEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_RATEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_MIXVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_FLOORSTOCK_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_COSTOFPRODUCTION_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_LABOR_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_BURDEN_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_OUTSIDEPROCESSING_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_OVERHEAD_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_SCRAP_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_AVERAGECOSTVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_LANDEDCOSTCLEARING_ACCT"
+  ADEMPIERE__M_PRODUCT_BOM_OLD }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCT_BOM_OLD }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCTBOM_ID"
+  ADEMPIERE__M_PRODUCT_CATEGORY }o--o| ADEMPIERE__A_ASSET_GROUP : "A_ASSET_GROUP_ID"
+  ADEMPIERE__M_PRODUCT_CATEGORY }o--o| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR_ID"
+  ADEMPIERE__M_PRODUCT_CATEGORY }o--o| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_PARENT_ID"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_REVENUE_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_EXPENSE_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_ASSET_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_COGS_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_PURCHASEPRICEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_INVOICEPRICEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_TRADEDISCOUNTREC_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "P_TRADEDISCOUNTGRANT_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_INVENTORYCLEARING_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_COSTADJUSTMENT_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_FLOORSTOCK_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_WIP_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_METHODCHANGEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_USAGEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_RATEVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_MIXVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_COSTOFPRODUCTION_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_LABOR_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_BURDEN_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_OUTSIDEPROCESSING_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_OVERHEAD_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_SCRAP_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_AVERAGECOSTVARIANCE_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "P_LANDEDCOSTCLEARING_ACCT"
+  ADEMPIERE__M_PRODUCT_CATEGORY_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_PRODUCT_CATEGORY_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__M_PRODUCT_CATEGORY_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_PRODUCT_CATEGORY_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__M_PRODUCT_CATEGORY_TRL }o--|| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__M_PRODUCT_CATEGORY_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__M_PRODUCT_PO }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCT_PO }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_PRODUCT_PO }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_PRODUCT_PO }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_PRODUCT_PO }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__M_PRODUCT_PO }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__M_PRODUCT_QUALITYTEST }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCT_QUALITYTEST }o--|| ADEMPIERE__M_QUALITYTEST : "M_QUALITYTEST_ID"
+  ADEMPIERE__M_PRODUCT_TRL }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PRODUCT_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__M_PROMOTION }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__M_PROMOTIONDISTRIBUTION }o--|| ADEMPIERE__M_PROMOTIONLINE : "M_PROMOTIONLINE_ID"
+  ADEMPIERE__M_PROMOTIONDISTRIBUTION }o--|| ADEMPIERE__M_PROMOTION : "M_PROMOTION_ID"
+  ADEMPIERE__M_PROMOTIONGROUPLINE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_PROMOTIONGROUPLINE }o--|| ADEMPIERE__M_PROMOTIONGROUP : "M_PROMOTIONGROUP_ID"
+  ADEMPIERE__M_PROMOTIONLINE }o--o| ADEMPIERE__M_PROMOTIONGROUP : "M_PROMOTIONGROUP_ID"
+  ADEMPIERE__M_PROMOTIONLINE }o--|| ADEMPIERE__M_PROMOTION : "M_PROMOTION_ID"
+  ADEMPIERE__M_PROMOTIONPRECONDITION }o--o| ADEMPIERE__C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE__M_PROMOTIONPRECONDITION }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_PROMOTIONPRECONDITION }o--o| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__M_PROMOTIONPRECONDITION }o--|| ADEMPIERE__M_PROMOTION : "M_PROMOTION_ID"
+  ADEMPIERE__M_PROMOTIONPRECONDITION }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_PROMOTIONPRECONDITION }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__M_PROMOTIONREWARD }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__M_PROMOTIONREWARD }o--o| ADEMPIERE__M_PROMOTIONDISTRIBUTION : "M_PROMOTIONDISTRIBUTION_ID"
+  ADEMPIERE__M_PROMOTIONREWARD }o--|| ADEMPIERE__M_PROMOTION : "M_PROMOTION_ID"
+  ADEMPIERE__M_PROMOTIONREWARD }o--o| ADEMPIERE__M_PROMOTIONDISTRIBUTION : "M_TARGETDISTRIBUTION_ID"
+  ADEMPIERE__M_QUALITYTESTRESULT }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_QUALITYTESTRESULT }o--|| ADEMPIERE__M_QUALITYTEST : "M_QUALITYTEST_ID"
+  ADEMPIERE__M_RELATEDPRODUCT }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_RELATEDPRODUCT }o--|| ADEMPIERE__M_PRODUCT : "RELATEDPRODUCT_ID"
+  ADEMPIERE__M_REPLENISH }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_REPLENISH }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_REPLENISH }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSESOURCE_ID"
+  ADEMPIERE__M_REPLENISH }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_REQUISITION }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__M_REQUISITION }o--|| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__M_REQUISITION }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_REQUISITION }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__M_REQUISITIONLINE }o--|| ADEMPIERE__M_REQUISITION : "M_REQUISITION_ID"
+  ADEMPIERE__M_REQUISITIONLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_REQUISITIONLINE }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__M_REQUISITIONLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_REQUISITIONLINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__M_REQUISITIONLINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_REQUISITIONLINE }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__M_RMA }o--|| ADEMPIERE__M_INOUT : "INOUT_ID"
+  ADEMPIERE__M_RMA }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__M_RMA }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__M_RMA }o--|| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__M_RMA }o--o| ADEMPIERE__M_RMATYPE : "M_RMATYPE_ID"
+  ADEMPIERE__M_RMA }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__M_RMA }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_RMA }o--o| ADEMPIERE__M_RMA : "REF_RMA_ID"
+  ADEMPIERE__M_RMALINE }o--|| ADEMPIERE__M_RMA : "M_RMA_ID"
+  ADEMPIERE__M_RMALINE }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_RMALINE }o--o| ADEMPIERE__C_CHARGE : "C_CHARGE_ID"
+  ADEMPIERE__M_RMALINE }o--o| ADEMPIERE__M_RMALINE : "REF_RMALINE_ID"
+  ADEMPIERE__M_RMALINE }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__M_RMALINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_RMATAX }o--|| ADEMPIERE__C_TAX : "C_TAX_ID"
+  ADEMPIERE__M_RMATAX }o--|| ADEMPIERE__M_RMA : "M_RMA_ID"
+  ADEMPIERE__M_RMATAX }o--o| ADEMPIERE__C_TAXPROVIDER : "C_TAXPROVIDER_ID"
+  ADEMPIERE__M_SERNOCTLEXCLUDE }o--|| ADEMPIERE__M_SERNOCTL : "M_SERNOCTL_ID"
+  ADEMPIERE__M_SERNOCTLEXCLUDE }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__M_SHIPPER }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_SHIPPER }o--o| ADEMPIERE__M_SHIPPINGPROCESSOR : "M_SHIPPINGPROCESSOR_ID"
+  ADEMPIERE__M_SHIPPER }o--o| ADEMPIERE__M_SHIPPERCFG : "M_SHIPPERCFG_ID"
+  ADEMPIERE__M_SHIPPERCFG }o--o| ADEMPIERE__M_SHIPPINGPROCESSORCFG : "M_SHIPPINGPROCESSORCFG_ID"
+  ADEMPIERE__M_SHIPPERLABELS }o--|| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__M_SHIPPERLABELS }o--|| ADEMPIERE__M_SHIPPERLABELSCFG : "M_SHIPPERLABELSCFG_ID"
+  ADEMPIERE__M_SHIPPERLABELSCFG }o--|| ADEMPIERE__M_SHIPPERCFG : "M_SHIPPERCFG_ID"
+  ADEMPIERE__M_SHIPPERPACKAGING }o--|| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__M_SHIPPERPACKAGING }o--|| ADEMPIERE__M_SHIPPERPACKAGINGCFG : "M_SHIPPERPACKAGINGCFG_ID"
+  ADEMPIERE__M_SHIPPERPACKAGINGCFG }o--|| ADEMPIERE__M_SHIPPERCFG : "M_SHIPPERCFG_ID"
+  ADEMPIERE__M_SHIPPERPICKUPTYPES }o--|| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__M_SHIPPERPICKUPTYPES }o--|| ADEMPIERE__M_SHIPPERPICKUPTYPESCFG : "M_SHIPPERPICKUPTYPESCFG_ID"
+  ADEMPIERE__M_SHIPPERPICKUPTYPESCFG }o--|| ADEMPIERE__M_SHIPPERCFG : "M_SHIPPERCFG_ID"
+  ADEMPIERE__M_SHIPPINGPROCESSOR }o--|| ADEMPIERE__M_SHIPPINGPROCESSORCFG : "M_SHIPPINGPROCESSORCFG_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_BP_SHIPPINGACCT : "C_BP_SHIPPINGACCT_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "C_BPARTNER_LOCATION_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_UOM : "C_UOM_LENGTH_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_UOM : "C_UOM_WEIGHT_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__M_INOUT : "M_INOUT_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__M_PACKAGE : "M_PACKAGE_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--|| ADEMPIERE__M_SHIPPER : "M_SHIPPER_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__M_SHIPPERLABELS : "M_SHIPPERLABELS_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__M_SHIPPERPACKAGING : "M_SHIPPERPACKAGING_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__M_SHIPPERPICKUPTYPES : "M_SHIPPERPICKUPTYPES_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__M_SHIPPINGPROCESSOR : "M_SHIPPINGPROCESSOR_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_BPARTNER : "RETURNBPARTNER_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "RETURNLOCATION_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__AD_USER : "RETURNUSER_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "BILL_LOCATION_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTION }o--o| ADEMPIERE__C_BPARTNER_LOCATION : "HOLDADDRESS_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTIONLINE }o--o| ADEMPIERE__C_UOM : "C_UOM_LENGTH_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTIONLINE }o--o| ADEMPIERE__C_UOM : "C_UOM_WEIGHT_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTIONLINE }o--|| ADEMPIERE__M_SHIPPINGTRANSACTION : "M_SHIPPINGTRANSACTION_ID"
+  ADEMPIERE__M_SHIPPINGTRANSACTIONLINE }o--o| ADEMPIERE__M_PACKAGEMPS : "M_PACKAGEMPS_ID"
+  ADEMPIERE__M_STORAGEONHAND }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_STORAGEONHAND }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_STORAGEONHAND }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_STORAGERESERVATION }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_STORAGERESERVATION }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_STORAGERESERVATION }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_SUBSTITUTE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_SUBSTITUTE }o--|| ADEMPIERE__M_PRODUCT : "SUBSTITUTE_ID"
+  ADEMPIERE__M_SUBSTITUTE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_SUBSTITUTE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_TRANSACTION }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__M_TRANSACTION }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_TRANSACTION }o--o| ADEMPIERE__M_INVENTORYLINE : "M_INVENTORYLINE_ID"
+  ADEMPIERE__M_TRANSACTION }o--o| ADEMPIERE__M_MOVEMENTLINE : "M_MOVEMENTLINE_ID"
+  ADEMPIERE__M_TRANSACTION }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_TRANSACTION }o--o| ADEMPIERE__M_PRODUCTIONLINE : "M_PRODUCTIONLINE_ID"
+  ADEMPIERE__M_TRANSACTION }o--o| ADEMPIERE__C_PROJECTISSUE : "C_PROJECTISSUE_ID"
+  ADEMPIERE__M_TRANSACTION }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_TRANSACTION }o--o| ADEMPIERE__PP_COST_COLLECTOR : "PP_COST_COLLECTOR_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--|| ADEMPIERE__M_TRANSACTION : "M_TRANSACTION_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--o| ADEMPIERE__M_INOUTLINE : "M_INOUTLINE_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--o| ADEMPIERE__M_PRODUCTIONLINE : "M_PRODUCTIONLINE_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--o| ADEMPIERE__M_INVENTORYLINE : "M_INVENTORYLINE_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--o| ADEMPIERE__M_TRANSACTION : "OUT_M_TRANSACTION_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--o| ADEMPIERE__M_INOUTLINE : "OUT_M_INOUTLINE_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--o| ADEMPIERE__M_PRODUCTIONLINE : "OUT_M_PRODUCTIONLINE_ID"
+  ADEMPIERE__M_TRANSACTIONALLOCATION }o--o| ADEMPIERE__M_INVENTORYLINE : "OUT_M_INVENTORYLINE_ID"
+  ADEMPIERE__M_WAREHOUSE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__M_WAREHOUSE }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__M_WAREHOUSE }o--|| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__M_WAREHOUSE }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSESOURCE_ID"
+  ADEMPIERE__M_WAREHOUSE }o--o| ADEMPIERE__M_LOCATOR : "M_RESERVELOCATOR_ID"
+  ADEMPIERE__M_WAREHOUSE_ACCT }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__M_WAREHOUSE_ACCT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__M_WAREHOUSE_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "W_INVENTORY_ACCT"
+  ADEMPIERE__M_WAREHOUSE_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "W_INVACTUALADJUST_ACCT"
+  ADEMPIERE__M_WAREHOUSE_ACCT }o--|| ADEMPIERE__C_VALIDCOMBINATION : "W_DIFFERENCES_ACCT"
+  ADEMPIERE__M_WAREHOUSE_ACCT }o--o| ADEMPIERE__C_VALIDCOMBINATION : "W_REVALUATION_ACCT"
+  ADEMPIERE__PA_ACHIEVEMENT }o--|| ADEMPIERE__PA_MEASURE : "PA_MEASURE_ID"
+  ADEMPIERE__PA_BENCHMARKDATA }o--|| ADEMPIERE__PA_BENCHMARK : "PA_BENCHMARK_ID"
+  ADEMPIERE__PA_COLORSCHEMA }o--|| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR1_ID"
+  ADEMPIERE__PA_COLORSCHEMA }o--|| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR2_ID"
+  ADEMPIERE__PA_COLORSCHEMA }o--o| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR3_ID"
+  ADEMPIERE__PA_COLORSCHEMA }o--o| ADEMPIERE__AD_PRINTCOLOR : "AD_PRINTCOLOR4_ID"
+  ADEMPIERE__PA_COLORSCHEMA }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__PA_DASHBOARDCONTENT }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT }o--o| ADEMPIERE__PA_GOAL : "PA_GOAL_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT }o--o| ADEMPIERE__AD_CHART : "AD_CHART_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT }o--o| ADEMPIERE__AD_STATUSLINE : "AD_STATUSLINE_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS }o--o| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS }o--o| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS }o--o| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS }o--o| ADEMPIERE__PA_DASHBOARDCONTENT : "PA_DASHBOARDCONTENT_ID"
+  ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS }o--o| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__PA_DASHBOARDCONTENT_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PA_DASHBOARDCONTENT_TRL }o--|| ADEMPIERE__PA_DASHBOARDCONTENT : "PA_DASHBOARDCONTENT_ID"
+  ADEMPIERE__PA_DASHBOARDPREFERENCE }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__PA_DASHBOARDPREFERENCE }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__PA_DASHBOARDPREFERENCE }o--|| ADEMPIERE__PA_DASHBOARDCONTENT : "PA_DASHBOARDCONTENT_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--o| ADEMPIERE__AD_PRINTCOLOR : "NAME_PRINTCOLOR_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--o| ADEMPIERE__AD_PRINTFONT : "NAME_PRINTFONT_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--o| ADEMPIERE__AD_PRINTCOLOR : "NUMBER_PRINTCOLOR_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--o| ADEMPIERE__AD_PRINTFONT : "NUMBER_PRINTFONT_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__PA_DOCUMENTSTATUSACCESS }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUSACCESS }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUSACCESS }o--o| ADEMPIERE__PA_DOCUMENTSTATUS : "PA_DOCUMENTSTATUS_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS_TRL }o--|| ADEMPIERE__PA_DOCUMENTSTATUS : "PA_DOCUMENTSTATUS_ID"
+  ADEMPIERE__PA_DOCUMENTSTATUS_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PA_GOAL }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__PA_GOAL }o--|| ADEMPIERE__PA_COLORSCHEMA : "PA_COLORSCHEMA_ID"
+  ADEMPIERE__PA_GOAL }o--o| ADEMPIERE__PA_GOAL : "PA_GOALPARENT_ID"
+  ADEMPIERE__PA_GOAL }o--o| ADEMPIERE__PA_MEASURE : "PA_MEASURE_ID"
+  ADEMPIERE__PA_GOAL }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__PA_GOALRESTRICTION }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__PA_GOALRESTRICTION }o--|| ADEMPIERE__PA_GOAL : "PA_GOAL_ID"
+  ADEMPIERE__PA_GOALRESTRICTION }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__PA_GOALRESTRICTION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PA_GOALRESTRICTION }o--o| ADEMPIERE__AD_ORG : "ORG_ID"
+  ADEMPIERE__PA_GOALRESTRICTION }o--o| ADEMPIERE__C_BP_GROUP : "C_BP_GROUP_ID"
+  ADEMPIERE__PA_GOALRESTRICTION }o--o| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__PA_HIERARCHY }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ORG_ID"
+  ADEMPIERE__PA_HIERARCHY }o--|| ADEMPIERE__AD_TREE : "AD_TREE_BPARTNER_ID"
+  ADEMPIERE__PA_HIERARCHY }o--|| ADEMPIERE__AD_TREE : "AD_TREE_PROJECT_ID"
+  ADEMPIERE__PA_HIERARCHY }o--|| ADEMPIERE__AD_TREE : "AD_TREE_SALESREGION_ID"
+  ADEMPIERE__PA_HIERARCHY }o--|| ADEMPIERE__AD_TREE : "AD_TREE_PRODUCT_ID"
+  ADEMPIERE__PA_HIERARCHY }o--|| ADEMPIERE__AD_TREE : "AD_TREE_CAMPAIGN_ID"
+  ADEMPIERE__PA_HIERARCHY }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ACTIVITY_ID"
+  ADEMPIERE__PA_HIERARCHY }o--|| ADEMPIERE__AD_TREE : "AD_TREE_ACCOUNT_ID"
+  ADEMPIERE__PA_MEASURE }o--o| ADEMPIERE__PA_MEASURECALC : "PA_MEASURECALC_ID"
+  ADEMPIERE__PA_MEASURE }o--o| ADEMPIERE__PA_BENCHMARK : "PA_BENCHMARK_ID"
+  ADEMPIERE__PA_MEASURE }o--o| ADEMPIERE__PA_RATIO : "PA_RATIO_ID"
+  ADEMPIERE__PA_MEASURE }o--o| ADEMPIERE__PA_HIERARCHY : "PA_HIERARCHY_ID"
+  ADEMPIERE__PA_MEASURE }o--o| ADEMPIERE__R_REQUESTTYPE : "R_REQUESTTYPE_ID"
+  ADEMPIERE__PA_MEASURE }o--o| ADEMPIERE__C_PROJECTTYPE : "C_PROJECTTYPE_ID"
+  ADEMPIERE__PA_MEASURECALC }o--|| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__PA_MEASURECALC }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__PA_RATIO }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__PA_RATIOELEMENT }o--|| ADEMPIERE__PA_RATIO : "PA_RATIO_ID"
+  ADEMPIERE__PA_RATIOELEMENT }o--o| ADEMPIERE__C_ELEMENTVALUE : "ACCOUNT_ID"
+  ADEMPIERE__PA_RATIOELEMENT }o--o| ADEMPIERE__PA_RATIO : "PA_RATIOUSED_ID"
+  ADEMPIERE__PA_RATIOELEMENT }o--o| ADEMPIERE__PA_MEASURECALC : "PA_MEASURECALC_ID"
+  ADEMPIERE__PA_REPORT }o--o| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__PA_REPORT }o--|| ADEMPIERE__PA_REPORTLINESET : "PA_REPORTLINESET_ID"
+  ADEMPIERE__PA_REPORT }o--|| ADEMPIERE__PA_REPORTCOLUMNSET : "PA_REPORTCOLUMNSET_ID"
+  ADEMPIERE__PA_REPORT }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__PA_REPORT }o--|| ADEMPIERE__C_CALENDAR : "C_CALENDAR_ID"
+  ADEMPIERE__PA_REPORT }o--o| ADEMPIERE__AD_PRINTFORMAT : "AD_PRINTFORMAT_ID"
+  ADEMPIERE__PA_REPORT }o--o| ADEMPIERE__AD_PROCESS : "JASPERPROCESS_ID"
+  ADEMPIERE__PA_REPORT }o--o| ADEMPIERE__PA_REPORTCUBE : "PA_REPORTCUBE_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--|| ADEMPIERE__PA_REPORTCOLUMNSET : "PA_REPORTCOLUMNSET_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__GL_BUDGET : "GL_BUDGET_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__PA_REPORTCOLUMN : "OPER_1_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__PA_REPORTCOLUMN : "OPER_2_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__AD_ORG : "ORG_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUE_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__PA_REPORTCOLUMN }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__PA_REPORTCOLUMN_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PA_REPORTCOLUMN_TRL }o--|| ADEMPIERE__PA_REPORTCOLUMN : "PA_REPORTCOLUMN_ID"
+  ADEMPIERE__PA_REPORTCUBE }o--|| ADEMPIERE__C_CALENDAR : "C_CALENDAR_ID"
+  ADEMPIERE__PA_REPORTLINE }o--|| ADEMPIERE__PA_REPORTLINESET : "PA_REPORTLINESET_ID"
+  ADEMPIERE__PA_REPORTLINE }o--o| ADEMPIERE__PA_REPORTLINE : "PARENT_ID"
+  ADEMPIERE__PA_REPORTLINE }o--o| ADEMPIERE__PA_REPORTLINE : "OPER_1_ID"
+  ADEMPIERE__PA_REPORTLINE }o--o| ADEMPIERE__PA_REPORTLINE : "OPER_2_ID"
+  ADEMPIERE__PA_REPORTLINE }o--o| ADEMPIERE__GL_BUDGET : "GL_BUDGET_ID"
+  ADEMPIERE__PA_REPORTLINE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PA_REPORTLINE_TRL }o--|| ADEMPIERE__PA_REPORTLINE : "PA_REPORTLINE_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--|| ADEMPIERE__PA_REPORTLINE : "PA_REPORTLINE_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__AD_ORG : "ORG_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__C_ELEMENTVALUE : "C_ELEMENTVALUE_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__C_SALESREGION : "C_SALESREGION_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__PA_REPORTSOURCE }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__PA_SLA_GOAL }o--|| ADEMPIERE__PA_SLA_CRITERIA : "PA_SLA_CRITERIA_ID"
+  ADEMPIERE__PA_SLA_GOAL }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__PA_SLA_MEASURE }o--|| ADEMPIERE__PA_SLA_GOAL : "PA_SLA_GOAL_ID"
+  ADEMPIERE__PA_SLA_MEASURE }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPETARGET_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--|| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__PP_ORDER_BOMLINE : "PP_ORDER_BOMLINE_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--|| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__PP_ORDER_NODE : "PP_ORDER_NODE_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__PP_ORDER_WORKFLOW : "PP_ORDER_WORKFLOW_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--|| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__AD_USER : "USER1_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__AD_USER : "USER2_ID"
+  ADEMPIERE__PP_COST_COLLECTOR }o--o| ADEMPIERE__PP_COST_COLLECTOR : "REVERSAL_ID"
+  ADEMPIERE__PP_COST_COLLECTORMA }o--|| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__PP_COST_COLLECTORMA }o--|| ADEMPIERE__PP_COST_COLLECTOR : "PP_COST_COLLECTOR_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__M_FORECASTLINE : "M_FORECASTLINE_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__M_FORECAST : "M_FORECAST_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__M_REQUISITIONLINE : "M_REQUISITIONLINE_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__M_REQUISITION : "M_REQUISITION_ID"
+  ADEMPIERE__PP_MRP }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__PP_ORDER_BOMLINE : "PP_ORDER_BOMLINE_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__AD_USER : "PLANNER_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__DD_ORDER : "DD_ORDER_ID"
+  ADEMPIERE__PP_MRP }o--o| ADEMPIERE__DD_ORDERLINE : "DD_ORDERLINE_ID"
+  ADEMPIERE__PP_ORDER }o--|| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__PP_ORDER }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_ORDER }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__PP_ORDER }o--|| ADEMPIERE__C_DOCTYPE : "C_DOCTYPETARGET_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__C_DOCTYPE : "C_DOCTYPE_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__PP_ORDER }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__PP_ORDER }o--|| ADEMPIERE__PP_PRODUCT_BOM : "PP_PRODUCT_BOM_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__AD_USER : "PLANNER_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER1_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__C_ELEMENTVALUE : "USER2_ID"
+  ADEMPIERE__PP_ORDER }o--o| ADEMPIERE__AD_ORG : "AD_ORGTRX_ID"
+  ADEMPIERE__PP_ORDER }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__PP_ORDER_BOM }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__PP_ORDER_BOM }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__PP_ORDER_BOM }o--o| ADEMPIERE__M_CHANGENOTICE : "M_CHANGENOTICE_ID"
+  ADEMPIERE__PP_ORDER_BOM }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_ORDER_BOM }o--|| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE }o--o| ADEMPIERE__M_CHANGENOTICE : "M_CHANGENOTICE_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE }o--|| ADEMPIERE__PP_ORDER_BOM : "PP_ORDER_BOM_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE }o--|| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__PP_ORDER_BOMLINE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PP_ORDER_BOMLINE_TRL }o--|| ADEMPIERE__PP_ORDER_BOMLINE : "PP_ORDER_BOMLINE_ID"
+  ADEMPIERE__PP_ORDER_BOM_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PP_ORDER_BOM_TRL }o--|| ADEMPIERE__PP_ORDER_BOM : "PP_ORDER_BOM_ID"
+  ADEMPIERE__PP_ORDER_COST }o--o| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__PP_ORDER_COST }o--|| ADEMPIERE__C_ACCTSCHEMA : "C_ACCTSCHEMA_ID"
+  ADEMPIERE__PP_ORDER_COST }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__PP_ORDER_COST }o--o| ADEMPIERE__M_COSTELEMENT : "M_COSTELEMENT_ID"
+  ADEMPIERE__PP_ORDER_COST }o--|| ADEMPIERE__M_COSTTYPE : "M_COSTTYPE_ID"
+  ADEMPIERE__PP_ORDER_COST }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_ORDER_COST }o--|| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__AD_FORM : "AD_FORM_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__AD_IMAGE : "AD_IMAGE_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__AD_PROCESS : "AD_PROCESS_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__AD_TASK : "AD_TASK_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__AD_WF_BLOCK : "AD_WF_BLOCK_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__AD_WF_RESPONSIBLE : "AD_WF_RESPONSIBLE_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__AD_WINDOW : "AD_WINDOW_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__PP_ORDER_NODE }o--|| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--|| ADEMPIERE__PP_ORDER_WORKFLOW : "PP_ORDER_WORKFLOW_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__PP_ORDER_NODE }o--o| ADEMPIERE__AD_WORKFLOW : "WORKFLOW_ID"
+  ADEMPIERE__PP_ORDER_NODENEXT }o--o| ADEMPIERE__AD_WF_NODE : "AD_WF_NEXT_ID"
+  ADEMPIERE__PP_ORDER_NODENEXT }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__PP_ORDER_NODENEXT }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__PP_ORDER_NODENEXT }o--|| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_ORDER_NODENEXT }o--o| ADEMPIERE__PP_ORDER_NODE : "PP_ORDER_NEXT_ID"
+  ADEMPIERE__PP_ORDER_NODENEXT }o--|| ADEMPIERE__PP_ORDER_NODE : "PP_ORDER_NODE_ID"
+  ADEMPIERE__PP_ORDER_NODE_ASSET }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__PP_ORDER_NODE_ASSET }o--|| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_ORDER_NODE_ASSET }o--|| ADEMPIERE__PP_ORDER_NODE : "PP_ORDER_NODE_ID"
+  ADEMPIERE__PP_ORDER_NODE_ASSET }o--|| ADEMPIERE__PP_ORDER_WORKFLOW : "PP_ORDER_WORKFLOW_ID"
+  ADEMPIERE__PP_ORDER_NODE_PRODUCT }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_ORDER_NODE_PRODUCT }o--|| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_ORDER_NODE_PRODUCT }o--|| ADEMPIERE__PP_ORDER_NODE : "PP_ORDER_NODE_ID"
+  ADEMPIERE__PP_ORDER_NODE_PRODUCT }o--|| ADEMPIERE__PP_ORDER_WORKFLOW : "PP_ORDER_WORKFLOW_ID"
+  ADEMPIERE__PP_ORDER_NODE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PP_ORDER_NODE_TRL }o--|| ADEMPIERE__PP_ORDER_NODE : "PP_ORDER_NODE_ID"
+  ADEMPIERE__PP_ORDER_WORKFLOW }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__PP_ORDER_WORKFLOW }o--o| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__PP_ORDER_WORKFLOW }o--o| ADEMPIERE__AD_WF_RESPONSIBLE : "AD_WF_RESPONSIBLE_ID"
+  ADEMPIERE__PP_ORDER_WORKFLOW }o--o| ADEMPIERE__AD_WORKFLOWPROCESSOR : "AD_WORKFLOWPROCESSOR_ID"
+  ADEMPIERE__PP_ORDER_WORKFLOW }o--|| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__PP_ORDER_WORKFLOW }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__PP_ORDER_WORKFLOW }o--|| ADEMPIERE__PP_ORDER : "PP_ORDER_ID"
+  ADEMPIERE__PP_ORDER_WORKFLOW }o--o| ADEMPIERE__PP_ORDER_NODE : "PP_ORDER_NODE_ID"
+  ADEMPIERE__PP_ORDER_WORKFLOW }o--o| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__PP_ORDER_WORKFLOW_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PP_ORDER_WORKFLOW_TRL }o--|| ADEMPIERE__PP_ORDER_WORKFLOW : "PP_ORDER_WORKFLOW_ID"
+  ADEMPIERE__PP_PRODUCT_BOM }o--o| ADEMPIERE__M_CHANGENOTICE : "M_CHANGENOTICE_ID"
+  ADEMPIERE__PP_PRODUCT_BOM }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_PRODUCT_BOM }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__PP_PRODUCT_BOM }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__PP_PRODUCT_BOMLINE }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__PP_PRODUCT_BOMLINE }o--o| ADEMPIERE__M_ATTRIBUTESETINSTANCE : "M_ATTRIBUTESETINSTANCE_ID"
+  ADEMPIERE__PP_PRODUCT_BOMLINE }o--o| ADEMPIERE__M_CHANGENOTICE : "M_CHANGENOTICE_ID"
+  ADEMPIERE__PP_PRODUCT_BOMLINE }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_PRODUCT_BOMLINE }o--|| ADEMPIERE__PP_PRODUCT_BOM : "PP_PRODUCT_BOM_ID"
+  ADEMPIERE__PP_PRODUCT_BOMLINE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PP_PRODUCT_BOMLINE_TRL }o--|| ADEMPIERE__PP_PRODUCT_BOMLINE : "PP_PRODUCT_BOMLINE_ID"
+  ADEMPIERE__PP_PRODUCT_BOM_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__PP_PRODUCT_BOM_TRL }o--|| ADEMPIERE__PP_PRODUCT_BOM : "PP_PRODUCT_BOM_ID"
+  ADEMPIERE__PP_PRODUCT_PLANNING }o--o| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__PP_PRODUCT_PLANNING }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__PP_PRODUCT_PLANNING }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__PP_PRODUCT_PLANNING }o--o| ADEMPIERE__PP_PRODUCT_BOM : "PP_PRODUCT_BOM_ID"
+  ADEMPIERE__PP_PRODUCT_PLANNING }o--o| ADEMPIERE__AD_USER : "PLANNER_ID"
+  ADEMPIERE__PP_PRODUCT_PLANNING }o--o| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__PP_PRODUCT_PLANNING }o--o| ADEMPIERE__DD_NETWORKDISTRIBUTION : "DD_NETWORKDISTRIBUTION_ID"
+  ADEMPIERE__PP_WF_NODE_ASSET }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__PP_WF_NODE_ASSET }o--|| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__PP_WF_NODE_PRODUCT }o--|| ADEMPIERE__AD_ENTITYTYPE : "ENTITYTYPE"
+  ADEMPIERE__PP_WF_NODE_PRODUCT }o--|| ADEMPIERE__AD_WF_NODE : "AD_WF_NODE_ID"
+  ADEMPIERE__PP_WF_NODE_PRODUCT }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__QM_SPECIFICATION }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__QM_SPECIFICATION }o--o| ADEMPIERE__PP_PRODUCT_BOM : "PP_PRODUCT_BOM_ID"
+  ADEMPIERE__QM_SPECIFICATION }o--o| ADEMPIERE__AD_WORKFLOW : "AD_WORKFLOW_ID"
+  ADEMPIERE__QM_SPECIFICATION }o--|| ADEMPIERE__M_ATTRIBUTESET : "M_ATTRIBUTESET_ID"
+  ADEMPIERE__QM_SPECIFICATIONLINE }o--|| ADEMPIERE__M_ATTRIBUTE : "M_ATTRIBUTE_ID"
+  ADEMPIERE__QM_SPECIFICATIONLINE }o--o| ADEMPIERE__QM_SPECIFICATION : "QM_SPECIFICATION_ID"
+  ADEMPIERE__R_CATEGORY }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__R_CATEGORYUPDATES }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__R_CATEGORYUPDATES }o--|| ADEMPIERE__R_CATEGORY : "R_CATEGORY_ID"
+  ADEMPIERE__R_CONTACTINTEREST }o--|| ADEMPIERE__R_INTERESTAREA : "R_INTERESTAREA_ID"
+  ADEMPIERE__R_CONTACTINTEREST }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__R_GROUP }o--o| ADEMPIERE__M_BOM : "M_BOM_ID"
+  ADEMPIERE__R_GROUP }o--o| ADEMPIERE__M_CHANGENOTICE : "M_CHANGENOTICE_ID"
+  ADEMPIERE__R_GROUP }o--o| ADEMPIERE__PP_PRODUCT_BOM : "PP_PRODUCT_BOM_ID"
+  ADEMPIERE__R_GROUPUPDATES }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__R_GROUPUPDATES }o--|| ADEMPIERE__R_GROUP : "R_GROUP_ID"
+  ADEMPIERE__R_ISSUEKNOWN }o--o| ADEMPIERE__R_ISSUESTATUS : "R_ISSUESTATUS_ID"
+  ADEMPIERE__R_ISSUEKNOWN }o--o| ADEMPIERE__R_REQUEST : "R_REQUEST_ID"
+  ADEMPIERE__R_ISSUEKNOWN }o--o| ADEMPIERE__R_ISSUERECOMMENDATION : "R_ISSUERECOMMENDATION_ID"
+  ADEMPIERE__R_ISSUEPROJECT }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__R_ISSUEPROJECT }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__R_ISSUESOURCE }o--|| ADEMPIERE__R_ISSUESYSTEM : "R_ISSUESYSTEM_ID"
+  ADEMPIERE__R_ISSUESOURCE }o--|| ADEMPIERE__R_ISSUEPROJECT : "R_ISSUEPROJECT_ID"
+  ADEMPIERE__R_ISSUESOURCE }o--|| ADEMPIERE__R_ISSUEUSER : "R_ISSUEUSER_ID"
+  ADEMPIERE__R_ISSUESYSTEM }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__R_ISSUEUSER }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__R_MAILTEXT_TRL }o--|| ADEMPIERE__R_MAILTEXT : "R_MAILTEXT_ID"
+  ADEMPIERE__R_MAILTEXT_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__R_REQUEST }o--|| ADEMPIERE__R_REQUESTTYPE : "R_REQUESTTYPE_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__R_GROUP : "R_GROUP_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__R_CATEGORY : "R_CATEGORY_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__R_STATUS : "R_STATUS_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__R_RESOLUTION : "R_RESOLUTION_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__R_REQUEST : "R_REQUESTRELATED_ID"
+  ADEMPIERE__R_REQUEST }o--|| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__M_INOUT : "M_INOUT_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__M_RMA : "M_RMA_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__R_MAILTEXT : "R_MAILTEXT_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__R_STANDARDRESPONSE : "R_STANDARDRESPONSE_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCTSPENT_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__C_INVOICE : "C_INVOICEREQUEST_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__M_CHANGEREQUEST : "M_CHANGEREQUEST_ID"
+  ADEMPIERE__R_REQUEST }o--o| ADEMPIERE__M_CHANGENOTICE : "M_FIXCHANGENOTICE_ID"
+  ADEMPIERE__R_REQUESTACTION }o--|| ADEMPIERE__R_REQUEST : "R_REQUEST_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__R_GROUP : "R_GROUP_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__R_CATEGORY : "R_CATEGORY_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__R_STATUS : "R_STATUS_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__R_RESOLUTION : "R_RESOLUTION_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__C_ORDER : "C_ORDER_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__C_INVOICE : "C_INVOICE_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__R_REQUESTTYPE : "R_REQUESTTYPE_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__A_ASSET : "A_ASSET_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__M_INOUT : "M_INOUT_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__M_RMA : "M_RMA_ID"
+  ADEMPIERE__R_REQUESTACTION }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCTSPENT_ID"
+  ADEMPIERE__R_REQUESTPROCESSOR }o--|| ADEMPIERE__AD_USER : "SUPERVISOR_ID"
+  ADEMPIERE__R_REQUESTPROCESSOR }o--o| ADEMPIERE__R_REQUESTTYPE : "R_REQUESTTYPE_ID"
+  ADEMPIERE__R_REQUESTPROCESSOR }o--|| ADEMPIERE__AD_SCHEDULE : "AD_SCHEDULE_ID"
+  ADEMPIERE__R_REQUESTPROCESSOR_ROUTE }o--|| ADEMPIERE__R_REQUESTPROCESSOR : "R_REQUESTPROCESSOR_ID"
+  ADEMPIERE__R_REQUESTPROCESSOR_ROUTE }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__R_REQUESTPROCESSOR_ROUTE }o--o| ADEMPIERE__R_REQUESTTYPE : "R_REQUESTTYPE_ID"
+  ADEMPIERE__R_REQUESTTYPE }o--|| ADEMPIERE__R_STATUSCATEGORY : "R_STATUSCATEGORY_ID"
+  ADEMPIERE__R_REQUESTTYPEUPDATES }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__R_REQUESTTYPEUPDATES }o--|| ADEMPIERE__R_REQUESTTYPE : "R_REQUESTTYPE_ID"
+  ADEMPIERE__R_REQUESTUPDATE }o--|| ADEMPIERE__R_REQUEST : "R_REQUEST_ID"
+  ADEMPIERE__R_REQUESTUPDATE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCTSPENT_ID"
+  ADEMPIERE__R_REQUESTUPDATES }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__R_REQUESTUPDATES }o--|| ADEMPIERE__R_REQUEST : "R_REQUEST_ID"
+  ADEMPIERE__R_STATUS }o--o| ADEMPIERE__R_STATUS : "NEXT_STATUS_ID"
+  ADEMPIERE__R_STATUS }o--o| ADEMPIERE__R_STATUS : "UPDATE_STATUS_ID"
+  ADEMPIERE__R_STATUS }o--|| ADEMPIERE__R_STATUSCATEGORY : "R_STATUSCATEGORY_ID"
+  ADEMPIERE__S_EXPENSETYPE }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__S_EXPENSETYPE }o--|| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__S_EXPENSETYPE }o--|| ADEMPIERE__C_TAXCATEGORY : "C_TAXCATEGORY_ID"
+  ADEMPIERE__S_RESOURCE }o--|| ADEMPIERE__S_RESOURCETYPE : "S_RESOURCETYPE_ID"
+  ADEMPIERE__S_RESOURCE }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__S_RESOURCE }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__S_RESOURCEASSIGNMENT }o--|| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__S_RESOURCETYPE }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__S_RESOURCETYPE }o--|| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__S_RESOURCETYPE }o--|| ADEMPIERE__C_TAXCATEGORY : "C_TAXCATEGORY_ID"
+  ADEMPIERE__S_RESOURCEUNAVAILABLE }o--|| ADEMPIERE__S_RESOURCE : "S_RESOURCE_ID"
+  ADEMPIERE__S_TIMEEXPENSE }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__S_TIMEEXPENSE }o--|| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__S_TIMEEXPENSE }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--|| ADEMPIERE__S_TIMEEXPENSE : "S_TIMEEXPENSE_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__S_RESOURCEASSIGNMENT : "S_RESOURCEASSIGNMENT_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_PROJECT : "C_PROJECT_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_ACTIVITY : "C_ACTIVITY_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_CAMPAIGN : "C_CAMPAIGN_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_INVOICELINE : "C_INVOICELINE_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_ORDERLINE : "C_ORDERLINE_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_PROJECTPHASE : "C_PROJECTPHASE_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__C_PROJECTTASK : "C_PROJECTTASK_ID"
+  ADEMPIERE__S_TIMEEXPENSELINE }o--o| ADEMPIERE__S_TIMETYPE : "S_TIMETYPE_ID"
+  ADEMPIERE__S_TRAINING }o--|| ADEMPIERE__M_PRODUCT_CATEGORY : "M_PRODUCT_CATEGORY_ID"
+  ADEMPIERE__S_TRAINING }o--|| ADEMPIERE__C_TAXCATEGORY : "C_TAXCATEGORY_ID"
+  ADEMPIERE__S_TRAINING }o--|| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__S_TRAINING_CLASS }o--|| ADEMPIERE__S_TRAINING : "S_TRAINING_ID"
+  ADEMPIERE__S_TRAINING_CLASS }o--|| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__TEST }o--o| ADEMPIERE__C_UOM : "C_UOM_ID"
+  ADEMPIERE__TEST }o--o| ADEMPIERE__C_CURRENCY : "C_CURRENCY_ID"
+  ADEMPIERE__TEST }o--o| ADEMPIERE__C_LOCATION : "C_LOCATION_ID"
+  ADEMPIERE__TEST }o--o| ADEMPIERE__C_VALIDCOMBINATION : "ACCOUNT_ACCT"
+  ADEMPIERE__TEST }o--o| ADEMPIERE__C_PAYMENT : "C_PAYMENT_ID"
+  ADEMPIERE__TEST }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__TEST }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__TEST }o--o| ADEMPIERE__M_LOCATOR : "M_LOCATOR_ID"
+  ADEMPIERE__TEST }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__TESTUU }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__TESTUU }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__TESTUU }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__TESTUU }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__TESTUUDET }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__TESTUUDET }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__TESTUUDET }o--o| ADEMPIERE__TESTUU : "ALTTESTUU_UU"
+  ADEMPIERE__TESTUUDET }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__TESTUUDET }o--|| ADEMPIERE__TESTUU : "TESTUU_UU"
+  ADEMPIERE__TESTUUDET }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__TESTUU_TRL }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__TESTUU_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__TESTUU_TRL }o--|| ADEMPIERE__AD_ORG : "AD_ORG_ID"
+  ADEMPIERE__TESTUU_TRL }o--|| ADEMPIERE__AD_USER : "CREATEDBY"
+  ADEMPIERE__TESTUU_TRL }o--|| ADEMPIERE__TESTUU : "TESTUU_UU"
+  ADEMPIERE__TESTUU_TRL }o--|| ADEMPIERE__AD_USER : "UPDATEDBY"
+  ADEMPIERE__T_REPORT }o--|| ADEMPIERE__AD_PINSTANCE : "AD_PINSTANCE_ID"
+  ADEMPIERE__T_REPORT }o--|| ADEMPIERE__PA_REPORTLINE : "PA_REPORTLINE_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__C_BANKACCOUNT : "CARD_BANKACCOUNT_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__C_BANKACCOUNT : "CARDTRANSFERBANKACCOUNT_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__C_CASHBOOK : "CARDTRANSFERCASHBOOK_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__C_BANKACCOUNT : "CASHTRANSFERBANKACCOUNT_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__C_CASHBOOK : "CASHTRANSFERCASHBOOK_ID"
+  ADEMPIERE__U_POSTERMINAL }o--|| ADEMPIERE__C_CASHBOOK : "C_CASHBOOK_ID"
+  ADEMPIERE__U_POSTERMINAL }o--|| ADEMPIERE__C_BPARTNER : "C_CASHBPARTNER_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__C_BANKACCOUNT : "CHECK_BANKACCOUNT_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__C_BANKACCOUNT : "CHECKTRANSFERBANKACCOUNT_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__C_CASHBOOK : "CHECKTRANSFERCASHBOOK_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__C_BPARTNER : "C_TEMPLATEBPARTNER_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__M_PRICELIST : "PO_PRICELIST_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__U_POSTERMINAL }o--o| ADEMPIERE__M_PRICELIST : "SO_PRICELIST_ID"
+  ADEMPIERE__U_ROLEMENU }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__U_ROLEMENU }o--|| ADEMPIERE__U_WEBMENU : "U_WEBMENU_ID"
+  ADEMPIERE__U_WEBMENU }o--o| ADEMPIERE__U_WEBMENU : "PARENTMENU_ID"
+  ADEMPIERE__WS_WEBSERVICEFIELDINPUT }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__WS_WEBSERVICEFIELDINPUT }o--|| ADEMPIERE__WS_WEBSERVICETYPE : "WS_WEBSERVICETYPE_ID"
+  ADEMPIERE__WS_WEBSERVICEFIELDINPUT }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_ID"
+  ADEMPIERE__WS_WEBSERVICEFIELDINPUT }o--o| ADEMPIERE__AD_REFERENCE : "AD_REFERENCE_VALUE_ID"
+  ADEMPIERE__WS_WEBSERVICEFIELDOUTPUT }o--o| ADEMPIERE__AD_COLUMN : "AD_COLUMN_ID"
+  ADEMPIERE__WS_WEBSERVICEFIELDOUTPUT }o--|| ADEMPIERE__WS_WEBSERVICETYPE : "WS_WEBSERVICETYPE_ID"
+  ADEMPIERE__WS_WEBSERVICEMETHOD }o--o| ADEMPIERE__WS_WEBSERVICE : "WS_WEBSERVICE_ID"
+  ADEMPIERE__WS_WEBSERVICETYPE }o--o| ADEMPIERE__AD_TABLE : "AD_TABLE_ID"
+  ADEMPIERE__WS_WEBSERVICETYPE }o--|| ADEMPIERE__WS_WEBSERVICE : "WS_WEBSERVICE_ID"
+  ADEMPIERE__WS_WEBSERVICETYPE }o--|| ADEMPIERE__WS_WEBSERVICEMETHOD : "WS_WEBSERVICEMETHOD_ID"
+  ADEMPIERE__WS_WEBSERVICETYPEACCESS }o--|| ADEMPIERE__AD_ROLE : "AD_ROLE_ID"
+  ADEMPIERE__WS_WEBSERVICETYPEACCESS }o--|| ADEMPIERE__WS_WEBSERVICETYPE : "WS_WEBSERVICETYPE_ID"
+  ADEMPIERE__WS_WEBSERVICE_PARA }o--|| ADEMPIERE__WS_WEBSERVICETYPE : "WS_WEBSERVICETYPE_ID"
+  ADEMPIERE__W_ADVERTISEMENT }o--|| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__W_ADVERTISEMENT }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__W_ADVERTISEMENT }o--o| ADEMPIERE__W_CLICKCOUNT : "W_CLICKCOUNT_ID"
+  ADEMPIERE__W_ADVERTISEMENT }o--o| ADEMPIERE__W_COUNTERCOUNT : "W_COUNTERCOUNT_ID"
+  ADEMPIERE__W_BASKET }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__W_BASKET }o--o| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__W_BASKET }o--|| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__W_BASKETLINE }o--|| ADEMPIERE__W_BASKET : "W_BASKET_ID"
+  ADEMPIERE__W_BASKETLINE }o--o| ADEMPIERE__M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE__W_CLICK }o--o| ADEMPIERE__W_CLICKCOUNT : "W_CLICKCOUNT_ID"
+  ADEMPIERE__W_CLICK }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__W_CLICKCOUNT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__W_COUNTER }o--o| ADEMPIERE__W_COUNTERCOUNT : "W_COUNTERCOUNT_ID"
+  ADEMPIERE__W_COUNTER }o--o| ADEMPIERE__AD_USER : "AD_USER_ID"
+  ADEMPIERE__W_COUNTERCOUNT }o--o| ADEMPIERE__C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE__W_MAILMSG }o--|| ADEMPIERE__W_STORE : "W_STORE_ID"
+  ADEMPIERE__W_MAILMSG_TRL }o--|| ADEMPIERE__W_MAILMSG : "W_MAILMSG_ID"
+  ADEMPIERE__W_MAILMSG_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+  ADEMPIERE__W_STORE }o--|| ADEMPIERE__AD_CLIENT : "AD_CLIENT_ID"
+  ADEMPIERE__W_STORE }o--|| ADEMPIERE__AD_USER : "SALESREP_ID"
+  ADEMPIERE__W_STORE }o--|| ADEMPIERE__M_WAREHOUSE : "M_WAREHOUSE_ID"
+  ADEMPIERE__W_STORE }o--|| ADEMPIERE__M_PRICELIST : "M_PRICELIST_ID"
+  ADEMPIERE__W_STORE }o--o| ADEMPIERE__C_PAYMENTTERM : "C_PAYMENTTERM_ID"
+  ADEMPIERE__W_STORE_TRL }o--|| ADEMPIERE__W_STORE : "W_STORE_ID"
+  ADEMPIERE__W_STORE_TRL }o--|| ADEMPIERE__AD_LANGUAGE : "AD_LANGUAGE"
+```

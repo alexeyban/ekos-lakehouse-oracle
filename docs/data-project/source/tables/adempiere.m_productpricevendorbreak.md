@@ -1,0 +1,157 @@
+---
+title: "ADEMPIERE.M_PRODUCTPRICEVENDORBREAK"
+order: 781
+ekos_generated: true
+doc_id: DM-SRC-PHY
+purpose: "Tables, engine types, keys and constraints of the source as the database states them."
+owner: "Data Architect"
+status: generated
+version: 1.7b9653
+last_updated: 2026-11-08T15:03:16Z
+ledger_commit: 64614ad829e4
+source_revision: 3355eb5fc940
+ekos_docs_profile: data-project@1
+---
+
+# ADEMPIERE.M_PRODUCTPRICEVENDORBREAK
+
+<!-- ekos:manual id="source-adempiere.m_productpricevendorbreak" -->
+_Business meaning of this table, known quirks, data owner._
+<!-- /ekos:manual -->
+
+## Columns
+
+| # | Column | Type | Null | Default | Key | References | Allowed values | PII candidate | Comment |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AD_CLIENT_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 2 | `AD_ORG_ID` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 3 | `BREAKVALUE` | `NUMBER` | NOT NULL |  |  |  |  |  |  |
+| 4 | `C_BPARTNER_ID` | `NUMBER(10,0)` | null | yes |  | [ADEMPIERE.C_BPARTNER.C_BPARTNER_ID](../../source/tables/adempiere.c_bpartner.md) |  |  |  |
+| 5 | `CREATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 6 | `CREATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 7 | `ISACTIVE` | `CHAR(1)` | NOT NULL | yes |  |  |  |  |  |
+| 8 | `M_PRICELIST_VERSION_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.M_PRICELIST_VERSION.M_PRICELIST_VERSION_ID](../../source/tables/adempiere.m_pricelist_version.md) |  |  |  |
+| 9 | `M_PRODUCT_ID` | `NUMBER(10,0)` | NOT NULL |  |  | [ADEMPIERE.M_PRODUCT.M_PRODUCT_ID](../../source/tables/adempiere.m_product.md) |  |  |  |
+| 10 | `PRICELIMIT` | `NUMBER` | NOT NULL |  |  |  |  |  |  |
+| 11 | `PRICELIST` | `NUMBER` | NOT NULL |  |  |  |  |  |  |
+| 12 | `PRICESTD` | `NUMBER` | NOT NULL |  |  |  |  |  |  |
+| 13 | `UPDATED` | `DATE` | NOT NULL | yes |  |  |  |  |  |
+| 14 | `UPDATEDBY` | `NUMBER(10,0)` | NOT NULL |  |  |  |  |  |  |
+| 15 | `M_PRODUCTPRICEVENDORBREAK_ID` | `NUMBER(10,0)` | NOT NULL |  | PK |  |  |  |  |
+| 16 | `M_PRODUCTPRICEVENDORBREAK_UU` | `VARCHAR2(36 CHAR)` | null | yes |  |  |  |  |  |
+
+## Relations
+
+| Direction | Table | Columns | Constraint |
+|---|---|---|---|
+| → references | [ADEMPIERE.C_BPARTNER](../../source/tables/adempiere.c_bpartner.md) | C_BPARTNER_ID → C_BPARTNER_ID | CBPARTNER_MPRODUCTPRICEVENDORB |
+| → references | [ADEMPIERE.M_PRICELIST_VERSION](../../source/tables/adempiere.m_pricelist_version.md) | M_PRICELIST_VERSION_ID → M_PRICELIST_VERSION_ID | MPRICELISTVERSION_MPRODUCTPRIC |
+| → references | [ADEMPIERE.M_PRODUCT](../../source/tables/adempiere.m_product.md) | M_PRODUCT_ID → M_PRODUCT_ID | MPRODUCT_MPRODUCTPRICEVENDORBR |
+
+```mermaid
+erDiagram
+  ADEMPIERE_M_PRODUCTPRICEVENDORBREAK {
+    NUMBER AD_CLIENT_ID
+    NUMBER AD_ORG_ID
+    NUMBER BREAKVALUE
+    NUMBER C_BPARTNER_ID FK
+    DATE CREATED
+    NUMBER CREATEDBY
+    CHAR ISACTIVE
+    NUMBER M_PRICELIST_VERSION_ID FK
+    NUMBER M_PRODUCT_ID FK
+    NUMBER PRICELIMIT
+    NUMBER PRICELIST
+    NUMBER PRICESTD
+    DATE UPDATED
+    NUMBER UPDATEDBY
+    NUMBER M_PRODUCTPRICEVENDORBREAK_ID PK
+    VARCHAR2 M_PRODUCTPRICEVENDORBREAK_UU
+  }
+  ADEMPIERE_C_BPARTNER {
+    NUMBER C_BPARTNER_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_BP_GROUP_ID FK
+    VARCHAR2 AD_LANGUAGE FK
+    NUMBER C_INVOICESCHEDULE_ID FK
+    NUMBER C_PAYMENTTERM_ID FK
+    NUMBER M_PRICELIST_ID FK
+    NUMBER M_DISCOUNTSCHEMA_ID FK
+    NUMBER C_DUNNING_ID FK
+    NUMBER PO_PRICELIST_ID FK
+    NUMBER PO_DISCOUNTSCHEMA_ID FK
+    NUMBER PO_PAYMENTTERM_ID FK
+    NUMBER C_GREETING_ID FK
+    NUMBER SALESREP_ID FK
+    NUMBER BPARTNER_PARENT_ID FK
+    NUMBER INVOICE_PRINTFORMAT_ID FK
+    NUMBER AD_ORGBP_ID FK
+    NUMBER C_TAXGROUP_ID FK
+    NUMBER LOGO_ID FK
+    NUMBER DEFAULT1099BOX_ID FK
+  }
+  ADEMPIERE_M_PRICELIST_VERSION {
+    NUMBER M_PRICELIST_VERSION_ID PK
+    NUMBER M_PRICELIST_ID FK
+    NUMBER M_DISCOUNTSCHEMA_ID FK
+    NUMBER M_PRICELIST_VERSION_BASE_ID FK
+  }
+  ADEMPIERE_M_PRODUCT {
+    NUMBER M_PRODUCT_ID PK
+    NUMBER AD_CLIENT_ID FK
+    NUMBER AD_ORG_ID FK
+    NUMBER C_UOM_ID FK
+    NUMBER SALESREP_ID FK
+    NUMBER C_REVENUERECOGNITION_ID FK
+    NUMBER M_PRODUCT_CATEGORY_ID FK
+    NUMBER C_TAXCATEGORY_ID FK
+    NUMBER S_RESOURCE_ID FK
+    NUMBER S_EXPENSETYPE_ID FK
+    NUMBER R_MAILTEXT_ID FK
+    NUMBER M_ATTRIBUTESET_ID FK
+    NUMBER M_ATTRIBUTESETINSTANCE_ID FK
+    NUMBER M_FREIGHTCATEGORY_ID FK
+    NUMBER M_LOCATOR_ID FK
+    NUMBER C_SUBSCRIPTIONTYPE_ID FK
+    NUMBER M_PARTTYPE_ID FK
+  }
+  ADEMPIERE_M_PRODUCTPRICEVENDORBREAK }o--o| ADEMPIERE_C_BPARTNER : "C_BPARTNER_ID"
+  ADEMPIERE_M_PRODUCTPRICEVENDORBREAK }o--|| ADEMPIERE_M_PRICELIST_VERSION : "M_PRICELIST_VERSION_ID"
+  ADEMPIERE_M_PRODUCTPRICEVENDORBREAK }o--|| ADEMPIERE_M_PRODUCT : "M_PRODUCT_ID"
+  ADEMPIERE_C_BPARTNER }o--o| ADEMPIERE_C_BPARTNER : "BPARTNER_PARENT_ID"
+  ADEMPIERE_M_PRICELIST_VERSION }o--o| ADEMPIERE_M_PRICELIST_VERSION : "M_PRICELIST_VERSION_BASE_ID"
+```
+
+## Load into bronze
+
+|  |  |
+|---|---|
+| Bronze table | `bronze_idem_ADEMPIERE.M_PRODUCTPRICEVENDORBREAK` |
+| Mode | incremental on watermark `UPDATED` |
+| Hard deletes | not detected |
+| Evidence | update class po_only: the application sets UPDATED on every write it makes (EKOS write behaviour, RFC 0212)<br>an update made outside the application does not set UPDATED: the load misses it and the next reconciliation shows it<br>deletes: every run (deleted_by_users) by bucketed key diff, recorded as delete |
+| Notes |  |
+
+## Downstream
+
+Silver model: [ADEMPIERE__M_PRODUCTPRICEVENDORBREAK](../../target/silver/tables/adempiere__m_productpricevendorbreak.md)
+
+| Column | Silver | Gold | Other models |
+|---|---|---|---|
+| `AD_CLIENT_ID` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.AD_CLIENT_ID` |  |  |
+| `AD_ORG_ID` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.AD_ORG_ID` |  |  |
+| `BREAKVALUE` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.BREAKVALUE` |  |  |
+| `C_BPARTNER_ID` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.C_BPARTNER_ID` |  |  |
+| `CREATED` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.CREATED` |  |  |
+| `CREATEDBY` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.CREATEDBY` |  |  |
+| `ISACTIVE` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.ISACTIVE` |  |  |
+| `M_PRICELIST_VERSION_ID` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.M_PRICELIST_VERSION_ID` |  |  |
+| `M_PRODUCT_ID` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.M_PRODUCT_ID` |  |  |
+| `PRICELIMIT` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.PRICELIMIT` |  |  |
+| `PRICELIST` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.PRICELIST` |  |  |
+| `PRICESTD` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.PRICESTD` |  |  |
+| `UPDATED` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.UPDATED` |  |  |
+| `UPDATEDBY` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.UPDATEDBY` |  |  |
+| `M_PRODUCTPRICEVENDORBREAK_ID` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.M_PRODUCTPRICEVENDORBREAK_ID` |  |  |
+| `M_PRODUCTPRICEVENDORBREAK_UU` | `ADEMPIERE__M_PRODUCTPRICEVENDORBREAK.M_PRODUCTPRICEVENDORBREAK_UU` |  |  |

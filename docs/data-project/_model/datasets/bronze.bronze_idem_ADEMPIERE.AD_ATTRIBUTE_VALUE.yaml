@@ -1,0 +1,84 @@
+name: iceberg.bronze_idem_ADEMPIERE.AD_ATTRIBUTE_VALUE
+layer: bronze
+page: source/tables/adempiere.ad_attribute_value.md
+doc_id: DM-SRC-PHY
+description: Values for user defined attributes
+primary_key:
+- AD_ATTRIBUTE_ID
+- RECORD_ID
+load_mode: full
+steward: []
+registration_status: recorded
+rules:
+- id: DQ-009
+  expression: 'source and bronze agree: V1 counts, V2 bucket hashes, V3 row hashes'
+  dimension: Accuracy
+inputs:
+- idempiere.ADEMPIERE.AD_ATTRIBUTE_VALUE
+columns:
+- name: AD_ATTRIBUTE_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_ATTRIBUTE_VALUE.AD_ATTRIBUTE_ID
+- name: RECORD_ID
+  type: bigint
+  source_type: NUMBER(10,0)
+  nullable: false
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_ATTRIBUTE_VALUE.RECORD_ID
+- name: V_NUMBER
+  type: decimal(38,10)
+  source_type: NUMBER
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: narrowing_safe
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_ATTRIBUTE_VALUE.V_NUMBER
+- name: V_DATE
+  type: timestamp(6)
+  source_type: DATE
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: widening
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_ATTRIBUTE_VALUE.V_DATE
+- name: V_STRING
+  type: varchar
+  source_type: VARCHAR2(2000 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_ATTRIBUTE_VALUE.V_STRING
+- name: AD_ATTRIBUTE_VALUE_UU
+  type: varchar
+  source_type: VARCHAR2(36 CHAR)
+  nullable: true
+  classification: Internal
+  definition: ''
+  value_domain: []
+  lossiness: exact
+  rules: []
+  inputs:
+  - idempiere.ADEMPIERE.AD_ATTRIBUTE_VALUE.AD_ATTRIBUTE_VALUE_UU
