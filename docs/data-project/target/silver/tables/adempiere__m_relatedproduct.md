@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.100798
+version: 2.082913
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_RELATEDPRODUCT
 
+The silver table `silver_ADEMPIERE.M_RELATEDPRODUCT` holds the source table `ADEMPIERE.M_RELATEDPRODUCT` cleaned and typed for use: 13 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_RELATEDPRODUCT](../../../source/tables/adempiere.m_relatedproduct.md) |
+| Source | [ADEMPIERE.M_RELATEDPRODUCT](../../../source/data-model/m/m_relatedproduct.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_RELATEDPRODUCT` |
 | Relation | `silver_ADEMPIERE.M_RELATEDPRODUCT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_RELATEDPRODUCT.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_PRODUCT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_RELATEDPRODUCT.M_PRODUCT_ID](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."m_product_id"` |
-| `RELATEDPRODUCT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_RELATEDPRODUCT.RELATEDPRODUCT_ID](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."relatedproduct_id"` |
-| `RELATEDPRODUCTTYPE` | `varchar` |  | not_null, accepted_values ['A', 'P', 'S'] | [ADEMPIERE.M_RELATEDPRODUCT.RELATEDPRODUCTTYPE](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."relatedproducttype"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_RELATEDPRODUCT.AD_CLIENT_ID](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_RELATEDPRODUCT.AD_ORG_ID](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_RELATEDPRODUCT.ISACTIVE](../../../source/tables/adempiere.m_relatedproduct.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_RELATEDPRODUCT.CREATED](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_RELATEDPRODUCT.CREATEDBY](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_RELATEDPRODUCT.UPDATED](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_RELATEDPRODUCT.UPDATEDBY](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_RELATEDPRODUCT.NAME](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_RELATEDPRODUCT.DESCRIPTION](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."description"` |
-| `M_RELATEDPRODUCT_UU` | `varchar` |  |  | [ADEMPIERE.M_RELATEDPRODUCT.M_RELATEDPRODUCT_UU](../../../source/tables/adempiere.m_relatedproduct.md) | `latest."m_relatedproduct_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_PRODUCT_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_RELATEDPRODUCT.M_PRODUCT_ID](../../../source/data-model/m/m_relatedproduct.md) | `latest."m_product_id"` |
+| `RELATEDPRODUCT_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_RELATEDPRODUCT.RELATEDPRODUCT_ID](../../../source/data-model/m/m_relatedproduct.md) | `latest."relatedproduct_id"` |
+| `RELATEDPRODUCTTYPE` | `varchar` | not_null, accepted values `A` Alternative, `P` Web Promotion, `S` Supplemental | [ADEMPIERE.M_RELATEDPRODUCT.RELATEDPRODUCTTYPE](../../../source/data-model/m/m_relatedproduct.md) | `latest."relatedproducttype"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_RELATEDPRODUCT.AD_CLIENT_ID](../../../source/data-model/m/m_relatedproduct.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_RELATEDPRODUCT.AD_ORG_ID](../../../source/data-model/m/m_relatedproduct.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_RELATEDPRODUCT.ISACTIVE](../../../source/data-model/m/m_relatedproduct.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_RELATEDPRODUCT.CREATED](../../../source/data-model/m/m_relatedproduct.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_RELATEDPRODUCT.CREATEDBY](../../../source/data-model/m/m_relatedproduct.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_RELATEDPRODUCT.UPDATED](../../../source/data-model/m/m_relatedproduct.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_RELATEDPRODUCT.UPDATEDBY](../../../source/data-model/m/m_relatedproduct.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_RELATEDPRODUCT.NAME](../../../source/data-model/m/m_relatedproduct.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_RELATEDPRODUCT.DESCRIPTION](../../../source/data-model/m/m_relatedproduct.md) | `latest."description"` |
+| `M_RELATEDPRODUCT_UU` | `varchar` |  | [ADEMPIERE.M_RELATEDPRODUCT.M_RELATEDPRODUCT_UU](../../../source/data-model/m/m_relatedproduct.md) | `latest."m_relatedproduct_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (M_PRODUCT_ID, RELATEDPRODUCT_ID, RELATEDPRODUCTTYPE) | primary-key | the source's primary key | — |
-| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MRELATED_PRODUCT | — |
-| `RELATEDPRODUCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `RELATEDPRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MRELATEDPRODUCT | — |
-| `RELATEDPRODUCTTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `RELATEDPRODUCTTYPE` | accepted_values ['A', 'P', 'S'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (M_PRODUCT_ID, RELATEDPRODUCT_ID, RELATEDPRODUCTTYPE) | primary-key | the source's primary key |
+| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MRELATED_PRODUCT |
+| `RELATEDPRODUCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `RELATEDPRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MRELATEDPRODUCT |
+| `RELATEDPRODUCTTYPE` | not_null | not-null | the source column is NOT NULL |
+| `RELATEDPRODUCTTYPE` | accepted values `A` Alternative, `P` Web Promotion, `S` Supplemental | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

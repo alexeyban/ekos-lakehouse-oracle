@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c46ca5
+version: 2.5779ec
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-428 ADEMPIERE__C_DUNNINGRUNENTRY
 
+How `silver_ADEMPIERE.C_DUNNINGRUNENTRY` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-428 |
-| Input | `bronze_idem_ADEMPIERE.C_DUNNINGRUNENTRY` (from [ADEMPIERE.C_DUNNINGRUNENTRY](../../source/tables/adempiere.c_dunningrunentry.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_DUNNINGRUNENTRY` (from [ADEMPIERE.C_DUNNINGRUNENTRY](../../source/data-model/c/c_dunningrunentry.md)) |
 | Output | `silver_ADEMPIERE.C_DUNNINGRUNENTRY` — [model page](../../target/silver/tables/adempiere__c_dunningrunentry.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -39,15 +41,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1280 | `silver_ADEMPIERE.C_DUNNINGRUNENTRY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMT`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_CURRENCY_ID`, `C_DUNNINGLEVEL_ID`, `C_DUNNINGRUNENTRY_ID`, `C_DUNNINGRUN_ID`, `ISACTIVE`, `PROCESSED`, `QTY`, `SALESREP_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (17 columns): not run 17 |
-| CON-2124 | `silver_ADEMPIERE.C_DUNNINGRUNENTRY` has one row per `C_DUNNINGRUNENTRY_ID`. | unique: not run |
-| CON-4106 | `ADEMPIERE__C_DUNNINGRUNENTRY`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-4107 | `ADEMPIERE__C_DUNNINGRUNENTRY`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4108 | `ADEMPIERE__C_DUNNINGRUNENTRY`.`C_BPARTNER_LOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
-| CON-4109 | `ADEMPIERE__C_DUNNINGRUNENTRY`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| CON-4110 | `ADEMPIERE__C_DUNNINGRUNENTRY`.`C_DUNNINGLEVEL_ID` references ADEMPIERE__C_DUNNINGLEVEL."C_DUNNINGLEVEL_ID". | relationships → ADEMPIERE__C_DUNNINGLEVEL."C_DUNNINGLEVEL_ID": not run |
-| CON-4111 | `ADEMPIERE__C_DUNNINGRUNENTRY`.`C_DUNNINGRUN_ID` references ADEMPIERE__C_DUNNINGRUN."C_DUNNINGRUN_ID". | relationships → ADEMPIERE__C_DUNNINGRUN."C_DUNNINGRUN_ID": not run |
-| CON-4112 | `ADEMPIERE__C_DUNNINGRUNENTRY`.`SALESREP_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1821 | `silver_ADEMPIERE.C_DUNNINGRUNENTRY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMT`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_CURRENCY_ID`, `C_DUNNINGLEVEL_ID`, `C_DUNNINGRUNENTRY_ID`, `C_DUNNINGRUN_ID`, `ISACTIVE`, `PROCESSED`, `QTY`, `SALESREP_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (17 columns): not run 17 |
+| CON-2665 | `silver_ADEMPIERE.C_DUNNINGRUNENTRY` has one row per `C_DUNNINGRUNENTRY_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__C_DUNNINGRUNENTRY`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID" on `AD_USER_ID`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_CURRENCY_ID`, `C_DUNNINGLEVEL_ID`, `C_DUNNINGRUN_ID`, `SALESREP_ID` (CON-4647 to CON-4653; tests: not run 7).
 
 ## Error handling
 
@@ -60,8 +57,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_dunningrunentry-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

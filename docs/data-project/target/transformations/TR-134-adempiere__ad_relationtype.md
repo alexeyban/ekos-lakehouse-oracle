@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.dc506b
+version: 2.43200b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-134 ADEMPIERE__AD_RELATIONTYPE
 
+How `silver_ADEMPIERE.AD_RELATIONTYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-134 |
-| Input | `bronze_idem_ADEMPIERE.AD_RELATIONTYPE` (from [ADEMPIERE.AD_RELATIONTYPE](../../source/tables/adempiere.ad_relationtype.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_RELATIONTYPE` (from [ADEMPIERE.AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md)) |
 | Output | `silver_ADEMPIERE.AD_RELATIONTYPE` — [model page](../../target/silver/tables/adempiere__ad_relationtype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,14 +46,14 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-072 | `ADEMPIERE__AD_RELATIONTYPE`.`ROLE_SOURCE`: accepted_values ['Invoice', 'Order'] (from application code). | accepted_values ['Invoice', 'Order']: not run |
-| BR-073 | `ADEMPIERE__AD_RELATIONTYPE`.`ROLE_TARGET`: accepted_values ['Invoice', 'Order'] (from application code). | accepted_values ['Invoice', 'Order']: not run |
-| BR-074 | `ADEMPIERE__AD_RELATIONTYPE`.`TYPE`: accepted_values ['E', 'I'] (from application code). | accepted_values ['E', 'I']: not run |
-| CON-1833 | `silver_ADEMPIERE.AD_RELATIONTYPE` has one row per `AD_RELATIONTYPE_ID`. | unique: not run |
-| CON-3011 | `ADEMPIERE__AD_RELATIONTYPE`.`AD_REFERENCE_SOURCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-3012 | `ADEMPIERE__AD_RELATIONTYPE`.`AD_REFERENCE_TARGET_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-3013 | `ADEMPIERE__AD_RELATIONTYPE`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-987 | `silver_ADEMPIERE.AD_RELATIONTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_RELATIONTYPE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDIRECTED`, `NAME`, `TYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-072 | `ADEMPIERE__AD_RELATIONTYPE`.`ROLE_SOURCE`: accepted values `Invoice` Invoice, `Order` Order (from application code). | accepted values `Invoice` Invoice, `Order` Order: not run |
+| CON-073 | `ADEMPIERE__AD_RELATIONTYPE`.`ROLE_TARGET`: accepted values `Invoice` Invoice, `Order` Order (from application code). | accepted values `Invoice` Invoice, `Order` Order: not run |
+| CON-074 | `ADEMPIERE__AD_RELATIONTYPE`.`TYPE`: accepted values `E` Explicit, `I` Implicit (from application code). | accepted values `E` Explicit, `I` Implicit: not run |
+| CON-1528 | `silver_ADEMPIERE.AD_RELATIONTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_RELATIONTYPE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDIRECTED`, `NAME`, `TYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2374 | `silver_ADEMPIERE.AD_RELATIONTYPE` has one row per `AD_RELATIONTYPE_ID`. | unique: not run |
+| CON-3552 | `ADEMPIERE__AD_RELATIONTYPE`.`AD_REFERENCE_SOURCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
+| CON-3553 | `ADEMPIERE__AD_RELATIONTYPE`.`AD_REFERENCE_TARGET_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
+| CON-3554 | `ADEMPIERE__AD_RELATIONTYPE`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_relationtype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

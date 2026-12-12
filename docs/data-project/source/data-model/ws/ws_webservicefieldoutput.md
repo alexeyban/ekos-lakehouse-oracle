@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.ae0947
+version: 2.4680b9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # WS_WEBSERVICEFIELDOUTPUT
@@ -22,21 +22,23 @@ Application model: `org.idempiere.webservices.model.X_WS_WebServiceFieldOutput`,
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_column_id` | numeric(10,0) |  |  | Column | [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  |  | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  |  | Updated By |  |  |  |
-| `ws_webservicefieldoutput_id` | numeric(10,0) | PK | yes | Web Service Field Output |  |  |  |
-| `ws_webservicetype_id` | numeric(10,0) |  | yes | Web Service Type | [WS_WEBSERVICETYPE](../../../source/data-model/ws/ws_webservicetype.md) |  |  |
-| `ws_webservicefieldoutput_uu` | character varying(36) |  |  | WS_WebServiceFieldOutput_UU |  |  |  |
+11 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_column_id` | Column | numeric(10,0) | → [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  | Column in the table |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  |  | User who updated this records |
+| `ws_webservicefieldoutput_id` | Web Service Field Output | numeric(10,0) | PK | yes | Web Service Field Output |
+| `ws_webservicetype_id` | Web Service Type | numeric(10,0) | → [WS_WEBSERVICETYPE](../../../source/data-model/ws/ws_webservicetype.md) | yes | Web Service Type |
+| `ws_webservicefieldoutput_uu` | WS_WebServiceFieldOutput_UU | character varying(36) |  |  | WS_WebServiceFieldOutput_UU; default `NULL::character varying` |
+
+values is given for 1 of 11 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -101,8 +103,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2013-12-11T17:45 | i2.0 | `add_constraint` |  | IDEMPIERE-1132 |
 | 2013-12-11T17:45 | i2.0 | `drop_constraint` |  | IDEMPIERE-1132 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ws_webservicefieldoutput.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

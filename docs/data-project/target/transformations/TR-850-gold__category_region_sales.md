@@ -6,14 +6,16 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b134e5
+version: 2.9ec247
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-850 gold__category_region_sales
+
+How `gold.category_region_sales` is built from 7 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
 
 |  |  |
 |---|---|
@@ -46,13 +48,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-542 | `category_region_sales` counts only rows where `C_ORDER.docstatus = 'CO'`. | — |
-| BR-543 | `category_region_sales` counts only rows where `c_order.issotrx is true`. | — |
-| BR-544 | `category_region_sales.month` is month of c_order.dateordered via c_orderline.c_order_id. | — |
-| BR-545 | `category_region_sales.product_category` is m_product_category.name via c_orderline.m_product_id, m_product.m_product_category_id. | — |
-| BR-546 | `category_region_sales.region` is c_region.name via c_orderline.c_bpartner_location_id, c_location.c_region_id. | — |
-| BR-547 | `category_region_sales.sales` is sum of c_orderline.linenetamt. | — |
-| CON-001 | `gold.category_region_sales` has one row per `month`, `product_category`, `region`. | unique combination (month, product_category, region): not run |
+| BR-001 | `category_region_sales` counts only rows where `C_ORDER.docstatus = 'CO'`. | — |
+| BR-002 | `category_region_sales` counts only rows where `c_order.issotrx is true`. | — |
+| BR-003 | `category_region_sales.month` is month of c_order.dateordered via c_orderline.c_order_id. | — |
+| BR-004 | `category_region_sales.product_category` is m_product_category.name via c_orderline.m_product_id, m_product.m_product_category_id. | — |
+| BR-005 | `category_region_sales.region` is c_region.name via c_orderline.c_bpartner_location_id, c_location.c_region_id. | — |
+| BR-006 | `category_region_sales.sales` is sum of c_orderline.linenetamt. | — |
+| CON-542 | `gold.category_region_sales` has one row per `month`, `product_category`, `region`. | unique combination (month, product_category, region): not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-gold__category_region_sales-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

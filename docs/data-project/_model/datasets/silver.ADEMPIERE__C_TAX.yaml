@@ -385,7 +385,7 @@ columns:
   - S
   rules:
   - id: DQ-10226
-    expression: SOPOTYPE IN ('B', 'P', 'S')
+    expression: SOPOTYPE is one of B Both, P Purchase Tax, S Sales Tax
     dimension: Validity
   - id: DQ-10227
     expression: SOPOTYPE IS NOT NULL
@@ -492,7 +492,7 @@ columns:
   - '1'
   rules:
   - id: DQ-10228
-    expression: TAXPOSTINGINDICATOR IN ('0', '1')
+    expression: TAXPOSTINGINDICATOR is one of 0 Separate Tax Posting, 1 Distribute Tax with Relevant Expense
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_TAX.TAXPOSTINGINDICATOR

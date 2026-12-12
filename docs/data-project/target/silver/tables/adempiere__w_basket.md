@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.6e6e7e
+version: 2.57c4e4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__W_BASKET
 
+The silver table `silver_ADEMPIERE.W_BASKET` holds the source table `ADEMPIERE.W_BASKET` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.W_BASKET](../../../source/tables/adempiere.w_basket.md) |
+| Source | [ADEMPIERE.W_BASKET](../../../source/data-model/w/w_basket.md) |
 | Bronze | `bronze_idem_ADEMPIERE.W_BASKET` |
 | Relation | `silver_ADEMPIERE.W_BASKET` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__W_BASKET.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `W_BASKET_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.W_BASKET.W_BASKET_ID](../../../source/tables/adempiere.w_basket.md) | `latest."w_basket_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.W_BASKET.AD_CLIENT_ID](../../../source/tables/adempiere.w_basket.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.W_BASKET.AD_ORG_ID](../../../source/tables/adempiere.w_basket.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.W_BASKET.ISACTIVE](../../../source/tables/adempiere.w_basket.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_BASKET.CREATED](../../../source/tables/adempiere.w_basket.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_BASKET.CREATEDBY](../../../source/tables/adempiere.w_basket.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_BASKET.UPDATED](../../../source/tables/adempiere.w_basket.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_BASKET.UPDATEDBY](../../../source/tables/adempiere.w_basket.md) | `latest."updatedby"` |
-| `SESSION_ID` | `varchar` |  | not_null | [ADEMPIERE.W_BASKET.SESSION_ID](../../../source/tables/adempiere.w_basket.md) | `latest."session_id"` |
-| `EMAIL` | `varchar` |  |  | [ADEMPIERE.W_BASKET.EMAIL](../../../source/tables/adempiere.w_basket.md) | `latest."email"` |
-| `C_BPARTNER_ID` | `bigint` |  | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.W_BASKET.C_BPARTNER_ID](../../../source/tables/adempiere.w_basket.md) | `latest."c_bpartner_id"` |
-| `M_PRICELIST_ID` | `bigint` |  | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID" | [ADEMPIERE.W_BASKET.M_PRICELIST_ID](../../../source/tables/adempiere.w_basket.md) | `latest."m_pricelist_id"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.W_BASKET.AD_USER_ID](../../../source/tables/adempiere.w_basket.md) | `latest."ad_user_id"` |
-| `W_BASKET_UU` | `varchar` |  |  | [ADEMPIERE.W_BASKET.W_BASKET_UU](../../../source/tables/adempiere.w_basket.md) | `latest."w_basket_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `W_BASKET_ID` | `bigint` | unique, not_null | [ADEMPIERE.W_BASKET.W_BASKET_ID](../../../source/data-model/w/w_basket.md) | `latest."w_basket_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.W_BASKET.AD_CLIENT_ID](../../../source/data-model/w/w_basket.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.W_BASKET.AD_ORG_ID](../../../source/data-model/w/w_basket.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.W_BASKET.ISACTIVE](../../../source/data-model/w/w_basket.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_BASKET.CREATED](../../../source/data-model/w/w_basket.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.W_BASKET.CREATEDBY](../../../source/data-model/w/w_basket.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_BASKET.UPDATED](../../../source/data-model/w/w_basket.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.W_BASKET.UPDATEDBY](../../../source/data-model/w/w_basket.md) | `latest."updatedby"` |
+| `SESSION_ID` | `varchar` | not_null | [ADEMPIERE.W_BASKET.SESSION_ID](../../../source/data-model/w/w_basket.md) | `latest."session_id"` |
+| `EMAIL` | `varchar` |  | [ADEMPIERE.W_BASKET.EMAIL](../../../source/data-model/w/w_basket.md) | `latest."email"` |
+| `C_BPARTNER_ID` | `bigint` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.W_BASKET.C_BPARTNER_ID](../../../source/data-model/w/w_basket.md) | `latest."c_bpartner_id"` |
+| `M_PRICELIST_ID` | `bigint` | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID" | [ADEMPIERE.W_BASKET.M_PRICELIST_ID](../../../source/data-model/w/w_basket.md) | `latest."m_pricelist_id"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.W_BASKET.AD_USER_ID](../../../source/data-model/w/w_basket.md) | `latest."ad_user_id"` |
+| `W_BASKET_UU` | `varchar` |  | [ADEMPIERE.W_BASKET.W_BASKET_UU](../../../source/data-model/w/w_basket.md) | `latest."w_basket_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `W_BASKET_ID` | unique | primary-key | the source's primary key | — |
-| `W_BASKET_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `SESSION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_WBASKET | — |
-| `M_PRICELIST_ID` | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID" | foreign-key | foreign key MPRICELIST_WBASKET | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_WBASKET | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `W_BASKET_ID` | unique | primary-key | the source's primary key |
+| `W_BASKET_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `SESSION_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_WBASKET |
+| `M_PRICELIST_ID` | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID" | foreign-key | foreign key MPRICELIST_WBASKET |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_WBASKET |
 
 ## SQL
 

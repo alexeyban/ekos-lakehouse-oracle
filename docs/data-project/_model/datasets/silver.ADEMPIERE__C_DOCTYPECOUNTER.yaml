@@ -246,7 +246,8 @@ columns:
   - XL
   rules:
   - id: DQ-8241
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPECOUNTER.DOCACTION

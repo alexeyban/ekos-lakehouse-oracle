@@ -219,9 +219,13 @@ columns:
   - SOO
   rules:
   - id: DQ-8205
-    expression: DOCBASETYPE IN ('APC', 'API', 'APP', 'ARC', 'ARF', 'ARI', 'ARR', 'CMA', 'CMB', 'CMC', 'DOO', 'FAA', 'FAD',
-      'FDP', 'GLD', 'GLJ', 'HRP', 'MCC', 'MMI', 'MMM', 'MMP', 'MMR', 'MMS', 'MOF', 'MOP', 'MQO', 'MXI', 'MXP', 'PJI', 'POO',
-      'POR', 'SOO')
+    expression: DOCBASETYPE is one of APC AP Credit Memo, API AP Invoice, APP AP Payment, ARC AR Credit Memo, ARF AR Pro Forma
+      Invoice, ARI AR Invoice, ARR AR Receipt, CMA Payment Allocation, CMB Bank Statement, CMC Cash Journal, DOO Distribution
+      Order, FAA Fixed Assets Addition, FAD Fixed Assets Disposal, FDP Fixed Assets Depreciation, GLD GL Document, GLJ GL
+      Journal, HRP Payroll, MCC Manufacturing Cost Collector, MMI Material Physical Inventory, MMM Material Movement, MMP
+      Material Production, MMR Material Receipt, MMS Material Delivery, MOF Maintenance Order, MOP Manufacturing Order, MQO
+      Quality Order, MXI Match Invoice, MXP Match PO, PJI Project Issue, POO Purchase Order, POR Purchase Requisition, SOO
+      Sales Order
     dimension: Validity
   - id: DQ-8206
     expression: DOCBASETYPE IS NOT NULL
@@ -262,7 +266,8 @@ columns:
   - WR
   rules:
   - id: DQ-8209
-    expression: DOCSUBTYPESO IN ('OB', 'ON', 'PR', 'RM', 'SO', 'WI', 'WP', 'WR')
+    expression: DOCSUBTYPESO is one of OB Quotation, ON Proposal, PR Prepay Order, RM Return Material, SO Standard Order,
+      WI On Credit Order, WP Warehouse Order, WR POS Order
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DOCSUBTYPESO
@@ -655,7 +660,7 @@ columns:
   - PI
   rules:
   - id: DQ-8208
-    expression: DOCSUBTYPEINV IN ('CA', 'IU', 'PI')
+    expression: DOCSUBTYPEINV is one of CA Cost Adjustment, IU Internal Use Inventory, PI Physical Inventory
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_DOCTYPE.DOCSUBTYPEINV

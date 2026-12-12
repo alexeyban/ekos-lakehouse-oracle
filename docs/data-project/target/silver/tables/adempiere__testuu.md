@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.032193
+version: 2.8c0c8e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__TESTUU
 
+The silver table `silver_ADEMPIERE.TESTUU` holds the source table `ADEMPIERE.TESTUU` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.TESTUU](../../../source/tables/adempiere.testuu.md) |
+| Source | [ADEMPIERE.TESTUU](../../../source/data-model/other/testuu.md) |
 | Bronze | `bronze_idem_ADEMPIERE.TESTUU` |
 | Relation | `silver_ADEMPIERE.TESTUU` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__TESTUU.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.TESTUU.AD_CLIENT_ID](../../../source/tables/adempiere.testuu.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.TESTUU.AD_ORG_ID](../../../source/tables/adempiere.testuu.md) | `bronze."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.TESTUU.CREATED](../../../source/tables/adempiere.testuu.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.TESTUU.CREATEDBY](../../../source/tables/adempiere.testuu.md) | `bronze."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.TESTUU.DESCRIPTION](../../../source/tables/adempiere.testuu.md) | `bronze."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.TESTUU.HELP](../../../source/tables/adempiere.testuu.md) | `bronze."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.TESTUU.ISACTIVE](../../../source/tables/adempiere.testuu.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.TESTUU.NAME](../../../source/tables/adempiere.testuu.md) | `bronze."name"` |
-| `TESTUU_UU` | `varchar` |  | unique, not_null | [ADEMPIERE.TESTUU.TESTUU_UU](../../../source/tables/adempiere.testuu.md) | `bronze."testuu_uu"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.TESTUU.UPDATED](../../../source/tables/adempiere.testuu.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.TESTUU.UPDATEDBY](../../../source/tables/adempiere.testuu.md) | `bronze."updatedby"` |
-| `VALUE` | `varchar` |  |  | [ADEMPIERE.TESTUU.VALUE](../../../source/tables/adempiere.testuu.md) | `bronze."value"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.TESTUU.AD_CLIENT_ID](../../../source/data-model/other/testuu.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.TESTUU.AD_ORG_ID](../../../source/data-model/other/testuu.md) | `bronze."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.TESTUU.CREATED](../../../source/data-model/other/testuu.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.TESTUU.CREATEDBY](../../../source/data-model/other/testuu.md) | `bronze."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.TESTUU.DESCRIPTION](../../../source/data-model/other/testuu.md) | `bronze."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.TESTUU.HELP](../../../source/data-model/other/testuu.md) | `bronze."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.TESTUU.ISACTIVE](../../../source/data-model/other/testuu.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.TESTUU.NAME](../../../source/data-model/other/testuu.md) | `bronze."name"` |
+| `TESTUU_UU` | `varchar` | unique, not_null | [ADEMPIERE.TESTUU.TESTUU_UU](../../../source/data-model/other/testuu.md) | `bronze."testuu_uu"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.TESTUU.UPDATED](../../../source/data-model/other/testuu.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.TESTUU.UPDATEDBY](../../../source/data-model/other/testuu.md) | `bronze."updatedby"` |
+| `VALUE` | `varchar` |  | [ADEMPIERE.TESTUU.VALUE](../../../source/data-model/other/testuu.md) | `bronze."value"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_TESTUU | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_TESTUU | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_TESTUU | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `TESTUU_UU` | unique | primary-key | the source's primary key | — |
-| `TESTUU_UU` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_TESTUU | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_TESTUU |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_TESTUU |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_TESTUU |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `TESTUU_UU` | unique | primary-key | the source's primary key |
+| `TESTUU_UU` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_TESTUU |
 
 ## SQL
 

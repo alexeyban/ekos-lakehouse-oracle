@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.d617bc
+version: 2.b7900e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-468 ADEMPIERE__C_PAYSCHEDULE
 
+How `silver_ADEMPIERE.C_PAYSCHEDULE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-468 |
-| Input | `bronze_idem_ADEMPIERE.C_PAYSCHEDULE` (from [ADEMPIERE.C_PAYSCHEDULE](../../source/tables/adempiere.c_payschedule.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_PAYSCHEDULE` (from [ADEMPIERE.C_PAYSCHEDULE](../../source/data-model/c/c_payschedule.md)) |
 | Output | `silver_ADEMPIERE.C_PAYSCHEDULE` — [model page](../../target/silver/tables/adempiere__c_payschedule.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-313 | `ADEMPIERE__C_PAYSCHEDULE`.`NETDAY`: accepted_values ['1', '2', '3', '4', '5', '6', '7'] (from application code). | accepted_values ['1', '2', '3', '4', '5', '6', '7']: not run |
-| CON-1320 | `silver_ADEMPIERE.C_PAYSCHEDULE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PAYMENTTERM_ID`, `C_PAYSCHEDULE_ID`, `DISCOUNT`, `DISCOUNTDAYS`, `GRACEDAYS`, `ISACTIVE`, `ISVALID`, `NETDAYS`, `PERCENTAGE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
-| CON-2164 | `silver_ADEMPIERE.C_PAYSCHEDULE` has one row per `C_PAYSCHEDULE_ID`. | unique: not run |
-| CON-4371 | `ADEMPIERE__C_PAYSCHEDULE`.`C_PAYMENTTERM_ID` references ADEMPIERE__C_PAYMENTTERM."C_PAYMENTTERM_ID". | relationships → ADEMPIERE__C_PAYMENTTERM."C_PAYMENTTERM_ID": not run |
+| CON-1861 | `silver_ADEMPIERE.C_PAYSCHEDULE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PAYMENTTERM_ID`, `C_PAYSCHEDULE_ID`, `DISCOUNT`, `DISCOUNTDAYS`, `GRACEDAYS`, `ISACTIVE`, `ISVALID`, `NETDAYS`, `PERCENTAGE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
+| CON-2705 | `silver_ADEMPIERE.C_PAYSCHEDULE` has one row per `C_PAYSCHEDULE_ID`. | unique: not run |
+| CON-313 | `ADEMPIERE__C_PAYSCHEDULE`.`NETDAY`: accepted values `1` Monday, `2` Tuesday, `3` Wednesday, `4` Thursday, `5` Friday, `6` Saturday, `7` Sunday (from application code). | accepted values `1` Monday, `2` Tuesday, `3` Wednesday, `4` Thursday, `5` Friday, `6` Saturday, `7` Sunday: not run |
+| CON-4912 | `ADEMPIERE__C_PAYSCHEDULE`.`C_PAYMENTTERM_ID` references ADEMPIERE__C_PAYMENTTERM."C_PAYMENTTERM_ID". | relationships → ADEMPIERE__C_PAYMENTTERM."C_PAYMENTTERM_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_payschedule-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

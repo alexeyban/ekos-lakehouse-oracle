@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.900a09
+version: 2.2d7148
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_UOM
@@ -22,28 +22,28 @@ Application model: `org.compiere.model.X_C_UOM`, access level 6 - System - Clien
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_uom_id` | numeric(10,0) | PK | yes | UOM |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `x12de355` | character varying(4) |  | yes | UOM Code |  |  |  |
-| `uomsymbol` | character varying(10) |  |  | Symbol |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `stdprecision` | numeric(10,0) |  | yes | Standard Precision |  |  |  |
-| `costingprecision` | numeric(10,0) |  | yes | Costing Precision |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `uomtype` | character varying(2) |  |  | UOM Type |  |  |  |
-| `c_uom_uu` | character varying(36) |  |  | C_UOM_UU |  |  |  |
-| `uncefact` | character varying(10) |  |  | UN/CEFACT Code |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_uom_id` | UOM | numeric(10,0) | PK | yes |  | Unit of Measure |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `x12de355` | UOM Code | character varying(4) |  | yes |  | UOM EDI X12 Code |
+| `uomsymbol` | Symbol | character varying(10) |  |  |  | Symbol for a Unit of Measure |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `stdprecision` | Standard Precision | numeric(10,0) |  | yes |  | Rule for rounding  calculated amounts |
+| `costingprecision` | Costing Precision | numeric(10,0) |  | yes |  | Rounding used costing calculations |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `uomtype` | UOM Type | character varying(2) |  |  | `AN` Angle, `AR` Area, `CU` Currency, [18 more](#codes) | UOM Type; default `NULL::character varying` |
+| `c_uom_uu` | C_UOM_UU | character varying(36) |  |  |  | C_UOM_UU; default `NULL::character varying` |
+| `uncefact` | UN/CEFACT Code | character varying(10) |  |  |  | Code for Units of Measure used in International Trade; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -133,6 +133,34 @@ erDiagram
 
 6 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `UOMTYPE` | `AN` | Angle |
+| `UOMTYPE` | `AR` | Area |
+| `UOMTYPE` | `CU` | Currency |
+| `UOMTYPE` | `DE` | Density |
+| `UOMTYPE` | `DS` | Data Storage |
+| `UOMTYPE` | `DV` | Data Speed |
+| `UOMTYPE` | `EN` | Energy |
+| `UOMTYPE` | `FO` | Force |
+| `UOMTYPE` | `FR` | Frequency |
+| `UOMTYPE` | `KI` | Kitchen Measures |
+| `UOMTYPE` | `LE` | Length |
+| `UOMTYPE` | `OT` | Other |
+| `UOMTYPE` | `PO` | Power |
+| `UOMTYPE` | `PR` | Pressure |
+| `UOMTYPE` | `TE` | Temperature |
+| `UOMTYPE` | `TM` | Time |
+| `UOMTYPE` | `TO` | Torque |
+| `UOMTYPE` | `VD` | Volume Dry |
+| `UOMTYPE` | `VE` | Velocity |
+| `UOMTYPE` | `VL` | Volume Liquid |
+| `UOMTYPE` | `WE` | Weight |
+
 ## How it changes
 
 - updates: **po_only**
@@ -145,45 +173,47 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [BOMQTYONHAND](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | [BOMQTYORDERED](../../../source/logic/bomqtyordered.md) | read |  |  |
-| routine | [BOMQTYRESERVED](../../../source/logic/bomqtyreserved.md) | read |  |  |
-| routine | [BOMQtyOnHand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | [Bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BomqtyonhandASI](../../../source/logic/bomqtyonhandasi.md) | read |  |  |
-| routine | [Bomqtyordered](../../../source/logic/bomqtyordered.md) | read |  |  |
-| routine | [BomqtyorderedASI](../../../source/logic/bomqtyorderedasi.md) | read |  |  |
-| routine | [Bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |  |  |
-| routine | [BomqtyreservedASI](../../../source/logic/bomqtyreservedasi.md) | read |  |  |
-| routine | [bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [bomqtyordered](../../../source/logic/bomqtyordered.md) | read |  |  |
-| routine | [bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |  |  |
-| routine | `c_invoice_createfrom_v` | read |  |  |
-| routine | `c_invoice_linetax_v` | read |  |  |
-| routine | `c_invoice_linetax_vt` | read |  |  |
-| routine | `c_order_linetax_v` | read |  |  |
-| routine | `c_order_linetax_vt` | read |  |  |
-| routine | `c_rfqresponseline_v` | read |  |  |
-| routine | `c_rfqresponseline_vt` | read |  |  |
-| routine | `c_rfqresponselineqty_v` | read |  |  |
-| routine | `c_rfqresponselineqty_vt` | read |  |  |
-| routine | `m_inout_createfrom_v` | read |  |  |
-| routine | `m_inout_line_v` | read |  |  |
-| routine | `m_inout_line_vt` | read |  |  |
-| routine | `m_inout_lineconfirm_v` | read |  |  |
-| routine | `m_packagelines_avail_v` | read |  |  |
-| routine | [prodqtyordered](../../../source/logic/prodqtyordered.md) | read |  |  |
-| routine | [prodqtyreserved](../../../source/logic/prodqtyreserved.md) | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
-| routine | `rv_pp_order_receipt_issue` | read |  |  |
-| routine | `rv_warehouseprice` | read |  |  |
+declared: read (all 37 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.ui` |
+| component | `org.adempiere.ui.zk` |
+| routine | [BOMQTYONHAND](../../../source/logic/bomqtyonhand.md) |
+| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) |
+| routine | [BOMQTYORDERED](../../../source/logic/bomqtyordered.md) |
+| routine | [BOMQTYRESERVED](../../../source/logic/bomqtyreserved.md) |
+| routine | [BOMQtyOnHand](../../../source/logic/bomqtyonhand.md) |
+| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) |
+| routine | [Bomqtyonhand](../../../source/logic/bomqtyonhand.md) |
+| routine | [BomqtyonhandASI](../../../source/logic/bomqtyonhandasi.md) |
+| routine | [Bomqtyordered](../../../source/logic/bomqtyordered.md) |
+| routine | [BomqtyorderedASI](../../../source/logic/bomqtyorderedasi.md) |
+| routine | [Bomqtyreserved](../../../source/logic/bomqtyreserved.md) |
+| routine | [BomqtyreservedASI](../../../source/logic/bomqtyreservedasi.md) |
+| routine | [bomqtyonhand](../../../source/logic/bomqtyonhand.md) |
+| routine | [bomqtyordered](../../../source/logic/bomqtyordered.md) |
+| routine | [bomqtyreserved](../../../source/logic/bomqtyreserved.md) |
+| routine | `c_invoice_createfrom_v` |
+| routine | `c_invoice_linetax_v` |
+| routine | `c_invoice_linetax_vt` |
+| routine | `c_order_linetax_v` |
+| routine | `c_order_linetax_vt` |
+| routine | `c_rfqresponseline_v` |
+| routine | `c_rfqresponseline_vt` |
+| routine | `c_rfqresponselineqty_v` |
+| routine | `c_rfqresponselineqty_vt` |
+| routine | `m_inout_createfrom_v` |
+| routine | `m_inout_line_v` |
+| routine | `m_inout_line_vt` |
+| routine | `m_inout_lineconfirm_v` |
+| routine | `m_packagelines_avail_v` |
+| routine | [prodqtyordered](../../../source/logic/prodqtyordered.md) |
+| routine | [prodqtyreserved](../../../source/logic/prodqtyreserved.md) |
+| routine | `rv_fact_adaxa` |
+| routine | `rv_pp_order_receipt_issue` |
+| routine | `rv_warehouseprice` |
 
 ## Schema history
 
@@ -207,8 +237,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | C_UOM_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_uom.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

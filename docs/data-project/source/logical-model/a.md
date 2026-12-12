@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.94eae8
+version: 2.859d74
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — A
@@ -71,8 +71,8 @@ erDiagram
     quantity a_qty_original "A_QTY_Original"
     text a_asset_uu "A_Asset_UU"
     identifier a_asset_class_id FK "Asset class"
-    text a_asset_status "Asset Status"
-    text a_asset_action "Asset Action"
+    code a_asset_status "Asset Status"
+    code a_asset_action "Asset Action"
     flag processed "Processed"
     timestamp assetactivationdate "Activation Date"
     text inventoryno "Inventory No"
@@ -92,18 +92,18 @@ erDiagram
     text a_disposal_gain
     number a_asset_acct "Asset Acct"
     identifier a_asset_acct_id PK "A_Asset_Acct_ID"
-    text a_depreciation_manual_period "A_Depreciation_Manual_Period"
+    code a_depreciation_manual_period "A_Depreciation_Manual_Period"
     identifier a_depreciation_table_header_id FK "A_Depreciation_Table_Header_ID"
     text a_reval_cost_offset_prior
     text a_reval_cost_offset
-    text a_reval_cal_method "A_Reval_Cal_Method"
+    code a_reval_cal_method "A_Reval_Cal_Method"
     text a_reval_accumdep_offset_prior
     text a_reval_accumdep_offset_cur
     number a_period_start "A_Period_Start"
     number a_period_end "A_Period_End"
     text a_disposal_revenue
     flag processing "Process Now"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     number a_split_percent "Split Percent"
     number a_salvage_value "Asset Salvage Value"
     text a_reval_depexp_offset
@@ -135,16 +135,16 @@ erDiagram
     quantity a_qty_current "Current Qty"
     identifier gl_journalbatch_id FK "Journal Batch"
     number line "Line No"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     identifier m_inoutline_id FK "Shipment/Receipt Line"
     text documentno "Document No"
     identifier c_invoice_id FK "Invoice"
-    text a_sourcetype "Source Type"
-    text a_capvsexp "Capital/Expense"
+    code a_sourcetype "Source Type"
+    code a_capvsexp "Capital/Expense"
     text a_asset_addition_uu "A_Asset_Addition_UU"
     flag processed "Processed"
-    text docstatus "Document Status"
-    text docaction "Document Action"
+    code docstatus "Document Status"
+    code docaction "Document Action"
     flag a_createasset "Create Asset"
     flag isapproved "Approved"
     identifier m_matchinv_id FK "Match Invoice"
@@ -176,7 +176,7 @@ erDiagram
   A_ASSET_CHANGE {
     identifier a_asset_change_id PK "A_Asset_Change_ID"
     identifier a_asset_id FK "Asset"
-    text changetype "Change Type"
+    code changetype "Change Type"
     timestamp changedate "Change Date"
     amount changeamt "Change Amt"
     number uselifeyears "Usable Life - Years"
@@ -192,7 +192,7 @@ erDiagram
     timestamp a_asset_createdate "Create Date"
     text a_asset_spread_type
     text a_depreciation_calc_type
-    text a_depreciation_manual_period "A_Depreciation_Manual_Period"
+    code a_depreciation_manual_period "A_Depreciation_Manual_Period"
     quantity a_qty_original "A_QTY_Original"
     quantity a_qty_current "Current Qty"
     number a_period_start "A_Period_Start"
@@ -218,7 +218,7 @@ erDiagram
     timestamp dateacct "Account Date"
     number useunits "Use units"
     text textdetails "Details"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     flag isowned "Owned"
     text conventiontype
     identifier c_validcombination_id "Combination"
@@ -230,7 +230,7 @@ erDiagram
     number a_reval_depexp_offset "Revaluation Expense Offs"
     amount a_reval_cost_offset_prior "Revaluation Cost Offset for Prior Year"
     amount a_reval_cost_offset "Revaluation Cost Offset for Current Year"
-    text a_reval_cal_method "A_Reval_Cal_Method"
+    code a_reval_cal_method "A_Reval_Cal_Method"
     number a_reval_accumdep_offset_prior "Revaluation Accumulated Depreciation Offset for Prior Year"
     number a_reval_accumdep_offset_cur "Revaluation Accumulated Depreciation Offset for Current Year"
     amount a_depreciation_manual_amount "A_Depreciation_Manual_Amount"
@@ -291,27 +291,27 @@ erDiagram
     identifier a_asset_disposed_id PK "Asset Disposed"
     identifier a_asset_id FK "Asset"
     timestamp a_disposed_date "Disposed Date"
-    text a_disposed_reason "Disposed Reason"
+    code a_disposed_reason "Disposed Reason"
     identifier c_period_id FK "Period"
     timestamp datedoc "Document Date"
     flag processed "Processed"
     flag processing "Process Now"
     timestamp dateacct "Account Date"
     number a_proceeds "Asset Proceeds"
-    text a_disposed_method "Disposed Method"
+    code a_disposed_method "Disposed Method"
     identifier a_asset_trade_id "Asset Trade"
     text a_asset_disposed_uu "A_Asset_Disposed_UU"
-    text docaction "Document Action"
-    text docstatus "Document Status"
+    code docaction "Document Action"
+    code docstatus "Document Status"
     flag isapproved "Approved"
     text documentno "Document No"
-    text a_activation_method "Activation Method"
+    code a_activation_method "Activation Method"
     flag isdisposed "Disposed"
-    text a_asset_status "Asset Status"
+    code a_asset_status "Asset Status"
     amount a_disposal_amt "Disposal Amount"
     number expense "Expense"
     number a_accumulated_depr "Accumulated Depreciation"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     flag posted "Posted"
     number a_accumulated_depr_delta "Accumulated Depreciation (delta)"
     amount a_asset_cost "Asset Cost"
@@ -344,20 +344,20 @@ erDiagram
     text a_disposal_gain
     identifier a_depreciation_id FK "Depreciation"
     identifier a_asset_group_acct_id PK "Asset Group Accounting"
-    text a_depreciation_manual_period "A_Depreciation_Manual_Period"
+    code a_depreciation_manual_period "A_Depreciation_Manual_Period"
     number a_depreciation_variable_perc "Variable Percent"
     number a_split_percent "Split Percent"
     text a_reval_depexp_offset
     text a_reval_cost_offset_prior
     text a_reval_cost_offset
-    text a_reval_cal_method "A_Reval_Cal_Method"
+    code a_reval_cal_method "A_Reval_Cal_Method"
     text a_reval_accumdep_offset_prior
     text a_reval_accumdep_offset_cur
     text a_disposal_revenue
     number uselifeyears "Usable Life - Years"
     number uselifemonths "Usable Life - Months"
     flag processing "Process Now"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     text depreciationtype
     text conventiontype
     identifier a_depreciation_table_header_id FK "A_Depreciation_Table_Header_ID"
@@ -391,8 +391,8 @@ erDiagram
   }
   A_ASSET_INFO_FIN {
     identifier a_asset_info_fin_id PK "Asset Info Financial ID"
-    text a_due_on "Asset Due On"
-    text a_finance_meth "Asset Finance Method"
+    code a_due_on "Asset Due On"
+    code a_finance_meth "Asset Finance Method"
     flag a_purchase_option "Purchase Option"
     number a_purchase_option_credit_per "Purchase Option Credit %"
     identifier c_bpartner_id FK "Business Partner"
@@ -440,17 +440,17 @@ erDiagram
     identifier a_asset_id FK "Asset"
     timestamp dateacct "Account Date"
     timestamp datedoc "Document Date"
-    text docstatus "Document Status"
+    code docstatus "Document Status"
     text documentno "Document No"
     flag posted "Posted"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     flag processed "Processed"
     flag processing "Process Now"
     amount a_asset_cost "Asset Cost"
     number a_accumulated_depr "Accumulated Depreciation"
     amount a_asset_cost_change "Asset Cost Change"
     number a_change_acumulated_depr "Change Accumulated Depreciation"
-    text docaction "Document Action"
+    code docaction "Document Action"
     number processedon "Processed On"
     text a_asset_reval_uu "A_Asset_Reval_UU"
   }
@@ -460,11 +460,11 @@ erDiagram
     identifier a_asset_acct_id "A_Asset_Acct_ID"
     number a_percent_original "Original Percent"
     quantity a_qty_current "Current Qty"
-    text a_split_type "Split Type"
+    code a_split_type "Split Type"
     identifier c_period_id FK "Period"
     flag processing "Process Now"
     flag processed "Processed"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     timestamp dateacct "Account Date"
     flag a_transfer_balance_is "A_Transfer_Balance_IS"
     quantity a_qty_split "Qty. Split"
@@ -513,7 +513,7 @@ erDiagram
     text a_disposal_loss_str "Disposal Loss Str"
     flag processing "Process Now"
     flag processed "Processed"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     timestamp dateacct "Account Date"
     identifier c_period_id FK "Period"
     identifier c_acctschema_id FK "Accounting Schema"
@@ -532,10 +532,10 @@ erDiagram
     number a_disposal_revenue_acct "Disposal Revenue Acct"
     number a_disposal_loss_new_acct "Disposal Loss Acct (new)"
     number a_asset_new_acct "Asset Acct (new)"
-    text docaction "Document Action"
-    text docstatus "Document Status"
+    code docaction "Document Action"
+    code docstatus "Document Status"
     flag posted "Posted"
-    text a_capvsexp "Capital/Expense"
+    code a_capvsexp "Capital/Expense"
     number a_accumulated_depr_f "Accumulated Depreciation (fiscal)"
     text documentno "Document No"
     timestamp datedoc "Document Date"
@@ -544,9 +544,9 @@ erDiagram
   A_ASSET_TYPE {
     identifier a_asset_type_id PK "Asset Type"
     text value "Search Key"
-    text isowned "Owned"
-    text isinposession "In Possession"
-    text isdepreciable "Is Depreciable"
+    code isowned "Owned"
+    code isinposession "In Possession"
+    code isdepreciable "Is Depreciable"
     text a_asset_type_uu "A_Asset_Type_UU"
   }
   A_DEPRECIATION {
@@ -567,12 +567,12 @@ erDiagram
   }
   A_DEPRECIATION_EXP {
     identifier a_depreciation_exp_id PK "A_Depreciation_Exp_ID"
-    text a_entry_type "Entry Type"
+    code a_entry_type "Entry Type"
     timestamp dateacct "Account Date"
     number expense "Expense"
     flag isdepreciated "Depreciate"
     flag processed "Processed"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     number a_period "Asset Period"
     identifier a_asset_id FK "Asset"
     text a_depreciation_exp_uu "A_Depreciation_Exp_UU"
@@ -606,9 +606,9 @@ erDiagram
   }
   A_DEPRECIATION_TABLE_HEADER {
     identifier a_depreciation_table_header_id PK "A_Depreciation_Table_Header_ID"
-    text a_term "Period/Yearly"
+    code a_term "Period/Yearly"
     flag processed "Processed"
-    text a_table_rate_type "Type"
+    code a_table_rate_type "Type"
     text a_depreciation_table_code "Depreciation Code"
     text a_depreciation_table_header_uu "A_Depreciation_Table_Header_UU"
   }
@@ -620,7 +620,7 @@ erDiagram
     number a_asset_life_current_year "A_Asset_Life_Current_Year"
     number a_period_forecast "A_Period_Forecast"
     number a_prior_year_accumulated_depr "A_Prior_Year_Accumulated_Depr"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     flag isdepreciated "Depreciate"
     timestamp dateacct "Account Date"
     timestamp assetdepreciationdate "Asset Depreciation Date"
@@ -644,7 +644,7 @@ erDiagram
     number uselifemonths_f "Use Life - Months (fiscal)"
     number a_asset_remaining "Remaining Amt"
     number a_asset_remaining_f "Remaining Amt (fiscal)"
-    text a_tip_finantare "Financing Type"
+    code a_tip_finantare "Financing Type"
     number a_valoare_cofinantare "Own contribution"
     number a_valoare_tert "Third contribution"
     identifier a_fundingmode_id FK "Asset Funding Mode"
@@ -731,3 +731,5 @@ erDiagram
 ```
 
 12 more table(s) of this area are not drawn (the best connected are): [A_ASSET_USE](../../source/data-model/a/a_asset_use.md), [A_DEPRECIATION_BUILD](../../source/data-model/a/a_depreciation_build.md), [A_DEPRECIATION_ENTRY](../../source/data-model/a/a_depreciation_entry.md), [A_DEPRECIATION_FORECAST](../../source/data-model/a/a_depreciation_forecast.md), [A_FUNDINGMODE_ACCT](../../source/data-model/a/a_fundingmode_acct.md), [A_REGISTRATIONPRODUCT](../../source/data-model/a/a_registrationproduct.md), [A_ASSET_INFO_INS](../../source/data-model/a/a_asset_info_ins.md), [A_ASSET_INFO_OTH](../../source/data-model/a/a_asset_info_oth.md), [A_ASSET_INFO_TAX](../../source/data-model/a/a_asset_info_tax.md), [A_ASSET_REVAL_ENTRY](../../source/data-model/a/a_asset_reval_entry.md), [A_ASSET_REVAL_INDEX](../../source/data-model/a/a_asset_reval_index.md), [A_DEPRECIATION_TABLE_DETAIL](../../source/data-model/a/a_depreciation_table_detail.md).
+
+**Coded columns** (their values and meanings are on the table page): [A_ASSET.a_asset_status](../../source/data-model/a/a_asset.md#codes), [A_ASSET.a_asset_action](../../source/data-model/a/a_asset.md#codes), [A_ASSET_ACCT.a_depreciation_manual_period](../../source/data-model/a/a_asset_acct.md#codes), [A_ASSET_ACCT.a_reval_cal_method](../../source/data-model/a/a_asset_acct.md#codes), [A_ASSET_ACCT.postingtype](../../source/data-model/a/a_asset_acct.md#codes), [A_ASSET_ADDITION.postingtype](../../source/data-model/a/a_asset_addition.md#codes), [A_ASSET_ADDITION.a_sourcetype](../../source/data-model/a/a_asset_addition.md#codes), [A_ASSET_ADDITION.a_capvsexp](../../source/data-model/a/a_asset_addition.md#codes), [A_ASSET_ADDITION.docstatus](../../source/data-model/a/a_asset_addition.md#codes), [A_ASSET_ADDITION.docaction](../../source/data-model/a/a_asset_addition.md#codes), [A_ASSET_CHANGE.changetype](../../source/data-model/a/a_asset_change.md#codes), [A_ASSET_CHANGE.a_depreciation_manual_period](../../source/data-model/a/a_asset_change.md#codes), [A_ASSET_CHANGE.postingtype](../../source/data-model/a/a_asset_change.md#codes), [A_ASSET_CHANGE.a_reval_cal_method](../../source/data-model/a/a_asset_change.md#codes), [A_ASSET_DISPOSED.a_disposed_reason](../../source/data-model/a/a_asset_disposed.md#codes), [A_ASSET_DISPOSED.a_disposed_method](../../source/data-model/a/a_asset_disposed.md#codes), [A_ASSET_DISPOSED.docaction](../../source/data-model/a/a_asset_disposed.md#codes), [A_ASSET_DISPOSED.docstatus](../../source/data-model/a/a_asset_disposed.md#codes), [A_ASSET_DISPOSED.a_activation_method](../../source/data-model/a/a_asset_disposed.md#codes), [A_ASSET_DISPOSED.a_asset_status](../../source/data-model/a/a_asset_disposed.md#codes), [A_ASSET_DISPOSED.postingtype](../../source/data-model/a/a_asset_disposed.md#codes), [A_ASSET_GROUP_ACCT.a_depreciation_manual_period](../../source/data-model/a/a_asset_group_acct.md#codes), [A_ASSET_GROUP_ACCT.a_reval_cal_method](../../source/data-model/a/a_asset_group_acct.md#codes), [A_ASSET_GROUP_ACCT.postingtype](../../source/data-model/a/a_asset_group_acct.md#codes), [A_ASSET_INFO_FIN.a_due_on](../../source/data-model/a/a_asset_info_fin.md#codes), [A_ASSET_INFO_FIN.a_finance_meth](../../source/data-model/a/a_asset_info_fin.md#codes), [A_ASSET_INFO_TAX.a_finance_meth](../../source/data-model/a/a_asset_info_tax.md#codes), [A_ASSET_REVAL.docstatus](../../source/data-model/a/a_asset_reval.md#codes), [A_ASSET_REVAL.postingtype](../../source/data-model/a/a_asset_reval.md#codes), [A_ASSET_REVAL.docaction](../../source/data-model/a/a_asset_reval.md#codes), [A_ASSET_REVAL_ENTRY.a_reval_cal_method](../../source/data-model/a/a_asset_reval_entry.md#codes), [A_ASSET_REVAL_ENTRY.a_reval_multiplier](../../source/data-model/a/a_asset_reval_entry.md#codes), [A_ASSET_REVAL_ENTRY.postingtype](../../source/data-model/a/a_asset_reval_entry.md#codes), [A_ASSET_REVAL_ENTRY.a_reval_effective_date](../../source/data-model/a/a_asset_reval_entry.md#codes), [A_ASSET_REVAL_ENTRY.a_rev_code](../../source/data-model/a/a_asset_reval_entry.md#codes), [A_ASSET_REVAL_INDEX.a_reval_multiplier](../../source/data-model/a/a_asset_reval_index.md#codes), [A_ASSET_REVAL_INDEX.a_reval_code](../../source/data-model/a/a_asset_reval_index.md#codes), [A_ASSET_SPLIT.a_split_type](../../source/data-model/a/a_asset_split.md#codes), [A_ASSET_SPLIT.postingtype](../../source/data-model/a/a_asset_split.md#codes), [A_ASSET_TRANSFER.postingtype](../../source/data-model/a/a_asset_transfer.md#codes), [A_ASSET_TRANSFER.docaction](../../source/data-model/a/a_asset_transfer.md#codes), [A_ASSET_TRANSFER.docstatus](../../source/data-model/a/a_asset_transfer.md#codes), [A_ASSET_TRANSFER.a_capvsexp](../../source/data-model/a/a_asset_transfer.md#codes), [A_ASSET_TYPE.isowned](../../source/data-model/a/a_asset_type.md#codes), [A_ASSET_TYPE.isinposession](../../source/data-model/a/a_asset_type.md#codes), [A_ASSET_TYPE.isdepreciable](../../source/data-model/a/a_asset_type.md#codes), [A_DEPRECIATION_BUILD.postingtype](../../source/data-model/a/a_depreciation_build.md#codes), [A_DEPRECIATION_ENTRY.a_entry_type](../../source/data-model/a/a_depreciation_entry.md#codes), [A_DEPRECIATION_ENTRY.postingtype](../../source/data-model/a/a_depreciation_entry.md#codes), [A_DEPRECIATION_ENTRY.docstatus](../../source/data-model/a/a_depreciation_entry.md#codes), [A_DEPRECIATION_ENTRY.docaction](../../source/data-model/a/a_depreciation_entry.md#codes), [A_DEPRECIATION_EXP.a_entry_type](../../source/data-model/a/a_depreciation_exp.md#codes), [A_DEPRECIATION_EXP.postingtype](../../source/data-model/a/a_depreciation_exp.md#codes), [A_DEPRECIATION_FORECAST.postingtype](../../source/data-model/a/a_depreciation_forecast.md#codes), [A_DEPRECIATION_TABLE_DETAIL.a_table_rate_type](../../source/data-model/a/a_depreciation_table_detail.md#codes), [A_DEPRECIATION_TABLE_HEADER.a_term](../../source/data-model/a/a_depreciation_table_header.md#codes), [A_DEPRECIATION_TABLE_HEADER.a_table_rate_type](../../source/data-model/a/a_depreciation_table_header.md#codes), [A_DEPRECIATION_WORKFILE.postingtype](../../source/data-model/a/a_depreciation_workfile.md#codes), [A_DEPRECIATION_WORKFILE.a_tip_finantare](../../source/data-model/a/a_depreciation_workfile.md#codes).

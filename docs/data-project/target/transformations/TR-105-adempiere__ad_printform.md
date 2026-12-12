@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.3715fc
+version: 2.7418ab
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-105 ADEMPIERE__AD_PRINTFORM
 
+How `silver_ADEMPIERE.AD_PRINTFORM` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-105 |
-| Input | `bronze_idem_ADEMPIERE.AD_PRINTFORM` (from [ADEMPIERE.AD_PRINTFORM](../../source/tables/adempiere.ad_printform.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PRINTFORM` (from [ADEMPIERE.AD_PRINTFORM](../../source/data-model/ad/ad_printform.md)) |
 | Output | `silver_ADEMPIERE.AD_PRINTFORM` — [model page](../../target/silver/tables/adempiere__ad_printform.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,23 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1804 | `silver_ADEMPIERE.AD_PRINTFORM` has one row per `AD_PRINTFORM_ID`. | unique: not run |
-| CON-2891 | `ADEMPIERE__AD_PRINTFORM`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2892 | `ADEMPIERE__AD_PRINTFORM`.`DISTRIB_ORDER_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
-| CON-2893 | `ADEMPIERE__AD_PRINTFORM`.`DISTRIB_ORDER_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2894 | `ADEMPIERE__AD_PRINTFORM`.`INVOICE_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
-| CON-2895 | `ADEMPIERE__AD_PRINTFORM`.`INVOICE_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2896 | `ADEMPIERE__AD_PRINTFORM`.`MANUF_ORDER_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
-| CON-2897 | `ADEMPIERE__AD_PRINTFORM`.`MANUF_ORDER_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2898 | `ADEMPIERE__AD_PRINTFORM`.`ORDER_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
-| CON-2899 | `ADEMPIERE__AD_PRINTFORM`.`ORDER_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2900 | `ADEMPIERE__AD_PRINTFORM`.`PROJECT_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
-| CON-2901 | `ADEMPIERE__AD_PRINTFORM`.`PROJECT_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2902 | `ADEMPIERE__AD_PRINTFORM`.`REMITTANCE_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
-| CON-2903 | `ADEMPIERE__AD_PRINTFORM`.`REMITTANCE_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2904 | `ADEMPIERE__AD_PRINTFORM`.`SHIPMENT_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
-| CON-2905 | `ADEMPIERE__AD_PRINTFORM`.`SHIPMENT_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-958 | `silver_ADEMPIERE.AD_PRINTFORM`: `AD_ORG_ID`, `AD_PRINTFORM_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (8 columns): not run 8 |
+| CON-1499 | `silver_ADEMPIERE.AD_PRINTFORM`: `AD_ORG_ID`, `AD_PRINTFORM_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (8 columns): not run 8 |
+| CON-2345 | `silver_ADEMPIERE.AD_PRINTFORM` has one row per `AD_PRINTFORM_ID`. | unique: not run |
+
+- **15 foreign key rules** of one kind, like `ADEMPIERE__AD_PRINTFORM`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `DISTRIB_ORDER_MAILTEXT_ID`, `DISTRIB_ORDER_PRINTFORMAT_ID`, `INVOICE_MAILTEXT_ID`, `INVOICE_PRINTFORMAT_ID`, `MANUF_ORDER_MAILTEXT_ID`, `MANUF_ORDER_PRINTFORMAT_ID`, `ORDER_MAILTEXT_ID`, `ORDER_PRINTFORMAT_ID`, `PROJECT_MAILTEXT_ID`, `PROJECT_PRINTFORMAT_ID`, `REMITTANCE_MAILTEXT_ID`, `REMITTANCE_PRINTFORMAT_ID`, `SHIPMENT_MAILTEXT_ID`, `SHIPMENT_PRINTFORMAT_ID` (CON-3432 to CON-3446; tests: not run 15).
 
 ## Error handling
 
@@ -72,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_printform-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.2f46fb
+version: 2.afa4c6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_RMATAX
 
+The silver table `silver_ADEMPIERE.M_RMATAX` holds the source table `ADEMPIERE.M_RMATAX` cleaned and typed for use: 15 column(s) checked by 17 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_RMATAX](../../../source/tables/adempiere.m_rmatax.md) |
+| Source | [ADEMPIERE.M_RMATAX](../../../source/data-model/m/m_rmatax.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_RMATAX` |
 | Relation | `silver_ADEMPIERE.M_RMATAX` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_RMATAX.sql` |
@@ -26,45 +28,45 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_RMATAX.AD_CLIENT_ID](../../../source/tables/adempiere.m_rmatax.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_RMATAX.AD_ORG_ID](../../../source/tables/adempiere.m_rmatax.md) | `latest."ad_org_id"` |
-| `C_TAX_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_TAX."C_TAX_ID" | [ADEMPIERE.M_RMATAX.C_TAX_ID](../../../source/tables/adempiere.m_rmatax.md) | `latest."c_tax_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_RMATAX.CREATED](../../../source/tables/adempiere.m_rmatax.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_RMATAX.CREATEDBY](../../../source/tables/adempiere.m_rmatax.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_RMATAX.ISACTIVE](../../../source/tables/adempiere.m_rmatax.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISTAXINCLUDED` | `boolean` |  | not_null | [ADEMPIERE.M_RMATAX.ISTAXINCLUDED](../../../source/tables/adempiere.m_rmatax.md) | `CASE latest."istaxincluded" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_RMA_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_RMA."M_RMA_ID" | [ADEMPIERE.M_RMATAX.M_RMA_ID](../../../source/tables/adempiere.m_rmatax.md) | `latest."m_rma_id"` |
-| `M_RMATAX_UU` | `varchar` |  |  | [ADEMPIERE.M_RMATAX.M_RMATAX_UU](../../../source/tables/adempiere.m_rmatax.md) | `latest."m_rmatax_uu"` |
-| `PROCESSED` | `boolean` |  | not_null | [ADEMPIERE.M_RMATAX.PROCESSED](../../../source/tables/adempiere.m_rmatax.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `TAXAMT` | `decimal(38,10)` |  | not_null | [ADEMPIERE.M_RMATAX.TAXAMT](../../../source/tables/adempiere.m_rmatax.md) | `latest."taxamt"` |
-| `TAXBASEAMT` | `decimal(38,10)` |  | not_null | [ADEMPIERE.M_RMATAX.TAXBASEAMT](../../../source/tables/adempiere.m_rmatax.md) | `latest."taxbaseamt"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_RMATAX.UPDATED](../../../source/tables/adempiere.m_rmatax.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_RMATAX.UPDATEDBY](../../../source/tables/adempiere.m_rmatax.md) | `latest."updatedby"` |
-| `C_TAXPROVIDER_ID` | `bigint` |  | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID" | [ADEMPIERE.M_RMATAX.C_TAXPROVIDER_ID](../../../source/tables/adempiere.m_rmatax.md) | `latest."c_taxprovider_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_RMATAX.AD_CLIENT_ID](../../../source/data-model/m/m_rmatax.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_RMATAX.AD_ORG_ID](../../../source/data-model/m/m_rmatax.md) | `latest."ad_org_id"` |
+| `C_TAX_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_TAX."C_TAX_ID" | [ADEMPIERE.M_RMATAX.C_TAX_ID](../../../source/data-model/m/m_rmatax.md) | `latest."c_tax_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_RMATAX.CREATED](../../../source/data-model/m/m_rmatax.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_RMATAX.CREATEDBY](../../../source/data-model/m/m_rmatax.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_RMATAX.ISACTIVE](../../../source/data-model/m/m_rmatax.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISTAXINCLUDED` | `boolean` | not_null | [ADEMPIERE.M_RMATAX.ISTAXINCLUDED](../../../source/data-model/m/m_rmatax.md) | `CASE latest."istaxincluded" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_RMA_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_RMA."M_RMA_ID" | [ADEMPIERE.M_RMATAX.M_RMA_ID](../../../source/data-model/m/m_rmatax.md) | `latest."m_rma_id"` |
+| `M_RMATAX_UU` | `varchar` |  | [ADEMPIERE.M_RMATAX.M_RMATAX_UU](../../../source/data-model/m/m_rmatax.md) | `latest."m_rmatax_uu"` |
+| `PROCESSED` | `boolean` | not_null | [ADEMPIERE.M_RMATAX.PROCESSED](../../../source/data-model/m/m_rmatax.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `TAXAMT` | `decimal(38,10)` | not_null | [ADEMPIERE.M_RMATAX.TAXAMT](../../../source/data-model/m/m_rmatax.md) | `latest."taxamt"` |
+| `TAXBASEAMT` | `decimal(38,10)` | not_null | [ADEMPIERE.M_RMATAX.TAXBASEAMT](../../../source/data-model/m/m_rmatax.md) | `latest."taxbaseamt"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_RMATAX.UPDATED](../../../source/data-model/m/m_rmatax.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_RMATAX.UPDATEDBY](../../../source/data-model/m/m_rmatax.md) | `latest."updatedby"` |
+| `C_TAXPROVIDER_ID` | `bigint` | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID" | [ADEMPIERE.M_RMATAX.C_TAXPROVIDER_ID](../../../source/data-model/m/m_rmatax.md) | `latest."c_taxprovider_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (C_TAX_ID, M_RMA_ID) | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_TAX_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_TAX_ID` | relationships → ADEMPIERE__C_TAX."C_TAX_ID" | foreign-key | foreign key CTAX_MRMATAX | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTAXINCLUDED` | not_null | not-null | the source column is NOT NULL | — |
-| `M_RMA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_RMA_ID` | relationships → ADEMPIERE__M_RMA."M_RMA_ID" | foreign-key | foreign key MRMA_MRMATAX | — |
-| `PROCESSED` | not_null | not-null | the source column is NOT NULL | — |
-| `TAXAMT` | not_null | not-null | the source column is NOT NULL | — |
-| `TAXBASEAMT` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `C_TAXPROVIDER_ID` | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID" | foreign-key | foreign key CTAXPROVIDER_MRMATAX | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (C_TAX_ID, M_RMA_ID) | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_TAX_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_TAX_ID` | relationships → ADEMPIERE__C_TAX."C_TAX_ID" | foreign-key | foreign key CTAX_MRMATAX |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISTAXINCLUDED` | not_null | not-null | the source column is NOT NULL |
+| `M_RMA_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_RMA_ID` | relationships → ADEMPIERE__M_RMA."M_RMA_ID" | foreign-key | foreign key MRMA_MRMATAX |
+| `PROCESSED` | not_null | not-null | the source column is NOT NULL |
+| `TAXAMT` | not_null | not-null | the source column is NOT NULL |
+| `TAXBASEAMT` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `C_TAXPROVIDER_ID` | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID" | foreign-key | foreign key CTAXPROVIDER_MRMATAX |
 
 ## SQL
 

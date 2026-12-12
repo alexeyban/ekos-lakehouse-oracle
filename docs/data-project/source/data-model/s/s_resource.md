@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.56b9dd
+version: 2.ce0c9c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # S_RESOURCE
@@ -22,34 +22,34 @@ Application model: `org.compiere.model.X_S_Resource`, access level 3 - Client - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `s_resource_id` | numeric(10,0) | PK | yes | Resource |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `s_resourcetype_id` | numeric(10,0) |  | yes | Resource Type | [S_RESOURCETYPE](../../../source/data-model/s/s_resourcetype.md) |  |  |
-| `m_warehouse_id` | numeric(10,0) |  | yes | Warehouse | [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
-| `isavailable` | character(1) |  | yes | Available |  |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `chargeableqty` | numeric |  |  | Chargeable Quantity |  |  |  |
-| `percentutilization` | numeric |  | yes | % Utilization |  |  |  |
-| `dailycapacity` | numeric |  |  | Daily Capacity |  |  |  |
-| `ismanufacturingresource` | character(1) |  |  | Manufacturing Resource |  |  |  |
-| `waitingtime` | numeric |  |  | Waiting Time |  |  |  |
-| `manufacturingresourcetype` | character(2) |  |  | Manufacturing Resource Type |  |  |  |
-| `queuingtime` | numeric |  |  | Queuing Time |  |  |  |
-| `planninghorizon` | numeric(10,0) |  |  | Planning Horizon |  |  |  |
-| `s_resource_uu` | character varying(36) |  |  | S_Resource_UU |  |  |  |
+24 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `s_resource_id` | Resource | numeric(10,0) | PK | yes |  | Resource |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `s_resourcetype_id` | Resource Type | numeric(10,0) | → [S_RESOURCETYPE](../../../source/data-model/s/s_resourcetype.md) | yes |  | Resource Type |
+| `m_warehouse_id` | Warehouse | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | yes |  | Storage Warehouse and Service Point |
+| `isavailable` | Available | character(1) |  | yes | `Y` yes, `N` no | Resource is available; default `'Y'::bpchar` |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | User within the system - Internal or Business Partner Contact |
+| `chargeableqty` | Chargeable Quantity | numeric |  |  |  | Chargeable Quantity; default `0` |
+| `percentutilization` | % Utilization | numeric |  | yes |  | % Utilization; default `(100)::numeric` |
+| `dailycapacity` | Daily Capacity | numeric |  |  |  | Daily Capacity |
+| `ismanufacturingresource` | Manufacturing Resource | character(1) |  |  | `Y` yes, `N` no | Manufacturing Resource; default `'N'::bpchar` |
+| `waitingtime` | Waiting Time | numeric |  |  |  | Workflow Simulation Waiting time |
+| `manufacturingresourcetype` | Manufacturing Resource Type | character(2) |  |  | `PL` Production Line, `PT` Plant, `WC` Work Center, [1 more](#codes) | Manufacturing Resource Type |
+| `queuingtime` | Queuing Time | numeric |  |  |  | Queue time is the time a job waits at a work center before begin handled. |
+| `planninghorizon` | Planning Horizon | numeric(10,0) |  |  |  | The planning horizon is the amount of time (Days) an organisation will look into the future when preparing a strategic plan.; default `(0)::numeric` |
+| `s_resource_uu` | S_Resource_UU | character varying(36) |  |  |  | S_Resource_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -106,6 +106,17 @@ erDiagram
   S_RESOURCETYPE ||--o{ S_RESOURCE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `MANUFACTURINGRESOURCETYPE` | `PL` | Production Line |
+| `MANUFACTURINGRESOURCETYPE` | `PT` | Plant |
+| `MANUFACTURINGRESOURCETYPE` | `WC` | Work Center |
+| `MANUFACTURINGRESOURCETYPE` | `WS` | Work Station |
+
 ## How it changes
 
 - updates: **po_only**
@@ -145,8 +156,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | VALUE | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | VALUE | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.s_resource.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

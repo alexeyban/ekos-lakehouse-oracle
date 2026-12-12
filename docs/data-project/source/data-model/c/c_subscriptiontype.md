@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.3c48e5
+version: 2.20fad6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_SUBSCRIPTIONTYPE
@@ -22,23 +22,25 @@ Application model: `org.compiere.model.X_C_SubscriptionType`, access level 2 - C
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_subscriptiontype_id` | numeric(10,0) | PK | yes | Subscription Type |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `frequencytype` | character(1) |  | yes | Frequency Type |  |  |  |
-| `frequency` | numeric(10,0) |  | yes | Frequency |  |  |  |
-| `ad_org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `c_subscriptiontype_uu` | character varying(36) |  |  | C_SubscriptionType_UU |  |  |  |
+13 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `c_subscriptiontype_id` | Subscription Type | numeric(10,0) | yes |  | Type of subscription |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `frequencytype` | Frequency Type | character(1) | yes | `D` Day, `H` Hour, `M` Minute | Frequency of event |
+| `frequency` | Frequency | numeric(10,0) | yes |  | Frequency of events |
+| `ad_org_id` | Organization | numeric(10,0) |  |  | Organizational entity within tenant |
+| `c_subscriptiontype_uu` | C_SubscriptionType_UU | character varying(36) |  |  | C_SubscriptionType_UU; default `NULL::character varying` |
+
+key is given for 1 of 13 rows only: `c_subscriptiontype_id` (PK).
 
 ## Keys and references
 
@@ -58,6 +60,16 @@ erDiagram
   C_SUBSCRIPTIONTYPE ||--o{ C_SUBSCRIPTION : ""
   C_SUBSCRIPTIONTYPE ||--o{ M_PRODUCT : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `FREQUENCYTYPE` | `D` | Day |
+| `FREQUENCYTYPE` | `H` | Hour |
+| `FREQUENCYTYPE` | `M` | Minute |
 
 ## How it changes
 
@@ -87,8 +99,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | C_SUBSCRIPTIONTYPE_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_subscriptiontype.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

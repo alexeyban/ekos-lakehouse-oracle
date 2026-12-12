@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.fdc41d
+version: 2.b8ee65
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_ISSUE
@@ -22,60 +22,60 @@ Application model: `org.compiere.model.X_AD_Issue`, access level 6 - System - Cl
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_issue_id` | numeric(10,0) | PK | yes | System Issue |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `releaseno` | character varying(10) |  | yes | Release No |  |  |  |
-| `version` | character varying(40) |  | yes | Version |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `username` | character varying(60) |  | yes | User Name |  |  |  |
-| `supportemail` | character varying(60) |  |  | Support EMail |  |  |  |
-| `dbaddress` | character varying(255) |  |  | DB Address |  |  |  |
-| `local_host` | character varying(120) |  |  | Local Host |  |  |  |
-| `operatingsysteminfo` | character varying(255) |  |  | Operating System |  |  |  |
-| `releasetag` | character varying(60) |  |  | Release Tag |  |  |  |
-| `databaseinfo` | character varying(255) |  |  | Database |  |  |  |
-| `javainfo` | character varying(255) |  |  | Java Info |  |  |  |
-| `remote_addr` | character varying(60) |  |  | Remote Addr |  |  |  |
-| `remote_host` | character varying(120) |  |  | Remote Host |  |  |  |
-| `issuesummary` | character varying(2000) |  | yes | Issue Summary |  |  |  |
-| `comments` | character varying(2000) |  |  | Comments |  |  |  |
-| `sourceclassname` | character varying(255) |  |  | Source Class |  |  |  |
-| `sourcemethodname` | character varying(60) |  |  | Source Method |  |  |  |
-| `loggername` | character varying(255) |  |  | Logger |  |  |  |
-| `lineno` | numeric(10,0) |  |  | Line |  |  |  |
-| `stacktrace` | character varying(2000) |  |  | Stack Trace |  |  |  |
-| `errortrace` | character varying(2000) |  |  | Error Trace |  |  |  |
-| `record_id` | numeric(10,0) |  |  | Record ID |  |  |  |
-| `requestdocumentno` | character varying(30) |  |  | Request Document No |  |  |  |
-| `a_asset_id` | numeric(10,0) |  |  | Asset | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `r_request_id` | numeric(10,0) |  |  | Request | [R_REQUEST](../../../source/data-model/r/r_request.md) |  |  |
-| `responsetext` | character varying(2000) |  |  | Response Text |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `isvanillasystem` | character(1) |  |  | Vanilla System |  |  |  |
-| `isreproducible` | character(1) |  |  | Reproducible |  |  |  |
-| `r_issueknown_id` | numeric(10,0) |  |  | Known Issue | [R_ISSUEKNOWN](../../../source/data-model/r/r_issueknown.md) |  |  |
-| `statisticsinfo` | character varying(255) |  |  | Statistics |  |  |  |
-| `profileinfo` | character varying(4000) |  |  | Profile |  |  |  |
-| `systemstatus` | character(1) |  | yes | System Status |  |  |  |
-| `r_issueproject_id` | numeric(10,0) |  |  | Issue Project | [R_ISSUEPROJECT](../../../source/data-model/r/r_issueproject.md) |  |  |
-| `r_issueuser_id` | numeric(10,0) |  |  | Issue User | [R_ISSUEUSER](../../../source/data-model/r/r_issueuser.md) |  |  |
-| `r_issuesystem_id` | numeric(10,0) |  |  | Issue System | [R_ISSUESYSTEM](../../../source/data-model/r/r_issuesystem.md) |  |  |
-| `issuesource` | character(1) |  |  | Source |  |  |  |
-| `ad_window_id` | numeric(10,0) |  |  | Window | [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  |
-| `ad_process_id` | numeric(10,0) |  |  | Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `ad_form_id` | numeric(10,0) |  |  | Special Form | [AD_FORM](../../../source/data-model/ad/ad_form.md) |  |  |
-| `ad_issue_uu` | character varying(36) |  |  | AD_Issue_UU |  |  |  |
+50 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_issue_id` | System Issue | numeric(10,0) | PK | yes |  | Automatically created or manually entered System Issue |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `releaseno` | Release No | character varying(10) |  | yes |  | Internal Release Number; default `'.'::character varying` |
+| `version` | Version | character varying(40) |  | yes |  | Version of the table definition |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `username` | User Name | character varying(60) |  | yes |  | User Name |
+| `supportemail` | Support EMail | character varying(60) |  |  |  | EMail address to send support information and updates to; ⚠️ may hold personal data (email) |
+| `dbaddress` | DB Address | character varying(255) |  |  |  | JDBC URL of the database server; ⚠️ may hold personal data (postal address) |
+| `local_host` | Local Host | character varying(120) |  |  |  | Local Host Info |
+| `operatingsysteminfo` | Operating System | character varying(255) |  |  |  | Operating System Info |
+| `releasetag` | Release Tag | character varying(60) |  |  |  | Release Tag |
+| `databaseinfo` | Database | character varying(255) |  |  |  | Database Information |
+| `javainfo` | Java Info | character varying(255) |  |  |  | Java Version Info |
+| `remote_addr` | Remote Addr | character varying(60) |  |  |  | Remote Address |
+| `remote_host` | Remote Host | character varying(120) |  |  |  | Remote host Info |
+| `issuesummary` | Issue Summary | character varying(2000) |  | yes |  | Issue Summary |
+| `comments` | Comments | character varying(2000) |  |  |  | Comments or additional information |
+| `sourceclassname` | Source Class | character varying(255) |  |  |  | Source Class Name; ⚠️ may hold personal data (national id) |
+| `sourcemethodname` | Source Method | character varying(60) |  |  |  | Source Method Name |
+| `loggername` | Logger | character varying(255) |  |  |  | Logger Name |
+| `lineno` | Line | numeric(10,0) |  |  |  | Line No; default `0` |
+| `stacktrace` | Stack Trace | character varying(2000) |  |  |  | System Log Trace |
+| `errortrace` | Error Trace | character varying(2000) |  |  |  | System Error Trace |
+| `record_id` | Record ID | numeric(10,0) |  |  |  | Direct internal record ID |
+| `requestdocumentno` | Request Document No | character varying(30) |  |  |  | iDempiere Request Document No |
+| `a_asset_id` | Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  | Asset used internally or by customers |
+| `r_request_id` | Request | numeric(10,0) | → [R_REQUEST](../../../source/data-model/r/r_request.md) |  |  | Request from a Business Partner or Prospect |
+| `responsetext` | Response Text | character varying(2000) |  |  |  | Request Response Text |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `isvanillasystem` | Vanilla System | character(1) |  |  | `N` No, `Y` Yes | The system was NOT compiled from Source - i.e. standard distribution; default `'N'::bpchar` |
+| `isreproducible` | Reproducible | character(1) |  |  | `N` No, `Y` Yes | Problem can re reproduced in Gardenworld; default `'N'::bpchar` |
+| `r_issueknown_id` | Known Issue | numeric(10,0) | → [R_ISSUEKNOWN](../../../source/data-model/r/r_issueknown.md) |  |  | Known Issue |
+| `statisticsinfo` | Statistics | character varying(255) |  |  |  | Information to help profiling the system for solving support issues |
+| `profileinfo` | Profile | character varying(4000) |  |  |  | Information to help profiling the system for solving support issues |
+| `systemstatus` | System Status | character(1) |  | yes | `E` Evaluation, `I` Implementation, `P` Production | Status of the system - Support priority depends on system status |
+| `r_issueproject_id` | Issue Project | numeric(10,0) | → [R_ISSUEPROJECT](../../../source/data-model/r/r_issueproject.md) |  |  | Implementation Projects |
+| `r_issueuser_id` | Issue User | numeric(10,0) | → [R_ISSUEUSER](../../../source/data-model/r/r_issueuser.md) |  |  | User who reported issues |
+| `r_issuesystem_id` | Issue System | numeric(10,0) | → [R_ISSUESYSTEM](../../../source/data-model/r/r_issuesystem.md) |  |  | System creating the issue |
+| `issuesource` | Source | character(1) |  |  | `B` Workbench, `D` Detail, `F` WorkFlow, [6 more](#codes) | Issue Source |
+| `ad_window_id` | Window | numeric(10,0) | → [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  | Data entry or display window |
+| `ad_process_id` | Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  | Process or Report |
+| `ad_form_id` | Special Form | numeric(10,0) | → [AD_FORM](../../../source/data-model/ad/ad_form.md) |  |  | Special Form |
+| `ad_issue_uu` | AD_Issue_UU | character varying(36) |  |  |  | AD_Issue_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -119,6 +119,29 @@ erDiagram
   R_REQUEST ||--o{ AD_ISSUE : ""
 ```
 
+## Codes
+
+The values the application's code names for 4 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ISREPRODUCIBLE` | `N` | No |
+| `ISREPRODUCIBLE` | `Y` | Yes |
+| `ISSUESOURCE` | `B` | Workbench |
+| `ISSUESOURCE` | `D` | Detail |
+| `ISSUESOURCE` | `F` | WorkFlow |
+| `ISSUESOURCE` | `I` | Info |
+| `ISSUESOURCE` | `P` | Process |
+| `ISSUESOURCE` | `R` | Report |
+| `ISSUESOURCE` | `T` | Task |
+| `ISSUESOURCE` | `W` | Window |
+| `ISSUESOURCE` | `X` | Form |
+| `ISVANILLASYSTEM` | `N` | No |
+| `ISVANILLASYSTEM` | `Y` | Yes |
+| `SYSTEMSTATUS` | `E` | Evaluation |
+| `SYSTEMSTATUS` | `I` | Implementation |
+| `SYSTEMSTATUS` | `P` | Production |
+
 ## How it changes
 
 - updates: **po_only**
@@ -149,8 +172,7 @@ erDiagram
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_issue.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

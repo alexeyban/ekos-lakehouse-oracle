@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8baff2
+version: 2.ad5764
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__R_ISSUESTATUS
 
+The silver table `silver_ADEMPIERE.R_ISSUESTATUS` holds the source table `ADEMPIERE.R_ISSUESTATUS` cleaned and typed for use: 11 column(s) checked by 10 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.R_ISSUESTATUS](../../../source/tables/adempiere.r_issuestatus.md) |
+| Source | [ADEMPIERE.R_ISSUESTATUS](../../../source/data-model/r/r_issuestatus.md) |
 | Bronze | `bronze_idem_ADEMPIERE.R_ISSUESTATUS` |
 | Relation | `silver_ADEMPIERE.R_ISSUESTATUS` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__R_ISSUESTATUS.sql` |
@@ -26,34 +28,34 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `R_ISSUESTATUS_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.R_ISSUESTATUS.R_ISSUESTATUS_ID](../../../source/tables/adempiere.r_issuestatus.md) | `latest."r_issuestatus_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESTATUS.AD_CLIENT_ID](../../../source/tables/adempiere.r_issuestatus.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESTATUS.AD_ORG_ID](../../../source/tables/adempiere.r_issuestatus.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.R_ISSUESTATUS.ISACTIVE](../../../source/tables/adempiere.r_issuestatus.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUESTATUS.CREATED](../../../source/tables/adempiere.r_issuestatus.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESTATUS.CREATEDBY](../../../source/tables/adempiere.r_issuestatus.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUESTATUS.UPDATED](../../../source/tables/adempiere.r_issuestatus.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESTATUS.UPDATEDBY](../../../source/tables/adempiere.r_issuestatus.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.R_ISSUESTATUS.NAME](../../../source/tables/adempiere.r_issuestatus.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.R_ISSUESTATUS.DESCRIPTION](../../../source/tables/adempiere.r_issuestatus.md) | `latest."description"` |
-| `R_ISSUESTATUS_UU` | `varchar` |  |  | [ADEMPIERE.R_ISSUESTATUS.R_ISSUESTATUS_UU](../../../source/tables/adempiere.r_issuestatus.md) | `latest."r_issuestatus_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `R_ISSUESTATUS_ID` | `bigint` | unique, not_null | [ADEMPIERE.R_ISSUESTATUS.R_ISSUESTATUS_ID](../../../source/data-model/r/r_issuestatus.md) | `latest."r_issuestatus_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUESTATUS.AD_CLIENT_ID](../../../source/data-model/r/r_issuestatus.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUESTATUS.AD_ORG_ID](../../../source/data-model/r/r_issuestatus.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.R_ISSUESTATUS.ISACTIVE](../../../source/data-model/r/r_issuestatus.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUESTATUS.CREATED](../../../source/data-model/r/r_issuestatus.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUESTATUS.CREATEDBY](../../../source/data-model/r/r_issuestatus.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUESTATUS.UPDATED](../../../source/data-model/r/r_issuestatus.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUESTATUS.UPDATEDBY](../../../source/data-model/r/r_issuestatus.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.R_ISSUESTATUS.NAME](../../../source/data-model/r/r_issuestatus.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.R_ISSUESTATUS.DESCRIPTION](../../../source/data-model/r/r_issuestatus.md) | `latest."description"` |
+| `R_ISSUESTATUS_UU` | `varchar` |  | [ADEMPIERE.R_ISSUESTATUS.R_ISSUESTATUS_UU](../../../source/data-model/r/r_issuestatus.md) | `latest."r_issuestatus_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `R_ISSUESTATUS_ID` | unique | primary-key | the source's primary key | — |
-| `R_ISSUESTATUS_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `R_ISSUESTATUS_ID` | unique | primary-key | the source's primary key |
+| `R_ISSUESTATUS_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

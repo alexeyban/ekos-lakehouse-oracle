@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.ddca37
+version: 2.09ec07
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_CYCLE
 
+The silver table `silver_ADEMPIERE.C_CYCLE` holds the source table `ADEMPIERE.C_CYCLE` cleaned and typed for use: 12 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_CYCLE](../../../source/tables/adempiere.c_cycle.md) |
+| Source | [ADEMPIERE.C_CYCLE](../../../source/data-model/c/c_cycle.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_CYCLE` |
 | Relation | `silver_ADEMPIERE.C_CYCLE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_CYCLE.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_CYCLE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_CYCLE.C_CYCLE_ID](../../../source/tables/adempiere.c_cycle.md) | `latest."c_cycle_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CYCLE.AD_CLIENT_ID](../../../source/tables/adempiere.c_cycle.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CYCLE.AD_ORG_ID](../../../source/tables/adempiere.c_cycle.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CYCLE.ISACTIVE](../../../source/tables/adempiere.c_cycle.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CYCLE.CREATED](../../../source/tables/adempiere.c_cycle.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CYCLE.CREATEDBY](../../../source/tables/adempiere.c_cycle.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CYCLE.UPDATED](../../../source/tables/adempiere.c_cycle.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CYCLE.UPDATEDBY](../../../source/tables/adempiere.c_cycle.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_CYCLE.NAME](../../../source/tables/adempiere.c_cycle.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_CYCLE.DESCRIPTION](../../../source/tables/adempiere.c_cycle.md) | `latest."description"` |
-| `C_CURRENCY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | [ADEMPIERE.C_CYCLE.C_CURRENCY_ID](../../../source/tables/adempiere.c_cycle.md) | `latest."c_currency_id"` |
-| `C_CYCLE_UU` | `varchar` |  |  | [ADEMPIERE.C_CYCLE.C_CYCLE_UU](../../../source/tables/adempiere.c_cycle.md) | `latest."c_cycle_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_CYCLE_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_CYCLE.C_CYCLE_ID](../../../source/data-model/c/c_cycle.md) | `latest."c_cycle_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_CYCLE.AD_CLIENT_ID](../../../source/data-model/c/c_cycle.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_CYCLE.AD_ORG_ID](../../../source/data-model/c/c_cycle.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_CYCLE.ISACTIVE](../../../source/data-model/c/c_cycle.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CYCLE.CREATED](../../../source/data-model/c/c_cycle.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CYCLE.CREATEDBY](../../../source/data-model/c/c_cycle.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CYCLE.UPDATED](../../../source/data-model/c/c_cycle.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CYCLE.UPDATEDBY](../../../source/data-model/c/c_cycle.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_CYCLE.NAME](../../../source/data-model/c/c_cycle.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_CYCLE.DESCRIPTION](../../../source/data-model/c/c_cycle.md) | `latest."description"` |
+| `C_CURRENCY_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | [ADEMPIERE.C_CYCLE.C_CURRENCY_ID](../../../source/data-model/c/c_cycle.md) | `latest."c_currency_id"` |
+| `C_CYCLE_UU` | `varchar` |  | [ADEMPIERE.C_CYCLE.C_CYCLE_UU](../../../source/data-model/c/c_cycle.md) | `latest."c_cycle_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_CYCLE_ID` | unique | primary-key | the source's primary key | — |
-| `C_CYCLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CURRENCY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CURRENCY_ID` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | foreign-key | foreign key CCURRENCY_CCYCLE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_CYCLE_ID` | unique | primary-key | the source's primary key |
+| `C_CYCLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `C_CURRENCY_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_CURRENCY_ID` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | foreign-key | foreign key CCURRENCY_CCYCLE |
 
 ## SQL
 

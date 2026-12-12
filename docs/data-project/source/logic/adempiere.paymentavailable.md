@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.3f7fa7
+version: 2.f6a7d8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # adempiere.paymentavailable()
 
+A plpgsql function of the source database: it reads 5 table(s) and writes none, returns `numeric`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `postgres://idempiere-db/adempiere/function/paymentavailable(p_c_payment_id numeric)`
-- language: plpgsql · fidelity: statements · statements recovered: 13 · unrecovered: 0
+- language: plpgsql · fidelity: statements · statements recovered: 13
 - arguments: `p_c_payment_id numeric`
 - returns: `numeric`
 
@@ -25,19 +27,19 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 31 | `sql` |  | c_payment |  |
-| 35 | `if` | `(v_Amt IS NOT NULL)` |  |  |
-| 36 | · `return` |  |  |  |
-| 40 | `sql` |  | c_payment_v |  |
-| 46 | `sql` |  | c_currency |  |
-| 51 | `sql` |  |  |  |
-| 54 | `loop` |  | c_allocationhdr, c_allocationline |  |
-| 61 | · `assign` |  |  |  |
-| 62 | · `assign` |  |  |  |
-| 67 | `if` | `(v_AvailableAmt > -v_Min AND v_AvailableAmt < v_Min)` |  |  |
-| 68 | · `assign` |  |  |  |
-| 72 | `assign` |  |  |  |
-| 74 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 31 | `sql` |  | c_payment |
+| 35 | `if` | `(v_Amt IS NOT NULL)` |  |
+| 36 | · `return` |  |  |
+| 40 | `sql` |  | c_payment_v |
+| 46 | `sql` |  | c_currency |
+| 51 | `sql` |  |  |
+| 54 | `loop` |  | c_allocationhdr, c_allocationline |
+| 61 | · `assign` |  |  |
+| 62 | · `assign` |  |  |
+| 67 | `if` | `(v_AvailableAmt > -v_Min AND v_AvailableAmt < v_Min)` |  |
+| 68 | · `assign` |  |  |
+| 72 | `assign` |  |  |
+| 74 | `return` |  |  |
 

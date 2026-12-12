@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.aa2a86
+version: 2.85d740
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Area HR
@@ -60,23 +60,27 @@ erDiagram
   HR_YEAR ||--o{ HR_PERIOD : ""
 ```
 
-| table | class | scope | rows | description |
-|---|---|---|---|---|
-| [HR_ATTRIBUTE](../../../source/data-model/hr/hr_attribute.md) | business | in |  |  |
-| [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) | business | in |  |  |
-| [HR_CONCEPT_ACCT](../../../source/data-model/hr/hr_concept_acct.md) | business | in |  |  |
-| [HR_CONCEPT_CATEGORY](../../../source/data-model/hr/hr_concept_category.md) | business | in |  |  |
-| [HR_CONTRACT](../../../source/data-model/hr/hr_contract.md) | business | in |  |  |
-| [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) | business | in |  |  |
-| [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) | business | in |  |  |
-| [HR_JOB](../../../source/data-model/hr/hr_job.md) | business | in |  |  |
-| [HR_LIST](../../../source/data-model/hr/hr_list.md) | business | in |  |  |
-| [HR_LISTLINE](../../../source/data-model/hr/hr_listline.md) | business | in |  |  |
-| [HR_LISTTYPE](../../../source/data-model/hr/hr_listtype.md) | business | in |  |  |
-| [HR_LISTVERSION](../../../source/data-model/hr/hr_listversion.md) | business | in |  |  |
-| [HR_MOVEMENT](../../../source/data-model/hr/hr_movement.md) | business | in |  |  |
-| [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) | business | in |  |  |
-| [HR_PAYROLLCONCEPT](../../../source/data-model/hr/hr_payrollconcept.md) | business | in |  |  |
-| [HR_PERIOD](../../../source/data-model/hr/hr_period.md) | business | in |  |  |
-| [HR_PROCESS](../../../source/data-model/hr/hr_process.md) | business | in |  |  |
-| [HR_YEAR](../../../source/data-model/hr/hr_year.md) | business | in |  |  |
+class: business (all 18 rows).
+
+scope: in (all 18 rows).
+
+| table |
+|---|
+| [HR_ATTRIBUTE](../../../source/data-model/hr/hr_attribute.md) |
+| [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) |
+| [HR_CONCEPT_ACCT](../../../source/data-model/hr/hr_concept_acct.md) |
+| [HR_CONCEPT_CATEGORY](../../../source/data-model/hr/hr_concept_category.md) |
+| [HR_CONTRACT](../../../source/data-model/hr/hr_contract.md) |
+| [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) |
+| [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) |
+| [HR_JOB](../../../source/data-model/hr/hr_job.md) |
+| [HR_LIST](../../../source/data-model/hr/hr_list.md) |
+| [HR_LISTLINE](../../../source/data-model/hr/hr_listline.md) |
+| [HR_LISTTYPE](../../../source/data-model/hr/hr_listtype.md) |
+| [HR_LISTVERSION](../../../source/data-model/hr/hr_listversion.md) |
+| [HR_MOVEMENT](../../../source/data-model/hr/hr_movement.md) |
+| [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) |
+| [HR_PAYROLLCONCEPT](../../../source/data-model/hr/hr_payrollconcept.md) |
+| [HR_PERIOD](../../../source/data-model/hr/hr_period.md) |
+| [HR_PROCESS](../../../source/data-model/hr/hr_process.md) |
+| [HR_YEAR](../../../source/data-model/hr/hr_year.md) |

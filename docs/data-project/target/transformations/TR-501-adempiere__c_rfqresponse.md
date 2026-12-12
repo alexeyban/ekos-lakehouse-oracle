@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.cb0049
+version: 2.818a4c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-501 ADEMPIERE__C_RFQRESPONSE
 
+How `silver_ADEMPIERE.C_RFQRESPONSE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-501 |
-| Input | `bronze_idem_ADEMPIERE.C_RFQRESPONSE` (from [ADEMPIERE.C_RFQRESPONSE](../../source/tables/adempiere.c_rfqresponse.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_RFQRESPONSE` (from [ADEMPIERE.C_RFQRESPONSE](../../source/data-model/c/c_rfqresponse.md)) |
 | Output | `silver_ADEMPIERE.C_RFQRESPONSE` — [model page](../../target/silver/tables/adempiere__c_rfqresponse.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,27 +37,18 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `C_RFQRESPONSE_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISSELFSERVICE` = computed as `CASE "ISSELFSERVICE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISCOMPLETE` = computed as `CASE "ISCOMPLETE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISSELECTEDWINNER` = computed as `CASE "ISSELECTEDWINNER" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `PROCESSED` = computed as `CASE "PROCESSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-16. (result) Pass through `C_RFQRESPONSE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `C_RFQ_ID`, `NAME`, `DESCRIPTION`, `HELP`, `C_BPARTNER_ID` and 13 more.
+9. 6 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISSELFSERVICE`, `ISCOMPLETE`, `ISSELECTEDWINNER`, `PROCESSING`, `PROCESSED`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `C_RFQRESPONSE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `C_RFQ_ID`, `NAME`, `DESCRIPTION`, `HELP`, `C_BPARTNER_ID` and 13 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1353 | `silver_ADEMPIERE.C_RFQRESPONSE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_CURRENCY_ID`, `C_RFQRESPONSE_ID`, `C_RFQ_ID`, `ISACTIVE`, `ISCOMPLETE`, `ISSELECTEDWINNER`, `ISSELFSERVICE`, `NAME`, `PRICE`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (18 columns): not run 18 |
-| CON-2197 | `silver_ADEMPIERE.C_RFQRESPONSE` has one row per `C_RFQRESPONSE_ID`. | unique: not run |
-| CON-4503 | `ADEMPIERE__C_RFQRESPONSE`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-4504 | `ADEMPIERE__C_RFQRESPONSE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4505 | `ADEMPIERE__C_RFQRESPONSE`.`C_BPARTNER_LOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
-| CON-4506 | `ADEMPIERE__C_RFQRESPONSE`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| CON-4507 | `ADEMPIERE__C_RFQRESPONSE`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
-| CON-4508 | `ADEMPIERE__C_RFQRESPONSE`.`C_RFQ_ID` references ADEMPIERE__C_RFQ."C_RFQ_ID". | relationships → ADEMPIERE__C_RFQ."C_RFQ_ID": not run |
+| CON-1894 | `silver_ADEMPIERE.C_RFQRESPONSE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_CURRENCY_ID`, `C_RFQRESPONSE_ID`, `C_RFQ_ID`, `ISACTIVE`, `ISCOMPLETE`, `ISSELECTEDWINNER`, `ISSELFSERVICE`, `NAME`, `PRICE`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (18 columns): not run 18 |
+| CON-2738 | `silver_ADEMPIERE.C_RFQRESPONSE` has one row per `C_RFQRESPONSE_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__C_RFQRESPONSE`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID" on `AD_USER_ID`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_CURRENCY_ID`, `C_ORDER_ID`, `C_RFQ_ID` (CON-5044 to CON-5049; tests: not run 6).
 
 ## Error handling
 
@@ -68,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_rfqresponse-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

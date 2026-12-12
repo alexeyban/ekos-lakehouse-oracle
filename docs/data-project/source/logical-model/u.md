@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.683178
+version: 2.4373e6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — U
@@ -31,8 +31,8 @@ erDiagram
     identifier card_bankaccount_id FK "Card Bank Account"
     identifier cardtransferbankaccount_id "Transfer Card trx to"
     identifier cardtransfercashbook_id FK "Transfer Card trx to"
-    text cardtransfertype "Card Transfer Type"
-    text cashbooktransfertype "Cash Book Transfer Type"
+    code cardtransfertype "Card Transfer Type"
+    code cashbooktransfertype "Cash Book Transfer Type"
     identifier cashtransferbankaccount_id "Transfer Cash trx to"
     identifier cashtransfercashbook_id "Transfer Cash trx to"
     identifier c_cashbook_id "Cash Book"
@@ -40,7 +40,7 @@ erDiagram
     identifier check_bankaccount_id "Check Bank Account"
     identifier checktransferbankaccount_id "Transfer Check trx to"
     identifier checktransfercashbook_id "Transfer Check trx to"
-    text checktransfertype "Check Transfer Type"
+    code checktransfertype "Check Transfer Type"
     identifier c_templatebpartner_id "Template BPartner"
     text help "Comment/Help"
     timestamp lastlocktime "Last Lock Time"
@@ -84,3 +84,5 @@ erDiagram
   U_WEBMENU ||--o{ U_ROLEMENU : "Web Menu"
   U_WEBMENU |o--o{ U_WEBMENU : "Parent Menu"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [U_POSTERMINAL.cardtransfertype](../../source/data-model/u/u_posterminal.md#codes), [U_POSTERMINAL.cashbooktransfertype](../../source/data-model/u/u_posterminal.md#codes), [U_POSTERMINAL.checktransfertype](../../source/data-model/u/u_posterminal.md#codes).

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.eb45fb
+version: 2.b14808
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__HR_DEPARTMENT
 
+The silver table `silver_ADEMPIERE.HR_DEPARTMENT` holds the source table `ADEMPIERE.HR_DEPARTMENT` cleaned and typed for use: 13 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.HR_DEPARTMENT](../../../source/tables/adempiere.hr_department.md) |
+| Source | [ADEMPIERE.HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) |
 | Bronze | `bronze_idem_ADEMPIERE.HR_DEPARTMENT` |
 | Relation | `silver_ADEMPIERE.HR_DEPARTMENT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__HR_DEPARTMENT.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.HR_DEPARTMENT.NAME](../../../source/tables/adempiere.hr_department.md) | `latest."name"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_DEPARTMENT.AD_ORG_ID](../../../source/tables/adempiere.hr_department.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_DEPARTMENT.CREATED](../../../source/tables/adempiere.hr_department.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_DEPARTMENT.CREATEDBY](../../../source/tables/adempiere.hr_department.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.HR_DEPARTMENT.DESCRIPTION](../../../source/tables/adempiere.hr_department.md) | `latest."description"` |
-| `HR_DEPARTMENT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.HR_DEPARTMENT.HR_DEPARTMENT_ID](../../../source/tables/adempiere.hr_department.md) | `latest."hr_department_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.HR_DEPARTMENT.ISACTIVE](../../../source/tables/adempiere.hr_department.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_DEPARTMENT.UPDATED](../../../source/tables/adempiere.hr_department.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_DEPARTMENT.UPDATEDBY](../../../source/tables/adempiere.hr_department.md) | `latest."updatedby"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_DEPARTMENT.AD_CLIENT_ID](../../../source/tables/adempiere.hr_department.md) | `latest."ad_client_id"` |
-| `VALUE` | `varchar` |  |  | [ADEMPIERE.HR_DEPARTMENT.VALUE](../../../source/tables/adempiere.hr_department.md) | `latest."value"` |
-| `C_ACTIVITY_ID` | `bigint` |  | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID" | [ADEMPIERE.HR_DEPARTMENT.C_ACTIVITY_ID](../../../source/tables/adempiere.hr_department.md) | `latest."c_activity_id"` |
-| `HR_DEPARTMENT_UU` | `varchar` |  |  | [ADEMPIERE.HR_DEPARTMENT.HR_DEPARTMENT_UU](../../../source/tables/adempiere.hr_department.md) | `latest."hr_department_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `NAME` | `varchar` | not_null | [ADEMPIERE.HR_DEPARTMENT.NAME](../../../source/data-model/hr/hr_department.md) | `latest."name"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.HR_DEPARTMENT.AD_ORG_ID](../../../source/data-model/hr/hr_department.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_DEPARTMENT.CREATED](../../../source/data-model/hr/hr_department.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_DEPARTMENT.CREATEDBY](../../../source/data-model/hr/hr_department.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.HR_DEPARTMENT.DESCRIPTION](../../../source/data-model/hr/hr_department.md) | `latest."description"` |
+| `HR_DEPARTMENT_ID` | `bigint` | unique, not_null | [ADEMPIERE.HR_DEPARTMENT.HR_DEPARTMENT_ID](../../../source/data-model/hr/hr_department.md) | `latest."hr_department_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.HR_DEPARTMENT.ISACTIVE](../../../source/data-model/hr/hr_department.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_DEPARTMENT.UPDATED](../../../source/data-model/hr/hr_department.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_DEPARTMENT.UPDATEDBY](../../../source/data-model/hr/hr_department.md) | `latest."updatedby"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.HR_DEPARTMENT.AD_CLIENT_ID](../../../source/data-model/hr/hr_department.md) | `latest."ad_client_id"` |
+| `VALUE` | `varchar` |  | [ADEMPIERE.HR_DEPARTMENT.VALUE](../../../source/data-model/hr/hr_department.md) | `latest."value"` |
+| `C_ACTIVITY_ID` | `bigint` | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID" | [ADEMPIERE.HR_DEPARTMENT.C_ACTIVITY_ID](../../../source/data-model/hr/hr_department.md) | `latest."c_activity_id"` |
+| `HR_DEPARTMENT_UU` | `varchar` |  | [ADEMPIERE.HR_DEPARTMENT.HR_DEPARTMENT_UU](../../../source/data-model/hr/hr_department.md) | `latest."hr_department_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `HR_DEPARTMENT_ID` | unique | primary-key | the source's primary key | — |
-| `HR_DEPARTMENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACTIVITY_ID` | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID" | foreign-key | foreign key CACTIVITY_HRDEPARTMENT | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `HR_DEPARTMENT_ID` | unique | primary-key | the source's primary key |
+| `HR_DEPARTMENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ACTIVITY_ID` | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID" | foreign-key | foreign key CACTIVITY_HRDEPARTMENT |
 
 ## SQL
 

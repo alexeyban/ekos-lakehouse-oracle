@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.df884c
+version: 2.0c3400
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PACKAGE_IMP_INST
@@ -22,33 +22,35 @@ Application model: `org.compiere.model.X_AD_Package_Imp_Inst`, access level 6 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_package_imp_inst_id` | numeric(10,0) | PK | yes | Package Imp. Inst |  |  |  |
-| `ad_client_id` | numeric(10,0) |  |  | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  |  | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  |  | Updated By |  |  |  |
-| `name` | character varying(240) |  |  | Name |  |  |  |
-| `pk_status` | character varying(44) |  |  | Package Status |  |  |  |
-| `releaseno` | character varying(40) |  |  | Release No |  |  |  |
-| `pk_version` | character varying(40) |  |  | Package Version |  |  |  |
-| `version` | character varying(40) |  |  | Version |  |  |  |
-| `description` | character varying(2000) |  |  | Description |  |  |  |
-| `email` | character varying(120) |  |  | EMail Address |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `creator` | character varying(120) |  |  | Creator |  |  |  |
-| `creatorcontact` | character varying(510) |  |  | Creator Contact |  |  |  |
-| `createddate` | character varying(50) |  |  | Created Date |  |  |  |
-| `updateddate` | character varying(50) |  |  | Updated Date |  |  |  |
-| `uninstall` | character(1) |  |  | Uninstall |  |  |  |
-| `ad_package_imp_inst_uu` | character varying(36) |  |  | AD_Package_Imp_Inst_UU |  |  |  |
+23 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_package_imp_inst_id` | Package Imp. Inst | numeric(10,0) | yes |  | Package Imp. Inst. |
+| `ad_client_id` | Tenant | numeric(10,0) |  |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  |  | User who updated this records |
+| `name` | Name | character varying(240) |  |  | Alphanumeric identifier of the entity |
+| `pk_status` | Package Status | character varying(44) |  |  | Package Status |
+| `releaseno` | Release No | character varying(40) |  |  | Internal Release Number |
+| `pk_version` | Package Version | character varying(40) |  |  | Package Version |
+| `version` | Version | character varying(40) |  |  | Version of the table definition |
+| `description` | Description | character varying(2000) |  |  | Optional short description of the record |
+| `email` | EMail Address | character varying(120) |  |  | Electronic Mail Address; ⚠️ may hold personal data (email) |
+| `processed` | Processed | character(1) |  | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `processing` | Process Now | character(1) |  | `Y` yes, `N` no | Process Now; default `'N'::bpchar` |
+| `creator` | Creator | character varying(120) |  |  | Creator |
+| `creatorcontact` | Creator Contact | character varying(510) |  |  | Creator Contact |
+| `createddate` | Created Date | character varying(50) |  |  | Created Date |
+| `updateddate` | Updated Date | character varying(50) |  |  | Updated Date |
+| `uninstall` | Uninstall | character(1) |  | `Y` yes, `N` no | Uninstall |
+| `ad_package_imp_inst_uu` | AD_Package_Imp_Inst_UU | character varying(36) |  |  | AD_Package_Imp_Inst_UU; default `NULL::character varying` |
+
+key is given for 1 of 23 rows only: `ad_package_imp_inst_id` (PK).
 
 ## Keys and references
 
@@ -98,8 +100,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_8_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | CREATEDDATE | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_package_imp_inst.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.6cf72f
+version: 2.c19e5b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_REPLICATIONDOCUMENT
@@ -22,24 +22,24 @@ Application model: `org.compiere.model.X_AD_ReplicationDocument`, access level 3
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_replicationdocument_id` | numeric(10,0) | PK | yes | Replication Document |  |  |  |
-| `ad_replicationstrategy_id` | numeric(10,0) |  | yes | Replication Strategy |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `c_doctype_id` | numeric(10,0) |  | yes | Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `replicationtype` | character(1) |  | yes | Replication Type |  |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `ad_replicationdocument_uu` | character varying(36) |  |  | AD_ReplicationDocument_UU |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_replicationdocument_id` | Replication Document | numeric(10,0) | PK | yes |  | Replication Document |
+| `ad_replicationstrategy_id` | Replication Strategy | numeric(10,0) |  | yes |  | Data Replication Strategy |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `c_doctype_id` | Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | yes |  | Document type or rules |
+| `replicationtype` | Replication Type | character(1) |  | yes | `B` Broadcast, `L` Local, `M` Merge, [1 more](#codes) | Type of Data Replication |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes |  | Database Table information |
+| `ad_replicationdocument_uu` | AD_ReplicationDocument_UU | character varying(36) |  |  |  | AD_ReplicationDocument_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -65,6 +65,17 @@ erDiagram
   AD_TABLE ||--o{ AD_REPLICATIONDOCUMENT : ""
   C_DOCTYPE ||--o{ AD_REPLICATIONDOCUMENT : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `REPLICATIONTYPE` | `B` | Broadcast |
+| `REPLICATIONTYPE` | `L` | Local |
+| `REPLICATIONTYPE` | `M` | Merge |
+| `REPLICATIONTYPE` | `R` | Reference |
 
 ## How it changes
 
@@ -104,8 +115,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2014-05-02T10:09 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 | 2014-04-17T15:00 | i2.0 | `modify_column` | updated | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_replicationdocument.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

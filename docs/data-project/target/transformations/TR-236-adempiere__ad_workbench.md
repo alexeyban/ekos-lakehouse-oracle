@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c4517f
+version: 2.425c7c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-236 ADEMPIERE__AD_WORKBENCH
 
+How `silver_ADEMPIERE.AD_WORKBENCH` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-236 |
-| Input | `bronze_idem_ADEMPIERE.AD_WORKBENCH` (from [ADEMPIERE.AD_WORKBENCH](../../source/tables/adempiere.ad_workbench.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_WORKBENCH` (from [ADEMPIERE.AD_WORKBENCH](../../source/data-model/ad/ad_workbench.md)) |
 | Output | `silver_ADEMPIERE.AD_WORKBENCH` — [model page](../../target/silver/tables/adempiere__ad_workbench.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,12 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1089 | `silver_ADEMPIERE.AD_WORKBENCH`: `AD_CLIENT_ID`, `AD_COLUMN_ID`, `AD_ORG_ID`, `AD_WORKBENCH_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-1934 | `silver_ADEMPIERE.AD_WORKBENCH` has one row per `AD_WORKBENCH_ID`. | unique: not run |
-| CON-3360 | `ADEMPIERE__AD_WORKBENCH`.`AD_COLOR_ID` references ADEMPIERE__AD_COLOR."AD_COLOR_ID". | relationships → ADEMPIERE__AD_COLOR."AD_COLOR_ID": not run |
-| CON-3361 | `ADEMPIERE__AD_WORKBENCH`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-3362 | `ADEMPIERE__AD_WORKBENCH`.`AD_IMAGE_ID` references ADEMPIERE__AD_IMAGE."AD_IMAGE_ID". | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID": not run |
-| CON-3363 | `ADEMPIERE__AD_WORKBENCH`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
+| CON-1630 | `silver_ADEMPIERE.AD_WORKBENCH`: `AD_CLIENT_ID`, `AD_COLUMN_ID`, `AD_ORG_ID`, `AD_WORKBENCH_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2475 | `silver_ADEMPIERE.AD_WORKBENCH` has one row per `AD_WORKBENCH_ID`. | unique: not run |
+| CON-3901 | `ADEMPIERE__AD_WORKBENCH`.`AD_COLOR_ID` references ADEMPIERE__AD_COLOR."AD_COLOR_ID". | relationships → ADEMPIERE__AD_COLOR."AD_COLOR_ID": not run |
+| CON-3902 | `ADEMPIERE__AD_WORKBENCH`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
+| CON-3903 | `ADEMPIERE__AD_WORKBENCH`.`AD_IMAGE_ID` references ADEMPIERE__AD_IMAGE."AD_IMAGE_ID". | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID": not run |
+| CON-3904 | `ADEMPIERE__AD_WORKBENCH`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_workbench-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

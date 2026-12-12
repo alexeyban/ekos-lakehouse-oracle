@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a3ec19
+version: 2.0bef75
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-262 ADEMPIERE__A_ASSET_CLASS
 
+How `silver_ADEMPIERE.A_ASSET_CLASS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-262 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_CLASS` (from [ADEMPIERE.A_ASSET_CLASS](../../source/tables/adempiere.a_asset_class.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_CLASS` (from [ADEMPIERE.A_ASSET_CLASS](../../source/data-model/a/a_asset_class.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_CLASS` — [model page](../../target/silver/tables/adempiere__a_asset_class.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,8 +45,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1115 | `silver_ADEMPIERE.A_ASSET_CLASS`: `AD_CLIENT_ID`, `A_ASSET_CLASS_ID`, `A_LIFE_PERIOD_MAX`, `A_LIFE_PERIOD_MIN`, `CREATED`, `CREATEDBY`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
-| CON-1960 | `silver_ADEMPIERE.A_ASSET_CLASS` has one row per `A_ASSET_CLASS_ID`. | unique: not run |
+| CON-1656 | `silver_ADEMPIERE.A_ASSET_CLASS`: `AD_CLIENT_ID`, `A_ASSET_CLASS_ID`, `A_LIFE_PERIOD_MAX`, `A_LIFE_PERIOD_MIN`, `CREATED`, `CREATEDBY`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
+| CON-2501 | `silver_ADEMPIERE.A_ASSET_CLASS` has one row per `A_ASSET_CLASS_ID`. | unique: not run |
 
 ## Error handling
 
@@ -57,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_class-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

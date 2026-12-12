@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.86d664
+version: 2.1e52df
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-317 ADEMPIERE__CM_AD_CAT
 
+How `silver_ADEMPIERE.CM_AD_CAT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-317 |
-| Input | `bronze_idem_ADEMPIERE.CM_AD_CAT` (from [ADEMPIERE.CM_AD_CAT](../../source/tables/adempiere.cm_ad_cat.md)) |
+| Input | `bronze_idem_ADEMPIERE.CM_AD_CAT` (from [ADEMPIERE.CM_AD_CAT](../../source/data-model/cm/cm_ad_cat.md)) |
 | Output | `silver_ADEMPIERE.CM_AD_CAT` — [model page](../../target/silver/tables/adempiere__cm_ad_cat.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1170 | `silver_ADEMPIERE.CM_AD_CAT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_AD_CAT_ID`, `CM_WEBPROJECT_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2014 | `silver_ADEMPIERE.CM_AD_CAT` has one row per `CM_AD_CAT_ID`. | unique: not run |
-| CON-3631 | `ADEMPIERE__CM_AD_CAT`.`CM_WEBPROJECT_ID` references ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID". | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID": not run |
+| CON-1711 | `silver_ADEMPIERE.CM_AD_CAT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_AD_CAT_ID`, `CM_WEBPROJECT_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2555 | `silver_ADEMPIERE.CM_AD_CAT` has one row per `CM_AD_CAT_ID`. | unique: not run |
+| CON-4172 | `ADEMPIERE__CM_AD_CAT`.`CM_WEBPROJECT_ID` references ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID". | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__cm_ad_cat-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

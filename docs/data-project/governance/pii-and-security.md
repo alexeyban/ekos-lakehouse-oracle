@@ -6,11 +6,11 @@ doc_id: GOV-PII
 purpose: "Personal data found, how each column is masked and who approved it."
 owner: "Data Protection Officer"
 status: generated
-version: 1.c86b6e
+version: 2.9df0fc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PII and security
@@ -219,8 +219,7 @@ PII candidates come from EKOS's name classifier (RFC 0157) and are **reported, n
 
 Credentials, access and encryption are on [Security](../architecture/security.md).
 
-## Access
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="pii-access" -->
-_Who can read bronze, silver and gold; how access is requested and reviewed; data retention per layer._
+<!-- Who can read bronze, silver and gold; how access is requested and reviewed; data retention per layer. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a3101a
+version: 2.264a29
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-281 ADEMPIERE__A_ASSET_TYPE
 
+How `silver_ADEMPIERE.A_ASSET_TYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-281 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_TYPE` (from [ADEMPIERE.A_ASSET_TYPE](../../source/tables/adempiere.a_asset_type.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_TYPE` (from [ADEMPIERE.A_ASSET_TYPE](../../source/data-model/a/a_asset_type.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_TYPE` — [model page](../../target/silver/tables/adempiere__a_asset_type.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-208 | `ADEMPIERE__A_ASSET_TYPE`.`ISDEPRECIABLE`: accepted_values ['NX', 'XN', 'XX', 'XY', 'YX'] (from application code). | accepted_values ['NX', 'XN', 'XX', 'XY', 'YX']: not run |
-| BR-209 | `ADEMPIERE__A_ASSET_TYPE`.`ISINPOSESSION`: accepted_values ['NX', 'XN', 'XX', 'XY', 'YX'] (from application code). | accepted_values ['NX', 'XN', 'XX', 'XY', 'YX']: not run |
-| BR-210 | `ADEMPIERE__A_ASSET_TYPE`.`ISOWNED`: accepted_values ['NX', 'XN', 'XX', 'XY', 'YX'] (from application code). | accepted_values ['NX', 'XN', 'XX', 'XY', 'YX']: not run |
-| CON-1134 | `silver_ADEMPIERE.A_ASSET_TYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_TYPE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEPRECIABLE`, `ISINPOSESSION`, `ISOWNED`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (13 columns): not run 13 |
-| CON-1979 | `silver_ADEMPIERE.A_ASSET_TYPE` has one row per `A_ASSET_TYPE_ID`. | unique: not run |
+| CON-1675 | `silver_ADEMPIERE.A_ASSET_TYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_TYPE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEPRECIABLE`, `ISINPOSESSION`, `ISOWNED`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (13 columns): not run 13 |
+| CON-208 | `ADEMPIERE__A_ASSET_TYPE`.`ISDEPRECIABLE`: accepted values `NX` No, `XN` - / Default No, `XX` -, `XY` - / Default Yes, `YX` Yes (from application code). | accepted values `NX` No, `XN` - / Default No, `XX` -, `XY` - / Default Yes, `YX` Yes: not run |
+| CON-209 | `ADEMPIERE__A_ASSET_TYPE`.`ISINPOSESSION`: accepted values `NX` No, `XN` - / Default No, `XX` -, `XY` - / Default Yes, `YX` Yes (from application code). | accepted values `NX` No, `XN` - / Default No, `XX` -, `XY` - / Default Yes, `YX` Yes: not run |
+| CON-210 | `ADEMPIERE__A_ASSET_TYPE`.`ISOWNED`: accepted values `NX` No, `XN` - / Default No, `XX` -, `XY` - / Default Yes, `YX` Yes (from application code). | accepted values `NX` No, `XN` - / Default No, `XX` -, `XY` - / Default Yes, `YX` Yes: not run |
+| CON-2520 | `silver_ADEMPIERE.A_ASSET_TYPE` has one row per `A_ASSET_TYPE_ID`. | unique: not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_type-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

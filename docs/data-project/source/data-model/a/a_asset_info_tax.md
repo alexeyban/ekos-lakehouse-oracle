@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.614a1f
+version: 2.51d48b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_INFO_TAX
@@ -22,26 +22,28 @@ Application model: `org.compiere.model.X_A_Asset_Info_Tax`, access level 3 - Cli
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_info_tax_id` | numeric(10,0) | PK | yes | Asset Info Tax |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `a_investment_cr` | numeric(10,0) |  |  | Asset Investment CR |  |  |  |
-| `a_state` | character varying(60) |  |  | Account State |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `textmsg` | character varying(510) |  |  | Text Message |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `a_tax_entity` | character varying(22) |  |  | Asset Tax Entity |  |  |  |
-| `a_new_used` | character(1) |  |  | Asset New Used |  |  |  |
-| `a_finance_meth` | character varying(2) |  |  | Asset Finance Method |  |  |  |
-| `a_asset_id` | numeric(10,0) |  | yes | Asset |  |  |  |
-| `a_asset_info_tax_uu` | character varying(36) |  |  | A_Asset_Info_Tax_UU |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `a_asset_info_tax_id` | Asset Info Tax | numeric(10,0) | yes |  | Asset Info Tax |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `a_investment_cr` | Asset Investment CR | numeric(10,0) |  |  | Asset Investment CR |
+| `a_state` | Account State | character varying(60) |  |  | State of the Credit Card or Account holder |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `statement_timestamp()` |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `textmsg` | Text Message | character varying(510) |  |  | Text Message |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `a_tax_entity` | Asset Tax Entity | character varying(22) |  |  | Asset Tax Entity |
+| `a_new_used` | Asset New Used | character(1) |  | `Y` yes, `N` no | Asset New Used |
+| `a_finance_meth` | Asset Finance Method | character varying(2) |  | `CL` Capitalized Lease, `NL` Non-Capitalized Lease, `OW` Owned, [1 more](#codes) | Asset Finance Method |
+| `a_asset_id` | Asset | numeric(10,0) | yes |  | Asset used internally or by customers |
+| `a_asset_info_tax_uu` | A_Asset_Info_Tax_UU | character varying(36) |  |  | A_Asset_Info_Tax_UU; default `NULL::character varying` |
+
+key is given for 1 of 16 rows only: `a_asset_info_tax_id` (PK).
 
 ## Check constraints
 
@@ -59,6 +61,17 @@ _None._
 **Declared — referenced by**
 
 _None._
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_FINANCE_METH` | `CL` | Capitalized Lease |
+| `A_FINANCE_METH` | `NL` | Non-Capitalized Lease |
+| `A_FINANCE_METH` | `OW` | Owned |
+| `A_FINANCE_METH` | `RE` | Rented |
 
 ## How it changes
 
@@ -90,8 +103,7 @@ _None._
 | 2020-08-04T01:00 | i7.1z | `modify_column` | A_ASSET_INFO_TAX_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | A_STATE | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_info_tax.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

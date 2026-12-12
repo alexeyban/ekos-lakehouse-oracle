@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.5ef0f4
+version: 2.7268a3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-582 ADEMPIERE__HR_PAYROLLCONCEPT
 
+How `silver_ADEMPIERE.HR_PAYROLLCONCEPT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-582 |
-| Input | `bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT` (from [ADEMPIERE.HR_PAYROLLCONCEPT](../../source/tables/adempiere.hr_payrollconcept.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_PAYROLLCONCEPT` (from [ADEMPIERE.HR_PAYROLLCONCEPT](../../source/data-model/hr/hr_payrollconcept.md)) |
 | Output | `silver_ADEMPIERE.HR_PAYROLLCONCEPT` — [model page](../../target/silver/tables/adempiere__hr_payrollconcept.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,11 +48,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1433 | `silver_ADEMPIERE.HR_PAYROLLCONCEPT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_CONCEPT_ID`, `HR_PAYROLLCONCEPT_ID`, `HR_PAYROLL_ID`, `ISACTIVE`, `ISPRINTED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2276 | `silver_ADEMPIERE.HR_PAYROLLCONCEPT` has one row per `HR_PAYROLLCONCEPT_ID`. | unique: not run |
-| CON-4872 | `ADEMPIERE__HR_PAYROLLCONCEPT`.`AD_RULE_ID` references ADEMPIERE__AD_RULE."AD_RULE_ID". | relationships → ADEMPIERE__AD_RULE."AD_RULE_ID": not run |
-| CON-4873 | `ADEMPIERE__HR_PAYROLLCONCEPT`.`HR_CONCEPT_ID` references ADEMPIERE__HR_CONCEPT."HR_CONCEPT_ID". | relationships → ADEMPIERE__HR_CONCEPT."HR_CONCEPT_ID": not run |
-| CON-4874 | `ADEMPIERE__HR_PAYROLLCONCEPT`.`HR_PAYROLL_ID` references ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID". | relationships → ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID": not run |
+| CON-1974 | `silver_ADEMPIERE.HR_PAYROLLCONCEPT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_CONCEPT_ID`, `HR_PAYROLLCONCEPT_ID`, `HR_PAYROLL_ID`, `ISACTIVE`, `ISPRINTED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2817 | `silver_ADEMPIERE.HR_PAYROLLCONCEPT` has one row per `HR_PAYROLLCONCEPT_ID`. | unique: not run |
+| CON-5413 | `ADEMPIERE__HR_PAYROLLCONCEPT`.`AD_RULE_ID` references ADEMPIERE__AD_RULE."AD_RULE_ID". | relationships → ADEMPIERE__AD_RULE."AD_RULE_ID": not run |
+| CON-5414 | `ADEMPIERE__HR_PAYROLLCONCEPT`.`HR_CONCEPT_ID` references ADEMPIERE__HR_CONCEPT."HR_CONCEPT_ID". | relationships → ADEMPIERE__HR_CONCEPT."HR_CONCEPT_ID": not run |
+| CON-5415 | `ADEMPIERE__HR_PAYROLLCONCEPT`.`HR_PAYROLL_ID` references ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID". | relationships → ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_payrollconcept-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.256d04
+version: 2.0ba5bd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_CHARTDATASOURCE
@@ -22,32 +22,34 @@ Application model: `org.compiere.model.X_AD_ChartDatasource`, access level 6 - S
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_chartdatasource_id` | numeric(10,0) | PK | yes | Chart Datasource |  |  |  |
-| `ad_chart_id` | numeric(10,0) |  | yes | Chart | [AD_CHART](../../../source/data-model/ad/ad_chart.md) |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_table_id` | numeric(10,0) |  |  | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `categorycolumn` | character varying(124) |  |  | Category Column |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `datecolumn` | character varying(124) |  |  | Date Column |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `fromclause` | character varying(2000) |  | yes | Sql FROM |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `keycolumn` | character varying(124) |  |  | Key Column |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `valuecolumn` | character varying(124) |  | yes | Value Column |  |  |  |
-| `whereclause` | character varying(2000) |  |  | Sql WHERE |  |  |  |
-| `timeoffset` | numeric(10,0) |  |  | Time Offset |  |  |  |
-| `seriescolumn` | character varying(124) |  |  | Series Column |  |  |  |
-| `ad_chartdatasource_uu` | character varying(36) |  |  | AD_ChartDatasource_UU |  |  |  |
+22 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_chartdatasource_id` | Chart Datasource | numeric(10,0) | PK | yes | Chart Datasource |
+| `ad_chart_id` | Chart | numeric(10,0) | → [AD_CHART](../../../source/data-model/ad/ad_chart.md) | yes | Chart |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  | Database Table information |
+| `categorycolumn` | Category Column | character varying(124) |  |  | Fully qualified data category column |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `datecolumn` | Date Column | character varying(124) |  |  | Fully qualified date column |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
+| `fromclause` | Sql FROM | character varying(2000) |  | yes | SQL FROM clause |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `keycolumn` | Key Column | character varying(124) |  |  | Key Column for Table |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `valuecolumn` | Value Column | character varying(124) |  | yes | Fully qualified data value column |
+| `whereclause` | Sql WHERE | character varying(2000) |  |  | Fully qualified SQL WHERE clause |
+| `timeoffset` | Time Offset | numeric(10,0) |  |  | Number of time units to offset displayed chart data from the current date. |
+| `seriescolumn` | Series Column | character varying(124) |  |  | Series Column |
+| `ad_chartdatasource_uu` | AD_ChartDatasource_UU | character varying(36) |  |  | AD_ChartDatasource_UU; default `NULL::character varying` |
+
+values is given for 1 of 22 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -99,26 +101,27 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 91 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2024-04-03T12:26 | iD11 | `modify_column` | KeyColumn | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | SeriesColumn | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | CategoryColumn | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | DateColumn | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | KeyColumn | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | CategoryColumn | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | ValueColumn | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | DateColumn | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | ValueColumn | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | SeriesColumn | IDEMPIERE-6064 |
-| 2022-03-24T10:11 | i9 | `modify_column` | WhereClause | IDEMPIERE-5241 |
-| 2022-03-24T10:11 | i9 | `modify_column` | WhereClause | IDEMPIERE-5241 |
-| 2022-03-24T10:11 | i9 | `modify_column` | WhereClause | IDEMPIERE-5241 |
-| 2022-03-24T10:11 | i9 | `modify_column` | WhereClause | IDEMPIERE-5241 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
+operation: `modify_column` (all 15 rows).
 
-## Notes
+| applied | release | column | tickets |
+|---|---|---|---|
+| 2024-04-03T12:26 | iD11 | KeyColumn | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | iD11 | SeriesColumn | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | iD11 | CategoryColumn | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | iD11 | DateColumn | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | iD11 | KeyColumn | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | iD11 | CategoryColumn | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | iD11 | ValueColumn | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | iD11 | DateColumn | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | iD11 | ValueColumn | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | iD11 | SeriesColumn | IDEMPIERE-6064 |
+| 2022-03-24T10:11 | i9 | WhereClause | IDEMPIERE-5241 |
+| 2022-03-24T10:11 | i9 | WhereClause | IDEMPIERE-5241 |
+| 2022-03-24T10:11 | i9 | WhereClause | IDEMPIERE-5241 |
+| 2022-03-24T10:11 | i9 | WhereClause | IDEMPIERE-5241 |
+| 2020-08-04T01:00 | i7.1z | NAME | IDEMPIERE-3862 |
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_chartdatasource.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

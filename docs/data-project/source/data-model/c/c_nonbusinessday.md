@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.7c2eb0
+version: 2.1971f6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_NONBUSINESSDAY
@@ -22,23 +22,25 @@ Application model: `org.compiere.model.X_C_NonBusinessDay`, access level 6 - Sys
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_nonbusinessday_id` | numeric(10,0) | PK | yes | Non Business Day |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  |  | Name |  |  |  |
-| `date1` | timestamp without time zone |  | yes | Date |  |  |  |
-| `c_calendar_id` | numeric(10,0) |  | yes | Calendar | [C_CALENDAR](../../../source/data-model/c/c_calendar.md) |  |  |
-| `c_nonbusinessday_uu` | character varying(36) |  |  | C_NonBusinessDay_UU |  |  |  |
-| `c_country_id` | numeric(10,0) |  |  | Country | [C_COUNTRY](../../../source/data-model/c/c_country.md) |  |  |
+13 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `c_nonbusinessday_id` | Non Business Day | numeric(10,0) | PK | yes | Day on which business is not transacted |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `name` | Name | character varying(60) |  |  | Alphanumeric identifier of the entity |
+| `date1` | Date | timestamp without time zone |  | yes | Date when business is not conducted |
+| `c_calendar_id` | Calendar | numeric(10,0) | → [C_CALENDAR](../../../source/data-model/c/c_calendar.md) | yes | Accounting Calendar Name |
+| `c_nonbusinessday_uu` | C_NonBusinessDay_UU | character varying(36) |  |  | C_NonBusinessDay_UU; default `NULL::character varying` |
+| `c_country_id` | Country | numeric(10,0) | → [C_COUNTRY](../../../source/data-model/c/c_country.md) |  | Country; default `NULL::numeric` |
+
+values is given for 1 of 13 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -108,8 +110,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 | 2014-01-15T09:58 | i2.0z | `add_column` | C_Country_ID | IDEMPIERE-1588 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_nonbusinessday.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

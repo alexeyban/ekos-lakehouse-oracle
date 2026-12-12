@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.f8367c
+version: 2.7fdaa0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_CLIENT
@@ -22,52 +22,54 @@ Application model: `org.compiere.model.X_AD_Client`, access level 6 - System - C
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) | PK | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `smtphost` | character varying(60) |  |  | Mail Host |  |  |  |
-| `requestemail` | character varying(60) |  |  | Request EMail |  |  |  |
-| `requestuser` | character varying(60) |  |  | Request User |  |  |  |
-| `requestuserpw` | character varying(255) |  |  | Request User Password |  |  |  |
-| `requestfolder` | character varying(20) |  |  | Request Folder |  |  |  |
-| `ad_language` | character varying(6) |  |  | Language |  |  |  |
-| `ismultilingualdocument` | character(1) |  | yes | Multi Lingual Documents |  |  |  |
-| `issmtpauthorization` | character(1) |  | yes | SMTP Authentication |  |  |  |
-| `isusebetafunctions` | character(1) |  | yes | Use Beta Functions |  |  |  |
-| `ldapquery` | character varying(255) |  |  |  |  |  |  |
-| `modelvalidationclasses` | character varying(255) |  |  | Model Validation Classes |  |  |  |
-| `autoarchive` | character(1) |  | yes | Auto Archive |  |  |  |
-| `mmpolicy` | character(1) |  | yes | Material Policy |  |  |  |
-| `emailtest` | character(1) |  |  | EMail Test |  |  |  |
-| `isserveremail` | character(1) |  |  |  |  |  |  |
-| `documentdir` | character varying(60) |  |  | Document Directory |  |  |  |
-| `ispostimmediate` | character(1) |  | yes | Post Immediately (Deprecated) |  |  |  |
-| `iscostimmediate` | character(1) |  | yes |  |  |  |  |
-| `storeattachmentsonfilesystem` | character(1) |  | yes |  |  |  |  |
-| `windowsattachmentpath` | character varying(255) |  |  |  |  |  |  |
-| `unixattachmentpath` | character varying(255) |  |  |  |  |  |  |
-| `storearchiveonfilesystem` | character(1) |  | yes |  |  |  |  |
-| `windowsarchivepath` | character varying(255) |  |  |  |  |  |  |
-| `unixarchivepath` | character varying(255) |  |  |  |  |  |  |
-| `isuseasp` | character(1) |  | yes | Is Use ASP |  |  |  |
-| `ad_replicationstrategy_id` | numeric(10,0) |  |  | Replication Strategy | [AD_REPLICATIONSTRATEGY](../../../source/data-model/ad/ad_replicationstrategy.md) |  |  |
-| `ad_client_uu` | character varying(36) |  |  | AD_Client_UU |  |  |  |
-| `ad_passwordrule_id` | numeric(10,0) |  |  | Password Policies | [AD_PASSWORDRULE](../../../source/data-model/ad/ad_passwordrule.md) |  |  |
-| `issecuresmtp` | character(1) |  | yes | SMTP SSL/TLS |  |  |  |
-| `smtpport` | numeric(10,0) |  |  | SMTP Port |  |  |  |
-| `loginprefix` | character varying(40) |  |  | Login Prefix |  |  |  |
-| `authenticationtype` | character varying(10) |  | yes | Authentication Type |  |  |  |
+42 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `value` | Search Key | character varying(40) | yes |  | Search key for the record in the format required - must be unique |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `smtphost` | Mail Host | character varying(60) |  |  | Hostname of Mail Server for SMTP and IMAP |
+| `requestemail` | Request EMail | character varying(60) |  |  | EMail address to send automated mails from or receive mails for automated processing (fully qualified); ⚠️ may hold personal data (email) |
+| `requestuser` | Request User | character varying(60) |  |  | User Name (ID) of the email owner |
+| `requestuserpw` | Request User Password | character varying(255) |  |  | Password of the user name (ID) for mail processing |
+| `requestfolder` | Request Folder | character varying(20) |  |  | EMail folder to process incoming emails; if empty INBOX is used |
+| `ad_language` | Language | character varying(6) |  |  | Language for this entity |
+| `ismultilingualdocument` | Multi Lingual Documents | character(1) | yes | `Y` yes, `N` no | Documents are Multi Lingual; default `'N'::bpchar` |
+| `issmtpauthorization` | SMTP Authentication | character(1) | yes | `Y` yes, `N` no | Your mail server requires Authentication; default `'N'::bpchar` |
+| `isusebetafunctions` | Use Beta Functions | character(1) | yes | `Y` yes, `N` no | Enable the use of Beta Functionality; default `'N'::bpchar` |
+| `ldapquery` |  | character varying(255) |  |  |  |
+| `modelvalidationclasses` | Model Validation Classes | character varying(255) |  |  | List of data model validation classes separated by ; |
+| `autoarchive` | Auto Archive | character(1) | yes | `1` All (Reports, Documents), `2` Documents, `3` External Documents, [1 more](#codes) | Enable and level of automatic Archive of documents; default `'N'::bpchar` |
+| `mmpolicy` | Material Policy | character(1) | yes | `F` FiFo, `L` LiFo | Material Movement Policy; default `'F'::bpchar` |
+| `emailtest` | EMail Test | character(1) |  |  | Test EMail; ⚠️ may hold personal data (email) |
+| `isserveremail` |  | character(1) |  |  | ⚠️ may hold personal data (email) |
+| `documentdir` | Document Directory | character varying(60) |  |  | Directory for documents from the application server |
+| `ispostimmediate` | Post Immediately (Deprecated) | character(1) | yes | `Y` yes, `N` no | Post the accounting immediately for testing (Deprecated); default `'N'::bpchar` |
+| `iscostimmediate` |  | character(1) | yes |  | default `'N'::bpchar` |
+| `storeattachmentsonfilesystem` |  | character(1) | yes |  | default `'N'::bpchar` |
+| `windowsattachmentpath` |  | character varying(255) |  |  |  |
+| `unixattachmentpath` |  | character varying(255) |  |  |  |
+| `storearchiveonfilesystem` |  | character(1) | yes |  | default `'N'::bpchar` |
+| `windowsarchivepath` |  | character varying(255) |  |  |  |
+| `unixarchivepath` |  | character varying(255) |  |  |  |
+| `isuseasp` | Is Use ASP | character(1) | yes | `Y` yes, `N` no | Is Use ASP; default `'N'::bpchar` |
+| `ad_replicationstrategy_id` | Replication Strategy | numeric(10,0) |  |  | Data Replication Strategy |
+| `ad_client_uu` | AD_Client_UU | character varying(36) |  |  | AD_Client_UU; default `NULL::character varying` |
+| `ad_passwordrule_id` | Password Policies | numeric(10,0) |  |  | Password Policies; ⚠️ may hold personal data (credential); default `NULL::numeric` |
+| `issecuresmtp` | SMTP SSL/TLS | character(1) | yes | `Y` yes, `N` no | Use SSL/TLS for SMTP; default `'N'::bpchar` |
+| `smtpport` | SMTP Port | numeric(10,0) |  |  | SMTP Port Number; default `NULL::numeric` |
+| `loginprefix` | Login Prefix | character varying(40) |  |  | Login Prefix; default `NULL::character varying` |
+| `authenticationtype` | Authentication Type | character varying(10) | yes | `AAS` Application and SSO, `APO` Application Only, `SSO` SSO Only | Authentication Type; default `'AAS'::character varying` |
+
+key is given for 4 of 42 rows only: `ad_client_id` (PK); `ad_language` (→ [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md)); `ad_replicationstrategy_id` (→ [AD_REPLICATIONSTRATEGY](../../../source/data-model/ad/ad_replicationstrategy.md)); `ad_passwordrule_id` (→ [AD_PASSWORDRULE](../../../source/data-model/ad/ad_passwordrule.md)).
 
 ## Check constraints
 
@@ -246,6 +248,22 @@ erDiagram
 
 91 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `AUTHENTICATIONTYPE` | `AAS` | Application and SSO |
+| `AUTHENTICATIONTYPE` | `APO` | Application Only |
+| `AUTHENTICATIONTYPE` | `SSO` | SSO Only |
+| `AUTOARCHIVE` | `1` | All (Reports, Documents) |
+| `AUTOARCHIVE` | `2` | Documents |
+| `AUTOARCHIVE` | `3` | External Documents |
+| `AUTOARCHIVE` | `N` | None |
+| `MMPOLICY` | `F` | FiFo |
+| `MMPOLICY` | `L` | LiFo |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -258,21 +276,21 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.plugin.utils` | read |  |  |
-| component | `org.adempiere.replication` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| component | `org.idempiere.webservices` | read |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |  |  |
-| routine | `ad_allclients_v` | read |  |  |
-| routine | `ad_sessioninfo_v` | read |  |  |
-| routine | [nextBusinessDay](../../../source/logic/nextbusinessday.md) | read |  |  |
-| routine | [nextbusinessday](../../../source/logic/nextbusinessday.md) | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.plugin.utils` | read |
+| component | `org.adempiere.replication` | read |
+| component | `org.adempiere.ui` | read |
+| component | `org.adempiere.ui.zk` | read |
+| component | `org.idempiere.webservices` | read |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |
+| routine | `ad_allclients_v` | read |
+| routine | `ad_sessioninfo_v` | read |
+| routine | [nextBusinessDay](../../../source/logic/nextbusinessday.md) | read |
+| routine | [nextbusinessday](../../../source/logic/nextbusinessday.md) | read |
+| routine | `rv_fact_adaxa` | read |
 
 ## Schema history
 
@@ -296,8 +314,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_client.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

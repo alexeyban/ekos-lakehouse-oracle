@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0d0363
+version: 2.474dac
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-570 ADEMPIERE__HR_CONCEPT_ACCT
 
+How `silver_ADEMPIERE.HR_CONCEPT_ACCT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-570 |
-| Input | `bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT` (from [ADEMPIERE.HR_CONCEPT_ACCT](../../source/tables/adempiere.hr_concept_acct.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_CONCEPT_ACCT` (from [ADEMPIERE.HR_CONCEPT_ACCT](../../source/data-model/hr/hr_concept_acct.md)) |
 | Output | `silver_ADEMPIERE.HR_CONCEPT_ACCT` — [model page](../../target/silver/tables/adempiere__hr_concept_acct.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,15 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1421 | `silver_ADEMPIERE.HR_CONCEPT_ACCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `HR_CONCEPT_ACCT_ID`, `HR_CONCEPT_ID`, `HR_EXPENSE_ACCT`, `HR_REVENUE_ACCT`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2264 | `silver_ADEMPIERE.HR_CONCEPT_ACCT` has one row per `HR_CONCEPT_ACCT_ID`. | unique: not run |
-| CON-4824 | `ADEMPIERE__HR_CONCEPT_ACCT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
-| CON-4825 | `ADEMPIERE__HR_CONCEPT_ACCT`.`C_BP_GROUP_ID` references ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID". | relationships → ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID": not run |
-| CON-4826 | `ADEMPIERE__HR_CONCEPT_ACCT`.`HR_CONCEPT_ID` references ADEMPIERE__HR_CONCEPT."HR_CONCEPT_ID". | relationships → ADEMPIERE__HR_CONCEPT."HR_CONCEPT_ID": not run |
-| CON-4827 | `ADEMPIERE__HR_CONCEPT_ACCT`.`HR_EXPENSE_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-4828 | `ADEMPIERE__HR_CONCEPT_ACCT`.`HR_REVENUE_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-4829 | `ADEMPIERE__HR_CONCEPT_ACCT`.`USER1_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
-| CON-4830 | `ADEMPIERE__HR_CONCEPT_ACCT`.`USER2_ID` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
+| CON-1962 | `silver_ADEMPIERE.HR_CONCEPT_ACCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `HR_CONCEPT_ACCT_ID`, `HR_CONCEPT_ID`, `HR_EXPENSE_ACCT`, `HR_REVENUE_ACCT`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2805 | `silver_ADEMPIERE.HR_CONCEPT_ACCT` has one row per `HR_CONCEPT_ACCT_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__HR_CONCEPT_ACCT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" on `C_ACCTSCHEMA_ID`, `C_BP_GROUP_ID`, `HR_CONCEPT_ID`, `HR_EXPENSE_ACCT`, `HR_REVENUE_ACCT`, `USER1_ID`, `USER2_ID` (CON-5365 to CON-5371; tests: not run 7).
 
 ## Error handling
 
@@ -65,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_concept_acct-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c6c9af
+version: 2.b834d9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_USERDEF_THEME
@@ -22,25 +22,27 @@ Application model: `org.compiere.model.X_AD_UserDef_Theme`, access level 6 - Sys
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_role_id` | numeric(10,0) |  |  | Role | [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `ad_userdef_theme_id` | numeric(10,0) | PK | yes | Theme Customization |  |  |  |
-| `ad_userdef_theme_uu` | character varying(36) |  |  | AD_UserDef_Theme_UU |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `theme` | character varying(60) |  | yes | Theme |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `stylesheet` | character varying(512) |  |  | Stylesheet |  |  |  |
+15 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `ad_role_id` | Role | numeric(10,0) | → [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  | Responsibility Role |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  | User within the system - Internal or Business Partner Contact |
+| `ad_userdef_theme_id` | Theme Customization | numeric(10,0) | PK | yes | Theme Customization |
+| `ad_userdef_theme_uu` | AD_UserDef_Theme_UU | character varying(36) |  |  | AD_UserDef_Theme_UU; default `NULL::character varying` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `theme` | Theme | character varying(60) |  | yes | Theme name |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `stylesheet` | Stylesheet | character varying(512) |  |  | CSS (Stylesheet) used |
+
+values is given for 1 of 15 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -95,26 +97,29 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 24 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2024-11-25T15:14 | iD12 | `create_index` |  | IDEMPIERE-6293 |
-| 2024-11-25T15:14 | iD12 | `create_index` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `create_table` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `modify_column` | AD_Role_ID | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_column` | Stylesheet | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_column` | Stylesheet | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `modify_column` | Stylesheet | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `modify_column` | AD_User_ID | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `create_table` |  | IDEMPIERE-6293 |
+release: iD12 (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-6293 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2024-11-25T15:14 | `create_index` |  |
+| 2024-11-25T15:14 | `create_index` |  |
+| 2024-11-12T11:04 | `create_table` |  |
+| 2024-11-12T11:04 | `modify_column` | AD_Role_ID |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_column` | Stylesheet |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_column` | Stylesheet |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `modify_column` | Stylesheet |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `modify_column` | AD_User_ID |
+| 2024-11-12T11:04 | `create_table` |  |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_userdef_theme.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

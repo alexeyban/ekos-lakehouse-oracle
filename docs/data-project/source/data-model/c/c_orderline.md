@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.f74433
+version: 2.c5d9f7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_ORDERLINE
@@ -22,69 +22,71 @@ Application model: `org.compiere.model.X_C_OrderLine`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_orderline_id` | numeric(10,0) | PK | yes | Sales Order Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_order_id` | numeric(10,0) |  | yes | Order | [C_ORDER](../../../source/data-model/c/c_order.md) |  |  |
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_bpartner_location_id` | numeric(10,0) |  |  | Partner Location | [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  |
-| `dateordered` | timestamp without time zone |  | yes | Date Ordered |  |  |  |
-| `datepromised` | timestamp without time zone |  |  | Date Promised |  |  |  |
-| `datedelivered` | timestamp without time zone |  |  | Date Delivered |  |  |  |
-| `dateinvoiced` | timestamp without time zone |  |  | Date Invoiced |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `m_warehouse_id` | numeric(10,0) |  | yes | Warehouse | [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
-| `c_uom_id` | numeric(10,0) |  | yes | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `qtyordered` | numeric |  | yes | Ordered Quantity |  |  |  |
-| `qtyreserved` | numeric |  | yes | Reserved Quantity |  |  |  |
-| `qtydelivered` | numeric |  | yes | Delivered Quantity |  |  |  |
-| `qtyinvoiced` | numeric |  | yes | Quantity Invoiced |  |  |  |
-| `m_shipper_id` | numeric(10,0) |  |  | Shipper | [M_SHIPPER](../../../source/data-model/m/m_shipper.md) |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `pricelist` | numeric |  | yes | List Price |  |  |  |
-| `priceactual` | numeric |  | yes | Unit Price |  |  |  |
-| `pricelimit` | numeric |  | yes | Limit Price |  |  |  |
-| `linenetamt` | numeric |  | yes | Line Amount |  |  |  |
-| `discount` | numeric |  |  | Discount % |  |  |  |
-| `freightamt` | numeric |  | yes | Freight Amount |  |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `c_tax_id` | numeric(10,0) |  | yes | Tax | [C_TAX](../../../source/data-model/c/c_tax.md) |  |  |
-| `s_resourceassignment_id` | numeric(10,0) |  |  | Resource Assignment |  |  |  |
-| `ref_orderline_id` | numeric(10,0) |  |  | Referenced Order Line | [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `isdescription` | character(1) |  | yes | Description Only |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `qtyentered` | numeric |  | yes | Quantity |  |  |  |
-| `priceentered` | numeric |  | yes | Price |  |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `pricecost` | numeric |  |  | Cost Price |  |  |  |
-| `qtylostsales` | numeric |  | yes | Lost Sales Qty |  |  |  |
-| `c_projectphase_id` | numeric(10,0) |  |  | Project Phase | [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  |
-| `c_projecttask_id` | numeric(10,0) |  |  | Project Task | [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  |
-| `rrstartdate` | timestamp without time zone |  |  | Revenue Recognition Start |  |  |  |
-| `rramt` | numeric |  |  | Revenue Recognition Amt |  |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `link_orderline_id` | numeric(10,0) |  |  | Linked Order Line | [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  |
-| `pp_cost_collector_id` | numeric(10,0) |  |  | Manufacturing Cost Collector | [PP_COST_COLLECTOR](../../../source/data-model/pp/pp_cost_collector.md) |  |  |
-| `m_promotion_id` | numeric(10,0) |  |  |  |  |  |  |
-| `c_orderline_uu` | character varying(36) |  |  | C_OrderLine_UU |  |  |  |
-| `createshipment` | character(1) |  |  | Create Shipment |  |  |  |
-| `createproduction` | character(1) |  |  | Create Production |  |  |  |
+59 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `c_orderline_id` | Sales Order Line | numeric(10,0) | PK | yes | Sales Order Line |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `c_order_id` | Order | numeric(10,0) | → [C_ORDER](../../../source/data-model/c/c_order.md) | yes | Order |
+| `line` | Line No | numeric(10,0) |  | yes | Unique line for this document |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  | Identifies a Business Partner |
+| `c_bpartner_location_id` | Partner Location | numeric(10,0) | → [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  | Identifies the (ship to) address for this Business Partner |
+| `dateordered` | Date Ordered | timestamp without time zone |  | yes | Date of Order |
+| `datepromised` | Date Promised | timestamp without time zone |  |  | Date Order was promised |
+| `datedelivered` | Date Delivered | timestamp without time zone |  |  | Date when the product was delivered |
+| `dateinvoiced` | Date Invoiced | timestamp without time zone |  |  | Date printed on Invoice |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  | Product, Service, Item |
+| `m_warehouse_id` | Warehouse | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | yes | Storage Warehouse and Service Point |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) | yes | Unit of Measure |
+| `qtyordered` | Ordered Quantity | numeric |  | yes | Ordered Quantity; default `0` |
+| `qtyreserved` | Reserved Quantity | numeric |  | yes | Reserved Quantity; default `0` |
+| `qtydelivered` | Delivered Quantity | numeric |  | yes | Delivered Quantity; default `0` |
+| `qtyinvoiced` | Quantity Invoiced | numeric |  | yes | Invoiced Quantity; default `0` |
+| `m_shipper_id` | Shipper | numeric(10,0) | → [M_SHIPPER](../../../source/data-model/m/m_shipper.md) |  | Method or manner of product delivery |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes | The Currency for this record |
+| `pricelist` | List Price | numeric |  | yes | List Price; default `0` |
+| `priceactual` | Unit Price | numeric |  | yes | Actual Price; default `0` |
+| `pricelimit` | Limit Price | numeric |  | yes | Lowest price for a product; default `0` |
+| `linenetamt` | Line Amount | numeric |  | yes | Line Extended Amount (Quantity * Actual Price) without Freight and Charges; default `0` |
+| `discount` | Discount % | numeric |  |  | Discount in percent |
+| `freightamt` | Freight Amount | numeric |  | yes | Freight Amount; default `0` |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  | Additional document charges |
+| `c_tax_id` | Tax | numeric(10,0) | → [C_TAX](../../../source/data-model/c/c_tax.md) | yes | Tax identifier |
+| `s_resourceassignment_id` | Resource Assignment | numeric(10,0) | → [S_RESOURCEASSIGNMENT](../../../source/data-model/s/s_resourceassignment.md) |  | Resource Assignment |
+| `ref_orderline_id` | Referenced Order Line | numeric(10,0) | → [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  | Reference to corresponding Sales/Purchase Order |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  | Product Attribute Set Instance; default `0` |
+| `isdescription` | Description Only | character(1) |  | yes | if true, the line is just description and no transaction; default `'N'::bpchar` |
+| `processed` | Processed | character(1) |  | yes | The document has been processed; default `'N'::bpchar` |
+| `qtyentered` | Quantity | numeric |  | yes | The Quantity Entered is based on the selected UoM |
+| `priceentered` | Price | numeric |  | yes | Price Entered - the price based on the selected/base UoM |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  | Financial Project |
+| `pricecost` | Cost Price | numeric |  |  | Price per Unit of Measure including all indirect costs (Freight, etc.) |
+| `qtylostsales` | Lost Sales Qty | numeric |  | yes | Quantity of potential sales; default `0` |
+| `c_projectphase_id` | Project Phase | numeric(10,0) | → [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  | Phase of a Project |
+| `c_projecttask_id` | Project Task | numeric(10,0) | → [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  | Actual Project Task in a Phase |
+| `rrstartdate` | Revenue Recognition Start | timestamp without time zone |  |  | Revenue Recognition Start Date |
+| `rramt` | Revenue Recognition Amt | numeric |  |  | Revenue Recognition Amount |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  | Marketing Campaign |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  | Business Activity |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  | User defined list element #1 |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  | User defined list element #2 |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  | Performing or initiating organization |
+| `link_orderline_id` | Linked Order Line | numeric(10,0) | → [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) (code) |  | This field links a sales order line to the purchase order line that is generated from it. |
+| `pp_cost_collector_id` | Manufacturing Cost Collector | numeric(10,0) | → [PP_COST_COLLECTOR](../../../source/data-model/pp/pp_cost_collector.md) |  | Manufacturing Cost Collector |
+| `m_promotion_id` |  | numeric(10,0) | → [M_PROMOTION](../../../source/data-model/m/m_promotion.md) |  |  |
+| `c_orderline_uu` | C_OrderLine_UU | character varying(36) |  |  | C_OrderLine_UU; default `NULL::character varying` |
+| `createshipment` | Create Shipment | character(1) |  |  | Create Shipment; default `'N'::bpchar` |
+| `createproduction` | Create Production | character(1) |  |  | Create Production; default `'N'::bpchar` |
+
+values is given for 3 of 59 rows only: `isactive` (`Y` yes, `N` no); `isdescription` (`Y` yes, `N` no); `processed` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -188,25 +190,25 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | `M_INOUT_CANDIDATE_V` | read |  |  |
-| routine | `c_invoice_candidate_v` | read |  |  |
-| routine | `c_invoice_createfrom_v` | read |  |  |
-| routine | `c_order_linetax_v` | read |  |  |
-| routine | `c_order_linetax_vt` | read |  |  |
-| routine | `m_inout_candidate_v` | read |  |  |
-| routine | `m_inout_createfrom_v` | read |  |  |
-| routine | `m_inout_line_v` | read |  |  |
-| routine | `m_inout_line_vt` | read |  |  |
-| routine | `m_inout_lineconfirm_v` | read |  |  |
-| routine | `m_inout_lineconfirm_vt` | read |  |  |
-| routine | `rv_commissionrundetail` | read |  |  |
-| routine | `rv_orderdetail` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui` | read |
+| component | `org.adempiere.ui.zk` | read |
+| routine | `M_INOUT_CANDIDATE_V` | read |
+| routine | `c_invoice_candidate_v` | read |
+| routine | `c_invoice_createfrom_v` | read |
+| routine | `c_order_linetax_v` | read |
+| routine | `c_order_linetax_vt` | read |
+| routine | `m_inout_candidate_v` | read |
+| routine | `m_inout_createfrom_v` | read |
+| routine | `m_inout_line_v` | read |
+| routine | `m_inout_line_vt` | read |
+| routine | `m_inout_lineconfirm_v` | read |
+| routine | `m_inout_lineconfirm_vt` | read |
+| routine | `rv_commissionrundetail` | read |
+| routine | `rv_orderdetail` | read |
 
 ## Schema history
 
@@ -239,8 +241,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.C_Department_ID` | unexplained |
 | `mandatory_but_nullable` | `columns.M_AttributeSetInstance_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_orderline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

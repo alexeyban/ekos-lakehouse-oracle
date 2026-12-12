@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.16c826
+version: 2.b690df
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__A_ASSET_INFO_OTH
 
+The silver table `silver_ADEMPIERE.A_ASSET_INFO_OTH` holds the source table `ADEMPIERE.A_ASSET_INFO_OTH` cleaned and typed for use: 26 column(s) checked by 10 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.A_ASSET_INFO_OTH](../../../source/tables/adempiere.a_asset_info_oth.md) |
+| Source | [ADEMPIERE.A_ASSET_INFO_OTH](../../../source/data-model/a/a_asset_info_oth.md) |
 | Bronze | `bronze_idem_ADEMPIERE.A_ASSET_INFO_OTH` |
 | Relation | `silver_ADEMPIERE.A_ASSET_INFO_OTH` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__A_ASSET_INFO_OTH.sql` |
@@ -26,49 +28,49 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.A_ASSET_INFO_OTH.AD_CLIENT_ID](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.AD_ORG_ID](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."ad_org_id"` |
-| `A_ASSET_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.A_ASSET_ID](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_asset_id"` |
-| `A_ASSET_INFO_OTH_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.A_ASSET_INFO_OTH_ID](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_asset_info_oth_id"` |
-| `A_USER1` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER1](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user1"` |
-| `A_USER10` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER10](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user10"` |
-| `A_USER11` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER11](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user11"` |
-| `A_USER12` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER12](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user12"` |
-| `A_USER13` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER13](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user13"` |
-| `A_USER14` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER14](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user14"` |
-| `A_USER15` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER15](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user15"` |
-| `A_USER2` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER2](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user2"` |
-| `A_USER3` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER3](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user3"` |
-| `A_USER4` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER4](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user4"` |
-| `A_USER5` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER5](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user5"` |
-| `A_USER6` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER6](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user6"` |
-| `A_USER7` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER7](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user7"` |
-| `A_USER8` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER8](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user8"` |
-| `A_USER9` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER9](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_user9"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.CREATED](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.CREATEDBY](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.ISACTIVE](../../../source/tables/adempiere.a_asset_info_oth.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `TEXT` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.TEXT](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."text"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.UPDATED](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.UPDATEDBY](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."updatedby"` |
-| `A_ASSET_INFO_OTH_UU` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_ASSET_INFO_OTH_UU](../../../source/tables/adempiere.a_asset_info_oth.md) | `latest."a_asset_info_oth_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | unique, not_null | [ADEMPIERE.A_ASSET_INFO_OTH.AD_CLIENT_ID](../../../source/data-model/a/a_asset_info_oth.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.AD_ORG_ID](../../../source/data-model/a/a_asset_info_oth.md) | `latest."ad_org_id"` |
+| `A_ASSET_ID` | `bigint` | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.A_ASSET_ID](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_asset_id"` |
+| `A_ASSET_INFO_OTH_ID` | `bigint` | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.A_ASSET_INFO_OTH_ID](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_asset_info_oth_id"` |
+| `A_USER1` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER1](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user1"` |
+| `A_USER10` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER10](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user10"` |
+| `A_USER11` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER11](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user11"` |
+| `A_USER12` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER12](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user12"` |
+| `A_USER13` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER13](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user13"` |
+| `A_USER14` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER14](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user14"` |
+| `A_USER15` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER15](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user15"` |
+| `A_USER2` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER2](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user2"` |
+| `A_USER3` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER3](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user3"` |
+| `A_USER4` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER4](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user4"` |
+| `A_USER5` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER5](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user5"` |
+| `A_USER6` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER6](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user6"` |
+| `A_USER7` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER7](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user7"` |
+| `A_USER8` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER8](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user8"` |
+| `A_USER9` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_USER9](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_user9"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.CREATED](../../../source/data-model/a/a_asset_info_oth.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.CREATEDBY](../../../source/data-model/a/a_asset_info_oth.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.ISACTIVE](../../../source/data-model/a/a_asset_info_oth.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `TEXT` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.TEXT](../../../source/data-model/a/a_asset_info_oth.md) | `latest."text"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.UPDATED](../../../source/data-model/a/a_asset_info_oth.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.A_ASSET_INFO_OTH.UPDATEDBY](../../../source/data-model/a/a_asset_info_oth.md) | `latest."updatedby"` |
+| `A_ASSET_INFO_OTH_UU` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_OTH.A_ASSET_INFO_OTH_UU](../../../source/data-model/a/a_asset_info_oth.md) | `latest."a_asset_info_oth_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | unique | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `A_ASSET_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `A_ASSET_INFO_OTH_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | unique | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `A_ASSET_ID` | not_null | not-null | the source column is NOT NULL |
+| `A_ASSET_INFO_OTH_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

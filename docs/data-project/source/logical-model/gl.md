@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.5c7d3a
+version: 2.f2c1cb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — GL
@@ -23,7 +23,7 @@ erDiagram
   GL_BUDGET {
     identifier gl_budget_id PK "Budget"
     flag isprimary "Primary"
-    text budgetstatus "Budget Status"
+    code budgetstatus "Budget Status"
     text gl_budget_uu "GL_Budget_UU"
   }
   GL_BUDGETCONTROL {
@@ -31,14 +31,14 @@ erDiagram
     text help "Comment/Help"
     identifier c_acctschema_id FK "Accounting Schema"
     identifier gl_budget_id FK "Budget"
-    text commitmenttype "Commitment Type"
+    code commitmenttype "Commitment Type"
     flag isbeforeapproval "Before Approval"
-    text budgetcontrolscope "Control Scope"
+    code budgetcontrolscope "Control Scope"
     text gl_budgetcontrol_uu "GL_BudgetControl_UU"
   }
   GL_CATEGORY {
     identifier gl_category_id PK "GL Category"
-    text categorytype "Category Type"
+    code categorytype "Category Type"
     flag isdefault "Default"
     text docbasetype
     text gl_category_uu "GL_Category_UU"
@@ -55,7 +55,7 @@ erDiagram
   GL_DISTRIBUTION {
     identifier gl_distribution_id PK "GL Distribution"
     text help "Comment/Help"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     identifier c_doctype_id FK "Document Type"
     identifier c_acctschema_id FK "Accounting Schema"
     flag anyorg "Any Organization"
@@ -146,11 +146,11 @@ erDiagram
     identifier c_acctschema_id FK "Accounting Schema"
     identifier c_doctype_id FK "Document Type"
     text documentno "Document No"
-    text docstatus "Document Status"
-    text docaction "Document Action"
+    code docstatus "Document Status"
+    code docaction "Document Action"
     flag isapproved "Approved"
     flag isprinted "Printed"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     identifier gl_budget_id FK "Budget"
     identifier gl_category_id FK "GL Category"
     timestamp datedoc "Document Date"
@@ -174,7 +174,7 @@ erDiagram
   GL_JOURNALBATCH {
     identifier gl_journalbatch_id PK "Journal Batch"
     text documentno "Document No"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     identifier gl_category_id FK "GL Category"
     timestamp datedoc "Document Date"
     timestamp dateacct "Account Date"
@@ -187,8 +187,8 @@ erDiagram
     flag processed "Processed"
     text copyfrom "Copy From"
     identifier c_doctype_id FK "Document Type"
-    text docstatus "Document Status"
-    text docaction "Document Action"
+    code docstatus "Document Status"
+    code docaction "Document Action"
     flag isapproved "Approved"
     identifier reversal_id FK "Reversal ID"
     text gl_journalbatch_uu "GL_JournalBatch_UU"
@@ -202,7 +202,7 @@ erDiagram
     identifier gl_category_id FK "GL Category"
     text generategljournal "Generate GL Journal"
     identifier c_acctschema_id FK "Accounting Schema"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     text gl_journalgenerator_uu "GL_JournalGenerator_UU"
   }
   GL_JOURNALGENERATORLINE {
@@ -212,7 +212,7 @@ erDiagram
     number seqno "Sequence"
     identifier c_elementvaluedr_id "Account DR"
     identifier c_elementvaluecr_id FK "Account CR"
-    text bpdimensiontype "Type of BP Dimension"
+    code bpdimensiontype "Type of BP Dimension"
     identifier c_bpartner_id FK "Business Partner"
     text bpcolumn "BP Column"
     flag iscopyalldimensions "Copy All Dimensions"
@@ -284,3 +284,5 @@ erDiagram
   GL_JOURNALGENERATORLINE ||--o{ GL_JOURNALGENERATORSOURCE : "Generator Line"
   GL_JOURNAL ||--o{ GL_JOURNALLINE : "Journal"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [GL_BUDGET.budgetstatus](../../source/data-model/gl/gl_budget.md#codes), [GL_BUDGETCONTROL.commitmenttype](../../source/data-model/gl/gl_budgetcontrol.md#codes), [GL_BUDGETCONTROL.budgetcontrolscope](../../source/data-model/gl/gl_budgetcontrol.md#codes), [GL_CATEGORY.categorytype](../../source/data-model/gl/gl_category.md#codes), [GL_DISTRIBUTION.postingtype](../../source/data-model/gl/gl_distribution.md#codes), [GL_JOURNAL.docstatus](../../source/data-model/gl/gl_journal.md#codes), [GL_JOURNAL.docaction](../../source/data-model/gl/gl_journal.md#codes), [GL_JOURNAL.postingtype](../../source/data-model/gl/gl_journal.md#codes), [GL_JOURNALBATCH.postingtype](../../source/data-model/gl/gl_journalbatch.md#codes), [GL_JOURNALBATCH.docstatus](../../source/data-model/gl/gl_journalbatch.md#codes), [GL_JOURNALBATCH.docaction](../../source/data-model/gl/gl_journalbatch.md#codes), [GL_JOURNALGENERATOR.postingtype](../../source/data-model/gl/gl_journalgenerator.md#codes), [GL_JOURNALGENERATORLINE.bpdimensiontype](../../source/data-model/gl/gl_journalgeneratorline.md#codes).

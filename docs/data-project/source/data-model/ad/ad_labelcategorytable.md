@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.36fed2
+version: 2.2fac4f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_LABELCATEGORYTABLE
@@ -22,22 +22,24 @@ Application model: `org.compiere.model.X_AD_LabelCategoryTable`, access level 6 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_labelcategorytable_id` | numeric(10,0) | PK | yes | Label Category Table Access |  |  |  |
-| `ad_labelcategorytable_uu` | character varying(36) |  |  | Label Category Table Access |  |  |  |
-| `ad_client_id` | numeric(10,0) |  |  | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `created` | timestamp without time zone |  |  | Created |  |  |  |
-| `createdby` | numeric(10,0) |  |  | Created By |  |  |  |
-| `updated` | timestamp without time zone |  |  | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  |  | Updated By |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `ad_labelcategory_id` | numeric(10,0) |  | yes | Label Category | [AD_LABELCATEGORY](../../../source/data-model/ad/ad_labelcategory.md) |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_labelcategorytable_id` | Label Category Table Access | numeric(10,0) | PK | yes | Label Category Table Access; default `NULL::numeric` |
+| `ad_labelcategorytable_uu` | Label Category Table Access | character varying(36) |  |  | Label Category Table Access; default `NULL::character varying` |
+| `ad_client_id` | Tenant | numeric(10,0) |  |  | Tenant for this installation.; default `NULL::numeric` |
+| `ad_org_id` | Organization | numeric(10,0) |  |  | Organizational entity within tenant; default `NULL::numeric` |
+| `created` | Created | timestamp without time zone |  |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  |  | User who created this records; default `NULL::numeric` |
+| `updated` | Updated | timestamp without time zone |  |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  |  | User who updated this records; default `NULL::numeric` |
+| `isactive` | Active | character(1) |  |  | The record is active in the system; default `'Y'::bpchar` |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `ad_labelcategory_id` | Label Category | numeric(10,0) | → [AD_LABELCATEGORY](../../../source/data-model/ad/ad_labelcategory.md) | yes | Category of a Label |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes | Database Table information |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -85,26 +87,29 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 30 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2022-05-13T11:18 | iD10 | `add_column` | IsActive | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | AD_LabelCategory_ID | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | Created | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | AD_LabelCategoryTable_UU | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | AD_Table_ID | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | Updated | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `create_table` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | Updated | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `create_table` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | AD_Table_ID | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | AD_Org_ID | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | CreatedBy | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_column` | UpdatedBy | IDEMPIERE-5259 |
+release: iD10 (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-5259 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2022-05-13T11:18 | `add_column` | IsActive |
+| 2022-05-13T11:18 | `add_constraint` |  |
+| 2022-05-13T11:18 | `add_column` | AD_LabelCategory_ID |
+| 2022-05-13T11:18 | `add_column` | Created |
+| 2022-05-13T11:18 | `add_column` | AD_LabelCategoryTable_UU |
+| 2022-05-13T11:18 | `add_column` | AD_Table_ID |
+| 2022-05-13T11:18 | `add_column` | Updated |
+| 2022-05-13T11:18 | `create_table` |  |
+| 2022-05-13T11:18 | `add_column` | Updated |
+| 2022-05-13T11:18 | `create_table` |  |
+| 2022-05-13T11:18 | `add_constraint` |  |
+| 2022-05-13T11:18 | `add_column` | AD_Table_ID |
+| 2022-05-13T11:18 | `add_column` | AD_Org_ID |
+| 2022-05-13T11:18 | `add_column` | CreatedBy |
+| 2022-05-13T11:18 | `add_column` | UpdatedBy |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_labelcategorytable.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

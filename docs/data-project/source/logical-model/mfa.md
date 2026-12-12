@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.e8eebd
+version: 2.86394e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — MFA
@@ -24,11 +24,11 @@ erDiagram
     identifier mfa_method_id PK "MFA Method"
     text help "Comment/Help"
     text mfa_method_uu "MFA_Method_UU"
-    text method "Method"
-    text mfatype "MFA Type"
+    code method "Method"
+    code mfatype "MFA Type"
     text mfaissuer "Issuer"
     number mfaallowedtimediscrepancy "Allowed Time Period Discrepancy"
-    text mfatimeprovider "Time Provider"
+    code mfatimeprovider "Time Provider"
     text mfatimeserver "Time Server"
     number expireinminutes "Expire in Minutes"
     identifier r_mailtext_id FK "Mail Template"
@@ -69,3 +69,5 @@ erDiagram
   MFA_METHOD ||--o{ MFA_REGISTRATION : "MFA Method"
   MFA_METHOD ||--o{ MFA_RULE : "MFA Method"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [MFA_METHOD.method](../../source/data-model/mfa/mfa_method.md#codes), [MFA_METHOD.mfatype](../../source/data-model/mfa/mfa_method.md#codes), [MFA_METHOD.mfatimeprovider](../../source/data-model/mfa/mfa_method.md#codes).

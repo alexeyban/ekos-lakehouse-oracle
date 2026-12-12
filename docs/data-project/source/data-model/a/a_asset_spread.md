@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.9c6fe0
+version: 2.ea417f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_SPREAD
@@ -20,35 +20,37 @@ Area [A](../../../source/data-model/a/index.md) · class **business** (proposed)
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_spread_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `description` | character varying(255) |  |  |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `a_asset_spread_type` | character varying(20) |  |  |  |  |  |  |
-| `a_period_10` | numeric |  | yes |  |  |  |  |
-| `a_period_12` | numeric |  | yes |  |  |  |  |
-| `a_period_14` | numeric |  | yes |  |  |  |  |
-| `a_period_3` | numeric |  | yes |  |  |  |  |
-| `a_period_5` | numeric |  | yes |  |  |  |  |
-| `a_period_7` | numeric |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `a_period_9` | numeric |  | yes |  |  |  |  |
-| `a_period_8` | numeric |  | yes |  |  |  |  |
-| `a_period_6` | numeric |  | yes |  |  |  |  |
-| `a_period_4` | numeric |  | yes |  |  |  |  |
-| `a_period_2` | numeric |  | yes |  |  |  |  |
-| `a_period_13` | numeric |  | yes |  |  |  |  |
-| `a_period_11` | numeric |  | yes |  |  |  |  |
-| `a_period_1` | numeric |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `a_asset_spread_uu` | character varying(36) |  |  |  |  |  |  |
+25 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | required | notes |
+|---|---|---|---|
+| `a_asset_spread_id` | numeric(10,0) | yes |  |
+| `description` | character varying(255) |  |  |
+| `ad_client_id` | numeric(10,0) | yes |  |
+| `a_asset_spread_type` | character varying(20) |  |  |
+| `a_period_10` | numeric | yes |  |
+| `a_period_12` | numeric | yes |  |
+| `a_period_14` | numeric | yes |  |
+| `a_period_3` | numeric | yes |  |
+| `a_period_5` | numeric | yes |  |
+| `a_period_7` | numeric | yes |  |
+| `updatedby` | numeric(10,0) | yes |  |
+| `updated` | timestamp without time zone | yes | default `statement_timestamp()` |
+| `isactive` | character(1) | yes |  |
+| `createdby` | numeric(10,0) | yes |  |
+| `created` | timestamp without time zone | yes | default `statement_timestamp()` |
+| `a_period_9` | numeric | yes |  |
+| `a_period_8` | numeric | yes |  |
+| `a_period_6` | numeric | yes |  |
+| `a_period_4` | numeric | yes |  |
+| `a_period_2` | numeric | yes |  |
+| `a_period_13` | numeric | yes |  |
+| `a_period_11` | numeric | yes |  |
+| `a_period_1` | numeric | yes |  |
+| `ad_org_id` | numeric(10,0) | yes |  |
+| `a_asset_spread_uu` | character varying(36) |  | default `NULL::character varying` |
+
+key is given for 1 of 25 rows only: `a_asset_spread_id` (PK).
 
 ## Check constraints
 
@@ -109,8 +111,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_spread.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

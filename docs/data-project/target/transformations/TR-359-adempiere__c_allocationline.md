@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.dc63ce
+version: 2.9df603
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-359 ADEMPIERE__C_ALLOCATIONLINE
 
+How `silver_ADEMPIERE.C_ALLOCATIONLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-359 |
-| Input | `bronze_idem_ADEMPIERE.C_ALLOCATIONLINE` (from [ADEMPIERE.C_ALLOCATIONLINE](../../source/tables/adempiere.c_allocationline.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_ALLOCATIONLINE` (from [ADEMPIERE.C_ALLOCATIONLINE](../../source/data-model/c/c_allocationline.md)) |
 | Output | `silver_ADEMPIERE.C_ALLOCATIONLINE` — [model page](../../target/silver/tables/adempiere__c_allocationline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,16 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1211 | `silver_ADEMPIERE.C_ALLOCATIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMOUNT`, `CREATED`, `CREATEDBY`, `C_ALLOCATIONHDR_ID`, `C_ALLOCATIONLINE_ID`, `DISCOUNTAMT`, `ISACTIVE`, `UPDATED`, `UPDATEDBY`, `WRITEOFFAMT` never NULL. | not_null (12 columns): not run 12 |
-| CON-2055 | `silver_ADEMPIERE.C_ALLOCATIONLINE` has one row per `C_ALLOCATIONLINE_ID`. | unique: not run |
-| CON-3819 | `ADEMPIERE__C_ALLOCATIONLINE`.`C_ALLOCATIONHDR_ID` references ADEMPIERE__C_ALLOCATIONHDR."C_ALLOCATIONHDR_ID". | relationships → ADEMPIERE__C_ALLOCATIONHDR."C_ALLOCATIONHDR_ID": not run |
-| CON-3820 | `ADEMPIERE__C_ALLOCATIONLINE`.`C_BANKTRANSFER_ID` references ADEMPIERE__C_BANKTRANSFER."C_BANKTRANSFER_ID". | relationships → ADEMPIERE__C_BANKTRANSFER."C_BANKTRANSFER_ID": not run |
-| CON-3821 | `ADEMPIERE__C_ALLOCATIONLINE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3822 | `ADEMPIERE__C_ALLOCATIONLINE`.`C_CASHLINE_ID` references ADEMPIERE__C_CASHLINE."C_CASHLINE_ID". | relationships → ADEMPIERE__C_CASHLINE."C_CASHLINE_ID": not run |
-| CON-3823 | `ADEMPIERE__C_ALLOCATIONLINE`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-3824 | `ADEMPIERE__C_ALLOCATIONLINE`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
-| CON-3825 | `ADEMPIERE__C_ALLOCATIONLINE`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
-| CON-3826 | `ADEMPIERE__C_ALLOCATIONLINE`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
+| CON-1752 | `silver_ADEMPIERE.C_ALLOCATIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMOUNT`, `CREATED`, `CREATEDBY`, `C_ALLOCATIONHDR_ID`, `C_ALLOCATIONLINE_ID`, `DISCOUNTAMT`, `ISACTIVE`, `UPDATED`, `UPDATEDBY`, `WRITEOFFAMT` never NULL. | not_null (12 columns): not run 12 |
+| CON-2596 | `silver_ADEMPIERE.C_ALLOCATIONLINE` has one row per `C_ALLOCATIONLINE_ID`. | unique: not run |
+
+- **8 foreign key rules** of one kind, like `ADEMPIERE__C_ALLOCATIONLINE`.`C_ALLOCATIONHDR_ID` references ADEMPIERE__C_ALLOCATIONHDR."C_ALLOCATIONHDR_ID" on `C_ALLOCATIONHDR_ID`, `C_BANKTRANSFER_ID`, `C_BPARTNER_ID`, `C_CASHLINE_ID`, `C_CHARGE_ID`, `C_INVOICE_ID`, `C_ORDER_ID`, `C_PAYMENT_ID` (CON-4360 to CON-4367; tests: not run 8).
 
 ## Error handling
 
@@ -66,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_allocationline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

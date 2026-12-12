@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d8a981
+version: 2.41eac6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__HR_LISTTYPE
 
+The silver table `silver_ADEMPIERE.HR_LISTTYPE` holds the source table `ADEMPIERE.HR_LISTTYPE` cleaned and typed for use: 12 column(s) checked by 10 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.HR_LISTTYPE](../../../source/tables/adempiere.hr_listtype.md) |
+| Source | [ADEMPIERE.HR_LISTTYPE](../../../source/data-model/hr/hr_listtype.md) |
 | Bronze | `bronze_idem_ADEMPIERE.HR_LISTTYPE` |
 | Relation | `silver_ADEMPIERE.HR_LISTTYPE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__HR_LISTTYPE.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.HR_LISTTYPE.NAME](../../../source/tables/adempiere.hr_listtype.md) | `latest."name"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_LISTTYPE.AD_ORG_ID](../../../source/tables/adempiere.hr_listtype.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_LISTTYPE.CREATED](../../../source/tables/adempiere.hr_listtype.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_LISTTYPE.CREATEDBY](../../../source/tables/adempiere.hr_listtype.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.HR_LISTTYPE.DESCRIPTION](../../../source/tables/adempiere.hr_listtype.md) | `latest."description"` |
-| `HR_LISTTYPE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.HR_LISTTYPE.HR_LISTTYPE_ID](../../../source/tables/adempiere.hr_listtype.md) | `latest."hr_listtype_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.HR_LISTTYPE.ISACTIVE](../../../source/tables/adempiere.hr_listtype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_LISTTYPE.UPDATED](../../../source/tables/adempiere.hr_listtype.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_LISTTYPE.UPDATEDBY](../../../source/tables/adempiere.hr_listtype.md) | `latest."updatedby"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_LISTTYPE.AD_CLIENT_ID](../../../source/tables/adempiere.hr_listtype.md) | `latest."ad_client_id"` |
-| `VALUE` | `varchar` |  |  | [ADEMPIERE.HR_LISTTYPE.VALUE](../../../source/tables/adempiere.hr_listtype.md) | `latest."value"` |
-| `HR_LISTTYPE_UU` | `varchar` |  |  | [ADEMPIERE.HR_LISTTYPE.HR_LISTTYPE_UU](../../../source/tables/adempiere.hr_listtype.md) | `latest."hr_listtype_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `NAME` | `varchar` | not_null | [ADEMPIERE.HR_LISTTYPE.NAME](../../../source/data-model/hr/hr_listtype.md) | `latest."name"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.HR_LISTTYPE.AD_ORG_ID](../../../source/data-model/hr/hr_listtype.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_LISTTYPE.CREATED](../../../source/data-model/hr/hr_listtype.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_LISTTYPE.CREATEDBY](../../../source/data-model/hr/hr_listtype.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.HR_LISTTYPE.DESCRIPTION](../../../source/data-model/hr/hr_listtype.md) | `latest."description"` |
+| `HR_LISTTYPE_ID` | `bigint` | unique, not_null | [ADEMPIERE.HR_LISTTYPE.HR_LISTTYPE_ID](../../../source/data-model/hr/hr_listtype.md) | `latest."hr_listtype_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.HR_LISTTYPE.ISACTIVE](../../../source/data-model/hr/hr_listtype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_LISTTYPE.UPDATED](../../../source/data-model/hr/hr_listtype.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_LISTTYPE.UPDATEDBY](../../../source/data-model/hr/hr_listtype.md) | `latest."updatedby"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.HR_LISTTYPE.AD_CLIENT_ID](../../../source/data-model/hr/hr_listtype.md) | `latest."ad_client_id"` |
+| `VALUE` | `varchar` |  | [ADEMPIERE.HR_LISTTYPE.VALUE](../../../source/data-model/hr/hr_listtype.md) | `latest."value"` |
+| `HR_LISTTYPE_UU` | `varchar` |  | [ADEMPIERE.HR_LISTTYPE.HR_LISTTYPE_UU](../../../source/data-model/hr/hr_listtype.md) | `latest."hr_listtype_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `HR_LISTTYPE_ID` | unique | primary-key | the source's primary key | — |
-| `HR_LISTTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `HR_LISTTYPE_ID` | unique | primary-key | the source's primary key |
+| `HR_LISTTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

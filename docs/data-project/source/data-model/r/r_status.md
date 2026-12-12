@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c59c97
+version: 2.e2986a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # R_STATUS
@@ -22,33 +22,33 @@ Application model: `org.compiere.model.X_R_Status`, access level 6 - System - Cl
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `r_status_id` | numeric(10,0) | PK | yes | Status |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `isopen` | character(1) |  | yes | Open Status |  |  |  |
-| `isclosed` | character(1) |  | yes | Closed Status |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `next_status_id` | numeric(10,0) |  |  | Next Status | [R_STATUS](../../../source/data-model/r/r_status.md) |  |  |
-| `update_status_id` | numeric(10,0) |  |  | Update Status | [R_STATUS](../../../source/data-model/r/r_status.md) |  |  |
-| `timeoutdays` | numeric(10,0) |  |  | Timeout in Days |  |  |  |
-| `iswebcanupdate` | character(1) |  | yes | Web Can Update |  |  |  |
-| `isfinalclose` | character(1) |  | yes | Final Close |  |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `r_statuscategory_id` | numeric(10,0) |  | yes | Status Category | [R_STATUSCATEGORY](../../../source/data-model/r/r_statuscategory.md) |  |  |
-| `r_status_uu` | character varying(36) |  |  | R_Status_UU |  |  |  |
+23 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `r_status_id` | Status | numeric(10,0) | PK | yes |  | Request Status |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `isopen` | Open Status | character(1) |  | yes | `Y` yes, `N` no | The status is closed; default `'N'::bpchar` |
+| `isclosed` | Closed Status | character(1) |  | yes | `Y` yes, `N` no | The status is closed; default `'N'::bpchar` |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique |
+| `next_status_id` | Next Status | numeric(10,0) | → [R_STATUS](../../../source/data-model/r/r_status.md) |  |  | Move to next status automatically after timeout |
+| `update_status_id` | Update Status | numeric(10,0) | → [R_STATUS](../../../source/data-model/r/r_status.md) (code) |  |  | Automatically change the status after entry from web |
+| `timeoutdays` | Timeout in Days | numeric(10,0) |  |  |  | Timeout in Days to change Status automatically |
+| `iswebcanupdate` | Web Can Update | character(1) |  | yes | `Y` yes, `N` no | Entry can be updated from the Web; default `'Y'::bpchar` |
+| `isfinalclose` | Final Close | character(1) |  | yes | `Y` yes, `N` no | Entries with Final Close cannot be re-opened; default `'N'::bpchar` |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first; default `0` |
+| `r_statuscategory_id` | Status Category | numeric(10,0) | → [R_STATUSCATEGORY](../../../source/data-model/r/r_statuscategory.md) | yes |  | Request Status Category |
+| `r_status_uu` | R_Status_UU | character varying(36) |  |  |  | R_Status_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -93,12 +93,12 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.server` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.server` | read |
+| component | `org.adempiere.ui.zk` | read |
 
 ## Schema history
 
@@ -122,8 +122,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | HELP | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.r_status.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

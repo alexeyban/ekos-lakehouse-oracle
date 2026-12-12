@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.1066d4
+version: 2.ec3db1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-566 ADEMPIERE__GL_JOURNALGENERATORSOURCE
 
+How `silver_ADEMPIERE.GL_JOURNALGENERATORSOURCE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-566 |
-| Input | `bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE` (from [ADEMPIERE.GL_JOURNALGENERATORSOURCE](../../source/tables/adempiere.gl_journalgeneratorsource.md)) |
+| Input | `bronze_idem_ADEMPIERE.GL_JOURNALGENERATORSOURCE` (from [ADEMPIERE.GL_JOURNALGENERATORSOURCE](../../source/data-model/gl/gl_journalgeneratorsource.md)) |
 | Output | `silver_ADEMPIERE.GL_JOURNALGENERATORSOURCE` — [model page](../../target/silver/tables/adempiere__gl_journalgeneratorsource.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1417 | `silver_ADEMPIERE.GL_JOURNALGENERATORSOURCE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMTMULTIPLIER`, `CREATED`, `CREATEDBY`, `C_ELEMENTVALUE_ID`, `GL_JOURNALGENERATORLINE_ID`, `GL_JOURNALGENERATORSOURCE_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2260 | `silver_ADEMPIERE.GL_JOURNALGENERATORSOURCE` has one row per `GL_JOURNALGENERATORSOURCE_ID`. | unique: not run |
-| CON-4785 | `ADEMPIERE__GL_JOURNALGENERATORSOURCE`.`C_ELEMENTVALUE_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
-| CON-4786 | `ADEMPIERE__GL_JOURNALGENERATORSOURCE`.`GL_CATEGORY_ID` references ADEMPIERE__GL_CATEGORY."GL_CATEGORY_ID". | relationships → ADEMPIERE__GL_CATEGORY."GL_CATEGORY_ID": not run |
-| CON-4787 | `ADEMPIERE__GL_JOURNALGENERATORSOURCE`.`GL_JOURNALGENERATORLINE_ID` references ADEMPIERE__GL_JOURNALGENERATORLINE."GL_JOURNALGENERATORLINE_ID". | relationships → ADEMPIERE__GL_JOURNALGENERATORLINE."GL_JOURNALGENERATORLINE_ID": not run |
+| CON-1958 | `silver_ADEMPIERE.GL_JOURNALGENERATORSOURCE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMTMULTIPLIER`, `CREATED`, `CREATEDBY`, `C_ELEMENTVALUE_ID`, `GL_JOURNALGENERATORLINE_ID`, `GL_JOURNALGENERATORSOURCE_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2801 | `silver_ADEMPIERE.GL_JOURNALGENERATORSOURCE` has one row per `GL_JOURNALGENERATORSOURCE_ID`. | unique: not run |
+| CON-5326 | `ADEMPIERE__GL_JOURNALGENERATORSOURCE`.`C_ELEMENTVALUE_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
+| CON-5327 | `ADEMPIERE__GL_JOURNALGENERATORSOURCE`.`GL_CATEGORY_ID` references ADEMPIERE__GL_CATEGORY."GL_CATEGORY_ID". | relationships → ADEMPIERE__GL_CATEGORY."GL_CATEGORY_ID": not run |
+| CON-5328 | `ADEMPIERE__GL_JOURNALGENERATORSOURCE`.`GL_JOURNALGENERATORLINE_ID` references ADEMPIERE__GL_JOURNALGENERATORLINE."GL_JOURNALGENERATORLINE_ID". | relationships → ADEMPIERE__GL_JOURNALGENERATORLINE."GL_JOURNALGENERATORLINE_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__gl_journalgeneratorsource-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

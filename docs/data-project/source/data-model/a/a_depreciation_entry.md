@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.07e9f1
+version: 2.6686fb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_DEPRECIATION_ENTRY
@@ -22,37 +22,37 @@ Application model: `org.compiere.model.X_A_Depreciation_Entry`, access level 3 -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_depreciation_entry_id` | numeric(10,0) | PK | yes | Depreciation Entry |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `a_entry_type` | character varying(3) |  |  | Entry Type |  |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `c_period_id` | numeric(10,0) |  | yes | Period | [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `datedoc` | timestamp without time zone |  | yes | Document Date |  |  |  |
-| `documentno` | character varying(60) |  | yes | Document No |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `processing` | character(1) |  | yes | Process Now |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `postingtype` | character(1) |  | yes | Posting Type |  |  |  |
-| `gl_category_id` | numeric(10,0) |  |  |  |  |  |  |
-| `description` | character varying(510) |  |  | Description |  |  |  |
-| `dateacct` | timestamp without time zone |  | yes | Account Date |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `c_doctype_id` | numeric(10,0) |  | yes | Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `c_acctschema_id` | numeric(10,0) |  | yes | Accounting Schema | [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `a_depreciation_entry_uu` | character varying(36) |  |  | A_Depreciation_Entry_UU |  |  |  |
-| `docstatus` | character varying(2) |  | yes | Document Status |  |  |  |
-| `docaction` | character(2) |  | yes | Document Action |  |  |  |
-| `isapproved` | character(1) |  | yes | Approved |  |  |  |
-| `posted` | character(1) |  | yes | Posted |  |  |  |
-| `processedon` | numeric |  |  | Processed On |  |  |  |
+27 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `a_depreciation_entry_id` | Depreciation Entry | numeric(10,0) | PK | yes |  | Depreciation Entry |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `a_entry_type` | Entry Type | character varying(3) |  |  | `DEP` Depreciation, `DIS` Disposals, `FOR` Forecasts, [3 more](#codes) | Entry Type |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes |  | The Currency for this record |
+| `c_period_id` | Period | numeric(10,0) | → [C_PERIOD](../../../source/data-model/c/c_period.md) | yes |  | Period of the Calendar |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `datedoc` | Document Date | timestamp without time zone |  | yes |  | Date of the Document |
+| `documentno` | Document No | character varying(60) |  | yes |  | Document sequence number of the document |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `processing` | Process Now | character(1) |  | yes | `Y` yes, `N` no | Process Now |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `postingtype` | Posting Type | character(1) |  | yes | `A` Actual, `B` Budget, `E` Commitment, [2 more](#codes) | The type of posted amount for the transaction; default `'A'::bpchar` |
+| `gl_category_id` |  | numeric(10,0) | → [GL_CATEGORY](../../../source/data-model/gl/gl_category.md) |  |  |  |
+| `description` | Description | character varying(510) |  |  |  | Optional short description of the record |
+| `dateacct` | Account Date | timestamp without time zone |  | yes |  | Accounting Date |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `c_doctype_id` | Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | yes |  | Document type or rules |
+| `c_acctschema_id` | Accounting Schema | numeric(10,0) | → [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | yes |  | Rules for accounting |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `a_depreciation_entry_uu` | A_Depreciation_Entry_UU | character varying(36) |  |  |  | A_Depreciation_Entry_UU; default `NULL::character varying` |
+| `docstatus` | Document Status | character varying(2) |  | yes | `??` Unknown, `AP` Approved, `CL` Closed, [9 more](#codes) | The current status of the document; default `'DR'::character varying` |
+| `docaction` | Document Action | character(2) |  | yes | `--` &lt;None&gt;, `AP` Approve, `CL` Close, [11 more](#codes) | The targeted status of the document; default `'CO'::bpchar` |
+| `isapproved` | Approved | character(1) |  | yes | `Y` yes, `N` no | Indicates if this document requires approval |
+| `posted` | Posted | character(1) |  | yes | `Y` yes, `N` no | Posting status; default `'N'::bpchar` |
+| `processedon` | Processed On | numeric |  |  |  | The date+time (expressed in decimal format) when the document has been processed |
 
 ## Check constraints
 
@@ -88,6 +88,50 @@ erDiagram
   C_PERIOD ||--o{ A_DEPRECIATION_ENTRY : ""
   GL_CATEGORY ||--o{ A_DEPRECIATION_ENTRY : ""
 ```
+
+## Codes
+
+The values the application's code names for 4 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_ENTRY_TYPE` | `DEP` | Depreciation |
+| `A_ENTRY_TYPE` | `DIS` | Disposals |
+| `A_ENTRY_TYPE` | `FOR` | Forecasts |
+| `A_ENTRY_TYPE` | `NEW` | New |
+| `A_ENTRY_TYPE` | `SPL` | Splits |
+| `A_ENTRY_TYPE` | `TRN` | Transfers |
+| `DOCACTION` | `--` | &lt;None&gt; |
+| `DOCACTION` | `AP` | Approve |
+| `DOCACTION` | `CL` | Close |
+| `DOCACTION` | `CO` | Complete |
+| `DOCACTION` | `IN` | Invalidate |
+| `DOCACTION` | `PO` | Post |
+| `DOCACTION` | `PR` | Prepare |
+| `DOCACTION` | `RA` | Reverse - Accrual |
+| `DOCACTION` | `RC` | Reverse - Correct |
+| `DOCACTION` | `RE` | Re-activate |
+| `DOCACTION` | `RJ` | Reject |
+| `DOCACTION` | `VO` | Void |
+| `DOCACTION` | `WC` | Wait Complete |
+| `DOCACTION` | `XL` | Unlock |
+| `DOCSTATUS` | `??` | Unknown |
+| `DOCSTATUS` | `AP` | Approved |
+| `DOCSTATUS` | `CL` | Closed |
+| `DOCSTATUS` | `CO` | Completed |
+| `DOCSTATUS` | `DR` | Drafted |
+| `DOCSTATUS` | `IN` | Invalid |
+| `DOCSTATUS` | `IP` | In Progress |
+| `DOCSTATUS` | `NA` | Not Approved |
+| `DOCSTATUS` | `RE` | Reversed |
+| `DOCSTATUS` | `VO` | Voided |
+| `DOCSTATUS` | `WC` | Waiting Confirmation |
+| `DOCSTATUS` | `WP` | Waiting Payment |
+| `POSTINGTYPE` | `A` | Actual |
+| `POSTINGTYPE` | `B` | Budget |
+| `POSTINGTYPE` | `E` | Commitment |
+| `POSTINGTYPE` | `R` | Reservation |
+| `POSTINGTYPE` | `S` | Statistical |
 
 ## How it changes
 
@@ -134,8 +178,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.C_CostCenter_ID` | unexplained |
 | `model_column_missing` | `columns.C_Department_ID` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_depreciation_entry.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

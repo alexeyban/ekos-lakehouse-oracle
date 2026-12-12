@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.37a141
+version: 2.0c9cec
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__PP_WF_NODE_ASSET
 
+The silver table `silver_ADEMPIERE.PP_WF_NODE_ASSET` holds the source table `ADEMPIERE.PP_WF_NODE_ASSET` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.PP_WF_NODE_ASSET](../../../source/tables/adempiere.pp_wf_node_asset.md) |
+| Source | [ADEMPIERE.PP_WF_NODE_ASSET](../../../source/data-model/pp/pp_wf_node_asset.md) |
 | Bronze | `bronze_idem_ADEMPIERE.PP_WF_NODE_ASSET` |
 | Relation | `silver_ADEMPIERE.PP_WF_NODE_ASSET` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PP_WF_NODE_ASSET.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `PP_WF_NODE_ASSET_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.PP_WF_NODE_ASSET.PP_WF_NODE_ASSET_ID](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."pp_wf_node_asset_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.AD_CLIENT_ID](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.AD_ORG_ID](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.CREATED](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.CREATEDBY](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.UPDATED](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.UPDATEDBY](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."updatedby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.ISACTIVE](../../../source/tables/adempiere.pp_wf_node_asset.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_WF_NODE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID" | [ADEMPIERE.PP_WF_NODE_ASSET.AD_WF_NODE_ID](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."ad_wf_node_id"` |
-| `A_ASSET_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | [ADEMPIERE.PP_WF_NODE_ASSET.A_ASSET_ID](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."a_asset_id"` |
-| `SEQNO` | `bigint` |  | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.SEQNO](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."seqno"` |
-| `PP_WF_NODE_ASSET_UU` | `varchar` |  |  | [ADEMPIERE.PP_WF_NODE_ASSET.PP_WF_NODE_ASSET_UU](../../../source/tables/adempiere.pp_wf_node_asset.md) | `latest."pp_wf_node_asset_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `PP_WF_NODE_ASSET_ID` | `bigint` | unique, not_null | [ADEMPIERE.PP_WF_NODE_ASSET.PP_WF_NODE_ASSET_ID](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."pp_wf_node_asset_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.AD_CLIENT_ID](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.AD_ORG_ID](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.CREATED](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.CREATEDBY](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.UPDATED](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.UPDATEDBY](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."updatedby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.ISACTIVE](../../../source/data-model/pp/pp_wf_node_asset.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_WF_NODE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID" | [ADEMPIERE.PP_WF_NODE_ASSET.AD_WF_NODE_ID](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."ad_wf_node_id"` |
+| `A_ASSET_ID` | `bigint` | not_null, relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | [ADEMPIERE.PP_WF_NODE_ASSET.A_ASSET_ID](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."a_asset_id"` |
+| `SEQNO` | `bigint` | not_null | [ADEMPIERE.PP_WF_NODE_ASSET.SEQNO](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."seqno"` |
+| `PP_WF_NODE_ASSET_UU` | `varchar` |  | [ADEMPIERE.PP_WF_NODE_ASSET.PP_WF_NODE_ASSET_UU](../../../source/data-model/pp/pp_wf_node_asset.md) | `latest."pp_wf_node_asset_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `PP_WF_NODE_ASSET_ID` | unique | primary-key | the source's primary key | — |
-| `PP_WF_NODE_ASSET_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_WF_NODE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_WF_NODE_ID` | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID" | foreign-key | foreign key ADWFNODE_PPWFNODEASSET | — |
-| `A_ASSET_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `A_ASSET_ID` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | foreign-key | foreign key AASSET_PPWFNODEASSET | — |
-| `SEQNO` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `PP_WF_NODE_ASSET_ID` | unique | primary-key | the source's primary key |
+| `PP_WF_NODE_ASSET_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `AD_WF_NODE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_WF_NODE_ID` | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID" | foreign-key | foreign key ADWFNODE_PPWFNODEASSET |
+| `A_ASSET_ID` | not_null | not-null | the source column is NOT NULL |
+| `A_ASSET_ID` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | foreign-key | foreign key AASSET_PPWFNODEASSET |
+| `SEQNO` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

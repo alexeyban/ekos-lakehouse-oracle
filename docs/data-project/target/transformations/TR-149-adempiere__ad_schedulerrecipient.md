@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.3ba7b6
+version: 2.4a721c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-149 ADEMPIERE__AD_SCHEDULERRECIPIENT
 
+How `silver_ADEMPIERE.AD_SCHEDULERRECIPIENT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-149 |
-| Input | `bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT` (from [ADEMPIERE.AD_SCHEDULERRECIPIENT](../../source/tables/adempiere.ad_schedulerrecipient.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_SCHEDULERRECIPIENT` (from [ADEMPIERE.AD_SCHEDULERRECIPIENT](../../source/data-model/ad/ad_schedulerrecipient.md)) |
 | Output | `silver_ADEMPIERE.AD_SCHEDULERRECIPIENT` — [model page](../../target/silver/tables/adempiere__ad_schedulerrecipient.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,12 +46,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1002 | `silver_ADEMPIERE.AD_SCHEDULERRECIPIENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_SCHEDULERRECIPIENT_ID`, `AD_SCHEDULER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISUPLOAD`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-1848 | `silver_ADEMPIERE.AD_SCHEDULERRECIPIENT` has one row per `AD_SCHEDULERRECIPIENT_ID`. | unique: not run |
-| CON-3052 | `ADEMPIERE__AD_SCHEDULERRECIPIENT`.`AD_AUTHORIZATIONACCOUNT_ID` references ADEMPIERE__AD_AUTHORIZATIONACCOUNT."AD_AUTHORIZATIONACCOUNT_ID". | relationships → ADEMPIERE__AD_AUTHORIZATIONACCOUNT."AD_AUTHORIZATIONACCOUNT_ID": not run |
-| CON-3053 | `ADEMPIERE__AD_SCHEDULERRECIPIENT`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-3054 | `ADEMPIERE__AD_SCHEDULERRECIPIENT`.`AD_SCHEDULER_ID` references ADEMPIERE__AD_SCHEDULER."AD_SCHEDULER_ID". | relationships → ADEMPIERE__AD_SCHEDULER."AD_SCHEDULER_ID": not run |
-| CON-3055 | `ADEMPIERE__AD_SCHEDULERRECIPIENT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1543 | `silver_ADEMPIERE.AD_SCHEDULERRECIPIENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_SCHEDULERRECIPIENT_ID`, `AD_SCHEDULER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISUPLOAD`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2389 | `silver_ADEMPIERE.AD_SCHEDULERRECIPIENT` has one row per `AD_SCHEDULERRECIPIENT_ID`. | unique: not run |
+| CON-3593 | `ADEMPIERE__AD_SCHEDULERRECIPIENT`.`AD_AUTHORIZATIONACCOUNT_ID` references ADEMPIERE__AD_AUTHORIZATIONACCOUNT."AD_AUTHORIZATIONACCOUNT_ID". | relationships → ADEMPIERE__AD_AUTHORIZATIONACCOUNT."AD_AUTHORIZATIONACCOUNT_ID": not run |
+| CON-3594 | `ADEMPIERE__AD_SCHEDULERRECIPIENT`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
+| CON-3595 | `ADEMPIERE__AD_SCHEDULERRECIPIENT`.`AD_SCHEDULER_ID` references ADEMPIERE__AD_SCHEDULER."AD_SCHEDULER_ID". | relationships → ADEMPIERE__AD_SCHEDULER."AD_SCHEDULER_ID": not run |
+| CON-3596 | `ADEMPIERE__AD_SCHEDULERRECIPIENT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_schedulerrecipient-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.1d36ba
+version: 2.d7c3d3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_TABLE
@@ -22,45 +22,45 @@ Application model: `org.compiere.model.X_AD_Table`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_table_id` | numeric(10,0) | PK | yes | Table |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `tablename` | character varying(60) |  | yes | DB Table Name |  |  |  |
-| `isview` | character(1) |  | yes | View |  |  |  |
-| `accesslevel` | character(1) |  | yes | Data Access Level |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `ad_window_id` | numeric(10,0) |  |  | Window | [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  |
-| `ad_val_rule_id` | numeric(10,0) |  |  | Dynamic Validation | [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  |
-| `loadseq` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `issecurityenabled` | character(1) |  | yes | Security enabled |  |  |  |
-| `isdeleteable` | character(1) |  | yes | Records deletable |  |  |  |
-| `ishighvolume` | character(1) |  | yes | High Volume |  |  |  |
-| `importtable` | character(1) |  |  | Import Table |  |  |  |
-| `ischangelog` | character(1) |  | yes | Maintain Change Log |  |  |  |
-| `replicationtype` | character(1) |  | yes | Replication Type |  |  |  |
-| `po_window_id` | numeric(10,0) |  |  | PO Window | [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  |
-| `copycolumnsfromtable` | character varying(1) |  |  | Copy Columns From Table |  |  |  |
-| `iscentrallymaintained` | character(1) |  |  | Centrally maintained |  |  |  |
-| `ad_table_uu` | character varying(36) |  |  | AD_Table_UU |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `databaseviewdrop` | character(1) |  |  | Drop view |  |  |  |
-| `copycomponentsfromview` | character(1) |  |  | Copy Components From View |  |  |  |
-| `createwindowfromtable` | character(1) |  |  | Create Window From Table |  |  |  |
-| `isshowindrilloptions` | character(1) |  |  | Show In Drill Options |  |  |  |
-| `ispartition` | character(1) |  | yes | Partition |  |  |  |
-| `createpartition` | character(1) |  |  | Create/update partition |  |  |  |
+35 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_table_id` | Table | numeric(10,0) | PK | yes |  | Database Table information |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `tablename` | DB Table Name | character varying(60) |  | yes |  | Name of the table in the database |
+| `isview` | View | character(1) |  | yes | `Y` yes, `N` no | This is a view; default `'N'::bpchar` |
+| `accesslevel` | Data Access Level | character(1) |  | yes | `1` Organization, `2` Client only, `3` Client+Organization, [3 more](#codes) | Access Level required |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'D'::character varying` |
+| `ad_window_id` | Window | numeric(10,0) | → [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  | Data entry or display window |
+| `ad_val_rule_id` | Dynamic Validation | numeric(10,0) | → [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  | Dynamic Validation Rule |
+| `loadseq` | Sequence | numeric(10,0) |  |  |  | Sequence |
+| `issecurityenabled` | Security enabled | character(1) |  | yes | `Y` yes, `N` no | If security is enabled, user access to data can be restricted via Roles; default `'N'::bpchar` |
+| `isdeleteable` | Records deletable | character(1) |  | yes | `Y` yes, `N` no | Indicates if records can be deleted from the database; default `'Y'::bpchar` |
+| `ishighvolume` | High Volume | character(1) |  | yes | `Y` yes, `N` no | Use Search instead of Pick list; default `'N'::bpchar` |
+| `importtable` | Import Table | character(1) |  |  |  | Import Table Columns from Database |
+| `ischangelog` | Maintain Change Log | character(1) |  | yes | `Y` yes, `N` no | Maintain a log of changes; default `'N'::bpchar` |
+| `replicationtype` | Replication Type | character(1) |  | yes | `B` Broadcast, `L` Local, `M` Merge, [1 more](#codes) | Type of Data Replication; default `'L'::bpchar` |
+| `po_window_id` | PO Window | numeric(10,0) | → [AD_WINDOW](../../../source/data-model/ad/ad_window.md) (code) |  |  | Purchase Order Window |
+| `copycolumnsfromtable` | Copy Columns From Table | character varying(1) |  |  |  | Copy Columns From Table |
+| `iscentrallymaintained` | Centrally maintained | character(1) |  |  | `Y` yes, `N` no | Information maintained in System Element table; default `'Y'::bpchar` |
+| `ad_table_uu` | AD_Table_UU | character varying(36) |  |  |  | AD_Table_UU; default `NULL::character varying` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now; default `NULL::bpchar` |
+| `databaseviewdrop` | Drop view | character(1) |  |  |  | Drop view; default `NULL::bpchar` |
+| `copycomponentsfromview` | Copy Components From View | character(1) |  |  |  | Copy Components From View; default `NULL::bpchar` |
+| `createwindowfromtable` | Create Window From Table | character(1) |  |  |  | Create Window From Table; default `NULL::bpchar` |
+| `isshowindrilloptions` | Show In Drill Options | character(1) |  |  | `Y` yes, `N` no | This parameter enables the table to be displayed in Drill Assistant - Table tab; default `'Y'::bpchar` |
+| `ispartition` | Partition | character(1) |  | yes | `Y` yes, `N` no | This is a partitioned table; default `'N'::bpchar` |
+| `createpartition` | Create/update partition | character(1) |  |  |  | Process which create or update table partitions based on the table and column records; default `NULL::bpchar` |
 
 ## Check constraints
 
@@ -200,6 +200,23 @@ erDiagram
 
 49 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ACCESSLEVEL` | `1` | Organization |
+| `ACCESSLEVEL` | `2` | Client only |
+| `ACCESSLEVEL` | `3` | Client+Organization |
+| `ACCESSLEVEL` | `4` | System only |
+| `ACCESSLEVEL` | `6` | System+Client |
+| `ACCESSLEVEL` | `7` | All |
+| `REPLICATIONTYPE` | `B` | Broadcast |
+| `REPLICATIONTYPE` | `L` | Local |
+| `REPLICATIONTYPE` | `M` | Merge |
+| `REPLICATIONTYPE` | `R` | Reference |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -212,26 +229,26 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base.process` | read, update |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |  |  |
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| component | `org.idempiere.tablepartition` | read |  |  |
-| component | `org.idempiere.webservices` | read |  |  |
-| routine | [AD_Column_Sync](../../../source/logic/ad_column_sync.md) | read |  |  |
-| routine | [DBA_Cleanup](../../../source/logic/dba_cleanup.md) | read |  |  |
-| routine | `ad_changelog_v` | read |  |  |
-| routine | `ad_field_v` | read |  |  |
-| routine | `ad_field_vt` | read |  |  |
-| routine | `ad_tab_v` | read |  |  |
-| routine | `ad_tab_vt` | read |  |  |
-| routine | [add_missing_translations](../../../source/logic/add_missing_translations.md) | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
-| routine | [torecordid](../../../source/logic/torecordid.md) | read |  |  |
-| routine | [update_sequences](../../../source/logic/update_sequences.md) | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base.process` | read, update |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.ui` | read |
+| component | `org.adempiere.ui.zk` | read |
+| component | `org.idempiere.tablepartition` | read |
+| component | `org.idempiere.webservices` | read |
+| routine | [AD_Column_Sync](../../../source/logic/ad_column_sync.md) | read |
+| routine | [DBA_Cleanup](../../../source/logic/dba_cleanup.md) | read |
+| routine | `ad_changelog_v` | read |
+| routine | `ad_field_v` | read |
+| routine | `ad_field_vt` | read |
+| routine | `ad_tab_v` | read |
+| routine | `ad_tab_vt` | read |
+| routine | [add_missing_translations](../../../source/logic/add_missing_translations.md) | read |
+| routine | `rv_fact_adaxa` | read |
+| routine | [torecordid](../../../source/logic/torecordid.md) | read |
+| routine | [update_sequences](../../../source/logic/update_sequences.md) | read |
 
 ## Schema history
 
@@ -255,8 +272,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_table.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

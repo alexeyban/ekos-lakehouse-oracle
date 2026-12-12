@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8f7a00
+version: 2.35479f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-038 ADEMPIERE__AD_ENTITYTYPE
 
+How `silver_ADEMPIERE.AD_ENTITYTYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-038 |
-| Input | `bronze_idem_ADEMPIERE.AD_ENTITYTYPE` (from [ADEMPIERE.AD_ENTITYTYPE](../../source/tables/adempiere.ad_entitytype.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_ENTITYTYPE` (from [ADEMPIERE.AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md)) |
 | Output | `silver_ADEMPIERE.AD_ENTITYTYPE` — [model page](../../target/silver/tables/adempiere__ad_entitytype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,8 +46,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1737 | `silver_ADEMPIERE.AD_ENTITYTYPE` has one row per `ENTITYTYPE`. | unique: not run |
-| CON-891 | `silver_ADEMPIERE.AD_ENTITYTYPE`: `AD_CLIENT_ID`, `AD_ENTITYTYPE_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-1432 | `silver_ADEMPIERE.AD_ENTITYTYPE`: `AD_CLIENT_ID`, `AD_ENTITYTYPE_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2278 | `silver_ADEMPIERE.AD_ENTITYTYPE` has one row per `ENTITYTYPE`. | unique: not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_entitytype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

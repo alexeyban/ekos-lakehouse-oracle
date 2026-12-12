@@ -73,7 +73,7 @@ columns:
   - YBF
   rules:
   - id: DQ-5578
-    expression: A_REVAL_CAL_METHOD IN ('DFT', 'IDF', 'YBF')
+    expression: A_REVAL_CAL_METHOD is one of DFT Default, IDF Inception to date, YBF Year Balances
     dimension: Validity
   - id: DQ-5579
     expression: A_REVAL_CAL_METHOD IS NOT NULL
@@ -93,7 +93,7 @@ columns:
   - IND
   rules:
   - id: DQ-5582
-    expression: A_REVAL_MULTIPLIER IN ('FAC', 'IND')
+    expression: A_REVAL_MULTIPLIER is one of FAC Factor, IND Index
     dimension: Validity
   - id: DQ-5583
     expression: A_REVAL_MULTIPLIER IS NOT NULL
@@ -236,7 +236,7 @@ columns:
   - S
   rules:
   - id: DQ-5597
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   - id: DQ-5598
     expression: POSTINGTYPE IS NOT NULL
@@ -374,7 +374,7 @@ columns:
   - SD
   rules:
   - id: DQ-5580
-    expression: A_REVAL_EFFECTIVE_DATE IN ('DA', 'RD', 'SD')
+    expression: A_REVAL_EFFECTIVE_DATE is one of DA Date Acquired, RD Revaluation Date, SD Date Depreciation Started
     dimension: Validity
   - id: DQ-5581
     expression: A_REVAL_EFFECTIVE_DATE IS NOT NULL
@@ -395,7 +395,7 @@ columns:
   - R03
   rules:
   - id: DQ-5584
-    expression: A_REV_CODE IN ('R01', 'R02', 'R03')
+    expression: 'A_REV_CODE is one of R01 Revaluation Code #1, R02 Revaluation Code #2, R03 Revaluation Code #3'
     dimension: Validity
   - id: DQ-5585
     expression: A_REV_CODE IS NOT NULL

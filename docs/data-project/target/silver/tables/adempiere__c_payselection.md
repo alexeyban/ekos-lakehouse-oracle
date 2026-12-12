@@ -6,20 +6,22 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.745d86
+version: 2.024b26
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_PAYSELECTION
+
+The silver table `silver_ADEMPIERE.C_PAYSELECTION` holds the source table `ADEMPIERE.C_PAYSELECTION` cleaned and typed for use: 20 column(s) checked by 16 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
 
 Default values for PaySelectionLine
 
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_PAYSELECTION](../../../source/tables/adempiere.c_payselection.md) |
+| Source | [ADEMPIERE.C_PAYSELECTION](../../../source/data-model/c/c_payselection.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_PAYSELECTION` |
 | Relation | `silver_ADEMPIERE.C_PAYSELECTION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_PAYSELECTION.sql` |
@@ -28,49 +30,51 @@ Default values for PaySelectionLine
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_PAYSELECTION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_PAYSELECTION.C_PAYSELECTION_ID](../../../source/tables/adempiere.c_payselection.md) | `bronze."c_payselection_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_PAYSELECTION.AD_CLIENT_ID](../../../source/tables/adempiere.c_payselection.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_PAYSELECTION.AD_ORG_ID](../../../source/tables/adempiere.c_payselection.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_PAYSELECTION.ISACTIVE](../../../source/tables/adempiere.c_payselection.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_PAYSELECTION.CREATED](../../../source/tables/adempiere.c_payselection.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_PAYSELECTION.CREATEDBY](../../../source/tables/adempiere.c_payselection.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_PAYSELECTION.UPDATED](../../../source/tables/adempiere.c_payselection.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_PAYSELECTION.UPDATEDBY](../../../source/tables/adempiere.c_payselection.md) | `bronze."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_PAYSELECTION.NAME](../../../source/tables/adempiere.c_payselection.md) | `bronze."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_PAYSELECTION.DESCRIPTION](../../../source/tables/adempiere.c_payselection.md) | `bronze."description"` |
-| `C_BANKACCOUNT_ID` | `bigint` | Default Value for Lines | not_null, relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID" | [ADEMPIERE.C_PAYSELECTION.C_BANKACCOUNT_ID](../../../source/tables/adempiere.c_payselection.md) | `bronze."c_bankaccount_id"` |
-| `PAYDATE` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_PAYSELECTION.PAYDATE](../../../source/tables/adempiere.c_payselection.md) | `bronze."paydate"` |
-| `ISAPPROVED` | `boolean` |  | not_null | [ADEMPIERE.C_PAYSELECTION.ISAPPROVED](../../../source/tables/adempiere.c_payselection.md) | `CASE bronze."isapproved" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `TOTALAMT` | `decimal(38,1)` |  | not_null | [ADEMPIERE.C_PAYSELECTION.TOTALAMT](../../../source/tables/adempiere.c_payselection.md) | `bronze."totalamt"` |
-| `CREATEFROM` | `varchar` |  |  | [ADEMPIERE.C_PAYSELECTION.CREATEFROM](../../../source/tables/adempiere.c_payselection.md) | `bronze."createfrom"` |
-| `PROCESSING` | `boolean` |  |  | [ADEMPIERE.C_PAYSELECTION.PROCESSING](../../../source/tables/adempiere.c_payselection.md) | `CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `PROCESSED` | `boolean` |  | not_null | [ADEMPIERE.C_PAYSELECTION.PROCESSED](../../../source/tables/adempiere.c_payselection.md) | `CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_PAYSELECTION_UU` | `varchar` |  |  | [ADEMPIERE.C_PAYSELECTION.C_PAYSELECTION_UU](../../../source/tables/adempiere.c_payselection.md) | `bronze."c_payselection_uu"` |
-| `ISONEPAYMENTPERINVOICE` | `boolean` |  |  | [ADEMPIERE.C_PAYSELECTION.ISONEPAYMENTPERINVOICE](../../../source/tables/adempiere.c_payselection.md) | `CASE bronze."isonepaymentperinvoice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `REVERSEPREPAREPAYMENT` | `varchar` |  |  | [ADEMPIERE.C_PAYSELECTION.REVERSEPREPAREPAYMENT](../../../source/tables/adempiere.c_payselection.md) | `bronze."reversepreparepayment"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_PAYSELECTION_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_PAYSELECTION.C_PAYSELECTION_ID](../../../source/data-model/c/c_payselection.md) | `bronze."c_payselection_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_PAYSELECTION.AD_CLIENT_ID](../../../source/data-model/c/c_payselection.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_PAYSELECTION.AD_ORG_ID](../../../source/data-model/c/c_payselection.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_PAYSELECTION.ISACTIVE](../../../source/data-model/c/c_payselection.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_PAYSELECTION.CREATED](../../../source/data-model/c/c_payselection.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_PAYSELECTION.CREATEDBY](../../../source/data-model/c/c_payselection.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_PAYSELECTION.UPDATED](../../../source/data-model/c/c_payselection.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_PAYSELECTION.UPDATEDBY](../../../source/data-model/c/c_payselection.md) | `bronze."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_PAYSELECTION.NAME](../../../source/data-model/c/c_payselection.md) | `bronze."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_PAYSELECTION.DESCRIPTION](../../../source/data-model/c/c_payselection.md) | `bronze."description"` |
+| `C_BANKACCOUNT_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID" | [ADEMPIERE.C_PAYSELECTION.C_BANKACCOUNT_ID](../../../source/data-model/c/c_payselection.md) | `bronze."c_bankaccount_id"` |
+| `PAYDATE` | `timestamp(6)` | not_null | [ADEMPIERE.C_PAYSELECTION.PAYDATE](../../../source/data-model/c/c_payselection.md) | `bronze."paydate"` |
+| `ISAPPROVED` | `boolean` | not_null | [ADEMPIERE.C_PAYSELECTION.ISAPPROVED](../../../source/data-model/c/c_payselection.md) | `CASE bronze."isapproved" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `TOTALAMT` | `decimal(38,1)` | not_null | [ADEMPIERE.C_PAYSELECTION.TOTALAMT](../../../source/data-model/c/c_payselection.md) | `bronze."totalamt"` |
+| `CREATEFROM` | `varchar` |  | [ADEMPIERE.C_PAYSELECTION.CREATEFROM](../../../source/data-model/c/c_payselection.md) | `bronze."createfrom"` |
+| `PROCESSING` | `boolean` |  | [ADEMPIERE.C_PAYSELECTION.PROCESSING](../../../source/data-model/c/c_payselection.md) | `CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `PROCESSED` | `boolean` | not_null | [ADEMPIERE.C_PAYSELECTION.PROCESSED](../../../source/data-model/c/c_payselection.md) | `CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_PAYSELECTION_UU` | `varchar` |  | [ADEMPIERE.C_PAYSELECTION.C_PAYSELECTION_UU](../../../source/data-model/c/c_payselection.md) | `bronze."c_payselection_uu"` |
+| `ISONEPAYMENTPERINVOICE` | `boolean` |  | [ADEMPIERE.C_PAYSELECTION.ISONEPAYMENTPERINVOICE](../../../source/data-model/c/c_payselection.md) | `CASE bronze."isonepaymentperinvoice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `REVERSEPREPAREPAYMENT` | `varchar` |  | [ADEMPIERE.C_PAYSELECTION.REVERSEPREPAREPAYMENT](../../../source/data-model/c/c_payselection.md) | `bronze."reversepreparepayment"` |
+
+Description is given for 1 of 20 rows only: `C_BANKACCOUNT_ID` (Default Value for Lines).
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_PAYSELECTION_ID` | unique | primary-key | the source's primary key | — |
-| `C_PAYSELECTION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BANKACCOUNT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BANKACCOUNT_ID` | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID" | foreign-key | foreign key CBANKACCOUNT_CPAYSELECTION | — |
-| `PAYDATE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISAPPROVED` | not_null | not-null | the source column is NOT NULL | — |
-| `TOTALAMT` | not_null | not-null | the source column is NOT NULL | — |
-| `PROCESSED` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_PAYSELECTION_ID` | unique | primary-key | the source's primary key |
+| `C_PAYSELECTION_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `C_BANKACCOUNT_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_BANKACCOUNT_ID` | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID" | foreign-key | foreign key CBANKACCOUNT_CPAYSELECTION |
+| `PAYDATE` | not_null | not-null | the source column is NOT NULL |
+| `ISAPPROVED` | not_null | not-null | the source column is NOT NULL |
+| `TOTALAMT` | not_null | not-null | the source column is NOT NULL |
+| `PROCESSED` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

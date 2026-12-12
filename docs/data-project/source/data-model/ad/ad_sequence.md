@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.f564be
+version: 2.0270bd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_SEQUENCE
@@ -22,37 +22,37 @@ Application model: `org.compiere.model.X_AD_Sequence`, access level 6 - System -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_sequence_id` | numeric(10,0) | PK | yes | Sequence |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `vformat` | character varying(40) |  |  | Value Format |  |  |  |
-| `isautosequence` | character(1) |  | yes | Auto numbering |  |  |  |
-| `incrementno` | numeric(10,0) |  | yes | Increment |  |  |  |
-| `startno` | numeric(10,0) |  | yes | Start No |  |  |  |
-| `currentnext` | numeric(10,0) |  | yes | Current Next |  |  |  |
-| `currentnextsys` | numeric(10,0) |  | yes | Current Next (System) |  |  |  |
-| `isaudited` | character(1) |  |  | Activate Audit |  |  |  |
-| `istableid` | character(1) |  |  | Used for Record ID |  |  |  |
-| `prefix` | character varying(255) |  |  | Prefix |  |  |  |
-| `suffix` | character varying(255) |  |  | Suffix |  |  |  |
-| `startnewyear` | character(1) |  |  | Restart sequence every Year |  |  |  |
-| `datecolumn` | character varying(124) |  |  | Date Column |  |  |  |
-| `decimalpattern` | character varying(40) |  |  | Decimal Pattern |  |  |  |
-| `ad_sequence_uu` | character varying(36) |  |  | AD_Sequence_UU |  |  |  |
-| `startnewmonth` | character(1) |  | yes | Restart sequence every month |  |  |  |
-| `isorglevelsequence` | character(1) |  | yes | Organization level |  |  |  |
-| `orgcolumn` | character varying(124) |  |  | Org Column |  |  |  |
+27 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_sequence_id` | Sequence | numeric(10,0) | PK | yes |  | Document Sequence |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  |  | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `vformat` | Value Format | character varying(40) |  |  |  | Format of the value; Can contain fixed format elements, Variables: &quot;_lLoOaAcCa09&quot;, or ~regex |
+| `isautosequence` | Auto numbering | character(1) |  | yes | `Y` yes, `N` no | Automatically assign the next number; default `'Y'::bpchar` |
+| `incrementno` | Increment | numeric(10,0) |  | yes |  | The number to increment the last document number by |
+| `startno` | Start No | numeric(10,0) |  | yes |  | Starting number/position |
+| `currentnext` | Current Next | numeric(10,0) |  | yes |  | The next number to be used |
+| `currentnextsys` | Current Next (System) | numeric(10,0) |  | yes |  | Next sequence for system use |
+| `isaudited` | Activate Audit | character(1) |  |  | `Y` yes, `N` no | Activate Audit Trail of what numbers are generated; default `'N'::bpchar` |
+| `istableid` | Used for Record ID | character(1) |  |  | `Y` yes, `N` no | The document number  will be used as the record key; default `'N'::bpchar` |
+| `prefix` | Prefix | character varying(255) |  |  |  | Prefix before the sequence number |
+| `suffix` | Suffix | character varying(255) |  |  |  | Suffix after the number |
+| `startnewyear` | Restart sequence every Year | character(1) |  |  | `Y` yes, `N` no | Restart the sequence with Start on every 1/1; default `'N'::bpchar` |
+| `datecolumn` | Date Column | character varying(124) |  |  |  | Fully qualified date column |
+| `decimalpattern` | Decimal Pattern | character varying(40) |  |  |  | Java Decimal Pattern |
+| `ad_sequence_uu` | AD_Sequence_UU | character varying(36) |  |  |  | AD_Sequence_UU; default `NULL::character varying` |
+| `startnewmonth` | Restart sequence every month | character(1) |  | yes | `Y` yes, `N` no | Restart sequence every month; default `'N'::bpchar` |
+| `isorglevelsequence` | Organization level | character(1) |  | yes | `Y` yes, `N` no | This sequence can be defined for each organization; default `'N'::bpchar` |
+| `orgcolumn` | Org Column | character varying(124) |  |  |  | Fully qualified Organization column (AD_Org_ID) |
 
 ## Check constraints
 
@@ -108,16 +108,16 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read, update |  |  |
-| routine | [AD_Sequence_Doc](../../../source/logic/ad_sequence_doc.md) | update |  |  |
-| routine | [AD_Sequence_DocType](../../../source/logic/ad_sequence_doctype.md) | update |  |  |
-| routine | [AD_Sequence_Next](../../../source/logic/ad_sequence_next.md) | update |  |  |
-| routine | [nextID](../../../source/logic/nextid.md) | read, update |  |  |
-| routine | [nextid](../../../source/logic/nextid.md) | read, update |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read, update |
+| routine | [AD_Sequence_Doc](../../../source/logic/ad_sequence_doc.md) | update |
+| routine | [AD_Sequence_DocType](../../../source/logic/ad_sequence_doctype.md) | update |
+| routine | [AD_Sequence_Next](../../../source/logic/ad_sequence_next.md) | update |
+| routine | [nextID](../../../source/logic/nextid.md) | read, update |
+| routine | [nextid](../../../source/logic/nextid.md) | read, update |
+| component | `org.adempiere.base.callout` | read |
 
 ## Schema history
 
@@ -141,8 +141,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | DECIMALPATTERN | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_5_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_sequence.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

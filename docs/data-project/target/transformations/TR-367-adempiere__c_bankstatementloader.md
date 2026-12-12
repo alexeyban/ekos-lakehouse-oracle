@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.2b3695
+version: 2.4b4f33
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-367 ADEMPIERE__C_BANKSTATEMENTLOADER
 
+How `silver_ADEMPIERE.C_BANKSTATEMENTLOADER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-367 |
-| Input | `bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER` (from [ADEMPIERE.C_BANKSTATEMENTLOADER](../../source/tables/adempiere.c_bankstatementloader.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_BANKSTATEMENTLOADER` (from [ADEMPIERE.C_BANKSTATEMENTLOADER](../../source/data-model/c/c_bankstatementloader.md)) |
 | Output | `silver_ADEMPIERE.C_BANKSTATEMENTLOADER` — [model page](../../target/silver/tables/adempiere__c_bankstatementloader.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1219 | `silver_ADEMPIERE.C_BANKSTATEMENTLOADER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BANKACCOUNT_ID`, `C_BANKSTATEMENTLOADER_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2063 | `silver_ADEMPIERE.C_BANKSTATEMENTLOADER` has one row per `C_BANKSTATEMENTLOADER_ID`. | unique: not run |
-| CON-3858 | `ADEMPIERE__C_BANKSTATEMENTLOADER`.`C_BANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
+| CON-1760 | `silver_ADEMPIERE.C_BANKSTATEMENTLOADER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BANKACCOUNT_ID`, `C_BANKSTATEMENTLOADER_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2604 | `silver_ADEMPIERE.C_BANKSTATEMENTLOADER` has one row per `C_BANKSTATEMENTLOADER_ID`. | unique: not run |
+| CON-4399 | `ADEMPIERE__C_BANKSTATEMENTLOADER`.`C_BANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_bankstatementloader-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.5b4833
+version: 2.411bdc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_SERVICELEVELLINE
 
+The silver table `silver_ADEMPIERE.C_SERVICELEVELLINE` holds the source table `ADEMPIERE.C_SERVICELEVELLINE` cleaned and typed for use: 14 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_SERVICELEVELLINE](../../../source/tables/adempiere.c_servicelevelline.md) |
+| Source | [ADEMPIERE.C_SERVICELEVELLINE](../../../source/data-model/c/c_servicelevelline.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_SERVICELEVELLINE` |
 | Relation | `silver_ADEMPIERE.C_SERVICELEVELLINE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_SERVICELEVELLINE.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_SERVICELEVELLINE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_SERVICELEVELLINE.C_SERVICELEVELLINE_ID](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."c_servicelevelline_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SERVICELEVELLINE.AD_CLIENT_ID](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SERVICELEVELLINE.AD_ORG_ID](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_SERVICELEVELLINE.ISACTIVE](../../../source/tables/adempiere.c_servicelevelline.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SERVICELEVELLINE.CREATED](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SERVICELEVELLINE.CREATEDBY](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SERVICELEVELLINE.UPDATED](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SERVICELEVELLINE.UPDATEDBY](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."updatedby"` |
-| `C_SERVICELEVEL_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_SERVICELEVEL."C_SERVICELEVEL_ID" | [ADEMPIERE.C_SERVICELEVELLINE.C_SERVICELEVEL_ID](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."c_servicelevel_id"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_SERVICELEVELLINE.DESCRIPTION](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."description"` |
-| `SERVICELEVELPROVIDED` | `decimal(38,10)` |  | not_null | [ADEMPIERE.C_SERVICELEVELLINE.SERVICELEVELPROVIDED](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."servicelevelprovided"` |
-| `SERVICEDATE` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SERVICELEVELLINE.SERVICEDATE](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."servicedate"` |
-| `PROCESSED` | `boolean` |  |  | [ADEMPIERE.C_SERVICELEVELLINE.PROCESSED](../../../source/tables/adempiere.c_servicelevelline.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_SERVICELEVELLINE_UU` | `varchar` |  |  | [ADEMPIERE.C_SERVICELEVELLINE.C_SERVICELEVELLINE_UU](../../../source/tables/adempiere.c_servicelevelline.md) | `latest."c_servicelevelline_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_SERVICELEVELLINE_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_SERVICELEVELLINE.C_SERVICELEVELLINE_ID](../../../source/data-model/c/c_servicelevelline.md) | `latest."c_servicelevelline_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_SERVICELEVELLINE.AD_CLIENT_ID](../../../source/data-model/c/c_servicelevelline.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_SERVICELEVELLINE.AD_ORG_ID](../../../source/data-model/c/c_servicelevelline.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_SERVICELEVELLINE.ISACTIVE](../../../source/data-model/c/c_servicelevelline.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SERVICELEVELLINE.CREATED](../../../source/data-model/c/c_servicelevelline.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SERVICELEVELLINE.CREATEDBY](../../../source/data-model/c/c_servicelevelline.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SERVICELEVELLINE.UPDATED](../../../source/data-model/c/c_servicelevelline.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SERVICELEVELLINE.UPDATEDBY](../../../source/data-model/c/c_servicelevelline.md) | `latest."updatedby"` |
+| `C_SERVICELEVEL_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_SERVICELEVEL."C_SERVICELEVEL_ID" | [ADEMPIERE.C_SERVICELEVELLINE.C_SERVICELEVEL_ID](../../../source/data-model/c/c_servicelevelline.md) | `latest."c_servicelevel_id"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_SERVICELEVELLINE.DESCRIPTION](../../../source/data-model/c/c_servicelevelline.md) | `latest."description"` |
+| `SERVICELEVELPROVIDED` | `decimal(38,10)` | not_null | [ADEMPIERE.C_SERVICELEVELLINE.SERVICELEVELPROVIDED](../../../source/data-model/c/c_servicelevelline.md) | `latest."servicelevelprovided"` |
+| `SERVICEDATE` | `timestamp(6)` | not_null | [ADEMPIERE.C_SERVICELEVELLINE.SERVICEDATE](../../../source/data-model/c/c_servicelevelline.md) | `latest."servicedate"` |
+| `PROCESSED` | `boolean` |  | [ADEMPIERE.C_SERVICELEVELLINE.PROCESSED](../../../source/data-model/c/c_servicelevelline.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_SERVICELEVELLINE_UU` | `varchar` |  | [ADEMPIERE.C_SERVICELEVELLINE.C_SERVICELEVELLINE_UU](../../../source/data-model/c/c_servicelevelline.md) | `latest."c_servicelevelline_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_SERVICELEVELLINE_ID` | unique | primary-key | the source's primary key | — |
-| `C_SERVICELEVELLINE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `C_SERVICELEVEL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_SERVICELEVEL_ID` | relationships → ADEMPIERE__C_SERVICELEVEL."C_SERVICELEVEL_ID" | foreign-key | foreign key CSERVICELEVEL_LINE | — |
-| `SERVICELEVELPROVIDED` | not_null | not-null | the source column is NOT NULL | — |
-| `SERVICEDATE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_SERVICELEVELLINE_ID` | unique | primary-key | the source's primary key |
+| `C_SERVICELEVELLINE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `C_SERVICELEVEL_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_SERVICELEVEL_ID` | relationships → ADEMPIERE__C_SERVICELEVEL."C_SERVICELEVEL_ID" | foreign-key | foreign key CSERVICELEVEL_LINE |
+| `SERVICELEVELPROVIDED` | not_null | not-null | the source column is NOT NULL |
+| `SERVICEDATE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

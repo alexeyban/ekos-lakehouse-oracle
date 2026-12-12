@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.249a6d
+version: 2.2685df
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_AUTHORIZATIONPROVIDER
@@ -22,26 +22,28 @@ Application model: `org.compiere.model.X_AD_AuthorizationProvider`, access level
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_authorizationprovider_id` | numeric(10,0) | PK | yes | Authorization Provider |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `ad_authorizationprovider_uu` | character varying(36) |  |  | AD_AuthorizationProvider_UU |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `authorizationendpoint` | character varying(2000) |  | yes | Authorization Endpoint |  |  |  |
-| `tokenendpoint` | character varying(2000) |  | yes | Token Endpoint |  |  |  |
-| `revokeendpoint` | character varying(2000) |  |  | Revoke Endpoint |  |  |  |
-| `ad_authorizationtype` | character varying(10) |  | yes | Authorization Type |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_authorizationprovider_id` | Authorization Provider | numeric(10,0) | yes |  | Authorization Provider |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `help` | Comment/Help | character varying(2000) |  |  | Comment or Hint; default `NULL::character varying` |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `ad_authorizationprovider_uu` | AD_AuthorizationProvider_UU | character varying(36) |  |  | AD_AuthorizationProvider_UU; default `NULL::character varying` |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `authorizationendpoint` | Authorization Endpoint | character varying(2000) | yes |  | Authorization Endpoint; default `NULL::character varying` |
+| `tokenendpoint` | Token Endpoint | character varying(2000) | yes |  | Token Endpoint; ⚠️ may hold personal data (credential); default `NULL::character varying` |
+| `revokeendpoint` | Revoke Endpoint | character varying(2000) |  |  | Revoke Endpoint; default `NULL::character varying` |
+| `ad_authorizationtype` | Authorization Type | character varying(10) | yes | `OAuth2` OAuth2, `SAML` SAML (not implemented yet) | Authorization Type |
+
+key is given for 1 of 16 rows only: `ad_authorizationprovider_id` (PK).
 
 ## Check constraints
 
@@ -70,6 +72,15 @@ erDiagram
   AD_AUTHORIZATIONPROVIDER ||--o{ AD_AUTHORIZATIONSCOPEPROV : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `AD_AUTHORIZATIONTYPE` | `OAuth2` | OAuth2 |
+| `AD_AUTHORIZATIONTYPE` | `SAML` | SAML (not implemented yet) |
+
 ## How it changes
 
 - updates: **po_only**
@@ -82,26 +93,29 @@ erDiagram
 
 44 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2021-02-24T18:58 | i8.2 | `add_column` | AD_AuthorizationType | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | Created | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | AD_Org_ID | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | AD_Org_ID | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `modify_column` | TokenEndpoint | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | AD_AuthorizationType | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | Description | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | UpdatedBy | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | Created | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `modify_column` | AuthorizationEndpoint | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `modify_column` | TokenEndpoint | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | CreatedBy | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `create_table` |  | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `modify_column` | AuthorizationEndpoint | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `create_table` |  | IDEMPIERE-3101 |
+release: i8.2 (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-3101 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2021-02-24T18:58 | `add_column` | AD_AuthorizationType |
+| 2021-02-24T18:58 | `add_column` | Created |
+| 2021-02-24T18:58 | `add_column` | AD_Org_ID |
+| 2021-02-24T18:58 | `add_column` | AD_Org_ID |
+| 2021-02-24T18:58 | `modify_column` | TokenEndpoint |
+| 2021-02-24T18:58 | `add_column` | AD_AuthorizationType |
+| 2021-02-24T18:58 | `add_column` | Description |
+| 2021-02-24T18:58 | `add_column` | UpdatedBy |
+| 2021-02-24T18:58 | `add_column` | Created |
+| 2021-02-24T18:58 | `modify_column` | AuthorizationEndpoint |
+| 2021-02-24T18:58 | `modify_column` | TokenEndpoint |
+| 2021-02-24T18:58 | `add_column` | CreatedBy |
+| 2021-02-24T18:58 | `create_table` |  |
+| 2021-02-24T18:58 | `modify_column` | AuthorizationEndpoint |
+| 2021-02-24T18:58 | `create_table` |  |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_authorizationprovider.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.eedb01
+version: 2.b1886d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — QM
@@ -49,9 +49,9 @@ Every column of area **QM**. Allowed values come from code lists, the applicatio
 | [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `m_attribute_id` | numeric(10,0) | no | identifier | Attribute | Product Attribute | → [M_ATTRIBUTE](../../source/data-model/m/m_attribute.md) |
 | [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `validfrom` | character varying(22) | yes | text | Valid from | Valid from including this date (first day) |  |
 | [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `validto` | timestamp without time zone | yes | timestamp | Valid to | Valid to including this date (last day) |  |
-| [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `andor` | character(1) | no | text | And/Or | Logical operation: AND or OR |  |
+| [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `andor` | character(1) | no | code | And/Or | Logical operation: AND or OR | `A` = And; `O` = Or |
 | [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `value` | character varying(40) | yes | text | Search Key | Search key for the record in the format required - must be unique |  |
-| [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `operation` | character(2) | no | text | Operation | Compare Operation |  |
+| [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `operation` | character(2) | no | code | Operation | Compare Operation | `!=` = !=; `<<` = &lt;; `<=` = &lt;=; `==` = =; `>=` = &gt;=; `>>` = &gt;; `AB` = \|&lt;x&gt;\|; `SQ` = sql; [and 1 more](../../source/data-model/qm/qm_specificationline.md#codes) |
 | [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `qm_specification_id` | numeric(10,0) | yes | identifier | Quality Specification | Quality Specification | → [QM_SPECIFICATION](../../source/data-model/qm/qm_specification.md) |
 | [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
 | [QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md) | `qm_specificationline_uu` | character varying(36) | yes | text | QM_SpecificationLine_UU | QM_SpecificationLine_UU |  |

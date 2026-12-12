@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.370eb3
+version: 2.bc7a6b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # adempiere.prodqtyordered()
 
+A plpgsql function of the source database: it reads 4 table(s) and writes none, returns `numeric`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `postgres://idempiere-db/adempiere/function/prodqtyordered(p_product_id numeric, p_warehouse_id numeric)`
-- language: plpgsql · fidelity: statements · statements recovered: 15 · unrecovered: 0
+- language: plpgsql · fidelity: statements · statements recovered: 15
 - arguments: `p_product_id numeric, p_warehouse_id numeric`
 - returns: `numeric`
 
@@ -25,21 +27,21 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 16 | `assign` |  |  |  |
-| 17 | `if` | `(v_Warehouse_ID IS NULL)` |  |  |
-| 18 | · `return` |  |  |  |
-| 23 | `block` |  |  |  |
-| 24 | · `sql` |  | m_product |  |
-| 31 | · `return` |  |  |  |
-| 35 | `if` | `(v_IsStocked='Y')` |  |  |
-| 37 | · `sql` |  | m_locator, m_productionline |  |
-| 44 | · `return` |  |  |  |
-| 48 | `if` | `(v_Quantity = 99999)` |  |  |
-| 49 | · `return` |  |  |  |
-| 52 | `if` | `(v_Quantity > 0)` |  |  |
-| 54 | · `sql` |  | c_uom, m_product |  |
-| 59 | · `return` |  |  |  |
-| 61 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 16 | `assign` |  |  |
+| 17 | `if` | `(v_Warehouse_ID IS NULL)` |  |
+| 18 | · `return` |  |  |
+| 23 | `block` |  |  |
+| 24 | · `sql` |  | m_product |
+| 31 | · `return` |  |  |
+| 35 | `if` | `(v_IsStocked='Y')` |  |
+| 37 | · `sql` |  | m_locator, m_productionline |
+| 44 | · `return` |  |  |
+| 48 | `if` | `(v_Quantity = 99999)` |  |
+| 49 | · `return` |  |  |
+| 52 | `if` | `(v_Quantity > 0)` |  |
+| 54 | · `sql` |  | c_uom, m_product |
+| 59 | · `return` |  |  |
+| 61 | `return` |  |  |
 

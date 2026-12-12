@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8b26e8
+version: 2.32253e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-287 ADEMPIERE__A_DEPRECIATION_EXP
 
+How `silver_ADEMPIERE.A_DEPRECIATION_EXP` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-287 |
-| Input | `bronze_idem_ADEMPIERE.A_DEPRECIATION_EXP` (from [ADEMPIERE.A_DEPRECIATION_EXP](../../source/tables/adempiere.a_depreciation_exp.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_DEPRECIATION_EXP` (from [ADEMPIERE.A_DEPRECIATION_EXP](../../source/data-model/a/a_depreciation_exp.md)) |
 | Output | `silver_ADEMPIERE.A_DEPRECIATION_EXP` — [model page](../../target/silver/tables/adempiere__a_depreciation_exp.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -41,18 +43,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-216 | `ADEMPIERE__A_DEPRECIATION_EXP`.`A_ENTRY_TYPE`: accepted_values ['DEP', 'DIS', 'FOR', 'NEW', 'SPL', 'TRN'] (from application code). | accepted_values ['DEP', 'DIS', 'FOR', 'NEW', 'SPL', 'TRN']: not run |
-| BR-217 | `ADEMPIERE__A_DEPRECIATION_EXP`.`POSTINGTYPE`: accepted_values ['A', 'B', 'E', 'R', 'S'] (from application code). | accepted_values ['A', 'B', 'E', 'R', 'S']: not run |
-| CON-1140 | `silver_ADEMPIERE.A_DEPRECIATION_EXP`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ACCUMULATED_DEPR_DELTA`, `A_ACCUMULATED_DEPR_F_DELTA`, `A_ASSET_COST_DELTA`, `A_ASSET_ID`, `A_DEPRECIATION_EXP_ID`, `A_ENTRY_TYPE`, `A_PERIOD`, `CREATED`, `CREATEDBY`, `DESCRIPTION`, `EXPENSE`, `EXPENSE_F`, `ISACTIVE`, `ISDEPRECIATED`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
-| CON-1985 | `silver_ADEMPIERE.A_DEPRECIATION_EXP` has one row per `A_DEPRECIATION_EXP_ID`. | unique: not run |
-| CON-3569 | `ADEMPIERE__A_DEPRECIATION_EXP`.`A_ACCOUNT_NUMBER_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3570 | `ADEMPIERE__A_DEPRECIATION_EXP`.`A_ASSET_ADDITION_ID` references ADEMPIERE__A_ASSET_ADDITION."A_ASSET_ADDITION_ID". | relationships → ADEMPIERE__A_ASSET_ADDITION."A_ASSET_ADDITION_ID": not run |
-| CON-3571 | `ADEMPIERE__A_DEPRECIATION_EXP`.`A_ASSET_DISPOSED_ID` references ADEMPIERE__A_ASSET_DISPOSED."A_ASSET_DISPOSED_ID". | relationships → ADEMPIERE__A_ASSET_DISPOSED."A_ASSET_DISPOSED_ID": not run |
-| CON-3572 | `ADEMPIERE__A_DEPRECIATION_EXP`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
-| CON-3573 | `ADEMPIERE__A_DEPRECIATION_EXP`.`A_DEPRECIATION_ENTRY_ID` references ADEMPIERE__A_DEPRECIATION_ENTRY."A_DEPRECIATION_ENTRY_ID". | relationships → ADEMPIERE__A_DEPRECIATION_ENTRY."A_DEPRECIATION_ENTRY_ID": not run |
-| CON-3574 | `ADEMPIERE__A_DEPRECIATION_EXP`.`CR_ACCOUNT_ID` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3575 | `ADEMPIERE__A_DEPRECIATION_EXP`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
-| CON-3576 | `ADEMPIERE__A_DEPRECIATION_EXP`.`DR_ACCOUNT_ID` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
+| CON-1681 | `silver_ADEMPIERE.A_DEPRECIATION_EXP`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ACCUMULATED_DEPR_DELTA`, `A_ACCUMULATED_DEPR_F_DELTA`, `A_ASSET_COST_DELTA`, `A_ASSET_ID`, `A_DEPRECIATION_EXP_ID`, `A_ENTRY_TYPE`, `A_PERIOD`, `CREATED`, `CREATEDBY`, `DESCRIPTION`, `EXPENSE`, `EXPENSE_F`, `ISACTIVE`, `ISDEPRECIATED`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
+| CON-216 | `ADEMPIERE__A_DEPRECIATION_EXP`.`A_ENTRY_TYPE`: accepted values `DEP` Depreciation, `DIS` Disposals, `FOR` Forecasts, `NEW` New, `SPL` Splits, `TRN` Transfers (from application code). | accepted values `DEP` Depreciation, `DIS` Disposals, `FOR` Forecasts, `NEW` New, `SPL` Splits, `TRN` Transfers: not run |
+| CON-217 | `ADEMPIERE__A_DEPRECIATION_EXP`.`POSTINGTYPE`: accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical (from application code). | accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical: not run |
+| CON-2526 | `silver_ADEMPIERE.A_DEPRECIATION_EXP` has one row per `A_DEPRECIATION_EXP_ID`. | unique: not run |
+
+- **8 foreign key rules** of one kind, like `ADEMPIERE__A_DEPRECIATION_EXP`.`A_ACCOUNT_NUMBER_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" on `A_ACCOUNT_NUMBER_ACCT`, `A_ASSET_ADDITION_ID`, `A_ASSET_DISPOSED_ID`, `A_ASSET_ID`, `A_DEPRECIATION_ENTRY_ID`, `CR_ACCOUNT_ID`, `C_ACCTSCHEMA_ID`, `DR_ACCOUNT_ID` (CON-4110 to CON-4117; tests: not run 8).
 
 ## Error handling
 
@@ -66,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_depreciation_exp-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

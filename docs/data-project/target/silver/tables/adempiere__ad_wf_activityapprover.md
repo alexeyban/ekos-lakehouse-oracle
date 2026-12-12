@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.e102c0
+version: 2.a54001
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_WF_ACTIVITYAPPROVER
 
+The silver table `silver_ADEMPIERE.AD_WF_ACTIVITYAPPROVER` holds the source table `ADEMPIERE.AD_WF_ACTIVITYAPPROVER` cleaned and typed for use: 11 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER](../../../source/tables/adempiere.ad_wf_activityapprover.md) |
+| Source | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER](../../../source/data-model/ad/ad_wf_activityapprover.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_WF_ACTIVITYAPPROVER` |
 | Relation | `silver_ADEMPIERE.AD_WF_ACTIVITYAPPROVER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_WF_ACTIVITYAPPROVER.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_WF_ACTIVITYAPPROVER_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_WF_ACTIVITYAPPROVER_ID](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."ad_wf_activityapprover_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_CLIENT_ID](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_ORG_ID](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.CREATED](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.CREATEDBY](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."createdby"` |
-| `AD_WF_ACTIVITYAPPROVER_UU` | `varchar` |  |  | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_WF_ACTIVITYAPPROVER_UU](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."ad_wf_activityapprover_uu"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.ISACTIVE](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.UPDATED](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.UPDATEDBY](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."updatedby"` |
-| `AD_WF_ACTIVITY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_WF_ACTIVITY."AD_WF_ACTIVITY_ID" | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_WF_ACTIVITY_ID](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."ad_wf_activity_id"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_USER_ID](../../../source/tables/adempiere.ad_wf_activityapprover.md) | `latest."ad_user_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_WF_ACTIVITYAPPROVER_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_WF_ACTIVITYAPPROVER_ID](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."ad_wf_activityapprover_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_CLIENT_ID](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_ORG_ID](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.CREATED](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.CREATEDBY](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."createdby"` |
+| `AD_WF_ACTIVITYAPPROVER_UU` | `varchar` |  | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_WF_ACTIVITYAPPROVER_UU](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."ad_wf_activityapprover_uu"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.ISACTIVE](../../../source/data-model/ad/ad_wf_activityapprover.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.UPDATED](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.UPDATEDBY](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."updatedby"` |
+| `AD_WF_ACTIVITY_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_WF_ACTIVITY."AD_WF_ACTIVITY_ID" | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_WF_ACTIVITY_ID](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."ad_wf_activity_id"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_WF_ACTIVITYAPPROVER.AD_USER_ID](../../../source/data-model/ad/ad_wf_activityapprover.md) | `latest."ad_user_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_WF_ACTIVITYAPPROVER_ID` | unique | primary-key | the source's primary key | — |
-| `AD_WF_ACTIVITYAPPROVER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_WF_ACTIVITY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_WF_ACTIVITY_ID` | relationships → ADEMPIERE__AD_WF_ACTIVITY."AD_WF_ACTIVITY_ID" | foreign-key | foreign key ADWFACTIVITY_ADWFACTIVITYAPPRO | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADWFACTIVITYAPPROVER | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_WF_ACTIVITYAPPROVER_ID` | unique | primary-key | the source's primary key |
+| `AD_WF_ACTIVITYAPPROVER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_WF_ACTIVITY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_WF_ACTIVITY_ID` | relationships → ADEMPIERE__AD_WF_ACTIVITY."AD_WF_ACTIVITY_ID" | foreign-key | foreign key ADWFACTIVITY_ADWFACTIVITYAPPRO |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADWFACTIVITYAPPROVER |
 
 ## SQL
 

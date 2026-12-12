@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.7f99e5
+version: 2.7bc387
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_DOCTYPE_TRL
@@ -20,24 +20,24 @@ Area [C](../../../source/data-model/c/index.md) · class **translation** (propos
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_doctype_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_language` | character varying(6) | PK | yes |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `name` | character varying(60) |  | yes |  |  |  |  |
-| `printname` | character varying(60) |  | yes |  |  |  |  |
-| `documentnote` | character varying(2000) |  |  |  |  |  |  |
-| `istranslated` | character(1) |  | yes |  |  |  |  |
-| `c_doctype_trl_uu` | character varying(36) |  |  |  |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `c_doctype_id` | numeric(10,0) | PK → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | yes |  |
+| `ad_language` | character varying(6) | PK → [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) | yes |  |
+| `ad_client_id` | numeric(10,0) |  | yes |  |
+| `ad_org_id` | numeric(10,0) |  | yes |  |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `created` | timestamp without time zone |  | yes | default `now()` |
+| `createdby` | numeric(10,0) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes | default `now()` |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `name` | character varying(60) |  | yes |  |
+| `printname` | character varying(60) |  | yes |  |
+| `documentnote` | character varying(2000) |  |  |  |
+| `istranslated` | character(1) |  | yes | default `'N'::bpchar` |
+| `c_doctype_trl_uu` | character varying(36) |  |  | default `NULL::character varying` |
 
 ## Check constraints
 
@@ -77,19 +77,21 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| routine | `C_ORDER_HEADER_VT` | read |  |  |
-| routine | `M_INOUT_HEADER_VT` | read |  |  |
-| routine | `c_dunning_line_vt` | read |  |  |
-| routine | `c_invoice_header_vt` | read |  |  |
-| routine | `c_order_header_vt` | read |  |  |
-| routine | `c_payselection_check_vt` | read |  |  |
-| routine | `dd_order_header_vt` | read |  |  |
-| routine | `m_inout_header_vt` | read |  |  |
-| routine | `m_inoutconfirm_vt` | read |  |  |
-| routine | `pp_order_bom_header_vt` | read |  |  |
-| routine | `pp_order_header_vt` | read |  |  |
+declared: read (all 11 rows).
+
+| actor | name |
+|---|---|
+| routine | `C_ORDER_HEADER_VT` |
+| routine | `M_INOUT_HEADER_VT` |
+| routine | `c_dunning_line_vt` |
+| routine | `c_invoice_header_vt` |
+| routine | `c_order_header_vt` |
+| routine | `c_payselection_check_vt` |
+| routine | `dd_order_header_vt` |
+| routine | `m_inout_header_vt` |
+| routine | `m_inoutconfirm_vt` |
+| routine | `pp_order_bom_header_vt` |
+| routine | `pp_order_header_vt` |
 
 ## Schema history
 
@@ -119,8 +121,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_doctype_trl.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

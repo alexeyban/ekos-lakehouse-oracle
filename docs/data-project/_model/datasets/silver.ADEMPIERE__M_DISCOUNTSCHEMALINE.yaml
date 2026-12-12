@@ -243,7 +243,7 @@ columns:
   - X
   rules:
   - id: DQ-12221
-    expression: LIST_BASE IN ('F', 'L', 'P', 'S', 'X')
+    expression: LIST_BASE is one of F Fixed Price, L List Price, P Product Cost, S Standard Price, X Limit (PO) Price
     dimension: Validity
   - id: DQ-12222
     expression: LIST_BASE IS NOT NULL
@@ -301,7 +301,8 @@ columns:
   - t
   rules:
   - id: DQ-12226
-    expression: LIST_ROUNDING IN ('0', '5', '9', 'C', 'D', 'N', 'Q', 'T', 'h', 't')
+    expression: LIST_ROUNDING is one of 0 Whole Number .00, 5 Nickel .05, .10, .15, ..., 9 Ending in 9/5, C Currency Precision,
+      D Dime .10, .20, .30, ..., N No Rounding, Q Quarter .25 .50 .75, T Ten 10.00, 20.00, .., h Hundred, t Thousand
     dimension: Validity
   - id: DQ-12227
     expression: LIST_ROUNDING IS NOT NULL
@@ -366,7 +367,7 @@ columns:
   - X
   rules:
   - id: DQ-12236
-    expression: STD_BASE IN ('F', 'L', 'P', 'S', 'X')
+    expression: STD_BASE is one of F Fixed Price, L List Price, P Product Cost, S Standard Price, X Limit (PO) Price
     dimension: Validity
   - id: DQ-12237
     expression: STD_BASE IS NOT NULL
@@ -424,7 +425,8 @@ columns:
   - t
   rules:
   - id: DQ-12241
-    expression: STD_ROUNDING IN ('0', '5', '9', 'C', 'D', 'N', 'Q', 'T', 'h', 't')
+    expression: STD_ROUNDING is one of 0 Whole Number .00, 5 Nickel .05, .10, .15, ..., 9 Ending in 9/5, C Currency Precision,
+      D Dime .10, .20, .30, ..., N No Rounding, Q Quarter .25 .50 .75, T Ten 10.00, 20.00, .., h Hundred, t Thousand
     dimension: Validity
   - id: DQ-12242
     expression: STD_ROUNDING IS NOT NULL
@@ -489,7 +491,7 @@ columns:
   - X
   rules:
   - id: DQ-12213
-    expression: LIMIT_BASE IN ('F', 'L', 'P', 'S', 'X')
+    expression: LIMIT_BASE is one of F Fixed Price, L List Price, P Product Cost, S Standard Price, X Limit (PO) Price
     dimension: Validity
   - id: DQ-12214
     expression: LIMIT_BASE IS NOT NULL
@@ -547,7 +549,8 @@ columns:
   - t
   rules:
   - id: DQ-12218
-    expression: LIMIT_ROUNDING IN ('0', '5', '9', 'C', 'D', 'N', 'Q', 'T', 'h', 't')
+    expression: LIMIT_ROUNDING is one of 0 Whole Number .00, 5 Nickel .05, .10, .15, ..., 9 Ending in 9/5, C Currency Precision,
+      D Dime .10, .20, .30, ..., N No Rounding, Q Quarter .25 .50 .75, T Ten 10.00, 20.00, .., h Hundred, t Thousand
     dimension: Validity
   - id: DQ-12219
     expression: LIMIT_ROUNDING IS NOT NULL

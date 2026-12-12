@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.0fd84d
+version: 2.25533b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — GL
@@ -31,7 +31,7 @@ Every column of area **GL**. Allowed values come from code lists, the applicatio
 | [GL_BUDGET](../../source/data-model/gl/gl_budget.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [GL_BUDGET](../../source/data-model/gl/gl_budget.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [GL_BUDGET](../../source/data-model/gl/gl_budget.md) | `isprimary` | character(1) | no | flag | Primary | Indicates if this is the primary budget | `Y`, `N`<br>check `isprimary = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [GL_BUDGET](../../source/data-model/gl/gl_budget.md) | `budgetstatus` | character(1) | yes | text | Budget Status | Indicates the current status of this budget |  |
+| [GL_BUDGET](../../source/data-model/gl/gl_budget.md) | `budgetstatus` | character(1) | yes | code | Budget Status | Indicates the current status of this budget | `A` = Approved; `D` = Draft |
 | [GL_BUDGET](../../source/data-model/gl/gl_budget.md) | `gl_budget_uu` | character varying(36) | yes | text | GL_Budget_UU | GL_Budget_UU |  |
 | [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `gl_budgetcontrol_id` | numeric(10,0) | no | identifier | Budget Control | Budget Control |  |
 | [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
@@ -46,9 +46,9 @@ Every column of area **GL**. Allowed values come from code lists, the applicatio
 | [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `help` | character varying(2000) | yes | text | Comment/Help | Comment or Hint |  |
 | [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `c_acctschema_id` | numeric(10,0) | no | identifier | Accounting Schema | Rules for accounting | → [C_ACCTSCHEMA](../../source/data-model/c/c_acctschema.md) |
 | [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `gl_budget_id` | numeric(10,0) | no | identifier | Budget | General Ledger Budget | → [GL_BUDGET](../../source/data-model/gl/gl_budget.md) |
-| [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `commitmenttype` | character(1) | no | text | Commitment Type | Create Commitment and/or Reservations for Budget Control |  |
+| [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `commitmenttype` | character(1) | no | code | Commitment Type | Create Commitment and/or Reservations for Budget Control | `A` = PO/SO Commitment &amp; Reservation; `B` = PO Commitment &amp; Reservation; `C` = PO Commitment only; `N` = None; `O` = PO/SO Commitment; `S` = SO Commitment only |
 | [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `isbeforeapproval` | character(1) | no | flag | Before Approval | The Check is before the (manual) approval | `Y`, `N`<br>check `isbeforeapproval = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `budgetcontrolscope` | character(1) | no | text | Control Scope | Scope of the Budget Control |  |
+| [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `budgetcontrolscope` | character(1) | no | code | Control Scope | Scope of the Budget Control | `P` = Period only; `T` = Total; `Y` = Year To Date |
 | [GL_BUDGETCONTROL](../../source/data-model/gl/gl_budgetcontrol.md) | `gl_budgetcontrol_uu` | character varying(36) | yes | text | GL_BudgetControl_UU | GL_BudgetControl_UU |  |
 | [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `gl_category_id` | numeric(10,0) | no | identifier | GL Category | General Ledger Category |  |
 | [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
@@ -60,7 +60,7 @@ Every column of area **GL**. Allowed values come from code lists, the applicatio
 | [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
-| [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `categorytype` | character(1) | no | text | Category Type | Source of the Journal with this category |  |
+| [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `categorytype` | character(1) | no | code | Category Type | Source of the Journal with this category | `D` = Document; `I` = Import; `M` = Manual; `S` = System generated |
 | [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `isdefault` | character(1) | no | flag | Default | Default value | `Y`, `N` |
 | [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `docbasetype` | character(3) | yes | text |  |  |  |
 | [GL_CATEGORY](../../source/data-model/gl/gl_category.md) | `gl_category_uu` | character varying(36) | yes | text | GL_Category_UU | GL_Category_UU |  |
@@ -90,7 +90,7 @@ Every column of area **GL**. Allowed values come from code lists, the applicatio
 | [GL_DISTRIBUTION](../../source/data-model/gl/gl_distribution.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [GL_DISTRIBUTION](../../source/data-model/gl/gl_distribution.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [GL_DISTRIBUTION](../../source/data-model/gl/gl_distribution.md) | `help` | character varying(2000) | yes | text | Comment/Help | Comment or Hint |  |
-| [GL_DISTRIBUTION](../../source/data-model/gl/gl_distribution.md) | `postingtype` | character(1) | yes | text | Posting Type | The type of posted amount for the transaction |  |
+| [GL_DISTRIBUTION](../../source/data-model/gl/gl_distribution.md) | `postingtype` | character(1) | yes | code | Posting Type | The type of posted amount for the transaction | `A` = Actual; `B` = Budget; `E` = Commitment; `R` = Reservation; `S` = Statistical |
 | [GL_DISTRIBUTION](../../source/data-model/gl/gl_distribution.md) | `c_doctype_id` | numeric(10,0) | yes | identifier | Document Type | Document type or rules | → [C_DOCTYPE](../../source/data-model/c/c_doctype.md) |
 | [GL_DISTRIBUTION](../../source/data-model/gl/gl_distribution.md) | `c_acctschema_id` | numeric(10,0) | no | identifier | Accounting Schema | Rules for accounting | → [C_ACCTSCHEMA](../../source/data-model/c/c_acctschema.md) |
 | [GL_DISTRIBUTION](../../source/data-model/gl/gl_distribution.md) | `anyorg` | character(1) | no | flag | Any Organization | Match any value of the Organization segment | `Y`, `N`<br>check `anyorg = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])`<br>check `anyorgtrx = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -206,12 +206,12 @@ Every column of area **GL**. Allowed values come from code lists, the applicatio
 | [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `c_acctschema_id` | numeric(10,0) | no | identifier | Accounting Schema | Rules for accounting | → [C_ACCTSCHEMA](../../source/data-model/c/c_acctschema.md) |
 | [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `c_doctype_id` | numeric(10,0) | no | identifier | Document Type | Document type or rules | → [C_DOCTYPE](../../source/data-model/c/c_doctype.md) |
 | [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `documentno` | character varying(30) | no | text | Document No | Document sequence number of the document |  |
-| [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `docstatus` | character(2) | no | text | Document Status | The current status of the document |  |
-| [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `docaction` | character(2) | no | text | Document Action | The targeted status of the document |  |
+| [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `docstatus` | character(2) | no | code | Document Status | The current status of the document | `??` = Unknown; `AP` = Approved; `CL` = Closed; `CO` = Completed; `DR` = Drafted; `IN` = Invalid; `IP` = In Progress; `NA` = Not Approved; [and 4 more](../../source/data-model/gl/gl_journal.md#codes) |
+| [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `docaction` | character(2) | no | code | Document Action | The targeted status of the document | `--` = &lt;None&gt;; `AP` = Approve; `CL` = Close; `CO` = Complete; `IN` = Invalidate; `PO` = Post; `PR` = Prepare; `RA` = Reverse - Accrual; [and 6 more](../../source/data-model/gl/gl_journal.md#codes) |
 | [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `isapproved` | character(1) | no | flag | Approved | Indicates if this document requires approval | `Y`, `N`<br>check `isapproved = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `isprinted` | character(1) | no | flag | Printed | Indicates if this document / line is printed | `Y`, `N`<br>check `isprinted = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `description` | character varying(255) | no | text | Description | Optional short description of the record |  |
-| [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `postingtype` | character(1) | no | text | Posting Type | The type of posted amount for the transaction |  |
+| [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `postingtype` | character(1) | no | code | Posting Type | The type of posted amount for the transaction | `A` = Actual; `B` = Budget; `E` = Commitment; `R` = Reservation; `S` = Statistical |
 | [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `gl_budget_id` | numeric(10,0) | yes | identifier | Budget | General Ledger Budget | → [GL_BUDGET](../../source/data-model/gl/gl_budget.md) |
 | [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `gl_category_id` | numeric(10,0) | no | identifier | GL Category | General Ledger Category | → [GL_CATEGORY](../../source/data-model/gl/gl_category.md) |
 | [GL_JOURNAL](../../source/data-model/gl/gl_journal.md) | `datedoc` | timestamp without time zone | no | timestamp | Document Date | Date of the Document |  |
@@ -241,7 +241,7 @@ Every column of area **GL**. Allowed values come from code lists, the applicatio
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `documentno` | character varying(30) | no | text | Document No | Document sequence number of the document |  |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `description` | character varying(255) | no | text | Description | Optional short description of the record |  |
-| [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `postingtype` | character(1) | no | text | Posting Type | The type of posted amount for the transaction |  |
+| [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `postingtype` | character(1) | no | code | Posting Type | The type of posted amount for the transaction | `A` = Actual; `B` = Budget; `E` = Commitment; `R` = Reservation; `S` = Statistical |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `gl_category_id` | numeric(10,0) | yes | identifier | GL Category | General Ledger Category | → [GL_CATEGORY](../../source/data-model/gl/gl_category.md) |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `datedoc` | timestamp without time zone | yes | timestamp | Document Date | Date of the Document |  |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `dateacct` | timestamp without time zone | yes | timestamp | Account Date | Accounting Date |  |
@@ -254,8 +254,8 @@ Every column of area **GL**. Allowed values come from code lists, the applicatio
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `processed` | character(1) | no | flag | Processed | The document has been processed | `Y`, `N`<br>check `processed = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `copyfrom` | character(1) | yes | text | Copy From | Copy From Record |  |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `c_doctype_id` | numeric(10,0) | no | identifier | Document Type | Document type or rules | → [C_DOCTYPE](../../source/data-model/c/c_doctype.md) |
-| [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `docstatus` | character(2) | no | text | Document Status | The current status of the document |  |
-| [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `docaction` | character(2) | no | text | Document Action | The targeted status of the document |  |
+| [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `docstatus` | character(2) | no | code | Document Status | The current status of the document | `??` = Unknown; `AP` = Approved; `CL` = Closed; `CO` = Completed; `DR` = Drafted; `IN` = Invalid; `IP` = In Progress; `NA` = Not Approved; [and 4 more](../../source/data-model/gl/gl_journalbatch.md#codes) |
+| [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `docaction` | character(2) | no | code | Document Action | The targeted status of the document | `--` = &lt;None&gt;; `AP` = Approve; `CL` = Close; `CO` = Complete; `IN` = Invalidate; `PO` = Post; `PR` = Prepare; `RA` = Reverse - Accrual; [and 6 more](../../source/data-model/gl/gl_journalbatch.md#codes) |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `isapproved` | character(1) | yes | flag | Approved | Indicates if this document requires approval | `Y`, `N` |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `reversal_id` | numeric(10,0) | yes | identifier | Reversal ID | ID of document reversal | → [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) |
 | [GL_JOURNALBATCH](../../source/data-model/gl/gl_journalbatch.md) | `gl_journalbatch_uu` | character varying(36) | yes | text | GL_JournalBatch_UU | GL_JournalBatch_UU |  |
@@ -276,7 +276,7 @@ Every column of area **GL**. Allowed values come from code lists, the applicatio
 | [GL_JOURNALGENERATOR](../../source/data-model/gl/gl_journalgenerator.md) | `gl_category_id` | numeric(10,0) | yes | identifier | GL Category | General Ledger Category | → [GL_CATEGORY](../../source/data-model/gl/gl_category.md) |
 | [GL_JOURNALGENERATOR](../../source/data-model/gl/gl_journalgenerator.md) | `generategljournal` | character(1) | yes | text | Generate GL Journal | Generate GL Journal |  |
 | [GL_JOURNALGENERATOR](../../source/data-model/gl/gl_journalgenerator.md) | `c_acctschema_id` | numeric(10,0) | yes | identifier | Accounting Schema | Rules for accounting | → [C_ACCTSCHEMA](../../source/data-model/c/c_acctschema.md) |
-| [GL_JOURNALGENERATOR](../../source/data-model/gl/gl_journalgenerator.md) | `postingtype` | character(1) | yes | text | Posting Type | The type of posted amount for the transaction |  |
+| [GL_JOURNALGENERATOR](../../source/data-model/gl/gl_journalgenerator.md) | `postingtype` | character(1) | yes | code | Posting Type | The type of posted amount for the transaction | `A` = Actual; `B` = Budget; `E` = Commitment; `R` = Reservation; `S` = Statistical |
 | [GL_JOURNALGENERATOR](../../source/data-model/gl/gl_journalgenerator.md) | `gl_journalgenerator_uu` | character varying(36) | yes | text | GL_JournalGenerator_UU | GL_JournalGenerator_UU |  |
 | [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `gl_journalgeneratorline_id` | numeric(10,0) | no | identifier | Generator Line | Generator Line |  |
 | [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
@@ -292,7 +292,7 @@ Every column of area **GL**. Allowed values come from code lists, the applicatio
 | [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `seqno` | numeric(10,0) | no | number | Sequence | Method of ordering records; lowest number comes first |  |
 | [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `c_elementvaluedr_id` | numeric(10,0) | yes | identifier | Account DR | Account DR | → [C_ELEMENTVALUE](../../source/data-model/c/c_elementvalue.md) |
 | [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `c_elementvaluecr_id` | numeric(10,0) | yes | identifier | Account CR | Account CR | → [C_ELEMENTVALUE](../../source/data-model/c/c_elementvalue.md) |
-| [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `bpdimensiontype` | character(1) | yes | text | Type of BP Dimension | Type of BP Dimension |  |
+| [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `bpdimensiontype` | character(1) | yes | code | Type of BP Dimension | Type of BP Dimension | `C` = Column; `F` = Fixed; `S` = Same |
 | [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `c_bpartner_id` | numeric(10,0) | yes | identifier | Business Partner | Identifies a Business Partner | → [C_BPARTNER](../../source/data-model/c/c_bpartner.md) |
 | [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `bpcolumn` | character varying(124) | yes | text | BP Column | BP Column |  |
 | [GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md) | `iscopyalldimensions` | character(1) | no | flag | Copy All Dimensions | Copy All Dimensions | `Y`, `N`<br>check `iscopyalldimensions = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |

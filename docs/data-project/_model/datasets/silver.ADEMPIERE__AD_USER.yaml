@@ -437,7 +437,7 @@ columns:
   - X
   rules:
   - id: DQ-4108
-    expression: NOTIFICATIONTYPE IN ('B', 'E', 'N', 'X')
+    expression: NOTIFICATIONTYPE is one of B EMail+Notice, E EMail, N Notice, X None
     dimension: Validity
   - id: DQ-4109
     expression: NOTIFICATIONTYPE IS NOT NULL
@@ -743,7 +743,8 @@ columns:
   - WS
   rules:
   - id: DQ-4105
-    expression: LEADSOURCE IN ('CC', 'CN', 'EC', 'EL', 'EM', 'PT', 'TS', 'WM', 'WS')
+    expression: LEADSOURCE is one of CC Cold Call, CN Conference, EC Existing Customer, EL Email, EM Employee, PT Partner,
+      TS Trade Show, WM Word of Mouth, WS Web Site
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_USER.LEADSOURCE
@@ -763,7 +764,7 @@ columns:
   - W
   rules:
   - id: DQ-4106
-    expression: LEADSTATUS IN ('C', 'E', 'N', 'R', 'W')
+    expression: LEADSTATUS is one of C Converted, E Expired, N New, R Recycled, W Working
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_USER.LEADSTATUS
@@ -982,7 +983,7 @@ columns:
   - SSO
   rules:
   - id: DQ-4081
-    expression: AUTHENTICATIONTYPE IN ('AAS', 'APO', 'SSO')
+    expression: AUTHENTICATIONTYPE is one of AAS Application and SSO, APO Application Only, SSO SSO Only
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_USER.AUTHENTICATIONTYPE

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.475bb8
+version: 2.7e009e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_PAYSELECTIONCHECK
@@ -22,33 +22,33 @@ Application model: `org.compiere.model.X_C_PaySelectionCheck`, access level 1 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_payselectioncheck_id` | numeric(10,0) | PK | yes | Pay Selection Check |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_payselection_id` | numeric(10,0) |  | yes | Payment Selection | [C_PAYSELECTION](../../../source/data-model/c/c_payselection.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  | yes | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `payamt` | numeric |  | yes | Payment amount |  |  |  |
-| `qty` | numeric |  | yes | Quantity |  |  |  |
-| `c_payment_id` | numeric(10,0) |  |  | Payment | [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  |
-| `documentno` | character varying(30) |  |  | Document No |  |  |  |
-| `isprinted` | character(1) |  | yes | Printed |  |  |  |
-| `paymentrule` | character(1) |  | yes | Payment Rule |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `discountamt` | numeric |  | yes | Discount Amount |  |  |  |
-| `isreceipt` | character(1) |  | yes | Receipt |  |  |  |
-| `c_bp_bankaccount_id` | numeric(10,0) |  |  | Partner Bank Account | [C_BP_BANKACCOUNT](../../../source/data-model/c/c_bp_bankaccount.md) |  |  |
-| `isgenerateddraft` | character(1) |  | yes | Generated Draft |  |  |  |
-| `c_payselectioncheck_uu` | character varying(36) |  |  | C_PaySelectionCheck_UU |  |  |  |
-| `writeoffamt` | numeric |  | yes | Write-off Amount |  |  |  |
+23 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_payselectioncheck_id` | Pay Selection Check | numeric(10,0) | PK | yes |  | Payment Selection Check |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `c_payselection_id` | Payment Selection | numeric(10,0) | → [C_PAYSELECTION](../../../source/data-model/c/c_payselection.md) | yes |  | Payment Selection |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | yes |  | Identifies a Business Partner |
+| `payamt` | Payment amount | numeric |  | yes |  | Amount being paid; default `0` |
+| `qty` | Quantity | numeric |  | yes |  | Quantity; default `0` |
+| `c_payment_id` | Payment | numeric(10,0) | → [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  | Payment identifier |
+| `documentno` | Document No | character varying(30) |  |  |  | Document sequence number of the document |
+| `isprinted` | Printed | character(1) |  | yes | `Y` yes, `N` no | Indicates if this document / line is printed; default `'N'::bpchar` |
+| `paymentrule` | Payment Rule | character(1) |  | yes | `B` Cash, `D` Direct Debit, `K` Credit Card, [4 more](#codes) | How you pay the invoice |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `discountamt` | Discount Amount | numeric |  | yes |  | Calculated amount of discount; default `0` |
+| `isreceipt` | Receipt | character(1) |  | yes | `Y` yes, `N` no | This is a sales transaction (receipt); default `'N'::bpchar` |
+| `c_bp_bankaccount_id` | Partner Bank Account | numeric(10,0) | → [C_BP_BANKACCOUNT](../../../source/data-model/c/c_bp_bankaccount.md) |  |  | Bank Account of the Business Partner |
+| `isgenerateddraft` | Generated Draft | character(1) |  | yes | `Y` yes, `N` no | Generated Draft; default `'N'::bpchar` |
+| `c_payselectioncheck_uu` | C_PaySelectionCheck_UU | character varying(36) |  |  |  | C_PaySelectionCheck_UU; default `NULL::character varying` |
+| `writeoffamt` | Write-off Amount | numeric |  | yes |  | Amount to write-off; default `(0)::numeric` |
 
 ## Check constraints
 
@@ -83,6 +83,20 @@ erDiagram
   C_PAYSELECTIONCHECK ||--o{ C_PAYSELECTIONLINE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `PAYMENTRULE` | `B` | Cash |
+| `PAYMENTRULE` | `D` | Direct Debit |
+| `PAYMENTRULE` | `K` | Credit Card |
+| `PAYMENTRULE` | `M` | Mixed POS Payment |
+| `PAYMENTRULE` | `P` | On Credit |
+| `PAYMENTRULE` | `S` | Check |
+| `PAYMENTRULE` | `T` | Direct Deposit |
+
 ## How it changes
 
 - updates: **po_only**
@@ -95,13 +109,13 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| routine | `c_payselection_check_v` | read |  |  |
-| routine | `c_payselection_check_vt` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui` | read |
+| routine | `c_payselection_check_v` | read |
+| routine | `c_payselection_check_vt` | read |
 
 ## Schema history
 
@@ -125,8 +139,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_payselectioncheck.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

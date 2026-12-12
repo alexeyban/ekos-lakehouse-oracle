@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.18313e
+version: 2.b5b4cd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_SPLIT
@@ -22,36 +22,36 @@ Application model: `org.compiere.model.X_A_Asset_Split`, access level 7 - System
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_split_id` | numeric(10,0) | PK | yes | Asset Split |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `a_amount_split` | numeric |  |  | Amount Split |  |  |  |
-| `a_asset_acct_id` | numeric(10,0) |  | yes | A_Asset_Acct_ID |  |  |  |
-| `a_percent_original` | numeric |  |  | Original Percent |  |  |  |
-| `a_qty_current` | numeric |  | yes | Current Qty |  |  |  |
-| `a_split_type` | character varying(3) |  | yes | Split Type |  |  |  |
-| `c_period_id` | numeric(10,0) |  | yes | Period | [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `processing` | character(1) |  | yes | Process Now |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `postingtype` | character(1) |  | yes | Posting Type |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `dateacct` | timestamp without time zone |  | yes | Account Date |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `a_transfer_balance_is` | character(1) |  | yes | A_Transfer_Balance_IS |  |  |  |
-| `a_qty_split` | numeric |  |  | Qty. Split |  |  |  |
-| `a_percent_split` | numeric |  |  | A_Percent_Split |  |  |  |
-| `a_depreciation_workfile_id` | numeric(10,0) |  | yes | A_Depreciation_Workfile_ID |  |  |  |
-| `a_asset_cost` | numeric |  |  | Asset Cost |  |  |  |
-| `a_asset_id` | numeric(10,0) |  | yes | Asset |  |  |  |
-| `a_asset_id_to` | numeric(10,0) |  |  | To Asset ID |  |  |  |
-| `a_asset_split_uu` | character varying(36) |  |  | A_Asset_Split_UU |  |  |  |
+26 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `a_asset_split_id` | Asset Split | numeric(10,0) | PK | yes |  | Asset Split |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `a_amount_split` | Amount Split | numeric |  |  |  | Amount Split |
+| `a_asset_acct_id` | A_Asset_Acct_ID | numeric(10,0) |  | yes |  | A_Asset_Acct_ID |
+| `a_percent_original` | Original Percent | numeric |  |  |  | Original Percent |
+| `a_qty_current` | Current Qty | numeric |  | yes |  | Current Qty |
+| `a_split_type` | Split Type | character varying(3) |  | yes | `AMT` Amount, `PER` Percentage, `QTY` Quantity | Split Type |
+| `c_period_id` | Period | numeric(10,0) | → [C_PERIOD](../../../source/data-model/c/c_period.md) | yes |  | Period of the Calendar |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `processing` | Process Now | character(1) |  | yes | `Y` yes, `N` no | Process Now |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed |
+| `postingtype` | Posting Type | character(1) |  | yes | `A` Actual, `B` Budget, `E` Commitment, [2 more](#codes) | The type of posted amount for the transaction |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `dateacct` | Account Date | timestamp without time zone |  | yes |  | Accounting Date |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `a_transfer_balance_is` | A_Transfer_Balance_IS | character(1) |  | yes | `Y` yes, `N` no | A_Transfer_Balance_IS |
+| `a_qty_split` | Qty. Split | numeric |  |  |  | Qty. Split |
+| `a_percent_split` | A_Percent_Split | numeric |  |  |  | A_Percent_Split |
+| `a_depreciation_workfile_id` | A_Depreciation_Workfile_ID | numeric(10,0) |  | yes |  | A_Depreciation_Workfile_ID |
+| `a_asset_cost` | Asset Cost | numeric |  |  |  | Asset Cost |
+| `a_asset_id` | Asset | numeric(10,0) |  | yes |  | Asset used internally or by customers |
+| `a_asset_id_to` | To Asset ID | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  | To Asset ID |
+| `a_asset_split_uu` | A_Asset_Split_UU | character varying(36) |  |  |  | A_Asset_Split_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -79,6 +79,21 @@ erDiagram
   A_ASSET ||--o{ A_ASSET_SPLIT : ""
   C_PERIOD ||--o{ A_ASSET_SPLIT : ""
 ```
+
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_SPLIT_TYPE` | `AMT` | Amount |
+| `A_SPLIT_TYPE` | `PER` | Percentage |
+| `A_SPLIT_TYPE` | `QTY` | Quantity |
+| `POSTINGTYPE` | `A` | Actual |
+| `POSTINGTYPE` | `B` | Budget |
+| `POSTINGTYPE` | `E` | Commitment |
+| `POSTINGTYPE` | `R` | Reservation |
+| `POSTINGTYPE` | `S` | Statistical |
 
 ## How it changes
 
@@ -110,8 +125,7 @@ erDiagram
 | 2020-06-13T17:16 | i7.1z | `add_constraint` |  | IDEMPIERE-4334 |
 | 2020-06-13T17:16 | i7.1z | `add_constraint` |  | IDEMPIERE-4334 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_split.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

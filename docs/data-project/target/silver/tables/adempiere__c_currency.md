@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.191874
+version: 2.a6e199
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_CURRENCY
 
+The silver table `silver_ADEMPIERE.C_CURRENCY` holds the source table `ADEMPIERE.C_CURRENCY` cleaned and typed for use: 19 column(s) checked by 17 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_CURRENCY](../../../source/tables/adempiere.c_currency.md) |
+| Source | [ADEMPIERE.C_CURRENCY](../../../source/data-model/c/c_currency.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_CURRENCY` |
 | Relation | `silver_ADEMPIERE.C_CURRENCY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_CURRENCY.sql` |
@@ -26,49 +28,49 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_CURRENCY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_CURRENCY.C_CURRENCY_ID](../../../source/tables/adempiere.c_currency.md) | `latest."c_currency_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_CURRENCY.AD_CLIENT_ID](../../../source/tables/adempiere.c_currency.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_CURRENCY.AD_ORG_ID](../../../source/tables/adempiere.c_currency.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CURRENCY.ISACTIVE](../../../source/tables/adempiere.c_currency.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CURRENCY.CREATED](../../../source/tables/adempiere.c_currency.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CURRENCY.CREATEDBY](../../../source/tables/adempiere.c_currency.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CURRENCY.UPDATED](../../../source/tables/adempiere.c_currency.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CURRENCY.UPDATEDBY](../../../source/tables/adempiere.c_currency.md) | `latest."updatedby"` |
-| `ISO_CODE` | `varchar` |  | not_null | [ADEMPIERE.C_CURRENCY.ISO_CODE](../../../source/tables/adempiere.c_currency.md) | `latest."iso_code"` |
-| `CURSYMBOL` | `varchar` |  |  | [ADEMPIERE.C_CURRENCY.CURSYMBOL](../../../source/tables/adempiere.c_currency.md) | `latest."cursymbol"` |
-| `DESCRIPTION` | `varchar` |  | not_null | [ADEMPIERE.C_CURRENCY.DESCRIPTION](../../../source/tables/adempiere.c_currency.md) | `latest."description"` |
-| `STDPRECISION` | `bigint` |  | not_null | [ADEMPIERE.C_CURRENCY.STDPRECISION](../../../source/tables/adempiere.c_currency.md) | `latest."stdprecision"` |
-| `COSTINGPRECISION` | `bigint` |  | not_null | [ADEMPIERE.C_CURRENCY.COSTINGPRECISION](../../../source/tables/adempiere.c_currency.md) | `latest."costingprecision"` |
-| `ISEURO` | `boolean` |  | not_null | [ADEMPIERE.C_CURRENCY.ISEURO](../../../source/tables/adempiere.c_currency.md) | `CASE latest."iseuro" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISEMUMEMBER` | `boolean` |  | not_null | [ADEMPIERE.C_CURRENCY.ISEMUMEMBER](../../../source/tables/adempiere.c_currency.md) | `CASE latest."isemumember" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `EMUENTRYDATE` | `timestamp(6)` |  |  | [ADEMPIERE.C_CURRENCY.EMUENTRYDATE](../../../source/tables/adempiere.c_currency.md) | `latest."emuentrydate"` |
-| `EMURATE` | `decimal(38,6)` |  |  | [ADEMPIERE.C_CURRENCY.EMURATE](../../../source/tables/adempiere.c_currency.md) | `latest."emurate"` |
-| `ROUNDOFFFACTOR` | `decimal(38,10)` |  |  | [ADEMPIERE.C_CURRENCY.ROUNDOFFFACTOR](../../../source/tables/adempiere.c_currency.md) | `latest."roundofffactor"` |
-| `C_CURRENCY_UU` | `varchar` |  |  | [ADEMPIERE.C_CURRENCY.C_CURRENCY_UU](../../../source/tables/adempiere.c_currency.md) | `latest."c_currency_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_CURRENCY_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_CURRENCY.C_CURRENCY_ID](../../../source/data-model/c/c_currency.md) | `latest."c_currency_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_CURRENCY.AD_CLIENT_ID](../../../source/data-model/c/c_currency.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_CURRENCY.AD_ORG_ID](../../../source/data-model/c/c_currency.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_CURRENCY.ISACTIVE](../../../source/data-model/c/c_currency.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CURRENCY.CREATED](../../../source/data-model/c/c_currency.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CURRENCY.CREATEDBY](../../../source/data-model/c/c_currency.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CURRENCY.UPDATED](../../../source/data-model/c/c_currency.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CURRENCY.UPDATEDBY](../../../source/data-model/c/c_currency.md) | `latest."updatedby"` |
+| `ISO_CODE` | `varchar` | not_null | [ADEMPIERE.C_CURRENCY.ISO_CODE](../../../source/data-model/c/c_currency.md) | `latest."iso_code"` |
+| `CURSYMBOL` | `varchar` |  | [ADEMPIERE.C_CURRENCY.CURSYMBOL](../../../source/data-model/c/c_currency.md) | `latest."cursymbol"` |
+| `DESCRIPTION` | `varchar` | not_null | [ADEMPIERE.C_CURRENCY.DESCRIPTION](../../../source/data-model/c/c_currency.md) | `latest."description"` |
+| `STDPRECISION` | `bigint` | not_null | [ADEMPIERE.C_CURRENCY.STDPRECISION](../../../source/data-model/c/c_currency.md) | `latest."stdprecision"` |
+| `COSTINGPRECISION` | `bigint` | not_null | [ADEMPIERE.C_CURRENCY.COSTINGPRECISION](../../../source/data-model/c/c_currency.md) | `latest."costingprecision"` |
+| `ISEURO` | `boolean` | not_null | [ADEMPIERE.C_CURRENCY.ISEURO](../../../source/data-model/c/c_currency.md) | `CASE latest."iseuro" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISEMUMEMBER` | `boolean` | not_null | [ADEMPIERE.C_CURRENCY.ISEMUMEMBER](../../../source/data-model/c/c_currency.md) | `CASE latest."isemumember" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `EMUENTRYDATE` | `timestamp(6)` |  | [ADEMPIERE.C_CURRENCY.EMUENTRYDATE](../../../source/data-model/c/c_currency.md) | `latest."emuentrydate"` |
+| `EMURATE` | `decimal(38,6)` |  | [ADEMPIERE.C_CURRENCY.EMURATE](../../../source/data-model/c/c_currency.md) | `latest."emurate"` |
+| `ROUNDOFFFACTOR` | `decimal(38,10)` |  | [ADEMPIERE.C_CURRENCY.ROUNDOFFFACTOR](../../../source/data-model/c/c_currency.md) | `latest."roundofffactor"` |
+| `C_CURRENCY_UU` | `varchar` |  | [ADEMPIERE.C_CURRENCY.C_CURRENCY_UU](../../../source/data-model/c/c_currency.md) | `latest."c_currency_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_CURRENCY_ID` | unique | primary-key | the source's primary key | — |
-| `C_CURRENCY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_CURRENCYCLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_CURRENCYORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISO_CODE` | not_null | not-null | the source column is NOT NULL | — |
-| `DESCRIPTION` | not_null | not-null | the source column is NOT NULL | — |
-| `STDPRECISION` | not_null | not-null | the source column is NOT NULL | — |
-| `COSTINGPRECISION` | not_null | not-null | the source column is NOT NULL | — |
-| `ISEURO` | not_null | not-null | the source column is NOT NULL | — |
-| `ISEMUMEMBER` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_CURRENCY_ID` | unique | primary-key | the source's primary key |
+| `C_CURRENCY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_CURRENCYCLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_CURRENCYORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISO_CODE` | not_null | not-null | the source column is NOT NULL |
+| `DESCRIPTION` | not_null | not-null | the source column is NOT NULL |
+| `STDPRECISION` | not_null | not-null | the source column is NOT NULL |
+| `COSTINGPRECISION` | not_null | not-null | the source column is NOT NULL |
+| `ISEURO` | not_null | not-null | the source column is NOT NULL |
+| `ISEMUMEMBER` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

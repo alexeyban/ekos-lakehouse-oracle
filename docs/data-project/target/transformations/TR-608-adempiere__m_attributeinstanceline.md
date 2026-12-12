@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f9e1a5
+version: 2.052126
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-608 ADEMPIERE__M_ATTRIBUTEINSTANCELINE
 
+How `silver_ADEMPIERE.M_ATTRIBUTEINSTANCELINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-608 |
-| Input | `bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCELINE` (from [ADEMPIERE.M_ATTRIBUTEINSTANCELINE](../../source/tables/adempiere.m_attributeinstanceline.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_ATTRIBUTEINSTANCELINE` (from [ADEMPIERE.M_ATTRIBUTEINSTANCELINE](../../source/data-model/m/m_attributeinstanceline.md)) |
 | Output | `silver_ADEMPIERE.M_ATTRIBUTEINSTANCELINE` — [model page](../../target/silver/tables/adempiere__m_attributeinstanceline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,14 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1458 | `silver_ADEMPIERE.M_ATTRIBUTEINSTANCELINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `LINE`, `M_ATTRIBUTEINSTANCELINE_ID`, `M_ATTRIBUTEINSTANCELINE_UU`, `M_ATTRIBUTEINSTANCE_UU`, `M_ATTRIBUTEVALUE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2301 | `silver_ADEMPIERE.M_ATTRIBUTEINSTANCELINE` has one row per `M_ATTRIBUTEINSTANCELINE_ID`. | unique: not run |
-| CON-4929 | `ADEMPIERE__M_ATTRIBUTEINSTANCELINE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-4930 | `ADEMPIERE__M_ATTRIBUTEINSTANCELINE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-4931 | `ADEMPIERE__M_ATTRIBUTEINSTANCELINE`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-4932 | `ADEMPIERE__M_ATTRIBUTEINSTANCELINE`.`M_ATTRIBUTEINSTANCE_UU` references ADEMPIERE__M_ATTRIBUTEINSTANCE."M_ATTRIBUTEINSTANCE_UU". | relationships → ADEMPIERE__M_ATTRIBUTEINSTANCE."M_ATTRIBUTEINSTANCE_UU": not run |
-| CON-4933 | `ADEMPIERE__M_ATTRIBUTEINSTANCELINE`.`M_ATTRIBUTEVALUE_ID` references ADEMPIERE__M_ATTRIBUTEVALUE."M_ATTRIBUTEVALUE_ID". | relationships → ADEMPIERE__M_ATTRIBUTEVALUE."M_ATTRIBUTEVALUE_ID": not run |
-| CON-4934 | `ADEMPIERE__M_ATTRIBUTEINSTANCELINE`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1999 | `silver_ADEMPIERE.M_ATTRIBUTEINSTANCELINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `LINE`, `M_ATTRIBUTEINSTANCELINE_ID`, `M_ATTRIBUTEINSTANCELINE_UU`, `M_ATTRIBUTEINSTANCE_UU`, `M_ATTRIBUTEVALUE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2842 | `silver_ADEMPIERE.M_ATTRIBUTEINSTANCELINE` has one row per `M_ATTRIBUTEINSTANCELINE_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__M_ATTRIBUTEINSTANCELINE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATEDBY`, `M_ATTRIBUTEINSTANCE_UU`, `M_ATTRIBUTEVALUE_ID`, `UPDATEDBY` (CON-5470 to CON-5475; tests: not run 6).
 
 ## Error handling
 
@@ -63,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_attributeinstanceline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

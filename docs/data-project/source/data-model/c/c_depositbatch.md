@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c45f10
+version: 2.147380
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_DEPOSITBATCH
@@ -22,32 +22,32 @@ Application model: `org.compiere.model.X_C_DepositBatch`, access level 3 - Clien
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `c_bankaccount_id` | numeric(10,0) |  | yes | Bank Account | [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  |
-| `c_doctype_id` | numeric(10,0) |  | yes | Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `createfrom` | character(1) |  |  | Create lines from |  |  |  |
-| `datedeposit` | timestamp without time zone |  | yes | Deposit Date |  |  |  |
-| `datedoc` | timestamp without time zone |  | yes | Document Date |  |  |  |
-| `depositamt` | numeric |  | yes | Deposit Amount |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `docstatus` | character varying(2) |  | yes | Document Status |  |  |  |
-| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `processing` | character(1) |  |  |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_depositbatch_id` | numeric(10,0) | PK | yes | Deposit Batch |  |  |  |
-| `c_depositbatch_uu` | character varying(36) |  |  | C_DepositBatch_UU |  |  |  |
-| `docaction` | character(2) |  |  | Document Action |  |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
+22 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `c_bankaccount_id` | Bank Account | numeric(10,0) | → [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) | yes |  | Account at the Bank |
+| `c_doctype_id` | Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | yes |  | Document type or rules |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `createfrom` | Create lines from | character(1) |  |  |  | Process which will generate a new document lines based on an existing document; default `NULL::bpchar` |
+| `datedeposit` | Deposit Date | timestamp without time zone |  | yes |  | Deposit Date |
+| `datedoc` | Document Date | timestamp without time zone |  | yes |  | Date of the Document |
+| `depositamt` | Deposit Amount | numeric |  | yes |  | Deposit Amount |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `docstatus` | Document Status | character varying(2) |  | yes | `??` Unknown, `AP` Approved, `CL` Closed, [9 more](#codes) | The current status of the document; default `'DR'::character varying` |
+| `documentno` | Document No | character varying(30) |  | yes |  | Document sequence number of the document |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed |
+| `processing` |  | character(1) |  |  |  | default `NULL::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `c_depositbatch_id` | Deposit Batch | numeric(10,0) | PK | yes |  | Deposit Batch |
+| `c_depositbatch_uu` | C_DepositBatch_UU | character varying(36) |  |  |  | C_DepositBatch_UU; default `NULL::character varying` |
+| `docaction` | Document Action | character(2) |  |  | `--` &lt;None&gt;, `AP` Approve, `CL` Close, [11 more](#codes) | The targeted status of the document; default `'CO'::bpchar` |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes |  | The Currency for this record; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -84,6 +84,39 @@ erDiagram
   C_DOCTYPE ||--o{ C_DEPOSITBATCH : ""
 ```
 
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DOCACTION` | `--` | &lt;None&gt; |
+| `DOCACTION` | `AP` | Approve |
+| `DOCACTION` | `CL` | Close |
+| `DOCACTION` | `CO` | Complete |
+| `DOCACTION` | `IN` | Invalidate |
+| `DOCACTION` | `PO` | Post |
+| `DOCACTION` | `PR` | Prepare |
+| `DOCACTION` | `RA` | Reverse - Accrual |
+| `DOCACTION` | `RC` | Reverse - Correct |
+| `DOCACTION` | `RE` | Re-activate |
+| `DOCACTION` | `RJ` | Reject |
+| `DOCACTION` | `VO` | Void |
+| `DOCACTION` | `WC` | Wait Complete |
+| `DOCACTION` | `XL` | Unlock |
+| `DOCSTATUS` | `??` | Unknown |
+| `DOCSTATUS` | `AP` | Approved |
+| `DOCSTATUS` | `CL` | Closed |
+| `DOCSTATUS` | `CO` | Completed |
+| `DOCSTATUS` | `DR` | Drafted |
+| `DOCSTATUS` | `IN` | Invalid |
+| `DOCSTATUS` | `IP` | In Progress |
+| `DOCSTATUS` | `NA` | Not Approved |
+| `DOCSTATUS` | `RE` | Reversed |
+| `DOCSTATUS` | `VO` | Voided |
+| `DOCSTATUS` | `WC` | Waiting Confirmation |
+| `DOCSTATUS` | `WP` | Waiting Payment |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -96,11 +129,11 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | update |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | update |
+| component | `org.adempiere.base.callout` | read |
+| component | `org.adempiere.ui` | read |
 
 ## Schema history
 
@@ -124,8 +157,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | C_DEPOSITBATCH_UU | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_depositbatch.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

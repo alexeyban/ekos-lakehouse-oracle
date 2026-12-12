@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.b523a8
+version: 2.950434
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — PA
@@ -48,7 +48,7 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_BENCHMARK](../../source/data-model/pa/pa_benchmark.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [PA_BENCHMARK](../../source/data-model/pa/pa_benchmark.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [PA_BENCHMARK](../../source/data-model/pa/pa_benchmark.md) | `help` | character varying(2000) | yes | text | Comment/Help | Comment or Hint |  |
-| [PA_BENCHMARK](../../source/data-model/pa/pa_benchmark.md) | `accumulationtype` | character(1) | no | text | Accumulation Type | How to accumulate data on time axis |  |
+| [PA_BENCHMARK](../../source/data-model/pa/pa_benchmark.md) | `accumulationtype` | character(1) | no | code | Accumulation Type | How to accumulate data on time axis | `A` = Average; `S` = Sum |
 | [PA_BENCHMARK](../../source/data-model/pa/pa_benchmark.md) | `pa_benchmark_uu` | character varying(36) | yes | text | PA_Benchmark_UU | PA_Benchmark_UU |  |
 | [PA_BENCHMARKDATA](../../source/data-model/pa/pa_benchmarkdata.md) | `pa_benchmarkdata_id` | numeric(10,0) | no | identifier | Benchmark Data | Performance Benchmark Data Point |  |
 | [PA_BENCHMARKDATA](../../source/data-model/pa/pa_benchmarkdata.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
@@ -101,7 +101,7 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_DASHBOARDCONTENT](../../source/data-model/pa/pa_dashboardcontent.md) | `columnno` | numeric(10,0) | yes | number | Column No | Dashboard content column number |  |
 | [PA_DASHBOARDCONTENT](../../source/data-model/pa/pa_dashboardcontent.md) | `zulfilepath` | character varying(255) | yes | text | Gadget URI | URI for Dashboard Gadget |  |
 | [PA_DASHBOARDCONTENT](../../source/data-model/pa/pa_dashboardcontent.md) | `iscollapsible` | character(1) | no | flag | Collapsible | Flag to indicate the state of the dashboard panel | `Y`, `N`<br>check `iscollapsible = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [PA_DASHBOARDCONTENT](../../source/data-model/pa/pa_dashboardcontent.md) | `goaldisplay` | character(1) | yes | text | Goal Display | Type of goal display on dashboard |  |
+| [PA_DASHBOARDCONTENT](../../source/data-model/pa/pa_dashboardcontent.md) | `goaldisplay` | character(1) | yes | code | Goal Display | Type of goal display on dashboard | `C` = Chart; `G` = Gauge Indicator; `T` = HTML Table |
 | [PA_DASHBOARDCONTENT](../../source/data-model/pa/pa_dashboardcontent.md) | `pa_dashboardcontent_uu` | character varying(36) | yes | text | PA_DashboardContent_UU | PA_DashboardContent_UU |  |
 | [PA_DASHBOARDCONTENT](../../source/data-model/pa/pa_dashboardcontent.md) | `isshowindashboard` | character(1) | no | flag | Show in Dashboard | Show the dashlet in the dashboard | `Y`, `N`<br>check `isshowindashboard = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PA_DASHBOARDCONTENT](../../source/data-model/pa/pa_dashboardcontent.md) | `ad_process_id` | numeric(10,0) | yes | identifier | Process | Process or Report | → [AD_PROCESS](../../source/data-model/ad/ad_process.md) |
@@ -229,15 +229,15 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `pa_measure_id` | numeric(10,0) | yes | identifier | Measure | Concrete Performance Measurement | → [PA_MEASURE](../../source/data-model/pa/pa_measure.md) |
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `relativeweight` | numeric | yes | number | Relative Weight | Relative weight of this step (0 = ignored) |  |
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `measuretarget` | numeric | no | number | Measure Target | Target value for measure |  |
-| [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `measurescope` | character(1) | no | text | Measure Scope | Performance Measure Scope |  |
-| [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `measuredisplay` | character(1) | yes | text | Measure Display | Measure Scope initially displayed |  |
+| [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `measurescope` | character(1) | no | code | Measure Scope | Performance Measure Scope | `0` = Total; `1` = Year; `3` = Quarter; `5` = Month; `7` = Week; `8` = Day |
+| [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `measuredisplay` | character(1) | yes | code | Measure Display | Measure Scope initially displayed | `0` = Total; `1` = Year; `3` = Quarter; `5` = Month; `7` = Week; `8` = Day |
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `datefrom` | timestamp without time zone | yes | timestamp | Date From | Starting date for a range |  |
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `dateto` | timestamp without time zone | yes | timestamp | Date To | End date of a date range |  |
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `measureactual` | numeric | yes | number | Measure Actual | Actual value that has been measured. |  |
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `goalperformance` | numeric | yes | number | Performance Goal | Target achievement from 0..1 |  |
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `datelastrun` | timestamp without time zone | yes | timestamp | Date Last Run | Date the process was last run. |  |
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `ad_role_id` | numeric(10,0) | yes | identifier | Role | Responsibility Role | → [AD_ROLE](../../source/data-model/ad/ad_role.md) |
-| [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `charttype` | character varying(2) | no | text | Chart Type | Type of chart to render |  |
+| [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `charttype` | character varying(2) | no | code | Chart Type | Type of chart to render | `AC` = Area Chart; `BC` = Bar Chart; `LC` = Line Chart; `PC` = Pie Chart; `RC` = Ring Chart; `WC` = Waterfall Chart |
 | [PA_GOAL](../../source/data-model/pa/pa_goal.md) | `pa_goal_uu` | character varying(36) | yes | text | PA_Goal_UU | PA_Goal_UU |  |
 | [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `pa_goalrestriction_id` | numeric(10,0) | no | identifier | Goal Restriction | Performance Goal Restriction |  |
 | [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
@@ -248,7 +248,7 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
-| [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `goalrestrictiontype` | character(1) | no | text | Restriction Type | Goal Restriction Type |  |
+| [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `goalrestrictiontype` | character(1) | no | code | Restriction Type | Goal Restriction Type | `B` = Business Partner; `C` = Product Category; `G` = Bus.Partner Group; `O` = Organization; `P` = Product |
 | [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `pa_goal_id` | numeric(10,0) | no | identifier | Goal | Performance Goal | → [PA_GOAL](../../source/data-model/pa/pa_goal.md) |
 | [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `c_bpartner_id` | numeric(10,0) | yes | identifier | Business Partner | Identifies a Business Partner | → [C_BPARTNER](../../source/data-model/c/c_bpartner.md) |
 | [PA_GOALRESTRICTION](../../source/data-model/pa/pa_goalrestriction.md) | `m_product_id` | numeric(10,0) | yes | identifier | Product | Product, Service, Item | → [M_PRODUCT](../../source/data-model/m/m_product.md) |
@@ -286,7 +286,7 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
-| [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `measuretype` | character(1) | no | text | Measure Type | Determines how the actual performance is derived |  |
+| [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `measuretype` | character(1) | no | code | Measure Type | Determines how the actual performance is derived | `A` = Achievements; `C` = Calculated; `M` = Manual; `P` = Project; `Q` = Request; `R` = Ratio; `U` = User defined |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `manualactual` | numeric | yes | number | Manual Actual | Manually entered actual value |  |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `manualnote` | character varying(2000) | yes | text | Note | Note for manual entry |  |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `calculationclass` | character varying(60) | yes | text | Calculation Class | Java Class for calculation, implementing Interface Measure |  |
@@ -294,7 +294,7 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `pa_benchmark_id` | numeric(10,0) | yes | identifier | Benchmark | Performance Benchmark | → [PA_BENCHMARK](../../source/data-model/pa/pa_benchmark.md) |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `pa_ratio_id` | numeric(10,0) | yes | identifier | Ratio | Performance Ratio | → [PA_RATIO](../../source/data-model/pa/pa_ratio.md) |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `pa_hierarchy_id` | numeric(10,0) | yes | identifier | Reporting Hierarchy | Optional Reporting Hierarchy - If not selected the default hierarchy trees are used. | → [PA_HIERARCHY](../../source/data-model/pa/pa_hierarchy.md) |
-| [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `measuredatatype` | character(1) | no | text | Measure Data Type | Type of data - Status or in Time |  |
+| [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `measuredatatype` | character(1) | no | code | Measure Data Type | Type of data - Status or in Time | `S` = Status Qty/Amount; `T` = Qty/Amount in Time |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `r_requesttype_id` | numeric(10,0) | yes | identifier | Request Type | Type of request (e.g. Inquiry, Complaint, ..) | → [R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md) |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `c_projecttype_id` | numeric(10,0) | yes | identifier | Project Type | Type of the project | → [C_PROJECTTYPE](../../source/data-model/c/c_projecttype.md) |
 | [PA_MEASURE](../../source/data-model/pa/pa_measure.md) | `pa_measure_uu` | character varying(36) | yes | text | PA_Measure_UU | PA_Measure_UU |  |
@@ -342,14 +342,14 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `pa_ratio_id` | numeric(10,0) | no | identifier | Ratio | Performance Ratio | → [PA_RATIO](../../source/data-model/pa/pa_ratio.md) |
-| [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `ratiooperand` | character(1) | no | text | Operand | Ratio Operand |  |
-| [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `ratioelementtype` | character(1) | no | text | Element Type | Ratio Element Type |  |
+| [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `ratiooperand` | character(1) | no | code | Operand | Ratio Operand | `D` = Divide; `M` = Multiply; `N` = Minus; `P` = Plus |
+| [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `ratioelementtype` | character(1) | no | code | Element Type | Ratio Element Type | `A` = Account Value; `C` = Constant; `R` = Ratio; `X` = Calculation |
 | [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `account_id` | numeric(10,0) | yes | identifier | Account | Account used | → [C_ELEMENTVALUE](../../source/data-model/c/c_elementvalue.md) |
 | [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `pa_ratioused_id` | numeric(10,0) | yes | identifier | Ratio Used | Performance Ratio Used | → [PA_RATIO](../../source/data-model/pa/pa_ratio.md) |
 | [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `pa_measurecalc_id` | numeric(10,0) | yes | identifier | Measure Calculation | Calculation method for measuring performance | → [PA_MEASURECALC](../../source/data-model/pa/pa_measurecalc.md) |
 | [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `constantvalue` | numeric | yes | number | Constant Value | Constant value |  |
 | [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `seqno` | numeric(10,0) | no | number | Sequence | Method of ordering records; lowest number comes first |  |
-| [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `postingtype` | character(1) | yes | text | Posting Type | The type of posted amount for the transaction |  |
+| [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `postingtype` | character(1) | yes | code | Posting Type | The type of posted amount for the transaction | `A` = Actual; `B` = Budget; `E` = Commitment; `R` = Reservation; `S` = Statistical |
 | [PA_RATIOELEMENT](../../source/data-model/pa/pa_ratioelement.md) | `pa_ratioelement_uu` | character varying(36) | yes | text | PA_RatioElement_UU | PA_RatioElement_UU |  |
 | [PA_REPORT](../../source/data-model/pa/pa_report.md) | `pa_report_id` | numeric(10,0) | no | identifier | Financial Report | Financial Report |  |
 | [PA_REPORT](../../source/data-model/pa/pa_report.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
@@ -374,7 +374,7 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_REPORT](../../source/data-model/pa/pa_report.md) | `pa_reportcube_id` | numeric(10,0) | yes | identifier | Report Cube | Define reporting cube for pre-calculation of summary accounting data. | → [PA_REPORTCUBE](../../source/data-model/pa/pa_reportcube.md) |
 | [PA_REPORT](../../source/data-model/pa/pa_report.md) | `pa_report_uu` | character varying(36) | yes | text | PA_Report_UU | PA_Report_UU |  |
 | [PA_REPORT](../../source/data-model/pa/pa_report.md) | `listsourcesxtrx` | character(1) | yes | flag | Include source accounts with no transaction | Include source accounts with no transaction for list report line sources | `Y`, `N`<br>check `listsourcesxtrx = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [PA_REPORT](../../source/data-model/pa/pa_report.md) | `excludeadjustmentperiods` | character(1) | no | text | Exclude Adjustment Periods | Exclude Adjustment Periods |  |
+| [PA_REPORT](../../source/data-model/pa/pa_report.md) | `excludeadjustmentperiods` | character(1) | no | code | Exclude Adjustment Periods | Exclude Adjustment Periods | `0` = No; `1` = Only Report Period; `2` = All Adjustment Periods |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `pa_reportcolumn_id` | numeric(10,0) | no | identifier | Report Column | Column in Report |  |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `ad_org_id` | numeric(10,0) | no | identifier | Organization | Organizational entity within tenant |  |
@@ -388,18 +388,18 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `seqno` | numeric(10,0) | no | number | Sequence | Method of ordering records; lowest number comes first |  |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `isprinted` | character(1) | no | flag | Printed | Indicates if this document / line is printed | `Y`, `N`<br>check `isprinted = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `postingtype` | character(1) | no | text | Posting Type | The type of posted amount for the transaction |  |
+| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `postingtype` | character(1) | no | code | Posting Type | The type of posted amount for the transaction | `A` = Actual; `B` = Budget; `E` = Commitment; `R` = Reservation; `S` = Statistical |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `gl_budget_id` | numeric(10,0) | yes | identifier | Budget | General Ledger Budget | → [GL_BUDGET](../../source/data-model/gl/gl_budget.md) |
-| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `columntype` | character(1) | no | text | Column Type | Column Type |  |
+| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `columntype` | character(1) | no | code | Column Type | Column Type | `C` = Calculation; `R` = Relative Period; `S` = Segment Value |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `relativeperiod` | numeric(10,0) | yes | number | Relative Period | Period offset (0 is current) |  |
-| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `currencytype` | character(1) | yes | text | Currency Type | Currency Type |  |
-| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `calculationtype` | character(1) | yes | text | Calculation | Calculation |  |
+| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `currencytype` | character(1) | yes | code | Currency Type | Currency Type | `A` = Accounting Currency; `S` = Source Currency |
+| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `calculationtype` | character(1) | yes | code | Calculation | Calculation | `A` = Add (Op1+Op2); `P` = Percentage (Op1 of Op2); `R` = Add Range (Op1 to Op2); `S` = Subtract (Op1-Op2) |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `amounttype` | character(2) | yes | text |  |  |  |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `c_currency_id` | numeric(10,0) | yes | identifier | Currency | The Currency for this record | → [C_CURRENCY](../../source/data-model/c/c_currency.md) |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `isadhocconversion` | character(1) | yes | flag | Ad hoc Conversion | Perform conversion for all amounts to currency | `Y`, `N`<br>check `isadhocconversion = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `oper_1_id` | numeric(10,0) | yes | identifier | Operand 1 | First operand for calculation | → [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `oper_2_id` | numeric(10,0) | yes | identifier | Operand 2 | Second operand for calculation | → [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) |
-| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `elementtype` | character(2) | yes | text | Type | Element Type (account or user defined) |  |
+| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `elementtype` | character(2) | yes | code | Type | Element Type (account or user defined) | `AC` = Account; `AY` = Activity; `BP` = BPartner; `CO` = Combination; `LF` = Location From; `LT` = Location To; `MC` = Campaign; `OO` = Organization; [and 9 more](../../source/data-model/pa/pa_reportcolumn.md#codes) |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `org_id` | numeric(10,0) | yes | identifier | Organization | Organizational entity within tenant | → [AD_ORG](../../source/data-model/ad/ad_org.md) |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `c_elementvalue_id` | numeric(10,0) | yes | identifier | Account Element | Account Element | → [C_ELEMENTVALUE](../../source/data-model/c/c_elementvalue.md) |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `c_project_id` | numeric(10,0) | yes | identifier | Project | Financial Project | → [C_PROJECT](../../source/data-model/c/c_project.md) |
@@ -422,12 +422,12 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `isincludenullscampaign` | character(1) | no | flag | Include Nulls in Campaign | Include nulls in the selection of the campaign | `Y`, `N`<br>check `isincludenullscampaign = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `isincludenullsuserelement1` | character(1) | no | flag | Include Nulls in User Element 1 | Include nulls in the selection of the user element 1 | `Y`, `N`<br>check `isincludenullsuserelement1 = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `isincludenullsuserelement2` | character(1) | no | flag | Include Nulls in User Element 2 | Include nulls in the selection of the user element 2 | `Y`, `N`<br>check `isincludenullsuserelement2 = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `factor` | character(1) | yes | text | Factor | Scaling factor. |  |
+| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `factor` | character(1) | yes | code | Factor | Scaling factor. | `M` = Million; `k` = Thousand |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `formatpattern` | character varying(22) | yes | text | Format Pattern | The pattern used to format a number or date. |  |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `isincludenullsorgtrx` | character(1) | no | flag | Include Nulls in Org Trx | Include nulls in the selection of the organization transaction | `Y`, `N`<br>check `isincludenullsorgtrx = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `ad_orgtrx_id` | numeric(10,0) | yes | identifier | Trx Organization | Performing or initiating organization |  |
-| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `paperiodtype` | character(1) | yes | text | Period Type | PA Period Type |  |
-| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `paamounttype` | character(1) | yes | text | Amount Type | PA Amount Type for reporting |  |
+| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `paperiodtype` | character(1) | yes | code | Period Type | PA Period Type | `N` = Natural; `P` = Period; `T` = Total; `Y` = Year |
+| [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `paamounttype` | character(1) | yes | code | Amount Type | PA Amount Type for reporting | `B` = Balance (expected sign); `C` = Credit Only; `D` = Debit Only; `Q` = Quantity (expected sign); `R` = Quantity (accounted sign); `S` = Balance (accounted sign) |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `pa_reportcolumn_uu` | character varying(36) | yes | text | PA_ReportColumn_UU | PA_ReportColumn_UU |  |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `oper_2_linename` | character varying(512) | yes | text | Operand 2 Line Name | Name of the financial report line to take values from |  |
 | [PA_REPORTCOLUMN](../../source/data-model/pa/pa_reportcolumn.md) | `isallowoppositesign` | character(1) | yes | flag | Allow Opposite Sign | Allow column values to be displayed with the opposite sign | `Y`, `N`<br>check `isallowoppositesign = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -505,20 +505,20 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `isprinted` | character(1) | no | flag | Printed | Indicates if this document / line is printed | `Y`, `N`<br>check `isprinted = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `parent_id` | numeric(10,0) | yes | identifier |  |  |  |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `issummary` | character(1) | no | text |  |  |  |
-| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `linetype` | character(1) | no | text | Line Type | Line Type |  |
-| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `calculationtype` | character(1) | yes | text | Calculation | Calculation |  |
+| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `linetype` | character(1) | no | code | Line Type | Line Type | `B` = Blank line; `C` = Calculation; `S` = Segment Value |
+| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `calculationtype` | character(1) | yes | code | Calculation | Calculation | `A` = Add (Op1+Op2); `P` = Percentage (Op1 of Op2); `R` = Add Range (Op1 to Op2); `S` = Subtract (Op1-Op2) |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `oper_1_id` | numeric(10,0) | yes | identifier | Operand 1 | First operand for calculation | → [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `oper_2_id` | numeric(10,0) | yes | identifier | Operand 2 | Second operand for calculation | → [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) |
-| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `postingtype` | character(1) | yes | text | Posting Type | The type of posted amount for the transaction |  |
+| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `postingtype` | character(1) | yes | code | Posting Type | The type of posted amount for the transaction | `A` = Actual; `B` = Budget; `E` = Commitment; `R` = Reservation; `S` = Statistical |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `gl_budget_id` | numeric(10,0) | yes | identifier | Budget | General Ledger Budget | → [GL_BUDGET](../../source/data-model/gl/gl_budget.md) |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `amounttype` | character(2) | yes | text |  |  |  |
-| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `paamounttype` | character(1) | yes | text | Amount Type | PA Amount Type for reporting |  |
-| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `paperiodtype` | character(1) | yes | text | Period Type | PA Period Type |  |
+| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `paamounttype` | character(1) | yes | code | Amount Type | PA Amount Type for reporting | `B` = Balance (expected sign); `C` = Credit Only; `D` = Debit Only; `Q` = Quantity (expected sign); `R` = Quantity (accounted sign); `S` = Balance (accounted sign) |
+| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `paperiodtype` | character(1) | yes | code | Period Type | PA Period Type | `N` = Natural; `P` = Period; `T` = Total; `Y` = Year |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `pa_reportline_uu` | character varying(36) | yes | text | PA_ReportLine_UU | PA_ReportLine_UU |  |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `isinversedebitcreditonly` | character(1) | no | flag | Inverse Operation for Debit/Credit Only Column | Apply inverse operation to debit or credit only column | `Y`, `N`<br>check `isinversedebitcreditonly = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `isshowoppositesign` | character(1) | yes | flag | Show Opposite Sign | Display values with the opposite sign | `Y`, `N`<br>check `isshowoppositesign = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `overlinestroketype` | character varying(3) | yes | text | Overline Stroke Type | Overline Stroke Type |  |
-| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `underlinestroketype` | character varying(3) | yes | text | Underline Stroke Type | Underline Stroke Type |  |
+| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `overlinestroketype` | character varying(3) | yes | code | Overline Stroke Type | Overline Stroke Type | `DDS` = Double Dashed; `DDT` = Double Dotted; `DS` = Dashed; `DSD` = Double Solid; `DT` = Dotted; `SD` = Solid |
+| [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `underlinestroketype` | character varying(3) | yes | code | Underline Stroke Type | Underline Stroke Type | `DDS` = Double Dashed; `DDT` = Double Dotted; `DS` = Dashed; `DSD` = Double Solid; `DT` = Dotted; `SD` = Solid |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `roundfactor` | numeric(10,0) | yes | number | Round Factor | Round Factor |  |
 | [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) | `multiplier` | numeric | yes | number | Multiplier | Type Multiplier (Credit = -1) |  |
 | [PA_REPORTLINESET](../../source/data-model/pa/pa_reportlineset.md) | `pa_reportlineset_id` | numeric(10,0) | no | identifier | Report Line Set | Report Line Set |  |
@@ -556,7 +556,7 @@ Every column of area **PA**. Allowed values come from code lists, the applicatio
 | [PA_REPORTSOURCE](../../source/data-model/pa/pa_reportsource.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [PA_REPORTSOURCE](../../source/data-model/pa/pa_reportsource.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [PA_REPORTSOURCE](../../source/data-model/pa/pa_reportsource.md) | `pa_reportline_id` | numeric(10,0) | no | identifier | Report Line | Report Line | → [PA_REPORTLINE](../../source/data-model/pa/pa_reportline.md) |
-| [PA_REPORTSOURCE](../../source/data-model/pa/pa_reportsource.md) | `elementtype` | character(2) | no | text | Type | Element Type (account or user defined) |  |
+| [PA_REPORTSOURCE](../../source/data-model/pa/pa_reportsource.md) | `elementtype` | character(2) | no | code | Type | Element Type (account or user defined) | `AC` = Account; `AY` = Activity; `BP` = BPartner; `CO` = Combination; `LF` = Location From; `LT` = Location To; `MC` = Campaign; `OO` = Organization; [and 9 more](../../source/data-model/pa/pa_reportsource.md#codes) |
 | [PA_REPORTSOURCE](../../source/data-model/pa/pa_reportsource.md) | `org_id` | numeric(10,0) | yes | identifier | Organization | Organizational entity within tenant | → [AD_ORG](../../source/data-model/ad/ad_org.md) |
 | [PA_REPORTSOURCE](../../source/data-model/pa/pa_reportsource.md) | `c_elementvalue_id` | numeric(10,0) | yes | identifier | Account Element | Account Element | → [C_ELEMENTVALUE](../../source/data-model/c/c_elementvalue.md) |
 | [PA_REPORTSOURCE](../../source/data-model/pa/pa_reportsource.md) | `c_project_id` | numeric(10,0) | yes | identifier | Project | Financial Project | → [C_PROJECT](../../source/data-model/c/c_project.md) |

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.6dd494
+version: 2.e73a50
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_ROLE
@@ -22,66 +22,66 @@ Application model: `org.compiere.model.X_AD_Role`, access level 6 - System - Cli
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_role_id` | numeric(10,0) | PK | yes | Role |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `userlevel` | character(3) |  | yes | User Level |  |  |  |
-| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `amtapproval` | numeric |  |  | Approval Amount |  |  |  |
-| `ad_tree_menu_id` | numeric(10,0) |  |  | Menu Tree | [AD_TREE](../../../source/data-model/ad/ad_tree.md) |  |  |
-| `ismanual` | character(1) |  | yes | Manual |  |  |  |
-| `isshowacct` | character(1) |  | yes | Show Accounting |  |  |  |
-| `ispersonallock` | character(1) |  | yes | Personal Lock |  |  |  |
-| `ispersonalaccess` | character(1) |  | yes | Personal Access |  |  |  |
-| `iscanexport` | character(1) |  | yes | Can Export |  |  |  |
-| `iscanreport` | character(1) |  | yes | Can Report |  |  |  |
-| `supervisor_id` | numeric(10,0) |  |  | Supervisor | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `iscanapproveowndoc` | character(1) |  | yes | Approve own Documents |  |  |  |
-| `isaccessallorgs` | character(1) |  | yes | Access all Orgs |  |  |  |
-| `ischangelog` | character(1) |  | yes | Maintain Change Log |  |  |  |
-| `preferencetype` | character(1) |  | yes | Preference Level |  |  |  |
-| `overwritepricelimit` | character(1) |  | yes | Overwrite Price Limit |  |  |  |
-| `isuseuserorgaccess` | character(1) |  | yes | Use User Org Access |  |  |  |
-| `ad_tree_org_id` | numeric(10,0) |  |  | Organization Tree | [AD_TREE](../../../source/data-model/ad/ad_tree.md) |  |  |
-| `confirmqueryrecords` | numeric(10,0) |  | yes | Confirm Query Records |  |  |  |
-| `maxqueryrecords` | numeric(10,0) |  | yes | Max Query Records |  |  |  |
-| `connectionprofile` | character(1) |  |  |  |  |  |  |
-| `allow_info_account` | character(1) |  | yes | Allow Info Account |  |  |  |
-| `allow_info_asset` | character(1) |  | yes | Allow Info Asset |  |  |  |
-| `allow_info_bpartner` | character(1) |  | yes | Allow Info BPartner |  |  |  |
-| `allow_info_cashjournal` | character(1) |  | yes |  |  |  |  |
-| `allow_info_inout` | character(1) |  | yes | Allow Shipment Info |  |  |  |
-| `allow_info_invoice` | character(1) |  | yes | Allow Info Invoice |  |  |  |
-| `allow_info_order` | character(1) |  | yes | Allow Info Order |  |  |  |
-| `allow_info_payment` | character(1) |  | yes | Allow Info Payment |  |  |  |
-| `allow_info_product` | character(1) |  | yes | Allow Info Product |  |  |  |
-| `allow_info_resource` | character(1) |  | yes | Allow Info Resource |  |  |  |
-| `allow_info_schedule` | character(1) |  | yes | Allow Info Schedule |  |  |  |
-| `userdiscount` | numeric(22,2) |  |  | User Discount |  |  |  |
-| `allow_info_mrp` | character(1) |  | yes |  |  |  |  |
-| `allow_info_crp` | character(1) |  | yes |  |  |  |  |
-| `isdiscountuptolimitprice` | character(1) |  | yes | Is Discount Up to Limit Price |  |  |  |
-| `isdiscountallowedontotal` | character(1) |  | yes | Is Discount Allowed On Total |  |  |  |
-| `amtapprovalaccum` | numeric |  |  | Approval Amount Accumulated |  |  |  |
-| `daysapprovalaccum` | numeric(10,0) |  |  | Days Approval Accumulated |  |  |  |
-| `ad_role_uu` | character varying(36) |  |  | AD_Role_UU |  |  |  |
-| `ismenuautoexpand` | character(1) |  | yes | Auto expand menu |  |  |  |
-| `ismasterrole` | character(1) |  | yes | Role Template |  |  |  |
-| `isaccessadvanced` | character(1) |  |  | Access Advanced |  |  |  |
-| `roletype` | character varying(2) |  |  | Role Type |  |  |  |
-| `isclientadministrator` | character(1) |  | yes | Tenant Administrator |  |  |  |
-| `predefinedcontextvariables` | character varying(4000) |  |  | Predefined Context Variables |  |  |  |
+56 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_role_id` | Role | numeric(10,0) | PK | yes |  | Responsibility Role |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `userlevel` | User Level | character(3) |  | yes | `  O` Organization, ` C ` Client, ` CO` Client+Organization, [1 more](#codes) | System Tenant Organization; default `'  O'::bpchar` |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  | The Currency for this record |
+| `amtapproval` | Approval Amount | numeric |  |  |  | The approval amount limit for this role; default `0` |
+| `ad_tree_menu_id` | Menu Tree | numeric(10,0) | → [AD_TREE](../../../source/data-model/ad/ad_tree.md) |  |  | Tree of the menu |
+| `ismanual` | Manual | character(1) |  | yes | `Y` yes, `N` no | This is a manual process; default `'Y'::bpchar` |
+| `isshowacct` | Show Accounting | character(1) |  | yes | `Y` yes, `N` no | Users with this role can see accounting information; default `'Y'::bpchar` |
+| `ispersonallock` | Personal Lock | character(1) |  | yes | `Y` yes, `N` no | Allow users with role to lock access to personal records; default `'N'::bpchar` |
+| `ispersonalaccess` | Personal Access | character(1) |  | yes | `Y` yes, `N` no | Allow access to all personal records; default `'N'::bpchar` |
+| `iscanexport` | Can Export | character(1) |  | yes | `Y` yes, `N` no | Users with this role can export data; default `'Y'::bpchar` |
+| `iscanreport` | Can Report | character(1) |  | yes | `Y` yes, `N` no | Users with this role can create reports; default `'Y'::bpchar` |
+| `supervisor_id` | Supervisor | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | Supervisor for this user/organization - used for escalation and approval |
+| `iscanapproveowndoc` | Approve own Documents | character(1) |  | yes | `Y` yes, `N` no | Users with this role can approve their own documents; default `'Y'::bpchar` |
+| `isaccessallorgs` | Access all Orgs | character(1) |  | yes | `Y` yes, `N` no | Access all Organizations (no org access control) of the tenant; default `'N'::bpchar` |
+| `ischangelog` | Maintain Change Log | character(1) |  | yes | `Y` yes, `N` no | Maintain a log of changes; default `'N'::bpchar` |
+| `preferencetype` | Preference Level | character(1) |  | yes | `C` Client, `N` None, `O` Organization, [1 more](#codes) | Determines what preferences the user can set; default `'C'::bpchar` |
+| `overwritepricelimit` | Overwrite Price Limit | character(1) |  | yes | `Y` yes, `N` no | Overwrite Price Limit if the Price List  enforces the Price Limit; default `'N'::bpchar` |
+| `isuseuserorgaccess` | Use User Org Access | character(1) |  | yes | `Y` yes, `N` no | Use Org Access defined by user instead of Role Org Access; default `'N'::bpchar` |
+| `ad_tree_org_id` | Organization Tree | numeric(10,0) | → [AD_TREE](../../../source/data-model/ad/ad_tree.md) (code) |  |  | Trees are used for (financial) reporting and security access (via role) |
+| `confirmqueryrecords` | Confirm Query Records | numeric(10,0) |  | yes |  | Require Confirmation if more records will be returned by the query (If not defined 500); default `0` |
+| `maxqueryrecords` | Max Query Records | numeric(10,0) |  | yes |  | If defined, you cannot query more records as defined - the query criteria needs to be changed to query less records; default `0` |
+| `connectionprofile` |  | character(1) |  |  |  |  |
+| `allow_info_account` | Allow Info Account | character(1) |  | yes | `Y` yes, `N` no | Allow Info Account; default `'Y'::bpchar` |
+| `allow_info_asset` | Allow Info Asset | character(1) |  | yes | `Y` yes, `N` no | Allow Info Asset; default `'Y'::bpchar` |
+| `allow_info_bpartner` | Allow Info BPartner | character(1) |  | yes | `Y` yes, `N` no | Allow Info BPartner; default `'Y'::bpchar` |
+| `allow_info_cashjournal` |  | character(1) |  | yes |  | default `'N'::bpchar` |
+| `allow_info_inout` | Allow Shipment Info | character(1) |  | yes | `Y` yes, `N` no | Allow Shipment Info; default `'Y'::bpchar` |
+| `allow_info_invoice` | Allow Info Invoice | character(1) |  | yes | `Y` yes, `N` no | Allow Info Invoice; default `'Y'::bpchar` |
+| `allow_info_order` | Allow Info Order | character(1) |  | yes | `Y` yes, `N` no | Allow Info Order; default `'Y'::bpchar` |
+| `allow_info_payment` | Allow Info Payment | character(1) |  | yes | `Y` yes, `N` no | Allow Info Payment; default `'Y'::bpchar` |
+| `allow_info_product` | Allow Info Product | character(1) |  | yes | `Y` yes, `N` no | Allow Info Product; default `'Y'::bpchar` |
+| `allow_info_resource` | Allow Info Resource | character(1) |  | yes | `Y` yes, `N` no | Allow Info Resource; default `'Y'::bpchar` |
+| `allow_info_schedule` | Allow Info Schedule | character(1) |  | yes | `Y` yes, `N` no | Allow Info Schedule; default `'Y'::bpchar` |
+| `userdiscount` | User Discount | numeric(22,2) |  |  |  | User Discount |
+| `allow_info_mrp` |  | character(1) |  | yes |  | default `'N'::bpchar` |
+| `allow_info_crp` |  | character(1) |  | yes |  | default `'N'::bpchar` |
+| `isdiscountuptolimitprice` | Is Discount Up to Limit Price | character(1) |  | yes | `Y` yes, `N` no | Is Discount Up to Limit Price; default `'N'::bpchar` |
+| `isdiscountallowedontotal` | Is Discount Allowed On Total | character(1) |  | yes | `Y` yes, `N` no | Is Discount Allowed On Total; default `'N'::bpchar` |
+| `amtapprovalaccum` | Approval Amount Accumulated | numeric |  |  |  | The approval amount limit for this role accumulated on a period |
+| `daysapprovalaccum` | Days Approval Accumulated | numeric(10,0) |  |  |  | The days approval indicates the days to take into account to verify the accumulated approval amount. |
+| `ad_role_uu` | AD_Role_UU | character varying(36) |  |  |  | AD_Role_UU; default `NULL::character varying` |
+| `ismenuautoexpand` | Auto expand menu | character(1) |  | yes | `Y` yes, `N` no | If ticked, the menu is automatically expanded; default `'N'::bpchar` |
+| `ismasterrole` | Role Template | character(1) |  | yes | `Y` yes, `N` no | A role template cannot be assigned to users, it is intended to define access to menu option and documents and inherit to other roles; default `'N'::bpchar` |
+| `isaccessadvanced` | Access Advanced | character(1) |  |  | `Y` yes, `N` no | Access Advanced; default `'N'::bpchar` |
+| `roletype` | Role Type | character varying(2) |  |  | `E1` External App 1, `E2` External App 2, `E3` External App 3, [7 more](#codes) | Role Type; default `NULL::character varying` |
+| `isclientadministrator` | Tenant Administrator | character(1) |  | yes | `Y` yes, `N` no | This role is a tenant administrator; default `'N'::bpchar` |
+| `predefinedcontextvariables` | Predefined Context Variables | character varying(4000) |  |  |  | Predefined context variables to inject when opening a menu entry or a window; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -187,6 +187,31 @@ erDiagram
 
 16 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `PREFERENCETYPE` | `C` | Client |
+| `PREFERENCETYPE` | `N` | None |
+| `PREFERENCETYPE` | `O` | Organization |
+| `PREFERENCETYPE` | `U` | User |
+| `ROLETYPE` | `E1` | External App 1 |
+| `ROLETYPE` | `E2` | External App 2 |
+| `ROLETYPE` | `E3` | External App 3 |
+| `ROLETYPE` | `E4` | External App 4 |
+| `ROLETYPE` | `E5` | External App 5 |
+| `ROLETYPE` | `MO` | Mobile |
+| `ROLETYPE` | `SS` | System Support |
+| `ROLETYPE` | `SW` | Swing |
+| `ROLETYPE` | `WS` | WebService |
+| `ROLETYPE` | `ZK` | WebUI |
+| `USERLEVEL` | `  O` | Organization |
+| `USERLEVEL` | ` C ` | Client |
+| `USERLEVEL` | ` CO` | Client+Organization |
+| `USERLEVEL` | `S  ` | System |
+
 ## How it changes
 
 - updates: **po_only**
@@ -199,18 +224,20 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.pipo` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| component | `org.idempiere.webservices` | read |  |  |
-| routine | `ad_allroles_v` | read |  |  |
-| routine | `ad_alluserroles_v` | read |  |  |
-| routine | `ad_sessioninfo_v` | read |  |  |
-| routine | `ad_user_roles_v` | read |  |  |
-| routine | [role_access_update](../../../source/logic/role_access_update.md) | read |  |  |
+declared: read (all 10 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.pipo` |
+| component | `org.adempiere.ui.zk` |
+| component | `org.idempiere.webservices` |
+| routine | `ad_allroles_v` |
+| routine | `ad_alluserroles_v` |
+| routine | `ad_sessioninfo_v` |
+| routine | `ad_user_roles_v` |
+| routine | [role_access_update](../../../source/logic/role_access_update.md) |
 
 ## Schema history
 
@@ -234,8 +261,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_role.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

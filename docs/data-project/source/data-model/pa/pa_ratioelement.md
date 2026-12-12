@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.38f711
+version: 2.4a0b9f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PA_RATIOELEMENT
@@ -22,30 +22,30 @@ Application model: `org.compiere.model.X_PA_RatioElement`, access level 2 - Clie
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `pa_ratioelement_id` | numeric(10,0) | PK | yes | Ratio Element |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `pa_ratio_id` | numeric(10,0) |  | yes | Ratio | [PA_RATIO](../../../source/data-model/pa/pa_ratio.md) |  |  |
-| `ratiooperand` | character(1) |  | yes | Operand |  |  |  |
-| `ratioelementtype` | character(1) |  | yes | Element Type |  |  |  |
-| `account_id` | numeric(10,0) |  |  | Account | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `pa_ratioused_id` | numeric(10,0) |  |  | Ratio Used | [PA_RATIO](../../../source/data-model/pa/pa_ratio.md) |  |  |
-| `pa_measurecalc_id` | numeric(10,0) |  |  | Measure Calculation | [PA_MEASURECALC](../../../source/data-model/pa/pa_measurecalc.md) |  |  |
-| `constantvalue` | numeric |  |  | Constant Value |  |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `postingtype` | character(1) |  |  | Posting Type |  |  |  |
-| `pa_ratioelement_uu` | character varying(36) |  |  | PA_RatioElement_UU |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `pa_ratioelement_id` | Ratio Element | numeric(10,0) | PK | yes |  | Performance Ratio Element |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `pa_ratio_id` | Ratio | numeric(10,0) | → [PA_RATIO](../../../source/data-model/pa/pa_ratio.md) | yes |  | Performance Ratio |
+| `ratiooperand` | Operand | character(1) |  | yes | `D` Divide, `M` Multiply, `N` Minus, [1 more](#codes) | Ratio Operand |
+| `ratioelementtype` | Element Type | character(1) |  | yes | `A` Account Value, `C` Constant, `R` Ratio, [1 more](#codes) | Ratio Element Type |
+| `account_id` | Account | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | Account used |
+| `pa_ratioused_id` | Ratio Used | numeric(10,0) | → [PA_RATIO](../../../source/data-model/pa/pa_ratio.md) (code) |  |  | Performance Ratio Used |
+| `pa_measurecalc_id` | Measure Calculation | numeric(10,0) | → [PA_MEASURECALC](../../../source/data-model/pa/pa_measurecalc.md) |  |  | Calculation method for measuring performance |
+| `constantvalue` | Constant Value | numeric |  |  |  | Constant value |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first |
+| `postingtype` | Posting Type | character(1) |  |  | `A` Actual, `B` Budget, `E` Commitment, [2 more](#codes) | The type of posted amount for the transaction |
+| `pa_ratioelement_uu` | PA_RatioElement_UU | character varying(36) |  |  |  | PA_RatioElement_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -73,6 +73,26 @@ erDiagram
   PA_MEASURECALC ||--o{ PA_RATIOELEMENT : ""
   PA_RATIO ||--o{ PA_RATIOELEMENT : ""
 ```
+
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `POSTINGTYPE` | `A` | Actual |
+| `POSTINGTYPE` | `B` | Budget |
+| `POSTINGTYPE` | `E` | Commitment |
+| `POSTINGTYPE` | `R` | Reservation |
+| `POSTINGTYPE` | `S` | Statistical |
+| `RATIOELEMENTTYPE` | `A` | Account Value |
+| `RATIOELEMENTTYPE` | `C` | Constant |
+| `RATIOELEMENTTYPE` | `R` | Ratio |
+| `RATIOELEMENTTYPE` | `X` | Calculation |
+| `RATIOOPERAND` | `D` | Divide |
+| `RATIOOPERAND` | `M` | Multiply |
+| `RATIOOPERAND` | `N` | Minus |
+| `RATIOOPERAND` | `P` | Plus |
 
 ## How it changes
 
@@ -104,8 +124,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pa_ratioelement.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

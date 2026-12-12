@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.d6176e
+version: 2.4c579a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-574 ADEMPIERE__HR_EMPLOYEE
 
+How `silver_ADEMPIERE.HR_EMPLOYEE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-574 |
-| Input | `bronze_idem_ADEMPIERE.HR_EMPLOYEE` (from [ADEMPIERE.HR_EMPLOYEE](../../source/tables/adempiere.hr_employee.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_EMPLOYEE` (from [ADEMPIERE.HR_EMPLOYEE](../../source/data-model/hr/hr_employee.md)) |
 | Output | `silver_ADEMPIERE.HR_EMPLOYEE` — [model page](../../target/silver/tables/adempiere__hr_employee.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,13 +45,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1425 | `silver_ADEMPIERE.HR_EMPLOYEE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `HR_DEPARTMENT_ID`, `HR_EMPLOYEE_ID`, `HR_JOB_ID`, `ISACTIVE`, `STARTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2268 | `silver_ADEMPIERE.HR_EMPLOYEE` has one row per `HR_EMPLOYEE_ID`. | unique: not run |
-| CON-4836 | `ADEMPIERE__HR_EMPLOYEE`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
-| CON-4837 | `ADEMPIERE__HR_EMPLOYEE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4838 | `ADEMPIERE__HR_EMPLOYEE`.`HR_DEPARTMENT_ID` references ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID". | relationships → ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID": not run |
-| CON-4839 | `ADEMPIERE__HR_EMPLOYEE`.`HR_JOB_ID` references ADEMPIERE__HR_JOB."HR_JOB_ID". | relationships → ADEMPIERE__HR_JOB."HR_JOB_ID": not run |
-| CON-4840 | `ADEMPIERE__HR_EMPLOYEE`.`HR_PAYROLL_ID` references ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID". | relationships → ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID": not run |
+| CON-1966 | `silver_ADEMPIERE.HR_EMPLOYEE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `HR_DEPARTMENT_ID`, `HR_EMPLOYEE_ID`, `HR_JOB_ID`, `ISACTIVE`, `STARTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2809 | `silver_ADEMPIERE.HR_EMPLOYEE` has one row per `HR_EMPLOYEE_ID`. | unique: not run |
+| CON-5377 | `ADEMPIERE__HR_EMPLOYEE`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
+| CON-5378 | `ADEMPIERE__HR_EMPLOYEE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-5379 | `ADEMPIERE__HR_EMPLOYEE`.`HR_DEPARTMENT_ID` references ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID". | relationships → ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID": not run |
+| CON-5380 | `ADEMPIERE__HR_EMPLOYEE`.`HR_JOB_ID` references ADEMPIERE__HR_JOB."HR_JOB_ID". | relationships → ADEMPIERE__HR_JOB."HR_JOB_ID": not run |
+| CON-5381 | `ADEMPIERE__HR_EMPLOYEE`.`HR_PAYROLL_ID` references ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID". | relationships → ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_employee-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

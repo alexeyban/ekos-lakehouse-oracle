@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e56e59
+version: 2.b74ac3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-100 ADEMPIERE__AD_POSTIT
 
+How `silver_ADEMPIERE.AD_POSTIT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-100 |
-| Input | `bronze_idem_ADEMPIERE.AD_POSTIT` (from [ADEMPIERE.AD_POSTIT](../../source/tables/adempiere.ad_postit.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_POSTIT` (from [ADEMPIERE.AD_POSTIT](../../source/data-model/ad/ad_postit.md)) |
 | Output | `silver_ADEMPIERE.AD_POSTIT` — [model page](../../target/silver/tables/adempiere__ad_postit.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,13 +45,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1799 | `silver_ADEMPIERE.AD_POSTIT` has one row per `AD_POSTIT_ID`. | unique: not run |
-| CON-2873 | `ADEMPIERE__AD_POSTIT`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2874 | `ADEMPIERE__AD_POSTIT`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2875 | `ADEMPIERE__AD_POSTIT`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-2876 | `ADEMPIERE__AD_POSTIT`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-2877 | `ADEMPIERE__AD_POSTIT`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-953 | `silver_ADEMPIERE.AD_POSTIT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_POSTIT_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (8 columns): not run 8 |
+| CON-1494 | `silver_ADEMPIERE.AD_POSTIT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_POSTIT_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (8 columns): not run 8 |
+| CON-2340 | `silver_ADEMPIERE.AD_POSTIT` has one row per `AD_POSTIT_ID`. | unique: not run |
+| CON-3414 | `ADEMPIERE__AD_POSTIT`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-3415 | `ADEMPIERE__AD_POSTIT`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-3416 | `ADEMPIERE__AD_POSTIT`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-3417 | `ADEMPIERE__AD_POSTIT`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-3418 | `ADEMPIERE__AD_POSTIT`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_postit-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,14 +7,16 @@ doc_id: ADR
 purpose: "One record per decision - context, decision, alternatives, rationale, consequences, status."
 owner: "Solution Architect"
 status: generated
-version: 1.db7151
+version: 2.dc7de6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Review decision — scope
+
+This record says what the `scope` review decided, who signed it and what follows from it.
 
 - **Status:** Proposed
 - **Kind:** review decision (RFC 0213)

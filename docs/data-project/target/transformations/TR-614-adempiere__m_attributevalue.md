@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.cb5a06
+version: 2.376325
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-614 ADEMPIERE__M_ATTRIBUTEVALUE
 
+How `silver_ADEMPIERE.M_ATTRIBUTEVALUE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-614 |
-| Input | `bronze_idem_ADEMPIERE.M_ATTRIBUTEVALUE` (from [ADEMPIERE.M_ATTRIBUTEVALUE](../../source/tables/adempiere.m_attributevalue.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_ATTRIBUTEVALUE` (from [ADEMPIERE.M_ATTRIBUTEVALUE](../../source/data-model/m/m_attributevalue.md)) |
 | Output | `silver_ADEMPIERE.M_ATTRIBUTEVALUE` — [model page](../../target/silver/tables/adempiere__m_attributevalue.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1464 | `silver_ADEMPIERE.M_ATTRIBUTEVALUE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_ATTRIBUTEVALUE_ID`, `M_ATTRIBUTE_ID`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (11 columns): not run 11 |
-| CON-2307 | `silver_ADEMPIERE.M_ATTRIBUTEVALUE` has one row per `M_ATTRIBUTEVALUE_ID`. | unique: not run |
-| CON-4943 | `ADEMPIERE__M_ATTRIBUTEVALUE`.`M_ATTRIBUTE_ID` references ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID". | relationships → ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID": not run |
+| CON-2005 | `silver_ADEMPIERE.M_ATTRIBUTEVALUE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_ATTRIBUTEVALUE_ID`, `M_ATTRIBUTE_ID`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (11 columns): not run 11 |
+| CON-2848 | `silver_ADEMPIERE.M_ATTRIBUTEVALUE` has one row per `M_ATTRIBUTEVALUE_ID`. | unique: not run |
+| CON-5484 | `ADEMPIERE__M_ATTRIBUTEVALUE`.`M_ATTRIBUTE_ID` references ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID". | relationships → ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_attributevalue-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

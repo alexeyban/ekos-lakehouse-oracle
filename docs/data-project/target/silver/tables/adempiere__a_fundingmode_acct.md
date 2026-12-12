@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.0ba730
+version: 2.b047e3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__A_FUNDINGMODE_ACCT
 
+The silver table `silver_ADEMPIERE.A_FUNDINGMODE_ACCT` holds the source table `ADEMPIERE.A_FUNDINGMODE_ACCT` cleaned and typed for use: 11 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.A_FUNDINGMODE_ACCT](../../../source/tables/adempiere.a_fundingmode_acct.md) |
+| Source | [ADEMPIERE.A_FUNDINGMODE_ACCT](../../../source/data-model/a/a_fundingmode_acct.md) |
 | Bronze | `bronze_idem_ADEMPIERE.A_FUNDINGMODE_ACCT` |
 | Relation | `silver_ADEMPIERE.A_FUNDINGMODE_ACCT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__A_FUNDINGMODE_ACCT.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.AD_CLIENT_ID](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.AD_ORG_ID](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.CREATED](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.CREATEDBY](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.ISACTIVE](../../../source/tables/adempiere.a_fundingmode_acct.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.UPDATED](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.UPDATEDBY](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."updatedby"` |
-| `A_FUNDINGMODE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__A_FUNDINGMODE."A_FUNDINGMODE_ID" | [ADEMPIERE.A_FUNDINGMODE_ACCT.A_FUNDINGMODE_ID](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."a_fundingmode_id"` |
-| `C_ACCTSCHEMA_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.A_FUNDINGMODE_ACCT.C_ACCTSCHEMA_ID](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."c_acctschema_id"` |
-| `A_FUNDINGMODE_ACCT` | `bigint` |  | not_null, relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.A_FUNDINGMODE_ACCT.A_FUNDINGMODE_ACCT](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."a_fundingmode_acct"` |
-| `A_FUNDINGMODE_ACCT_UU` | `varchar` |  |  | [ADEMPIERE.A_FUNDINGMODE_ACCT.A_FUNDINGMODE_ACCT_UU](../../../source/tables/adempiere.a_fundingmode_acct.md) | `bronze."a_fundingmode_acct_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.AD_CLIENT_ID](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.AD_ORG_ID](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.CREATED](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.CREATEDBY](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.ISACTIVE](../../../source/data-model/a/a_fundingmode_acct.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.UPDATED](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.A_FUNDINGMODE_ACCT.UPDATEDBY](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."updatedby"` |
+| `A_FUNDINGMODE_ID` | `bigint` | not_null, relationships → ADEMPIERE__A_FUNDINGMODE."A_FUNDINGMODE_ID" | [ADEMPIERE.A_FUNDINGMODE_ACCT.A_FUNDINGMODE_ID](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."a_fundingmode_id"` |
+| `C_ACCTSCHEMA_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.A_FUNDINGMODE_ACCT.C_ACCTSCHEMA_ID](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."c_acctschema_id"` |
+| `A_FUNDINGMODE_ACCT` | `bigint` | not_null, relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.A_FUNDINGMODE_ACCT.A_FUNDINGMODE_ACCT](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."a_fundingmode_acct"` |
+| `A_FUNDINGMODE_ACCT_UU` | `varchar` |  | [ADEMPIERE.A_FUNDINGMODE_ACCT.A_FUNDINGMODE_ACCT_UU](../../../source/data-model/a/a_fundingmode_acct.md) | `bronze."a_fundingmode_acct_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `A_FUNDINGMODE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `A_FUNDINGMODE_ID` | relationships → ADEMPIERE__A_FUNDINGMODE."A_FUNDINGMODE_ID" | foreign-key | foreign key AFUNDINGMODE_AFUNDINGMODEACCT | — |
-| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_AFUNDINGMODEACCT | — |
-| `A_FUNDINGMODE_ACCT` | not_null | not-null | the source column is NOT NULL | — |
-| `A_FUNDINGMODE_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key AFUNDINGMODEVC_AFUNDINGMODEACC | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `A_FUNDINGMODE_ID` | not_null | not-null | the source column is NOT NULL |
+| `A_FUNDINGMODE_ID` | relationships → ADEMPIERE__A_FUNDINGMODE."A_FUNDINGMODE_ID" | foreign-key | foreign key AFUNDINGMODE_AFUNDINGMODEACCT |
+| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_AFUNDINGMODEACCT |
+| `A_FUNDINGMODE_ACCT` | not_null | not-null | the source column is NOT NULL |
+| `A_FUNDINGMODE_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key AFUNDINGMODEVC_AFUNDINGMODEACC |
 
 ## SQL
 

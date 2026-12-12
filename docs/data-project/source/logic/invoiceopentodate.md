@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.4b8dbf
+version: 2.468702
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # InvoiceopenToDate()
 
+A plpgsql function of the source database: it reads 5 table(s) and writes none, returns `numeric`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration-historic/i2.0z/postgresql/201405301149_IDEMPIERE-1953.sql`
-- language: plpgsql · fidelity: statements · statements recovered: 23 · unrecovered: 0
+- language: plpgsql · fidelity: statements · statements recovered: 23
 - arguments: `p_C_Invoice_ID             IN numeric, p_C_InvoicePaySchedule_ID   IN  numeric, p_DateAcct IN timestamp with time zone`
 - returns: `numeric`
 - also defined in `migration-historic/352a-353a/postgresql/316_replace_pljava_for352.sql` (plpgsql)
@@ -35,29 +37,29 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 692 | `block` |  |  |  |
-| 693 | · `sql` |  | c_invoice_v |  |
-| 701 | · `return` |  |  |  |
-| 705 | `sql` |  | c_currency |  |
-| 710 | `sql` |  |  |  |
-| 713 | `loop` |  | c_allocationhdr, c_allocationline |  |
-| 723 | · `assign` |  |  |  |
-| 724 | · `assign` |  |  |  |
-| 732 | `if` | `(p_C_InvoicePaySchedule_ID > 0)` |  |  |
-| 733 | · `assign` |  |  |  |
-| 734 | · `loop` |  | c_invoicepayschedule |  |
-| 738 | · · `if` | `(invoiceschedule.C_InvoicePaySchedule_ID = p_C_InvoicePaySchedule_ID)` |  |  |
-| 739 | · · · `assign` |  |  |  |
-| 740 | · · · `if` | `(invoiceschedule.DueAmt - v_Remaining < 0)` |  |  |
-| 741 | · · · · `assign` |  |  |  |
-| 745 | · · · `assign` |  |  |  |
-| 746 | · · · `if` | `(v_Remaining < 0)` |  |  |
-| 747 | · · · · `assign` |  |  |  |
-| 753 | · `assign` |  |  |  |
-| 758 | `if` | `(v_TotalOpenAmt > -v_Min AND v_TotalOpenAmt < v_Min)` |  |  |
-| 759 | · `assign` |  |  |  |
-| 763 | `assign` |  |  |  |
-| 765 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 692 | `block` |  |  |
+| 693 | · `sql` |  | c_invoice_v |
+| 701 | · `return` |  |  |
+| 705 | `sql` |  | c_currency |
+| 710 | `sql` |  |  |
+| 713 | `loop` |  | c_allocationhdr, c_allocationline |
+| 723 | · `assign` |  |  |
+| 724 | · `assign` |  |  |
+| 732 | `if` | `(p_C_InvoicePaySchedule_ID > 0)` |  |
+| 733 | · `assign` |  |  |
+| 734 | · `loop` |  | c_invoicepayschedule |
+| 738 | · · `if` | `(invoiceschedule.C_InvoicePaySchedule_ID = p_C_InvoicePaySchedule_ID)` |  |
+| 739 | · · · `assign` |  |  |
+| 740 | · · · `if` | `(invoiceschedule.DueAmt - v_Remaining < 0)` |  |
+| 741 | · · · · `assign` |  |  |
+| 745 | · · · `assign` |  |  |
+| 746 | · · · `if` | `(v_Remaining < 0)` |  |
+| 747 | · · · · `assign` |  |  |
+| 753 | · `assign` |  |  |
+| 758 | `if` | `(v_TotalOpenAmt > -v_Min AND v_TotalOpenAmt < v_Min)` |  |
+| 759 | · `assign` |  |  |
+| 763 | `assign` |  |  |
+| 765 | `return` |  |  |
 

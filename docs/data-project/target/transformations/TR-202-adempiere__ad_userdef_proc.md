@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.96cddc
+version: 2.8faf51
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-202 ADEMPIERE__AD_USERDEF_PROC
 
+How `silver_ADEMPIERE.AD_USERDEF_PROC` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-202 |
-| Input | `bronze_idem_ADEMPIERE.AD_USERDEF_PROC` (from [ADEMPIERE.AD_USERDEF_PROC](../../source/tables/adempiere.ad_userdef_proc.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_USERDEF_PROC` (from [ADEMPIERE.AD_USERDEF_PROC](../../source/data-model/ad/ad_userdef_proc.md)) |
 | Output | `silver_ADEMPIERE.AD_USERDEF_PROC` — [model page](../../target/silver/tables/adempiere__ad_userdef_proc.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,12 +46,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1055 | `silver_ADEMPIERE.AD_USERDEF_PROC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PROCESS_ID`, `AD_USERDEF_PROC_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-1900 | `silver_ADEMPIERE.AD_USERDEF_PROC` has one row per `AD_USERDEF_PROC_ID`. | unique: not run |
-| CON-3222 | `ADEMPIERE__AD_USERDEF_PROC`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-3223 | `ADEMPIERE__AD_USERDEF_PROC`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
-| CON-3224 | `ADEMPIERE__AD_USERDEF_PROC`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-3225 | `ADEMPIERE__AD_USERDEF_PROC`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1596 | `silver_ADEMPIERE.AD_USERDEF_PROC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PROCESS_ID`, `AD_USERDEF_PROC_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2441 | `silver_ADEMPIERE.AD_USERDEF_PROC` has one row per `AD_USERDEF_PROC_ID`. | unique: not run |
+| CON-3763 | `ADEMPIERE__AD_USERDEF_PROC`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
+| CON-3764 | `ADEMPIERE__AD_USERDEF_PROC`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
+| CON-3765 | `ADEMPIERE__AD_USERDEF_PROC`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
+| CON-3766 | `ADEMPIERE__AD_USERDEF_PROC`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_userdef_proc-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

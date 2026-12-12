@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.47548a
+version: 2.db6cd8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-619 ADEMPIERE__M_CHANGENOTICE
 
+How `silver_ADEMPIERE.M_CHANGENOTICE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-619 |
-| Input | `bronze_idem_ADEMPIERE.M_CHANGENOTICE` (from [ADEMPIERE.M_CHANGENOTICE](../../source/tables/adempiere.m_changenotice.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_CHANGENOTICE` (from [ADEMPIERE.M_CHANGENOTICE](../../source/data-model/m/m_changenotice.md)) |
 | Output | `silver_ADEMPIERE.M_CHANGENOTICE` — [model page](../../target/silver/tables/adempiere__m_changenotice.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,8 +48,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1469 | `silver_ADEMPIERE.M_CHANGENOTICE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISAPPROVED`, `M_CHANGENOTICE_ID`, `NAME`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2312 | `silver_ADEMPIERE.M_CHANGENOTICE` has one row per `M_CHANGENOTICE_ID`. | unique: not run |
+| CON-2010 | `silver_ADEMPIERE.M_CHANGENOTICE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISAPPROVED`, `M_CHANGENOTICE_ID`, `NAME`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2853 | `silver_ADEMPIERE.M_CHANGENOTICE` has one row per `M_CHANGENOTICE_ID`. | unique: not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_changenotice-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

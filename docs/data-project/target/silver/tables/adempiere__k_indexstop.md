@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.674feb
+version: 2.4d8ad3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__K_INDEXSTOP
 
+The silver table `silver_ADEMPIERE.K_INDEXSTOP` holds the source table `ADEMPIERE.K_INDEXSTOP` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.K_INDEXSTOP](../../../source/tables/adempiere.k_indexstop.md) |
+| Source | [ADEMPIERE.K_INDEXSTOP](../../../source/data-model/k/k_indexstop.md) |
 | Bronze | `bronze_idem_ADEMPIERE.K_INDEXSTOP` |
 | Relation | `silver_ADEMPIERE.K_INDEXSTOP` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__K_INDEXSTOP.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `K_INDEXSTOP_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.K_INDEXSTOP.K_INDEXSTOP_ID](../../../source/tables/adempiere.k_indexstop.md) | `latest."k_indexstop_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.K_INDEXSTOP.AD_CLIENT_ID](../../../source/tables/adempiere.k_indexstop.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.K_INDEXSTOP.AD_ORG_ID](../../../source/tables/adempiere.k_indexstop.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.K_INDEXSTOP.ISACTIVE](../../../source/tables/adempiere.k_indexstop.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_INDEXSTOP.CREATED](../../../source/tables/adempiere.k_indexstop.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_INDEXSTOP.CREATEDBY](../../../source/tables/adempiere.k_indexstop.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_INDEXSTOP.UPDATED](../../../source/tables/adempiere.k_indexstop.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_INDEXSTOP.UPDATEDBY](../../../source/tables/adempiere.k_indexstop.md) | `latest."updatedby"` |
-| `KEYWORD` | `varchar` |  | not_null | [ADEMPIERE.K_INDEXSTOP.KEYWORD](../../../source/tables/adempiere.k_indexstop.md) | `latest."keyword"` |
-| `ISMANUAL` | `boolean` |  | not_null | [ADEMPIERE.K_INDEXSTOP.ISMANUAL](../../../source/tables/adempiere.k_indexstop.md) | `CASE latest."ismanual" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CM_WEBPROJECT_ID` | `bigint` |  | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | [ADEMPIERE.K_INDEXSTOP.CM_WEBPROJECT_ID](../../../source/tables/adempiere.k_indexstop.md) | `latest."cm_webproject_id"` |
-| `R_REQUESTTYPE_ID` | `bigint` |  | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID" | [ADEMPIERE.K_INDEXSTOP.R_REQUESTTYPE_ID](../../../source/tables/adempiere.k_indexstop.md) | `latest."r_requesttype_id"` |
-| `C_DOCTYPE_ID` | `bigint` |  | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | [ADEMPIERE.K_INDEXSTOP.C_DOCTYPE_ID](../../../source/tables/adempiere.k_indexstop.md) | `latest."c_doctype_id"` |
-| `K_INDEXSTOP_UU` | `varchar` |  |  | [ADEMPIERE.K_INDEXSTOP.K_INDEXSTOP_UU](../../../source/tables/adempiere.k_indexstop.md) | `latest."k_indexstop_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `K_INDEXSTOP_ID` | `bigint` | unique, not_null | [ADEMPIERE.K_INDEXSTOP.K_INDEXSTOP_ID](../../../source/data-model/k/k_indexstop.md) | `latest."k_indexstop_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.K_INDEXSTOP.AD_CLIENT_ID](../../../source/data-model/k/k_indexstop.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.K_INDEXSTOP.AD_ORG_ID](../../../source/data-model/k/k_indexstop.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.K_INDEXSTOP.ISACTIVE](../../../source/data-model/k/k_indexstop.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_INDEXSTOP.CREATED](../../../source/data-model/k/k_indexstop.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.K_INDEXSTOP.CREATEDBY](../../../source/data-model/k/k_indexstop.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_INDEXSTOP.UPDATED](../../../source/data-model/k/k_indexstop.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.K_INDEXSTOP.UPDATEDBY](../../../source/data-model/k/k_indexstop.md) | `latest."updatedby"` |
+| `KEYWORD` | `varchar` | not_null | [ADEMPIERE.K_INDEXSTOP.KEYWORD](../../../source/data-model/k/k_indexstop.md) | `latest."keyword"` |
+| `ISMANUAL` | `boolean` | not_null | [ADEMPIERE.K_INDEXSTOP.ISMANUAL](../../../source/data-model/k/k_indexstop.md) | `CASE latest."ismanual" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CM_WEBPROJECT_ID` | `bigint` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | [ADEMPIERE.K_INDEXSTOP.CM_WEBPROJECT_ID](../../../source/data-model/k/k_indexstop.md) | `latest."cm_webproject_id"` |
+| `R_REQUESTTYPE_ID` | `bigint` | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID" | [ADEMPIERE.K_INDEXSTOP.R_REQUESTTYPE_ID](../../../source/data-model/k/k_indexstop.md) | `latest."r_requesttype_id"` |
+| `C_DOCTYPE_ID` | `bigint` | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | [ADEMPIERE.K_INDEXSTOP.C_DOCTYPE_ID](../../../source/data-model/k/k_indexstop.md) | `latest."c_doctype_id"` |
+| `K_INDEXSTOP_UU` | `varchar` |  | [ADEMPIERE.K_INDEXSTOP.K_INDEXSTOP_UU](../../../source/data-model/k/k_indexstop.md) | `latest."k_indexstop_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `K_INDEXSTOP_ID` | unique | primary-key | the source's primary key | — |
-| `K_INDEXSTOP_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `KEYWORD` | not_null | not-null | the source column is NOT NULL | — |
-| `ISMANUAL` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_WEBPROJECT_ID` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | foreign-key | foreign key CMWEBPROJECT_KINDEXSTOP | — |
-| `R_REQUESTTYPE_ID` | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID" | foreign-key | foreign key RREQUESTTYPE_KINDEXSTOP | — |
-| `C_DOCTYPE_ID` | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | foreign-key | foreign key CDOCTYPE_KINDEXSTOP | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `K_INDEXSTOP_ID` | unique | primary-key | the source's primary key |
+| `K_INDEXSTOP_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `KEYWORD` | not_null | not-null | the source column is NOT NULL |
+| `ISMANUAL` | not_null | not-null | the source column is NOT NULL |
+| `CM_WEBPROJECT_ID` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | foreign-key | foreign key CMWEBPROJECT_KINDEXSTOP |
+| `R_REQUESTTYPE_ID` | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID" | foreign-key | foreign key RREQUESTTYPE_KINDEXSTOP |
+| `C_DOCTYPE_ID` | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | foreign-key | foreign key CDOCTYPE_KINDEXSTOP |
 
 ## SQL
 

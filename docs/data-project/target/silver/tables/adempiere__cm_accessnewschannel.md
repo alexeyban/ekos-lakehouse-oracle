@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d1ea78
+version: 2.5e97ab
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_ACCESSNEWSCHANNEL
 
+The silver table `silver_ADEMPIERE.CM_ACCESSNEWSCHANNEL` holds the source table `ADEMPIERE.CM_ACCESSNEWSCHANNEL` cleaned and typed for use: 10 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_ACCESSNEWSCHANNEL](../../../source/tables/adempiere.cm_accessnewschannel.md) |
+| Source | [ADEMPIERE.CM_ACCESSNEWSCHANNEL](../../../source/data-model/cm/cm_accessnewschannel.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_ACCESSNEWSCHANNEL` |
 | Relation | `silver_ADEMPIERE.CM_ACCESSNEWSCHANNEL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_ACCESSNEWSCHANNEL.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_ACCESSPROFILE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CM_ACCESSPROFILE_ID](../../../source/tables/adempiere.cm_accessnewschannel.md) | `latest."cm_accessprofile_id"` |
-| `CM_NEWSCHANNEL_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_NEWSCHANNEL."CM_NEWSCHANNEL_ID" | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CM_NEWSCHANNEL_ID](../../../source/tables/adempiere.cm_accessnewschannel.md) | `latest."cm_newschannel_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.AD_CLIENT_ID](../../../source/tables/adempiere.cm_accessnewschannel.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.AD_ORG_ID](../../../source/tables/adempiere.cm_accessnewschannel.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.ISACTIVE](../../../source/tables/adempiere.cm_accessnewschannel.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CREATED](../../../source/tables/adempiere.cm_accessnewschannel.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CREATEDBY](../../../source/tables/adempiere.cm_accessnewschannel.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.UPDATED](../../../source/tables/adempiere.cm_accessnewschannel.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.UPDATEDBY](../../../source/tables/adempiere.cm_accessnewschannel.md) | `latest."updatedby"` |
-| `CM_ACCESSNEWSCHANNEL_UU` | `varchar` |  |  | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CM_ACCESSNEWSCHANNEL_UU](../../../source/tables/adempiere.cm_accessnewschannel.md) | `latest."cm_accessnewschannel_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_ACCESSPROFILE_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CM_ACCESSPROFILE_ID](../../../source/data-model/cm/cm_accessnewschannel.md) | `latest."cm_accessprofile_id"` |
+| `CM_NEWSCHANNEL_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_NEWSCHANNEL."CM_NEWSCHANNEL_ID" | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CM_NEWSCHANNEL_ID](../../../source/data-model/cm/cm_accessnewschannel.md) | `latest."cm_newschannel_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.AD_CLIENT_ID](../../../source/data-model/cm/cm_accessnewschannel.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.AD_ORG_ID](../../../source/data-model/cm/cm_accessnewschannel.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.ISACTIVE](../../../source/data-model/cm/cm_accessnewschannel.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CREATED](../../../source/data-model/cm/cm_accessnewschannel.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CREATEDBY](../../../source/data-model/cm/cm_accessnewschannel.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.UPDATED](../../../source/data-model/cm/cm_accessnewschannel.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.UPDATEDBY](../../../source/data-model/cm/cm_accessnewschannel.md) | `latest."updatedby"` |
+| `CM_ACCESSNEWSCHANNEL_UU` | `varchar` |  | [ADEMPIERE.CM_ACCESSNEWSCHANNEL.CM_ACCESSNEWSCHANNEL_UU](../../../source/data-model/cm/cm_accessnewschannel.md) | `latest."cm_accessnewschannel_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (CM_ACCESSPROFILE_ID, CM_NEWSCHANNEL_ID) | primary-key | the source's primary key | — |
-| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESPROFILE_CMANEWSCHANNEL | — |
-| `CM_NEWSCHANNEL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_NEWSCHANNEL_ID` | relationships → ADEMPIERE__CM_NEWSCHANNEL."CM_NEWSCHANNEL_ID" | foreign-key | foreign key CNMEWSCHANNEL_CMACCESSNEWSC | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (CM_ACCESSPROFILE_ID, CM_NEWSCHANNEL_ID) | primary-key | the source's primary key |
+| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESPROFILE_CMANEWSCHANNEL |
+| `CM_NEWSCHANNEL_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_NEWSCHANNEL_ID` | relationships → ADEMPIERE__CM_NEWSCHANNEL."CM_NEWSCHANNEL_ID" | foreign-key | foreign key CNMEWSCHANNEL_CMACCESSNEWSC |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.19413f
+version: 2.b1769a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — ASP
@@ -31,7 +31,7 @@ erDiagram
     identifier ad_window_id FK "Window"
     identifier ad_workflow_id FK "Workflow"
     identifier asp_clientexception_id PK "Tenant Exception"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
     text asp_clientexception_uu "ASP_ClientException_UU"
   }
   ASP_CLIENTLEVEL {
@@ -43,7 +43,7 @@ erDiagram
   }
   ASP_FIELD {
     identifier ad_field_id FK "Field"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
     identifier asp_field_id PK "ASP Field"
     identifier asp_tab_id FK "ASP Tab"
     text asp_field_uu "ASP_Field_UU"
@@ -51,7 +51,7 @@ erDiagram
   ASP_FORM {
     identifier ad_form_id FK "Special Form"
     identifier asp_level_id FK "ASP Level"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
     identifier asp_form_id PK "ASP Form"
     text asp_form_uu "ASP_Form_UU"
   }
@@ -72,13 +72,13 @@ erDiagram
   ASP_PROCESS {
     identifier ad_process_id FK "Process"
     identifier asp_level_id FK "ASP Level"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
     identifier asp_process_id PK "ASP Process"
     text asp_process_uu "ASP_Process_UU"
   }
   ASP_PROCESS_PARA {
     identifier ad_process_para_id FK "Process Parameter"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
     identifier asp_process_para_id PK "ASP Process Parameter"
     identifier asp_process_id FK "ASP Process"
     text asp_process_para_uu "ASP_Process_Para_UU"
@@ -89,11 +89,11 @@ erDiagram
     identifier asp_level_id FK "ASP Level"
     identifier asp_ref_list_id PK "ASP_Ref_List"
     text asp_ref_list_uu "ASP_Ref_List_UU"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
   }
   ASP_TAB {
     identifier ad_tab_id FK "Tab"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
     flag allfields "All Fields"
     flag processing "Process Now"
     identifier asp_tab_id PK "ASP Tab"
@@ -103,21 +103,21 @@ erDiagram
   ASP_TASK {
     identifier ad_task_id FK "OS Task"
     identifier asp_level_id FK "ASP Level"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
     identifier asp_task_id PK "ASP Task"
     text asp_task_uu "ASP_Task_UU"
   }
   ASP_WINDOW {
     identifier ad_window_id FK "Window"
     identifier asp_level_id FK "ASP Level"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
     identifier asp_window_id PK "ASP Window"
     text asp_window_uu "ASP_Window_UU"
   }
   ASP_WORKFLOW {
     identifier ad_workflow_id FK "Workflow"
     identifier asp_level_id FK "ASP Level"
-    text asp_status "ASP Status"
+    code asp_status "ASP Status"
     identifier asp_workflow_id PK "ASP Workflow"
     text asp_workflow_uu "ASP_Workflow_UU"
   }
@@ -134,3 +134,5 @@ erDiagram
   ASP_LEVEL ||--o{ ASP_WINDOW : "ASP Level"
   ASP_LEVEL ||--o{ ASP_WORKFLOW : "ASP Level"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [ASP_CLIENTEXCEPTION.asp_status](../../source/data-model/asp/asp_clientexception.md#codes), [ASP_FIELD.asp_status](../../source/data-model/asp/asp_field.md#codes), [ASP_FORM.asp_status](../../source/data-model/asp/asp_form.md#codes), [ASP_PROCESS.asp_status](../../source/data-model/asp/asp_process.md#codes), [ASP_PROCESS_PARA.asp_status](../../source/data-model/asp/asp_process_para.md#codes), [ASP_REF_LIST.asp_status](../../source/data-model/asp/asp_ref_list.md#codes), [ASP_TAB.asp_status](../../source/data-model/asp/asp_tab.md#codes), [ASP_TASK.asp_status](../../source/data-model/asp/asp_task.md#codes), [ASP_WINDOW.asp_status](../../source/data-model/asp/asp_window.md#codes), [ASP_WORKFLOW.asp_status](../../source/data-model/asp/asp_workflow.md#codes).

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b18178
+version: 2.7583bc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-133 ADEMPIERE__AD_REGISTRATION
 
+How `silver_ADEMPIERE.AD_REGISTRATION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-133 |
-| Input | `bronze_idem_ADEMPIERE.AD_REGISTRATION` (from [ADEMPIERE.AD_REGISTRATION](../../source/tables/adempiere.ad_registration.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_REGISTRATION` (from [ADEMPIERE.AD_REGISTRATION](../../source/data-model/ad/ad_registration.md)) |
 | Output | `silver_ADEMPIERE.AD_REGISTRATION` — [model page](../../target/silver/tables/adempiere__ad_registration.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,23 +37,18 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `AD_REGISTRATION_ID`, `AD_CLIENT_ID`, `AD_SYSTEM_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISREGISTERED` = computed as `CASE "ISREGISTERED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISINPRODUCTION` = computed as `CASE "ISINPRODUCTION" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISALLOWPUBLISH` = computed as `CASE "ISALLOWPUBLISH" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `ISALLOWSTATISTICS` = computed as `CASE "ISALLOWSTATISTICS" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-16. (result) Pass through `AD_REGISTRATION_ID`, `AD_CLIENT_ID`, `AD_SYSTEM_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `RECORD_ID`, `DESCRIPTION`, `C_LOCATION_ID`, `STARTPRODUCTIONDATE` and 8 more.
+9. 6 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISREGISTERED`, `ISINPRODUCTION`, `ISALLOWPUBLISH`, `ISALLOWSTATISTICS`, `PROCESSING`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `AD_REGISTRATION_ID`, `AD_CLIENT_ID`, `AD_SYSTEM_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `RECORD_ID`, `DESCRIPTION`, `C_LOCATION_ID`, `STARTPRODUCTIONDATE` and 8 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1832 | `silver_ADEMPIERE.AD_REGISTRATION` has one row per `AD_REGISTRATION_ID`, `AD_CLIENT_ID`, `AD_SYSTEM_ID`. | unique combination (AD_REGISTRATION_ID, AD_CLIENT_ID, AD_SYSTEM_ID): not run |
-| CON-3009 | `ADEMPIERE__AD_REGISTRATION`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| CON-3010 | `ADEMPIERE__AD_REGISTRATION`.`C_LOCATION_ID` references ADEMPIERE__C_LOCATION."C_LOCATION_ID". | relationships → ADEMPIERE__C_LOCATION."C_LOCATION_ID": not run |
-| CON-986 | `silver_ADEMPIERE.AD_REGISTRATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REGISTRATION_ID`, `AD_SYSTEM_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISALLOWPUBLISH`, `ISALLOWSTATISTICS`, `ISINPRODUCTION`, `ISREGISTERED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-1527 | `silver_ADEMPIERE.AD_REGISTRATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REGISTRATION_ID`, `AD_SYSTEM_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISALLOWPUBLISH`, `ISALLOWSTATISTICS`, `ISINPRODUCTION`, `ISREGISTERED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2373 | `silver_ADEMPIERE.AD_REGISTRATION` has one row per `AD_REGISTRATION_ID`, `AD_CLIENT_ID`, `AD_SYSTEM_ID`. | unique combination (AD_REGISTRATION_ID, AD_CLIENT_ID, AD_SYSTEM_ID): not run |
+| CON-3550 | `ADEMPIERE__AD_REGISTRATION`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
+| CON-3551 | `ADEMPIERE__AD_REGISTRATION`.`C_LOCATION_ID` references ADEMPIERE__C_LOCATION."C_LOCATION_ID". | relationships → ADEMPIERE__C_LOCATION."C_LOCATION_ID": not run |
 
 ## Error handling
 
@@ -64,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_registration-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

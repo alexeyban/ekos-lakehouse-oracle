@@ -6,11 +6,11 @@ doc_id: RISK
 purpose: "Risks from findings, open questions, conflicts and failing critical rules, with their evidence."
 owner: "Solution Architect"
 status: generated
-version: 1.6b9146
+version: 2.602a71
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Risk register
@@ -25,12 +25,6 @@ Risks this data product's own evidence shows: failing Critical data-quality rule
 |---|---|---|---|
 | Medium | 194 personal-data candidates not reviewed: `ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ACCESSTOKEN`, `ADEMPIERE.AD_AUTHORIZATIONACCOUNT.ACCESSTOKENTIMESTAMP`, `ADEMPIERE.AD_AUTHORIZATIONACCOUNT.EMAIL`, `ADEMPIERE.AD_AUTHORIZATIONACCOUNT.REFRESHTOKEN`, `ADEMPIERE.AD_AUTHORIZATIONCREDENTIAL.AUTHORIZATIONCLIENTSECRET`, `ADEMPIERE.AD_AUTHORIZATIONPROVIDER.TOKENENDPOINT`, `ADEMPIERE.AD_CLIENT.AD_PASSWORDRULE_ID`, `ADEMPIERE.AD_CLIENT.EMAILTEST` … | [Data classification](../../governance/data-classification.md) | reach silver and gold unmasked until reviewed |
 | Medium | 1 source tables refused: their data is not in the lakehouse | [Refused tables ADR](../../architecture/decisions/index.md) | — |
-
-### Mitigations
-
-<!-- ekos:manual id="risk-mitigations" -->
-_Per risk: the mitigation, its owner and the date it is due._
-<!-- /ekos:manual -->
 
 ## Source application
 
@@ -66,8 +60,10 @@ Risks the source application's findings show: reference integrity errors and war
 | Medium | 9 open code ↔ database conflicts of type `model_table_missing`: code and database disagree | [Findings — conflicts](../../source/findings/index.md) | 9 tables |
 | Medium | 145 open code ↔ database conflicts of type `table_without_model`: code and database disagree | [Findings — conflicts](../../source/findings/index.md) | 145 tables |
 
-### Mitigations
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
+<!-- ekos:manual id="risk-mitigations" -->
+<!-- Per risk: the mitigation, its owner and the date it is due. -->
+<!-- /ekos:manual -->
 <!-- ekos:manual id="source-risk-mitigations" -->
-_Per risk: the mitigation, its owner and the date it is due._
+<!-- Per risk: the mitigation, its owner and the date it is due. -->
 <!-- /ekos:manual -->

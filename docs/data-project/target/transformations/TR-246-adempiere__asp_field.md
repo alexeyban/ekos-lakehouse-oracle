@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.365bd6
+version: 2.7c6424
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-246 ADEMPIERE__ASP_FIELD
 
+How `silver_ADEMPIERE.ASP_FIELD` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-246 |
-| Input | `bronze_idem_ADEMPIERE.ASP_FIELD` (from [ADEMPIERE.ASP_FIELD](../../source/tables/adempiere.asp_field.md)) |
+| Input | `bronze_idem_ADEMPIERE.ASP_FIELD` (from [ADEMPIERE.ASP_FIELD](../../source/data-model/asp/asp_field.md)) |
 | Output | `silver_ADEMPIERE.ASP_FIELD` — [model page](../../target/silver/tables/adempiere__asp_field.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-156 | `ADEMPIERE__ASP_FIELD`.`ASP_STATUS`: accepted_values ['H', 'S', 'U'] (from application code). | accepted_values ['H', 'S', 'U']: not run |
-| CON-1099 | `silver_ADEMPIERE.ASP_FIELD`: `AD_CLIENT_ID`, `AD_FIELD_ID`, `AD_ORG_ID`, `ASP_FIELD_ID`, `ASP_STATUS`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-1944 | `silver_ADEMPIERE.ASP_FIELD` has one row per `ASP_FIELD_ID`. | unique: not run |
-| CON-3403 | `ADEMPIERE__ASP_FIELD`.`AD_FIELD_ID` references ADEMPIERE__AD_FIELD."AD_FIELD_ID". | relationships → ADEMPIERE__AD_FIELD."AD_FIELD_ID": not run |
-| CON-3404 | `ADEMPIERE__ASP_FIELD`.`ASP_TAB_ID` references ADEMPIERE__ASP_TAB."ASP_TAB_ID". | relationships → ADEMPIERE__ASP_TAB."ASP_TAB_ID": not run |
+| CON-156 | `ADEMPIERE__ASP_FIELD`.`ASP_STATUS`: accepted values `H` Hide, `S` Show, `U` Undefined (from application code). | accepted values `H` Hide, `S` Show, `U` Undefined: not run |
+| CON-1640 | `silver_ADEMPIERE.ASP_FIELD`: `AD_CLIENT_ID`, `AD_FIELD_ID`, `AD_ORG_ID`, `ASP_FIELD_ID`, `ASP_STATUS`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2485 | `silver_ADEMPIERE.ASP_FIELD` has one row per `ASP_FIELD_ID`. | unique: not run |
+| CON-3944 | `ADEMPIERE__ASP_FIELD`.`AD_FIELD_ID` references ADEMPIERE__AD_FIELD."AD_FIELD_ID". | relationships → ADEMPIERE__AD_FIELD."AD_FIELD_ID": not run |
+| CON-3945 | `ADEMPIERE__ASP_FIELD`.`ASP_TAB_ID` references ADEMPIERE__ASP_TAB."ASP_TAB_ID". | relationships → ADEMPIERE__ASP_TAB."ASP_TAB_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__asp_field-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

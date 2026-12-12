@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8b9662
+version: 2.54abb1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__R_MAILTEXT_TRL
 
+The silver table `silver_ADEMPIERE.R_MAILTEXT_TRL` holds the source table `ADEMPIERE.R_MAILTEXT_TRL` cleaned and typed for use: 16 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.R_MAILTEXT_TRL](../../../source/tables/adempiere.r_mailtext_trl.md) |
+| Source | [ADEMPIERE.R_MAILTEXT_TRL](../../../source/data-model/r/r_mailtext_trl.md) |
 | Bronze | `bronze_idem_ADEMPIERE.R_MAILTEXT_TRL` |
 | Relation | `silver_ADEMPIERE.R_MAILTEXT_TRL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__R_MAILTEXT_TRL.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `R_MAILTEXT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID" | [ADEMPIERE.R_MAILTEXT_TRL.R_MAILTEXT_ID](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."r_mailtext_id"` |
-| `AD_LANGUAGE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.R_MAILTEXT_TRL.AD_LANGUAGE](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."ad_language"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.R_MAILTEXT_TRL.AD_CLIENT_ID](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.R_MAILTEXT_TRL.AD_ORG_ID](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.R_MAILTEXT_TRL.ISACTIVE](../../../source/tables/adempiere.r_mailtext_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_MAILTEXT_TRL.CREATED](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_MAILTEXT_TRL.CREATEDBY](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_MAILTEXT_TRL.UPDATED](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_MAILTEXT_TRL.UPDATEDBY](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."updatedby"` |
-| `ISTRANSLATED` | `boolean` |  | not_null | [ADEMPIERE.R_MAILTEXT_TRL.ISTRANSLATED](../../../source/tables/adempiere.r_mailtext_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.R_MAILTEXT_TRL.NAME](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."name"` |
-| `MAILHEADER` | `varchar` |  |  | [ADEMPIERE.R_MAILTEXT_TRL.MAILHEADER](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."mailheader"` |
-| `MAILTEXT2` | `varchar` |  |  | [ADEMPIERE.R_MAILTEXT_TRL.MAILTEXT2](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."mailtext2"` |
-| `MAILTEXT3` | `varchar` |  |  | [ADEMPIERE.R_MAILTEXT_TRL.MAILTEXT3](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."mailtext3"` |
-| `R_MAILTEXT_TRL_UU` | `varchar` |  |  | [ADEMPIERE.R_MAILTEXT_TRL.R_MAILTEXT_TRL_UU](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."r_mailtext_trl_uu"` |
-| `MAILTEXT` | `varchar` |  |  | [ADEMPIERE.R_MAILTEXT_TRL.MAILTEXT](../../../source/tables/adempiere.r_mailtext_trl.md) | `latest."mailtext"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `R_MAILTEXT_ID` | `bigint` | not_null, relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID" | [ADEMPIERE.R_MAILTEXT_TRL.R_MAILTEXT_ID](../../../source/data-model/r/r_mailtext_trl.md) | `latest."r_mailtext_id"` |
+| `AD_LANGUAGE` | `varchar` | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.R_MAILTEXT_TRL.AD_LANGUAGE](../../../source/data-model/r/r_mailtext_trl.md) | `latest."ad_language"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.R_MAILTEXT_TRL.AD_CLIENT_ID](../../../source/data-model/r/r_mailtext_trl.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.R_MAILTEXT_TRL.AD_ORG_ID](../../../source/data-model/r/r_mailtext_trl.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.R_MAILTEXT_TRL.ISACTIVE](../../../source/data-model/r/r_mailtext_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_MAILTEXT_TRL.CREATED](../../../source/data-model/r/r_mailtext_trl.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.R_MAILTEXT_TRL.CREATEDBY](../../../source/data-model/r/r_mailtext_trl.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_MAILTEXT_TRL.UPDATED](../../../source/data-model/r/r_mailtext_trl.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.R_MAILTEXT_TRL.UPDATEDBY](../../../source/data-model/r/r_mailtext_trl.md) | `latest."updatedby"` |
+| `ISTRANSLATED` | `boolean` | not_null | [ADEMPIERE.R_MAILTEXT_TRL.ISTRANSLATED](../../../source/data-model/r/r_mailtext_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.R_MAILTEXT_TRL.NAME](../../../source/data-model/r/r_mailtext_trl.md) | `latest."name"` |
+| `MAILHEADER` | `varchar` |  | [ADEMPIERE.R_MAILTEXT_TRL.MAILHEADER](../../../source/data-model/r/r_mailtext_trl.md) | `latest."mailheader"` |
+| `MAILTEXT2` | `varchar` |  | [ADEMPIERE.R_MAILTEXT_TRL.MAILTEXT2](../../../source/data-model/r/r_mailtext_trl.md) | `latest."mailtext2"` |
+| `MAILTEXT3` | `varchar` |  | [ADEMPIERE.R_MAILTEXT_TRL.MAILTEXT3](../../../source/data-model/r/r_mailtext_trl.md) | `latest."mailtext3"` |
+| `R_MAILTEXT_TRL_UU` | `varchar` |  | [ADEMPIERE.R_MAILTEXT_TRL.R_MAILTEXT_TRL_UU](../../../source/data-model/r/r_mailtext_trl.md) | `latest."r_mailtext_trl_uu"` |
+| `MAILTEXT` | `varchar` |  | [ADEMPIERE.R_MAILTEXT_TRL.MAILTEXT](../../../source/data-model/r/r_mailtext_trl.md) | `latest."mailtext"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (R_MAILTEXT_ID, AD_LANGUAGE) | primary-key | the source's primary key | — |
-| `R_MAILTEXT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `R_MAILTEXT_ID` | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID" | foreign-key | foreign key RMAILTEXT_RMAILTEXTTRL | — |
-| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_RMAILTEXTTRL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (R_MAILTEXT_ID, AD_LANGUAGE) | primary-key | the source's primary key |
+| `R_MAILTEXT_ID` | not_null | not-null | the source column is NOT NULL |
+| `R_MAILTEXT_ID` | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID" | foreign-key | foreign key RMAILTEXT_RMAILTEXTTRL |
+| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_RMAILTEXTTRL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.5e7a9e
+version: 2.f30621
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_SALESSTAGE
 
+The silver table `silver_ADEMPIERE.C_SALESSTAGE` holds the source table `ADEMPIERE.C_SALESSTAGE` cleaned and typed for use: 15 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_SALESSTAGE](../../../source/tables/adempiere.c_salesstage.md) |
+| Source | [ADEMPIERE.C_SALESSTAGE](../../../source/data-model/c/c_salesstage.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_SALESSTAGE` |
 | Relation | `silver_ADEMPIERE.C_SALESSTAGE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_SALESSTAGE.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_SALESSTAGE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_SALESSTAGE.C_SALESSTAGE_ID](../../../source/tables/adempiere.c_salesstage.md) | `latest."c_salesstage_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SALESSTAGE.AD_CLIENT_ID](../../../source/tables/adempiere.c_salesstage.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SALESSTAGE.AD_ORG_ID](../../../source/tables/adempiere.c_salesstage.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SALESSTAGE.CREATED](../../../source/tables/adempiere.c_salesstage.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SALESSTAGE.CREATEDBY](../../../source/tables/adempiere.c_salesstage.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_SALESSTAGE.DESCRIPTION](../../../source/tables/adempiere.c_salesstage.md) | `latest."description"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_SALESSTAGE.ISACTIVE](../../../source/tables/adempiere.c_salesstage.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SALESSTAGE.UPDATED](../../../source/tables/adempiere.c_salesstage.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SALESSTAGE.UPDATEDBY](../../../source/tables/adempiere.c_salesstage.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_SALESSTAGE.NAME](../../../source/tables/adempiere.c_salesstage.md) | `latest."name"` |
-| `PROBABILITY` | `decimal(38,10)` |  | not_null | [ADEMPIERE.C_SALESSTAGE.PROBABILITY](../../../source/tables/adempiere.c_salesstage.md) | `latest."probability"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_SALESSTAGE.VALUE](../../../source/tables/adempiere.c_salesstage.md) | `latest."value"` |
-| `ISCLOSED` | `boolean` |  | not_null | [ADEMPIERE.C_SALESSTAGE.ISCLOSED](../../../source/tables/adempiere.c_salesstage.md) | `CASE latest."isclosed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISWON` | `boolean` |  |  | [ADEMPIERE.C_SALESSTAGE.ISWON](../../../source/tables/adempiere.c_salesstage.md) | `CASE latest."iswon" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_SALESSTAGE_UU` | `varchar` |  |  | [ADEMPIERE.C_SALESSTAGE.C_SALESSTAGE_UU](../../../source/tables/adempiere.c_salesstage.md) | `latest."c_salesstage_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_SALESSTAGE_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_SALESSTAGE.C_SALESSTAGE_ID](../../../source/data-model/c/c_salesstage.md) | `latest."c_salesstage_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_SALESSTAGE.AD_CLIENT_ID](../../../source/data-model/c/c_salesstage.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_SALESSTAGE.AD_ORG_ID](../../../source/data-model/c/c_salesstage.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SALESSTAGE.CREATED](../../../source/data-model/c/c_salesstage.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SALESSTAGE.CREATEDBY](../../../source/data-model/c/c_salesstage.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_SALESSTAGE.DESCRIPTION](../../../source/data-model/c/c_salesstage.md) | `latest."description"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_SALESSTAGE.ISACTIVE](../../../source/data-model/c/c_salesstage.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SALESSTAGE.UPDATED](../../../source/data-model/c/c_salesstage.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SALESSTAGE.UPDATEDBY](../../../source/data-model/c/c_salesstage.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_SALESSTAGE.NAME](../../../source/data-model/c/c_salesstage.md) | `latest."name"` |
+| `PROBABILITY` | `decimal(38,10)` | not_null | [ADEMPIERE.C_SALESSTAGE.PROBABILITY](../../../source/data-model/c/c_salesstage.md) | `latest."probability"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_SALESSTAGE.VALUE](../../../source/data-model/c/c_salesstage.md) | `latest."value"` |
+| `ISCLOSED` | `boolean` | not_null | [ADEMPIERE.C_SALESSTAGE.ISCLOSED](../../../source/data-model/c/c_salesstage.md) | `CASE latest."isclosed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISWON` | `boolean` |  | [ADEMPIERE.C_SALESSTAGE.ISWON](../../../source/data-model/c/c_salesstage.md) | `CASE latest."iswon" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_SALESSTAGE_UU` | `varchar` |  | [ADEMPIERE.C_SALESSTAGE.C_SALESSTAGE_UU](../../../source/data-model/c/c_salesstage.md) | `latest."c_salesstage_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_SALESSTAGE_ID` | unique | primary-key | the source's primary key | — |
-| `C_SALESSTAGE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `PROBABILITY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISCLOSED` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_SALESSTAGE_ID` | unique | primary-key | the source's primary key |
+| `C_SALESSTAGE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `PROBABILITY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `ISCLOSED` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.ccb0f0
+version: 2.ea7086
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_MOVEMENTLINECONFIRM
@@ -22,28 +22,28 @@ Application model: `org.compiere.model.X_M_MovementLineConfirm`, access level 1 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_movementlineconfirm_id` | numeric(10,0) | PK | yes | Move Line Confirm |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_movementconfirm_id` | numeric(10,0) |  | yes | Move Confirm | [M_MOVEMENTCONFIRM](../../../source/data-model/m/m_movementconfirm.md) |  |  |
-| `m_movementline_id` | numeric(10,0) |  | yes | Move Line | [M_MOVEMENTLINE](../../../source/data-model/m/m_movementline.md) |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `targetqty` | numeric |  | yes | Target Quantity |  |  |  |
-| `confirmedqty` | numeric |  | yes | Confirmed Quantity |  |  |  |
-| `differenceqty` | numeric |  | yes | Difference |  |  |  |
-| `scrappedqty` | numeric |  | yes | Scrapped Quantity |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `m_inventoryline_id` | numeric(10,0) |  |  | Phys.Inventory Line | [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) |  |  |
-| `m_movementlineconfirm_uu` | character varying(36) |  |  | M_MovementLineConfirm_UU |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_movementlineconfirm_id` | Move Line Confirm | numeric(10,0) | PK | yes |  | Inventory Move Line Confirmation |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `m_movementconfirm_id` | Move Confirm | numeric(10,0) | → [M_MOVEMENTCONFIRM](../../../source/data-model/m/m_movementconfirm.md) | yes |  | Inventory Move Confirmation |
+| `m_movementline_id` | Move Line | numeric(10,0) | → [M_MOVEMENTLINE](../../../source/data-model/m/m_movementline.md) | yes |  | Inventory Move document Line |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `targetqty` | Target Quantity | numeric |  | yes |  | Target Movement Quantity; default `0` |
+| `confirmedqty` | Confirmed Quantity | numeric |  | yes |  | Confirmation of a received quantity; default `0` |
+| `differenceqty` | Difference | numeric |  | yes |  | Difference Quantity; default `0` |
+| `scrappedqty` | Scrapped Quantity | numeric |  | yes |  | The Quantity scrapped due to QA issues; default `0` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `m_inventoryline_id` | Phys.Inventory Line | numeric(10,0) | → [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) |  |  | Unique line in an Inventory document |
+| `m_movementlineconfirm_uu` | M_MovementLineConfirm_UU | character varying(36) |  |  |  | M_MovementLineConfirm_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -111,8 +111,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | M_MOVEMENTLINECONFIRM_UU | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_movementlineconfirm.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

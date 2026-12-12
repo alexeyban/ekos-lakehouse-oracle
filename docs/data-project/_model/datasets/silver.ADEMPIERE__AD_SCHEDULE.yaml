@@ -139,7 +139,7 @@ columns:
   - M
   rules:
   - id: DQ-3316
-    expression: FREQUENCYTYPE IN ('D', 'H', 'M')
+    expression: FREQUENCYTYPE is one of D Day, H Hour, M Minute
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULE.FREQUENCYTYPE
@@ -197,7 +197,7 @@ columns:
   - W
   rules:
   - id: DQ-3321
-    expression: SCHEDULETYPE IN ('C', 'F', 'M', 'W')
+    expression: SCHEDULETYPE is one of C Cron Scheduling Pattern, F Frequency, M Month Day, W Week Day
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULE.SCHEDULETYPE
@@ -249,7 +249,7 @@ columns:
   - '7'
   rules:
   - id: DQ-3324
-    expression: WEEKDAY IN ('1', '2', '3', '4', '5', '6', '7')
+    expression: WEEKDAY is one of 1 Monday, 2 Tuesday, 3 Wednesday, 4 Thursday, 5 Friday, 6 Saturday, 7 Sunday
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_SCHEDULE.WEEKDAY

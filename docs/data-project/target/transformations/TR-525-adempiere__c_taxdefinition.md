@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.10b087
+version: 2.6d4738
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-525 ADEMPIERE__C_TAXDEFINITION
 
+How `silver_ADEMPIERE.C_TAXDEFINITION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-525 |
-| Input | `bronze_idem_ADEMPIERE.C_TAXDEFINITION` (from [ADEMPIERE.C_TAXDEFINITION](../../source/tables/adempiere.c_taxdefinition.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_TAXDEFINITION` (from [ADEMPIERE.C_TAXDEFINITION](../../source/data-model/c/c_taxdefinition.md)) |
 | Output | `silver_ADEMPIERE.C_TAXDEFINITION` — [model page](../../target/silver/tables/adempiere__c_taxdefinition.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,18 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1377 | `silver_ADEMPIERE.C_TAXDEFINITION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_TAXDEFINITION_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
-| CON-2221 | `silver_ADEMPIERE.C_TAXDEFINITION` has one row per `C_TAXDEFINITION_ID`. | unique: not run |
-| CON-4566 | `ADEMPIERE__C_TAXDEFINITION`.`AD_ORGTYPE_ID` references ADEMPIERE__AD_ORGTYPE."AD_ORGTYPE_ID". | relationships → ADEMPIERE__AD_ORGTYPE."AD_ORGTYPE_ID": not run |
-| CON-4567 | `ADEMPIERE__C_TAXDEFINITION`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4568 | `ADEMPIERE__C_TAXDEFINITION`.`C_BP_GROUP_ID` references ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID". | relationships → ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID": not run |
-| CON-4569 | `ADEMPIERE__C_TAXDEFINITION`.`C_TAXBASE_ID` references ADEMPIERE__C_TAXBASE."C_TAXBASE_ID". | relationships → ADEMPIERE__C_TAXBASE."C_TAXBASE_ID": not run |
-| CON-4570 | `ADEMPIERE__C_TAXDEFINITION`.`C_TAXCATEGORY_ID` references ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID". | relationships → ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID": not run |
-| CON-4571 | `ADEMPIERE__C_TAXDEFINITION`.`C_TAXGROUP_ID` references ADEMPIERE__C_TAXGROUP."C_TAXGROUP_ID". | relationships → ADEMPIERE__C_TAXGROUP."C_TAXGROUP_ID": not run |
-| CON-4572 | `ADEMPIERE__C_TAXDEFINITION`.`C_TAXTYPE_ID` references ADEMPIERE__C_TAXTYPE."C_TAXTYPE_ID". | relationships → ADEMPIERE__C_TAXTYPE."C_TAXTYPE_ID": not run |
-| CON-4573 | `ADEMPIERE__C_TAXDEFINITION`.`C_TAX_ID` references ADEMPIERE__C_TAX."C_TAX_ID". | relationships → ADEMPIERE__C_TAX."C_TAX_ID": not run |
-| CON-4574 | `ADEMPIERE__C_TAXDEFINITION`.`M_PRODUCT_CATEGORY_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
-| CON-4575 | `ADEMPIERE__C_TAXDEFINITION`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-1918 | `silver_ADEMPIERE.C_TAXDEFINITION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_TAXDEFINITION_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
+| CON-2762 | `silver_ADEMPIERE.C_TAXDEFINITION` has one row per `C_TAXDEFINITION_ID`. | unique: not run |
+
+- **10 foreign key rules** of one kind, like `ADEMPIERE__C_TAXDEFINITION`.`AD_ORGTYPE_ID` references ADEMPIERE__AD_ORGTYPE."AD_ORGTYPE_ID" on `AD_ORGTYPE_ID`, `C_BPARTNER_ID`, `C_BP_GROUP_ID`, `C_TAXBASE_ID`, `C_TAXCATEGORY_ID`, `C_TAXGROUP_ID`, `C_TAXTYPE_ID`, `C_TAX_ID`, `M_PRODUCT_CATEGORY_ID`, `M_PRODUCT_ID` (CON-5107 to CON-5116; tests: not run 10).
 
 ## Error handling
 
@@ -68,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_taxdefinition-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

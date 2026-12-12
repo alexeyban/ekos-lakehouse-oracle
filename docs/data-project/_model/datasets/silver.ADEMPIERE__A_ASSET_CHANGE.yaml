@@ -177,8 +177,8 @@ columns:
   - USE
   rules:
   - id: DQ-5294
-    expression: CHANGETYPE IN ('ADD', 'BAL', 'CRT', 'DEP', 'DIS', 'EXP', 'FOR', 'IMP', 'RVL', 'SET', 'SPL', 'TRN', 'UPD',
-      'USE')
+    expression: CHANGETYPE is one of ADD Addition, BAL Balance, CRT Create, DEP Depreciation, DIS Disposal, EXP Expense, FOR
+      Forecast, IMP Import, RVL Revaluation, SET Setup, SPL Split, TRN Transfer, UPD Update, USE Usage
     dimension: Validity
   - id: DQ-5295
     expression: CHANGETYPE IS NOT NULL
@@ -387,7 +387,7 @@ columns:
   - YR
   rules:
   - id: DQ-5288
-    expression: A_DEPRECIATION_MANUAL_PERIOD IN ('PR', 'YR')
+    expression: A_DEPRECIATION_MANUAL_PERIOD is one of PR Period, YR Yearly
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_CHANGE.A_DEPRECIATION_MANUAL_PERIOD
@@ -725,7 +725,7 @@ columns:
   - S
   rules:
   - id: DQ-5304
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_CHANGE.POSTINGTYPE
@@ -887,7 +887,7 @@ columns:
   - YBF
   rules:
   - id: DQ-5293
-    expression: A_REVAL_CAL_METHOD IN ('DFT', 'IDF', 'YBF')
+    expression: A_REVAL_CAL_METHOD is one of DFT Default, IDF Inception to date, YBF Year Balances
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_CHANGE.A_REVAL_CAL_METHOD

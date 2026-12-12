@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8634e5
+version: 2.ec329c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-008 ADEMPIERE__AD_ATTRIBUTE
 
+How `silver_ADEMPIERE.AD_ATTRIBUTE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-008 |
-| Input | `bronze_idem_ADEMPIERE.AD_ATTRIBUTE` (from [ADEMPIERE.AD_ATTRIBUTE](../../source/tables/adempiere.ad_attribute.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_ATTRIBUTE` (from [ADEMPIERE.AD_ATTRIBUTE](../../source/data-model/ad/ad_attribute.md)) |
 | Output | `silver_ADEMPIERE.AD_ATTRIBUTE` — [model page](../../target/silver/tables/adempiere__ad_attribute.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,27 +37,20 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `AD_ATTRIBUTE_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISREADONLY` = computed as `CASE "ISREADONLY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISUPDATEABLE` = computed as `CASE "ISUPDATEABLE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISMANDATORY` = computed as `CASE "ISMANDATORY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `ISENCRYPTED` = computed as `CASE "ISENCRYPTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISSAMELINE` = computed as `CASE "ISSAMELINE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) `ISHEADING` = computed as `CASE "ISHEADING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-16. (result) `ISFIELDONLY` = computed as `CASE "ISFIELDONLY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-17. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-18. (result) Pass through `AD_ATTRIBUTE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `HELP`, `AD_TABLE_ID`, `AD_REFERENCE_ID` and 12 more.
+9. 8 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISREADONLY`, `ISUPDATEABLE`, `ISMANDATORY`, `ISENCRYPTED`, `ISSAMELINE`, `ISHEADING`, `ISFIELDONLY`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `AD_ATTRIBUTE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `HELP`, `AD_TABLE_ID`, `AD_REFERENCE_ID` and 12 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1707 | `silver_ADEMPIERE.AD_ATTRIBUTE` has one row per `AD_ATTRIBUTE_ID`. | unique: not run |
-| CON-2559 | `ADEMPIERE__AD_ATTRIBUTE`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-2560 | `ADEMPIERE__AD_ATTRIBUTE`.`AD_REFERENCE_VALUE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-2561 | `ADEMPIERE__AD_ATTRIBUTE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-2562 | `ADEMPIERE__AD_ATTRIBUTE`.`AD_VAL_RULE_ID` references ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID". | relationships → ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID": not run |
-| CON-861 | `silver_ADEMPIERE.AD_ATTRIBUTE`: `AD_ATTRIBUTE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REFERENCE_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISENCRYPTED`, `ISFIELDONLY`, `ISHEADING`, `ISMANDATORY`, `ISREADONLY`, `ISSAMELINE`, `ISUPDATEABLE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (18 columns): not run 18 |
+| CON-1402 | `silver_ADEMPIERE.AD_ATTRIBUTE`: `AD_ATTRIBUTE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REFERENCE_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISENCRYPTED`, `ISFIELDONLY`, `ISHEADING`, `ISMANDATORY`, `ISREADONLY`, `ISSAMELINE`, `ISUPDATEABLE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (18 columns): not run 18 |
+| CON-2248 | `silver_ADEMPIERE.AD_ATTRIBUTE` has one row per `AD_ATTRIBUTE_ID`. | unique: not run |
+| CON-3100 | `ADEMPIERE__AD_ATTRIBUTE`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
+| CON-3101 | `ADEMPIERE__AD_ATTRIBUTE`.`AD_REFERENCE_VALUE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
+| CON-3102 | `ADEMPIERE__AD_ATTRIBUTE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-3103 | `ADEMPIERE__AD_ATTRIBUTE`.`AD_VAL_RULE_ID` references ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID". | relationships → ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID": not run |
 
 ## Error handling
 
@@ -68,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_attribute-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

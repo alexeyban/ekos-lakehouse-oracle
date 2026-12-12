@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.59c9e0
+version: 2.4a8d6e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-278 ADEMPIERE__A_ASSET_SPLIT
 
+How `silver_ADEMPIERE.A_ASSET_SPLIT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-278 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_SPLIT` (from [ADEMPIERE.A_ASSET_SPLIT](../../source/tables/adempiere.a_asset_split.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_SPLIT` (from [ADEMPIERE.A_ASSET_SPLIT](../../source/data-model/a/a_asset_split.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_SPLIT` — [model page](../../target/silver/tables/adempiere__a_asset_split.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,12 +48,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-202 | `ADEMPIERE__A_ASSET_SPLIT`.`A_SPLIT_TYPE`: accepted_values ['AMT', 'PER', 'QTY'] (from application code). | accepted_values ['AMT', 'PER', 'QTY']: not run |
-| BR-203 | `ADEMPIERE__A_ASSET_SPLIT`.`POSTINGTYPE`: accepted_values ['A', 'B', 'E', 'R', 'S'] (from application code). | accepted_values ['A', 'B', 'E', 'R', 'S']: not run |
-| CON-1131 | `silver_ADEMPIERE.A_ASSET_SPLIT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_ACCT_ID`, `A_ASSET_ID`, `A_ASSET_SPLIT_ID`, `A_DEPRECIATION_WORKFILE_ID`, `A_QTY_CURRENT`, `A_SPLIT_TYPE`, `A_TRANSFER_BALANCE_IS`, `CREATED`, `CREATEDBY`, `C_PERIOD_ID`, `DATEACCT`, `ISACTIVE`, `POSTINGTYPE`, `PROCESSED`, `PROCESSING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
-| CON-1976 | `silver_ADEMPIERE.A_ASSET_SPLIT` has one row per `A_ASSET_SPLIT_ID`. | unique: not run |
-| CON-3545 | `ADEMPIERE__A_ASSET_SPLIT`.`A_ASSET_ID_TO` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
-| CON-3546 | `ADEMPIERE__A_ASSET_SPLIT`.`C_PERIOD_ID` references ADEMPIERE__C_PERIOD."C_PERIOD_ID". | relationships → ADEMPIERE__C_PERIOD."C_PERIOD_ID": not run |
+| CON-1672 | `silver_ADEMPIERE.A_ASSET_SPLIT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_ACCT_ID`, `A_ASSET_ID`, `A_ASSET_SPLIT_ID`, `A_DEPRECIATION_WORKFILE_ID`, `A_QTY_CURRENT`, `A_SPLIT_TYPE`, `A_TRANSFER_BALANCE_IS`, `CREATED`, `CREATEDBY`, `C_PERIOD_ID`, `DATEACCT`, `ISACTIVE`, `POSTINGTYPE`, `PROCESSED`, `PROCESSING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
+| CON-202 | `ADEMPIERE__A_ASSET_SPLIT`.`A_SPLIT_TYPE`: accepted values `AMT` Amount, `PER` Percentage, `QTY` Quantity (from application code). | accepted values `AMT` Amount, `PER` Percentage, `QTY` Quantity: not run |
+| CON-203 | `ADEMPIERE__A_ASSET_SPLIT`.`POSTINGTYPE`: accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical (from application code). | accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical: not run |
+| CON-2517 | `silver_ADEMPIERE.A_ASSET_SPLIT` has one row per `A_ASSET_SPLIT_ID`. | unique: not run |
+| CON-4086 | `ADEMPIERE__A_ASSET_SPLIT`.`A_ASSET_ID_TO` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
+| CON-4087 | `ADEMPIERE__A_ASSET_SPLIT`.`C_PERIOD_ID` references ADEMPIERE__C_PERIOD."C_PERIOD_ID". | relationships → ADEMPIERE__C_PERIOD."C_PERIOD_ID": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_split-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

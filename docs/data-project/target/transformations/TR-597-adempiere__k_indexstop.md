@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.2b4587
+version: 2.5c747c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-597 ADEMPIERE__K_INDEXSTOP
 
+How `silver_ADEMPIERE.K_INDEXSTOP` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-597 |
-| Input | `bronze_idem_ADEMPIERE.K_INDEXSTOP` (from [ADEMPIERE.K_INDEXSTOP](../../source/tables/adempiere.k_indexstop.md)) |
+| Input | `bronze_idem_ADEMPIERE.K_INDEXSTOP` (from [ADEMPIERE.K_INDEXSTOP](../../source/data-model/k/k_indexstop.md)) |
 | Output | `silver_ADEMPIERE.K_INDEXSTOP` — [model page](../../target/silver/tables/adempiere__k_indexstop.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,11 +46,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1447 | `silver_ADEMPIERE.K_INDEXSTOP`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISMANUAL`, `KEYWORD`, `K_INDEXSTOP_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2290 | `silver_ADEMPIERE.K_INDEXSTOP` has one row per `K_INDEXSTOP_ID`. | unique: not run |
-| CON-4911 | `ADEMPIERE__K_INDEXSTOP`.`CM_WEBPROJECT_ID` references ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID". | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID": not run |
-| CON-4912 | `ADEMPIERE__K_INDEXSTOP`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-4913 | `ADEMPIERE__K_INDEXSTOP`.`R_REQUESTTYPE_ID` references ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID". | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID": not run |
+| CON-1988 | `silver_ADEMPIERE.K_INDEXSTOP`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISMANUAL`, `KEYWORD`, `K_INDEXSTOP_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2831 | `silver_ADEMPIERE.K_INDEXSTOP` has one row per `K_INDEXSTOP_ID`. | unique: not run |
+| CON-5452 | `ADEMPIERE__K_INDEXSTOP`.`CM_WEBPROJECT_ID` references ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID". | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID": not run |
+| CON-5453 | `ADEMPIERE__K_INDEXSTOP`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
+| CON-5454 | `ADEMPIERE__K_INDEXSTOP`.`R_REQUESTTYPE_ID` references ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID". | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__k_indexstop-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.852f75
+version: 2.27ec7b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PA_DASHBOARDCONTENT_ACCESS
@@ -22,22 +22,24 @@ Application model: `org.compiere.model.X_PA_DashboardContent_Access`, access lev
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  |  | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `ad_role_id` | numeric(10,0) |  |  | Role | [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  |  | Created By |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `pa_dashboardcontent_access_id` | numeric(10,0) | PK | yes | PA_DashboardContent_Access_ID |  |  |  |
-| `pa_dashboardcontent_access_uu` | character varying(36) |  |  | PA_DashboardContent_Access_UU |  |  |  |
-| `pa_dashboardcontent_id` | numeric(10,0) |  |  | Dashboard Content | [PA_DASHBOARDCONTENT](../../../source/data-model/pa/pa_dashboardcontent.md) |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  |  | Updated By |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) |  | Tenant for this installation.; default `NULL::numeric` |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) |  | Organizational entity within tenant; default `NULL::numeric` |
+| `ad_role_id` | Role | numeric(10,0) | → [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  | Responsibility Role; default `NULL::numeric` |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  | User within the system - Internal or Business Partner Contact; default `NULL::numeric` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  |  | User who created this records; default `NULL::numeric` |
+| `isactive` | Active | character(1) |  |  | The record is active in the system; default `'Y'::bpchar` |
+| `pa_dashboardcontent_access_id` | PA_DashboardContent_Access_ID | numeric(10,0) | PK | yes | PA_DashboardContent_Access_ID |
+| `pa_dashboardcontent_access_uu` | PA_DashboardContent_Access_UU | character varying(36) |  |  | PA_DashboardContent_Access_UU; default `NULL::character varying` |
+| `pa_dashboardcontent_id` | Dashboard Content | numeric(10,0) | → [PA_DASHBOARDCONTENT](../../../source/data-model/pa/pa_dashboardcontent.md) |  | Dashboard Content; default `NULL::numeric` |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  |  | User who updated this records; default `NULL::numeric` |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -109,8 +111,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2013-12-11T17:45 | i2.0 | `add_constraint` |  | IDEMPIERE-1132 |
 | 2013-12-11T17:45 | i2.0 | `add_constraint` |  | IDEMPIERE-1132 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pa_dashboardcontent_access.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

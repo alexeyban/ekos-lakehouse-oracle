@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b80938
+version: 2.378e44
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-753 ADEMPIERE__PA_REPORTLINESET
 
+How `silver_ADEMPIERE.PA_REPORTLINESET` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-753 |
-| Input | `bronze_idem_ADEMPIERE.PA_REPORTLINESET` (from [ADEMPIERE.PA_REPORTLINESET](../../source/tables/adempiere.pa_reportlineset.md)) |
+| Input | `bronze_idem_ADEMPIERE.PA_REPORTLINESET` (from [ADEMPIERE.PA_REPORTLINESET](../../source/data-model/pa/pa_reportlineset.md)) |
 | Output | `silver_ADEMPIERE.PA_REPORTLINESET` — [model page](../../target/silver/tables/adempiere__pa_reportlineset.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,8 +46,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1603 | `silver_ADEMPIERE.PA_REPORTLINESET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `PA_REPORTLINESET_ID`, `PROCESSING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2446 | `silver_ADEMPIERE.PA_REPORTLINESET` has one row per `PA_REPORTLINESET_ID`. | unique: not run |
+| CON-2144 | `silver_ADEMPIERE.PA_REPORTLINESET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `PA_REPORTLINESET_ID`, `PROCESSING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2987 | `silver_ADEMPIERE.PA_REPORTLINESET` has one row per `PA_REPORTLINESET_ID`. | unique: not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pa_reportlineset-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

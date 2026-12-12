@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.0f495a
+version: 2.e6aff5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_REF_LIST
 
+The silver table `silver_ADEMPIERE.AD_REF_LIST` holds the source table `ADEMPIERE.AD_REF_LIST` cleaned and typed for use: 16 column(s) checked by 17 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_REF_LIST](../../../source/tables/adempiere.ad_ref_list.md) |
+| Source | [ADEMPIERE.AD_REF_LIST](../../../source/data-model/ad/ad_ref_list.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_REF_LIST` |
 | Relation | `silver_ADEMPIERE.AD_REF_LIST` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_REF_LIST.sql` |
@@ -26,46 +28,46 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_REF_LIST_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_REF_LIST.AD_REF_LIST_ID](../../../source/tables/adempiere.ad_ref_list.md) | `latest."ad_ref_list_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_REF_LIST.AD_CLIENT_ID](../../../source/tables/adempiere.ad_ref_list.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_REF_LIST.AD_ORG_ID](../../../source/tables/adempiere.ad_ref_list.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_REF_LIST.ISACTIVE](../../../source/tables/adempiere.ad_ref_list.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REF_LIST.CREATED](../../../source/tables/adempiere.ad_ref_list.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REF_LIST.CREATEDBY](../../../source/tables/adempiere.ad_ref_list.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REF_LIST.UPDATED](../../../source/tables/adempiere.ad_ref_list.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REF_LIST.UPDATEDBY](../../../source/tables/adempiere.ad_ref_list.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.AD_REF_LIST.VALUE](../../../source/tables/adempiere.ad_ref_list.md) | `latest."value"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_REF_LIST.NAME](../../../source/tables/adempiere.ad_ref_list.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_REF_LIST.DESCRIPTION](../../../source/tables/adempiere.ad_ref_list.md) | `latest."description"` |
-| `AD_REFERENCE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID" | [ADEMPIERE.AD_REF_LIST.AD_REFERENCE_ID](../../../source/tables/adempiere.ad_ref_list.md) | `latest."ad_reference_id"` |
-| `VALIDFROM` | `timestamp(6)` |  |  | [ADEMPIERE.AD_REF_LIST.VALIDFROM](../../../source/tables/adempiere.ad_ref_list.md) | `latest."validfrom"` |
-| `VALIDTO` | `timestamp(6)` |  |  | [ADEMPIERE.AD_REF_LIST.VALIDTO](../../../source/tables/adempiere.ad_ref_list.md) | `latest."validto"` |
-| `ENTITYTYPE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_REF_LIST.ENTITYTYPE](../../../source/tables/adempiere.ad_ref_list.md) | `latest."entitytype"` |
-| `AD_REF_LIST_UU` | `varchar` |  |  | [ADEMPIERE.AD_REF_LIST.AD_REF_LIST_UU](../../../source/tables/adempiere.ad_ref_list.md) | `latest."ad_ref_list_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_REF_LIST_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_REF_LIST.AD_REF_LIST_ID](../../../source/data-model/ad/ad_ref_list.md) | `latest."ad_ref_list_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_REF_LIST.AD_CLIENT_ID](../../../source/data-model/ad/ad_ref_list.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_REF_LIST.AD_ORG_ID](../../../source/data-model/ad/ad_ref_list.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_REF_LIST.ISACTIVE](../../../source/data-model/ad/ad_ref_list.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REF_LIST.CREATED](../../../source/data-model/ad/ad_ref_list.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_REF_LIST.CREATEDBY](../../../source/data-model/ad/ad_ref_list.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REF_LIST.UPDATED](../../../source/data-model/ad/ad_ref_list.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_REF_LIST.UPDATEDBY](../../../source/data-model/ad/ad_ref_list.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.AD_REF_LIST.VALUE](../../../source/data-model/ad/ad_ref_list.md) | `latest."value"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_REF_LIST.NAME](../../../source/data-model/ad/ad_ref_list.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_REF_LIST.DESCRIPTION](../../../source/data-model/ad/ad_ref_list.md) | `latest."description"` |
+| `AD_REFERENCE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID" | [ADEMPIERE.AD_REF_LIST.AD_REFERENCE_ID](../../../source/data-model/ad/ad_ref_list.md) | `latest."ad_reference_id"` |
+| `VALIDFROM` | `timestamp(6)` |  | [ADEMPIERE.AD_REF_LIST.VALIDFROM](../../../source/data-model/ad/ad_ref_list.md) | `latest."validfrom"` |
+| `VALIDTO` | `timestamp(6)` |  | [ADEMPIERE.AD_REF_LIST.VALIDTO](../../../source/data-model/ad/ad_ref_list.md) | `latest."validto"` |
+| `ENTITYTYPE` | `varchar` | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_REF_LIST.ENTITYTYPE](../../../source/data-model/ad/ad_ref_list.md) | `latest."entitytype"` |
+| `AD_REF_LIST_UU` | `varchar` |  | [ADEMPIERE.AD_REF_LIST.AD_REF_LIST_UU](../../../source/data-model/ad/ad_ref_list.md) | `latest."ad_ref_list_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_REF_LIST_ID` | unique | primary-key | the source's primary key | — |
-| `AD_REF_LIST_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key AD_REFLIST_CLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key AD_REFLIST_ORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_REFERENCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_REFERENCE_ID` | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID" | foreign-key | foreign key AD_REFERENCE_REFLIST | — |
-| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADREFLIST | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_REF_LIST_ID` | unique | primary-key | the source's primary key |
+| `AD_REF_LIST_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key AD_REFLIST_CLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key AD_REFLIST_ORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_REFERENCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_REFERENCE_ID` | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID" | foreign-key | foreign key AD_REFERENCE_REFLIST |
+| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADREFLIST |
 
 ## SQL
 

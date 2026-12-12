@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f6ea81
+version: 2.191e5d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-843 ADEMPIERE__W_CLICKCOUNT
 
+How `silver_ADEMPIERE.W_CLICKCOUNT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-843 |
-| Input | `bronze_idem_ADEMPIERE.W_CLICKCOUNT` (from [ADEMPIERE.W_CLICKCOUNT](../../source/tables/adempiere.w_clickcount.md)) |
+| Input | `bronze_idem_ADEMPIERE.W_CLICKCOUNT` (from [ADEMPIERE.W_CLICKCOUNT](../../source/data-model/w/w_clickcount.md)) |
 | Output | `silver_ADEMPIERE.W_CLICKCOUNT` — [model page](../../target/silver/tables/adempiere__w_clickcount.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1693 | `silver_ADEMPIERE.W_CLICKCOUNT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `TARGETURL`, `UPDATED`, `UPDATEDBY`, `W_CLICKCOUNT_ID` never NULL. | not_null (10 columns): not run 10 |
-| CON-2536 | `silver_ADEMPIERE.W_CLICKCOUNT` has one row per `W_CLICKCOUNT_ID`. | unique: not run |
-| CON-5926 | `ADEMPIERE__W_CLICKCOUNT`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-2234 | `silver_ADEMPIERE.W_CLICKCOUNT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `TARGETURL`, `UPDATED`, `UPDATEDBY`, `W_CLICKCOUNT_ID` never NULL. | not_null (10 columns): not run 10 |
+| CON-3077 | `silver_ADEMPIERE.W_CLICKCOUNT` has one row per `W_CLICKCOUNT_ID`. | unique: not run |
+| CON-6467 | `ADEMPIERE__W_CLICKCOUNT`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__w_clickcount-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

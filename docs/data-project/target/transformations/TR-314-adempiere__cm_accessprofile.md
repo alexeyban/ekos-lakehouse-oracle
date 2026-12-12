@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.203e33
+version: 2.50cc36
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-314 ADEMPIERE__CM_ACCESSPROFILE
 
+How `silver_ADEMPIERE.CM_ACCESSPROFILE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-314 |
-| Input | `bronze_idem_ADEMPIERE.CM_ACCESSPROFILE` (from [ADEMPIERE.CM_ACCESSPROFILE](../../source/tables/adempiere.cm_accessprofile.md)) |
+| Input | `bronze_idem_ADEMPIERE.CM_ACCESSPROFILE` (from [ADEMPIERE.CM_ACCESSPROFILE](../../source/data-model/cm/cm_accessprofile.md)) |
 | Output | `silver_ADEMPIERE.CM_ACCESSPROFILE` — [model page](../../target/silver/tables/adempiere__cm_accessprofile.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,8 +46,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1167 | `silver_ADEMPIERE.CM_ACCESSPROFILE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_ACCESSPROFILE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISEXCLUDE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2011 | `silver_ADEMPIERE.CM_ACCESSPROFILE` has one row per `CM_ACCESSPROFILE_ID`. | unique: not run |
+| CON-1708 | `silver_ADEMPIERE.CM_ACCESSPROFILE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_ACCESSPROFILE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISEXCLUDE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2552 | `silver_ADEMPIERE.CM_ACCESSPROFILE` has one row per `CM_ACCESSPROFILE_ID`. | unique: not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__cm_accessprofile-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8747c8
+version: 2.142407
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__W_MAILMSG
 
+The silver table `silver_ADEMPIERE.W_MAILMSG` holds the source table `ADEMPIERE.W_MAILMSG` cleaned and typed for use: 17 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.W_MAILMSG](../../../source/tables/adempiere.w_mailmsg.md) |
+| Source | [ADEMPIERE.W_MAILMSG](../../../source/data-model/w/w_mailmsg.md) |
 | Bronze | `bronze_idem_ADEMPIERE.W_MAILMSG` |
 | Relation | `silver_ADEMPIERE.W_MAILMSG` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__W_MAILMSG.sql` |
@@ -26,45 +28,45 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `W_MAILMSG_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.W_MAILMSG.W_MAILMSG_ID](../../../source/tables/adempiere.w_mailmsg.md) | `latest."w_mailmsg_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.W_MAILMSG.AD_CLIENT_ID](../../../source/tables/adempiere.w_mailmsg.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.W_MAILMSG.AD_ORG_ID](../../../source/tables/adempiere.w_mailmsg.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.W_MAILMSG.ISACTIVE](../../../source/tables/adempiere.w_mailmsg.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_MAILMSG.CREATED](../../../source/tables/adempiere.w_mailmsg.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_MAILMSG.CREATEDBY](../../../source/tables/adempiere.w_mailmsg.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_MAILMSG.UPDATED](../../../source/tables/adempiere.w_mailmsg.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_MAILMSG.UPDATEDBY](../../../source/tables/adempiere.w_mailmsg.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.W_MAILMSG.NAME](../../../source/tables/adempiere.w_mailmsg.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.W_MAILMSG.DESCRIPTION](../../../source/tables/adempiere.w_mailmsg.md) | `latest."description"` |
-| `W_STORE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__W_STORE."W_STORE_ID" | [ADEMPIERE.W_MAILMSG.W_STORE_ID](../../../source/tables/adempiere.w_mailmsg.md) | `latest."w_store_id"` |
-| `MAILMSGTYPE` | `varchar` |  | not_null | [ADEMPIERE.W_MAILMSG.MAILMSGTYPE](../../../source/tables/adempiere.w_mailmsg.md) | `latest."mailmsgtype"` |
-| `SUBJECT` | `varchar` |  | not_null | [ADEMPIERE.W_MAILMSG.SUBJECT](../../../source/tables/adempiere.w_mailmsg.md) | `latest."subject"` |
-| `MESSAGE` | `varchar` |  | not_null | [ADEMPIERE.W_MAILMSG.MESSAGE](../../../source/tables/adempiere.w_mailmsg.md) | `latest."message"` |
-| `MESSAGE2` | `varchar` |  |  | [ADEMPIERE.W_MAILMSG.MESSAGE2](../../../source/tables/adempiere.w_mailmsg.md) | `latest."message2"` |
-| `MESSAGE3` | `varchar` |  |  | [ADEMPIERE.W_MAILMSG.MESSAGE3](../../../source/tables/adempiere.w_mailmsg.md) | `latest."message3"` |
-| `W_MAILMSG_UU` | `varchar` |  |  | [ADEMPIERE.W_MAILMSG.W_MAILMSG_UU](../../../source/tables/adempiere.w_mailmsg.md) | `latest."w_mailmsg_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `W_MAILMSG_ID` | `bigint` | unique, not_null | [ADEMPIERE.W_MAILMSG.W_MAILMSG_ID](../../../source/data-model/w/w_mailmsg.md) | `latest."w_mailmsg_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.W_MAILMSG.AD_CLIENT_ID](../../../source/data-model/w/w_mailmsg.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.W_MAILMSG.AD_ORG_ID](../../../source/data-model/w/w_mailmsg.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.W_MAILMSG.ISACTIVE](../../../source/data-model/w/w_mailmsg.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_MAILMSG.CREATED](../../../source/data-model/w/w_mailmsg.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.W_MAILMSG.CREATEDBY](../../../source/data-model/w/w_mailmsg.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_MAILMSG.UPDATED](../../../source/data-model/w/w_mailmsg.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.W_MAILMSG.UPDATEDBY](../../../source/data-model/w/w_mailmsg.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.W_MAILMSG.NAME](../../../source/data-model/w/w_mailmsg.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.W_MAILMSG.DESCRIPTION](../../../source/data-model/w/w_mailmsg.md) | `latest."description"` |
+| `W_STORE_ID` | `bigint` | not_null, relationships → ADEMPIERE__W_STORE."W_STORE_ID" | [ADEMPIERE.W_MAILMSG.W_STORE_ID](../../../source/data-model/w/w_mailmsg.md) | `latest."w_store_id"` |
+| `MAILMSGTYPE` | `varchar` | not_null | [ADEMPIERE.W_MAILMSG.MAILMSGTYPE](../../../source/data-model/w/w_mailmsg.md) | `latest."mailmsgtype"` |
+| `SUBJECT` | `varchar` | not_null | [ADEMPIERE.W_MAILMSG.SUBJECT](../../../source/data-model/w/w_mailmsg.md) | `latest."subject"` |
+| `MESSAGE` | `varchar` | not_null | [ADEMPIERE.W_MAILMSG.MESSAGE](../../../source/data-model/w/w_mailmsg.md) | `latest."message"` |
+| `MESSAGE2` | `varchar` |  | [ADEMPIERE.W_MAILMSG.MESSAGE2](../../../source/data-model/w/w_mailmsg.md) | `latest."message2"` |
+| `MESSAGE3` | `varchar` |  | [ADEMPIERE.W_MAILMSG.MESSAGE3](../../../source/data-model/w/w_mailmsg.md) | `latest."message3"` |
+| `W_MAILMSG_UU` | `varchar` |  | [ADEMPIERE.W_MAILMSG.W_MAILMSG_UU](../../../source/data-model/w/w_mailmsg.md) | `latest."w_mailmsg_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `W_MAILMSG_ID` | unique | primary-key | the source's primary key | — |
-| `W_MAILMSG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `W_STORE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `W_STORE_ID` | relationships → ADEMPIERE__W_STORE."W_STORE_ID" | foreign-key | foreign key WSTORE_WMAILMSG | — |
-| `MAILMSGTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `SUBJECT` | not_null | not-null | the source column is NOT NULL | — |
-| `MESSAGE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `W_MAILMSG_ID` | unique | primary-key | the source's primary key |
+| `W_MAILMSG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `W_STORE_ID` | not_null | not-null | the source column is NOT NULL |
+| `W_STORE_ID` | relationships → ADEMPIERE__W_STORE."W_STORE_ID" | foreign-key | foreign key WSTORE_WMAILMSG |
+| `MAILMSGTYPE` | not_null | not-null | the source column is NOT NULL |
+| `SUBJECT` | not_null | not-null | the source column is NOT NULL |
+| `MESSAGE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.95d075
+version: 2.ffd3ed
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_TABLEVALRULE
 
+The silver table `silver_ADEMPIERE.AD_TABLEVALRULE` holds the source table `ADEMPIERE.AD_TABLEVALRULE` cleaned and typed for use: 13 column(s) checked by 16 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_TABLEVALRULE](../../../source/tables/adempiere.ad_tablevalrule.md) |
+| Source | [ADEMPIERE.AD_TABLEVALRULE](../../../source/data-model/ad/ad_tablevalrule.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_TABLEVALRULE` |
 | Relation | `silver_ADEMPIERE.AD_TABLEVALRULE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_TABLEVALRULE.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_ORG_ID](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_TABLEVALRULE.CREATED](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TABLEVALRULE.CREATEDBY](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_TABLEVALRULE.UPDATED](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TABLEVALRULE.UPDATEDBY](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."updatedby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_TABLEVALRULE.ISACTIVE](../../../source/tables/adempiere.ad_tablevalrule.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_TABLEVALRULE_UU` | `varchar` |  |  | [ADEMPIERE.AD_TABLEVALRULE.AD_TABLEVALRULE_UU](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."ad_tablevalrule_uu"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_TABLEVALRULE.DESCRIPTION](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."description"` |
-| `AD_TABLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_TABLE_ID](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."ad_table_id"` |
-| `CODE` | `varchar` |  | not_null | [ADEMPIERE.AD_TABLEVALRULE.CODE](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."code"` |
-| `AD_ROLE_ID` | `bigint` |  | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_ROLE_ID](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."ad_role_id"` |
-| `AD_USER_ID` | `bigint` |  | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_USER_ID](../../../source/tables/adempiere.ad_tablevalrule.md) | `bronze."ad_user_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_CLIENT_ID](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_ORG_ID](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_TABLEVALRULE.CREATED](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TABLEVALRULE.CREATEDBY](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_TABLEVALRULE.UPDATED](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TABLEVALRULE.UPDATEDBY](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."updatedby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_TABLEVALRULE.ISACTIVE](../../../source/data-model/ad/ad_tablevalrule.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_TABLEVALRULE_UU` | `varchar` |  | [ADEMPIERE.AD_TABLEVALRULE.AD_TABLEVALRULE_UU](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."ad_tablevalrule_uu"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_TABLEVALRULE.DESCRIPTION](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."description"` |
+| `AD_TABLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_TABLE_ID](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."ad_table_id"` |
+| `CODE` | `varchar` | not_null | [ADEMPIERE.AD_TABLEVALRULE.CODE](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."code"` |
+| `AD_ROLE_ID` | `bigint` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_ROLE_ID](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."ad_role_id"` |
+| `AD_USER_ID` | `bigint` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TABLEVALRULE.AD_USER_ID](../../../source/data-model/ad/ad_tablevalrule.md) | `bronze."ad_user_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADTABLEVALRULE | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADTABLEVALRULE | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADTABLEVALRULE | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADTABLEVALRULE | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADTABLEVALRULE | — |
-| `CODE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADTABLEVALRULE | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADTABLEVALRULE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADTABLEVALRULE |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADTABLEVALRULE |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADTABLEVALRULE |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADTABLEVALRULE |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADTABLEVALRULE |
+| `CODE` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADTABLEVALRULE |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADTABLEVALRULE |
 
 ## SQL
 

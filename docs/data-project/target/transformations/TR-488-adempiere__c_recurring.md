@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.1062fb
+version: 2.8ef4dc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-488 ADEMPIERE__C_RECURRING
 
+How `silver_ADEMPIERE.C_RECURRING` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-488 |
-| Input | `bronze_idem_ADEMPIERE.C_RECURRING` (from [ADEMPIERE.C_RECURRING](../../source/tables/adempiere.c_recurring.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_RECURRING` (from [ADEMPIERE.C_RECURRING](../../source/data-model/c/c_recurring.md)) |
 | Output | `silver_ADEMPIERE.C_RECURRING` — [model page](../../target/silver/tables/adempiere__c_recurring.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,16 +46,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-333 | `ADEMPIERE__C_RECURRING`.`FREQUENCYTYPE`: accepted_values ['D', 'M', 'Q', 'W'] (from application code). | accepted_values ['D', 'M', 'Q', 'W']: not run |
-| BR-334 | `ADEMPIERE__C_RECURRING`.`RECURRINGTYPE`: accepted_values ['G', 'I', 'J', 'O', 'P'] (from application code). | accepted_values ['G', 'I', 'J', 'O', 'P']: not run |
-| CON-1340 | `silver_ADEMPIERE.C_RECURRING`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_RECURRING_ID`, `FREQUENCYTYPE`, `ISACTIVE`, `NAME`, `RECURRINGTYPE`, `RUNSMAX`, `RUNSREMAINING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2184 | `silver_ADEMPIERE.C_RECURRING` has one row per `C_RECURRING_ID`. | unique: not run |
-| CON-4452 | `ADEMPIERE__C_RECURRING`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
-| CON-4453 | `ADEMPIERE__C_RECURRING`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
-| CON-4454 | `ADEMPIERE__C_RECURRING`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
-| CON-4455 | `ADEMPIERE__C_RECURRING`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-4456 | `ADEMPIERE__C_RECURRING`.`C_RECURRINGGROUP_ID` references ADEMPIERE__C_RECURRINGGROUP."C_RECURRINGGROUP_ID". | relationships → ADEMPIERE__C_RECURRINGGROUP."C_RECURRINGGROUP_ID": not run |
-| CON-4457 | `ADEMPIERE__C_RECURRING`.`GL_JOURNALBATCH_ID` references ADEMPIERE__GL_JOURNALBATCH."GL_JOURNALBATCH_ID". | relationships → ADEMPIERE__GL_JOURNALBATCH."GL_JOURNALBATCH_ID": not run |
+| CON-1881 | `silver_ADEMPIERE.C_RECURRING`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_RECURRING_ID`, `FREQUENCYTYPE`, `ISACTIVE`, `NAME`, `RECURRINGTYPE`, `RUNSMAX`, `RUNSREMAINING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2725 | `silver_ADEMPIERE.C_RECURRING` has one row per `C_RECURRING_ID`. | unique: not run |
+| CON-333 | `ADEMPIERE__C_RECURRING`.`FREQUENCYTYPE`: accepted values `D` Daily, `M` Monthly, `Q` Quarterly, `W` Weekly (from application code). | accepted values `D` Daily, `M` Monthly, `Q` Quarterly, `W` Weekly: not run |
+| CON-334 | `ADEMPIERE__C_RECURRING`.`RECURRINGTYPE`: accepted values `G` GL Journal, `I` Invoice, `J` Project, `O` Order, `P` Payment (from application code). | accepted values `G` GL Journal, `I` Invoice, `J` Project, `O` Order, `P` Payment: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__C_RECURRING`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID" on `C_INVOICE_ID`, `C_ORDER_ID`, `C_PAYMENT_ID`, `C_PROJECT_ID`, `C_RECURRINGGROUP_ID`, `GL_JOURNALBATCH_ID` (CON-4993 to CON-4998; tests: not run 6).
 
 ## Error handling
 
@@ -67,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_recurring-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.07bf2c
+version: 2.0c5a9c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # R_ISSUEKNOWN
@@ -22,31 +22,33 @@ Application model: `org.compiere.model.X_R_IssueKnown`, access level 6 - System 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `r_issueknown_id` | numeric(10,0) | PK | yes | Known Issue |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `issuesummary` | character varying(255) |  | yes | Issue Summary |  |  |  |
-| `releaseno` | character varying(10) |  | yes | Release No |  |  |  |
-| `sourceclassname` | character varying(60) |  |  | Source Class |  |  |  |
-| `sourcemethodname` | character varying(60) |  |  | Source Method |  |  |  |
-| `loggername` | character varying(60) |  |  | Logger |  |  |  |
-| `lineno` | numeric(10,0) |  |  | Line |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `issuestatus` | character varying(2000) |  |  | Issue Status |  |  |  |
-| `r_issuestatus_id` | numeric(10,0) |  |  | Issue Status | [R_ISSUESTATUS](../../../source/data-model/r/r_issuestatus.md) |  |  |
-| `r_request_id` | numeric(10,0) |  |  | Request | [R_REQUEST](../../../source/data-model/r/r_request.md) |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `r_issuerecommendation_id` | numeric(10,0) |  |  | Issue Recommendation | [R_ISSUERECOMMENDATION](../../../source/data-model/r/r_issuerecommendation.md) |  |  |
-| `r_issueknown_uu` | character varying(36) |  |  | R_IssueKnown_UU |  |  |  |
+21 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `r_issueknown_id` | Known Issue | numeric(10,0) | PK | yes | Known Issue |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `issuesummary` | Issue Summary | character varying(255) |  | yes | Issue Summary |
+| `releaseno` | Release No | character varying(10) |  | yes | Internal Release Number |
+| `sourceclassname` | Source Class | character varying(60) |  |  | Source Class Name; ⚠️ may hold personal data (national id) |
+| `sourcemethodname` | Source Method | character varying(60) |  |  | Source Method Name |
+| `loggername` | Logger | character varying(60) |  |  | Logger Name |
+| `lineno` | Line | numeric(10,0) |  |  | Line No; default `0` |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `issuestatus` | Issue Status | character varying(2000) |  |  | Current Status of the Issue |
+| `r_issuestatus_id` | Issue Status | numeric(10,0) | → [R_ISSUESTATUS](../../../source/data-model/r/r_issuestatus.md) |  | Status of an Issue |
+| `r_request_id` | Request | numeric(10,0) | → [R_REQUEST](../../../source/data-model/r/r_request.md) |  | Request from a Business Partner or Prospect |
+| `processing` | Process Now | character(1) |  |  | Process Now |
+| `r_issuerecommendation_id` | Issue Recommendation | numeric(10,0) | → [R_ISSUERECOMMENDATION](../../../source/data-model/r/r_issuerecommendation.md) |  | Recommendations how to fix an Issue |
+| `r_issueknown_uu` | R_IssueKnown_UU | character varying(36) |  |  | R_IssueKnown_UU; default `NULL::character varying` |
+
+values is given for 2 of 21 rows only: `isactive` (`Y` yes, `N` no); `processing` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -108,8 +110,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | SOURCECLASSNAME | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_5_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.r_issueknown.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

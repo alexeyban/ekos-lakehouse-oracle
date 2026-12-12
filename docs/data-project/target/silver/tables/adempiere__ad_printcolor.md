@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.9f4f5f
+version: 2.ea1bd5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_PRINTCOLOR
 
+The silver table `silver_ADEMPIERE.AD_PRINTCOLOR` holds the source table `ADEMPIERE.AD_PRINTCOLOR` cleaned and typed for use: 12 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_PRINTCOLOR](../../../source/tables/adempiere.ad_printcolor.md) |
+| Source | [ADEMPIERE.AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_PRINTCOLOR` |
 | Relation | `silver_ADEMPIERE.AD_PRINTCOLOR` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_PRINTCOLOR.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_PRINTCOLOR_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_PRINTCOLOR.AD_PRINTCOLOR_ID](../../../source/tables/adempiere.ad_printcolor.md) | `latest."ad_printcolor_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.AD_CLIENT_ID](../../../source/tables/adempiere.ad_printcolor.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.AD_ORG_ID](../../../source/tables/adempiere.ad_printcolor.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.ISACTIVE](../../../source/tables/adempiere.ad_printcolor.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.CREATED](../../../source/tables/adempiere.ad_printcolor.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.CREATEDBY](../../../source/tables/adempiere.ad_printcolor.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.UPDATED](../../../source/tables/adempiere.ad_printcolor.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.UPDATEDBY](../../../source/tables/adempiere.ad_printcolor.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.NAME](../../../source/tables/adempiere.ad_printcolor.md) | `latest."name"` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.ISDEFAULT](../../../source/tables/adempiere.ad_printcolor.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CODE` | `varchar` |  | not_null | [ADEMPIERE.AD_PRINTCOLOR.CODE](../../../source/tables/adempiere.ad_printcolor.md) | `latest."code"` |
-| `AD_PRINTCOLOR_UU` | `varchar` |  |  | [ADEMPIERE.AD_PRINTCOLOR.AD_PRINTCOLOR_UU](../../../source/tables/adempiere.ad_printcolor.md) | `latest."ad_printcolor_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_PRINTCOLOR_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_PRINTCOLOR.AD_PRINTCOLOR_ID](../../../source/data-model/ad/ad_printcolor.md) | `latest."ad_printcolor_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_PRINTCOLOR.AD_CLIENT_ID](../../../source/data-model/ad/ad_printcolor.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_PRINTCOLOR.AD_ORG_ID](../../../source/data-model/ad/ad_printcolor.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_PRINTCOLOR.ISACTIVE](../../../source/data-model/ad/ad_printcolor.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_PRINTCOLOR.CREATED](../../../source/data-model/ad/ad_printcolor.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_PRINTCOLOR.CREATEDBY](../../../source/data-model/ad/ad_printcolor.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_PRINTCOLOR.UPDATED](../../../source/data-model/ad/ad_printcolor.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_PRINTCOLOR.UPDATEDBY](../../../source/data-model/ad/ad_printcolor.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_PRINTCOLOR.NAME](../../../source/data-model/ad/ad_printcolor.md) | `latest."name"` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.AD_PRINTCOLOR.ISDEFAULT](../../../source/data-model/ad/ad_printcolor.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CODE` | `varchar` | not_null | [ADEMPIERE.AD_PRINTCOLOR.CODE](../../../source/data-model/ad/ad_printcolor.md) | `latest."code"` |
+| `AD_PRINTCOLOR_UU` | `varchar` |  | [ADEMPIERE.AD_PRINTCOLOR.AD_PRINTCOLOR_UU](../../../source/data-model/ad/ad_printcolor.md) | `latest."ad_printcolor_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_PRINTCOLOR_ID` | unique | primary-key | the source's primary key | — |
-| `AD_PRINTCOLOR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
-| `CODE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_PRINTCOLOR_ID` | unique | primary-key | the source's primary key |
+| `AD_PRINTCOLOR_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
+| `CODE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

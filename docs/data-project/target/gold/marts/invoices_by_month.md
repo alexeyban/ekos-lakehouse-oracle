@@ -6,11 +6,11 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.2cec02
+version: 2.2754ef
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # invoices_by_month
@@ -55,8 +55,8 @@ Completed customer invoices per month.
 
 | Column | From source | Transform |
 |---|---|---|
-| `month` | [ADEMPIERE.C_INVOICE.DATEINVOICED](../../../source/tables/adempiere.c_invoice.md) | `DATE_TRUNC('MONTH', "c_invoice"."dateinvoiced")` |
-| `invoiced` | [ADEMPIERE.C_INVOICE.GRANDTOTAL](../../../source/tables/adempiere.c_invoice.md) | `SUM("c_invoice"."grandtotal")` |
+| `month` | [ADEMPIERE.C_INVOICE.DATEINVOICED](../../../source/data-model/c/c_invoice.md) | `DATE_TRUNC('MONTH', "c_invoice"."dateinvoiced")` |
+| `invoiced` | [ADEMPIERE.C_INVOICE.GRANDTOTAL](../../../source/data-model/c/c_invoice.md) | `SUM("c_invoice"."grandtotal")` |
 | `invoices` |  | pass-through |
 
 ```mermaid
@@ -97,8 +97,7 @@ where "C_INVOICE"."DOCSTATUS" = 'CO'
 group by date_trunc('month', "C_INVOICE"."DATEINVOICED")
 ```
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="gold-invoices_by_month" -->
-_Known limitations, refresh expectations and consumers of this mart._
+<!-- Known limitations, refresh expectations and consumers of this mart. -->
 <!-- /ekos:manual -->

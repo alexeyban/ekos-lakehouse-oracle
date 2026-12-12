@@ -336,7 +336,7 @@ columns:
   - S
   rules:
   - id: DQ-5704
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   - id: DQ-5705
     expression: POSTINGTYPE IS NOT NULL
@@ -686,7 +686,8 @@ columns:
   - XL
   rules:
   - id: DQ-5699
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   - id: DQ-5700
     expression: DOCACTION IS NOT NULL
@@ -716,7 +717,8 @@ columns:
   - WP
   rules:
   - id: DQ-5701
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   - id: DQ-5702
     expression: DOCSTATUS IS NOT NULL
@@ -748,7 +750,7 @@ columns:
   - Exp
   rules:
   - id: DQ-5677
-    expression: A_CAPVSEXP IN ('Cap', 'Exp')
+    expression: A_CAPVSEXP is one of Cap Capital, Exp Expense
     dimension: Validity
   - id: DQ-5678
     expression: A_CAPVSEXP IS NOT NULL

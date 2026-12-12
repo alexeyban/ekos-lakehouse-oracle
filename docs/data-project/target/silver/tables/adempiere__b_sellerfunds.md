@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.ace5bf
+version: 2.09dd58
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__B_SELLERFUNDS
 
+The silver table `silver_ADEMPIERE.B_SELLERFUNDS` holds the source table `ADEMPIERE.B_SELLERFUNDS` cleaned and typed for use: 14 column(s) checked by 16 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.B_SELLERFUNDS](../../../source/tables/adempiere.b_sellerfunds.md) |
+| Source | [ADEMPIERE.B_SELLERFUNDS](../../../source/data-model/b/b_sellerfunds.md) |
 | Bronze | `bronze_idem_ADEMPIERE.B_SELLERFUNDS` |
 | Relation | `silver_ADEMPIERE.B_SELLERFUNDS` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__B_SELLERFUNDS.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `B_SELLERFUNDS_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.B_SELLERFUNDS.B_SELLERFUNDS_ID](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."b_sellerfunds_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.B_SELLERFUNDS.AD_CLIENT_ID](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.B_SELLERFUNDS.AD_ORG_ID](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.B_SELLERFUNDS.ISACTIVE](../../../source/tables/adempiere.b_sellerfunds.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.B_SELLERFUNDS.CREATED](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.B_SELLERFUNDS.CREATEDBY](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.B_SELLERFUNDS.UPDATED](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.B_SELLERFUNDS.UPDATEDBY](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."updatedby"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID", relationships → ADEMPIERE__B_SELLER."AD_USER_ID" | [ADEMPIERE.B_SELLERFUNDS.AD_USER_ID](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."ad_user_id"` |
-| `C_ORDER_ID` | `bigint` |  | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID" | [ADEMPIERE.B_SELLERFUNDS.C_ORDER_ID](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."c_order_id"` |
-| `C_PAYMENT_ID` | `bigint` |  | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID" | [ADEMPIERE.B_SELLERFUNDS.C_PAYMENT_ID](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."c_payment_id"` |
-| `COMMITTEDAMT` | `decimal(38,10)` |  | not_null | [ADEMPIERE.B_SELLERFUNDS.COMMITTEDAMT](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."committedamt"` |
-| `NONCOMMITTEDAMT` | `decimal(38,10)` |  | not_null | [ADEMPIERE.B_SELLERFUNDS.NONCOMMITTEDAMT](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."noncommittedamt"` |
-| `B_SELLERFUNDS_UU` | `varchar` |  |  | [ADEMPIERE.B_SELLERFUNDS.B_SELLERFUNDS_UU](../../../source/tables/adempiere.b_sellerfunds.md) | `latest."b_sellerfunds_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `B_SELLERFUNDS_ID` | `bigint` | unique, not_null | [ADEMPIERE.B_SELLERFUNDS.B_SELLERFUNDS_ID](../../../source/data-model/b/b_sellerfunds.md) | `latest."b_sellerfunds_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.B_SELLERFUNDS.AD_CLIENT_ID](../../../source/data-model/b/b_sellerfunds.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.B_SELLERFUNDS.AD_ORG_ID](../../../source/data-model/b/b_sellerfunds.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.B_SELLERFUNDS.ISACTIVE](../../../source/data-model/b/b_sellerfunds.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.B_SELLERFUNDS.CREATED](../../../source/data-model/b/b_sellerfunds.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.B_SELLERFUNDS.CREATEDBY](../../../source/data-model/b/b_sellerfunds.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.B_SELLERFUNDS.UPDATED](../../../source/data-model/b/b_sellerfunds.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.B_SELLERFUNDS.UPDATEDBY](../../../source/data-model/b/b_sellerfunds.md) | `latest."updatedby"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID", relationships → ADEMPIERE__B_SELLER."AD_USER_ID" | [ADEMPIERE.B_SELLERFUNDS.AD_USER_ID](../../../source/data-model/b/b_sellerfunds.md) | `latest."ad_user_id"` |
+| `C_ORDER_ID` | `bigint` | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID" | [ADEMPIERE.B_SELLERFUNDS.C_ORDER_ID](../../../source/data-model/b/b_sellerfunds.md) | `latest."c_order_id"` |
+| `C_PAYMENT_ID` | `bigint` | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID" | [ADEMPIERE.B_SELLERFUNDS.C_PAYMENT_ID](../../../source/data-model/b/b_sellerfunds.md) | `latest."c_payment_id"` |
+| `COMMITTEDAMT` | `decimal(38,10)` | not_null | [ADEMPIERE.B_SELLERFUNDS.COMMITTEDAMT](../../../source/data-model/b/b_sellerfunds.md) | `latest."committedamt"` |
+| `NONCOMMITTEDAMT` | `decimal(38,10)` | not_null | [ADEMPIERE.B_SELLERFUNDS.NONCOMMITTEDAMT](../../../source/data-model/b/b_sellerfunds.md) | `latest."noncommittedamt"` |
+| `B_SELLERFUNDS_UU` | `varchar` |  | [ADEMPIERE.B_SELLERFUNDS.B_SELLERFUNDS_UU](../../../source/data-model/b/b_sellerfunds.md) | `latest."b_sellerfunds_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `B_SELLERFUNDS_ID` | unique | primary-key | the source's primary key | — |
-| `B_SELLERFUNDS_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_BSELLERFUNDS | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__B_SELLER."AD_USER_ID" | foreign-key | foreign key BSELLER_BSELLERFUNDS | — |
-| `C_ORDER_ID` | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID" | foreign-key | foreign key CORDER_BSELLERFUNDS | — |
-| `C_PAYMENT_ID` | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID" | foreign-key | foreign key CPAYMENT_BSELLERFUNDS | — |
-| `COMMITTEDAMT` | not_null | not-null | the source column is NOT NULL | — |
-| `NONCOMMITTEDAMT` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `B_SELLERFUNDS_ID` | unique | primary-key | the source's primary key |
+| `B_SELLERFUNDS_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_BSELLERFUNDS |
+| `AD_USER_ID` | relationships → ADEMPIERE__B_SELLER."AD_USER_ID" | foreign-key | foreign key BSELLER_BSELLERFUNDS |
+| `C_ORDER_ID` | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID" | foreign-key | foreign key CORDER_BSELLERFUNDS |
+| `C_PAYMENT_ID` | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID" | foreign-key | foreign key CPAYMENT_BSELLERFUNDS |
+| `COMMITTEDAMT` | not_null | not-null | the source column is NOT NULL |
+| `NONCOMMITTEDAMT` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.236166
+version: 2.4b0287
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_STORAGEONHAND
@@ -22,24 +22,26 @@ Application model: `org.compiere.model.X_M_StorageOnHand`, access level 3 - Clie
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `datelastinventory` | timestamp without time zone |  |  | Date Last Inventory Count |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) | PK | yes | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `m_locator_id` | numeric(10,0) | PK | yes | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `m_product_id` | numeric(10,0) | PK | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `qtyonhand` | numeric |  | yes | On Hand Quantity |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_storageonhand_uu` | character varying(36) |  |  | M_StorageOnHand_UU |  |  |  |
-| `datematerialpolicy` | timestamp without time zone | PK | yes | Date  Material Policy |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `datelastinventory` | Date Last Inventory Count | timestamp without time zone |  |  | Date of Last Inventory Count |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | PK → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | yes | Product Attribute Set Instance |
+| `m_locator_id` | Locator | numeric(10,0) | PK → [M_LOCATOR](../../../source/data-model/m/m_locator.md) | yes | Warehouse Locator |
+| `m_product_id` | Product | numeric(10,0) | PK → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes | Product, Service, Item |
+| `qtyonhand` | On Hand Quantity | numeric |  | yes | On Hand Quantity |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `m_storageonhand_uu` | M_StorageOnHand_UU | character varying(36) |  |  | M_StorageOnHand_UU; default `NULL::character varying` |
+| `datematerialpolicy` | Date  Material Policy | timestamp without time zone | PK | yes | Time used for LIFO and FIFO Material Policy |
+
+values is given for 1 of 14 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -80,18 +82,18 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update, delete |  |  |
-| component | `org.adempiere.base.process` | read, insert, update, delete |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [BOMQTYONHAND](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | [BOMQtyOnHand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | `m_product_stock_v` | read |  |  |
-| routine | `m_product_substituterelated_v` | read |  |  |
-| routine | `m_storage` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update, delete |
+| component | `org.adempiere.base.process` | read, insert, update, delete |
+| component | `org.adempiere.ui.zk` | read |
+| routine | [BOMQTYONHAND](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) | read |
+| routine | [BOMQtyOnHand](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) | read |
+| routine | `m_product_stock_v` | read |
+| routine | `m_product_substituterelated_v` | read |
+| routine | `m_storage` | read |
 
 ## Schema history
 
@@ -115,8 +117,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2013-10-14T12:46 | i1.0z | `modify_column` | DateMaterialPolicy | IDEMPIERE-386 |
 | 2013-10-14T12:46 | i1.0z | `drop_constraint` |  | IDEMPIERE-386 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_storageonhand.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

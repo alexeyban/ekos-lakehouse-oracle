@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.6ed752
+version: 2.570fc7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_COUNTRYGROUP
 
+The silver table `silver_ADEMPIERE.C_COUNTRYGROUP` holds the source table `ADEMPIERE.C_COUNTRYGROUP` cleaned and typed for use: 15 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_COUNTRYGROUP](../../../source/tables/adempiere.c_countrygroup.md) |
+| Source | [ADEMPIERE.C_COUNTRYGROUP](../../../source/data-model/c/c_countrygroup.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_COUNTRYGROUP` |
 | Relation | `silver_ADEMPIERE.C_COUNTRYGROUP` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_COUNTRYGROUP.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_COUNTRYGROUP.AD_CLIENT_ID](../../../source/tables/adempiere.c_countrygroup.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_COUNTRYGROUP.AD_ORG_ID](../../../source/tables/adempiere.c_countrygroup.md) | `latest."ad_org_id"` |
-| `C_COUNTRYGROUP_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_COUNTRYGROUP.C_COUNTRYGROUP_ID](../../../source/tables/adempiere.c_countrygroup.md) | `latest."c_countrygroup_id"` |
-| `C_COUNTRYGROUP_UU` | `varchar` |  |  | [ADEMPIERE.C_COUNTRYGROUP.C_COUNTRYGROUP_UU](../../../source/tables/adempiere.c_countrygroup.md) | `latest."c_countrygroup_uu"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_COUNTRYGROUP.CREATED](../../../source/tables/adempiere.c_countrygroup.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_COUNTRYGROUP.CREATEDBY](../../../source/tables/adempiere.c_countrygroup.md) | `latest."createdby"` |
-| `DATEFROM` | `timestamp(6)` |  |  | [ADEMPIERE.C_COUNTRYGROUP.DATEFROM](../../../source/tables/adempiere.c_countrygroup.md) | `latest."datefrom"` |
-| `DATETO` | `timestamp(6)` |  |  | [ADEMPIERE.C_COUNTRYGROUP.DATETO](../../../source/tables/adempiere.c_countrygroup.md) | `latest."dateto"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_COUNTRYGROUP.DESCRIPTION](../../../source/tables/adempiere.c_countrygroup.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.C_COUNTRYGROUP.HELP](../../../source/tables/adempiere.c_countrygroup.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_COUNTRYGROUP.ISACTIVE](../../../source/tables/adempiere.c_countrygroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_COUNTRYGROUP.NAME](../../../source/tables/adempiere.c_countrygroup.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_COUNTRYGROUP.UPDATED](../../../source/tables/adempiere.c_countrygroup.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_COUNTRYGROUP.UPDATEDBY](../../../source/tables/adempiere.c_countrygroup.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_COUNTRYGROUP.VALUE](../../../source/tables/adempiere.c_countrygroup.md) | `latest."value"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_COUNTRYGROUP.AD_CLIENT_ID](../../../source/data-model/c/c_countrygroup.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_COUNTRYGROUP.AD_ORG_ID](../../../source/data-model/c/c_countrygroup.md) | `latest."ad_org_id"` |
+| `C_COUNTRYGROUP_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_COUNTRYGROUP.C_COUNTRYGROUP_ID](../../../source/data-model/c/c_countrygroup.md) | `latest."c_countrygroup_id"` |
+| `C_COUNTRYGROUP_UU` | `varchar` |  | [ADEMPIERE.C_COUNTRYGROUP.C_COUNTRYGROUP_UU](../../../source/data-model/c/c_countrygroup.md) | `latest."c_countrygroup_uu"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_COUNTRYGROUP.CREATED](../../../source/data-model/c/c_countrygroup.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_COUNTRYGROUP.CREATEDBY](../../../source/data-model/c/c_countrygroup.md) | `latest."createdby"` |
+| `DATEFROM` | `timestamp(6)` |  | [ADEMPIERE.C_COUNTRYGROUP.DATEFROM](../../../source/data-model/c/c_countrygroup.md) | `latest."datefrom"` |
+| `DATETO` | `timestamp(6)` |  | [ADEMPIERE.C_COUNTRYGROUP.DATETO](../../../source/data-model/c/c_countrygroup.md) | `latest."dateto"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_COUNTRYGROUP.DESCRIPTION](../../../source/data-model/c/c_countrygroup.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.C_COUNTRYGROUP.HELP](../../../source/data-model/c/c_countrygroup.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_COUNTRYGROUP.ISACTIVE](../../../source/data-model/c/c_countrygroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_COUNTRYGROUP.NAME](../../../source/data-model/c/c_countrygroup.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_COUNTRYGROUP.UPDATED](../../../source/data-model/c/c_countrygroup.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_COUNTRYGROUP.UPDATEDBY](../../../source/data-model/c/c_countrygroup.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_COUNTRYGROUP.VALUE](../../../source/data-model/c/c_countrygroup.md) | `latest."value"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_CCOUNTRYGROUP | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_CCOUNTRYGROUP | — |
-| `C_COUNTRYGROUP_ID` | unique | primary-key | the source's primary key | — |
-| `C_COUNTRYGROUP_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_CCOUNTRYGROUP | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_CCOUNTRYGROUP | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_CCOUNTRYGROUP |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_CCOUNTRYGROUP |
+| `C_COUNTRYGROUP_ID` | unique | primary-key | the source's primary key |
+| `C_COUNTRYGROUP_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_CCOUNTRYGROUP |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_CCOUNTRYGROUP |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

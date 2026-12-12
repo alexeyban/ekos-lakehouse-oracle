@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.2f34f3
+version: 2.07080a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_BROADCASTMESSAGE
@@ -22,35 +22,35 @@ Application model: `org.compiere.model.X_AD_BroadcastMessage`, access level 6 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `broadcastfrequency` | character varying(60) |  | yes | Broadcast Frequency |  |  |  |
-| `broadcastmessage` | text |  | yes | Broadcast Message |  |  |  |
-| `broadcasttype` | character varying(32) |  | yes | Broadcast Type |  |  |  |
-| `expiration` | timestamp without time zone |  |  | Expire On |  |  |  |
-| `logacknowledge` | character(1) |  |  | Log Acknowledge |  |  |  |
-| `target` | character varying(60) |  | yes | Target |  |  |  |
-| `ad_role_id` | numeric(10,0) |  |  | Role | [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `testmessage` | character(1) |  |  | Test Message |  |  |  |
-| `publish` | character(1) |  |  | Publish |  |  |  |
-| `expirenow` | character(1) |  |  | Expire Now |  |  |  |
-| `ad_broadcastmessage_id` | numeric(10,0) | PK | yes | Broadcast Message |  |  |  |
-| `ispublished` | character(1) |  |  | Published |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
-| `expired` | character(1) |  |  | Expired |  |  |  |
-| `ad_broadcastmessage_uu` | character varying(36) |  |  | AD_BroadcastMessage_UU |  |  |  |
-| `notification_client_id` | numeric(10,0) |  |  | Notification Tenant |  |  |  |
-| `title` | character varying(60) |  |  | Title |  |  |  |
+25 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `broadcastfrequency` | Broadcast Frequency | character varying(60) |  | yes | `A` Until Acknowledge, `E` Until Expiration, `J` Just Once, [1 more](#codes) | How Many Times Message Should be Broadcasted; default `NULL::character varying` |
+| `broadcastmessage` | Broadcast Message | text |  | yes |  | Broadcast Message |
+| `broadcasttype` | Broadcast Type | character varying(32) |  | yes | `I` Immediate, `IL` Immediate + Login, `L` Login | Type of Broadcast; default `NULL::character varying` |
+| `expiration` | Expire On | timestamp without time zone |  |  |  | Expire On |
+| `logacknowledge` | Log Acknowledge | character(1) |  |  | `Y` yes, `N` no | Want to Log the Acknowledgment of Message?; default `'N'::bpchar` |
+| `target` | Target | character varying(60) |  | yes | `C` Client, `E` Everybody, `R` Role, [1 more](#codes) | Target tenant; default `NULL::character varying` |
+| `ad_role_id` | Role | numeric(10,0) | → [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  | Responsibility Role; default `NULL::numeric` |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | User within the system - Internal or Business Partner Contact; default `NULL::numeric` |
+| `testmessage` | Test Message | character(1) |  |  |  | Test broadcast message; default `NULL::bpchar` |
+| `publish` | Publish | character(1) |  |  |  | Publish Broadcast Message; default `NULL::bpchar` |
+| `expirenow` | Expire Now | character(1) |  |  |  | Expire the broadcast message |
+| `ad_broadcastmessage_id` | Broadcast Message | numeric(10,0) | PK | yes |  | Broadcast Message; default `NULL::numeric` |
+| `ispublished` | Published | character(1) |  |  | `Y` yes, `N` no | The Topic is published and can be viewed; default `'N'::bpchar` |
+| `processed` | Processed | character(1) |  |  | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `expired` | Expired | character(1) |  |  | `Y` yes, `N` no | Expired; default `'N'::bpchar` |
+| `ad_broadcastmessage_uu` | AD_BroadcastMessage_UU | character varying(36) |  |  |  | AD_BroadcastMessage_UU; default `NULL::character varying` |
+| `notification_client_id` | Notification Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) |  |  | Notification Tenant |
+| `title` | Title | character varying(60) |  |  |  | Name this entity is referred to as; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -87,6 +87,24 @@ erDiagram
   AD_ROLE ||--o{ AD_BROADCASTMESSAGE : ""
   AD_USER ||--o{ AD_BROADCASTMESSAGE : ""
 ```
+
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `BROADCASTFREQUENCY` | `A` | Until Acknowledge |
+| `BROADCASTFREQUENCY` | `E` | Until Expiration |
+| `BROADCASTFREQUENCY` | `J` | Just Once |
+| `BROADCASTFREQUENCY` | `O` | Until Expiration or Acknowledge |
+| `BROADCASTTYPE` | `I` | Immediate |
+| `BROADCASTTYPE` | `IL` | Immediate + Login |
+| `BROADCASTTYPE` | `L` | Login |
+| `TARGET` | `C` | Client |
+| `TARGET` | `E` | Everybody |
+| `TARGET` | `R` | Role |
+| `TARGET` | `U` | User |
 
 ## How it changes
 
@@ -126,8 +144,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | BROADCASTMESSAGE | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | TARGET | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_broadcastmessage.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

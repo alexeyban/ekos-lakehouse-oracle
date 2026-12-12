@@ -148,7 +148,7 @@ columns:
   - X
   rules:
   - id: DQ-2263
-    expression: AD_PACKAGE_TYPE IN ('L', 'R', 'X')
+    expression: AD_PACKAGE_TYPE is one of L Local Transfer, R Remote Transfer, X XML File
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.AD_PACKAGE_TYPE
@@ -225,8 +225,9 @@ columns:
   - all
   rules:
   - id: DQ-2271
-    expression: RELEASENO IN ('Release 2.5.2a', 'Release 2.5.2b', 'Release 2.5.2c', 'Release 2.5.2d', 'Release 2.5.2e', 'Release
-      2.5.3a', 'Release 2.5.3b', 'Release 3.1.0', 'Release 3.2.0', 'Release 3.3.0', 'all')
+    expression: RELEASENO is one of Release 2.5.2a Release 2.5.2a, Release 2.5.2b Release 2.5.2b, Release 2.5.2c Release 2.5.2c,
+      Release 2.5.2d Release 2.5.2d, Release 2.5.2e Release 2.5.2e, Release 2.5.3a Release 2.5.3a, Release 2.5.3b Release
+      2.5.3b, Release 3.1.0 Release 3.1.0, Release 3.2.0 Release 3.2.0, Release 3.3.0 Release 3.3.0, all No specific release
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP.RELEASENO

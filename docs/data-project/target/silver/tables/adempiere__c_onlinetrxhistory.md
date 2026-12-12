@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.417ed7
+version: 2.7d303f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_ONLINETRXHISTORY
 
+The silver table `silver_ADEMPIERE.C_ONLINETRXHISTORY` holds the source table `ADEMPIERE.C_ONLINETRXHISTORY` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_ONLINETRXHISTORY](../../../source/tables/adempiere.c_onlinetrxhistory.md) |
+| Source | [ADEMPIERE.C_ONLINETRXHISTORY](../../../source/data-model/c/c_onlinetrxhistory.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_ONLINETRXHISTORY` |
 | Relation | `silver_ADEMPIERE.C_ONLINETRXHISTORY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_ONLINETRXHISTORY.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.AD_CLIENT_ID](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.AD_ORG_ID](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."ad_org_id"` |
-| `AD_TABLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.C_ONLINETRXHISTORY.AD_TABLE_ID](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."ad_table_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.CREATED](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.CREATEDBY](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.ISACTIVE](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISERROR` | `boolean` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.ISERROR](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `CASE latest."iserror" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `RECORD_ID` | `bigint` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.RECORD_ID](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."record_id"` |
-| `TEXTMSG` | `varchar` |  |  | [ADEMPIERE.C_ONLINETRXHISTORY.TEXTMSG](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."textmsg"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.UPDATED](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.UPDATEDBY](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."updatedby"` |
-| `C_ONLINETRXHISTORY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_ONLINETRXHISTORY.C_ONLINETRXHISTORY_ID](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."c_onlinetrxhistory_id"` |
-| `C_ONLINETRXHISTORY_UU` | `varchar` |  |  | [ADEMPIERE.C_ONLINETRXHISTORY.C_ONLINETRXHISTORY_UU](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `latest."c_onlinetrxhistory_uu"` |
-| `PROCESSED` | `boolean` |  | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.PROCESSED](../../../source/tables/adempiere.c_onlinetrxhistory.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.AD_CLIENT_ID](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.AD_ORG_ID](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."ad_org_id"` |
+| `AD_TABLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.C_ONLINETRXHISTORY.AD_TABLE_ID](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."ad_table_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.CREATED](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.CREATEDBY](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.ISACTIVE](../../../source/data-model/c/c_onlinetrxhistory.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISERROR` | `boolean` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.ISERROR](../../../source/data-model/c/c_onlinetrxhistory.md) | `CASE latest."iserror" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `RECORD_ID` | `bigint` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.RECORD_ID](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."record_id"` |
+| `TEXTMSG` | `varchar` |  | [ADEMPIERE.C_ONLINETRXHISTORY.TEXTMSG](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."textmsg"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.UPDATED](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.UPDATEDBY](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."updatedby"` |
+| `C_ONLINETRXHISTORY_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_ONLINETRXHISTORY.C_ONLINETRXHISTORY_ID](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."c_onlinetrxhistory_id"` |
+| `C_ONLINETRXHISTORY_UU` | `varchar` |  | [ADEMPIERE.C_ONLINETRXHISTORY.C_ONLINETRXHISTORY_UU](../../../source/data-model/c/c_onlinetrxhistory.md) | `latest."c_onlinetrxhistory_uu"` |
+| `PROCESSED` | `boolean` | not_null | [ADEMPIERE.C_ONLINETRXHISTORY.PROCESSED](../../../source/data-model/c/c_onlinetrxhistory.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_CONLINETRXHISTORY | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISERROR` | not_null | not-null | the source column is NOT NULL | — |
-| `RECORD_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ONLINETRXHISTORY_ID` | unique | primary-key | the source's primary key | — |
-| `C_ONLINETRXHISTORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `PROCESSED` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_CONLINETRXHISTORY |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISERROR` | not_null | not-null | the source column is NOT NULL |
+| `RECORD_ID` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `C_ONLINETRXHISTORY_ID` | unique | primary-key | the source's primary key |
+| `C_ONLINETRXHISTORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `PROCESSED` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.578838
+version: 2.bf5d06
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_TAX_TRL
 
+The silver table `silver_ADEMPIERE.C_TAX_TRL` holds the source table `ADEMPIERE.C_TAX_TRL` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_TAX_TRL](../../../source/tables/adempiere.c_tax_trl.md) |
+| Source | [ADEMPIERE.C_TAX_TRL](../../../source/data-model/c/c_tax_trl.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_TAX_TRL` |
 | Relation | `silver_ADEMPIERE.C_TAX_TRL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_TAX_TRL.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_TAX_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_TAX."C_TAX_ID" | [ADEMPIERE.C_TAX_TRL.C_TAX_ID](../../../source/tables/adempiere.c_tax_trl.md) | `latest."c_tax_id"` |
-| `AD_LANGUAGE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.C_TAX_TRL.AD_LANGUAGE](../../../source/tables/adempiere.c_tax_trl.md) | `latest."ad_language"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TAX_TRL.AD_CLIENT_ID](../../../source/tables/adempiere.c_tax_trl.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TAX_TRL.AD_ORG_ID](../../../source/tables/adempiere.c_tax_trl.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_TAX_TRL.ISACTIVE](../../../source/tables/adempiere.c_tax_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAX_TRL.CREATED](../../../source/tables/adempiere.c_tax_trl.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TAX_TRL.CREATEDBY](../../../source/tables/adempiere.c_tax_trl.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAX_TRL.UPDATED](../../../source/tables/adempiere.c_tax_trl.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TAX_TRL.UPDATEDBY](../../../source/tables/adempiere.c_tax_trl.md) | `latest."updatedby"` |
-| `ISTRANSLATED` | `boolean` |  | not_null | [ADEMPIERE.C_TAX_TRL.ISTRANSLATED](../../../source/tables/adempiere.c_tax_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_TAX_TRL.NAME](../../../source/tables/adempiere.c_tax_trl.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_TAX_TRL.DESCRIPTION](../../../source/tables/adempiere.c_tax_trl.md) | `latest."description"` |
-| `TAXINDICATOR` | `varchar` |  |  | [ADEMPIERE.C_TAX_TRL.TAXINDICATOR](../../../source/tables/adempiere.c_tax_trl.md) | `latest."taxindicator"` |
-| `C_TAX_TRL_UU` | `varchar` |  |  | [ADEMPIERE.C_TAX_TRL.C_TAX_TRL_UU](../../../source/tables/adempiere.c_tax_trl.md) | `latest."c_tax_trl_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_TAX_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_TAX."C_TAX_ID" | [ADEMPIERE.C_TAX_TRL.C_TAX_ID](../../../source/data-model/c/c_tax_trl.md) | `latest."c_tax_id"` |
+| `AD_LANGUAGE` | `varchar` | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.C_TAX_TRL.AD_LANGUAGE](../../../source/data-model/c/c_tax_trl.md) | `latest."ad_language"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_TAX_TRL.AD_CLIENT_ID](../../../source/data-model/c/c_tax_trl.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_TAX_TRL.AD_ORG_ID](../../../source/data-model/c/c_tax_trl.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_TAX_TRL.ISACTIVE](../../../source/data-model/c/c_tax_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAX_TRL.CREATED](../../../source/data-model/c/c_tax_trl.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TAX_TRL.CREATEDBY](../../../source/data-model/c/c_tax_trl.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAX_TRL.UPDATED](../../../source/data-model/c/c_tax_trl.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TAX_TRL.UPDATEDBY](../../../source/data-model/c/c_tax_trl.md) | `latest."updatedby"` |
+| `ISTRANSLATED` | `boolean` | not_null | [ADEMPIERE.C_TAX_TRL.ISTRANSLATED](../../../source/data-model/c/c_tax_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_TAX_TRL.NAME](../../../source/data-model/c/c_tax_trl.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_TAX_TRL.DESCRIPTION](../../../source/data-model/c/c_tax_trl.md) | `latest."description"` |
+| `TAXINDICATOR` | `varchar` |  | [ADEMPIERE.C_TAX_TRL.TAXINDICATOR](../../../source/data-model/c/c_tax_trl.md) | `latest."taxindicator"` |
+| `C_TAX_TRL_UU` | `varchar` |  | [ADEMPIERE.C_TAX_TRL.C_TAX_TRL_UU](../../../source/data-model/c/c_tax_trl.md) | `latest."c_tax_trl_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (C_TAX_ID, AD_LANGUAGE) | primary-key | the source's primary key | — |
-| `C_TAX_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_TAX_ID` | relationships → ADEMPIERE__C_TAX."C_TAX_ID" | foreign-key | foreign key CTAX_CTAXTRL | — |
-| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_CTAXTRL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (C_TAX_ID, AD_LANGUAGE) | primary-key | the source's primary key |
+| `C_TAX_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_TAX_ID` | relationships → ADEMPIERE__C_TAX."C_TAX_ID" | foreign-key | foreign key CTAX_CTAXTRL |
+| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_CTAXTRL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

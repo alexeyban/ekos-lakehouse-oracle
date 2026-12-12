@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.a0e3b1
+version: 2.3b4a66
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PP_ORDER_COST
@@ -22,34 +22,36 @@ Application model: `org.eevolution.model.X_PP_Order_Cost`, access level 3 - Clie
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_workflow_id` | numeric(10,0) |  |  | Workflow | [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) |  |  |
-| `c_acctschema_id` | numeric(10,0) |  | yes | Accounting Schema | [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |  |
-| `costingmethod` | character(1) |  |  | Costing Method |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `cumulatedamt` | numeric |  |  | Accumulated Amt |  |  |  |
-| `cumulatedamtpost` | numeric |  |  | Cumulated Amt Post |  |  |  |
-| `cumulatedqty` | numeric |  |  | Accumulated Qty |  |  |  |
-| `cumulatedqtypost` | numeric |  |  | Cumulated Qty Post |  |  |  |
-| `currentcostprice` | numeric |  |  | Current Cost Price |  |  |  |
-| `currentcostpricell` | numeric |  |  | Current Cost Price Lower Level |  |  |  |
-| `currentqty` | numeric |  |  | Current Quantity |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `m_costelement_id` | numeric(10,0) |  |  | Cost Element | [M_COSTELEMENT](../../../source/data-model/m/m_costelement.md) |  |  |
-| `m_costtype_id` | numeric(10,0) |  | yes | Cost Type | [M_COSTTYPE](../../../source/data-model/m/m_costtype.md) |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `pp_order_cost_id` | numeric(10,0) | PK | yes | Manufacturing Order Cost |  |  |  |
-| `pp_order_id` | numeric(10,0) |  | yes | Manufacturing Order | [PP_ORDER](../../../source/data-model/pp/pp_order.md) |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `pp_order_cost_uu` | character varying(36) |  |  | PP_Order_Cost_UU |  |  |  |
+24 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `ad_workflow_id` | Workflow | numeric(10,0) | → [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) |  | Workflow or combination of tasks |
+| `c_acctschema_id` | Accounting Schema | numeric(10,0) | → [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | yes | Rules for accounting |
+| `costingmethod` | Costing Method | character(1) |  |  | Indicates how Costs will be calculated; default `'x'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `cumulatedamt` | Accumulated Amt | numeric |  |  | Total Amount |
+| `cumulatedamtpost` | Cumulated Amt Post | numeric |  |  | Cumulated Amt Post |
+| `cumulatedqty` | Accumulated Qty | numeric |  |  | Total Quantity |
+| `cumulatedqtypost` | Cumulated Qty Post | numeric |  |  | Cumulated Qty Post |
+| `currentcostprice` | Current Cost Price | numeric |  |  | The currently used cost price |
+| `currentcostpricell` | Current Cost Price Lower Level | numeric |  |  | Current Price Lower Level Is the sum of the costs of the components of this product manufactured for this level. |
+| `currentqty` | Current Quantity | numeric |  |  | Current Quantity |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  | Product Attribute Set Instance |
+| `m_costelement_id` | Cost Element | numeric(10,0) | → [M_COSTELEMENT](../../../source/data-model/m/m_costelement.md) |  | Product Cost Element |
+| `m_costtype_id` | Cost Type | numeric(10,0) | → [M_COSTTYPE](../../../source/data-model/m/m_costtype.md) | yes | Type of Cost (e.g. Current, Plan, Future) |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes | Product, Service, Item |
+| `pp_order_cost_id` | Manufacturing Order Cost | numeric(10,0) | PK | yes | Manufacturing Order Cost |
+| `pp_order_id` | Manufacturing Order | numeric(10,0) | → [PP_ORDER](../../../source/data-model/pp/pp_order.md) | yes | Manufacturing Order |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `pp_order_cost_uu` | PP_Order_Cost_UU | character varying(36) |  |  | PP_Order_Cost_UU; default `NULL::character varying` |
+
+values is given for 2 of 24 rows only: `costingmethod` (`A` Average PO, `F` Fifo, `I` Average Invoice, [6 more](#codes)); `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -61,15 +63,17 @@ Application model: `org.eevolution.model.X_PP_Order_Cost`, access level 3 - Clie
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) | pp_order_cost.ad_workflow_id → ad_workflow.ad_workflow_id | NO ACTION |
-| [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | pp_order_cost.c_acctschema_id → c_acctschema.c_acctschema_id | NO ACTION |
-| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | pp_order_cost.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id | NO ACTION |
-| [M_COSTELEMENT](../../../source/data-model/m/m_costelement.md) | pp_order_cost.m_costelement_id → m_costelement.m_costelement_id | NO ACTION |
-| [M_COSTTYPE](../../../source/data-model/m/m_costtype.md) | pp_order_cost.m_costtype_id → m_costtype.m_costtype_id | NO ACTION |
-| [M_PRODUCT](../../../source/data-model/m/m_product.md) | pp_order_cost.m_product_id → m_product.m_product_id | NO ACTION |
-| [PP_ORDER](../../../source/data-model/pp/pp_order.md) | pp_order_cost.pp_order_id → pp_order.pp_order_id | NO ACTION |
+on delete: NO ACTION (all 7 rows).
+
+| table | columns |
+|---|---|
+| [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) | pp_order_cost.ad_workflow_id → ad_workflow.ad_workflow_id |
+| [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | pp_order_cost.c_acctschema_id → c_acctschema.c_acctschema_id |
+| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | pp_order_cost.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id |
+| [M_COSTELEMENT](../../../source/data-model/m/m_costelement.md) | pp_order_cost.m_costelement_id → m_costelement.m_costelement_id |
+| [M_COSTTYPE](../../../source/data-model/m/m_costtype.md) | pp_order_cost.m_costtype_id → m_costtype.m_costtype_id |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | pp_order_cost.m_product_id → m_product.m_product_id |
+| [PP_ORDER](../../../source/data-model/pp/pp_order.md) | pp_order_cost.pp_order_id → pp_order.pp_order_id |
 
 **Declared — referenced by**
 
@@ -86,6 +90,22 @@ erDiagram
   PP_ORDER ||--o{ PP_ORDER_COST : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `COSTINGMETHOD` | `A` | Average PO |
+| `COSTINGMETHOD` | `F` | Fifo |
+| `COSTINGMETHOD` | `I` | Average Invoice |
+| `COSTINGMETHOD` | `L` | Lifo |
+| `COSTINGMETHOD` | `S` | Standard Costing |
+| `COSTINGMETHOD` | `U` | User Defined |
+| `COSTINGMETHOD` | `i` | Last Invoice |
+| `COSTINGMETHOD` | `p` | Last PO Price |
+| `COSTINGMETHOD` | `x` | _ |
+
 ## How it changes
 
 - updates: **po_only**
@@ -98,26 +118,25 @@ erDiagram
 
 27 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pp_order_cost.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

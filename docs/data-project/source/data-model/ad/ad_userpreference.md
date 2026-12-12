@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.219cfc
+version: 2.3dbd7f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_USERPREFERENCE
@@ -22,31 +22,31 @@ Application model: `org.compiere.model.X_AD_UserPreference`, access level 7 - Sy
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_user_id` | numeric(10,0) |  | yes | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `ad_userpreference_id` | numeric(10,0) | PK | yes | AD_UserPreference_ID |  |  |  |
-| `ad_userpreference_uu` | character varying(36) |  |  | AD_UserPreference_UU |  |  |  |
-| `autocommit` | character(1) |  |  | Save on Navigate |  |  |  |
-| `autonew` | character(1) |  |  | Automatic New Record |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `automaticdecimalplacesforamoun` | numeric(10,0) |  |  | Automatic Decimal Places For Amounts |  |  |  |
-| `toggleondoubleclick` | character(1) |  |  | Toggle on Double Click |  |  |  |
-| `isdetailedzoomacross` | character(1) |  |  | Detailed Zoom Across |  |  |  |
-| `isusesimilarto` | character(1) |  |  | Use Similar To |  |  |  |
-| `viewfindresult` | character(1) |  | yes | View find result |  |  |  |
-| `gridafterfindthreshold` | numeric(10,0) |  |  | Threshold |  |  |  |
-| `migrationscriptcomment` | character varying(255) |  |  | Migration Script Comment |  |  |  |
-| `isreadonlysession` | character(1) |  | yes | Read Only Session |  |  |  |
-| `isshowtechnicalinfonhelp` | character(1) |  | yes | Show Technical Information on Help |  |  |  |
+21 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  | User within the system - Internal or Business Partner Contact |
+| `ad_userpreference_id` | AD_UserPreference_ID | numeric(10,0) | PK | yes |  | AD_UserPreference_ID |
+| `ad_userpreference_uu` | AD_UserPreference_UU | character varying(36) |  |  |  | AD_UserPreference_UU; default `NULL::character varying` |
+| `autocommit` | Save on Navigate | character(1) |  |  | `Y` yes, `N` no | Automatically save changes to the current record upon user navigation.; default `'Y'::bpchar` |
+| `autonew` | Automatic New Record | character(1) |  |  | `Y` yes, `N` no | Automatic New Record; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `automaticdecimalplacesforamoun` | Automatic Decimal Places For Amounts | numeric(10,0) |  |  |  | Automatically insert a decimal point; default `(0)::numeric` |
+| `toggleondoubleclick` | Toggle on Double Click | character(1) |  |  | `Y` yes, `N` no | Defines if double click in a field on grid mode switch to form view; default `'N'::bpchar` |
+| `isdetailedzoomacross` | Detailed Zoom Across | character(1) |  |  | `Y` yes, `N` no | Detailed Zoom Across; default `'N'::bpchar` |
+| `isusesimilarto` | Use Similar To | character(1) |  |  | `Y` yes, `N` no | Use Similar To; default `'N'::bpchar` |
+| `viewfindresult` | View find result | character(1) |  | yes | `0` Default, `1` Always in Grid View, `2` According to threshold | Does the system must switch to grid mode after the Find panel closes; default `'0'::bpchar` |
+| `gridafterfindthreshold` | Threshold | numeric(10,0) |  |  |  | Force grid view when Find panel closes if number of records exceed threshold; default `NULL::numeric` |
+| `migrationscriptcomment` | Migration Script Comment | character varying(255) |  |  |  | Migration Script Comment; default `NULL::character varying` |
+| `isreadonlysession` | Read Only Session | character(1) |  | yes | `Y` yes, `N` no | Read Only Session; default `'N'::bpchar` |
+| `isshowtechnicalinfonhelp` | Show Technical Information on Help | character(1) |  | yes | `Y` yes, `N` no | Show Technical Information on Help; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -81,6 +81,16 @@ erDiagram
   AD_ORG ||--o{ AD_USERPREFERENCE : ""
   AD_USER ||--o{ AD_USERPREFERENCE : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `VIEWFINDRESULT` | `0` | Default |
+| `VIEWFINDRESULT` | `1` | Always in Grid View |
+| `VIEWFINDRESULT` | `2` | According to threshold |
 
 ## How it changes
 
@@ -120,8 +130,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2019-07-10T10:55 | i6.2z | `add_column` | ViewFindResult | IDEMPIERE-4005 |
 | 2019-07-10T10:55 | i6.2z | `add_column` | GridAfterFindThreshold | IDEMPIERE-4005 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_userpreference.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

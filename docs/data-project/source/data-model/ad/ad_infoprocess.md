@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.0e4fd4
+version: 2.6897eb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_INFOPROCESS
@@ -22,27 +22,27 @@ Application model: `org.compiere.model.X_AD_InfoProcess`, access level 4 - Syste
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_infoprocess_id` | numeric(10,0) | PK | yes | Info Process |  |  |  |
-| `ad_infoprocess_uu` | character varying(36) |  | yes | AD_InfoProcess_UU |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `imageurl` | character varying(120) |  |  | Image URL |  |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `ad_process_id` | numeric(10,0) |  | yes | Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `ad_infowindow_id` | numeric(10,0) |  |  | Info Window | [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) |  |  |
-| `layouttype` | character varying(10) |  | yes | Layout Type |  |  |  |
-| `displaylogic` | character varying(2000) |  |  | Display Logic |  |  |  |
-| `ad_infocolumn_id` | numeric(10,0) |  |  | Info Column | [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_infoprocess_id` | Info Process | numeric(10,0) | PK | yes |  | Info Process |
+| `ad_infoprocess_uu` | AD_InfoProcess_UU | character varying(36) |  | yes |  | AD_InfoProcess_UU |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `imageurl` | Image URL | character varying(120) |  |  |  | URL of  image; default `NULL::character varying` |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first |
+| `ad_process_id` | Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | yes |  | Process or Report |
+| `ad_infowindow_id` | Info Window | numeric(10,0) | → [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) |  |  | Info and search/select Window; default `NULL::numeric` |
+| `layouttype` | Layout Type | character varying(10) |  | yes | `B` Button, `L` List, `M` Menu | Layout type of info process; default `'B'::character varying` |
+| `displaylogic` | Display Logic | character varying(2000) |  |  |  | If the Field is displayed, the result determines if the field is actually displayed; default `NULL::character varying` |
+| `ad_infocolumn_id` | Info Column | numeric(10,0) | → [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) |  |  | Info Window Column |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
 
 ## Check constraints
 
@@ -72,6 +72,16 @@ erDiagram
   AD_INFOWINDOW ||--o{ AD_INFOPROCESS : ""
   AD_PROCESS ||--o{ AD_INFOPROCESS : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `LAYOUTTYPE` | `B` | Button |
+| `LAYOUTTYPE` | `L` | List |
+| `LAYOUTTYPE` | `M` | Menu |
 
 ## How it changes
 
@@ -112,8 +122,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2014-10-30T19:04 | i2.0z | `add_constraint` |  |  |
 | 2014-10-30T19:04 | i2.0z | `add_constraint` |  |  |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_infoprocess.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

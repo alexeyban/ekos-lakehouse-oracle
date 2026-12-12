@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.445577
+version: 2.bfa634
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-758 ADEMPIERE__PA_SLA_MEASURE
 
+How `silver_ADEMPIERE.PA_SLA_MEASURE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-758 |
-| Input | `bronze_idem_ADEMPIERE.PA_SLA_MEASURE` (from [ADEMPIERE.PA_SLA_MEASURE](../../source/tables/adempiere.pa_sla_measure.md)) |
+| Input | `bronze_idem_ADEMPIERE.PA_SLA_MEASURE` (from [ADEMPIERE.PA_SLA_MEASURE](../../source/data-model/pa/pa_sla_measure.md)) |
 | Output | `silver_ADEMPIERE.PA_SLA_MEASURE` — [model page](../../target/silver/tables/adempiere__pa_sla_measure.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,10 +47,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1608 | `silver_ADEMPIERE.PA_SLA_MEASURE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `DATETRX`, `ISACTIVE`, `MEASUREACTUAL`, `PA_SLA_GOAL_ID`, `PA_SLA_MEASURE_ID`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2451 | `silver_ADEMPIERE.PA_SLA_MEASURE` has one row per `PA_SLA_MEASURE_ID`. | unique: not run |
-| CON-5591 | `ADEMPIERE__PA_SLA_MEASURE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-5592 | `ADEMPIERE__PA_SLA_MEASURE`.`PA_SLA_GOAL_ID` references ADEMPIERE__PA_SLA_GOAL."PA_SLA_GOAL_ID". | relationships → ADEMPIERE__PA_SLA_GOAL."PA_SLA_GOAL_ID": not run |
+| CON-2149 | `silver_ADEMPIERE.PA_SLA_MEASURE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `DATETRX`, `ISACTIVE`, `MEASUREACTUAL`, `PA_SLA_GOAL_ID`, `PA_SLA_MEASURE_ID`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2992 | `silver_ADEMPIERE.PA_SLA_MEASURE` has one row per `PA_SLA_MEASURE_ID`. | unique: not run |
+| CON-6132 | `ADEMPIERE__PA_SLA_MEASURE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-6133 | `ADEMPIERE__PA_SLA_MEASURE`.`PA_SLA_GOAL_ID` references ADEMPIERE__PA_SLA_GOAL."PA_SLA_GOAL_ID". | relationships → ADEMPIERE__PA_SLA_GOAL."PA_SLA_GOAL_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pa_sla_measure-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

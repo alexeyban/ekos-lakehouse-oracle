@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.2688b5
+version: 2.f0a494
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_ATTRIBUTESET
@@ -22,39 +22,39 @@ Application model: `org.compiere.model.X_M_AttributeSet`, access level 7 - Syste
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_attributeset_id` | numeric(10,0) | PK | yes | Attribute Set |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isserno` | character(1) |  | yes | Serial No |  |  |  |
-| `m_sernoctl_id` | numeric(10,0) |  |  | Serial No Control | [M_SERNOCTL](../../../source/data-model/m/m_sernoctl.md) |  |  |
-| `islot` | character(1) |  | yes | Lot |  |  |  |
-| `m_lotctl_id` | numeric(10,0) |  |  | Lot Control | [M_LOTCTL](../../../source/data-model/m/m_lotctl.md) |  |  |
-| `isguaranteedate` | character(1) |  | yes | Guarantee Date |  |  |  |
-| `guaranteedays` | numeric(10,0) |  |  | Guarantee Days |  |  |  |
-| `isinstanceattribute` | character(1) |  | yes | Instance Attribute |  |  |  |
-| `mandatorytype` | character(1) |  | yes | Mandatory Type |  |  |  |
-| `isguaranteedatemandatory` | character(1) |  | yes | Mandatory Guarantee Date |  |  |  |
-| `islotmandatory` | character(1) |  | yes | Mandatory Lot |  |  |  |
-| `issernomandatory` | character(1) |  | yes | Mandatory Serial No |  |  |  |
-| `sernocharsoverwrite` | character(1) |  |  | Ser No Char Start Overwrite |  |  |  |
-| `lotcharsoverwrite` | character(1) |  |  | Lot Char Start Overwrite |  |  |  |
-| `lotchareoverwrite` | character(1) |  |  | Lot Char End Overwrite |  |  |  |
-| `sernochareoverwrite` | character(1) |  |  | Ser No Char End Overwrite |  |  |  |
-| `m_attributeset_uu` | character varying(36) |  |  | M_AttributeSet_UU |  |  |  |
-| `useguaranteedateformpolicy` | character(1) |  |  | Use Guarantee Date for Material Policy |  |  |  |
-| `isautogeneratelot` | character(1) |  |  | Is Auto Generate Lot |  |  |  |
-| `m_attributeset_type` | character varying(3) |  |  | Attribute Set Type |  |  |  |
+29 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_attributeset_id` | Attribute Set | numeric(10,0) | PK | yes |  | Product Attribute Set |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `isserno` | Serial No | character(1) |  | yes | `Y` yes, `N` no | The product instances have Serial Numbers; default `'Y'::bpchar` |
+| `m_sernoctl_id` | Serial No Control | numeric(10,0) | → [M_SERNOCTL](../../../source/data-model/m/m_sernoctl.md) |  |  | Product Serial Number Control |
+| `islot` | Lot | character(1) |  | yes | `Y` yes, `N` no | The product instances have a Lot Number; default `'Y'::bpchar` |
+| `m_lotctl_id` | Lot Control | numeric(10,0) | → [M_LOTCTL](../../../source/data-model/m/m_lotctl.md) |  |  | Product Lot Control |
+| `isguaranteedate` | Guarantee Date | character(1) |  | yes | `Y` yes, `N` no | Product has Guarantee or Expiry Date; default `'N'::bpchar` |
+| `guaranteedays` | Guarantee Days | numeric(10,0) |  |  |  | Number of days the product is guaranteed or available |
+| `isinstanceattribute` | Instance Attribute | character(1) |  | yes | `Y` yes, `N` no | The product attribute is specific to the instance (like Serial No, Lot or Guarantee Date); default `'N'::bpchar` |
+| `mandatorytype` | Mandatory Type | character(1) |  | yes | `N` Not Mandatory, `S` When Shipping, `Y` Always Mandatory | The specification of a Product Attribute Instance is mandatory; default `'N'::bpchar` |
+| `isguaranteedatemandatory` | Mandatory Guarantee Date | character(1) |  | yes | `Y` yes, `N` no | The entry of a Guarantee Date is mandatory when creating a Product Instance; default `'N'::bpchar` |
+| `islotmandatory` | Mandatory Lot | character(1) |  | yes | `Y` yes, `N` no | The entry of Lot info is mandatory when creating a Product Instance; default `'N'::bpchar` |
+| `issernomandatory` | Mandatory Serial No | character(1) |  | yes | `Y` yes, `N` no | The entry of a Serial No is mandatory when creating a Product Instance; default `'N'::bpchar` |
+| `sernocharsoverwrite` | Ser No Char Start Overwrite | character(1) |  |  |  | Serial Number Start Indicator overwrite - default # |
+| `lotcharsoverwrite` | Lot Char Start Overwrite | character(1) |  |  |  | Lot/Batch Start Indicator overwrite - default « |
+| `lotchareoverwrite` | Lot Char End Overwrite | character(1) |  |  |  | Lot/Batch End Indicator overwrite - default » |
+| `sernochareoverwrite` | Ser No Char End Overwrite | character(1) |  |  |  | Serial Number End Indicator overwrite - default empty |
+| `m_attributeset_uu` | M_AttributeSet_UU | character varying(36) |  |  |  | M_AttributeSet_UU; default `NULL::character varying` |
+| `useguaranteedateformpolicy` | Use Guarantee Date for Material Policy | character(1) |  |  | `Y` yes, `N` no | Use Guarantee Date for Material Policy; default `'N'::bpchar` |
+| `isautogeneratelot` | Is Auto Generate Lot | character(1) |  |  | `Y` yes, `N` no | Is Auto Generate Lot; default `'N'::bpchar` |
+| `m_attributeset_type` | Attribute Set Type | character varying(3) |  |  | `MMS` Material Management System, `TA` Table Attribute | Attribute Set Type; default `'MMS'::character varying` |
 
 ## Check constraints
 
@@ -99,6 +99,18 @@ erDiagram
   M_SERNOCTL ||--o{ M_ATTRIBUTESET : ""
 ```
 
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `M_ATTRIBUTESET_TYPE` | `MMS` | Material Management System |
+| `M_ATTRIBUTESET_TYPE` | `TA` | Table Attribute |
+| `MANDATORYTYPE` | `N` | Not Mandatory |
+| `MANDATORYTYPE` | `S` | When Shipping |
+| `MANDATORYTYPE` | `Y` | Always Mandatory |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -111,14 +123,14 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [ProductAttribute](../../../source/logic/productattribute.md) | read |  |  |
-| routine | [productAttribute](../../../source/logic/productattribute.md) | read |  |  |
-| routine | `rv_warehouseprice` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui.zk` | read |
+| routine | [ProductAttribute](../../../source/logic/productattribute.md) | read |
+| routine | [productAttribute](../../../source/logic/productattribute.md) | read |
+| routine | `rv_warehouseprice` | read |
 
 ## Schema history
 
@@ -149,8 +161,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.EntityType` | unexplained |
 | `mandatory_but_nullable` | `columns.M_AttributeSet_Type.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_attributeset.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

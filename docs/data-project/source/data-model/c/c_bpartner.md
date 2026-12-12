@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.8ba33b
+version: 2.bb6f7e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_BPARTNER
@@ -22,84 +22,84 @@ Application model: `org.compiere.model.X_C_BPartner`, access level 3 - Client - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_bpartner_id` | numeric(10,0) | PK | yes | Business Partner |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `name` | character varying(120) |  | yes | Name |  |  |  |
-| `name2` | character varying(60) |  |  | Name 2 |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `issummary` | character(1) |  | yes | Summary Level |  |  |  |
-| `c_bp_group_id` | numeric(10,0) |  | yes | Business Partner Group | [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) |  |  |
-| `isonetime` | character(1) |  | yes | One time transaction |  |  |  |
-| `isprospect` | character(1) |  | yes | Prospect |  |  |  |
-| `isvendor` | character(1) |  | yes | Vendor |  |  |  |
-| `iscustomer` | character(1) |  | yes | Customer |  |  |  |
-| `isemployee` | character(1) |  | yes | Employee |  |  |  |
-| `issalesrep` | character(1) |  | yes | Sales Representative |  |  |  |
-| `referenceno` | character varying(40) |  |  | Reference No |  |  |  |
-| `duns` | character varying(11) |  |  | D-U-N-S |  |  |  |
-| `url` | character varying(120) |  |  | URL |  |  |  |
-| `ad_language` | character varying(6) |  |  | Language |  |  |  |
-| `taxid` | character varying(20) |  |  | Tax ID |  |  |  |
-| `istaxexempt` | character(1) |  |  | SO Tax exempt |  |  |  |
-| `c_invoiceschedule_id` | numeric(10,0) |  |  | Invoice Schedule | [C_INVOICESCHEDULE](../../../source/data-model/c/c_invoiceschedule.md) |  |  |
-| `rating` | character(1) |  |  | Rating |  |  |  |
-| `salesvolume` | numeric(10,0) |  |  | Sales Volume in 1.000 |  |  |  |
-| `numberemployees` | numeric(10,0) |  |  | Employees |  |  |  |
-| `naics` | character varying(6) |  |  | NAICS/SIC |  |  |  |
-| `firstsale` | timestamp without time zone |  |  | First Sale |  |  |  |
-| `acqusitioncost` | numeric |  |  | Acquisition Cost |  |  |  |
-| `potentiallifetimevalue` | numeric |  |  | Potential Life Time Value |  |  |  |
-| `actuallifetimevalue` | numeric |  |  | Actual Life Time Value |  |  |  |
-| `shareofcustomer` | numeric(10,0) |  |  | Share |  |  |  |
-| `paymentrule` | character(1) |  |  | Payment Rule |  |  |  |
-| `so_creditlimit` | numeric |  |  | Credit Limit |  |  |  |
-| `so_creditused` | numeric |  |  | Credit Used |  |  |  |
-| `c_paymentterm_id` | numeric(10,0) |  |  | Payment Term | [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) |  |  |
-| `m_pricelist_id` | numeric(10,0) |  |  | Price List | [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) |  |  |
-| `m_discountschema_id` | numeric(10,0) |  |  | Discount Schema | [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) |  |  |
-| `c_dunning_id` | numeric(10,0) |  |  | Dunning | [C_DUNNING](../../../source/data-model/c/c_dunning.md) |  |  |
-| `isdiscountprinted` | character(1) |  |  | Discount Printed |  |  |  |
-| `so_description` | character varying(255) |  |  | Order Description |  |  |  |
-| `poreference` | character varying(20) |  |  | Order Reference |  |  |  |
-| `paymentrulepo` | character(1) |  |  | Payment Rule |  |  |  |
-| `po_pricelist_id` | numeric(10,0) |  |  | Purchase Price List | [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) |  |  |
-| `po_discountschema_id` | numeric(10,0) |  |  | PO Discount Schema | [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) |  |  |
-| `po_paymentterm_id` | numeric(10,0) |  |  | PO Payment Term | [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) |  |  |
-| `documentcopies` | numeric(10,0) |  |  | Document Copies |  |  |  |
-| `c_greeting_id` | numeric(10,0) |  |  | Greeting | [C_GREETING](../../../source/data-model/c/c_greeting.md) |  |  |
-| `invoicerule` | character(1) |  |  | Invoice Rule |  |  |  |
-| `deliveryrule` | character(1) |  |  | Delivery Rule |  |  |  |
-| `freightcostrule` | character(1) |  |  | Freight Cost Rule |  |  |  |
-| `deliveryviarule` | character(1) |  |  | Delivery Via |  |  |  |
-| `salesrep_id` | numeric(10,0) |  |  | Sales Representative | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `sendemail` | character(1) |  | yes | Send EMail |  |  |  |
-| `bpartner_parent_id` | numeric(10,0) |  |  | Partner Parent |  |  |  |
-| `invoice_printformat_id` | numeric(10,0) |  |  | Invoice Print Format | [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  |
-| `socreditstatus` | character(1) |  |  | Credit Status |  |  |  |
-| `shelflifeminpct` | numeric(10,0) |  |  | Min Shelf Life % |  |  |  |
-| `ad_orgbp_id` | numeric(10,0) |  |  | Linked Organization |  |  |  |
-| `flatdiscount` | numeric |  |  | Flat Discount % |  |  |  |
-| `totalopenbalance` | numeric |  |  | Open Balance |  |  |  |
-| `dunninggrace` | timestamp without time zone |  |  | Dunning Grace Date |  |  |  |
-| `c_taxgroup_id` | numeric(10,0) |  |  | Tax Group | [C_TAXGROUP](../../../source/data-model/c/c_taxgroup.md) |  |  |
-| `logo_id` | numeric(10,0) |  |  | Logo |  |  |  |
-| `ispotaxexempt` | character(1) |  | yes | PO Tax exempt |  |  |  |
-| `ismanufacturer` | character(1) |  |  | Is Manufacturer |  |  |  |
-| `c_bpartner_uu` | character varying(36) |  |  | C_BPartner_UU |  |  |  |
-| `customerprofileid` | character varying(60) |  |  | Customer Profile ID |  |  |  |
-| `default1099box_id` | numeric(10,0) |  |  | Default 1099 Box | [C_1099BOX](../../../source/data-model/c/c_1099box.md) |  |  |
-| `is1099vendor` | character(1) |  | yes | 1099 Vendor |  |  |  |
+74 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_bpartner_id` | Business Partner | numeric(10,0) | PK | yes |  | Identifies a Business Partner |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique |
+| `name` | Name | character varying(120) |  | yes |  | Alphanumeric identifier of the entity |
+| `name2` | Name 2 | character varying(60) |  |  |  | Additional Name |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `issummary` | Summary Level | character(1) |  | yes | `Y` yes, `N` no | This is a summary entity; default `'N'::bpchar` |
+| `c_bp_group_id` | Business Partner Group | numeric(10,0) | → [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) | yes |  | Business Partner Group |
+| `isonetime` | One time transaction | character(1) |  | yes | `Y` yes, `N` no | One time transaction; default `'N'::bpchar` |
+| `isprospect` | Prospect | character(1) |  | yes | `Y` yes, `N` no | Indicates this is a Prospect; default `'N'::bpchar` |
+| `isvendor` | Vendor | character(1) |  | yes | `Y` yes, `N` no | Indicates if this Business Partner is a Vendor; default `'N'::bpchar` |
+| `iscustomer` | Customer | character(1) |  | yes | `Y` yes, `N` no | Indicates if this Business Partner is a Customer; default `'Y'::bpchar` |
+| `isemployee` | Employee | character(1) |  | yes | `Y` yes, `N` no | Indicates if  this Business Partner is an employee; default `'N'::bpchar` |
+| `issalesrep` | Sales Representative | character(1) |  | yes | `Y` yes, `N` no | Indicates if  the business partner is a sales representative or company agent; default `'N'::bpchar` |
+| `referenceno` | Reference No | character varying(40) |  |  |  | Your customer or vendor number at the Business Partner&#039;s site |
+| `duns` | D-U-N-S | character varying(11) |  |  |  | Dun &amp; Bradstreet Number |
+| `url` | URL | character varying(120) |  |  |  | Full URL address - e.g. http://www.idempiere.org |
+| `ad_language` | Language | character varying(6) | → [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) |  |  | Language for this entity |
+| `taxid` | Tax ID | character varying(20) |  |  |  | Tax Identification |
+| `istaxexempt` | SO Tax exempt | character(1) |  |  | `Y` yes, `N` no | Business partner is exempt from tax on sales; default `'N'::bpchar` |
+| `c_invoiceschedule_id` | Invoice Schedule | numeric(10,0) | → [C_INVOICESCHEDULE](../../../source/data-model/c/c_invoiceschedule.md) |  |  | Schedule for generating Invoices |
+| `rating` | Rating | character(1) |  |  |  | Classification or Importance |
+| `salesvolume` | Sales Volume in 1.000 | numeric(10,0) |  |  |  | Total Volume of Sales in Thousands of Currency |
+| `numberemployees` | Employees | numeric(10,0) |  |  |  | Number of employees |
+| `naics` | NAICS/SIC | character varying(6) |  |  |  | Standard Industry Code or its successor NAIC - http://www.osha.gov/oshstats/sicser.html |
+| `firstsale` | First Sale | timestamp without time zone |  |  |  | Date of First Sale |
+| `acqusitioncost` | Acquisition Cost | numeric |  |  |  | The cost of gaining the prospect as a customer; default `0` |
+| `potentiallifetimevalue` | Potential Life Time Value | numeric |  |  |  | Total Revenue expected; default `0` |
+| `actuallifetimevalue` | Actual Life Time Value | numeric |  |  |  | Actual Life Time Revenue; default `0` |
+| `shareofcustomer` | Share | numeric(10,0) |  |  |  | Share of Customer&#039;s business as a percentage |
+| `paymentrule` | Payment Rule | character(1) |  |  | `B` Cash, `D` Direct Debit, `K` Credit Card, [4 more](#codes) | How you pay the invoice |
+| `so_creditlimit` | Credit Limit | numeric |  |  |  | Total outstanding invoice amounts allowed; default `0` |
+| `so_creditused` | Credit Used | numeric |  |  |  | Current open balance; default `0` |
+| `c_paymentterm_id` | Payment Term | numeric(10,0) | → [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) |  |  | The terms of Payment (timing, discount) |
+| `m_pricelist_id` | Price List | numeric(10,0) | → [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) |  |  | Unique identifier of a Price List |
+| `m_discountschema_id` | Discount Schema | numeric(10,0) | → [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) |  |  | Schema to calculate the trade discount percentage |
+| `c_dunning_id` | Dunning | numeric(10,0) | → [C_DUNNING](../../../source/data-model/c/c_dunning.md) |  |  | Dunning Rules for overdue invoices |
+| `isdiscountprinted` | Discount Printed | character(1) |  |  | `Y` yes, `N` no | Print Discount on Invoice and Order; default `'Y'::bpchar` |
+| `so_description` | Order Description | character varying(255) |  |  |  | Description to be used on orders |
+| `poreference` | Order Reference | character varying(20) |  |  |  | Transaction Reference Number (Sales Order, Purchase Order) of your Business Partner |
+| `paymentrulepo` | Payment Rule | character(1) |  |  | `B` Cash, `D` Direct Debit, `K` Credit Card, [4 more](#codes) | Purchase payment option |
+| `po_pricelist_id` | Purchase Price List | numeric(10,0) | → [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) (code) |  |  | Price List used by this Business Partner |
+| `po_discountschema_id` | PO Discount Schema | numeric(10,0) | → [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) (code) |  |  | Schema to calculate the purchase trade discount percentage |
+| `po_paymentterm_id` | PO Payment Term | numeric(10,0) | → [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) (code) |  |  | Payment rules for a purchase order |
+| `documentcopies` | Document Copies | numeric(10,0) |  |  |  | Number of copies to be printed |
+| `c_greeting_id` | Greeting | numeric(10,0) | → [C_GREETING](../../../source/data-model/c/c_greeting.md) |  |  | Greeting to print on correspondence |
+| `invoicerule` | Invoice Rule | character(1) |  |  | `D` After Delivery, `I` Immediate, `O` After Order delivered, [1 more](#codes) | Frequency and method of invoicing |
+| `deliveryrule` | Delivery Rule | character(1) |  |  | `A` Availability, `F` Force, `L` Complete Line, [3 more](#codes) | Defines the timing of Delivery |
+| `freightcostrule` | Freight Cost Rule | character(1) |  |  | `C` Calculated, `F` Fix price, `I` Freight included, [2 more](#codes) | Method for charging Freight |
+| `deliveryviarule` | Delivery Via | character(1) |  |  | `D` Delivery, `P` Pickup, `S` Shipper | How the order will be delivered |
+| `salesrep_id` | Sales Representative | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | Sales Representative or Company Agent |
+| `sendemail` | Send EMail | character(1) |  | yes | `Y` yes, `N` no | Enable sending Document EMail; named like personal data (email) but a yes/no flag; default `'N'::bpchar` |
+| `bpartner_parent_id` | Partner Parent | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Business Partner Parent |
+| `invoice_printformat_id` | Invoice Print Format | numeric(10,0) | → [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  | Print Format for printing Invoices |
+| `socreditstatus` | Credit Status | character(1) |  |  | `H` Credit Hold, `O` Credit OK, `S` Credit Stop, [2 more](#codes) | Business Partner Credit Status; default `'O'::bpchar` |
+| `shelflifeminpct` | Min Shelf Life % | numeric(10,0) |  |  |  | Minimum Shelf Life in percent based on Product Instance Guarantee Date |
+| `ad_orgbp_id` | Linked Organization | numeric(10,0) |  |  |  | The Business Partner is another Organization for explicit Inter-Org transactions |
+| `flatdiscount` | Flat Discount % | numeric |  |  |  | Flat discount percentage |
+| `totalopenbalance` | Open Balance | numeric |  |  |  | Total Open Balance Amount in primary Accounting Currency |
+| `dunninggrace` | Dunning Grace Date | timestamp without time zone |  |  |  | Dunning Grace Date |
+| `c_taxgroup_id` | Tax Group | numeric(10,0) | → [C_TAXGROUP](../../../source/data-model/c/c_taxgroup.md) |  |  | Tax Group |
+| `logo_id` | Logo | numeric(10,0) | → [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  |  | Logo; default `NULL::numeric` |
+| `ispotaxexempt` | PO Tax exempt | character(1) |  | yes | `Y` yes, `N` no | Business partner is exempt from tax on purchases; default `'N'::bpchar` |
+| `ismanufacturer` | Is Manufacturer | character(1) |  |  | `Y` yes, `N` no | Indicate role of this Business partner as Manufacturer; default `'N'::bpchar` |
+| `c_bpartner_uu` | C_BPartner_UU | character varying(36) |  |  |  | C_BPartner_UU; default `NULL::character varying` |
+| `customerprofileid` | Customer Profile ID | character varying(60) |  |  |  | Customer Profile ID; default `NULL::character varying` |
+| `default1099box_id` | Default 1099 Box | numeric(10,0) | → [C_1099BOX](../../../source/data-model/c/c_1099box.md) |  |  | Default 1099 Box; default `NULL::numeric` |
+| `is1099vendor` | 1099 Vendor | character(1) |  | yes | `Y` yes, `N` no | 1099 Vendor; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -288,6 +288,50 @@ erDiagram
 
 88 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 7 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DELIVERYRULE` | `A` | Availability |
+| `DELIVERYRULE` | `F` | Force |
+| `DELIVERYRULE` | `L` | Complete Line |
+| `DELIVERYRULE` | `M` | Manual |
+| `DELIVERYRULE` | `O` | Complete Order |
+| `DELIVERYRULE` | `R` | After Payment |
+| `DELIVERYVIARULE` | `D` | Delivery |
+| `DELIVERYVIARULE` | `P` | Pickup |
+| `DELIVERYVIARULE` | `S` | Shipper |
+| `FREIGHTCOSTRULE` | `C` | Calculated |
+| `FREIGHTCOSTRULE` | `F` | Fix price |
+| `FREIGHTCOSTRULE` | `I` | Freight included |
+| `FREIGHTCOSTRULE` | `L` | Line |
+| `FREIGHTCOSTRULE` | `U` | Customer Account |
+| `INVOICERULE` | `D` | After Delivery |
+| `INVOICERULE` | `I` | Immediate |
+| `INVOICERULE` | `O` | After Order delivered |
+| `INVOICERULE` | `S` | Customer Schedule after Delivery |
+| `PAYMENTRULE` | `B` | Cash |
+| `PAYMENTRULE` | `D` | Direct Debit |
+| `PAYMENTRULE` | `K` | Credit Card |
+| `PAYMENTRULE` | `M` | Mixed POS Payment |
+| `PAYMENTRULE` | `P` | On Credit |
+| `PAYMENTRULE` | `S` | Check |
+| `PAYMENTRULE` | `T` | Direct Deposit |
+| `PAYMENTRULEPO` | `B` | Cash |
+| `PAYMENTRULEPO` | `D` | Direct Debit |
+| `PAYMENTRULEPO` | `K` | Credit Card |
+| `PAYMENTRULEPO` | `M` | Mixed POS Payment |
+| `PAYMENTRULEPO` | `P` | On Credit |
+| `PAYMENTRULEPO` | `S` | Check |
+| `PAYMENTRULEPO` | `T` | Direct Deposit |
+| `SOCREDITSTATUS` | `H` | Credit Hold |
+| `SOCREDITSTATUS` | `O` | Credit OK |
+| `SOCREDITSTATUS` | `S` | Credit Stop |
+| `SOCREDITSTATUS` | `W` | Credit Watch |
+| `SOCREDITSTATUS` | `X` | No Credit Check |
+
 ## How it changes
 
 - updates: **po_only**
@@ -300,66 +344,68 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | `C_ORDER_HEADER_V` | read |  |  |
-| routine | `C_ORDER_HEADER_VT` | read |  |  |
-| routine | `M_INOUT_HEADER_V` | read |  |  |
-| routine | `M_INOUT_HEADER_VT` | read |  |  |
-| routine | `ad_org_v` | read |  |  |
-| routine | `c_dunning_header_v` | read |  |  |
-| routine | `c_dunning_header_vt` | read |  |  |
-| routine | `c_invoice_candidate_v` | read |  |  |
-| routine | `c_invoice_header_v` | read |  |  |
-| routine | `c_invoice_header_vt` | read |  |  |
-| routine | `c_order_header_v` | read |  |  |
-| routine | `c_order_header_vt` | read |  |  |
-| routine | `c_order_linetax_v` | read |  |  |
-| routine | `c_order_linetax_vt` | read |  |  |
-| routine | `c_payselection_check_v` | read |  |  |
-| routine | `c_payselection_check_vt` | read |  |  |
-| routine | `c_project_header_v` | read |  |  |
-| routine | `c_project_header_vt` | read |  |  |
-| routine | `c_rfqresponse_v` | read |  |  |
-| routine | `c_rfqresponse_vt` | read |  |  |
-| routine | `dd_order_header_v` | read |  |  |
-| routine | `dd_order_header_vt` | read |  |  |
-| routine | `m_inout_candidate_v` | read |  |  |
-| routine | `m_inout_header_v` | read |  |  |
-| routine | `m_inout_header_vt` | read |  |  |
-| routine | `rv_bpartner` | read |  |  |
-| routine | `rv_c_invoice` | read |  |  |
-| routine | `rv_c_invoicetax` | read |  |  |
-| routine | `rv_dd_orderdetail` | read |  |  |
-| routine | `rv_fact_acct` | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
+declared: read (all 36 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.callout` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.ui` |
+| component | `org.adempiere.ui.zk` |
+| routine | `C_ORDER_HEADER_V` |
+| routine | `C_ORDER_HEADER_VT` |
+| routine | `M_INOUT_HEADER_V` |
+| routine | `M_INOUT_HEADER_VT` |
+| routine | `ad_org_v` |
+| routine | `c_dunning_header_v` |
+| routine | `c_dunning_header_vt` |
+| routine | `c_invoice_candidate_v` |
+| routine | `c_invoice_header_v` |
+| routine | `c_invoice_header_vt` |
+| routine | `c_order_header_v` |
+| routine | `c_order_header_vt` |
+| routine | `c_order_linetax_v` |
+| routine | `c_order_linetax_vt` |
+| routine | `c_payselection_check_v` |
+| routine | `c_payselection_check_vt` |
+| routine | `c_project_header_v` |
+| routine | `c_project_header_vt` |
+| routine | `c_rfqresponse_v` |
+| routine | `c_rfqresponse_vt` |
+| routine | `dd_order_header_v` |
+| routine | `dd_order_header_vt` |
+| routine | `m_inout_candidate_v` |
+| routine | `m_inout_header_v` |
+| routine | `m_inout_header_vt` |
+| routine | `rv_bpartner` |
+| routine | `rv_c_invoice` |
+| routine | `rv_c_invoicetax` |
+| routine | `rv_dd_orderdetail` |
+| routine | `rv_fact_acct` |
+| routine | `rv_fact_adaxa` |
 
 ## Schema history
 
 92 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
 
 ## Open conflicts
 
@@ -368,8 +414,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.SO_CreditLimit.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.SO_CreditUsed.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_bpartner.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

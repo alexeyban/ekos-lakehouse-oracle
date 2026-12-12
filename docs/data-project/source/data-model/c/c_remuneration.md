@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c4b124
+version: 2.0fce68
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_REMUNERATION
@@ -22,28 +22,30 @@ Application model: `org.compiere.model.X_C_Remuneration`, access level 2 - Clien
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_remuneration_id` | numeric(10,0) | PK | yes | Remuneration |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `remunerationtype` | character(1) |  | yes | Remuneration Type |  |  |  |
-| `standardhours` | numeric(10,0) |  | yes | Standard Hours |  |  |  |
-| `grossramt` | numeric |  | yes | Gross Amount |  |  |  |
-| `grossrcost` | numeric |  | yes | Gross Cost |  |  |  |
-| `overtimeamt` | numeric |  | yes | Overtime Amount |  |  |  |
-| `overtimecost` | numeric |  | yes | Overtime Cost |  |  |  |
-| `c_remuneration_uu` | character varying(36) |  |  | C_Remuneration_UU |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `c_remuneration_id` | Remuneration | numeric(10,0) | yes |  | Wage or Salary |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  | Comment or Hint |
+| `remunerationtype` | Remuneration Type | character(1) | yes | `B` Bi-Weekly, `D` Daily, `H` Hourly, [3 more](#codes) | Type of Remuneration |
+| `standardhours` | Standard Hours | numeric(10,0) | yes |  | Standard Work Hours based on Remuneration Type; default `0` |
+| `grossramt` | Gross Amount | numeric | yes |  | Gross Remuneration Amount; default `0` |
+| `grossrcost` | Gross Cost | numeric | yes |  | Gross Remuneration Costs; default `0` |
+| `overtimeamt` | Overtime Amount | numeric | yes |  | Hourly Overtime Rate; default `0` |
+| `overtimecost` | Overtime Cost | numeric | yes |  | Hourly Overtime Cost; default `0` |
+| `c_remuneration_uu` | C_Remuneration_UU | character varying(36) |  |  | C_Remuneration_UU; default `NULL::character varying` |
+
+key is given for 1 of 18 rows only: `c_remuneration_id` (PK).
 
 ## Check constraints
 
@@ -69,6 +71,19 @@ erDiagram
   C_REMUNERATION ||--o{ C_JOBREMUNERATION : ""
   C_REMUNERATION ||--o{ C_USERREMUNERATION : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `REMUNERATIONTYPE` | `B` | Bi-Weekly |
+| `REMUNERATIONTYPE` | `D` | Daily |
+| `REMUNERATIONTYPE` | `H` | Hourly |
+| `REMUNERATIONTYPE` | `M` | Monthly |
+| `REMUNERATIONTYPE` | `T` | Twice Monthly |
+| `REMUNERATIONTYPE` | `W` | Weekly |
 
 ## How it changes
 
@@ -100,8 +115,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | C_REMUNERATION_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | HELP | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_remuneration.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

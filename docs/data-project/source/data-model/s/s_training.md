@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.bd98f3
+version: 2.17d962
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # S_TRAINING
@@ -22,29 +22,29 @@ Application model: `org.compiere.model.X_S_Training`, access level 3 - Client - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `s_training_id` | numeric(10,0) | PK | yes | Training |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `documentnote` | character varying(2000) |  |  | Document Note |  |  |  |
-| `imageurl` | character varying(120) |  |  | Image URL |  |  |  |
-| `descriptionurl` | character varying(120) |  |  | Description URL |  |  |  |
-| `m_product_category_id` | numeric(10,0) |  | yes | Product Category | [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  |
-| `c_taxcategory_id` | numeric(10,0) |  | yes | Tax Category | [C_TAXCATEGORY](../../../source/data-model/c/c_taxcategory.md) |  |  |
-| `c_uom_id` | numeric(10,0) |  | yes | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `s_training_uu` | character varying(36) |  |  | S_Training_UU |  |  |  |
+19 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `s_training_id` | Training | numeric(10,0) | PK | yes |  | Repeated Training |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `documentnote` | Document Note | character varying(2000) |  |  |  | Additional information for a Document |
+| `imageurl` | Image URL | character varying(120) |  |  |  | URL of  image |
+| `descriptionurl` | Description URL | character varying(120) |  |  |  | URL for the description |
+| `m_product_category_id` | Product Category | numeric(10,0) | → [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) | yes |  | Category of a Product |
+| `c_taxcategory_id` | Tax Category | numeric(10,0) | → [C_TAXCATEGORY](../../../source/data-model/c/c_taxcategory.md) | yes |  | Tax Category |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) | yes |  | Unit of Measure |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `s_training_uu` | S_Training_UU | character varying(36) |  |  |  | S_Training_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -106,8 +106,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.s_training.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

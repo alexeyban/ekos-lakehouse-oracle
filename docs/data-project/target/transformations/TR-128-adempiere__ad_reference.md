@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e6cb63
+version: 2.4e2b05
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-128 ADEMPIERE__AD_REFERENCE
 
+How `silver_ADEMPIERE.AD_REFERENCE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-128 |
-| Input | `bronze_idem_ADEMPIERE.AD_REFERENCE` (from [ADEMPIERE.AD_REFERENCE](../../source/tables/adempiere.ad_reference.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_REFERENCE` (from [ADEMPIERE.AD_REFERENCE](../../source/data-model/ad/ad_reference.md)) |
 | Output | `silver_ADEMPIERE.AD_REFERENCE` — [model page](../../target/silver/tables/adempiere__ad_reference.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,14 +46,14 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-070 | `ADEMPIERE__AD_REFERENCE`.`SHOWINACTIVE`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-071 | `ADEMPIERE__AD_REFERENCE`.`VALIDATIONTYPE`: accepted_values ['D', 'L', 'T'] (from application code). | accepted_values ['D', 'L', 'T']: not run |
-| CON-1827 | `silver_ADEMPIERE.AD_REFERENCE` has one row per `AD_REFERENCE_ID`. | unique: not run |
-| CON-2988 | `ADEMPIERE__AD_REFERENCE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2989 | `ADEMPIERE__AD_REFERENCE`.`AD_ELEMENT_ID` references ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID". | relationships → ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID": not run |
-| CON-2990 | `ADEMPIERE__AD_REFERENCE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2991 | `ADEMPIERE__AD_REFERENCE`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-981 | `silver_ADEMPIERE.AD_REFERENCE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REFERENCE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `SHOWINACTIVE`, `UPDATED`, `UPDATEDBY`, `VALIDATIONTYPE` never NULL. | not_null (12 columns): not run 12 |
+| CON-070 | `ADEMPIERE__AD_REFERENCE`.`SHOWINACTIVE`: accepted values `N` No, `Y` Yes (from application code). | accepted values `N` No, `Y` Yes: not run |
+| CON-071 | `ADEMPIERE__AD_REFERENCE`.`VALIDATIONTYPE`: accepted values `D` DataType, `L` List Validation, `T` Table Validation (from application code). | accepted values `D` DataType, `L` List Validation, `T` Table Validation: not run |
+| CON-1522 | `silver_ADEMPIERE.AD_REFERENCE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REFERENCE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `SHOWINACTIVE`, `UPDATED`, `UPDATEDBY`, `VALIDATIONTYPE` never NULL. | not_null (12 columns): not run 12 |
+| CON-2368 | `silver_ADEMPIERE.AD_REFERENCE` has one row per `AD_REFERENCE_ID`. | unique: not run |
+| CON-3529 | `ADEMPIERE__AD_REFERENCE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-3530 | `ADEMPIERE__AD_REFERENCE`.`AD_ELEMENT_ID` references ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID". | relationships → ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID": not run |
+| CON-3531 | `ADEMPIERE__AD_REFERENCE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-3532 | `ADEMPIERE__AD_REFERENCE`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_reference-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d2a5a8
+version: 2.368911
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_ATTRIBUTESETINSTANCE
 
+The silver table `silver_ADEMPIERE.M_ATTRIBUTESETINSTANCE` holds the source table `ADEMPIERE.M_ATTRIBUTESETINSTANCE` cleaned and typed for use: 15 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_ATTRIBUTESETINSTANCE](../../../source/tables/adempiere.m_attributesetinstance.md) |
+| Source | [ADEMPIERE.M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_ATTRIBUTESETINSTANCE` |
 | Relation | `silver_ADEMPIERE.M_ATTRIBUTESETINSTANCE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_ATTRIBUTESETINSTANCE.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_ATTRIBUTESETINSTANCE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.M_ATTRIBUTESETINSTANCE_ID](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."m_attributesetinstance_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.AD_CLIENT_ID](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.AD_ORG_ID](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.ISACTIVE](../../../source/tables/adempiere.m_attributesetinstance.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.CREATED](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.CREATEDBY](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.UPDATED](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.UPDATEDBY](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."updatedby"` |
-| `M_ATTRIBUTESET_ID` | `bigint` |  | relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID" | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.M_ATTRIBUTESET_ID](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."m_attributeset_id"` |
-| `SERNO` | `varchar` |  |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.SERNO](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."serno"` |
-| `LOT` | `varchar` |  |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.LOT](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."lot"` |
-| `GUARANTEEDATE` | `timestamp(6)` |  |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.GUARANTEEDATE](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."guaranteedate"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.DESCRIPTION](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."description"` |
-| `M_LOT_ID` | `bigint` |  | relationships → ADEMPIERE__M_LOT."M_LOT_ID" | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.M_LOT_ID](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."m_lot_id"` |
-| `M_ATTRIBUTESETINSTANCE_UU` | `varchar` |  |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.M_ATTRIBUTESETINSTANCE_UU](../../../source/tables/adempiere.m_attributesetinstance.md) | `bronze."m_attributesetinstance_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_ATTRIBUTESETINSTANCE_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.M_ATTRIBUTESETINSTANCE_ID](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."m_attributesetinstance_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.AD_CLIENT_ID](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.AD_ORG_ID](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.ISACTIVE](../../../source/data-model/m/m_attributesetinstance.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.CREATED](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.CREATEDBY](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.UPDATED](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.UPDATEDBY](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."updatedby"` |
+| `M_ATTRIBUTESET_ID` | `bigint` | relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID" | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.M_ATTRIBUTESET_ID](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."m_attributeset_id"` |
+| `SERNO` | `varchar` |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.SERNO](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."serno"` |
+| `LOT` | `varchar` |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.LOT](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."lot"` |
+| `GUARANTEEDATE` | `timestamp(6)` |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.GUARANTEEDATE](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."guaranteedate"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.DESCRIPTION](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."description"` |
+| `M_LOT_ID` | `bigint` | relationships → ADEMPIERE__M_LOT."M_LOT_ID" | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.M_LOT_ID](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."m_lot_id"` |
+| `M_ATTRIBUTESETINSTANCE_UU` | `varchar` |  | [ADEMPIERE.M_ATTRIBUTESETINSTANCE.M_ATTRIBUTESETINSTANCE_UU](../../../source/data-model/m/m_attributesetinstance.md) | `bronze."m_attributesetinstance_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_ATTRIBUTESETINSTANCE_ID` | unique | primary-key | the source's primary key | — |
-| `M_ATTRIBUTESETINSTANCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `M_ATTRIBUTESET_ID` | relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID" | foreign-key | foreign key MATTRIBUTESET_MATTRIBSETINST | — |
-| `M_LOT_ID` | relationships → ADEMPIERE__M_LOT."M_LOT_ID" | foreign-key | foreign key MLOT_MATTRIBUTESETINSTANCE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_ATTRIBUTESETINSTANCE_ID` | unique | primary-key | the source's primary key |
+| `M_ATTRIBUTESETINSTANCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `M_ATTRIBUTESET_ID` | relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID" | foreign-key | foreign key MATTRIBUTESET_MATTRIBSETINST |
+| `M_LOT_ID` | relationships → ADEMPIERE__M_LOT."M_LOT_ID" | foreign-key | foreign key MLOT_MATTRIBUTESETINSTANCE |
 
 ## SQL
 

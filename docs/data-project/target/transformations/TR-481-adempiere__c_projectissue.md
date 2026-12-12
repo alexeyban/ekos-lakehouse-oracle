@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.20b9dc
+version: 2.2e3b56
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-481 ADEMPIERE__C_PROJECTISSUE
 
+How `silver_ADEMPIERE.C_PROJECTISSUE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-481 |
-| Input | `bronze_idem_ADEMPIERE.C_PROJECTISSUE` (from [ADEMPIERE.C_PROJECTISSUE](../../source/tables/adempiere.c_projectissue.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_PROJECTISSUE` (from [ADEMPIERE.C_PROJECTISSUE](../../source/data-model/c/c_projectissue.md)) |
 | Output | `silver_ADEMPIERE.C_PROJECTISSUE` — [model page](../../target/silver/tables/adempiere__c_projectissue.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -47,17 +49,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-328 | `ADEMPIERE__C_PROJECTISSUE`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-329 | `ADEMPIERE__C_PROJECTISSUE`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| CON-1333 | `silver_ADEMPIERE.C_PROJECTISSUE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PROJECTISSUE_ID`, `C_PROJECT_ID`, `DOCACTION`, `DOCSTATUS`, `ISACTIVE`, `ISAPPROVED`, `LINE`, `MOVEMENTDATE`, `MOVEMENTQTY`, `M_LOCATOR_ID`, `M_PRODUCT_ID`, `POSTED`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
-| CON-2177 | `silver_ADEMPIERE.C_PROJECTISSUE` has one row per `C_PROJECTISSUE_ID`. | unique: not run |
-| CON-4423 | `ADEMPIERE__C_PROJECTISSUE`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-4424 | `ADEMPIERE__C_PROJECTISSUE`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-4425 | `ADEMPIERE__C_PROJECTISSUE`.`M_INOUTLINE_ID` references ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID". | relationships → ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID": not run |
-| CON-4426 | `ADEMPIERE__C_PROJECTISSUE`.`M_LOCATOR_ID` references ADEMPIERE__M_LOCATOR."M_LOCATOR_ID". | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID": not run |
-| CON-4427 | `ADEMPIERE__C_PROJECTISSUE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-4428 | `ADEMPIERE__C_PROJECTISSUE`.`REVERSAL_ID` references ADEMPIERE__C_PROJECTISSUE."C_PROJECTISSUE_ID". | relationships → ADEMPIERE__C_PROJECTISSUE."C_PROJECTISSUE_ID": not run |
-| CON-4429 | `ADEMPIERE__C_PROJECTISSUE`.`S_TIMEEXPENSELINE_ID` references ADEMPIERE__S_TIMEEXPENSELINE."S_TIMEEXPENSELINE_ID". | relationships → ADEMPIERE__S_TIMEEXPENSELINE."S_TIMEEXPENSELINE_ID": not run |
+| CON-1874 | `silver_ADEMPIERE.C_PROJECTISSUE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PROJECTISSUE_ID`, `C_PROJECT_ID`, `DOCACTION`, `DOCSTATUS`, `ISACTIVE`, `ISAPPROVED`, `LINE`, `MOVEMENTDATE`, `MOVEMENTQTY`, `M_LOCATOR_ID`, `M_PRODUCT_ID`, `POSTED`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
+| CON-2718 | `silver_ADEMPIERE.C_PROJECTISSUE` has one row per `C_PROJECTISSUE_ID`. | unique: not run |
+| CON-328 | `ADEMPIERE__C_PROJECTISSUE`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-329 | `ADEMPIERE__C_PROJECTISSUE`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__C_PROJECTISSUE`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID" on `C_PROJECT_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `M_INOUTLINE_ID`, `M_LOCATOR_ID`, `M_PRODUCT_ID`, `REVERSAL_ID`, `S_TIMEEXPENSELINE_ID` (CON-4964 to CON-4970; tests: not run 7).
 
 ## Error handling
 
@@ -71,8 +68,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_projectissue-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

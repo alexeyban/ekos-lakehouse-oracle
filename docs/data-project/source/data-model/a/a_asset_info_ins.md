@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.93fd1a
+version: 2.b86c67
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_INFO_INS
@@ -22,27 +22,31 @@ Application model: `org.compiere.model.X_A_Asset_Info_Ins`, access level 3 - Cli
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_info_ins_id` | numeric(10,0) | PK | yes | A_Asset_Info_Ins_ID |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `a_ins_value` | numeric |  |  | Asset Insurance Value |  |  |  |
-| `a_policy_no` | character varying(100) |  |  | Asset Policy No |  |  |  |
-| `a_replace_cost` | numeric |  |  | Asset Replace Cost |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `text` | character varying(510) |  |  | Description |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `a_renewal_date` | timestamp without time zone |  |  | Asset Renewal Date |  |  |  |
-| `a_insurance_co` | character varying(22) |  |  | Insurance Company |  |  |  |
-| `a_ins_premium` | numeric |  |  | Asset Insurance Premium |  |  |  |
-| `a_asset_id` | numeric(10,0) |  | yes | Asset |  |  |  |
-| `a_asset_info_ins_uu` | character varying(36) |  |  | A_Asset_Info_Ins_UU |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | notes |
+|---|---|---|---|---|
+| `a_asset_info_ins_id` | A_Asset_Info_Ins_ID | numeric(10,0) | yes | A_Asset_Info_Ins_ID |
+| `ad_client_id` | Tenant | numeric(10,0) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes | Organizational entity within tenant |
+| `a_ins_value` | Asset Insurance Value | numeric |  | Asset Insurance Value |
+| `a_policy_no` | Asset Policy No | character varying(100) |  | Asset Policy No |
+| `a_replace_cost` | Asset Replace Cost | numeric |  | Asset Replace Cost |
+| `createdby` | Created By | numeric(10,0) | yes | User who created this records |
+| `text` | Description | character varying(510) |  | Description |
+| `updatedby` | Updated By | numeric(10,0) | yes | User who updated this records |
+| `updated` | Updated | timestamp without time zone | yes | Date this record was updated; default `statement_timestamp()` |
+| `isactive` | Active | character(1) | yes | The record is active in the system |
+| `created` | Created | timestamp without time zone | yes | Date this record was created; default `statement_timestamp()` |
+| `a_renewal_date` | Asset Renewal Date | timestamp without time zone |  | Asset Renewal Date |
+| `a_insurance_co` | Insurance Company | character varying(22) |  | Insurance Company |
+| `a_ins_premium` | Asset Insurance Premium | numeric |  | Asset Insurance Premium |
+| `a_asset_id` | Asset | numeric(10,0) | yes | Asset used internally or by customers |
+| `a_asset_info_ins_uu` | A_Asset_Info_Ins_UU | character varying(36) |  | A_Asset_Info_Ins_UU; default `NULL::character varying` |
+
+key is given for 1 of 17 rows only: `a_asset_info_ins_id` (PK).
+
+values is given for 1 of 17 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -90,8 +94,7 @@ _None._
 | 2020-08-04T01:00 | i7.1z | `modify_column` | TEXT | IDEMPIERE-3862 |
 | 2014-05-02T10:09 | i2.0 | `modify_column` | updated | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_info_ins.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

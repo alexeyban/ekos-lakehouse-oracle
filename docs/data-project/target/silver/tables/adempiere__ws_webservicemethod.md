@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.62c50c
+version: 2.320055
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__WS_WEBSERVICEMETHOD
 
+The silver table `silver_ADEMPIERE.WS_WEBSERVICEMETHOD` holds the source table `ADEMPIERE.WS_WEBSERVICEMETHOD` cleaned and typed for use: 14 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.WS_WEBSERVICEMETHOD](../../../source/tables/adempiere.ws_webservicemethod.md) |
+| Source | [ADEMPIERE.WS_WEBSERVICEMETHOD](../../../source/data-model/ws/ws_webservicemethod.md) |
 | Bronze | `bronze_idem_ADEMPIERE.WS_WEBSERVICEMETHOD` |
 | Relation | `silver_ADEMPIERE.WS_WEBSERVICEMETHOD` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__WS_WEBSERVICEMETHOD.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.AD_CLIENT_ID](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.AD_ORG_ID](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.CREATED](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.CREATEDBY](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICEMETHOD.DESCRIPTION](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICEMETHOD.HELP](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.ISACTIVE](../../../source/tables/adempiere.ws_webservicemethod.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.NAME](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.UPDATED](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.UPDATEDBY](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.VALUE](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."value"` |
-| `WS_WEBSERVICE_ID` | `bigint` |  | relationships → ADEMPIERE__WS_WEBSERVICE."WS_WEBSERVICE_ID" | [ADEMPIERE.WS_WEBSERVICEMETHOD.WS_WEBSERVICE_ID](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."ws_webservice_id"` |
-| `WS_WEBSERVICEMETHOD_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.WS_WEBSERVICEMETHOD_ID](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."ws_webservicemethod_id"` |
-| `WS_WEBSERVICEMETHOD_UU` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICEMETHOD.WS_WEBSERVICEMETHOD_UU](../../../source/tables/adempiere.ws_webservicemethod.md) | `latest."ws_webservicemethod_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.AD_CLIENT_ID](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.AD_ORG_ID](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.CREATED](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.CREATEDBY](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICEMETHOD.DESCRIPTION](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICEMETHOD.HELP](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.ISACTIVE](../../../source/data-model/ws/ws_webservicemethod.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.NAME](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.UPDATED](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.UPDATEDBY](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.VALUE](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."value"` |
+| `WS_WEBSERVICE_ID` | `bigint` | relationships → ADEMPIERE__WS_WEBSERVICE."WS_WEBSERVICE_ID" | [ADEMPIERE.WS_WEBSERVICEMETHOD.WS_WEBSERVICE_ID](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."ws_webservice_id"` |
+| `WS_WEBSERVICEMETHOD_ID` | `bigint` | unique, not_null | [ADEMPIERE.WS_WEBSERVICEMETHOD.WS_WEBSERVICEMETHOD_ID](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."ws_webservicemethod_id"` |
+| `WS_WEBSERVICEMETHOD_UU` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICEMETHOD.WS_WEBSERVICEMETHOD_UU](../../../source/data-model/ws/ws_webservicemethod.md) | `latest."ws_webservicemethod_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICE_ID` | relationships → ADEMPIERE__WS_WEBSERVICE."WS_WEBSERVICE_ID" | foreign-key | foreign key WSWEBSERVICE_WSWEBSERVICEMETHO | — |
-| `WS_WEBSERVICEMETHOD_ID` | unique | primary-key | the source's primary key | — |
-| `WS_WEBSERVICEMETHOD_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICE_ID` | relationships → ADEMPIERE__WS_WEBSERVICE."WS_WEBSERVICE_ID" | foreign-key | foreign key WSWEBSERVICE_WSWEBSERVICEMETHO |
+| `WS_WEBSERVICEMETHOD_ID` | unique | primary-key | the source's primary key |
+| `WS_WEBSERVICEMETHOD_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

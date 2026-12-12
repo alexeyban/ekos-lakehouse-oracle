@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.9eb684
+version: 2.fd9b9d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__S_TRAINING_CLASS
 
+The silver table `silver_ADEMPIERE.S_TRAINING_CLASS` holds the source table `ADEMPIERE.S_TRAINING_CLASS` cleaned and typed for use: 13 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.S_TRAINING_CLASS](../../../source/tables/adempiere.s_training_class.md) |
+| Source | [ADEMPIERE.S_TRAINING_CLASS](../../../source/data-model/s/s_training_class.md) |
 | Bronze | `bronze_idem_ADEMPIERE.S_TRAINING_CLASS` |
 | Relation | `silver_ADEMPIERE.S_TRAINING_CLASS` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__S_TRAINING_CLASS.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `S_TRAINING_CLASS_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.S_TRAINING_CLASS.S_TRAINING_CLASS_ID](../../../source/tables/adempiere.s_training_class.md) | `latest."s_training_class_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.S_TRAINING_CLASS.AD_CLIENT_ID](../../../source/tables/adempiere.s_training_class.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.S_TRAINING_CLASS.AD_ORG_ID](../../../source/tables/adempiere.s_training_class.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.S_TRAINING_CLASS.ISACTIVE](../../../source/tables/adempiere.s_training_class.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.S_TRAINING_CLASS.CREATED](../../../source/tables/adempiere.s_training_class.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.S_TRAINING_CLASS.CREATEDBY](../../../source/tables/adempiere.s_training_class.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.S_TRAINING_CLASS.UPDATED](../../../source/tables/adempiere.s_training_class.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.S_TRAINING_CLASS.UPDATEDBY](../../../source/tables/adempiere.s_training_class.md) | `latest."updatedby"` |
-| `S_TRAINING_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__S_TRAINING."S_TRAINING_ID" | [ADEMPIERE.S_TRAINING_CLASS.S_TRAINING_ID](../../../source/tables/adempiere.s_training_class.md) | `latest."s_training_id"` |
-| `M_PRODUCT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.S_TRAINING_CLASS.M_PRODUCT_ID](../../../source/tables/adempiere.s_training_class.md) | `latest."m_product_id"` |
-| `STARTDATE` | `timestamp(6)` |  | not_null | [ADEMPIERE.S_TRAINING_CLASS.STARTDATE](../../../source/tables/adempiere.s_training_class.md) | `latest."startdate"` |
-| `ENDDATE` | `timestamp(6)` |  | not_null | [ADEMPIERE.S_TRAINING_CLASS.ENDDATE](../../../source/tables/adempiere.s_training_class.md) | `latest."enddate"` |
-| `S_TRAINING_CLASS_UU` | `varchar` |  |  | [ADEMPIERE.S_TRAINING_CLASS.S_TRAINING_CLASS_UU](../../../source/tables/adempiere.s_training_class.md) | `latest."s_training_class_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `S_TRAINING_CLASS_ID` | `bigint` | unique, not_null | [ADEMPIERE.S_TRAINING_CLASS.S_TRAINING_CLASS_ID](../../../source/data-model/s/s_training_class.md) | `latest."s_training_class_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.S_TRAINING_CLASS.AD_CLIENT_ID](../../../source/data-model/s/s_training_class.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.S_TRAINING_CLASS.AD_ORG_ID](../../../source/data-model/s/s_training_class.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.S_TRAINING_CLASS.ISACTIVE](../../../source/data-model/s/s_training_class.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.S_TRAINING_CLASS.CREATED](../../../source/data-model/s/s_training_class.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.S_TRAINING_CLASS.CREATEDBY](../../../source/data-model/s/s_training_class.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.S_TRAINING_CLASS.UPDATED](../../../source/data-model/s/s_training_class.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.S_TRAINING_CLASS.UPDATEDBY](../../../source/data-model/s/s_training_class.md) | `latest."updatedby"` |
+| `S_TRAINING_ID` | `bigint` | not_null, relationships → ADEMPIERE__S_TRAINING."S_TRAINING_ID" | [ADEMPIERE.S_TRAINING_CLASS.S_TRAINING_ID](../../../source/data-model/s/s_training_class.md) | `latest."s_training_id"` |
+| `M_PRODUCT_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.S_TRAINING_CLASS.M_PRODUCT_ID](../../../source/data-model/s/s_training_class.md) | `latest."m_product_id"` |
+| `STARTDATE` | `timestamp(6)` | not_null | [ADEMPIERE.S_TRAINING_CLASS.STARTDATE](../../../source/data-model/s/s_training_class.md) | `latest."startdate"` |
+| `ENDDATE` | `timestamp(6)` | not_null | [ADEMPIERE.S_TRAINING_CLASS.ENDDATE](../../../source/data-model/s/s_training_class.md) | `latest."enddate"` |
+| `S_TRAINING_CLASS_UU` | `varchar` |  | [ADEMPIERE.S_TRAINING_CLASS.S_TRAINING_CLASS_UU](../../../source/data-model/s/s_training_class.md) | `latest."s_training_class_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `S_TRAINING_CLASS_ID` | unique | primary-key | the source's primary key | — |
-| `S_TRAINING_CLASS_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `S_TRAINING_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `S_TRAINING_ID` | relationships → ADEMPIERE__S_TRAINING."S_TRAINING_ID" | foreign-key | foreign key STRAINING_STRAININGCLASS | — |
-| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_STRAININGCLASS | — |
-| `STARTDATE` | not_null | not-null | the source column is NOT NULL | — |
-| `ENDDATE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `S_TRAINING_CLASS_ID` | unique | primary-key | the source's primary key |
+| `S_TRAINING_CLASS_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `S_TRAINING_ID` | not_null | not-null | the source column is NOT NULL |
+| `S_TRAINING_ID` | relationships → ADEMPIERE__S_TRAINING."S_TRAINING_ID" | foreign-key | foreign key STRAINING_STRAININGCLASS |
+| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_STRAININGCLASS |
+| `STARTDATE` | not_null | not-null | the source column is NOT NULL |
+| `ENDDATE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

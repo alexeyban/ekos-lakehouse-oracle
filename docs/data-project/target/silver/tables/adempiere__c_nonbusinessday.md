@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.4facc2
+version: 2.a0e72b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_NONBUSINESSDAY
 
+The silver table `silver_ADEMPIERE.C_NONBUSINESSDAY` holds the source table `ADEMPIERE.C_NONBUSINESSDAY` cleaned and typed for use: 13 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_NONBUSINESSDAY](../../../source/tables/adempiere.c_nonbusinessday.md) |
+| Source | [ADEMPIERE.C_NONBUSINESSDAY](../../../source/data-model/c/c_nonbusinessday.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_NONBUSINESSDAY` |
 | Relation | `silver_ADEMPIERE.C_NONBUSINESSDAY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_NONBUSINESSDAY.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_NONBUSINESSDAY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_NONBUSINESSDAY.C_NONBUSINESSDAY_ID](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."c_nonbusinessday_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_NONBUSINESSDAY.AD_CLIENT_ID](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_NONBUSINESSDAY.AD_ORG_ID](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_NONBUSINESSDAY.ISACTIVE](../../../source/tables/adempiere.c_nonbusinessday.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_NONBUSINESSDAY.CREATED](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_NONBUSINESSDAY.CREATEDBY](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_NONBUSINESSDAY.UPDATED](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_NONBUSINESSDAY.UPDATEDBY](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  |  | [ADEMPIERE.C_NONBUSINESSDAY.NAME](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."name"` |
-| `DATE1` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_NONBUSINESSDAY.DATE1](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."date1"` |
-| `C_CALENDAR_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | [ADEMPIERE.C_NONBUSINESSDAY.C_CALENDAR_ID](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."c_calendar_id"` |
-| `C_NONBUSINESSDAY_UU` | `varchar` |  |  | [ADEMPIERE.C_NONBUSINESSDAY.C_NONBUSINESSDAY_UU](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."c_nonbusinessday_uu"` |
-| `C_COUNTRY_ID` | `bigint` |  | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | [ADEMPIERE.C_NONBUSINESSDAY.C_COUNTRY_ID](../../../source/tables/adempiere.c_nonbusinessday.md) | `latest."c_country_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_NONBUSINESSDAY_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_NONBUSINESSDAY.C_NONBUSINESSDAY_ID](../../../source/data-model/c/c_nonbusinessday.md) | `latest."c_nonbusinessday_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_NONBUSINESSDAY.AD_CLIENT_ID](../../../source/data-model/c/c_nonbusinessday.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_NONBUSINESSDAY.AD_ORG_ID](../../../source/data-model/c/c_nonbusinessday.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_NONBUSINESSDAY.ISACTIVE](../../../source/data-model/c/c_nonbusinessday.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_NONBUSINESSDAY.CREATED](../../../source/data-model/c/c_nonbusinessday.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_NONBUSINESSDAY.CREATEDBY](../../../source/data-model/c/c_nonbusinessday.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_NONBUSINESSDAY.UPDATED](../../../source/data-model/c/c_nonbusinessday.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_NONBUSINESSDAY.UPDATEDBY](../../../source/data-model/c/c_nonbusinessday.md) | `latest."updatedby"` |
+| `NAME` | `varchar` |  | [ADEMPIERE.C_NONBUSINESSDAY.NAME](../../../source/data-model/c/c_nonbusinessday.md) | `latest."name"` |
+| `DATE1` | `timestamp(6)` | not_null | [ADEMPIERE.C_NONBUSINESSDAY.DATE1](../../../source/data-model/c/c_nonbusinessday.md) | `latest."date1"` |
+| `C_CALENDAR_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | [ADEMPIERE.C_NONBUSINESSDAY.C_CALENDAR_ID](../../../source/data-model/c/c_nonbusinessday.md) | `latest."c_calendar_id"` |
+| `C_NONBUSINESSDAY_UU` | `varchar` |  | [ADEMPIERE.C_NONBUSINESSDAY.C_NONBUSINESSDAY_UU](../../../source/data-model/c/c_nonbusinessday.md) | `latest."c_nonbusinessday_uu"` |
+| `C_COUNTRY_ID` | `bigint` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | [ADEMPIERE.C_NONBUSINESSDAY.C_COUNTRY_ID](../../../source/data-model/c/c_nonbusinessday.md) | `latest."c_country_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_NONBUSINESSDAY_ID` | unique | primary-key | the source's primary key | — |
-| `C_NONBUSINESSDAY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_NONBUSINESDAYSCLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_NONBUSINESDAYSORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `DATE1` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CALENDAR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CALENDAR_ID` | relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | foreign-key | foreign key C_CALENDARNONBUSINESSDAY | — |
-| `C_COUNTRY_ID` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | foreign-key | foreign key CCOUNTRY_CNONBUSINESSDAY | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_NONBUSINESSDAY_ID` | unique | primary-key | the source's primary key |
+| `C_NONBUSINESSDAY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_NONBUSINESDAYSCLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_NONBUSINESDAYSORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `DATE1` | not_null | not-null | the source column is NOT NULL |
+| `C_CALENDAR_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_CALENDAR_ID` | relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | foreign-key | foreign key C_CALENDARNONBUSINESSDAY |
+| `C_COUNTRY_ID` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | foreign-key | foreign key CCOUNTRY_CNONBUSINESSDAY |
 
 ## SQL
 

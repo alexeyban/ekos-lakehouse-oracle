@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.850810
+version: 2.5391ac
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-643 ADEMPIERE__M_FREIGHTCATEGORY
 
+How `silver_ADEMPIERE.M_FREIGHTCATEGORY` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-643 |
-| Input | `bronze_idem_ADEMPIERE.M_FREIGHTCATEGORY` (from [ADEMPIERE.M_FREIGHTCATEGORY](../../source/tables/adempiere.m_freightcategory.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_FREIGHTCATEGORY` (from [ADEMPIERE.M_FREIGHTCATEGORY](../../source/data-model/m/m_freightcategory.md)) |
 | Output | `silver_ADEMPIERE.M_FREIGHTCATEGORY` — [model page](../../target/silver/tables/adempiere__m_freightcategory.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,8 +45,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1493 | `silver_ADEMPIERE.M_FREIGHTCATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_FREIGHTCATEGORY_ID`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
-| CON-2336 | `silver_ADEMPIERE.M_FREIGHTCATEGORY` has one row per `M_FREIGHTCATEGORY_ID`. | unique: not run |
+| CON-2034 | `silver_ADEMPIERE.M_FREIGHTCATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_FREIGHTCATEGORY_ID`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
+| CON-2877 | `silver_ADEMPIERE.M_FREIGHTCATEGORY` has one row per `M_FREIGHTCATEGORY_ID`. | unique: not run |
 
 ## Error handling
 
@@ -57,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_freightcategory-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

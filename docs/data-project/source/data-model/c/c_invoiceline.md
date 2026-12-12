@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.638a8c
+version: 2.4e1450
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_INVOICELINE
@@ -22,61 +22,61 @@ Application model: `org.compiere.model.X_C_InvoiceLine`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_invoiceline_id` | numeric(10,0) | PK | yes | Invoice Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_invoice_id` | numeric(10,0) |  | yes | Invoice | [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  |
-| `c_orderline_id` | numeric(10,0) |  |  | Sales Order Line | [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  |
-| `m_inoutline_id` | numeric(10,0) |  |  | Shipment/Receipt Line | [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  |
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `qtyinvoiced` | numeric |  | yes | Quantity Invoiced |  |  |  |
-| `pricelist` | numeric |  | yes | List Price |  |  |  |
-| `priceactual` | numeric |  | yes | Unit Price |  |  |  |
-| `pricelimit` | numeric |  | yes | Limit Price |  |  |  |
-| `linenetamt` | numeric |  | yes | Line Amount |  |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `c_uom_id` | numeric(10,0) |  |  | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `c_tax_id` | numeric(10,0) |  |  | Tax | [C_TAX](../../../source/data-model/c/c_tax.md) |  |  |
-| `s_resourceassignment_id` | numeric(10,0) |  |  | Resource Assignment |  |  |  |
-| `a_asset_id` | numeric(10,0) |  |  | Asset | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `taxamt` | numeric |  |  | Tax Amount |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `isdescription` | character(1) |  | yes | Description Only |  |  |  |
-| `isprinted` | character(1) |  | yes | Printed |  |  |  |
-| `linetotalamt` | numeric |  |  | Line Total |  |  |  |
-| `ref_invoiceline_id` | numeric(10,0) |  |  | Referenced Invoice Line |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `qtyentered` | numeric |  | yes | Quantity |  |  |  |
-| `priceentered` | numeric |  | yes | Price |  |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_projectphase_id` | numeric(10,0) |  |  | Project Phase | [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  |
-| `c_projecttask_id` | numeric(10,0) |  |  | Project Task | [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  |
-| `rrstartdate` | timestamp without time zone |  |  | Revenue Recognition Start |  |  |  |
-| `rramt` | numeric |  |  | Revenue Recognition Amt |  |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `m_rmaline_id` | numeric(10,0) |  |  | RMA Line | [M_RMALINE](../../../source/data-model/m/m_rmaline.md) |  |  |
-| `a_createasset` | character(1) |  |  | Create Asset |  |  |  |
-| `a_processed` | character(1) |  |  | Processed |  |  |  |
-| `a_capvsexp` | character varying(3) |  |  | Capital/Expense |  |  |  |
-| `a_asset_group_id` | numeric(10,0) |  |  | Asset Group | [A_ASSET_GROUP](../../../source/data-model/a/a_asset_group.md) |  |  |
-| `c_invoiceline_uu` | character varying(36) |  |  | C_InvoiceLine_UU |  |  |  |
-| `isfixedassetinvoice` | character(1) |  |  | Is Fixed Asset Invoice |  |  |  |
-| `c_1099box_id` | numeric(10,0) |  |  | 1099 Box | [C_1099BOX](../../../source/data-model/c/c_1099box.md) |  |  |
+51 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_invoiceline_id` | Invoice Line | numeric(10,0) | PK | yes |  | Invoice Detail Line |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `c_invoice_id` | Invoice | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) | yes |  | Invoice Identifier |
+| `c_orderline_id` | Sales Order Line | numeric(10,0) | → [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  | Sales Order Line |
+| `m_inoutline_id` | Shipment/Receipt Line | numeric(10,0) | → [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  | Line on Shipment or Receipt document |
+| `line` | Line No | numeric(10,0) |  | yes |  | Unique line for this document |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `qtyinvoiced` | Quantity Invoiced | numeric |  | yes |  | Invoiced Quantity; default `0` |
+| `pricelist` | List Price | numeric |  | yes |  | List Price; default `0` |
+| `priceactual` | Unit Price | numeric |  | yes |  | Actual Price; default `0` |
+| `pricelimit` | Limit Price | numeric |  | yes |  | Lowest price for a product; default `0` |
+| `linenetamt` | Line Amount | numeric |  | yes |  | Line Extended Amount (Quantity * Actual Price) without Freight and Charges; default `0` |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  | Additional document charges |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) |  |  | Unit of Measure |
+| `c_tax_id` | Tax | numeric(10,0) | → [C_TAX](../../../source/data-model/c/c_tax.md) |  |  | Tax identifier |
+| `s_resourceassignment_id` | Resource Assignment | numeric(10,0) | → [S_RESOURCEASSIGNMENT](../../../source/data-model/s/s_resourceassignment.md) |  |  | Resource Assignment |
+| `a_asset_id` | Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  | Asset used internally or by customers |
+| `taxamt` | Tax Amount | numeric |  |  |  | Tax Amount for a document; default `0` |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  | Product Attribute Set Instance; default `0` |
+| `isdescription` | Description Only | character(1) |  | yes | `Y` yes, `N` no | if true, the line is just description and no transaction; default `'N'::bpchar` |
+| `isprinted` | Printed | character(1) |  | yes | `Y` yes, `N` no | Indicates if this document / line is printed; default `'Y'::bpchar` |
+| `linetotalamt` | Line Total | numeric |  |  |  | Total line amount incl. Tax; default `0` |
+| `ref_invoiceline_id` | Referenced Invoice Line | numeric(10,0) | → [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  |  | Referenced Invoice Line |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `qtyentered` | Quantity | numeric |  | yes |  | The Quantity Entered is based on the selected UoM |
+| `priceentered` | Price | numeric |  | yes |  | Price Entered - the price based on the selected/base UoM |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `c_projectphase_id` | Project Phase | numeric(10,0) | → [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  | Phase of a Project |
+| `c_projecttask_id` | Project Task | numeric(10,0) | → [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  | Actual Project Task in a Phase |
+| `rrstartdate` | Revenue Recognition Start | timestamp without time zone |  |  |  | Revenue Recognition Start Date |
+| `rramt` | Revenue Recognition Amt | numeric |  |  |  | Revenue Recognition Amount |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | User defined list element #1 |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #2 |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `m_rmaline_id` | RMA Line | numeric(10,0) | → [M_RMALINE](../../../source/data-model/m/m_rmaline.md) |  |  | Return Material Authorization Line |
+| `a_createasset` | Create Asset | character(1) |  |  | `Y` yes, `N` no | Create Asset; default `'N'::bpchar` |
+| `a_processed` | Processed | character(1) |  |  | `Y` yes, `N` no | Processed; default `'N'::bpchar` |
+| `a_capvsexp` | Capital/Expense | character varying(3) |  |  | `Cap` Capital, `Exp` Expense | Capital/Expense |
+| `a_asset_group_id` | Asset Group | numeric(10,0) | → [A_ASSET_GROUP](../../../source/data-model/a/a_asset_group.md) |  |  | Group of Assets |
+| `c_invoiceline_uu` | C_InvoiceLine_UU | character varying(36) |  |  |  | C_InvoiceLine_UU; default `NULL::character varying` |
+| `isfixedassetinvoice` | Is Fixed Asset Invoice | character(1) |  |  | `Y` yes, `N` no | Is Fixed Asset Invoice |
+| `c_1099box_id` | 1099 Box | numeric(10,0) | → [C_1099BOX](../../../source/data-model/c/c_1099box.md) |  |  | 1099 Box; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -172,6 +172,15 @@ erDiagram
 
 6 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_CAPVSEXP` | `Cap` | Capital |
+| `A_CAPVSEXP` | `Exp` | Expense |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -184,23 +193,23 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| routine | [asu_get1099bucket](../../../source/logic/asu_get1099bucket.md) | read |  |  |
-| routine | `c_invoice_candidate_v` | read |  |  |
-| routine | `c_invoice_createfrom_v` | read |  |  |
-| routine | `c_invoice_linetax_v` | read |  |  |
-| routine | `c_invoice_linetax_vt` | read |  |  |
-| routine | `c_invoiceline_v` | read |  |  |
-| routine | [get1099bucket](../../../source/logic/get1099bucket.md) | read |  |  |
-| routine | [invoiceDiscount](../../../source/logic/invoicediscount.md) | read |  |  |
-| routine | `m_inout_createfrom_v` | read |  |  |
-| routine | `rv_c_invoiceline` | read |  |  |
-| routine | `rv_commissionrundetail` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.callout` | read |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui` | read |
+| routine | [asu_get1099bucket](../../../source/logic/asu_get1099bucket.md) | read |
+| routine | `c_invoice_candidate_v` | read |
+| routine | `c_invoice_createfrom_v` | read |
+| routine | `c_invoice_linetax_v` | read |
+| routine | `c_invoice_linetax_vt` | read |
+| routine | `c_invoiceline_v` | read |
+| routine | [get1099bucket](../../../source/logic/get1099bucket.md) | read |
+| routine | [invoiceDiscount](../../../source/logic/invoicediscount.md) | read |
+| routine | `m_inout_createfrom_v` | read |
+| routine | `rv_c_invoiceline` | read |
+| routine | `rv_commissionrundetail` | read |
 
 ## Schema history
 
@@ -234,8 +243,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.C_Tax_ID.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.M_AttributeSetInstance_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_invoiceline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

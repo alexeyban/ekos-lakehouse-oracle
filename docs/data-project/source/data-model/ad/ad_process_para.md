@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.38e29b
+version: 2.c0ee17
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PROCESS_PARA
@@ -22,50 +22,50 @@ Application model: `org.compiere.model.X_AD_Process_Para`, access level 4 - Syst
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_process_para_id` | numeric(10,0) | PK | yes | Process Parameter |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `ad_process_id` | numeric(10,0) |  | yes | Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `ad_reference_id` | numeric(10,0) |  | yes | Reference | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ad_reference_value_id` | numeric(10,0) |  |  | Reference Key | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ad_val_rule_id` | numeric(10,0) |  |  | Dynamic Validation | [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  |
-| `columnname` | character varying(63) |  | yes | DB Column Name |  |  |  |
-| `iscentrallymaintained` | character(1) |  | yes | Centrally maintained |  |  |  |
-| `fieldlength` | numeric(10,0) |  | yes | Length |  |  |  |
-| `ismandatory` | character(1) |  | yes | Mandatory |  |  |  |
-| `isrange` | character(1) |  | yes | Range |  |  |  |
-| `defaultvalue` | character varying(2000) |  |  | Default Logic |  |  |  |
-| `defaultvalue2` | character varying(2000) |  |  | Default Logic 2 |  |  |  |
-| `vformat` | character varying(255) |  |  | Value Format |  |  |  |
-| `valuemin` | character varying(20) |  |  | Min. Value |  |  |  |
-| `valuemax` | character varying(20) |  |  | Max. Value |  |  |  |
-| `ad_element_id` | numeric(10,0) |  |  | System Element | [AD_ELEMENT](../../../source/data-model/ad/ad_element.md) |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `readonlylogic` | character varying(2000) |  |  | Read Only Logic |  |  |  |
-| `displaylogic` | character varying(2000) |  |  | Display Logic |  |  |  |
-| `ad_process_para_uu` | character varying(36) |  |  | AD_Process_Para_UU |  |  |  |
-| `isencrypted` | character(1) |  | yes | Encrypted |  |  |  |
-| `mandatorylogic` | character varying(2000) |  |  | Mandatory Logic |  |  |  |
-| `placeholder` | character varying(255) |  |  | Placeholder |  |  |  |
-| `placeholder2` | character varying(255) |  |  | Placeholder2 |  |  |  |
-| `isautocomplete` | character(1) |  | yes | Auto complete |  |  |  |
-| `ad_fieldgroup_id` | numeric(10,0) |  |  | Field Group | [AD_FIELDGROUP](../../../source/data-model/ad/ad_fieldgroup.md) |  |  |
-| `query` | character varying(2000) |  |  | Query |  |  |  |
-| `daterangeoption` | character(1) |  | yes | Date Range Option |  |  |  |
-| `isshownegatebutton` | character(1) |  | yes | Show Negate Button |  |  |  |
+40 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_process_para_id` | Process Parameter | numeric(10,0) | PK | yes |  | Process Parameter |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `ad_process_id` | Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | yes |  | Process or Report |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first |
+| `ad_reference_id` | Reference | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) | yes |  | System Reference and Validation |
+| `ad_reference_value_id` | Reference Key | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) (code) |  |  | Required to specify, if data type is Table or List |
+| `ad_val_rule_id` | Dynamic Validation | numeric(10,0) | → [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  | Dynamic Validation Rule |
+| `columnname` | DB Column Name | character varying(63) |  | yes |  | Name of the column in the database |
+| `iscentrallymaintained` | Centrally maintained | character(1) |  | yes | `Y` yes, `N` no | Information maintained in System Element table; default `'Y'::bpchar` |
+| `fieldlength` | Length | numeric(10,0) |  | yes |  | Length of the column in the database |
+| `ismandatory` | Mandatory | character(1) |  | yes | `Y` yes, `N` no | Data entry is required in this column; default `'N'::bpchar` |
+| `isrange` | Range | character(1) |  | yes | `Y` yes, `N` no | The parameter is a range of values; default `'N'::bpchar` |
+| `defaultvalue` | Default Logic | character varying(2000) |  |  |  | Default value hierarchy, separated by ; |
+| `defaultvalue2` | Default Logic 2 | character varying(2000) |  |  |  | Default value hierarchy, separated by ; |
+| `vformat` | Value Format | character varying(255) |  |  |  | Format of the value; Can contain fixed format elements, Variables: &quot;_lLoOaAcCa09&quot;, or ~regex |
+| `valuemin` | Min. Value | character varying(20) |  |  |  | Minimum Value for a field |
+| `valuemax` | Max. Value | character varying(20) |  |  |  | Maximum Value for a field |
+| `ad_element_id` | System Element | numeric(10,0) | → [AD_ELEMENT](../../../source/data-model/ad/ad_element.md) |  |  | System Element enables the central maintenance of column description and help. |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'D'::character varying` |
+| `readonlylogic` | Read Only Logic | character varying(2000) |  |  |  | Logic to determine if field is read only (applies only when field is read-write) |
+| `displaylogic` | Display Logic | character varying(2000) |  |  |  | If the Field is displayed, the result determines if the field is actually displayed |
+| `ad_process_para_uu` | AD_Process_Para_UU | character varying(36) |  |  |  | AD_Process_Para_UU; default `NULL::character varying` |
+| `isencrypted` | Encrypted | character(1) |  | yes | `Y` yes, `N` no | Display or Storage is encrypted; default `'N'::bpchar` |
+| `mandatorylogic` | Mandatory Logic | character varying(2000) |  |  |  | Mandatory Logic; default `NULL::character varying` |
+| `placeholder` | Placeholder | character varying(255) |  |  |  | Placeholder; default `NULL::character varying` |
+| `placeholder2` | Placeholder2 | character varying(255) |  |  |  | Placeholder2; default `NULL::character varying` |
+| `isautocomplete` | Auto complete | character(1) |  | yes | `Y` yes, `N` no | Automatic completion for text fields; default `'N'::bpchar` |
+| `ad_fieldgroup_id` | Field Group | numeric(10,0) | → [AD_FIELDGROUP](../../../source/data-model/ad/ad_fieldgroup.md) |  |  | Logical grouping of fields; default `NULL::numeric` |
+| `query` | Query | character varying(2000) |  |  |  | SQL; default `NULL::character varying` |
+| `daterangeoption` | Date Range Option | character(1) |  | yes | `D` Date Editor and Range Picker, `T` Text and Range Picker | Options, how the date editor will be displayed.; default `'D'::bpchar` |
+| `isshownegatebutton` | Show Negate Button | character(1) |  | yes | `Y` yes, `N` no | Show Negate Button for Chosen Multiple editors; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -123,6 +123,15 @@ erDiagram
   AD_VAL_RULE ||--o{ AD_PROCESS_PARA : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DATERANGEOPTION` | `D` | Date Editor and Range Picker |
+| `DATERANGEOPTION` | `T` | Text and Range Picker |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -135,14 +144,14 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read, update |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.pipo.handlers` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read, update |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |
+| component | `org.adempiere.base.callout` | read |
+| component | `org.adempiere.pipo.handlers` | read |
+| component | `org.adempiere.ui.zk` | read |
 
 ## Schema history
 
@@ -166,8 +175,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_process_para.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

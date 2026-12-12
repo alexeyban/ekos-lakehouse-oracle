@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.d5d3f9
+version: 2.cfe206
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_LABEL_TRL
@@ -20,23 +20,23 @@ Area [AD](../../../source/data-model/ad/index.md) · class **translation** (prop
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_label_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_label_trl_uu` | character varying(36) |  |  |  |  |  |  |
-| `ad_language` | character varying(6) | PK | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `description` | character varying(255) |  |  |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `istranslated` | character(1) |  | yes |  |  |  |  |
-| `name` | character varying(60) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
+13 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `ad_client_id` | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  |
+| `ad_label_id` | numeric(10,0) | PK → [AD_LABEL](../../../source/data-model/ad/ad_label.md) | yes |  |
+| `ad_label_trl_uu` | character varying(36) |  |  | default `NULL::character varying` |
+| `ad_language` | character varying(6) | PK → [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) | yes |  |
+| `ad_org_id` | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  |
+| `created` | timestamp without time zone |  | yes |  |
+| `createdby` | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  |
+| `description` | character varying(255) |  |  | default `NULL::character varying` |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `istranslated` | character(1) |  | yes | default `'N'::bpchar` |
+| `name` | character varying(60) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes |  |
+| `updatedby` | numeric(10,0) |  | yes |  |
 
 ## Check constraints
 
@@ -83,23 +83,27 @@ erDiagram
 
 16 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `create_table` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `create_table` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
-| 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
+release: iD10 (all 15 rows).
+
+tickets: IDEMPIERE-5259 (all 15 rows).
+
+| applied | operation |
+|---|---|
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `create_table` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `create_table` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
+| 2022-05-13T11:18 | `add_constraint` |
 
 ## Open conflicts
 
@@ -107,8 +111,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_label_trl.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

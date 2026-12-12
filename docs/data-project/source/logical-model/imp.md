@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.051c17
+version: 2.2bfdd3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — IMP
@@ -25,7 +25,7 @@ erDiagram
     identifier imp_processor_type_id FK "Import Processor Type"
     text value "Search Key"
     text help "Comment/Help"
-    text frequencytype "Frequency Type"
+    code frequencytype "Frequency Type"
     number frequency "Frequency"
     timestamp datelastrun "Date Last Run"
     timestamp datenextrun "Date Next Run"
@@ -55,3 +55,5 @@ erDiagram
   IMP_PROCESSOR_TYPE ||--o{ IMP_PROCESSOR : "Import Processor Type"
   IMP_PROCESSOR ||--o{ IMP_PROCESSORPARAMETER : "Import Processor"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [IMP_PROCESSOR.frequencytype](../../source/data-model/imp/imp_processor.md#codes).

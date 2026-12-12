@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.a0dcd5
+version: 2.853299
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # S_TIMEEXPENSELINE
@@ -22,49 +22,49 @@ Application model: `org.compiere.model.X_S_TimeExpenseLine`, access level 1 - Or
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `s_timeexpenseline_id` | numeric(10,0) | PK | yes | Expense Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `s_timeexpense_id` | numeric(10,0) |  | yes | Expense Report | [S_TIMEEXPENSE](../../../source/data-model/s/s_timeexpense.md) |  |  |
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `istimereport` | character(1) |  | yes | Time Report |  |  |  |
-| `dateexpense` | timestamp without time zone |  |  | Expense Date |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `qty` | numeric |  |  | Quantity |  |  |  |
-| `expenseamt` | numeric |  |  | Expense Amount |  |  |  |
-| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `convertedamt` | numeric |  |  | Converted Amount |  |  |  |
-| `s_resourceassignment_id` | numeric(10,0) |  |  | Resource Assignment |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `note` | character varying(255) |  |  | Note |  |  |  |
-| `isinvoiced` | character(1) |  | yes | Invoiced |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_invoiceline_id` | numeric(10,0) |  |  | Invoice Line | [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  |  |
-| `invoiceprice` | numeric |  |  | Invoice Price |  |  |  |
-| `c_uom_id` | numeric(10,0) |  |  | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `c_orderline_id` | numeric(10,0) |  |  | Sales Order Line | [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  |
-| `c_projectphase_id` | numeric(10,0) |  |  | Project Phase | [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  |
-| `c_projecttask_id` | numeric(10,0) |  |  | Project Task | [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  |
-| `s_timetype_id` | numeric(10,0) |  |  | Time Type | [S_TIMETYPE](../../../source/data-model/s/s_timetype.md) |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `qtyinvoiced` | numeric |  |  | Quantity Invoiced |  |  |  |
-| `qtyreimbursed` | numeric |  |  | Quantity Reimbursed |  |  |  |
-| `priceinvoiced` | numeric |  |  | Price Invoiced |  |  |  |
-| `pricereimbursed` | numeric |  |  | Price Reimbursed |  |  |  |
-| `s_timeexpenseline_uu` | character varying(36) |  |  | S_TimeExpenseLine_UU |  |  |  |
-| `linenetamt` | numeric |  |  | Line Amount |  |  |  |
+39 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `s_timeexpenseline_id` | Expense Line | numeric(10,0) | PK | yes |  | Time and Expense Report Line |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `s_timeexpense_id` | Expense Report | numeric(10,0) | → [S_TIMEEXPENSE](../../../source/data-model/s/s_timeexpense.md) | yes |  | Time and Expense Report |
+| `line` | Line No | numeric(10,0) |  | yes |  | Unique line for this document |
+| `istimereport` | Time Report | character(1) |  | yes | `Y` yes, `N` no | Line is a time report only (no expense); default `'N'::bpchar` |
+| `dateexpense` | Expense Date | timestamp without time zone |  |  |  | Date of expense |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `qty` | Quantity | numeric |  |  |  | Quantity; default `0` |
+| `expenseamt` | Expense Amount | numeric |  |  |  | Amount for this expense; default `0` |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  | The Currency for this record |
+| `convertedamt` | Converted Amount | numeric |  |  |  | Converted Amount; default `0` |
+| `s_resourceassignment_id` | Resource Assignment | numeric(10,0) | → [S_RESOURCEASSIGNMENT](../../../source/data-model/s/s_resourceassignment.md) |  |  | Resource Assignment |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `note` | Note | character varying(255) |  |  |  | Optional additional user defined information |
+| `isinvoiced` | Invoiced | character(1) |  | yes | `Y` yes, `N` no | Is this invoiced?; default `'N'::bpchar` |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `c_invoiceline_id` | Invoice Line | numeric(10,0) | → [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  |  | Invoice Detail Line |
+| `invoiceprice` | Invoice Price | numeric |  |  |  | Unit price to be invoiced or 0 for default price; default `0` |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) |  |  | Unit of Measure |
+| `c_orderline_id` | Sales Order Line | numeric(10,0) | → [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  | Sales Order Line |
+| `c_projectphase_id` | Project Phase | numeric(10,0) | → [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  | Phase of a Project |
+| `c_projecttask_id` | Project Task | numeric(10,0) | → [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  | Actual Project Task in a Phase |
+| `s_timetype_id` | Time Type | numeric(10,0) | → [S_TIMETYPE](../../../source/data-model/s/s_timetype.md) |  |  | Type of time recorded |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `qtyinvoiced` | Quantity Invoiced | numeric |  |  |  | Invoiced Quantity |
+| `qtyreimbursed` | Quantity Reimbursed | numeric |  |  |  | The reimbursed quantity |
+| `priceinvoiced` | Price Invoiced | numeric |  |  |  | The priced invoiced to the customer (in the currency of the customer&#039;s AR price list) - 0 for default price |
+| `pricereimbursed` | Price Reimbursed | numeric |  |  |  | The reimbursed price (in currency of the employee&#039;s AP price list) |
+| `s_timeexpenseline_uu` | S_TimeExpenseLine_UU | character varying(36) |  |  |  | S_TimeExpenseLine_UU; default `NULL::character varying` |
+| `linenetamt` | Line Amount | numeric |  |  |  | Line Extended Amount (Quantity * Actual Price) without Freight and Charges |
 
 ## Check constraints
 
@@ -165,8 +165,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.DateExpense.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.s_timeexpenseline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

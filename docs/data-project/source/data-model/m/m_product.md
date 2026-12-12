@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.23dff4
+version: 2.de3f62
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_PRODUCT
@@ -22,82 +22,82 @@ Application model: `org.compiere.model.X_M_Product`, access level 3 - Client - O
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_product_id` | numeric(10,0) | PK | yes | Product |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `value` | character varying(510) |  | yes | Search Key |  |  |  |
-| `name` | character varying(255) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `documentnote` | character varying(2000) |  |  | Document Note |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `upc` | character varying(30) |  |  | UPC/EAN |  |  |  |
-| `sku` | character varying(30) |  |  | SKU |  |  |  |
-| `c_uom_id` | numeric(10,0) |  | yes | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `salesrep_id` | numeric(10,0) |  |  | Sales Representative | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `issummary` | character(1) |  | yes | Summary Level |  |  |  |
-| `isstocked` | character(1) |  | yes | Stocked |  |  |  |
-| `ispurchased` | character(1) |  | yes | Purchased |  |  |  |
-| `issold` | character(1) |  | yes | Sold |  |  |  |
-| `isbom` | character(1) |  | yes | Bill of Materials |  |  |  |
-| `isinvoiceprintdetails` | character(1) |  | yes | Print detail records on invoice |  |  |  |
-| `ispicklistprintdetails` | character(1) |  | yes | Print detail records on pick list |  |  |  |
-| `isverified` | character(1) |  | yes | Verified |  |  |  |
-| `c_revenuerecognition_id` | numeric(10,0) |  |  | Revenue Recognition | [C_REVENUERECOGNITION](../../../source/data-model/c/c_revenuerecognition.md) |  |  |
-| `m_product_category_id` | numeric(10,0) |  | yes | Product Category | [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  |
-| `classification` | character varying(12) |  |  | Classification |  |  |  |
-| `volume` | numeric |  |  | Volume |  |  |  |
-| `weight` | numeric |  |  | Weight |  |  |  |
-| `shelfwidth` | numeric(10,0) |  |  | Shelf Width |  |  |  |
-| `shelfheight` | numeric |  |  | Shelf Height |  |  |  |
-| `shelfdepth` | numeric(10,0) |  |  | Shelf Depth |  |  |  |
-| `unitsperpallet` | numeric |  |  | Units Per Pallet |  |  |  |
-| `c_taxcategory_id` | numeric(10,0) |  | yes | Tax Category | [C_TAXCATEGORY](../../../source/data-model/c/c_taxcategory.md) |  |  |
-| `s_resource_id` | numeric(10,0) |  |  | Resource | [S_RESOURCE](../../../source/data-model/s/s_resource.md) |  |  |
-| `discontinued` | character(1) |  |  | Discontinued |  |  |  |
-| `discontinuedby` | timestamp without time zone |  |  |  |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `s_expensetype_id` | numeric(10,0) |  |  | Expense Type | [S_EXPENSETYPE](../../../source/data-model/s/s_expensetype.md) |  |  |
-| `producttype` | character(1) |  | yes | Product Type |  |  |  |
-| `imageurl` | character varying(120) |  |  | Image URL |  |  |  |
-| `descriptionurl` | character varying(120) |  |  | Description URL |  |  |  |
-| `guaranteedays` | numeric(10,0) |  |  | Guarantee Days |  |  |  |
-| `r_mailtext_id` | numeric(10,0) |  |  | Mail Template | [R_MAILTEXT](../../../source/data-model/r/r_mailtext.md) |  |  |
-| `versionno` | character varying(20) |  |  | Version No |  |  |  |
-| `m_attributeset_id` | numeric(10,0) |  |  | Attribute Set | [M_ATTRIBUTESET](../../../source/data-model/m/m_attributeset.md) |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `downloadurl` | character varying(120) |  |  |  |  |  |  |
-| `m_freightcategory_id` | numeric(10,0) |  |  | Freight Category | [M_FREIGHTCATEGORY](../../../source/data-model/m/m_freightcategory.md) |  |  |
-| `m_locator_id` | numeric(10,0) |  |  | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `guaranteedaysmin` | numeric(10,0) |  |  | Min Guarantee Days |  |  |  |
-| `iswebstorefeatured` | character(1) |  | yes | Featured in Web Store |  |  |  |
-| `isselfservice` | character(1) |  | yes | Self-Service |  |  |  |
-| `c_subscriptiontype_id` | numeric(10,0) |  |  | Subscription Type | [C_SUBSCRIPTIONTYPE](../../../source/data-model/c/c_subscriptiontype.md) |  |  |
-| `isdropship` | character(1) |  | yes | Drop Shipment |  |  |  |
-| `isexcludeautodelivery` | character(1) |  | yes | Exclude Auto Delivery |  |  |  |
-| `group1` | character varying(255) |  |  | Group1 |  |  |  |
-| `group2` | character varying(255) |  |  | Group2 |  |  |  |
-| `istoformule` | character(1) |  |  |  |  |  |  |
-| `lowlevel` | numeric(10,0) |  | yes | Low Level |  |  |  |
-| `unitsperpack` | numeric(10,0) |  | yes | Units Per Pack |  |  |  |
-| `discontinuedat` | timestamp without time zone |  |  | Discontinued At |  |  |  |
-| `copyfrom` | character(1) |  |  | Copy From |  |  |  |
-| `m_product_uu` | character varying(36) |  |  | M_Product_UU |  |  |  |
-| `m_parttype_id` | numeric(10,0) |  |  | Part Type | [M_PARTTYPE](../../../source/data-model/m/m_parttype.md) |  |  |
-| `iskanban` | character(1) |  | yes | Kanban controlled |  |  |  |
-| `ismanufactured` | character(1) |  | yes | Manufactured |  |  |  |
-| `isphantom` | character(1) |  |  | Phantom |  |  |  |
-| `isownbox` | character(1) |  | yes | Own Box |  |  |  |
-| `customstariffnumber` | character varying(20) |  |  | Customs Tariff Number |  |  |  |
-| `isautoproduce` | character(1) |  | yes | Auto Produce |  |  |  |
+72 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_product_id` | Product | numeric(10,0) | PK | yes |  | Product, Service, Item |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `value` | Search Key | character varying(510) |  | yes |  | Search key for the record in the format required - must be unique |
+| `name` | Name | character varying(255) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `documentnote` | Document Note | character varying(2000) |  |  |  | Additional information for a Document |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `upc` | UPC/EAN | character varying(30) |  |  |  | Bar Code (Universal Product Code or its superset European Article Number) |
+| `sku` | SKU | character varying(30) |  |  |  | Stock Keeping Unit |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) | yes |  | Unit of Measure |
+| `salesrep_id` | Sales Representative | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | Sales Representative or Company Agent |
+| `issummary` | Summary Level | character(1) |  | yes | `Y` yes, `N` no | This is a summary entity; default `'N'::bpchar` |
+| `isstocked` | Stocked | character(1) |  | yes | `Y` yes, `N` no | Organization stocks this product; default `'Y'::bpchar` |
+| `ispurchased` | Purchased | character(1) |  | yes | `Y` yes, `N` no | Organization purchases this product; default `'Y'::bpchar` |
+| `issold` | Sold | character(1) |  | yes | `Y` yes, `N` no | Organization sells this product; default `'Y'::bpchar` |
+| `isbom` | Bill of Materials | character(1) |  | yes | `Y` yes, `N` no | Bill of Materials; default `'N'::bpchar` |
+| `isinvoiceprintdetails` | Print detail records on invoice | character(1) |  | yes | `Y` yes, `N` no | Print detail BOM elements on the invoice; default `'N'::bpchar` |
+| `ispicklistprintdetails` | Print detail records on pick list | character(1) |  | yes | `Y` yes, `N` no | Print detail BOM elements on the pick list; default `'N'::bpchar` |
+| `isverified` | Verified | character(1) |  | yes | `Y` yes, `N` no | The BOM configuration has been verified; default `'N'::bpchar` |
+| `c_revenuerecognition_id` | Revenue Recognition | numeric(10,0) | → [C_REVENUERECOGNITION](../../../source/data-model/c/c_revenuerecognition.md) |  |  | Method for recording revenue |
+| `m_product_category_id` | Product Category | numeric(10,0) | → [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) | yes |  | Category of a Product |
+| `classification` | Classification | character varying(12) |  |  |  | Classification for grouping |
+| `volume` | Volume | numeric |  |  |  | Volume of a product; default `0` |
+| `weight` | Weight | numeric |  |  |  | Weight of a product; default `0` |
+| `shelfwidth` | Shelf Width | numeric(10,0) |  |  |  | Shelf width required |
+| `shelfheight` | Shelf Height | numeric |  |  |  | Shelf height required |
+| `shelfdepth` | Shelf Depth | numeric(10,0) |  |  |  | Shelf depth required |
+| `unitsperpallet` | Units Per Pallet | numeric |  |  |  | Units Per Pallet |
+| `c_taxcategory_id` | Tax Category | numeric(10,0) | → [C_TAXCATEGORY](../../../source/data-model/c/c_taxcategory.md) | yes |  | Tax Category |
+| `s_resource_id` | Resource | numeric(10,0) | → [S_RESOURCE](../../../source/data-model/s/s_resource.md) |  |  | Resource |
+| `discontinued` | Discontinued | character(1) |  |  | `Y` yes, `N` no | This product is no longer available; default `'N'::bpchar` |
+| `discontinuedby` |  | timestamp without time zone |  |  |  |  |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `s_expensetype_id` | Expense Type | numeric(10,0) | → [S_EXPENSETYPE](../../../source/data-model/s/s_expensetype.md) |  |  | Expense report type |
+| `producttype` | Product Type | character(1) |  | yes | `A` Asset, `E` Expense type, `I` Item, [3 more](#codes) | Type of product; default `'I'::bpchar` |
+| `imageurl` | Image URL | character varying(120) |  |  |  | URL of  image |
+| `descriptionurl` | Description URL | character varying(120) |  |  |  | URL for the description |
+| `guaranteedays` | Guarantee Days | numeric(10,0) |  |  |  | Number of days the product is guaranteed or available |
+| `r_mailtext_id` | Mail Template | numeric(10,0) | → [R_MAILTEXT](../../../source/data-model/r/r_mailtext.md) |  |  | Text templates for mailings |
+| `versionno` | Version No | character varying(20) |  |  |  | Version Number |
+| `m_attributeset_id` | Attribute Set | numeric(10,0) | → [M_ATTRIBUTESET](../../../source/data-model/m/m_attributeset.md) |  |  | Product Attribute Set |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  | Product Attribute Set Instance; default `0` |
+| `downloadurl` |  | character varying(120) |  |  |  |  |
+| `m_freightcategory_id` | Freight Category | numeric(10,0) | → [M_FREIGHTCATEGORY](../../../source/data-model/m/m_freightcategory.md) |  |  | Category of the Freight |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  | Warehouse Locator |
+| `guaranteedaysmin` | Min Guarantee Days | numeric(10,0) |  |  |  | Minimum number of guarantee days |
+| `iswebstorefeatured` | Featured in Web Store | character(1) |  | yes | `Y` yes, `N` no | If selected, the product is displayed in the initial or any empty search; default `'N'::bpchar` |
+| `isselfservice` | Self-Service | character(1) |  | yes | `Y` yes, `N` no | This is a Self-Service entry or this entry can be changed via Self-Service; default `'Y'::bpchar` |
+| `c_subscriptiontype_id` | Subscription Type | numeric(10,0) | → [C_SUBSCRIPTIONTYPE](../../../source/data-model/c/c_subscriptiontype.md) |  |  | Type of subscription |
+| `isdropship` | Drop Shipment | character(1) |  | yes | `Y` yes, `N` no | Drop Shipments are sent directly to the Drop Shipment Location; default `'N'::bpchar` |
+| `isexcludeautodelivery` | Exclude Auto Delivery | character(1) |  | yes | `Y` yes, `N` no | Exclude from automatic Delivery; default `'N'::bpchar` |
+| `group1` | Group1 | character varying(255) |  |  |  | Group1 |
+| `group2` | Group2 | character varying(255) |  |  |  | Group2 |
+| `istoformule` |  | character(1) |  |  |  |  |
+| `lowlevel` | Low Level | numeric(10,0) |  | yes |  | The Low Level is used to calculate the material plan and determines if a net requirement should be exploited; default `(0)::numeric` |
+| `unitsperpack` | Units Per Pack | numeric(10,0) |  | yes |  | The Units Per Pack indicates the no of units of a product packed together.; default `1` |
+| `discontinuedat` | Discontinued At | timestamp without time zone |  |  |  | Discontinued At indicates Date when product was discontinued |
+| `copyfrom` | Copy From | character(1) |  |  |  | Copy From Record; default `NULL::bpchar` |
+| `m_product_uu` | M_Product_UU | character varying(36) |  |  |  | M_Product_UU; default `NULL::character varying` |
+| `m_parttype_id` | Part Type | numeric(10,0) | → [M_PARTTYPE](../../../source/data-model/m/m_parttype.md) |  |  | Part Type; default `NULL::numeric` |
+| `iskanban` | Kanban controlled | character(1) |  | yes | `Y` yes, `N` no | This part is Kanban controlled; default `'N'::bpchar` |
+| `ismanufactured` | Manufactured | character(1) |  | yes | `Y` yes, `N` no | This product is manufactured; default `'N'::bpchar` |
+| `isphantom` | Phantom | character(1) |  |  | `Y` yes, `N` no | Phantom Component; default `'N'::bpchar` |
+| `isownbox` | Own Box | character(1) |  | yes | `Y` yes, `N` no | Own Box; default `'N'::bpchar` |
+| `customstariffnumber` | Customs Tariff Number | character varying(20) |  |  |  | Customs Tariff Number, usually the HS-Code |
+| `isautoproduce` | Auto Produce | character(1) |  | yes | `Y` yes, `N` no | Auto create production to fulfill shipment; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -299,6 +299,19 @@ erDiagram
 
 105 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `PRODUCTTYPE` | `A` | Asset |
+| `PRODUCTTYPE` | `E` | Expense type |
+| `PRODUCTTYPE` | `I` | Item |
+| `PRODUCTTYPE` | `O` | Online |
+| `PRODUCTTYPE` | `R` | Resource |
+| `PRODUCTTYPE` | `S` | Service |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -311,75 +324,75 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read, update |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [BOMPRICELIMIT](../../../source/logic/bompricelimit.md) | read |  |  |
-| routine | [BOMPRICELIST](../../../source/logic/bompricelist.md) | read |  |  |
-| routine | [BOMPRICESTD](../../../source/logic/bompricestd.md) | read |  |  |
-| routine | [BOMQTYONHAND](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | [BOMQTYORDERED](../../../source/logic/bomqtyordered.md) | read |  |  |
-| routine | [BOMQTYRESERVED](../../../source/logic/bomqtyreserved.md) | read |  |  |
-| routine | [BOMQtyOnHand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | [Bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BomqtyonhandASI](../../../source/logic/bomqtyonhandasi.md) | read |  |  |
-| routine | [Bomqtyordered](../../../source/logic/bomqtyordered.md) | read |  |  |
-| routine | [BomqtyorderedASI](../../../source/logic/bomqtyorderedasi.md) | read |  |  |
-| routine | [Bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |  |  |
-| routine | [BomqtyreservedASI](../../../source/logic/bomqtyreservedasi.md) | read |  |  |
-| routine | `M_INOUT_CANDIDATE_V` | read |  |  |
-| routine | [M_Product_Delete](../../../source/logic/m_product_delete.md) | read |  |  |
-| routine | [bompricelimit](../../../source/logic/bompricelimit.md) | read |  |  |
-| routine | [bompricelist](../../../source/logic/bompricelist.md) | read |  |  |
-| routine | [bompricestd](../../../source/logic/bompricestd.md) | read |  |  |
-| routine | [bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [bomqtyordered](../../../source/logic/bomqtyordered.md) | read |  |  |
-| routine | [bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |  |  |
-| routine | `c_invoice_createfrom_v` | read |  |  |
-| routine | `c_invoice_linetax_v` | read |  |  |
-| routine | `c_invoice_linetax_vt` | read |  |  |
-| routine | `c_order_linetax_v` | read |  |  |
-| routine | `c_order_linetax_vt` | read |  |  |
-| routine | `c_project_details_v` | read |  |  |
-| routine | `c_project_details_vt` | read |  |  |
-| routine | `c_rfqresponseline_v` | read |  |  |
-| routine | `c_rfqresponseline_vt` | read |  |  |
-| routine | `m_inout_candidate_v` | read |  |  |
-| routine | `m_inout_createfrom_v` | read |  |  |
-| routine | `m_inout_line_v` | read |  |  |
-| routine | `m_inout_line_vt` | read |  |  |
-| routine | `m_inout_lineconfirm_v` | read |  |  |
-| routine | `m_inout_lineconfirm_vt` | read |  |  |
-| routine | `m_movement_candidate_v` | read |  |  |
-| routine | `m_packagelines_avail_v` | read |  |  |
-| routine | `m_product_stock_v` | read |  |  |
-| routine | `m_product_substituterelated_v` | read |  |  |
-| routine | [prodqtyordered](../../../source/logic/prodqtyordered.md) | read |  |  |
-| routine | [prodqtyreserved](../../../source/logic/prodqtyreserved.md) | read |  |  |
-| routine | `rv_c_invoiceline` | read |  |  |
-| routine | `rv_cost` | read |  |  |
-| routine | `rv_costdetail` | read |  |  |
-| routine | `rv_costsummary` | read |  |  |
-| routine | `rv_fact_acct` | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
-| routine | `rv_m_forecast` | read |  |  |
-| routine | `rv_m_product_whereused_v` | read |  |  |
-| routine | `rv_m_transaction` | read |  |  |
-| routine | `rv_pp_mrp` | read |  |  |
-| routine | `rv_pp_order` | read |  |  |
-| routine | `rv_pp_order_receipt_issue` | read |  |  |
-| routine | `rv_pp_order_storage` | read |  |  |
-| routine | `rv_storage` | read |  |  |
-| routine | `rv_storage_per_product` | read |  |  |
-| routine | `rv_transaction` | read |  |  |
-| routine | `rv_warehouseprice` | read |  |  |
-| routine | `x_packagelineweight` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read, update |
+| component | `org.adempiere.base.callout` | read |
+| component | `org.adempiere.ui` | read |
+| component | `org.adempiere.ui.zk` | read |
+| routine | [BOMPRICELIMIT](../../../source/logic/bompricelimit.md) | read |
+| routine | [BOMPRICELIST](../../../source/logic/bompricelist.md) | read |
+| routine | [BOMPRICESTD](../../../source/logic/bompricestd.md) | read |
+| routine | [BOMQTYONHAND](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) | read |
+| routine | [BOMQTYORDERED](../../../source/logic/bomqtyordered.md) | read |
+| routine | [BOMQTYRESERVED](../../../source/logic/bomqtyreserved.md) | read |
+| routine | [BOMQtyOnHand](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) | read |
+| routine | [Bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [BomqtyonhandASI](../../../source/logic/bomqtyonhandasi.md) | read |
+| routine | [Bomqtyordered](../../../source/logic/bomqtyordered.md) | read |
+| routine | [BomqtyorderedASI](../../../source/logic/bomqtyorderedasi.md) | read |
+| routine | [Bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |
+| routine | [BomqtyreservedASI](../../../source/logic/bomqtyreservedasi.md) | read |
+| routine | `M_INOUT_CANDIDATE_V` | read |
+| routine | [M_Product_Delete](../../../source/logic/m_product_delete.md) | read |
+| routine | [bompricelimit](../../../source/logic/bompricelimit.md) | read |
+| routine | [bompricelist](../../../source/logic/bompricelist.md) | read |
+| routine | [bompricestd](../../../source/logic/bompricestd.md) | read |
+| routine | [bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [bomqtyordered](../../../source/logic/bomqtyordered.md) | read |
+| routine | [bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |
+| routine | `c_invoice_createfrom_v` | read |
+| routine | `c_invoice_linetax_v` | read |
+| routine | `c_invoice_linetax_vt` | read |
+| routine | `c_order_linetax_v` | read |
+| routine | `c_order_linetax_vt` | read |
+| routine | `c_project_details_v` | read |
+| routine | `c_project_details_vt` | read |
+| routine | `c_rfqresponseline_v` | read |
+| routine | `c_rfqresponseline_vt` | read |
+| routine | `m_inout_candidate_v` | read |
+| routine | `m_inout_createfrom_v` | read |
+| routine | `m_inout_line_v` | read |
+| routine | `m_inout_line_vt` | read |
+| routine | `m_inout_lineconfirm_v` | read |
+| routine | `m_inout_lineconfirm_vt` | read |
+| routine | `m_movement_candidate_v` | read |
+| routine | `m_packagelines_avail_v` | read |
+| routine | `m_product_stock_v` | read |
+| routine | `m_product_substituterelated_v` | read |
+| routine | [prodqtyordered](../../../source/logic/prodqtyordered.md) | read |
+| routine | [prodqtyreserved](../../../source/logic/prodqtyreserved.md) | read |
+| routine | `rv_c_invoiceline` | read |
+| routine | `rv_cost` | read |
+| routine | `rv_costdetail` | read |
+| routine | `rv_costsummary` | read |
+| routine | `rv_fact_acct` | read |
+| routine | `rv_fact_adaxa` | read |
+| routine | `rv_m_forecast` | read |
+| routine | `rv_m_product_whereused_v` | read |
+| routine | `rv_m_transaction` | read |
+| routine | `rv_pp_mrp` | read |
+| routine | `rv_pp_order` | read |
+| routine | `rv_pp_order_receipt_issue` | read |
+| routine | `rv_pp_order_storage` | read |
+| routine | `rv_storage` | read |
+| routine | `rv_storage_per_product` | read |
+| routine | `rv_transaction` | read |
+| routine | `rv_warehouseprice` | read |
+| routine | `x_packagelineweight` | read |
 
 ## Schema history
 
@@ -411,8 +424,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.IsPhantom.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.M_AttributeSetInstance_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_product.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

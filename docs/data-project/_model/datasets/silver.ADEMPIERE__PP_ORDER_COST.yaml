@@ -94,7 +94,8 @@ columns:
   - x
   rules:
   - id: DQ-14911
-    expression: COSTINGMETHOD IN ('A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x')
+    expression: COSTINGMETHOD is one of A Average PO, F Fifo, I Average Invoice, L Lifo, S Standard Costing, U User Defined,
+      i Last Invoice, p Last PO Price, x _
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_COST.COSTINGMETHOD

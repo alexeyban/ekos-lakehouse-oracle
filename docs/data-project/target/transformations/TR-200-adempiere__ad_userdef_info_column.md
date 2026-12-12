@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.307b3d
+version: 2.4c01dc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-200 ADEMPIERE__AD_USERDEF_INFO_COLUMN
 
+How `silver_ADEMPIERE.AD_USERDEF_INFO_COLUMN` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-200 |
-| Input | `bronze_idem_ADEMPIERE.AD_USERDEF_INFO_COLUMN` (from [ADEMPIERE.AD_USERDEF_INFO_COLUMN](../../source/tables/adempiere.ad_userdef_info_column.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_USERDEF_INFO_COLUMN` (from [ADEMPIERE.AD_USERDEF_INFO_COLUMN](../../source/data-model/ad/ad_userdef_info_column.md)) |
 | Output | `silver_ADEMPIERE.AD_USERDEF_INFO_COLUMN` — [model page](../../target/silver/tables/adempiere__ad_userdef_info_column.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,21 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-116 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`ISAUTOCOMPLETE`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-117 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`ISDISPLAYED`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-118 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`ISMANDATORY`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-119 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`ISQUERYAFTERCHANGE`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-120 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`ISQUERYCRITERIA`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-121 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`ISREADONLY`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-122 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`QUERYOPERATOR`: accepted_values ['!=', '<', '<=', '=', '>', '>=', 'LIKE', 'Like'] (from application code). | accepted_values ['!=', '<', '<=', '=', '>', '>=', 'LIKE', 'Like']: not run |
-| CON-1053 | `silver_ADEMPIERE.AD_USERDEF_INFO_COLUMN`: `AD_CLIENT_ID`, `AD_INFOCOLUMN_ID`, `AD_ORG_ID`, `AD_USERDEF_INFO_COLUMN_ID`, `AD_USERDEF_INFO_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-1898 | `silver_ADEMPIERE.AD_USERDEF_INFO_COLUMN` has one row per `AD_USERDEF_INFO_COLUMN_ID`. | unique: not run |
-| CON-3214 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`AD_FIELDSTYLE_ID` references ADEMPIERE__AD_STYLE."AD_STYLE_ID". | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID": not run |
-| CON-3215 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`AD_INFOCOLUMN_ID` references ADEMPIERE__AD_INFOCOLUMN."AD_INFOCOLUMN_ID". | relationships → ADEMPIERE__AD_INFOCOLUMN."AD_INFOCOLUMN_ID": not run |
-| CON-3216 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-3217 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`AD_REFERENCE_VALUE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-3218 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`AD_USERDEF_INFO_ID` references ADEMPIERE__AD_USERDEF_INFO."AD_USERDEF_INFO_ID". | relationships → ADEMPIERE__AD_USERDEF_INFO."AD_USERDEF_INFO_ID": not run |
-| CON-3219 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`AD_VAL_RULE_ID` references ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID". | relationships → ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID": not run |
+| CON-122 | `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`QUERYOPERATOR`: accepted values `!=` !=, `<` &lt;, `<=` &lt;=, `=` =, `>` &gt;, `>=` &gt;=, `LIKE` Full Like, `Like` Like (from application code). | accepted values `!=` !=, `<` &lt;, `<=` &lt;=, `=` =, `>` &gt;, `>=` &gt;=, `LIKE` Full Like, `Like` Like: not run |
+| CON-1594 | `silver_ADEMPIERE.AD_USERDEF_INFO_COLUMN`: `AD_CLIENT_ID`, `AD_INFOCOLUMN_ID`, `AD_ORG_ID`, `AD_USERDEF_INFO_COLUMN_ID`, `AD_USERDEF_INFO_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2439 | `silver_ADEMPIERE.AD_USERDEF_INFO_COLUMN` has one row per `AD_USERDEF_INFO_COLUMN_ID`. | unique: not run |
+
+- **6 code assumption rules** of one kind, like `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`ISAUTOCOMPLETE`: accepted values `N` No, `Y` Yes (from application code) on `ISAUTOCOMPLETE`, `ISDISPLAYED`, `ISMANDATORY`, `ISQUERYAFTERCHANGE`, `ISQUERYCRITERIA`, `ISREADONLY` (CON-116 to CON-121; tests: not run 6).
+- **6 foreign key rules** of one kind, like `ADEMPIERE__AD_USERDEF_INFO_COLUMN`.`AD_FIELDSTYLE_ID` references ADEMPIERE__AD_STYLE."AD_STYLE_ID" on `AD_FIELDSTYLE_ID`, `AD_INFOCOLUMN_ID`, `AD_REFERENCE_ID`, `AD_REFERENCE_VALUE_ID`, `AD_USERDEF_INFO_ID`, `AD_VAL_RULE_ID` (CON-3755 to CON-3760; tests: not run 6).
 
 ## Error handling
 
@@ -71,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_userdef_info_column-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.db2685
+version: 2.0bbef8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_DOCTYPE
@@ -22,54 +22,54 @@ Application model: `org.compiere.model.X_C_DocType`, access level 6 - System - C
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_doctype_id` | numeric(10,0) | PK | yes | Document Type |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `printname` | character varying(60) |  | yes | Print Text |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `docbasetype` | character(3) |  | yes | Document Base Type |  |  |  |
-| `issotrx` | character(1) |  | yes | Sales Transaction |  |  |  |
-| `docsubtypeso` | character(2) |  |  | SO Sub Type |  |  |  |
-| `hasproforma` | character(1) |  |  | Pro forma Invoice |  |  |  |
-| `c_doctypeproforma_id` | numeric(10,0) |  |  | Document Type for ProForma | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `c_doctypeshipment_id` | numeric(10,0) |  |  | Document Type for Shipment | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `c_doctypeinvoice_id` | numeric(10,0) |  |  | Document Type for Invoice | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `isdocnocontrolled` | character(1) |  | yes | Document is Number Controlled |  |  |  |
-| `docnosequence_id` | numeric(10,0) |  |  | Document Sequence | [AD_SEQUENCE](../../../source/data-model/ad/ad_sequence.md) |  |  |
-| `gl_category_id` | numeric(10,0) |  | yes | GL Category | [GL_CATEGORY](../../../source/data-model/gl/gl_category.md) |  |  |
-| `hascharges` | character(1) |  | yes | Charges |  |  |  |
-| `documentnote` | character varying(2000) |  |  | Document Note |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `documentcopies` | numeric(10,0) |  | yes | Document Copies |  |  |  |
-| `ad_printformat_id` | numeric(10,0) |  |  | Print Format | [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  |
-| `isdefaultcounterdoc` | character(1) |  | yes | Default Counter Document |  |  |  |
-| `isshipconfirm` | character(1) |  | yes | Ship/Receipt Confirmation |  |  |  |
-| `ispickqaconfirm` | character(1) |  | yes | Pick/QA Confirmation |  |  |  |
-| `isintransit` | character(1) |  | yes | In Transit |  |  |  |
-| `issplitwhendifference` | character(1) |  | yes | Split when Difference |  |  |  |
-| `c_doctypedifference_id` | numeric(10,0) |  |  | Difference Document | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `iscreatecounter` | character(1) |  | yes | Create Counter Document |  |  |  |
-| `isindexed` | character(1) |  | yes | Indexed |  |  |  |
-| `isoverwriteseqoncomplete` | character(1) |  |  | Overwrite Sequence on Complete |  |  |  |
-| `definitesequence_id` | numeric(10,0) |  |  | Definite Sequence | [AD_SEQUENCE](../../../source/data-model/ad/ad_sequence.md) |  |  |
-| `isoverwritedateoncomplete` | character(1) |  |  | Overwrite Date on Complete |  |  |  |
-| `ispreparesplitdocument` | character(1) |  | yes | Prepare Split Document |  |  |  |
-| `c_doctype_uu` | character varying(36) |  |  | C_DocType_UU |  |  |  |
-| `ischargeorproductmandatory` | character(1) |  |  | Mandatory Charge or Product |  |  |  |
-| `docsubtypeinv` | character varying(2) |  |  | Inv Sub Type |  |  |  |
-| `isnopricelistcheck` | character(1) |  |  | Allow Product Without Price List |  |  |  |
-| `isautogenerateinout` | character(1) |  | yes | Generate Shipment |  |  |  |
-| `isautogenerateinvoice` | character(1) |  | yes | Generate Invoice |  |  |  |
+44 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_doctype_id` | Document Type | numeric(10,0) | PK | yes |  | Document type or rules |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `printname` | Print Text | character varying(60) |  | yes |  | The label text to be printed on a document or correspondence. |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `docbasetype` | Document Base Type | character(3) |  | yes | `APC` AP Credit Memo, `API` AP Invoice, `APP` AP Payment, [29 more](#codes) | Logical type of document |
+| `issotrx` | Sales Transaction | character(1) |  | yes | `Y` yes, `N` no | This is a Sales Transaction; default `'Y'::bpchar` |
+| `docsubtypeso` | SO Sub Type | character(2) |  |  | `OB` Quotation, `ON` Proposal, `PR` Prepay Order, [5 more](#codes) | Sales Order Sub Type |
+| `hasproforma` | Pro forma Invoice | character(1) |  |  | `Y` yes, `N` no | Indicates if Pro Forma Invoices can be generated from this document; default `'N'::bpchar` |
+| `c_doctypeproforma_id` | Document Type for ProForma | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) (code) |  |  | Document type used for pro forma invoices generated from this sales document |
+| `c_doctypeshipment_id` | Document Type for Shipment | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) (code) |  |  | Document type used for shipments generated from this sales document |
+| `c_doctypeinvoice_id` | Document Type for Invoice | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  | Document type used for invoices generated from this sales document |
+| `isdocnocontrolled` | Document is Number Controlled | character(1) |  | yes | `Y` yes, `N` no | The document has a document sequence; default `'N'::bpchar` |
+| `docnosequence_id` | Document Sequence | numeric(10,0) | → [AD_SEQUENCE](../../../source/data-model/ad/ad_sequence.md) |  |  | Document sequence determines the numbering of documents |
+| `gl_category_id` | GL Category | numeric(10,0) | → [GL_CATEGORY](../../../source/data-model/gl/gl_category.md) | yes |  | General Ledger Category |
+| `hascharges` | Charges | character(1) |  | yes | `Y` yes, `N` no | Charges can be added to the document; default `'N'::bpchar` |
+| `documentnote` | Document Note | character varying(2000) |  |  |  | Additional information for a Document |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `documentcopies` | Document Copies | numeric(10,0) |  | yes |  | Number of copies to be printed |
+| `ad_printformat_id` | Print Format | numeric(10,0) | → [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  | Data Print Format |
+| `isdefaultcounterdoc` | Default Counter Document | character(1) |  | yes | `Y` yes, `N` no | The document type is the default counter document type; default `'N'::bpchar` |
+| `isshipconfirm` | Ship/Receipt Confirmation | character(1) |  | yes | `Y` yes, `N` no | Require Ship or Receipt Confirmation before processing; default `'N'::bpchar` |
+| `ispickqaconfirm` | Pick/QA Confirmation | character(1) |  | yes | `Y` yes, `N` no | Require Pick or QA Confirmation before processing; default `'N'::bpchar` |
+| `isintransit` | In Transit | character(1) |  | yes | `Y` yes, `N` no | Movement is in transit; default `'N'::bpchar` |
+| `issplitwhendifference` | Split when Difference | character(1) |  | yes | `Y` yes, `N` no | Split document when there is a difference; default `'N'::bpchar` |
+| `c_doctypedifference_id` | Difference Document | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) (code) |  |  | Document type for generating in dispute Shipments |
+| `iscreatecounter` | Create Counter Document | character(1) |  | yes | `Y` yes, `N` no | Create Counter Document; default `'Y'::bpchar` |
+| `isindexed` | Indexed | character(1) |  | yes | `Y` yes, `N` no | Index the document for the internal search engine; default `'Y'::bpchar` |
+| `isoverwriteseqoncomplete` | Overwrite Sequence on Complete | character(1) |  |  | `Y` yes, `N` no | Overwrite Sequence on Complete; default `'N'::bpchar` |
+| `definitesequence_id` | Definite Sequence | numeric(10,0) | → [AD_SEQUENCE](../../../source/data-model/ad/ad_sequence.md) (code) |  |  | Definite Sequence |
+| `isoverwritedateoncomplete` | Overwrite Date on Complete | character(1) |  |  | `Y` yes, `N` no | Overwrite Date on Complete; default `'N'::bpchar` |
+| `ispreparesplitdocument` | Prepare Split Document | character(1) |  | yes | `Y` yes, `N` no | Prepare generated split shipment/receipt document; default `'Y'::bpchar` |
+| `c_doctype_uu` | C_DocType_UU | character varying(36) |  |  |  | C_DocType_UU; default `NULL::character varying` |
+| `ischargeorproductmandatory` | Mandatory Charge or Product | character(1) |  |  | `Y` yes, `N` no | Mandatory Charge or Product; default `'N'::bpchar` |
+| `docsubtypeinv` | Inv Sub Type | character varying(2) |  |  | `CA` Cost Adjustment, `IU` Internal Use Inventory, `PI` Physical Inventory | Inventory Sub Type; default `NULL::character varying` |
+| `isnopricelistcheck` | Allow Product Without Price List | character(1) |  |  | `Y` yes, `N` no | Allow Product Without Price List; default `'N'::bpchar` |
+| `isautogenerateinout` | Generate Shipment | character(1) |  | yes | `Y` yes, `N` no | Automatically Generate Shipment after (Sales/Purchase) Order completed; default `'N'::bpchar` |
+| `isautogenerateinvoice` | Generate Invoice | character(1) |  | yes | `Y` yes, `N` no | Automatically Generate Invoice after (Sales/Purchase) Order completed; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -184,6 +184,56 @@ erDiagram
 
 17 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DOCBASETYPE` | `APC` | AP Credit Memo |
+| `DOCBASETYPE` | `API` | AP Invoice |
+| `DOCBASETYPE` | `APP` | AP Payment |
+| `DOCBASETYPE` | `ARC` | AR Credit Memo |
+| `DOCBASETYPE` | `ARF` | AR Pro Forma Invoice |
+| `DOCBASETYPE` | `ARI` | AR Invoice |
+| `DOCBASETYPE` | `ARR` | AR Receipt |
+| `DOCBASETYPE` | `CMA` | Payment Allocation |
+| `DOCBASETYPE` | `CMB` | Bank Statement |
+| `DOCBASETYPE` | `CMC` | Cash Journal |
+| `DOCBASETYPE` | `DOO` | Distribution Order |
+| `DOCBASETYPE` | `FAA` | Fixed Assets Addition |
+| `DOCBASETYPE` | `FAD` | Fixed Assets Disposal |
+| `DOCBASETYPE` | `FDP` | Fixed Assets Depreciation |
+| `DOCBASETYPE` | `GLD` | GL Document |
+| `DOCBASETYPE` | `GLJ` | GL Journal |
+| `DOCBASETYPE` | `HRP` | Payroll |
+| `DOCBASETYPE` | `MCC` | Manufacturing Cost Collector |
+| `DOCBASETYPE` | `MMI` | Material Physical Inventory |
+| `DOCBASETYPE` | `MMM` | Material Movement |
+| `DOCBASETYPE` | `MMP` | Material Production |
+| `DOCBASETYPE` | `MMR` | Material Receipt |
+| `DOCBASETYPE` | `MMS` | Material Delivery |
+| `DOCBASETYPE` | `MOF` | Maintenance Order |
+| `DOCBASETYPE` | `MOP` | Manufacturing Order |
+| `DOCBASETYPE` | `MQO` | Quality Order |
+| `DOCBASETYPE` | `MXI` | Match Invoice |
+| `DOCBASETYPE` | `MXP` | Match PO |
+| `DOCBASETYPE` | `PJI` | Project Issue |
+| `DOCBASETYPE` | `POO` | Purchase Order |
+| `DOCBASETYPE` | `POR` | Purchase Requisition |
+| `DOCBASETYPE` | `SOO` | Sales Order |
+| `DOCSUBTYPEINV` | `CA` | Cost Adjustment |
+| `DOCSUBTYPEINV` | `IU` | Internal Use Inventory |
+| `DOCSUBTYPEINV` | `PI` | Physical Inventory |
+| `DOCSUBTYPESO` | `OB` | Quotation |
+| `DOCSUBTYPESO` | `ON` | Proposal |
+| `DOCSUBTYPESO` | `PR` | Prepay Order |
+| `DOCSUBTYPESO` | `RM` | Return Material |
+| `DOCSUBTYPESO` | `SO` | Standard Order |
+| `DOCSUBTYPESO` | `WI` | On Credit Order |
+| `DOCSUBTYPESO` | `WP` | Warehouse Order |
+| `DOCSUBTYPESO` | `WR` | POS Order |
+
 ## How it changes
 
 - updates: **po_only**
@@ -196,38 +246,40 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [AD_Sequence_DocType](../../../source/logic/ad_sequence_doctype.md) | read |  |  |
-| routine | `C_ORDER_HEADER_V` | read |  |  |
-| routine | `M_INOUT_CANDIDATE_V` | read |  |  |
-| routine | `M_INOUT_HEADER_V` | read |  |  |
-| routine | [asu_get1099bucket](../../../source/logic/asu_get1099bucket.md) | read |  |  |
-| routine | `c_dunning_line_v` | read |  |  |
-| routine | `c_invoice_candidate_v` | read |  |  |
-| routine | `c_invoice_header_v` | read |  |  |
-| routine | `c_invoice_v` | read |  |  |
-| routine | `c_invoice_v1` | read |  |  |
-| routine | `c_order_header_v` | read |  |  |
-| routine | `c_payselection_check_v` | read |  |  |
-| routine | `dd_order_header_v` | read |  |  |
-| routine | [get1099bucket](../../../source/logic/get1099bucket.md) | read |  |  |
-| routine | `m_inout_candidate_v` | read |  |  |
-| routine | `m_inout_header_v` | read |  |  |
-| routine | `m_inoutconfirm_v` | read |  |  |
-| routine | `m_movement_candidate_v` | read |  |  |
-| routine | `pp_order_bom_header_v` | read |  |  |
-| routine | `pp_order_header_v` | read |  |  |
-| routine | `pp_order_workflow_header_v` | read |  |  |
-| routine | `pp_order_workflow_header_vt` | read |  |  |
-| routine | `rv_c_invoice` | read |  |  |
-| routine | `rv_c_invoicetax` | read |  |  |
-| routine | `rv_unposted` | read |  |  |
+declared: read (all 30 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.callout` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.ui` |
+| component | `org.adempiere.ui.zk` |
+| routine | [AD_Sequence_DocType](../../../source/logic/ad_sequence_doctype.md) |
+| routine | `C_ORDER_HEADER_V` |
+| routine | `M_INOUT_CANDIDATE_V` |
+| routine | `M_INOUT_HEADER_V` |
+| routine | [asu_get1099bucket](../../../source/logic/asu_get1099bucket.md) |
+| routine | `c_dunning_line_v` |
+| routine | `c_invoice_candidate_v` |
+| routine | `c_invoice_header_v` |
+| routine | `c_invoice_v` |
+| routine | `c_invoice_v1` |
+| routine | `c_order_header_v` |
+| routine | `c_payselection_check_v` |
+| routine | `dd_order_header_v` |
+| routine | [get1099bucket](../../../source/logic/get1099bucket.md) |
+| routine | `m_inout_candidate_v` |
+| routine | `m_inout_header_v` |
+| routine | `m_inoutconfirm_v` |
+| routine | `m_movement_candidate_v` |
+| routine | `pp_order_bom_header_v` |
+| routine | `pp_order_header_v` |
+| routine | `pp_order_workflow_header_v` |
+| routine | `pp_order_workflow_header_vt` |
+| routine | `rv_c_invoice` |
+| routine | `rv_c_invoicetax` |
+| routine | `rv_unposted` |
 
 ## Schema history
 
@@ -258,8 +310,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.IsAlwaysPosted` | unexplained |
 | `model_column_missing` | `columns.IsCanBeReactivated` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_doctype.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

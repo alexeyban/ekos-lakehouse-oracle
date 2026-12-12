@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8a21a8
+version: 2.bc4bfd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__U_WEB_PROPERTIES
 
+The silver table `silver_ADEMPIERE.U_WEB_PROPERTIES` holds the source table `ADEMPIERE.U_WEB_PROPERTIES` cleaned and typed for use: 11 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.U_WEB_PROPERTIES](../../../source/tables/adempiere.u_web_properties.md) |
+| Source | [ADEMPIERE.U_WEB_PROPERTIES](../../../source/data-model/u/u_web_properties.md) |
 | Bronze | `bronze_idem_ADEMPIERE.U_WEB_PROPERTIES` |
 | Relation | `silver_ADEMPIERE.U_WEB_PROPERTIES` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__U_WEB_PROPERTIES.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `U_WEB_PROPERTIES_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.U_WEB_PROPERTIES.U_WEB_PROPERTIES_ID](../../../source/tables/adempiere.u_web_properties.md) | `latest."u_web_properties_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.U_WEB_PROPERTIES.AD_CLIENT_ID](../../../source/tables/adempiere.u_web_properties.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.U_WEB_PROPERTIES.AD_ORG_ID](../../../source/tables/adempiere.u_web_properties.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.U_WEB_PROPERTIES.ISACTIVE](../../../source/tables/adempiere.u_web_properties.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.U_WEB_PROPERTIES.CREATED](../../../source/tables/adempiere.u_web_properties.md) | `latest."created"` |
-| `CREATEDBY` | `decimal(38,0)` |  | not_null | [ADEMPIERE.U_WEB_PROPERTIES.CREATEDBY](../../../source/tables/adempiere.u_web_properties.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.U_WEB_PROPERTIES.UPDATED](../../../source/tables/adempiere.u_web_properties.md) | `latest."updated"` |
-| `UPDATEDBY` | `decimal(38,0)` |  | not_null | [ADEMPIERE.U_WEB_PROPERTIES.UPDATEDBY](../../../source/tables/adempiere.u_web_properties.md) | `latest."updatedby"` |
-| `U_KEY` | `varchar` |  | not_null | [ADEMPIERE.U_WEB_PROPERTIES.U_KEY](../../../source/tables/adempiere.u_web_properties.md) | `latest."u_key"` |
-| `U_VALUE` | `varchar` |  | not_null | [ADEMPIERE.U_WEB_PROPERTIES.U_VALUE](../../../source/tables/adempiere.u_web_properties.md) | `latest."u_value"` |
-| `U_WEB_PROPERTIES_UU` | `varchar` |  |  | [ADEMPIERE.U_WEB_PROPERTIES.U_WEB_PROPERTIES_UU](../../../source/tables/adempiere.u_web_properties.md) | `latest."u_web_properties_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `U_WEB_PROPERTIES_ID` | `bigint` | unique, not_null | [ADEMPIERE.U_WEB_PROPERTIES.U_WEB_PROPERTIES_ID](../../../source/data-model/u/u_web_properties.md) | `latest."u_web_properties_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.U_WEB_PROPERTIES.AD_CLIENT_ID](../../../source/data-model/u/u_web_properties.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.U_WEB_PROPERTIES.AD_ORG_ID](../../../source/data-model/u/u_web_properties.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.U_WEB_PROPERTIES.ISACTIVE](../../../source/data-model/u/u_web_properties.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.U_WEB_PROPERTIES.CREATED](../../../source/data-model/u/u_web_properties.md) | `latest."created"` |
+| `CREATEDBY` | `decimal(38,0)` | not_null | [ADEMPIERE.U_WEB_PROPERTIES.CREATEDBY](../../../source/data-model/u/u_web_properties.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.U_WEB_PROPERTIES.UPDATED](../../../source/data-model/u/u_web_properties.md) | `latest."updated"` |
+| `UPDATEDBY` | `decimal(38,0)` | not_null | [ADEMPIERE.U_WEB_PROPERTIES.UPDATEDBY](../../../source/data-model/u/u_web_properties.md) | `latest."updatedby"` |
+| `U_KEY` | `varchar` | not_null | [ADEMPIERE.U_WEB_PROPERTIES.U_KEY](../../../source/data-model/u/u_web_properties.md) | `latest."u_key"` |
+| `U_VALUE` | `varchar` | not_null | [ADEMPIERE.U_WEB_PROPERTIES.U_VALUE](../../../source/data-model/u/u_web_properties.md) | `latest."u_value"` |
+| `U_WEB_PROPERTIES_UU` | `varchar` |  | [ADEMPIERE.U_WEB_PROPERTIES.U_WEB_PROPERTIES_UU](../../../source/data-model/u/u_web_properties.md) | `latest."u_web_properties_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `U_WEB_PROPERTIES_ID` | unique | primary-key | the source's primary key | — |
-| `U_WEB_PROPERTIES_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `U_KEY` | not_null | not-null | the source column is NOT NULL | — |
-| `U_VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `U_WEB_PROPERTIES_ID` | unique | primary-key | the source's primary key |
+| `U_WEB_PROPERTIES_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `U_KEY` | not_null | not-null | the source column is NOT NULL |
+| `U_VALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -198,7 +198,7 @@ columns:
   - TOTP
   rules:
   - id: DQ-11711
-    expression: METHOD IN ('EMail', 'TOTP')
+    expression: METHOD is one of EMail EMail, TOTP Time-Based One-Time Password
     dimension: Validity
   - id: DQ-11712
     expression: METHOD IS NOT NULL
@@ -220,7 +220,7 @@ columns:
   - L
   rules:
   - id: DQ-11714
-    expression: MFATYPE IN ('A', 'H', 'K', 'L')
+    expression: MFATYPE is one of A Something you Are (Biometrics), H Something you Have, K Something you Know, L Location
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.MFA_METHOD.MFATYPE
@@ -261,7 +261,7 @@ columns:
   - S
   rules:
   - id: DQ-11713
-    expression: MFATIMEPROVIDER IN ('N', 'S')
+    expression: MFATIMEPROVIDER is one of N Ntp, S System
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.MFA_METHOD.MFATIMEPROVIDER

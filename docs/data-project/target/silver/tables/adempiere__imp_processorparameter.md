@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c86e80
+version: 2.c624bf
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__IMP_PROCESSORPARAMETER
 
+The silver table `silver_ADEMPIERE.IMP_PROCESSORPARAMETER` holds the source table `ADEMPIERE.IMP_PROCESSORPARAMETER` cleaned and typed for use: 15 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.IMP_PROCESSORPARAMETER](../../../source/tables/adempiere.imp_processorparameter.md) |
+| Source | [ADEMPIERE.IMP_PROCESSORPARAMETER](../../../source/data-model/imp/imp_processorparameter.md) |
 | Bronze | `bronze_idem_ADEMPIERE.IMP_PROCESSORPARAMETER` |
 | Relation | `silver_ADEMPIERE.IMP_PROCESSORPARAMETER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__IMP_PROCESSORPARAMETER.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `IMP_PROCESSORPARAMETER_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.IMP_PROCESSORPARAMETER_ID](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."imp_processorparameter_id"` |
-| `IMP_PROCESSOR_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__IMP_PROCESSOR."IMP_PROCESSOR_ID" | [ADEMPIERE.IMP_PROCESSORPARAMETER.IMP_PROCESSOR_ID](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."imp_processor_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.AD_CLIENT_ID](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.AD_ORG_ID](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.ISACTIVE](../../../source/tables/adempiere.imp_processorparameter.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.CREATED](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.CREATEDBY](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.UPDATED](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.UPDATEDBY](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.VALUE](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."value"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.NAME](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.IMP_PROCESSORPARAMETER.DESCRIPTION](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.IMP_PROCESSORPARAMETER.HELP](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."help"` |
-| `PARAMETERVALUE` | `varchar` |  |  | [ADEMPIERE.IMP_PROCESSORPARAMETER.PARAMETERVALUE](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."parametervalue"` |
-| `IMP_PROCESSORPARAMETER_UU` | `varchar` |  |  | [ADEMPIERE.IMP_PROCESSORPARAMETER.IMP_PROCESSORPARAMETER_UU](../../../source/tables/adempiere.imp_processorparameter.md) | `latest."imp_processorparameter_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `IMP_PROCESSORPARAMETER_ID` | `bigint` | unique, not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.IMP_PROCESSORPARAMETER_ID](../../../source/data-model/imp/imp_processorparameter.md) | `latest."imp_processorparameter_id"` |
+| `IMP_PROCESSOR_ID` | `bigint` | not_null, relationships → ADEMPIERE__IMP_PROCESSOR."IMP_PROCESSOR_ID" | [ADEMPIERE.IMP_PROCESSORPARAMETER.IMP_PROCESSOR_ID](../../../source/data-model/imp/imp_processorparameter.md) | `latest."imp_processor_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.AD_CLIENT_ID](../../../source/data-model/imp/imp_processorparameter.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.AD_ORG_ID](../../../source/data-model/imp/imp_processorparameter.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.ISACTIVE](../../../source/data-model/imp/imp_processorparameter.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.CREATED](../../../source/data-model/imp/imp_processorparameter.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.CREATEDBY](../../../source/data-model/imp/imp_processorparameter.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.UPDATED](../../../source/data-model/imp/imp_processorparameter.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.UPDATEDBY](../../../source/data-model/imp/imp_processorparameter.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.VALUE](../../../source/data-model/imp/imp_processorparameter.md) | `latest."value"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.IMP_PROCESSORPARAMETER.NAME](../../../source/data-model/imp/imp_processorparameter.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.IMP_PROCESSORPARAMETER.DESCRIPTION](../../../source/data-model/imp/imp_processorparameter.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.IMP_PROCESSORPARAMETER.HELP](../../../source/data-model/imp/imp_processorparameter.md) | `latest."help"` |
+| `PARAMETERVALUE` | `varchar` |  | [ADEMPIERE.IMP_PROCESSORPARAMETER.PARAMETERVALUE](../../../source/data-model/imp/imp_processorparameter.md) | `latest."parametervalue"` |
+| `IMP_PROCESSORPARAMETER_UU` | `varchar` |  | [ADEMPIERE.IMP_PROCESSORPARAMETER.IMP_PROCESSORPARAMETER_UU](../../../source/data-model/imp/imp_processorparameter.md) | `latest."imp_processorparameter_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `IMP_PROCESSORPARAMETER_ID` | unique | primary-key | the source's primary key | — |
-| `IMP_PROCESSORPARAMETER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `IMP_PROCESSOR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `IMP_PROCESSOR_ID` | relationships → ADEMPIERE__IMP_PROCESSOR."IMP_PROCESSOR_ID" | foreign-key | foreign key IMPPROCESSOR_IMPPROCESSORPARAM | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `IMP_PROCESSORPARAMETER_ID` | unique | primary-key | the source's primary key |
+| `IMP_PROCESSORPARAMETER_ID` | not_null | not-null | the source column is NOT NULL |
+| `IMP_PROCESSOR_ID` | not_null | not-null | the source column is NOT NULL |
+| `IMP_PROCESSOR_ID` | relationships → ADEMPIERE__IMP_PROCESSOR."IMP_PROCESSOR_ID" | foreign-key | foreign key IMPPROCESSOR_IMPPROCESSORPARAM |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.123ad9
+version: 2.55f83a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-457 ADEMPIERE__C_ORDERPAYSCHEDULE
 
+How `silver_ADEMPIERE.C_ORDERPAYSCHEDULE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-457 |
-| Input | `bronze_idem_ADEMPIERE.C_ORDERPAYSCHEDULE` (from [ADEMPIERE.C_ORDERPAYSCHEDULE](../../source/tables/adempiere.c_orderpayschedule.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_ORDERPAYSCHEDULE` (from [ADEMPIERE.C_ORDERPAYSCHEDULE](../../source/data-model/c/c_orderpayschedule.md)) |
 | Output | `silver_ADEMPIERE.C_ORDERPAYSCHEDULE` — [model page](../../target/silver/tables/adempiere__c_orderpayschedule.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,10 +48,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1309 | `silver_ADEMPIERE.C_ORDERPAYSCHEDULE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ORDERPAYSCHEDULE_ID`, `C_ORDER_ID`, `DISCOUNTAMT`, `DISCOUNTDATE`, `DUEAMT`, `DUEDATE`, `ISACTIVE`, `ISVALID`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
-| CON-2153 | `silver_ADEMPIERE.C_ORDERPAYSCHEDULE` has one row per `C_ORDERPAYSCHEDULE_ID`. | unique: not run |
-| CON-4307 | `ADEMPIERE__C_ORDERPAYSCHEDULE`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
-| CON-4308 | `ADEMPIERE__C_ORDERPAYSCHEDULE`.`C_PAYSCHEDULE_ID` references ADEMPIERE__C_PAYSCHEDULE."C_PAYSCHEDULE_ID". | relationships → ADEMPIERE__C_PAYSCHEDULE."C_PAYSCHEDULE_ID": not run |
+| CON-1850 | `silver_ADEMPIERE.C_ORDERPAYSCHEDULE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ORDERPAYSCHEDULE_ID`, `C_ORDER_ID`, `DISCOUNTAMT`, `DISCOUNTDATE`, `DUEAMT`, `DUEDATE`, `ISACTIVE`, `ISVALID`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
+| CON-2694 | `silver_ADEMPIERE.C_ORDERPAYSCHEDULE` has one row per `C_ORDERPAYSCHEDULE_ID`. | unique: not run |
+| CON-4848 | `ADEMPIERE__C_ORDERPAYSCHEDULE`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
+| CON-4849 | `ADEMPIERE__C_ORDERPAYSCHEDULE`.`C_PAYSCHEDULE_ID` references ADEMPIERE__C_PAYSCHEDULE."C_PAYSCHEDULE_ID". | relationships → ADEMPIERE__C_PAYSCHEDULE."C_PAYSCHEDULE_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_orderpayschedule-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

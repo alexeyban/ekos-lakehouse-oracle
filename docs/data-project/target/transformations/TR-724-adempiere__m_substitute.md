@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.4f50d1
+version: 2.ac4c8a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-724 ADEMPIERE__M_SUBSTITUTE
 
+How `silver_ADEMPIERE.M_SUBSTITUTE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-724 |
-| Input | `bronze_idem_ADEMPIERE.M_SUBSTITUTE` (from [ADEMPIERE.M_SUBSTITUTE](../../source/tables/adempiere.m_substitute.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_SUBSTITUTE` (from [ADEMPIERE.M_SUBSTITUTE](../../source/data-model/m/m_substitute.md)) |
 | Output | `silver_ADEMPIERE.M_SUBSTITUTE` — [model page](../../target/silver/tables/adempiere__m_substitute.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,12 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1574 | `silver_ADEMPIERE.M_SUBSTITUTE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_PRODUCT_ID`, `SUBSTITUTE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2417 | `silver_ADEMPIERE.M_SUBSTITUTE` has one row per `M_PRODUCT_ID`, `SUBSTITUTE_ID`. | unique combination (M_PRODUCT_ID, SUBSTITUTE_ID): not run |
-| CON-5435 | `ADEMPIERE__M_SUBSTITUTE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-5436 | `ADEMPIERE__M_SUBSTITUTE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-5437 | `ADEMPIERE__M_SUBSTITUTE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-5438 | `ADEMPIERE__M_SUBSTITUTE`.`SUBSTITUTE_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-2115 | `silver_ADEMPIERE.M_SUBSTITUTE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_PRODUCT_ID`, `SUBSTITUTE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2958 | `silver_ADEMPIERE.M_SUBSTITUTE` has one row per `M_PRODUCT_ID`, `SUBSTITUTE_ID`. | unique combination (M_PRODUCT_ID, SUBSTITUTE_ID): not run |
+| CON-5976 | `ADEMPIERE__M_SUBSTITUTE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-5977 | `ADEMPIERE__M_SUBSTITUTE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-5978 | `ADEMPIERE__M_SUBSTITUTE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-5979 | `ADEMPIERE__M_SUBSTITUTE`.`SUBSTITUTE_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_substitute-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

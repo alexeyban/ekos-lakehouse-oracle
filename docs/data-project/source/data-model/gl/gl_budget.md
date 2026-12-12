@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.098689
+version: 2.1709f6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # GL_BUDGET
@@ -22,23 +22,25 @@ Application model: `org.compiere.model.X_GL_Budget`, access level 3 - Client - O
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `gl_budget_id` | numeric(10,0) | PK | yes | Budget |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isprimary` | character(1) |  | yes | Primary |  |  |  |
-| `budgetstatus` | character(1) |  |  | Budget Status |  |  |  |
-| `gl_budget_uu` | character varying(36) |  |  | GL_Budget_UU |  |  |  |
+13 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `gl_budget_id` | Budget | numeric(10,0) | yes |  | General Ledger Budget |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `isprimary` | Primary | character(1) | yes | `Y` yes, `N` no | Indicates if this is the primary budget; default `'Y'::bpchar` |
+| `budgetstatus` | Budget Status | character(1) |  | `A` Approved, `D` Draft | Indicates the current status of this budget |
+| `gl_budget_uu` | GL_Budget_UU | character varying(36) |  |  | GL_Budget_UU; default `NULL::character varying` |
+
+key is given for 1 of 13 rows only: `gl_budget_id` (PK).
 
 ## Check constraints
 
@@ -78,6 +80,15 @@ erDiagram
   GL_BUDGET ||--o{ PA_REPORTLINE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `BUDGETSTATUS` | `A` | Approved |
+| `BUDGETSTATUS` | `D` | Draft |
+
 ## How it changes
 
 - updates: **po_only**
@@ -115,8 +126,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.gl_budget.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -253,7 +253,7 @@ columns:
   - S
   rules:
   - id: DQ-14557
-    expression: LINETYPE IN ('B', 'C', 'S')
+    expression: LINETYPE is one of B Blank line, C Calculation, S Segment Value
     dimension: Validity
   - id: DQ-14558
     expression: LINETYPE IS NOT NULL
@@ -275,7 +275,8 @@ columns:
   - S
   rules:
   - id: DQ-14549
-    expression: CALCULATIONTYPE IN ('A', 'P', 'R', 'S')
+    expression: CALCULATIONTYPE is one of A Add (Op1+Op2), P Percentage (Op1 of Op2), R Add Range (Op1 to Op2), S Subtract
+      (Op1-Op2)
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.CALCULATIONTYPE
@@ -325,7 +326,7 @@ columns:
   - S
   rules:
   - id: DQ-14570
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.POSTINGTYPE
@@ -373,7 +374,8 @@ columns:
   - S
   rules:
   - id: DQ-14563
-    expression: PAAMOUNTTYPE IN ('B', 'C', 'D', 'Q', 'R', 'S')
+    expression: PAAMOUNTTYPE is one of B Balance (expected sign), C Credit Only, D Debit Only, Q Quantity (expected sign),
+      R Quantity (accounted sign), S Balance (accounted sign)
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.PAAMOUNTTYPE
@@ -392,7 +394,7 @@ columns:
   - Y
   rules:
   - id: DQ-14564
-    expression: PAPERIODTYPE IN ('N', 'P', 'T', 'Y')
+    expression: PAPERIODTYPE is one of N Natural, P Period, T Total, Y Year
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.PAPERIODTYPE
@@ -452,7 +454,8 @@ columns:
   - SD
   rules:
   - id: DQ-14562
-    expression: OVERLINESTROKETYPE IN ('DDS', 'DDT', 'DS', 'DSD', 'DT', 'SD')
+    expression: OVERLINESTROKETYPE is one of DDS Double Dashed, DDT Double Dotted, DS Dashed, DSD Double Solid, DT Dotted,
+      SD Solid
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.OVERLINESTROKETYPE
@@ -473,7 +476,8 @@ columns:
   - SD
   rules:
   - id: DQ-14572
-    expression: UNDERLINESTROKETYPE IN ('DDS', 'DDT', 'DS', 'DSD', 'DT', 'SD')
+    expression: UNDERLINESTROKETYPE is one of DDS Double Dashed, DDT Double Dotted, DS Dashed, DSD Double Solid, DT Dotted,
+      SD Solid
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PA_REPORTLINE.UNDERLINESTROKETYPE

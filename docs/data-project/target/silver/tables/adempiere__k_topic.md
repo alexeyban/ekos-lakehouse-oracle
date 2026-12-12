@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.497db3
+version: 2.d95523
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__K_TOPIC
 
+The silver table `silver_ADEMPIERE.K_TOPIC` holds the source table `ADEMPIERE.K_TOPIC` cleaned and typed for use: 15 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.K_TOPIC](../../../source/tables/adempiere.k_topic.md) |
+| Source | [ADEMPIERE.K_TOPIC](../../../source/data-model/k/k_topic.md) |
 | Bronze | `bronze_idem_ADEMPIERE.K_TOPIC` |
 | Relation | `silver_ADEMPIERE.K_TOPIC` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__K_TOPIC.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `K_TOPIC_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.K_TOPIC.K_TOPIC_ID](../../../source/tables/adempiere.k_topic.md) | `latest."k_topic_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.K_TOPIC.AD_CLIENT_ID](../../../source/tables/adempiere.k_topic.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.K_TOPIC.AD_ORG_ID](../../../source/tables/adempiere.k_topic.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.K_TOPIC.ISACTIVE](../../../source/tables/adempiere.k_topic.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_TOPIC.CREATED](../../../source/tables/adempiere.k_topic.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_TOPIC.CREATEDBY](../../../source/tables/adempiere.k_topic.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_TOPIC.UPDATED](../../../source/tables/adempiere.k_topic.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_TOPIC.UPDATEDBY](../../../source/tables/adempiere.k_topic.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.K_TOPIC.NAME](../../../source/tables/adempiere.k_topic.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.K_TOPIC.DESCRIPTION](../../../source/tables/adempiere.k_topic.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.K_TOPIC.HELP](../../../source/tables/adempiere.k_topic.md) | `latest."help"` |
-| `K_TYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__K_TYPE."K_TYPE_ID" | [ADEMPIERE.K_TOPIC.K_TYPE_ID](../../../source/tables/adempiere.k_topic.md) | `latest."k_type_id"` |
-| `ISPUBLIC` | `boolean` |  | not_null | [ADEMPIERE.K_TOPIC.ISPUBLIC](../../../source/tables/adempiere.k_topic.md) | `CASE latest."ispublic" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISPUBLICWRITE` | `varchar` |  | not_null | [ADEMPIERE.K_TOPIC.ISPUBLICWRITE](../../../source/tables/adempiere.k_topic.md) | `latest."ispublicwrite"` |
-| `K_TOPIC_UU` | `varchar` |  |  | [ADEMPIERE.K_TOPIC.K_TOPIC_UU](../../../source/tables/adempiere.k_topic.md) | `latest."k_topic_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `K_TOPIC_ID` | `bigint` | unique, not_null | [ADEMPIERE.K_TOPIC.K_TOPIC_ID](../../../source/data-model/k/k_topic.md) | `latest."k_topic_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.K_TOPIC.AD_CLIENT_ID](../../../source/data-model/k/k_topic.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.K_TOPIC.AD_ORG_ID](../../../source/data-model/k/k_topic.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.K_TOPIC.ISACTIVE](../../../source/data-model/k/k_topic.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_TOPIC.CREATED](../../../source/data-model/k/k_topic.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.K_TOPIC.CREATEDBY](../../../source/data-model/k/k_topic.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_TOPIC.UPDATED](../../../source/data-model/k/k_topic.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.K_TOPIC.UPDATEDBY](../../../source/data-model/k/k_topic.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.K_TOPIC.NAME](../../../source/data-model/k/k_topic.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.K_TOPIC.DESCRIPTION](../../../source/data-model/k/k_topic.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.K_TOPIC.HELP](../../../source/data-model/k/k_topic.md) | `latest."help"` |
+| `K_TYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__K_TYPE."K_TYPE_ID" | [ADEMPIERE.K_TOPIC.K_TYPE_ID](../../../source/data-model/k/k_topic.md) | `latest."k_type_id"` |
+| `ISPUBLIC` | `boolean` | not_null | [ADEMPIERE.K_TOPIC.ISPUBLIC](../../../source/data-model/k/k_topic.md) | `CASE latest."ispublic" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISPUBLICWRITE` | `varchar` | not_null | [ADEMPIERE.K_TOPIC.ISPUBLICWRITE](../../../source/data-model/k/k_topic.md) | `latest."ispublicwrite"` |
+| `K_TOPIC_UU` | `varchar` |  | [ADEMPIERE.K_TOPIC.K_TOPIC_UU](../../../source/data-model/k/k_topic.md) | `latest."k_topic_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `K_TOPIC_ID` | unique | primary-key | the source's primary key | — |
-| `K_TOPIC_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `K_TYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `K_TYPE_ID` | relationships → ADEMPIERE__K_TYPE."K_TYPE_ID" | foreign-key | foreign key KTYPE_KTOPIC | — |
-| `ISPUBLIC` | not_null | not-null | the source column is NOT NULL | — |
-| `ISPUBLICWRITE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `K_TOPIC_ID` | unique | primary-key | the source's primary key |
+| `K_TOPIC_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `K_TYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `K_TYPE_ID` | relationships → ADEMPIERE__K_TYPE."K_TYPE_ID" | foreign-key | foreign key KTYPE_KTOPIC |
+| `ISPUBLIC` | not_null | not-null | the source column is NOT NULL |
+| `ISPUBLICWRITE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

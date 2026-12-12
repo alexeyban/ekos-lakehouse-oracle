@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.436390
+version: 2.81e2e8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # FACT_ACCT
@@ -22,57 +22,59 @@ Application model: `org.compiere.model.X_Fact_Acct`, access level 3 - Client - O
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `fact_acct_id` | numeric(10,0) | PK | yes | Accounting Fact |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_acctschema_id` | numeric(10,0) |  | yes | Accounting Schema | [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |  |
-| `account_id` | numeric(10,0) |  | yes | Account |  |  |  |
-| `datetrx` | timestamp without time zone |  | yes | Transaction Date |  |  |  |
-| `dateacct` | timestamp without time zone |  | yes | Account Date |  |  |  |
-| `c_period_id` | numeric(10,0) |  |  | Period | [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `record_id` | numeric(10,0) |  | yes | Record ID |  |  |  |
-| `line_id` | numeric(10,0) |  |  | Line ID |  |  |  |
-| `gl_category_id` | numeric(10,0) |  |  | GL Category | [GL_CATEGORY](../../../source/data-model/gl/gl_category.md) |  |  |
-| `gl_budget_id` | numeric(10,0) |  |  | Budget | [GL_BUDGET](../../../source/data-model/gl/gl_budget.md) |  |  |
-| `c_tax_id` | numeric(10,0) |  |  | Tax | [C_TAX](../../../source/data-model/c/c_tax.md) |  |  |
-| `m_locator_id` | numeric(10,0) |  |  | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `postingtype` | character(1) |  | yes | Posting Type |  |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `amtsourcedr` | numeric |  | yes | Source Debit |  |  |  |
-| `amtsourcecr` | numeric |  | yes | Source Credit |  |  |  |
-| `amtacctdr` | numeric |  | yes | Accounted Debit |  |  |  |
-| `amtacctcr` | numeric |  | yes | Accounted Credit |  |  |  |
-| `c_uom_id` | numeric(10,0) |  |  | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `qty` | numeric |  |  | Quantity |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `c_locfrom_id` | numeric(10,0) |  |  | Location From | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `c_locto_id` | numeric(10,0) |  |  | Location To | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `c_salesregion_id` | numeric(10,0) |  |  | Sales Region | [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `a_asset_id` | numeric(10,0) |  |  | Asset |  |  |  |
-| `c_subacct_id` | numeric(10,0) |  |  | Sub Account | [C_SUBACCT](../../../source/data-model/c/c_subacct.md) |  |  |
-| `userelement1_id` | numeric(10,0) |  |  | User Column 1 |  |  |  |
-| `userelement2_id` | numeric(10,0) |  |  | User Column 2 |  |  |  |
-| `c_projectphase_id` | numeric(10,0) |  |  | Project Phase | [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  |
-| `c_projecttask_id` | numeric(10,0) |  |  | Project Task | [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  |
-| `fact_acct_uu` | character varying(36) |  |  | Fact_Acct_UU |  |  |  |
+47 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `fact_acct_id` | Accounting Fact | numeric(10,0) | PK | yes | Accounting Fact |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `c_acctschema_id` | Accounting Schema | numeric(10,0) | → [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | yes | Rules for accounting |
+| `account_id` | Account | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | yes | Account used |
+| `datetrx` | Transaction Date | timestamp without time zone |  | yes | Transaction Date |
+| `dateacct` | Account Date | timestamp without time zone |  | yes | Accounting Date |
+| `c_period_id` | Period | numeric(10,0) | → [C_PERIOD](../../../source/data-model/c/c_period.md) |  | Period of the Calendar |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes | Database Table information |
+| `record_id` | Record ID | numeric(10,0) |  | yes | Direct internal record ID |
+| `line_id` | Line ID | numeric(10,0) |  |  | Transaction line ID (internal) |
+| `gl_category_id` | GL Category | numeric(10,0) | → [GL_CATEGORY](../../../source/data-model/gl/gl_category.md) |  | General Ledger Category |
+| `gl_budget_id` | Budget | numeric(10,0) | → [GL_BUDGET](../../../source/data-model/gl/gl_budget.md) |  | General Ledger Budget |
+| `c_tax_id` | Tax | numeric(10,0) | → [C_TAX](../../../source/data-model/c/c_tax.md) |  | Tax identifier |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  | Warehouse Locator |
+| `postingtype` | Posting Type | character(1) |  | yes | The type of posted amount for the transaction |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes | The Currency for this record |
+| `amtsourcedr` | Source Debit | numeric |  | yes | Source Debit Amount; default `0` |
+| `amtsourcecr` | Source Credit | numeric |  | yes | Source Credit Amount; default `0` |
+| `amtacctdr` | Accounted Debit | numeric |  | yes | Accounted Debit Amount; default `0` |
+| `amtacctcr` | Accounted Credit | numeric |  | yes | Accounted Credit Amount; default `0` |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) |  | Unit of Measure |
+| `qty` | Quantity | numeric |  |  | Quantity; default `0` |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  | Product, Service, Item |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  | Identifies a Business Partner |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  | Performing or initiating organization |
+| `c_locfrom_id` | Location From | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  | Location that inventory was moved from |
+| `c_locto_id` | Location To | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) (code) |  | Location that inventory was moved to |
+| `c_salesregion_id` | Sales Region | numeric(10,0) | → [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  | Sales coverage region |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  | Financial Project |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  | Marketing Campaign |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  | Business Activity |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  | User defined list element #1 |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  | User defined list element #2 |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `a_asset_id` | Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) |  | Asset used internally or by customers |
+| `c_subacct_id` | Sub Account | numeric(10,0) | → [C_SUBACCT](../../../source/data-model/c/c_subacct.md) |  | Sub account for Element Value |
+| `userelement1_id` | User Column 1 | numeric(10,0) |  |  | User defined accounting Element |
+| `userelement2_id` | User Column 2 | numeric(10,0) |  |  | User defined accounting Element |
+| `c_projectphase_id` | Project Phase | numeric(10,0) | → [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  | Phase of a Project |
+| `c_projecttask_id` | Project Task | numeric(10,0) | → [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  | Actual Project Task in a Phase |
+| `fact_acct_uu` | Fact_Acct_UU | character varying(36) |  |  | Fact_Acct_UU; default `NULL::character varying` |
+
+values is given for 2 of 47 rows only: `isactive` (`Y` yes, `N` no); `postingtype` (`A` Actual, `B` Budget, `E` Commitment, [2 more](#codes)).
 
 ## Check constraints
 
@@ -148,6 +150,18 @@ erDiagram
   M_PRODUCT ||--o{ FACT_ACCT : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `POSTINGTYPE` | `A` | Actual |
+| `POSTINGTYPE` | `B` | Budget |
+| `POSTINGTYPE` | `E` | Commitment |
+| `POSTINGTYPE` | `R` | Reservation |
+| `POSTINGTYPE` | `S` | Statistical |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -160,61 +174,66 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, delete |  |  |
-| component | `org.adempiere.base.process` | read, update, delete |  |  |
-| routine | [Fact_Acct_Balance_Update](../../../source/logic/fact_acct_balance_update.md) | read |  |  |
-| routine | `fact_acct_balance` | read |  |  |
-| routine | `rv_fact_acct` | read |  |  |
-| routine | `rv_fact_acct_day` | read |  |  |
-| routine | `rv_fact_acct_period` | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
-| routine | `rv_projectlineissue` | read |  |  |
-| routine | `t_invoicegl_v` | read |  |  |
-| routine | `t_invoicegl_vt` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, delete |
+| component | `org.adempiere.base.process` | read, update, delete |
+| routine | [Fact_Acct_Balance_Update](../../../source/logic/fact_acct_balance_update.md) | read |
+| routine | `fact_acct_balance` | read |
+| routine | `rv_fact_acct` | read |
+| routine | `rv_fact_acct_day` | read |
+| routine | `rv_fact_acct_period` | read |
+| routine | `rv_fact_adaxa` | read |
+| routine | `rv_projectlineissue` | read |
+| routine | `t_invoicegl_v` | read |
+| routine | `t_invoicegl_vt` | read |
 
 ## Schema history
 
 99 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2024-05-14T13:59 | iD13 | `add_column` | CustomFieldText2 | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_Charge_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | CustomFieldText3 | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | M_AttributeSetInstance_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | CustomFieldText3 | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_Department_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_Employee_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_Charge_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | M_Warehouse_ID | IDEMPIERE-5598 |
+release: iD13 (all 15 rows).
+
+tickets: IDEMPIERE-5598 (all 15 rows).
+
+| applied | operation | column |
+|---|---|---|
+| 2024-05-14T13:59 | `add_column` | CustomFieldText2 |
+| 2024-05-14T13:59 | `add_column` | C_Charge_ID |
+| 2024-05-14T13:59 | `add_column` | CustomFieldText3 |
+| 2024-05-14T13:59 | `add_column` | M_AttributeSetInstance_ID |
+| 2024-05-14T13:59 | `add_column` | CustomFieldText3 |
+| 2024-05-14T13:59 | `add_column` | C_Department_ID |
+| 2024-05-14T13:59 | `add_constraint` |  |
+| 2024-05-14T13:59 | `add_constraint` |  |
+| 2024-05-14T13:59 | `add_constraint` |  |
+| 2024-05-14T13:59 | `add_column` | C_Employee_ID |
+| 2024-05-14T13:59 | `add_constraint` |  |
+| 2024-05-14T13:59 | `add_column` | C_Charge_ID |
+| 2024-05-14T13:59 | `add_constraint` |  |
+| 2024-05-14T13:59 | `add_constraint` |  |
+| 2024-05-14T13:59 | `add_column` | M_Warehouse_ID |
 
 ## Open conflicts
 
-| type | attribute | explanation |
-|---|---|---|
-| `model_column_missing` | `columns.C_Charge_ID` | unexplained |
-| `model_column_missing` | `columns.C_CostCenter_ID` | unexplained |
-| `model_column_missing` | `columns.C_Department_ID` | unexplained |
-| `model_column_missing` | `columns.C_Employee_ID` | unexplained |
-| `mandatory_but_nullable` | `columns.C_Period_ID.nullable` | unexplained |
-| `model_column_missing` | `columns.CustomFieldText1` | unexplained |
-| `model_column_missing` | `columns.CustomFieldText2` | unexplained |
-| `model_column_missing` | `columns.CustomFieldText3` | unexplained |
-| `model_column_missing` | `columns.CustomFieldText4` | unexplained |
-| `mandatory_but_nullable` | `columns.GL_Category_ID.nullable` | unexplained |
-| `model_column_missing` | `columns.M_AttributeSetInstance_ID` | unexplained |
-| `model_column_missing` | `columns.M_Warehouse_ID` | unexplained |
+explanation: unexplained (all 12 rows).
 
-## Notes
+| type | attribute |
+|---|---|
+| `model_column_missing` | `columns.C_Charge_ID` |
+| `model_column_missing` | `columns.C_CostCenter_ID` |
+| `model_column_missing` | `columns.C_Department_ID` |
+| `model_column_missing` | `columns.C_Employee_ID` |
+| `mandatory_but_nullable` | `columns.C_Period_ID.nullable` |
+| `model_column_missing` | `columns.CustomFieldText1` |
+| `model_column_missing` | `columns.CustomFieldText2` |
+| `model_column_missing` | `columns.CustomFieldText3` |
+| `model_column_missing` | `columns.CustomFieldText4` |
+| `mandatory_but_nullable` | `columns.GL_Category_ID.nullable` |
+| `model_column_missing` | `columns.M_AttributeSetInstance_ID` |
+| `model_column_missing` | `columns.M_Warehouse_ID` |
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.fact_acct.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

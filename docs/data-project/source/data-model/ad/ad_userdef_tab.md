@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.3f5da4
+version: 2.5a8484
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_USERDEF_TAB
@@ -22,37 +22,37 @@ Application model: `org.compiere.model.X_AD_UserDef_Tab`, access level 6 - Syste
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_userdef_tab_id` | numeric(10,0) | PK | yes | User defined Tab |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_userdef_win_id` | numeric(10,0) |  | yes | User defined Window | [AD_USERDEF_WIN](../../../source/data-model/ad/ad_userdef_win.md) |  |  |
-| `ad_tab_id` | numeric(10,0) |  | yes | Tab | [AD_TAB](../../../source/data-model/ad/ad_tab.md) |  |  |
-| `ismultirowonly` | character(1) |  | yes | Multi Row Only |  |  |  |
-| `name` | character varying(60) |  |  | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isreadonly` | character(1) |  |  | Read Only |  |  |  |
-| `issinglerow` | character(1) |  |  | Single Row Layout |  |  |  |
-| `ad_userdef_tab_uu` | character varying(36) |  |  | AD_UserDef_Tab_UU |  |  |  |
-| `readonlylogic` | character varying(2000) |  |  | Read Only Logic |  |  |  |
-| `whereclause` | character varying(2000) |  |  | Sql WHERE |  |  |  |
-| `orderbyclause` | character varying(2000) |  |  | Sql ORDER BY |  |  |  |
-| `seqno` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `ad_process_id` | numeric(10,0) |  |  | Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `displaylogic` | character varying(2000) |  |  | Display Logic |  |  |  |
-| `islookuponlyselection` | character(1) |  |  | Lookup Only Selection Columns |  |  |  |
-| `isallowadvancedlookup` | character(1) |  |  | Allow Advanced Lookup |  |  |  |
-| `ishighvolume` | character(1) |  |  | High Volume |  |  |  |
-| `deleteconfirmationlogic` | character varying(255) |  |  | Delete Confirmation Logic |  |  |  |
+27 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_userdef_tab_id` | User defined Tab | numeric(10,0) | PK | yes |  | User defined Tab |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `ad_userdef_win_id` | User defined Window | numeric(10,0) | → [AD_USERDEF_WIN](../../../source/data-model/ad/ad_userdef_win.md) | yes |  | User defined Window |
+| `ad_tab_id` | Tab | numeric(10,0) | → [AD_TAB](../../../source/data-model/ad/ad_tab.md) | yes |  | Tab within a Window |
+| `ismultirowonly` | Multi Row Only | character(1) |  | yes | `Y` yes, `N` no | This applies to Multi-Row view only; default `'N'::bpchar` |
+| `name` | Name | character varying(60) |  |  |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `isreadonly` | Read Only | character(1) |  |  | `N` No, `Y` Yes | Field is read only |
+| `issinglerow` | Single Row Layout | character(1) |  |  | `N` No, `Y` Yes | Default for toggle between Single- and Multi-Row (Grid) Layout |
+| `ad_userdef_tab_uu` | AD_UserDef_Tab_UU | character varying(36) |  |  |  | AD_UserDef_Tab_UU; default `NULL::character varying` |
+| `readonlylogic` | Read Only Logic | character varying(2000) |  |  |  | Logic to determine if field is read only (applies only when field is read-write); default `NULL::character varying` |
+| `whereclause` | Sql WHERE | character varying(2000) |  |  |  | Fully qualified SQL WHERE clause; default `NULL::character varying` |
+| `orderbyclause` | Sql ORDER BY | character varying(2000) |  |  |  | Fully qualified ORDER BY clause; default `NULL::character varying` |
+| `seqno` | Sequence | numeric(10,0) |  |  |  | Method of ordering records; lowest number comes first; default `NULL::numeric` |
+| `ad_process_id` | Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  | Process or Report; default `NULL::numeric` |
+| `displaylogic` | Display Logic | character varying(2000) |  |  |  | If the Field is displayed, the result determines if the field is actually displayed; default `NULL::character varying` |
+| `islookuponlyselection` | Lookup Only Selection Columns | character(1) |  |  | `N` No, `Y` Yes | When defined to true Lookup panel will display only selection columns. Default to false.; default `NULL::bpchar` |
+| `isallowadvancedlookup` | Allow Advanced Lookup | character(1) |  |  | `N` No, `Y` Yes | Allow Advanced Lookup; default `NULL::bpchar` |
+| `ishighvolume` | High Volume | character(1) |  |  | `N` No, `Y` Yes | Use Search instead of Pick list; default `NULL::bpchar` |
+| `deleteconfirmationlogic` | Delete Confirmation Logic | character varying(255) |  |  |  | Delete Confirmation Logic; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -86,6 +86,23 @@ erDiagram
   AD_USERDEF_TAB ||--o{ AD_USERDEF_FIELD : ""
   AD_USERDEF_WIN ||--o{ AD_USERDEF_TAB : ""
 ```
+
+## Codes
+
+The values the application's code names for 5 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ISALLOWADVANCEDLOOKUP` | `N` | No |
+| `ISALLOWADVANCEDLOOKUP` | `Y` | Yes |
+| `ISHIGHVOLUME` | `N` | No |
+| `ISHIGHVOLUME` | `Y` | Yes |
+| `ISLOOKUPONLYSELECTION` | `N` | No |
+| `ISLOOKUPONLYSELECTION` | `Y` | Yes |
+| `ISREADONLY` | `N` | No |
+| `ISREADONLY` | `Y` | Yes |
+| `ISSINGLEROW` | `N` | No |
+| `ISSINGLEROW` | `Y` | Yes |
 
 ## How it changes
 
@@ -126,8 +143,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-09-11T15:00 | i7.1z | `add_column` | IsLookupOnlySelection | IDEMPIERE-3981 |
 | 2020-09-11T15:00 | i7.1z | `add_column` | IsAllowAdvancedLookup | IDEMPIERE-3981 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_userdef_tab.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

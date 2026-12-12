@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0a4c20
+version: 2.abaf9e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-172 ADEMPIERE__AD_TAB_CUSTOMIZATION
 
+How `silver_ADEMPIERE.AD_TAB_CUSTOMIZATION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-172 |
-| Input | `bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION` (from [ADEMPIERE.AD_TAB_CUSTOMIZATION](../../source/tables/adempiere.ad_tab_customization.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_TAB_CUSTOMIZATION` (from [ADEMPIERE.AD_TAB_CUSTOMIZATION](../../source/data-model/ad/ad_tab_customization.md)) |
 | Output | `silver_ADEMPIERE.AD_TAB_CUSTOMIZATION` — [model page](../../target/silver/tables/adempiere__ad_tab_customization.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,12 +46,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-099 | `ADEMPIERE__AD_TAB_CUSTOMIZATION`.`ISAUTOHIDEEMPTYCOLUMN`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-100 | `ADEMPIERE__AD_TAB_CUSTOMIZATION`.`ISDISPLAYEDGRID`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| CON-1025 | `silver_ADEMPIERE.AD_TAB_CUSTOMIZATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TAB_CUSTOMIZATION_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `CUSTOM`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-1870 | `silver_ADEMPIERE.AD_TAB_CUSTOMIZATION` has one row per `AD_TAB_CUSTOMIZATION_ID`. | unique: not run |
-| CON-3136 | `ADEMPIERE__AD_TAB_CUSTOMIZATION`.`AD_TAB_ID` references ADEMPIERE__AD_TAB."AD_TAB_ID". | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID": not run |
-| CON-3137 | `ADEMPIERE__AD_TAB_CUSTOMIZATION`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-099 | `ADEMPIERE__AD_TAB_CUSTOMIZATION`.`ISAUTOHIDEEMPTYCOLUMN`: accepted values `N` No, `Y` Yes (from application code). | accepted values `N` No, `Y` Yes: not run |
+| CON-100 | `ADEMPIERE__AD_TAB_CUSTOMIZATION`.`ISDISPLAYEDGRID`: accepted values `N` No, `Y` Yes (from application code). | accepted values `N` No, `Y` Yes: not run |
+| CON-1566 | `silver_ADEMPIERE.AD_TAB_CUSTOMIZATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TAB_CUSTOMIZATION_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `CUSTOM`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2411 | `silver_ADEMPIERE.AD_TAB_CUSTOMIZATION` has one row per `AD_TAB_CUSTOMIZATION_ID`. | unique: not run |
+| CON-3677 | `ADEMPIERE__AD_TAB_CUSTOMIZATION`.`AD_TAB_ID` references ADEMPIERE__AD_TAB."AD_TAB_ID". | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID": not run |
+| CON-3678 | `ADEMPIERE__AD_TAB_CUSTOMIZATION`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_tab_customization-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c5c3a5
+version: 2.b87b4e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__U_ROLEMENU
 
+The silver table `silver_ADEMPIERE.U_ROLEMENU` holds the source table `ADEMPIERE.U_ROLEMENU` cleaned and typed for use: 11 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.U_ROLEMENU](../../../source/tables/adempiere.u_rolemenu.md) |
+| Source | [ADEMPIERE.U_ROLEMENU](../../../source/data-model/u/u_rolemenu.md) |
 | Bronze | `bronze_idem_ADEMPIERE.U_ROLEMENU` |
 | Relation | `silver_ADEMPIERE.U_ROLEMENU` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__U_ROLEMENU.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `U_ROLEMENU_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.U_ROLEMENU.U_ROLEMENU_ID](../../../source/tables/adempiere.u_rolemenu.md) | `latest."u_rolemenu_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.U_ROLEMENU.AD_CLIENT_ID](../../../source/tables/adempiere.u_rolemenu.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.U_ROLEMENU.AD_ORG_ID](../../../source/tables/adempiere.u_rolemenu.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.U_ROLEMENU.ISACTIVE](../../../source/tables/adempiere.u_rolemenu.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.U_ROLEMENU.CREATED](../../../source/tables/adempiere.u_rolemenu.md) | `latest."created"` |
-| `CREATEDBY` | `decimal(38,0)` |  | not_null | [ADEMPIERE.U_ROLEMENU.CREATEDBY](../../../source/tables/adempiere.u_rolemenu.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.U_ROLEMENU.UPDATED](../../../source/tables/adempiere.u_rolemenu.md) | `latest."updated"` |
-| `UPDATEDBY` | `decimal(38,0)` |  | not_null | [ADEMPIERE.U_ROLEMENU.UPDATEDBY](../../../source/tables/adempiere.u_rolemenu.md) | `latest."updatedby"` |
-| `AD_ROLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.U_ROLEMENU.AD_ROLE_ID](../../../source/tables/adempiere.u_rolemenu.md) | `latest."ad_role_id"` |
-| `U_WEBMENU_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__U_WEBMENU."U_WEBMENU_ID" | [ADEMPIERE.U_ROLEMENU.U_WEBMENU_ID](../../../source/tables/adempiere.u_rolemenu.md) | `latest."u_webmenu_id"` |
-| `U_ROLEMENU_UU` | `varchar` |  |  | [ADEMPIERE.U_ROLEMENU.U_ROLEMENU_UU](../../../source/tables/adempiere.u_rolemenu.md) | `latest."u_rolemenu_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `U_ROLEMENU_ID` | `bigint` | unique, not_null | [ADEMPIERE.U_ROLEMENU.U_ROLEMENU_ID](../../../source/data-model/u/u_rolemenu.md) | `latest."u_rolemenu_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.U_ROLEMENU.AD_CLIENT_ID](../../../source/data-model/u/u_rolemenu.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.U_ROLEMENU.AD_ORG_ID](../../../source/data-model/u/u_rolemenu.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.U_ROLEMENU.ISACTIVE](../../../source/data-model/u/u_rolemenu.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.U_ROLEMENU.CREATED](../../../source/data-model/u/u_rolemenu.md) | `latest."created"` |
+| `CREATEDBY` | `decimal(38,0)` | not_null | [ADEMPIERE.U_ROLEMENU.CREATEDBY](../../../source/data-model/u/u_rolemenu.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.U_ROLEMENU.UPDATED](../../../source/data-model/u/u_rolemenu.md) | `latest."updated"` |
+| `UPDATEDBY` | `decimal(38,0)` | not_null | [ADEMPIERE.U_ROLEMENU.UPDATEDBY](../../../source/data-model/u/u_rolemenu.md) | `latest."updatedby"` |
+| `AD_ROLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.U_ROLEMENU.AD_ROLE_ID](../../../source/data-model/u/u_rolemenu.md) | `latest."ad_role_id"` |
+| `U_WEBMENU_ID` | `bigint` | not_null, relationships → ADEMPIERE__U_WEBMENU."U_WEBMENU_ID" | [ADEMPIERE.U_ROLEMENU.U_WEBMENU_ID](../../../source/data-model/u/u_rolemenu.md) | `latest."u_webmenu_id"` |
+| `U_ROLEMENU_UU` | `varchar` |  | [ADEMPIERE.U_ROLEMENU.U_ROLEMENU_UU](../../../source/data-model/u/u_rolemenu.md) | `latest."u_rolemenu_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `U_ROLEMENU_ID` | unique | primary-key | the source's primary key | — |
-| `U_ROLEMENU_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_UROLEMENU | — |
-| `U_WEBMENU_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `U_WEBMENU_ID` | relationships → ADEMPIERE__U_WEBMENU."U_WEBMENU_ID" | foreign-key | foreign key UWEBMENU_UROLEMENU | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `U_ROLEMENU_ID` | unique | primary-key | the source's primary key |
+| `U_ROLEMENU_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_UROLEMENU |
+| `U_WEBMENU_ID` | not_null | not-null | the source column is NOT NULL |
+| `U_WEBMENU_ID` | relationships → ADEMPIERE__U_WEBMENU."U_WEBMENU_ID" | foreign-key | foreign key UWEBMENU_UROLEMENU |
 
 ## SQL
 

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.3a64b0
+version: 2.aef8a3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_PRODUCTDOWNLOAD
@@ -22,22 +22,24 @@ Application model: `org.compiere.model.X_M_ProductDownload`, access level 3 - Cl
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_productdownload_id` | numeric(10,0) | PK | yes | Product Download |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `downloadurl` | character varying(120) |  | yes | Download URL |  |  |  |
-| `m_productdownload_uu` | character varying(36) |  |  | M_ProductDownload_UU |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `m_productdownload_id` | Product Download | numeric(10,0) | PK | yes | Product downloads |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes | Product, Service, Item |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `downloadurl` | Download URL | character varying(120) |  | yes | URL of the Download files |
+| `m_productdownload_uu` | M_ProductDownload_UU | character varying(36) |  |  | M_ProductDownload_UU; default `NULL::character varying` |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -104,8 +106,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_productdownload.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

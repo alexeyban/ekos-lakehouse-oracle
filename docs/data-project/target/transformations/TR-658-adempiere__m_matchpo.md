@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.6d6119
+version: 2.60fb18
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-658 ADEMPIERE__M_MATCHPO
 
+How `silver_ADEMPIERE.M_MATCHPO` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-658 |
-| Input | `bronze_idem_ADEMPIERE.M_MATCHPO` (from [ADEMPIERE.M_MATCHPO](../../source/tables/adempiere.m_matchpo.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_MATCHPO` (from [ADEMPIERE.M_MATCHPO](../../source/data-model/m/m_matchpo.md)) |
 | Output | `silver_ADEMPIERE.M_MATCHPO` — [model page](../../target/silver/tables/adempiere__m_matchpo.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -47,15 +49,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1508 | `silver_ADEMPIERE.M_MATCHPO`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ORDERLINE_ID`, `DATETRX`, `ISACTIVE`, `M_MATCHPO_ID`, `POSTED`, `PROCESSED`, `PROCESSING`, `QTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2351 | `silver_ADEMPIERE.M_MATCHPO` has one row per `M_MATCHPO_ID`. | unique: not run |
-| CON-5130 | `ADEMPIERE__M_MATCHPO`.`C_INVOICELINE_ID` references ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID". | relationships → ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID": not run |
-| CON-5131 | `ADEMPIERE__M_MATCHPO`.`C_ORDERLINE_ID` references ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID". | relationships → ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID": not run |
-| CON-5132 | `ADEMPIERE__M_MATCHPO`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-5133 | `ADEMPIERE__M_MATCHPO`.`M_INOUTLINE_ID` references ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID". | relationships → ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID": not run |
-| CON-5134 | `ADEMPIERE__M_MATCHPO`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-5135 | `ADEMPIERE__M_MATCHPO`.`REF_MATCHPO_ID` references ADEMPIERE__M_MATCHPO."M_MATCHPO_ID". | relationships → ADEMPIERE__M_MATCHPO."M_MATCHPO_ID": not run |
-| CON-5136 | `ADEMPIERE__M_MATCHPO`.`REVERSAL_ID` references ADEMPIERE__M_MATCHPO."M_MATCHPO_ID". | relationships → ADEMPIERE__M_MATCHPO."M_MATCHPO_ID": not run |
+| CON-2049 | `silver_ADEMPIERE.M_MATCHPO`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ORDERLINE_ID`, `DATETRX`, `ISACTIVE`, `M_MATCHPO_ID`, `POSTED`, `PROCESSED`, `PROCESSING`, `QTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2892 | `silver_ADEMPIERE.M_MATCHPO` has one row per `M_MATCHPO_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__M_MATCHPO`.`C_INVOICELINE_ID` references ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID" on `C_INVOICELINE_ID`, `C_ORDERLINE_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `M_INOUTLINE_ID`, `M_PRODUCT_ID`, `REF_MATCHPO_ID`, `REVERSAL_ID` (CON-5671 to CON-5677; tests: not run 7).
 
 ## Error handling
 
@@ -68,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_matchpo-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

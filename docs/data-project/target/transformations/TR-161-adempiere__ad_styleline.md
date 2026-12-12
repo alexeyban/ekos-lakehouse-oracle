@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.7f7ae1
+version: 2.62011f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-161 ADEMPIERE__AD_STYLELINE
 
+How `silver_ADEMPIERE.AD_STYLELINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-161 |
-| Input | `bronze_idem_ADEMPIERE.AD_STYLELINE` (from [ADEMPIERE.AD_STYLELINE](../../source/tables/adempiere.ad_styleline.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_STYLELINE` (from [ADEMPIERE.AD_STYLELINE](../../source/data-model/ad/ad_styleline.md)) |
 | Output | `silver_ADEMPIERE.AD_STYLELINE` — [model page](../../target/silver/tables/adempiere__ad_styleline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1014 | `silver_ADEMPIERE.AD_STYLELINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_STYLELINE_ID`, `AD_STYLELINE_UU`, `AD_STYLE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `INLINESTYLE`, `ISACTIVE`, `LINE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-1860 | `silver_ADEMPIERE.AD_STYLELINE` has one row per `AD_STYLELINE_ID`. | unique: not run |
-| CON-3093 | `ADEMPIERE__AD_STYLELINE`.`AD_STYLE_ID` references ADEMPIERE__AD_STYLE."AD_STYLE_ID". | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID": not run |
-| CON-3094 | `ADEMPIERE__AD_STYLELINE`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
+| CON-1555 | `silver_ADEMPIERE.AD_STYLELINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_STYLELINE_ID`, `AD_STYLELINE_UU`, `AD_STYLE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `INLINESTYLE`, `ISACTIVE`, `LINE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2401 | `silver_ADEMPIERE.AD_STYLELINE` has one row per `AD_STYLELINE_ID`. | unique: not run |
+| CON-3634 | `ADEMPIERE__AD_STYLELINE`.`AD_STYLE_ID` references ADEMPIERE__AD_STYLE."AD_STYLE_ID". | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID": not run |
+| CON-3635 | `ADEMPIERE__AD_STYLELINE`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_styleline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

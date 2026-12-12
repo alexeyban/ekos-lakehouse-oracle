@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.20552a
+version: 2.791a5b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-387 ADEMPIERE__C_CASHBOOK
 
+How `silver_ADEMPIERE.C_CASHBOOK` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-387 |
-| Input | `bronze_idem_ADEMPIERE.C_CASHBOOK` (from [ADEMPIERE.C_CASHBOOK](../../source/tables/adempiere.c_cashbook.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_CASHBOOK` (from [ADEMPIERE.C_CASHBOOK](../../source/data-model/c/c_cashbook.md)) |
 | Output | `silver_ADEMPIERE.C_CASHBOOK` — [model page](../../target/silver/tables/adempiere__c_cashbook.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1239 | `silver_ADEMPIERE.C_CASHBOOK`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_CASHBOOK_ID`, `C_CURRENCY_ID`, `ISACTIVE`, `ISDEFAULT`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2083 | `silver_ADEMPIERE.C_CASHBOOK` has one row per `C_CASHBOOK_ID`. | unique: not run |
-| CON-3965 | `ADEMPIERE__C_CASHBOOK`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
+| CON-1780 | `silver_ADEMPIERE.C_CASHBOOK`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_CASHBOOK_ID`, `C_CURRENCY_ID`, `ISACTIVE`, `ISDEFAULT`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2624 | `silver_ADEMPIERE.C_CASHBOOK` has one row per `C_CASHBOOK_ID`. | unique: not run |
+| CON-4506 | `ADEMPIERE__C_CASHBOOK`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_cashbook-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

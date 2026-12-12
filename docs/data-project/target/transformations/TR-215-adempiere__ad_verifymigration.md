@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.802931
+version: 2.79187f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-215 ADEMPIERE__AD_VERIFYMIGRATION
 
+How `silver_ADEMPIERE.AD_VERIFYMIGRATION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-215 |
-| Input | `bronze_idem_ADEMPIERE.AD_VERIFYMIGRATION` (from [ADEMPIERE.AD_VERIFYMIGRATION](../../source/tables/adempiere.ad_verifymigration.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_VERIFYMIGRATION` (from [ADEMPIERE.AD_VERIFYMIGRATION](../../source/data-model/ad/ad_verifymigration.md)) |
 | Output | `silver_ADEMPIERE.AD_VERIFYMIGRATION` — [model page](../../target/silver/tables/adempiere__ad_verifymigration.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,16 +46,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-130 | `ADEMPIERE__AD_VERIFYMIGRATION`.`PRIORITYRULE`: accepted_values ['1', '3', '5', '7', '9'] (from application code). | accepted_values ['1', '3', '5', '7', '9']: not run |
-| CON-1068 | `silver_ADEMPIERE.AD_VERIFYMIGRATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PINSTANCE_ID`, `AD_TABLE_ID`, `AD_VERIFYMIGRATION_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISIGNORE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-1913 | `silver_ADEMPIERE.AD_VERIFYMIGRATION` has one row per `AD_VERIFYMIGRATION_ID`. | unique: not run |
-| CON-3274 | `ADEMPIERE__AD_VERIFYMIGRATION`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-3275 | `ADEMPIERE__AD_VERIFYMIGRATION`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-3276 | `ADEMPIERE__AD_VERIFYMIGRATION`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3277 | `ADEMPIERE__AD_VERIFYMIGRATION`.`AD_PINSTANCE_ID` references ADEMPIERE__AD_PINSTANCE."AD_PINSTANCE_ID". | relationships → ADEMPIERE__AD_PINSTANCE."AD_PINSTANCE_ID": not run |
-| CON-3278 | `ADEMPIERE__AD_VERIFYMIGRATION`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3279 | `ADEMPIERE__AD_VERIFYMIGRATION`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3280 | `ADEMPIERE__AD_VERIFYMIGRATION`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-130 | `ADEMPIERE__AD_VERIFYMIGRATION`.`PRIORITYRULE`: accepted values `1` Urgent, `3` High, `5` Medium, `7` Low, `9` Minor (from application code). | accepted values `1` Urgent, `3` High, `5` Medium, `7` Low, `9` Minor: not run |
+| CON-1609 | `silver_ADEMPIERE.AD_VERIFYMIGRATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PINSTANCE_ID`, `AD_TABLE_ID`, `AD_VERIFYMIGRATION_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISIGNORE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2454 | `silver_ADEMPIERE.AD_VERIFYMIGRATION` has one row per `AD_VERIFYMIGRATION_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__AD_VERIFYMIGRATION`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_COLUMN_ID`, `AD_ORG_ID`, `AD_PINSTANCE_ID`, `AD_TABLE_ID`, `CREATEDBY`, `UPDATEDBY` (CON-3815 to CON-3821; tests: not run 7).
 
 ## Error handling
 
@@ -67,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_verifymigration-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

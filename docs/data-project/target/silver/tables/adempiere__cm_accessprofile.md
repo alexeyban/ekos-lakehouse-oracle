@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.1db740
+version: 2.d3eddf
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_ACCESSPROFILE
 
+The silver table `silver_ADEMPIERE.CM_ACCESSPROFILE` holds the source table `ADEMPIERE.CM_ACCESSPROFILE` cleaned and typed for use: 13 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_ACCESSPROFILE](../../../source/tables/adempiere.cm_accessprofile.md) |
+| Source | [ADEMPIERE.CM_ACCESSPROFILE](../../../source/data-model/cm/cm_accessprofile.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_ACCESSPROFILE` |
 | Relation | `silver_ADEMPIERE.CM_ACCESSPROFILE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_ACCESSPROFILE.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_ACCESSPROFILE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.CM_ACCESSPROFILE.CM_ACCESSPROFILE_ID](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."cm_accessprofile_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSPROFILE.AD_CLIENT_ID](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSPROFILE.AD_ORG_ID](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_ACCESSPROFILE.ISACTIVE](../../../source/tables/adempiere.cm_accessprofile.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSPROFILE.CREATED](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSPROFILE.CREATEDBY](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSPROFILE.UPDATED](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSPROFILE.UPDATEDBY](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.CM_ACCESSPROFILE.NAME](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.CM_ACCESSPROFILE.DESCRIPTION](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.CM_ACCESSPROFILE.HELP](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."help"` |
-| `ISEXCLUDE` | `boolean` |  | not_null | [ADEMPIERE.CM_ACCESSPROFILE.ISEXCLUDE](../../../source/tables/adempiere.cm_accessprofile.md) | `CASE latest."isexclude" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CM_ACCESSPROFILE_UU` | `varchar` |  |  | [ADEMPIERE.CM_ACCESSPROFILE.CM_ACCESSPROFILE_UU](../../../source/tables/adempiere.cm_accessprofile.md) | `latest."cm_accessprofile_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_ACCESSPROFILE_ID` | `bigint` | unique, not_null | [ADEMPIERE.CM_ACCESSPROFILE.CM_ACCESSPROFILE_ID](../../../source/data-model/cm/cm_accessprofile.md) | `latest."cm_accessprofile_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSPROFILE.AD_CLIENT_ID](../../../source/data-model/cm/cm_accessprofile.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSPROFILE.AD_ORG_ID](../../../source/data-model/cm/cm_accessprofile.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_ACCESSPROFILE.ISACTIVE](../../../source/data-model/cm/cm_accessprofile.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSPROFILE.CREATED](../../../source/data-model/cm/cm_accessprofile.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSPROFILE.CREATEDBY](../../../source/data-model/cm/cm_accessprofile.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSPROFILE.UPDATED](../../../source/data-model/cm/cm_accessprofile.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSPROFILE.UPDATEDBY](../../../source/data-model/cm/cm_accessprofile.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.CM_ACCESSPROFILE.NAME](../../../source/data-model/cm/cm_accessprofile.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.CM_ACCESSPROFILE.DESCRIPTION](../../../source/data-model/cm/cm_accessprofile.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.CM_ACCESSPROFILE.HELP](../../../source/data-model/cm/cm_accessprofile.md) | `latest."help"` |
+| `ISEXCLUDE` | `boolean` | not_null | [ADEMPIERE.CM_ACCESSPROFILE.ISEXCLUDE](../../../source/data-model/cm/cm_accessprofile.md) | `CASE latest."isexclude" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CM_ACCESSPROFILE_UU` | `varchar` |  | [ADEMPIERE.CM_ACCESSPROFILE.CM_ACCESSPROFILE_UU](../../../source/data-model/cm/cm_accessprofile.md) | `latest."cm_accessprofile_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `CM_ACCESSPROFILE_ID` | unique | primary-key | the source's primary key | — |
-| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISEXCLUDE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `CM_ACCESSPROFILE_ID` | unique | primary-key | the source's primary key |
+| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISEXCLUDE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

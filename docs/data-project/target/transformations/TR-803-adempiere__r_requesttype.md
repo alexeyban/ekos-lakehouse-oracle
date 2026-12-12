@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b59eda
+version: 2.a73c84
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-803 ADEMPIERE__R_REQUESTTYPE
 
+How `silver_ADEMPIERE.R_REQUESTTYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-803 |
-| Input | `bronze_idem_ADEMPIERE.R_REQUESTTYPE` (from [ADEMPIERE.R_REQUESTTYPE](../../source/tables/adempiere.r_requesttype.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_REQUESTTYPE` (from [ADEMPIERE.R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md)) |
 | Output | `silver_ADEMPIERE.R_REQUESTTYPE` — [model page](../../target/silver/tables/adempiere__r_requesttype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,26 +37,18 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `R_REQUESTTYPE_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISDEFAULT` = computed as `CASE "ISDEFAULT" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISSELFSERVICE` = computed as `CASE "ISSELFSERVICE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISEMAILWHENOVERDUE` = computed as `CASE "ISEMAILWHENOVERDUE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `ISEMAILWHENDUE` = computed as `CASE "ISEMAILWHENDUE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISINVOICED` = computed as `CASE "ISINVOICED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) `ISAUTOCHANGEREQUEST` = computed as `CASE "ISAUTOCHANGEREQUEST" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-16. (result) `ISCONFIDENTIALINFO` = computed as `CASE "ISCONFIDENTIALINFO" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-17. (result) `ISINDEXED` = computed as `CASE "ISINDEXED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-18. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-19. (result) Pass through `R_REQUESTTYPE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `DUEDATETOLERANCE`, `AUTODUEDATEDAYS`, `CONFIDENTIALTYPE` and 4 more.
+9. 9 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISDEFAULT`, `ISSELFSERVICE`, `ISEMAILWHENOVERDUE`, `ISEMAILWHENDUE`, `ISINVOICED`, `ISAUTOCHANGEREQUEST`, `ISCONFIDENTIALINFO`, `ISINDEXED`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `R_REQUESTTYPE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `DUEDATETOLERANCE`, `AUTODUEDATEDAYS`, `CONFIDENTIALTYPE` and 4 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-525 | `ADEMPIERE__R_REQUESTTYPE`.`CONFIDENTIALTYPE`: accepted_values ['A', 'C', 'I', 'P'] (from application code). | accepted_values ['A', 'C', 'I', 'P']: not run |
-| CON-1653 | `silver_ADEMPIERE.R_REQUESTTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CONFIDENTIALTYPE`, `CREATED`, `CREATEDBY`, `DUEDATETOLERANCE`, `ISACTIVE`, `ISAUTOCHANGEREQUEST`, `ISCONFIDENTIALINFO`, `ISDEFAULT`, `ISEMAILWHENDUE`, `ISEMAILWHENOVERDUE`, `ISINDEXED`, `ISSELFSERVICE`, `NAME`, `R_REQUESTTYPE_ID`, `R_STATUSCATEGORY_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
-| CON-2496 | `silver_ADEMPIERE.R_REQUESTTYPE` has one row per `R_REQUESTTYPE_ID`. | unique: not run |
-| CON-5821 | `ADEMPIERE__R_REQUESTTYPE`.`R_STATUSCATEGORY_ID` references ADEMPIERE__R_STATUSCATEGORY."R_STATUSCATEGORY_ID". | relationships → ADEMPIERE__R_STATUSCATEGORY."R_STATUSCATEGORY_ID": not run |
+| CON-2194 | `silver_ADEMPIERE.R_REQUESTTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CONFIDENTIALTYPE`, `CREATED`, `CREATEDBY`, `DUEDATETOLERANCE`, `ISACTIVE`, `ISAUTOCHANGEREQUEST`, `ISCONFIDENTIALINFO`, `ISDEFAULT`, `ISEMAILWHENDUE`, `ISEMAILWHENOVERDUE`, `ISINDEXED`, `ISSELFSERVICE`, `NAME`, `R_REQUESTTYPE_ID`, `R_STATUSCATEGORY_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
+| CON-3037 | `silver_ADEMPIERE.R_REQUESTTYPE` has one row per `R_REQUESTTYPE_ID`. | unique: not run |
+| CON-525 | `ADEMPIERE__R_REQUESTTYPE`.`CONFIDENTIALTYPE`: accepted values `A` Public Information, `C` Partner Confidential, `I` Internal, `P` Private Information (from application code). | accepted values `A` Public Information, `C` Partner Confidential, `I` Internal, `P` Private Information: not run |
+| CON-6362 | `ADEMPIERE__R_REQUESTTYPE`.`R_STATUSCATEGORY_ID` references ADEMPIERE__R_STATUSCATEGORY."R_STATUSCATEGORY_ID". | relationships → ADEMPIERE__R_STATUSCATEGORY."R_STATUSCATEGORY_ID": not run |
 
 ## Error handling
 
@@ -68,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_requesttype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

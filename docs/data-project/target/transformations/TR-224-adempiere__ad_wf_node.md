@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8a7ccd
+version: 2.4ca389
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-224 ADEMPIERE__AD_WF_NODE
 
+How `silver_ADEMPIERE.AD_WF_NODE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-224 |
-| Input | `bronze_idem_ADEMPIERE.AD_WF_NODE` (from [ADEMPIERE.AD_WF_NODE](../../source/tables/adempiere.ad_wf_node.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_WF_NODE` (from [ADEMPIERE.AD_WF_NODE](../../source/data-model/ad/ad_wf_node.md)) |
 | Output | `silver_ADEMPIERE.AD_WF_NODE` — [model page](../../target/silver/tables/adempiere__ad_wf_node.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -42,35 +44,19 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-137 | `ADEMPIERE__AD_WF_NODE`.`ACTION`: accepted_values ['B', 'C', 'D', 'F', 'I', 'M', 'P', 'R', 'T', 'V', 'W', 'X', 'Z'] (from application code). | accepted_values ['B', 'C', 'D', 'F', 'I', 'M', 'P', 'R', 'T', 'V', 'W', 'X', 'Z']: not run |
-| BR-138 | `ADEMPIERE__AD_WF_NODE`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-139 | `ADEMPIERE__AD_WF_NODE`.`DYNPRIORITYUNIT`: accepted_values ['D', 'H', 'M'] (from application code). | accepted_values ['D', 'H', 'M']: not run |
-| BR-140 | `ADEMPIERE__AD_WF_NODE`.`EMAILRECIPIENT`: accepted_values ['B', 'D', 'R'] (from application code). | accepted_values ['B', 'D', 'R']: not run |
-| BR-141 | `ADEMPIERE__AD_WF_NODE`.`FINISHMODE`: accepted_values ['A', 'M'] (from application code). | accepted_values ['A', 'M']: not run |
-| BR-142 | `ADEMPIERE__AD_WF_NODE`.`JOINELEMENT`: accepted_values ['A', 'X'] (from application code). | accepted_values ['A', 'X']: not run |
-| BR-143 | `ADEMPIERE__AD_WF_NODE`.`SPLITELEMENT`: accepted_values ['A', 'X'] (from application code). | accepted_values ['A', 'X']: not run |
-| BR-144 | `ADEMPIERE__AD_WF_NODE`.`STARTMODE`: accepted_values ['A', 'M'] (from application code). | accepted_values ['A', 'M']: not run |
-| BR-145 | `ADEMPIERE__AD_WF_NODE`.`SUBFLOWEXECUTION`: accepted_values ['A', 'S'] (from application code). | accepted_values ['A', 'S']: not run |
-| CON-1077 | `silver_ADEMPIERE.AD_WF_NODE`: `ACTION`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WF_NODE_ID`, `AD_WORKFLOW_ID`, `COST`, `CREATED`, `CREATEDBY`, `DURATION`, `ENTITYTYPE`, `ISACTIVE`, `ISATTACHEDDOCUMENTTOEMAIL`, `ISCENTRALLYMAINTAINED`, `JOINELEMENT`, `LIMIT`, `NAME`, `SPLITELEMENT`, `UPDATED`, `UPDATEDBY`, `VALUE`, `WAITINGTIME`, `XPOSITION`, `YPOSITION` never NULL. | not_null (23 columns): not run 23 |
-| CON-1922 | `silver_ADEMPIERE.AD_WF_NODE` has one row per `AD_WF_NODE_ID`. | unique: not run |
-| CON-3305 | `ADEMPIERE__AD_WF_NODE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-3306 | `ADEMPIERE__AD_WF_NODE`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-3307 | `ADEMPIERE__AD_WF_NODE`.`AD_CTXHELP_ID` references ADEMPIERE__AD_CTXHELP."AD_CTXHELP_ID". | relationships → ADEMPIERE__AD_CTXHELP."AD_CTXHELP_ID": not run |
-| CON-3308 | `ADEMPIERE__AD_WF_NODE`.`AD_FORM_ID` references ADEMPIERE__AD_FORM."AD_FORM_ID". | relationships → ADEMPIERE__AD_FORM."AD_FORM_ID": not run |
-| CON-3309 | `ADEMPIERE__AD_WF_NODE`.`AD_IMAGE_ID` references ADEMPIERE__AD_IMAGE."AD_IMAGE_ID". | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID": not run |
-| CON-3310 | `ADEMPIERE__AD_WF_NODE`.`AD_INFOWINDOW_ID` references ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID". | relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID": not run |
-| CON-3311 | `ADEMPIERE__AD_WF_NODE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3312 | `ADEMPIERE__AD_WF_NODE`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
-| CON-3313 | `ADEMPIERE__AD_WF_NODE`.`AD_TASK_ID` references ADEMPIERE__AD_TASK."AD_TASK_ID". | relationships → ADEMPIERE__AD_TASK."AD_TASK_ID": not run |
-| CON-3314 | `ADEMPIERE__AD_WF_NODE`.`AD_WF_BLOCK_ID` references ADEMPIERE__AD_WF_BLOCK."AD_WF_BLOCK_ID". | relationships → ADEMPIERE__AD_WF_BLOCK."AD_WF_BLOCK_ID": not run |
-| CON-3315 | `ADEMPIERE__AD_WF_NODE`.`AD_WF_RESPONSIBLE_ID` references ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID". | relationships → ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID": not run |
-| CON-3316 | `ADEMPIERE__AD_WF_NODE`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
-| CON-3317 | `ADEMPIERE__AD_WF_NODE`.`AD_WORKFLOW_ID` references ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID". | relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID": not run |
-| CON-3318 | `ADEMPIERE__AD_WF_NODE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3319 | `ADEMPIERE__AD_WF_NODE`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-3320 | `ADEMPIERE__AD_WF_NODE`.`R_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
-| CON-3321 | `ADEMPIERE__AD_WF_NODE`.`S_RESOURCE_ID` references ADEMPIERE__S_RESOURCE."S_RESOURCE_ID". | relationships → ADEMPIERE__S_RESOURCE."S_RESOURCE_ID": not run |
-| CON-3322 | `ADEMPIERE__AD_WF_NODE`.`WORKFLOW_ID` references ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID". | relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID": not run |
+| CON-137 | `ADEMPIERE__AD_WF_NODE`.`ACTION`: accepted values `B` User Workbench, `C` User Choice, `D` Document Action, `F` Sub Workflow, `I` User Info, `M` EMail, `P` Apps Process, `R` Apps Report, `T` Apps Task, `V` Set Variable, `W` User Window, `X` User Form, `Z` Wait (Sleep) (from application code). | accepted values `B` User Workbench, `C` User Choice, `D` Document Action, `F` Sub Workflow, `I` User Info, `M` EMail, `P` Apps Process, `R` Apps Report, `T` Apps Task, `V` Set Variable, `W` User Window, `X` User Form, `Z` Wait (Sleep): not run |
+| CON-138 | `ADEMPIERE__AD_WF_NODE`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-139 | `ADEMPIERE__AD_WF_NODE`.`DYNPRIORITYUNIT`: accepted values `D` Day, `H` Hour, `M` Minute (from application code). | accepted values `D` Day, `H` Hour, `M` Minute: not run |
+| CON-140 | `ADEMPIERE__AD_WF_NODE`.`EMAILRECIPIENT`: accepted values `B` Document Business Partner, `D` Document Owner, `R` WF Responsible (from application code). | accepted values `B` Document Business Partner, `D` Document Owner, `R` WF Responsible: not run |
+| CON-141 | `ADEMPIERE__AD_WF_NODE`.`FINISHMODE`: accepted values `A` Automatic, `M` Manual (from application code). | accepted values `A` Automatic, `M` Manual: not run |
+| CON-142 | `ADEMPIERE__AD_WF_NODE`.`JOINELEMENT`: accepted values `A` AND, `X` XOR (from application code). | accepted values `A` AND, `X` XOR: not run |
+| CON-143 | `ADEMPIERE__AD_WF_NODE`.`SPLITELEMENT`: accepted values `A` AND, `X` XOR (from application code). | accepted values `A` AND, `X` XOR: not run |
+| CON-144 | `ADEMPIERE__AD_WF_NODE`.`STARTMODE`: accepted values `A` Automatic, `M` Manual (from application code). | accepted values `A` Automatic, `M` Manual: not run |
+| CON-145 | `ADEMPIERE__AD_WF_NODE`.`SUBFLOWEXECUTION`: accepted values `A` Asynchronously, `S` Synchronously (from application code). | accepted values `A` Asynchronously, `S` Synchronously: not run |
+| CON-1618 | `silver_ADEMPIERE.AD_WF_NODE`: `ACTION`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WF_NODE_ID`, `AD_WORKFLOW_ID`, `COST`, `CREATED`, `CREATEDBY`, `DURATION`, `ENTITYTYPE`, `ISACTIVE`, `ISATTACHEDDOCUMENTTOEMAIL`, `ISCENTRALLYMAINTAINED`, `JOINELEMENT`, `LIMIT`, `NAME`, `SPLITELEMENT`, `UPDATED`, `UPDATEDBY`, `VALUE`, `WAITINGTIME`, `XPOSITION`, `YPOSITION` never NULL. | not_null (23 columns): not run 23 |
+| CON-2463 | `silver_ADEMPIERE.AD_WF_NODE` has one row per `AD_WF_NODE_ID`. | unique: not run |
+
+- **18 foreign key rules** of one kind, like `ADEMPIERE__AD_WF_NODE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_COLUMN_ID`, `AD_CTXHELP_ID`, `AD_FORM_ID`, `AD_IMAGE_ID`, `AD_INFOWINDOW_ID`, `AD_ORG_ID`, `AD_PROCESS_ID`, `AD_TASK_ID`, `AD_WF_BLOCK_ID`, `AD_WF_RESPONSIBLE_ID`, `AD_WINDOW_ID`, `AD_WORKFLOW_ID`, `C_BPARTNER_ID`, `ENTITYTYPE`, `R_MAILTEXT_ID`, `S_RESOURCE_ID`, `WORKFLOW_ID` (CON-3846 to CON-3863; tests: not run 18).
 
 ## Error handling
 
@@ -84,8 +70,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_wf_node-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

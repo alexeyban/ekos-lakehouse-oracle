@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.84c8c0
+version: 2.330b96
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_TRANSACTION
@@ -22,31 +22,33 @@ Application model: `org.compiere.model.X_M_Transaction`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_transaction_id` | numeric(10,0) | PK | yes | Inventory Transaction |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `movementtype` | character(2) |  | yes | Movement Type |  |  |  |
-| `m_locator_id` | numeric(10,0) |  | yes | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `movementdate` | timestamp without time zone |  | yes | Movement Date |  |  |  |
-| `movementqty` | numeric |  | yes | Movement Quantity |  |  |  |
-| `m_inventoryline_id` | numeric(10,0) |  |  | Phys.Inventory Line | [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) |  |  |
-| `m_movementline_id` | numeric(10,0) |  |  | Move Line | [M_MOVEMENTLINE](../../../source/data-model/m/m_movementline.md) |  |  |
-| `m_inoutline_id` | numeric(10,0) |  |  | Shipment/Receipt Line | [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  |
-| `m_productionline_id` | numeric(10,0) |  |  | Production Line | [M_PRODUCTIONLINE](../../../source/data-model/m/m_productionline.md) |  |  |
-| `c_projectissue_id` | numeric(10,0) |  |  | Project Issue | [C_PROJECTISSUE](../../../source/data-model/c/c_projectissue.md) |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  | yes | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `pp_cost_collector_id` | numeric(10,0) |  |  | Manufacturing Cost Collector | [PP_COST_COLLECTOR](../../../source/data-model/pp/pp_cost_collector.md) |  |  |
-| `m_transaction_uu` | character varying(36) |  |  | M_Transaction_UU |  |  |  |
+21 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `m_transaction_id` | Inventory Transaction | numeric(10,0) | PK | yes | Inventory Transaction |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `movementtype` | Movement Type | character(2) |  | yes | Method of moving the inventory |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) | yes | Warehouse Locator |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes | Product, Service, Item |
+| `movementdate` | Movement Date | timestamp without time zone |  | yes | Date a product was moved in or out of inventory |
+| `movementqty` | Movement Quantity | numeric |  | yes | Quantity of a product moved.; default `0` |
+| `m_inventoryline_id` | Phys.Inventory Line | numeric(10,0) | → [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) |  | Unique line in an Inventory document |
+| `m_movementline_id` | Move Line | numeric(10,0) | → [M_MOVEMENTLINE](../../../source/data-model/m/m_movementline.md) |  | Inventory Move document Line |
+| `m_inoutline_id` | Shipment/Receipt Line | numeric(10,0) | → [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  | Line on Shipment or Receipt document |
+| `m_productionline_id` | Production Line | numeric(10,0) | → [M_PRODUCTIONLINE](../../../source/data-model/m/m_productionline.md) |  | Document Line representing a production |
+| `c_projectissue_id` | Project Issue | numeric(10,0) | → [C_PROJECTISSUE](../../../source/data-model/c/c_projectissue.md) |  | Project Issues (Material, Labor) |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | yes | Product Attribute Set Instance; default `0` |
+| `pp_cost_collector_id` | Manufacturing Cost Collector | numeric(10,0) | → [PP_COST_COLLECTOR](../../../source/data-model/pp/pp_cost_collector.md) |  | Manufacturing Cost Collector |
+| `m_transaction_uu` | M_Transaction_UU | character varying(36) |  |  | M_Transaction_UU; default `NULL::character varying` |
+
+values is given for 2 of 21 rows only: `isactive` (`Y` yes, `N` no); `movementtype` (`C+` Customer Returns, `C-` Customer Shipment, `I+` Inventory In, [9 more](#codes)).
 
 ## Check constraints
 
@@ -58,17 +60,19 @@ Application model: `org.compiere.model.X_M_Transaction`, access level 1 - Org.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [C_PROJECTISSUE](../../../source/data-model/c/c_projectissue.md) | m_transaction.c_projectissue_id → c_projectissue.c_projectissue_id | NO ACTION |
-| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | m_transaction.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id | NO ACTION |
-| [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | m_transaction.m_inoutline_id → m_inoutline.m_inoutline_id | NO ACTION |
-| [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) | m_transaction.m_inventoryline_id → m_inventoryline.m_inventoryline_id | NO ACTION |
-| [M_LOCATOR](../../../source/data-model/m/m_locator.md) | m_transaction.m_locator_id → m_locator.m_locator_id | NO ACTION |
-| [M_MOVEMENTLINE](../../../source/data-model/m/m_movementline.md) | m_transaction.m_movementline_id → m_movementline.m_movementline_id | NO ACTION |
-| [M_PRODUCT](../../../source/data-model/m/m_product.md) | m_transaction.m_product_id → m_product.m_product_id | NO ACTION |
-| [M_PRODUCTIONLINE](../../../source/data-model/m/m_productionline.md) | m_transaction.m_productionline_id → m_productionline.m_productionline_id | NO ACTION |
-| [PP_COST_COLLECTOR](../../../source/data-model/pp/pp_cost_collector.md) | m_transaction.pp_cost_collector_id → pp_cost_collector.pp_cost_collector_id | NO ACTION |
+on delete: NO ACTION (all 9 rows).
+
+| table | columns |
+|---|---|
+| [C_PROJECTISSUE](../../../source/data-model/c/c_projectissue.md) | m_transaction.c_projectissue_id → c_projectissue.c_projectissue_id |
+| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | m_transaction.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id |
+| [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | m_transaction.m_inoutline_id → m_inoutline.m_inoutline_id |
+| [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) | m_transaction.m_inventoryline_id → m_inventoryline.m_inventoryline_id |
+| [M_LOCATOR](../../../source/data-model/m/m_locator.md) | m_transaction.m_locator_id → m_locator.m_locator_id |
+| [M_MOVEMENTLINE](../../../source/data-model/m/m_movementline.md) | m_transaction.m_movementline_id → m_movementline.m_movementline_id |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | m_transaction.m_product_id → m_product.m_product_id |
+| [M_PRODUCTIONLINE](../../../source/data-model/m/m_productionline.md) | m_transaction.m_productionline_id → m_productionline.m_productionline_id |
+| [PP_COST_COLLECTOR](../../../source/data-model/pp/pp_cost_collector.md) | m_transaction.pp_cost_collector_id → pp_cost_collector.pp_cost_collector_id |
 
 **Declared — referenced by**
 
@@ -92,6 +96,25 @@ erDiagram
   PP_COST_COLLECTOR ||--o{ M_TRANSACTION : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `MOVEMENTTYPE` | `C+` | Customer Returns |
+| `MOVEMENTTYPE` | `C-` | Customer Shipment |
+| `MOVEMENTTYPE` | `I+` | Inventory In |
+| `MOVEMENTTYPE` | `I-` | Inventory Out |
+| `MOVEMENTTYPE` | `M+` | Movement To |
+| `MOVEMENTTYPE` | `M-` | Movement From |
+| `MOVEMENTTYPE` | `P+` | Production + |
+| `MOVEMENTTYPE` | `P-` | Production - |
+| `MOVEMENTTYPE` | `V+` | Vendor Receipts |
+| `MOVEMENTTYPE` | `V-` | Vendor Returns |
+| `MOVEMENTTYPE` | `W+` | Work Order + |
+| `MOVEMENTTYPE` | `W-` | Work Order - |
+
 ## How it changes
 
 - updates: **po_only**
@@ -104,40 +127,41 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| routine | `m_transaction_v` | read |  |  |
-| routine | `rv_m_transaction` | read |  |  |
-| routine | `rv_m_transaction_sum` | read |  |  |
-| routine | `rv_pp_order_transactions` | read |  |  |
-| routine | `rv_transaction` | read |  |  |
+declared: read (all 7 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| routine | `m_transaction_v` |
+| routine | `rv_m_transaction` |
+| routine | `rv_m_transaction_sum` |
+| routine | `rv_pp_order_transactions` |
+| routine | `rv_transaction` |
 
 ## Schema history
 
 23 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_transaction.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

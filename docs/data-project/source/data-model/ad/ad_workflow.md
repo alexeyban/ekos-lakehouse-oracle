@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c7aad8
+version: 2.f39914
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_WORKFLOW
@@ -22,58 +22,58 @@ Application model: `org.compiere.model.X_AD_Workflow`, access level 6 - System -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_workflow_id` | numeric(10,0) | PK | yes | Workflow |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | text |  |  | Comment/Help |  |  |  |
-| `accesslevel` | character(1) |  | yes | Data Access Level |  |  |  |
-| `ad_wf_node_id` | numeric(10,0) |  |  | Node | [AD_WF_NODE](../../../source/data-model/ad/ad_wf_node.md) |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `durationunit` | character(1) |  |  | Duration Unit |  |  |  |
-| `author` | character varying(20) |  | yes | Author |  |  |  |
-| `version` | numeric(10,0) |  | yes | Version |  |  |  |
-| `validfrom` | timestamp without time zone |  |  | Valid from |  |  |  |
-| `validto` | timestamp without time zone |  |  | Valid to |  |  |  |
-| `priority` | numeric(10,0) |  |  | Priority |  |  |  |
-| `limit` | numeric(10,0) |  |  | Duration Limit |  |  |  |
-| `duration` | numeric(10,0) |  | yes | Duration |  |  |  |
-| `cost` | numeric |  | yes | Cost |  |  |  |
-| `workingtime` | numeric(10,0) |  | yes | Working Time |  |  |  |
-| `waitingtime` | numeric(10,0) |  | yes | Waiting Time |  |  |  |
-| `ad_wf_responsible_id` | numeric(10,0) |  |  | Workflow Responsible | [AD_WF_RESPONSIBLE](../../../source/data-model/ad/ad_wf_responsible.md) |  |  |
-| `publishstatus` | character(1) |  | yes | Publication Status |  |  |  |
-| `ad_workflowprocessor_id` | numeric(10,0) |  |  | Workflow Processor | [AD_WORKFLOWPROCESSOR](../../../source/data-model/ad/ad_workflowprocessor.md) |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `ad_table_id` | numeric(10,0) |  |  | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `validateworkflow` | character(1) |  |  | Validate Workflow |  |  |  |
-| `workflowtype` | character(1) |  | yes | Workflow Type |  |  |  |
-| `docvaluelogic` | character varying(2000) |  |  | Document Value Logic |  |  |  |
-| `isvalid` | character(1) |  | yes | Valid |  |  |  |
-| `s_resource_id` | numeric(10,0) |  |  | Resource | [S_RESOURCE](../../../source/data-model/s/s_resource.md) |  |  |
-| `setuptime` | numeric(10,0) |  |  | Setup Time |  |  |  |
-| `movingtime` | numeric(10,0) |  |  | Moving Time |  |  |  |
-| `processtype` | character(2) |  |  | Process Type |  |  |  |
-| `documentno` | character varying(30) |  |  | Document No |  |  |  |
-| `qtybatchsize` | numeric |  |  | Qty Batch Size |  |  |  |
-| `queuingtime` | numeric(10,0) |  |  | Queuing Time |  |  |  |
-| `isbetafunctionality` | character(1) |  | yes | Beta Functionality |  |  |  |
-| `yield` | numeric(10,0) |  |  | Yield % |  |  |  |
-| `unitscycles` | numeric |  |  | Units by Cycles |  |  |  |
-| `overlapunits` | numeric |  |  | Overlap Units |  |  |  |
-| `ad_workflow_uu` | character varying(36) |  |  | AD_Workflow_UU |  |  |  |
-| `ad_ctxhelp_id` | numeric(10,0) |  |  | Context Help | [AD_CTXHELP](../../../source/data-model/ad/ad_ctxhelp.md) |  |  |
+48 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_workflow_id` | Workflow | numeric(10,0) | PK | yes |  | Workflow or combination of tasks |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | text |  |  |  | Comment or Hint |
+| `accesslevel` | Data Access Level | character(1) |  | yes | `1` Organization, `2` Client only, `3` Client+Organization, [3 more](#codes) | Access Level required |
+| `ad_wf_node_id` | Node | numeric(10,0) | → [AD_WF_NODE](../../../source/data-model/ad/ad_wf_node.md) |  |  | Workflow Node (activity), step or process |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'D'::character varying` |
+| `durationunit` | Duration Unit | character(1) |  |  | `D` Day, `M` Month, `Y` Year, [3 more](#codes) | Unit of Duration |
+| `author` | Author | character varying(20) |  | yes |  | Author/Creator of the Entity; default `'ComPiere'::character varying` |
+| `version` | Version | numeric(10,0) |  | yes |  | Version of the table definition; default `0` |
+| `validfrom` | Valid from | timestamp without time zone |  |  |  | Valid from including this date (first day) |
+| `validto` | Valid to | timestamp without time zone |  |  |  | Valid to including this date (last day) |
+| `priority` | Priority | numeric(10,0) |  |  |  | Indicates if this request is of a high, medium or low priority. |
+| `limit` | Duration Limit | numeric(10,0) |  |  |  | Maximum Duration in Duration Unit |
+| `duration` | Duration | numeric(10,0) |  | yes |  | Normal Duration in Duration Unit; default `0` |
+| `cost` | Cost | numeric |  | yes |  | Cost information |
+| `workingtime` | Working Time | numeric(10,0) |  | yes |  | Workflow Simulation Execution Time; default `0` |
+| `waitingtime` | Waiting Time | numeric(10,0) |  | yes |  | Workflow Simulation Waiting time; default `0` |
+| `ad_wf_responsible_id` | Workflow Responsible | numeric(10,0) | → [AD_WF_RESPONSIBLE](../../../source/data-model/ad/ad_wf_responsible.md) |  |  | Responsible for Workflow Execution |
+| `publishstatus` | Publication Status | character(1) |  | yes | `R` Released, `T` Test, `U` Under Revision, [1 more](#codes) | Status of Publication |
+| `ad_workflowprocessor_id` | Workflow Processor | numeric(10,0) | → [AD_WORKFLOWPROCESSOR](../../../source/data-model/ad/ad_workflowprocessor.md) |  |  | Workflow Processor Server |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  | Database Table information |
+| `validateworkflow` | Validate Workflow | character(1) |  |  |  | Validate Workflow |
+| `workflowtype` | Workflow Type | character(1) |  | yes | `G` General, `M` Manufacturing, `P` Document Process, [3 more](#codes) | Type of Workflow; default `'G'::bpchar` |
+| `docvaluelogic` | Document Value Logic | character varying(2000) |  |  |  | Logic to determine Workflow Start - If true, a workflow process is started for the document |
+| `isvalid` | Valid | character(1) |  | yes | `Y` yes, `N` no | Element is valid; default `'N'::bpchar` |
+| `s_resource_id` | Resource | numeric(10,0) | → [S_RESOURCE](../../../source/data-model/s/s_resource.md) |  |  | Resource |
+| `setuptime` | Setup Time | numeric(10,0) |  |  |  | Setup time before starting Production |
+| `movingtime` | Moving Time | numeric(10,0) |  |  |  | Moving Time |
+| `processtype` | Process Type | character(2) |  |  | `BF` Batch Flow, `CF` Continuous Flow, `DR` Dedicate Repetititive Flow, [3 more](#codes) | Process Type |
+| `documentno` | Document No | character varying(30) |  |  |  | Document sequence number of the document |
+| `qtybatchsize` | Qty Batch Size | numeric |  |  |  | Qty Batch Size; default `(1)::numeric` |
+| `queuingtime` | Queuing Time | numeric(10,0) |  |  |  | Queue time is the time a job waits at a work center before begin handled. |
+| `isbetafunctionality` | Beta Functionality | character(1) |  | yes | `Y` yes, `N` no | This functionality is considered Beta; default `'N'::bpchar` |
+| `yield` | Yield % | numeric(10,0) |  |  |  | The Yield is the percentage of a lot that is expected to be of acceptable wuality may fall below 100 percent; default `(100)::numeric` |
+| `unitscycles` | Units by Cycles | numeric |  |  |  | The Units by Cycles are defined for process type  Flow Repetitive Dedicated and  indicated the product to be manufactured on a production line for duration unit. |
+| `overlapunits` | Overlap Units | numeric |  |  |  | Overlap Units are number of units that must be completed before they are moved the next activity |
+| `ad_workflow_uu` | AD_Workflow_UU | character varying(36) |  |  |  | AD_Workflow_UU; default `NULL::character varying` |
+| `ad_ctxhelp_id` | Context Help | numeric(10,0) | → [AD_CTXHELP](../../../source/data-model/ad/ad_ctxhelp.md) |  |  | Context Help; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -156,6 +156,41 @@ erDiagram
   S_RESOURCE ||--o{ AD_WORKFLOW : ""
 ```
 
+## Codes
+
+The values the application's code names for 5 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ACCESSLEVEL` | `1` | Organization |
+| `ACCESSLEVEL` | `2` | Client only |
+| `ACCESSLEVEL` | `3` | Client+Organization |
+| `ACCESSLEVEL` | `4` | System only |
+| `ACCESSLEVEL` | `6` | System+Client |
+| `ACCESSLEVEL` | `7` | All |
+| `DURATIONUNIT` | `D` | Day |
+| `DURATIONUNIT` | `M` | Month |
+| `DURATIONUNIT` | `Y` | Year |
+| `DURATIONUNIT` | `h` | hour |
+| `DURATIONUNIT` | `m` | minute |
+| `DURATIONUNIT` | `s` | second |
+| `PROCESSTYPE` | `BF` | Batch Flow |
+| `PROCESSTYPE` | `CF` | Continuous Flow |
+| `PROCESSTYPE` | `DR` | Dedicate Repetititive Flow |
+| `PROCESSTYPE` | `JS` | Job Shop |
+| `PROCESSTYPE` | `MR` | Mixed Repetitive Flow |
+| `PROCESSTYPE` | `PL` | Plant |
+| `PUBLISHSTATUS` | `R` | Released |
+| `PUBLISHSTATUS` | `T` | Test |
+| `PUBLISHSTATUS` | `U` | Under Revision |
+| `PUBLISHSTATUS` | `V` | Void |
+| `WORKFLOWTYPE` | `G` | General |
+| `WORKFLOWTYPE` | `M` | Manufacturing |
+| `WORKFLOWTYPE` | `P` | Document Process |
+| `WORKFLOWTYPE` | `Q` | Quality |
+| `WORKFLOWTYPE` | `V` | Document Value |
+| `WORKFLOWTYPE` | `W` | Wizard |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -168,39 +203,38 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.server` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.server` | read |
+| component | `org.adempiere.ui` | read |
+| component | `org.adempiere.ui.zk` | read |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |
 
 ## Schema history
 
 51 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_workflow.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

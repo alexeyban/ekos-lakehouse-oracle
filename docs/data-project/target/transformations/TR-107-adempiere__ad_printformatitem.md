@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.7c18e7
+version: 2.4e3a71
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-107 ADEMPIERE__AD_PRINTFORMATITEM
 
+How `silver_ADEMPIERE.AD_PRINTFORMATITEM` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-107 |
-| Input | `bronze_idem_ADEMPIERE.AD_PRINTFORMATITEM` (from [ADEMPIERE.AD_PRINTFORMATITEM](../../source/tables/adempiere.ad_printformatitem.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PRINTFORMATITEM` (from [ADEMPIERE.AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md)) |
 | Output | `silver_ADEMPIERE.AD_PRINTFORMATITEM` — [model page](../../target/silver/tables/adempiere__ad_printformatitem.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -30,56 +32,24 @@ ekos_docs_profile: data-project@1
 1. (bronze) Read `bronze_idem_ADEMPIERE.AD_PRINTFORMATITEM`.
 2. (bronze) Keep every input column.
 3. (result) Read `bronze`.
-4. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-5. (result) `ISPRINTED` = computed as `CASE "ISPRINTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-6. (result) `ISRELATIVEPOSITION` = computed as `CASE "ISRELATIVEPOSITION" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-7. (result) `ISNEXTLINE` = computed as `CASE "ISNEXTLINE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-8. (result) `ISHEIGHTONELINE` = computed as `CASE "ISHEIGHTONELINE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-9. (result) `ISORDERBY` = computed as `CASE "ISORDERBY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISGROUPBY` = computed as `CASE "ISGROUPBY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISPAGEBREAK` = computed as `CASE "ISPAGEBREAK" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISSUMMARIZED` = computed as `CASE "ISSUMMARIZED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `IMAGEISATTACHED` = computed as `CASE "IMAGEISATTACHED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISAVERAGED` = computed as `CASE "ISAVERAGED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) `ISCOUNTED` = computed as `CASE "ISCOUNTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-16. (result) `ISSETNLPOSITION` = computed as `CASE "ISSETNLPOSITION" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-17. (result) `ISSUPPRESSNULL` = computed as `CASE "ISSUPPRESSNULL" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-18. (result) `ISFIXEDWIDTH` = computed as `CASE "ISFIXEDWIDTH" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-19. (result) `ISNEXTPAGE` = computed as `CASE "ISNEXTPAGE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-20. (result) `ISMINCALC` = computed as `CASE "ISMINCALC" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-21. (result) `ISMAXCALC` = computed as `CASE "ISMAXCALC" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-22. (result) `ISRUNNINGTOTAL` = computed as `CASE "ISRUNNINGTOTAL" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-23. (result) `ISVARIANCECALC` = computed as `CASE "ISVARIANCECALC" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-24. (result) `ISDEVIATIONCALC` = computed as `CASE "ISDEVIATIONCALC" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-25. (result) `ISFILLEDRECTANGLE` = computed as `CASE "ISFILLEDRECTANGLE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-26. (result) `ISCENTRALLYMAINTAINED` = computed as `CASE "ISCENTRALLYMAINTAINED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-27. (result) `ISIMAGEFIELD` = computed as `CASE "ISIMAGEFIELD" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-28. (result) `ISSUPPRESSREPEATS` = computed as `CASE "ISSUPPRESSREPEATS" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-29. (result) `ISDESC` = computed as `CASE "ISDESC" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-30. (result) `ISPRINTBARCODETEXT` = computed as `CASE "ISPRINTBARCODETEXT" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-31. (result) `ISPRINTINSTANCEATTRIBUTES` = computed as `CASE "ISPRINTINSTANCEATTRIBUTES" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-32. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-33. (result) Pass through `AD_PRINTFORMATITEM_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `AD_PRINTFORMAT_ID`, `NAME`, `PRINTNAME`, `PRINTAREATYPE`, `SEQNO` and 28 more.
+4. 28 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISPRINTED`, `ISRELATIVEPOSITION`, `ISNEXTLINE`, `ISHEIGHTONELINE`, `ISORDERBY`, `ISGROUPBY`, `ISPAGEBREAK`, `ISSUMMARIZED`, `IMAGEISATTACHED`, `ISAVERAGED`, `ISCOUNTED`, `ISSETNLPOSITION`, `ISSUPPRESSNULL`, `ISFIXEDWIDTH`, `ISNEXTPAGE`, `ISMINCALC`, `ISMAXCALC`, `ISRUNNINGTOTAL`, `ISVARIANCECALC`, `ISDEVIATIONCALC`, `ISFILLEDRECTANGLE`, `ISCENTRALLYMAINTAINED`, `ISIMAGEFIELD`, `ISSUPPRESSREPEATS`, `ISDESC`, `ISPRINTBARCODETEXT`, `ISPRINTINSTANCEATTRIBUTES`.
+5. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+6. (result) Pass through `AD_PRINTFORMATITEM_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `AD_PRINTFORMAT_ID`, `NAME`, `PRINTNAME`, `PRINTAREATYPE`, `SEQNO` and 28 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-053 | `ADEMPIERE__AD_PRINTFORMATITEM`.`BARCODETYPE`: accepted_values ['28A', '28B', '28C', '2o9', '39C', '39c', '3O9', '3o9', '417', 'C14', 'C18', 'C28', 'C39', 'COD', 'E13', 'E28', 'GTN', 'MON', 'NW7', 'QRC', 'SID', 'U28', 'UPA', 'US3', 'US4', 'USP', 'c39', 'us3'] (from application code). | accepted_values ['28A', '28B', '28C', '2o9', '39C', '39c', '3O9', '3o9', '417', 'C14', 'C18', 'C28', 'C39', 'COD', 'E13', 'E28', 'GTN', 'MON', 'NW7', 'QRC', 'SID', 'U28', 'UPA', 'US3', 'US4', 'USP', 'c39', 'us3']: not run |
-| BR-054 | `ADEMPIERE__AD_PRINTFORMATITEM`.`FIELDALIGNMENTTYPE`: accepted_values ['B', 'C', 'D', 'L', 'T'] (from application code). | accepted_values ['B', 'C', 'D', 'L', 'T']: not run |
-| BR-055 | `ADEMPIERE__AD_PRINTFORMATITEM`.`LINEALIGNMENTTYPE`: accepted_values ['C', 'L', 'T', 'X'] (from application code). | accepted_values ['C', 'L', 'T', 'X']: not run |
-| BR-056 | `ADEMPIERE__AD_PRINTFORMATITEM`.`PRINTAREATYPE`: accepted_values ['C', 'F', 'H'] (from application code). | accepted_values ['C', 'F', 'H']: not run |
-| BR-057 | `ADEMPIERE__AD_PRINTFORMATITEM`.`PRINTFORMATTYPE`: accepted_values ['F', 'I', 'L', 'P', 'R', 'S', 'T'] (from application code). | accepted_values ['F', 'I', 'L', 'P', 'R', 'S', 'T']: not run |
-| BR-058 | `ADEMPIERE__AD_PRINTFORMATITEM`.`SHAPETYPE`: accepted_values ['3', 'N', 'O', 'R'] (from application code). | accepted_values ['3', 'N', 'O', 'R']: not run |
-| CON-1806 | `silver_ADEMPIERE.AD_PRINTFORMATITEM` has one row per `AD_PRINTFORMATITEM_ID`. | unique: not run |
-| CON-2915 | `ADEMPIERE__AD_PRINTFORMATITEM`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-2916 | `ADEMPIERE__AD_PRINTFORMATITEM`.`AD_FIELDSTYLE_ID` references ADEMPIERE__AD_STYLE."AD_STYLE_ID". | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID": not run |
-| CON-2917 | `ADEMPIERE__AD_PRINTFORMATITEM`.`AD_PRINTCOLOR_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
-| CON-2918 | `ADEMPIERE__AD_PRINTFORMATITEM`.`AD_PRINTFONT_ID` references ADEMPIERE__AD_PRINTFONT."AD_PRINTFONT_ID". | relationships → ADEMPIERE__AD_PRINTFONT."AD_PRINTFONT_ID": not run |
-| CON-2919 | `ADEMPIERE__AD_PRINTFORMATITEM`.`AD_PRINTFORMATCHILD_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2920 | `ADEMPIERE__AD_PRINTFORMATITEM`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2921 | `ADEMPIERE__AD_PRINTFORMATITEM`.`AD_PRINTGRAPH_ID` references ADEMPIERE__AD_PRINTGRAPH."AD_PRINTGRAPH_ID". | relationships → ADEMPIERE__AD_PRINTGRAPH."AD_PRINTGRAPH_ID": not run |
-| CON-960 | `silver_ADEMPIERE.AD_PRINTFORMATITEM`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PRINTFORMATITEM_ID`, `AD_PRINTFORMAT_ID`, `CREATED`, `CREATEDBY`, `FIELDALIGNMENTTYPE`, `IMAGEISATTACHED`, `ISACTIVE`, `ISAVERAGED`, `ISCENTRALLYMAINTAINED`, `ISCOUNTED`, `ISDESC`, `ISDEVIATIONCALC`, `ISFILLEDRECTANGLE`, `ISFIXEDWIDTH`, `ISGROUPBY`, `ISHEIGHTONELINE`, `ISIMAGEFIELD`, `ISMAXCALC`, `ISMINCALC`, `ISNEXTLINE`, `ISNEXTPAGE`, `ISORDERBY`, `ISPAGEBREAK`, `ISPRINTBARCODETEXT`, `ISPRINTED`, `ISPRINTINSTANCEATTRIBUTES`, `ISRELATIVEPOSITION`, `ISRUNNINGTOTAL`, `ISSETNLPOSITION`, `ISSUMMARIZED`, `ISSUPPRESSNULL`, `ISSUPPRESSREPEATS`, `ISVARIANCECALC`, `LINEALIGNMENTTYPE`, `MAXHEIGHT`, `MAXWIDTH`, `NAME`, `PRINTAREATYPE`, `PRINTFORMATTYPE`, `SEQNO`, `SORTNO`, `UPDATED`, `UPDATEDBY`, `XPOSITION`, `XSPACE`, `YPOSITION`, `YSPACE` never NULL. | not_null (49 columns): not run 49 |
+| CON-053 | `ADEMPIERE__AD_PRINTFORMATITEM`.`BARCODETYPE`: accepted values `28A` Code 128 A character set, `28B` Code 128 B character set, `28C` Code 128 C character set, `2o9` Codabar 2 of 7 linear, `39C` Code 39 with Checksum, `39c` Code 39 w/o Checksum, `3O9` Code 39  3 of 9 linear with Checksum, `3o9` Code 39  3 of 9 linear w/o Checksum, `417` PDF417 two dimensional, `C14` SCC-14 shipping code UCC/EAN 128, `C18` SSCC-18 number UCC/EAN 128, `C28` Code 128 dynamically switching, `C39` Code 39 linear with Checksum, `COD` Codeabar linear, `E13` EAN 13, `E28` EAN 128, `GTN` Global Trade Item No GTIN UCC/EAN 128, `MON` Codabar Monarch linear, `NW7` Codabar NW-7 linear, `QRC` QR Code, `SID` Shipment ID number UCC/EAN 128, `U28` UCC 128, `UPA` UPC-A, `US3` Code 39 USD3 with Checksum, `US4` Codabar USD-4 linear, `USP` US Postal Service UCC/EAN 128, `c39` Code 39 linear w/o Checksum, `us3` Code 39 USD3 w/o Checksum (from application code). | accepted values `28A` Code 128 A character set, `28B` Code 128 B character set, `28C` Code 128 C character set, `2o9` Codabar 2 of 7 linear, `39C` Code 39 with Checksum, `39c` Code 39 w/o Checksum, `3O9` Code 39  3 of 9 linear with Checksum, `3o9` Code 39  3 of 9 linear w/o Checksum, `417` PDF417 two dimensional, `C14` SCC-14 shipping code UCC/EAN 128, `C18` SSCC-18 number UCC/EAN 128, `C28` Code 128 dynamically switching, `C39` Code 39 linear with Checksum, `COD` Codeabar linear, `E13` EAN 13, `E28` EAN 128, `GTN` Global Trade Item No GTIN UCC/EAN 128, `MON` Codabar Monarch linear, `NW7` Codabar NW-7 linear, `QRC` QR Code, `SID` Shipment ID number UCC/EAN 128, `U28` UCC 128, `UPA` UPC-A, `US3` Code 39 USD3 with Checksum, `US4` Codabar USD-4 linear, `USP` US Postal Service UCC/EAN 128, `c39` Code 39 linear w/o Checksum, `us3` Code 39 USD3 w/o Checksum: not run |
+| CON-054 | `ADEMPIERE__AD_PRINTFORMATITEM`.`FIELDALIGNMENTTYPE`: accepted values `B` Block, `C` Center, `D` Default, `L` Leading (left), `T` Trailing (right) (from application code). | accepted values `B` Block, `C` Center, `D` Default, `L` Leading (left), `T` Trailing (right): not run |
+| CON-055 | `ADEMPIERE__AD_PRINTFORMATITEM`.`LINEALIGNMENTTYPE`: accepted values `C` Center, `L` Leading (left), `T` Trailing (right), `X` None (from application code). | accepted values `C` Center, `L` Leading (left), `T` Trailing (right), `X` None: not run |
+| CON-056 | `ADEMPIERE__AD_PRINTFORMATITEM`.`PRINTAREATYPE`: accepted values `C` Content, `F` Footer, `H` Header (from application code). | accepted values `C` Content, `F` Footer, `H` Header: not run |
+| CON-057 | `ADEMPIERE__AD_PRINTFORMATITEM`.`PRINTFORMATTYPE`: accepted values `F` Field, `I` Image, `L` Line, `P` Print Format, `R` Rectangle, `S` Script, `T` Text (from application code). | accepted values `F` Field, `I` Image, `L` Line, `P` Print Format, `R` Rectangle, `S` Script, `T` Text: not run |
+| CON-058 | `ADEMPIERE__AD_PRINTFORMATITEM`.`SHAPETYPE`: accepted values `3` 3D Rectangle, `N` Normal Rectangle, `O` Oval, `R` Round Rectangle (from application code). | accepted values `3` 3D Rectangle, `N` Normal Rectangle, `O` Oval, `R` Round Rectangle: not run |
+| CON-1501 | `silver_ADEMPIERE.AD_PRINTFORMATITEM`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PRINTFORMATITEM_ID`, `AD_PRINTFORMAT_ID`, `CREATED`, `CREATEDBY`, `FIELDALIGNMENTTYPE`, `IMAGEISATTACHED`, `ISACTIVE`, `ISAVERAGED`, `ISCENTRALLYMAINTAINED`, `ISCOUNTED`, `ISDESC`, `ISDEVIATIONCALC`, `ISFILLEDRECTANGLE`, `ISFIXEDWIDTH`, `ISGROUPBY`, `ISHEIGHTONELINE`, `ISIMAGEFIELD`, `ISMAXCALC`, `ISMINCALC`, `ISNEXTLINE`, `ISNEXTPAGE`, `ISORDERBY`, `ISPAGEBREAK`, `ISPRINTBARCODETEXT`, `ISPRINTED`, `ISPRINTINSTANCEATTRIBUTES`, `ISRELATIVEPOSITION`, `ISRUNNINGTOTAL`, `ISSETNLPOSITION`, `ISSUMMARIZED`, `ISSUPPRESSNULL`, `ISSUPPRESSREPEATS`, `ISVARIANCECALC`, `LINEALIGNMENTTYPE`, `MAXHEIGHT`, `MAXWIDTH`, `NAME`, `PRINTAREATYPE`, `PRINTFORMATTYPE`, `SEQNO`, `SORTNO`, `UPDATED`, `UPDATEDBY`, `XPOSITION`, `XSPACE`, `YPOSITION`, `YSPACE` never NULL. | not_null (49 columns): not run 49 |
+| CON-2347 | `silver_ADEMPIERE.AD_PRINTFORMATITEM` has one row per `AD_PRINTFORMATITEM_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__AD_PRINTFORMATITEM`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" on `AD_COLUMN_ID`, `AD_FIELDSTYLE_ID`, `AD_PRINTCOLOR_ID`, `AD_PRINTFONT_ID`, `AD_PRINTFORMATCHILD_ID`, `AD_PRINTFORMAT_ID`, `AD_PRINTGRAPH_ID` (CON-3456 to CON-3462; tests: not run 7).
 
 ## Error handling
 
@@ -93,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_printformatitem-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

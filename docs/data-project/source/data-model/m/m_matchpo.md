@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c8c13c
+version: 2.9c6d05
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_MATCHPO
@@ -22,37 +22,37 @@ Application model: `org.compiere.model.X_M_MatchPO`, access level 3 - Client - O
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_matchpo_id` | numeric(10,0) | PK | yes | Match PO |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_orderline_id` | numeric(10,0) |  | yes | Sales Order Line | [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `m_inoutline_id` | numeric(10,0) |  |  | Shipment/Receipt Line | [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  |
-| `c_invoiceline_id` | numeric(10,0) |  |  | Invoice Line | [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  |  |
-| `datetrx` | timestamp without time zone |  | yes | Transaction Date |  |  |  |
-| `qty` | numeric |  | yes | Quantity |  |  |  |
-| `processing` | character(1) |  | yes | Process Now |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `posted` | character(1) |  | yes | Posted |  |  |  |
-| `documentno` | character varying(30) |  |  | Document No |  |  |  |
-| `dateacct` | timestamp without time zone |  |  | Account Date |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `pricematchdifference` | numeric |  |  | Price Match Difference |  |  |  |
-| `isapproved` | character(1) |  |  | Approved |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `processedon` | numeric |  |  | Processed On |  |  |  |
-| `m_matchpo_uu` | character varying(36) |  |  | M_MatchPO_UU |  |  |  |
-| `reversal_id` | numeric(10,0) |  |  | Reversal ID | [M_MATCHPO](../../../source/data-model/m/m_matchpo.md) |  |  |
-| `ref_matchpo_id` | numeric(10,0) |  |  | Referenced Match PO | [M_MATCHPO](../../../source/data-model/m/m_matchpo.md) |  |  |
+27 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_matchpo_id` | Match PO | numeric(10,0) | PK | yes |  | Match Purchase Order to Shipment/Receipt and Invoice |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `c_orderline_id` | Sales Order Line | numeric(10,0) | → [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) | yes |  | Sales Order Line |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `m_inoutline_id` | Shipment/Receipt Line | numeric(10,0) | → [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  | Line on Shipment or Receipt document |
+| `c_invoiceline_id` | Invoice Line | numeric(10,0) | → [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  |  | Invoice Detail Line |
+| `datetrx` | Transaction Date | timestamp without time zone |  | yes |  | Transaction Date |
+| `qty` | Quantity | numeric |  | yes |  | Quantity; default `0` |
+| `processing` | Process Now | character(1) |  | yes | `Y` yes, `N` no | Process Now |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `posted` | Posted | character(1) |  | yes | `Y` yes, `N` no | Posting status; default `'N'::bpchar` |
+| `documentno` | Document No | character varying(30) |  |  |  | Document sequence number of the document |
+| `dateacct` | Account Date | timestamp without time zone |  |  |  | Accounting Date |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  | Product Attribute Set Instance |
+| `pricematchdifference` | Price Match Difference | numeric |  |  |  | Difference between Purchase and Invoice Price per matched line |
+| `isapproved` | Approved | character(1) |  |  | `Y` yes, `N` no | Indicates if this document requires approval; default `'Y'::bpchar` |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `processedon` | Processed On | numeric |  |  |  | The date+time (expressed in decimal format) when the document has been processed |
+| `m_matchpo_uu` | M_MatchPO_UU | character varying(36) |  |  |  | M_MatchPO_UU; default `NULL::character varying` |
+| `reversal_id` | Reversal ID | numeric(10,0) | → [M_MATCHPO](../../../source/data-model/m/m_matchpo.md) (code) |  |  | ID of document reversal; default `NULL::numeric` |
+| `ref_matchpo_id` | Referenced Match PO | numeric(10,0) | → [M_MATCHPO](../../../source/data-model/m/m_matchpo.md) |  |  | Referenced Match PO; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -65,14 +65,16 @@ Application model: `org.compiere.model.X_M_MatchPO`, access level 3 - Client - O
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) | m_matchpo.c_invoiceline_id → c_invoiceline.c_invoiceline_id | NO ACTION |
-| [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) | m_matchpo.c_orderline_id → c_orderline.c_orderline_id | NO ACTION |
-| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | m_matchpo.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id | NO ACTION |
-| [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | m_matchpo.m_inoutline_id → m_inoutline.m_inoutline_id | NO ACTION |
-| [M_MATCHPO](../../../source/data-model/m/m_matchpo.md) | m_matchpo.ref_matchpo_id → m_matchpo.m_matchpo_id | NO ACTION |
-| [M_PRODUCT](../../../source/data-model/m/m_product.md) | m_matchpo.m_product_id → m_product.m_product_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) | m_matchpo.c_invoiceline_id → c_invoiceline.c_invoiceline_id |
+| [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) | m_matchpo.c_orderline_id → c_orderline.c_orderline_id |
+| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | m_matchpo.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id |
+| [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | m_matchpo.m_inoutline_id → m_inoutline.m_inoutline_id |
+| [M_MATCHPO](../../../source/data-model/m/m_matchpo.md) | m_matchpo.ref_matchpo_id → m_matchpo.m_matchpo_id |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | m_matchpo.m_product_id → m_product.m_product_id |
 
 **Declared — referenced by**
 
@@ -102,13 +104,13 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| routine | `c_invoice_createfrom_v` | read |  |  |
-| routine | `m_inout_createfrom_v` | read |  |  |
-| routine | `rv_unposted` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.ui` | read |
+| routine | `c_invoice_createfrom_v` | read |
+| routine | `m_inout_createfrom_v` | read |
+| routine | `rv_unposted` | read |
 
 ## Schema history
 
@@ -140,8 +142,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.M_InOutLine_ID.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.M_Product_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_matchpo.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

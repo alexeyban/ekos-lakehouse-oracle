@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.646183
+version: 2.a26c14
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_CASHPLAN
@@ -22,36 +22,36 @@ Application model: `org.compiere.model.X_C_CashPlan`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `cashflowtype` | character(1) |  |  | Cash Flow Type |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_cashplan_id` | numeric(10,0) | PK | yes | Cash Plan |  |  |  |
-| `copyfrom` | character(1) |  |  | Copy From |  |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `datedoc` | timestamp without time zone |  | yes | Document Date |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
-| `generateperiodic` | character(1) |  |  | Generate Periodic Plan |  |  |  |
-| `grandtotal` | numeric |  | yes | Grand Total |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `isapproved` | character(1) |  | yes | Approved |  |  |  |
-| `issotrx` | character(1) |  | yes | Sales Transaction |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `c_cashplan_uu` | character varying(36) |  |  | C_CashPlan_UU |  |  |  |
+26 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) |  |  | Performing or initiating organization; default `NULL::numeric` |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `cashflowtype` | Cash Flow Type | character(1) |  |  | `F` Financing, `I` Investment, `O` Operational | Cash Flow Type; default `NULL::bpchar` |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner; default `NULL::numeric` |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign; default `NULL::numeric` |
+| `c_cashplan_id` | Cash Plan | numeric(10,0) | PK | yes |  | Cash Plan |
+| `copyfrom` | Copy From | character(1) |  |  |  | Copy From Record; default `NULL::bpchar` |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `datedoc` | Document Date | timestamp without time zone |  | yes |  | Date of the Document |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `documentno` | Document No | character varying(30) |  | yes |  | Document sequence number of the document |
+| `generateperiodic` | Generate Periodic Plan | character(1) |  |  |  | Generate Periodic Plan; default `NULL::bpchar` |
+| `grandtotal` | Grand Total | numeric |  | yes |  | Total amount of document |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `isapproved` | Approved | character(1) |  | yes | `Y` yes, `N` no | Indicates if this document requires approval; default `'N'::bpchar` |
+| `issotrx` | Sales Transaction | character(1) |  | yes | `Y` yes, `N` no | This is a Sales Transaction |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | User defined list element #1; default `NULL::numeric` |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #2; default `NULL::numeric` |
+| `c_cashplan_uu` | C_CashPlan_UU | character varying(36) |  |  |  | C_CashPlan_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -66,14 +66,16 @@ Application model: `org.compiere.model.X_C_CashPlan`, access level 1 - Org.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | c_cashplan.ad_orgtrx_id → ad_org.ad_org_id | NO ACTION |
-| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | c_cashplan.c_activity_id → c_activity.c_activity_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | c_cashplan.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | c_cashplan.c_campaign_id → c_campaign.c_campaign_id | NO ACTION |
-| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | c_cashplan.user1_id → c_elementvalue.c_elementvalue_id | NO ACTION |
-| [C_PROJECT](../../../source/data-model/c/c_project.md) | c_cashplan.c_project_id → c_project.c_project_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | c_cashplan.ad_orgtrx_id → ad_org.ad_org_id |
+| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | c_cashplan.c_activity_id → c_activity.c_activity_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | c_cashplan.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | c_cashplan.c_campaign_id → c_campaign.c_campaign_id |
+| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | c_cashplan.user1_id → c_elementvalue.c_elementvalue_id |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | c_cashplan.c_project_id → c_project.c_project_id |
 
 **Declared — referenced by**
 
@@ -91,6 +93,16 @@ erDiagram
   C_ELEMENTVALUE ||--o{ C_CASHPLAN : ""
   C_PROJECT ||--o{ C_CASHPLAN : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `CASHFLOWTYPE` | `F` | Financing |
+| `CASHFLOWTYPE` | `I` | Investment |
+| `CASHFLOWTYPE` | `O` | Operational |
 
 ## How it changes
 
@@ -130,8 +142,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_cashplan.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

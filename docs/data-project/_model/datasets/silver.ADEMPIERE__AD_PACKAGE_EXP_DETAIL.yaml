@@ -318,7 +318,8 @@ columns:
   - Sybase
   rules:
   - id: DQ-2318
-    expression: DBTYPE IN ('ALL', 'DB2', 'Firebird', 'MySQL', 'Oracle', 'Postgres', 'SQL', 'Sybase')
+    expression: DBTYPE is one of ALL All Database Types, DB2 DB2, Firebird Firebird, MySQL MySQL, Oracle Oracle, Postgres
+      Postgres, SQL SQL Server, Sybase Sybase
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_DETAIL.DBTYPE
@@ -358,8 +359,10 @@ columns:
   - X
   rules:
   - id: DQ-2322
-    expression: TYPE IN ('B', 'C', 'D', 'DS', 'ET', 'F', 'IMP', 'IW', 'M', 'MSG', 'MV', 'P', 'PFT', 'R', 'REF', 'S', 'SCJ',
-      'SH', 'SNI', 'SQL', 'SQM', 'T', 'V', 'W', 'X')
+    expression: TYPE is one of B Workbench, C File - Code or other, D Data, DS Data Single, ET Entity Type, F Workflow, IMP
+      Import Format, IW Info Window, M Application or Module, MSG Message, MV Model Validator, P Process/Report, PFT PrintFormat,
+      R ReportView, REF Reference, S Role, SCJ Script JSR223, SH Shell Script, SNI Code Snippet, SQL SQL Statement, SQM SQL
+      Mandatory, T Table, V Dynamic Validation Rule, W Window, X Form
     dimension: Validity
   - id: DQ-2323
     expression: TYPE IS NOT NULL
@@ -400,8 +403,9 @@ columns:
   - all
   rules:
   - id: DQ-2321
-    expression: RELEASENO IN ('Release 2.5.2a', 'Release 2.5.2b', 'Release 2.5.2c', 'Release 2.5.2d', 'Release 2.5.2e', 'Release
-      2.5.3a', 'Release 2.5.3b', 'Release 3.1.0', 'Release 3.2.0', 'Release 3.3.0', 'all')
+    expression: RELEASENO is one of Release 2.5.2a Release 2.5.2a, Release 2.5.2b Release 2.5.2b, Release 2.5.2c Release 2.5.2c,
+      Release 2.5.2d Release 2.5.2d, Release 2.5.2e Release 2.5.2e, Release 2.5.3a Release 2.5.3a, Release 2.5.3b Release
+      2.5.3b, Release 3.1.0 Release 3.1.0, Release 3.2.0 Release 3.2.0, Release 3.3.0 Release 3.3.0, all No specific release
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_DETAIL.RELEASENO

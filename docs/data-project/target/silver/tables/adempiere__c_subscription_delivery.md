@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.66de9a
+version: 2.e97cf5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_SUBSCRIPTION_DELIVERY
 
+The silver table `silver_ADEMPIERE.C_SUBSCRIPTION_DELIVERY` holds the source table `ADEMPIERE.C_SUBSCRIPTION_DELIVERY` cleaned and typed for use: 10 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY](../../../source/tables/adempiere.c_subscription_delivery.md) |
+| Source | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY](../../../source/data-model/c/c_subscription_delivery.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_SUBSCRIPTION_DELIVERY` |
 | Relation | `silver_ADEMPIERE.C_SUBSCRIPTION_DELIVERY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_SUBSCRIPTION_DELIVERY.sql` |
@@ -26,34 +28,34 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_SUBSCRIPTION_DELIVERY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.C_SUBSCRIPTION_DELIVERY_ID](../../../source/tables/adempiere.c_subscription_delivery.md) | `latest."c_subscription_delivery_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.AD_CLIENT_ID](../../../source/tables/adempiere.c_subscription_delivery.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.AD_ORG_ID](../../../source/tables/adempiere.c_subscription_delivery.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.ISACTIVE](../../../source/tables/adempiere.c_subscription_delivery.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.CREATED](../../../source/tables/adempiere.c_subscription_delivery.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.CREATEDBY](../../../source/tables/adempiere.c_subscription_delivery.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.UPDATED](../../../source/tables/adempiere.c_subscription_delivery.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.UPDATEDBY](../../../source/tables/adempiere.c_subscription_delivery.md) | `latest."updatedby"` |
-| `C_SUBSCRIPTION_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_SUBSCRIPTION."C_SUBSCRIPTION_ID" | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.C_SUBSCRIPTION_ID](../../../source/tables/adempiere.c_subscription_delivery.md) | `latest."c_subscription_id"` |
-| `C_SUBSCRIPTION_DELIVERY_UU` | `varchar` |  |  | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.C_SUBSCRIPTION_DELIVERY_UU](../../../source/tables/adempiere.c_subscription_delivery.md) | `latest."c_subscription_delivery_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_SUBSCRIPTION_DELIVERY_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.C_SUBSCRIPTION_DELIVERY_ID](../../../source/data-model/c/c_subscription_delivery.md) | `latest."c_subscription_delivery_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.AD_CLIENT_ID](../../../source/data-model/c/c_subscription_delivery.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.AD_ORG_ID](../../../source/data-model/c/c_subscription_delivery.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.ISACTIVE](../../../source/data-model/c/c_subscription_delivery.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.CREATED](../../../source/data-model/c/c_subscription_delivery.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.CREATEDBY](../../../source/data-model/c/c_subscription_delivery.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.UPDATED](../../../source/data-model/c/c_subscription_delivery.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.UPDATEDBY](../../../source/data-model/c/c_subscription_delivery.md) | `latest."updatedby"` |
+| `C_SUBSCRIPTION_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_SUBSCRIPTION."C_SUBSCRIPTION_ID" | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.C_SUBSCRIPTION_ID](../../../source/data-model/c/c_subscription_delivery.md) | `latest."c_subscription_id"` |
+| `C_SUBSCRIPTION_DELIVERY_UU` | `varchar` |  | [ADEMPIERE.C_SUBSCRIPTION_DELIVERY.C_SUBSCRIPTION_DELIVERY_UU](../../../source/data-model/c/c_subscription_delivery.md) | `latest."c_subscription_delivery_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_SUBSCRIPTION_DELIVERY_ID` | unique | primary-key | the source's primary key | — |
-| `C_SUBSCRIPTION_DELIVERY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `C_SUBSCRIPTION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_SUBSCRIPTION_ID` | relationships → ADEMPIERE__C_SUBSCRIPTION."C_SUBSCRIPTION_ID" | foreign-key | foreign key CSUBCRIPTION_CSUBSCRDELIVERY | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_SUBSCRIPTION_DELIVERY_ID` | unique | primary-key | the source's primary key |
+| `C_SUBSCRIPTION_DELIVERY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `C_SUBSCRIPTION_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_SUBSCRIPTION_ID` | relationships → ADEMPIERE__C_SUBSCRIPTION."C_SUBSCRIPTION_ID" | foreign-key | foreign key CSUBCRIPTION_CSUBSCRDELIVERY |
 
 ## SQL
 

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.5bad84
+version: 2.485897
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_COMMISSIONLINE
@@ -22,35 +22,35 @@ Application model: `org.compiere.model.X_C_CommissionLine`, access level 3 - Cli
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_commissionline_id` | numeric(10,0) | PK | yes | Commission Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_commission_id` | numeric(10,0) |  | yes | Commission | [C_COMMISSION](../../../source/data-model/c/c_commission.md) |  |  |
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `amtsubtract` | numeric |  | yes | Subtract Amount |  |  |  |
-| `amtmultiplier` | numeric |  | yes | Multiplier Amount |  |  |  |
-| `qtysubtract` | numeric |  | yes | Subtract Quantity |  |  |  |
-| `qtymultiplier` | numeric |  | yes | Multiplier Quantity |  |  |  |
-| `ispositiveonly` | character(1) |  | yes | Positive only |  |  |  |
-| `commissionorders` | character(1) |  | yes | Commission only specified Orders |  |  |  |
-| `org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `m_product_category_id` | numeric(10,0) |  |  | Product Category | [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `c_bp_group_id` | numeric(10,0) |  |  | Business Partner Group | [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_salesregion_id` | numeric(10,0) |  |  | Sales Region | [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  |
-| `paymentrule` | character varying(1) |  |  | Payment Rule |  |  |  |
-| `c_commissionline_uu` | character varying(36) |  |  | C_CommissionLine_UU |  |  |  |
+25 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_commissionline_id` | Commission Line | numeric(10,0) | PK | yes |  | Commission Line |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `c_commission_id` | Commission | numeric(10,0) | → [C_COMMISSION](../../../source/data-model/c/c_commission.md) | yes |  | Commission |
+| `line` | Line No | numeric(10,0) |  | yes |  | Unique line for this document |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `amtsubtract` | Subtract Amount | numeric |  | yes |  | Subtract Amount for generating commissions |
+| `amtmultiplier` | Multiplier Amount | numeric |  | yes |  | Multiplier Amount for generating commissions |
+| `qtysubtract` | Subtract Quantity | numeric |  | yes |  | Quantity to subtract when generating commissions |
+| `qtymultiplier` | Multiplier Quantity | numeric |  | yes |  | Value to multiply quantities by for generating commissions. |
+| `ispositiveonly` | Positive only | character(1) |  | yes | `Y` yes, `N` no | Do not generate negative commissions; default `'Y'::bpchar` |
+| `commissionorders` | Commission only specified Orders | character(1) |  | yes | `Y` yes, `N` no | Commission only Orders or Invoices, where this Sales Rep is entered; default `'N'::bpchar` |
+| `org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) |  |  | Organizational entity within tenant |
+| `m_product_category_id` | Product Category | numeric(10,0) | → [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  | Category of a Product |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `c_bp_group_id` | Business Partner Group | numeric(10,0) | → [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) |  |  | Business Partner Group |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `c_salesregion_id` | Sales Region | numeric(10,0) | → [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  | Sales coverage region |
+| `paymentrule` | Payment Rule | character varying(1) |  |  | `B` Cash, `D` Direct Debit, `K` Credit Card, [4 more](#codes) | How you pay the invoice |
+| `c_commissionline_uu` | C_CommissionLine_UU | character varying(36) |  |  |  | C_CommissionLine_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -92,6 +92,20 @@ erDiagram
   M_PRODUCT_CATEGORY ||--o{ C_COMMISSIONLINE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `PAYMENTRULE` | `B` | Cash |
+| `PAYMENTRULE` | `D` | Direct Debit |
+| `PAYMENTRULE` | `K` | Credit Card |
+| `PAYMENTRULE` | `M` | Mixed POS Payment |
+| `PAYMENTRULE` | `P` | On Credit |
+| `PAYMENTRULE` | `S` | Check |
+| `PAYMENTRULE` | `T` | Direct Deposit |
+
 ## How it changes
 
 - updates: **po_only**
@@ -112,26 +126,25 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 22 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_commissionline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

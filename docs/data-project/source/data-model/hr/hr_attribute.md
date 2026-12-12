@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.763283
+version: 2.0f3665
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # HR_ATTRIBUTE
@@ -22,38 +22,38 @@ Application model: `org.eevolution.model.X_HR_Attribute`, access level 3 - Clien
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_rule_id` | numeric(10,0) |  |  | Rule | [AD_RULE](../../../source/data-model/ad/ad_rule.md) |  |  |
-| `amount` | numeric |  |  | Amount |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `columntype` | character(1) |  |  | Column Type |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `hr_attribute_acct` | numeric(10,0) |  |  | Payroll Attribute Account |  |  |  |
-| `hr_attribute_id` | numeric(10,0) | PK | yes | Payroll Employee Attribute |  |  |  |
-| `hr_concept_id` | numeric(10,0) |  | yes | Payroll Concept | [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) |  |  |
-| `hr_department_id` | numeric(10,0) |  |  | Payroll Department | [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) |  |  |
-| `hr_employee_id` | numeric(10,0) |  |  | Payroll Employee | [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) |  |  |
-| `hr_job_id` | numeric(10,0) |  |  | Payroll Job | [HR_JOB](../../../source/data-model/hr/hr_job.md) |  |  |
-| `hr_payroll_id` | numeric(10,0) |  |  | Payroll | [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `isprinted` | character(1) |  |  | Printed |  |  |  |
-| `maxvalue` | numeric(10,0) |  |  | Max Value |  |  |  |
-| `minvalue` | numeric(10,0) |  |  | Min Value |  |  |  |
-| `qty` | numeric |  |  | Quantity |  |  |  |
-| `servicedate` | timestamp without time zone |  |  | Service date |  |  |  |
-| `textmsg` | character varying(255) |  |  | Text Message |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `validfrom` | timestamp without time zone |  | yes | Valid from |  |  |  |
-| `validto` | timestamp without time zone |  |  | Valid to |  |  |  |
-| `hr_attribute_uu` | character varying(36) |  |  | HR_Attribute_UU |  |  |  |
+28 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `ad_rule_id` | Rule | numeric(10,0) | → [AD_RULE](../../../source/data-model/ad/ad_rule.md) |  |  | Rule |
+| `amount` | Amount | numeric |  |  |  | Amount in a defined currency |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `columntype` | Column Type | character(1) |  |  | `A` Amount, `D` Date, `Q` Quantity, [1 more](#codes) | Column Type |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `hr_attribute_acct` | Payroll Attribute Account | numeric(10,0) | → [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) |  |  | Payroll Attribute Account |
+| `hr_attribute_id` | Payroll Employee Attribute | numeric(10,0) | PK | yes |  | Payroll Employee Attribute |
+| `hr_concept_id` | Payroll Concept | numeric(10,0) | → [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) | yes |  | Payroll Concept |
+| `hr_department_id` | Payroll Department | numeric(10,0) | → [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) |  |  | Payroll Department |
+| `hr_employee_id` | Payroll Employee | numeric(10,0) | → [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) |  |  | Payroll Employee |
+| `hr_job_id` | Payroll Job | numeric(10,0) | → [HR_JOB](../../../source/data-model/hr/hr_job.md) |  |  | Payroll Job |
+| `hr_payroll_id` | Payroll | numeric(10,0) | → [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) |  |  | Payroll |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `isprinted` | Printed | character(1) |  |  | `Y` yes, `N` no | Indicates if this document / line is printed |
+| `maxvalue` | Max Value | numeric(10,0) |  |  |  | Max Value |
+| `minvalue` | Min Value | numeric(10,0) |  |  |  | Min Value |
+| `qty` | Quantity | numeric |  |  |  | Quantity |
+| `servicedate` | Service date | timestamp without time zone |  |  |  | Date service was provided |
+| `textmsg` | Text Message | character varying(255) |  |  |  | Text Message |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `validfrom` | Valid from | timestamp without time zone |  | yes |  | Valid from including this date (first day) |
+| `validto` | Valid to | timestamp without time zone |  |  |  | Valid to including this date (last day) |
+| `hr_attribute_uu` | HR_Attribute_UU | character varying(36) |  |  |  | HR_Attribute_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -66,16 +66,18 @@ Application model: `org.eevolution.model.X_HR_Attribute`, access level 3 - Clien
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_RULE](../../../source/data-model/ad/ad_rule.md) | hr_attribute.ad_rule_id → ad_rule.ad_rule_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | hr_attribute.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) | hr_attribute.hr_attribute_acct → c_validcombination.c_validcombination_id | NO ACTION |
-| [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) | hr_attribute.hr_concept_id → hr_concept.hr_concept_id | NO ACTION |
-| [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) | hr_attribute.hr_department_id → hr_department.hr_department_id | NO ACTION |
-| [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) | hr_attribute.hr_employee_id → hr_employee.hr_employee_id | NO ACTION |
-| [HR_JOB](../../../source/data-model/hr/hr_job.md) | hr_attribute.hr_job_id → hr_job.hr_job_id | NO ACTION |
-| [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) | hr_attribute.hr_payroll_id → hr_payroll.hr_payroll_id | NO ACTION |
+on delete: NO ACTION (all 8 rows).
+
+| table | columns |
+|---|---|
+| [AD_RULE](../../../source/data-model/ad/ad_rule.md) | hr_attribute.ad_rule_id → ad_rule.ad_rule_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | hr_attribute.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) | hr_attribute.hr_attribute_acct → c_validcombination.c_validcombination_id |
+| [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) | hr_attribute.hr_concept_id → hr_concept.hr_concept_id |
+| [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) | hr_attribute.hr_department_id → hr_department.hr_department_id |
+| [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) | hr_attribute.hr_employee_id → hr_employee.hr_employee_id |
+| [HR_JOB](../../../source/data-model/hr/hr_job.md) | hr_attribute.hr_job_id → hr_job.hr_job_id |
+| [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) | hr_attribute.hr_payroll_id → hr_payroll.hr_payroll_id |
 
 **Declared — referenced by**
 
@@ -93,6 +95,17 @@ erDiagram
   HR_PAYROLL ||--o{ HR_ATTRIBUTE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `COLUMNTYPE` | `A` | Amount |
+| `COLUMNTYPE` | `D` | Date |
+| `COLUMNTYPE` | `Q` | Quantity |
+| `COLUMNTYPE` | `T` | Text |
+
 ## How it changes
 
 - updates: **po_only**
@@ -105,26 +118,25 @@ erDiagram
 
 35 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.hr_attribute.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

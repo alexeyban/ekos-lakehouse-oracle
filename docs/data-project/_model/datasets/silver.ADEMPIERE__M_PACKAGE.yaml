@@ -388,8 +388,12 @@ columns:
   - '9'
   rules:
   - id: DQ-12899
-    expression: DOTHAZARDCLASSORDIVISION IN ('1', '2', '2.1', '2.2', '3', '4', '4.1', '4.2', '4.3', '5', '5.1', '5.2', '6',
-      '6.1', '6.2', '7', '8', '9')
+    expression: DOTHAZARDCLASSORDIVISION is one of 1 Class 1 - Explosives, 2 Class 2 - Gases, 2.1 2.1 - Flammable Gas, 2.2
+      2.2 - Nonflammable Gas, 3 Class 3 - Flammable Liquids, 4 Class 4, 4.1 4.1 - Flammable Solids, 4.2 4.2 - Spontaneous
+      Combustibles, 4.3 4.3 - Dangerous When Wet, 5 Class 5 - Oxidizing Substances and Organic Peroxides, 5.1 5.1 - Oxidizers,
+      5.2 5.2 - Organic Peroxides, 6 Class 6 - Toxic (Poisonous) and Infectious Substances, 6.1 6.1 - Toxic Substances, 6.2
+      6.2 - Infectious Substances, 7 Class 7 - Radioactive Material, 8 Class 8 - Corrosives, 9 Class 9 - Miscellaneous Dangerous
+      Goods
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_PACKAGE.DOTHAZARDCLASSORDIVISION
@@ -443,7 +447,7 @@ columns:
   - EVENING
   rules:
   - id: DQ-12901
-    expression: HOMEDELIVERYPREMIUMTYPE IN ('APPOINTMENT', 'DATE_CERTAIN', 'EVENING')
+    expression: HOMEDELIVERYPREMIUMTYPE is one of APPOINTMENT Appointment, DATE_CERTAIN Date Certain, EVENING Evening
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_PACKAGE.HOMEDELIVERYPREMIUMTYPE
@@ -659,7 +663,7 @@ columns:
   - SE
   rules:
   - id: DQ-12926
-    expression: NOTIFICATIONTYPE IN ('RE', 'RS', 'SE')
+    expression: NOTIFICATIONTYPE is one of RE Recipient, RS Recipient / Sender, SE Sender
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_PACKAGE.NOTIFICATIONTYPE
@@ -1008,7 +1012,8 @@ columns:
   - T
   rules:
   - id: DQ-12927
-    expression: PAYMENTRULE IN ('B', 'D', 'K', 'M', 'P', 'S', 'T')
+    expression: PAYMENTRULE is one of B Cash, D Direct Debit, K Credit Card, M Mixed POS Payment, P On Credit, S Check, T
+      Direct Deposit
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_PACKAGE.PAYMENTRULE
@@ -1027,7 +1032,8 @@ columns:
   - SERVICE_DEFAULT
   rules:
   - id: DQ-12897
-    expression: DELIVERYCONFIRMATIONTYPE IN ('ADULT', 'DIRECT', 'INDIRECT', 'SERVICE_DEFAULT')
+    expression: DELIVERYCONFIRMATIONTYPE is one of ADULT Adult, DIRECT Direct, INDIRECT Indirect, SERVICE_DEFAULT Service
+      Default
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_PACKAGE.DELIVERYCONFIRMATIONTYPE

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.ef2baa
+version: 2.bdb833
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PASSWORDRULE
@@ -22,37 +22,39 @@ Application model: `org.compiere.model.X_AD_PasswordRule`, access level 4 - Syst
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_passwordrule_id` | numeric(10,0) | PK | yes | Password Policies |  |  |  |
-| `alphabeticalcharacter` | numeric(10,0) |  |  | Alphabetical Character |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isdictmatchbackwards` | character(1) |  |  | Match Backwards of Dictionary |  |  |  |
-| `digitcharacter` | numeric(10,0) |  |  | Digit Character |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `lowercasecharacter` | numeric(10,0) |  |  | Lowercase Character |  |  |  |
-| `maxlength` | numeric(10,0) |  |  | Maximum Length |  |  |  |
-| `minlength` | numeric(10,0) |  |  | Minimum Length |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `nonalphanumericcharacter` | numeric(10,0) |  |  | Non Alpha Numeric Character |  |  |  |
-| `numericalsequence` | numeric(10,0) |  |  | Numerical Sequence |  |  |  |
-| `pathdictionary` | character varying(255) |  |  | Path Dictionary |  |  |  |
-| `repeatcharacterregex` | numeric(10,0) |  |  | Repeat Character Regex |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  |  | Updated By |  |  |  |
-| `uppercasecharacter` | numeric(10,0) |  |  | Uppercase Character |  |  |  |
-| `isusernamerule` | character(1) |  |  | User Name Rule |  |  |  |
-| `isusingdictionary` | character(1) |  |  | Using Dictionary |  |  |  |
-| `iswhitespace` | character(1) |  |  | Whitespace |  |  |  |
-| `ad_passwordrule_uu` | character varying(36) |  |  | AD_PasswordRule_UU |  |  |  |
-| `alphabeticalsequence` | numeric(10,0) |  |  | Alphabetical Sequence |  |  |  |
-| `qwertysequence` | numeric(10,0) |  |  | QWERTY Sequence |  |  |  |
-| `days_reuse_password` | numeric(10,0) |  |  |  |  |  |  |
+27 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `ad_passwordrule_id` | Password Policies | numeric(10,0) | yes |  | Password Policies; ⚠️ may hold personal data (credential) |
+| `alphabeticalcharacter` | Alphabetical Character | numeric(10,0) |  |  | Require at least # alphabetical in passwords; default `NULL::numeric` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `isdictmatchbackwards` | Match Backwards of Dictionary | character(1) |  | `Y` yes, `N` no | Match dictionary words backwards; default `'N'::bpchar` |
+| `digitcharacter` | Digit Character | numeric(10,0) |  |  | Require at least # digit in passwords; default `NULL::numeric` |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `lowercasecharacter` | Lowercase Character | numeric(10,0) |  |  | Require at least # lower case char; default `NULL::numeric` |
+| `maxlength` | Maximum Length | numeric(10,0) |  |  | Maximum Length of Data; default `NULL::numeric` |
+| `minlength` | Minimum Length | numeric(10,0) |  |  | Minimum Length; default `NULL::numeric` |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity; default `NULL::character varying` |
+| `nonalphanumericcharacter` | Non Alpha Numeric Character | numeric(10,0) |  |  | Require at least # non-alphanumeric char; default `NULL::numeric` |
+| `numericalsequence` | Numerical Sequence | numeric(10,0) |  |  | Length of numerical sequence to validate; default `NULL::numeric` |
+| `pathdictionary` | Path Dictionary | character varying(255) |  |  | Path Dictionary; default `NULL::character varying` |
+| `repeatcharacterregex` | Repeat Character Regex | numeric(10,0) |  |  | Length of repeated characters to validate; default `NULL::numeric` |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  |  | User who updated this records; default `NULL::numeric` |
+| `uppercasecharacter` | Uppercase Character | numeric(10,0) |  |  | Require at least # upper case char; default `NULL::numeric` |
+| `isusernamerule` | User Name Rule | character(1) |  | `Y` yes, `N` no | Validate the password doesn&#039;t contain user name (ignore case and match backwards); default `'N'::bpchar` |
+| `isusingdictionary` | Using Dictionary | character(1) |  | `Y` yes, `N` no | Using Dictionary; default `'N'::bpchar` |
+| `iswhitespace` | Whitespace | character(1) |  | `Y` yes, `N` no | Whitespace validation; default `'N'::bpchar` |
+| `ad_passwordrule_uu` | AD_PasswordRule_UU | character varying(36) |  |  | AD_PasswordRule_UU; ⚠️ may hold personal data (credential); default `NULL::character varying` |
+| `alphabeticalsequence` | Alphabetical Sequence | numeric(10,0) |  |  | Length of alphabetical sequence to validate; default `NULL::numeric` |
+| `qwertysequence` | QWERTY Sequence | numeric(10,0) |  |  | Length of QWERTY sequences to validate; default `NULL::numeric` |
+| `days_reuse_password` |  | numeric(10,0) |  |  | ⚠️ may hold personal data (credential); default `NULL::numeric` |
+
+key is given for 1 of 27 rows only: `ad_passwordrule_id` (PK).
 
 ## Check constraints
 
@@ -120,8 +122,7 @@ erDiagram
 | `mandatory_but_nullable` | `columns.IsUsingDictionary.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.IsWhitespace.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_passwordrule.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -6,11 +6,11 @@ doc_id: DEBT
 purpose: "Broken references, dead code, cycles and quality metrics below their target."
 owner: "Solution Architect"
 status: generated
-version: 1.62f64a
+version: 2.595458
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Technical debt register
@@ -22,12 +22,6 @@ ekos_docs_profile: data-project@1
 Quality metrics of the generated project below their target, and transformation specifications whose logic could only partly be described. Each is work owed, not a defect in the data.
 
 _None in the collected evidence._
-
-### Plan
-
-<!-- ekos:manual id="debt-plan" -->
-_Which debt is paid down when, and by whom._
-<!-- /ekos:manual -->
 
 ## Source application
 
@@ -60,8 +54,10 @@ Module cycles: **22**. Unused tables and views: **39 Table**. Details: [Findings
 | `ReferenceCycle` | `Convert_PostgreSQL → DB_PostgreSQL → TablePartitionService` | org.compiere.db.postgresql.provider/src/org/compiere/dbPort/Convert_PostgreSQL.java:39 | 3 JavaTypes depend on each other in a cycle: Convert_PostgreSQL → DB_PostgreSQL → TablePartitionService |
 | `ReferenceCycle` | `EditorAction → WPrintFormatEditor` | org.idempiere.printformat.editor/src/org/idempiere/printformat/editor/action/EditorAction.java:38 | 2 JavaTypes depend on each other in a cycle: EditorAction → WPrintFormatEditor |
 
-### Plan
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
+<!-- ekos:manual id="debt-plan" -->
+<!-- Which debt is paid down when, and by whom. -->
+<!-- /ekos:manual -->
 <!-- ekos:manual id="source-debt-plan" -->
-_Which debt is paid down when, and by whom._
+<!-- Which debt is paid down when, and by whom. -->
 <!-- /ekos:manual -->

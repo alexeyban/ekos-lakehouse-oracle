@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.dd781c
+version: 2.ec57ea
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-846 ADEMPIERE__W_MAILMSG
 
+How `silver_ADEMPIERE.W_MAILMSG` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-846 |
-| Input | `bronze_idem_ADEMPIERE.W_MAILMSG` (from [ADEMPIERE.W_MAILMSG](../../source/tables/adempiere.w_mailmsg.md)) |
+| Input | `bronze_idem_ADEMPIERE.W_MAILMSG` (from [ADEMPIERE.W_MAILMSG](../../source/data-model/w/w_mailmsg.md)) |
 | Output | `silver_ADEMPIERE.W_MAILMSG` — [model page](../../target/silver/tables/adempiere__w_mailmsg.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1696 | `silver_ADEMPIERE.W_MAILMSG`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `MAILMSGTYPE`, `MESSAGE`, `NAME`, `SUBJECT`, `UPDATED`, `UPDATEDBY`, `W_MAILMSG_ID`, `W_STORE_ID` never NULL. | not_null (13 columns): not run 13 |
-| CON-2539 | `silver_ADEMPIERE.W_MAILMSG` has one row per `W_MAILMSG_ID`. | unique: not run |
-| CON-5930 | `ADEMPIERE__W_MAILMSG`.`W_STORE_ID` references ADEMPIERE__W_STORE."W_STORE_ID". | relationships → ADEMPIERE__W_STORE."W_STORE_ID": not run |
+| CON-2237 | `silver_ADEMPIERE.W_MAILMSG`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `MAILMSGTYPE`, `MESSAGE`, `NAME`, `SUBJECT`, `UPDATED`, `UPDATEDBY`, `W_MAILMSG_ID`, `W_STORE_ID` never NULL. | not_null (13 columns): not run 13 |
+| CON-3080 | `silver_ADEMPIERE.W_MAILMSG` has one row per `W_MAILMSG_ID`. | unique: not run |
+| CON-6471 | `ADEMPIERE__W_MAILMSG`.`W_STORE_ID` references ADEMPIERE__W_STORE."W_STORE_ID". | relationships → ADEMPIERE__W_STORE."W_STORE_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__w_mailmsg-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

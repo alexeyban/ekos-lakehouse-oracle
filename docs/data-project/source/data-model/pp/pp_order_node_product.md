@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.51aae6
+version: 2.f68704
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PP_ORDER_NODE_PRODUCT
@@ -22,27 +22,27 @@ Application model: `org.eevolution.model.X_PP_Order_Node_Product`, access level 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `pp_order_id` | numeric(10,0) |  | yes | Manufacturing Order | [PP_ORDER](../../../source/data-model/pp/pp_order.md) |  |  |
-| `pp_order_node_id` | numeric(10,0) |  | yes | Manufacturing Order Activity | [PP_ORDER_NODE](../../../source/data-model/pp/pp_order_node.md) |  |  |
-| `pp_order_node_product_id` | numeric(10,0) | PK | yes | Manufacturing Order Activity Product |  |  |  |
-| `pp_order_workflow_id` | numeric(10,0) |  | yes | Manufacturing Order Workflow | [PP_ORDER_WORKFLOW](../../../source/data-model/pp/pp_order_workflow.md) |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `yield` | numeric(10,0) |  |  |  |  |  |  |
-| `issubcontracting` | character(1) |  |  | Is Subcontracting |  |  |  |
-| `seqno` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `qty` | numeric |  |  | Quantity |  |  |  |
-| `pp_order_node_product_uu` | character varying(36) |  |  | PP_Order_Node_Product_UU |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes |  | Product, Service, Item |
+| `pp_order_id` | Manufacturing Order | numeric(10,0) | → [PP_ORDER](../../../source/data-model/pp/pp_order.md) | yes |  | Manufacturing Order |
+| `pp_order_node_id` | Manufacturing Order Activity | numeric(10,0) | → [PP_ORDER_NODE](../../../source/data-model/pp/pp_order_node.md) | yes |  | Workflow Node (activity), step or process |
+| `pp_order_node_product_id` | Manufacturing Order Activity Product | numeric(10,0) | PK | yes |  | Manufacturing Order Activity Product |
+| `pp_order_workflow_id` | Manufacturing Order Workflow | numeric(10,0) | → [PP_ORDER_WORKFLOW](../../../source/data-model/pp/pp_order_workflow.md) | yes |  | Manufacturing Order Workflow |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `yield` |  | numeric(10,0) |  |  |  |  |
+| `issubcontracting` | Is Subcontracting | character(1) |  |  | `Y` yes, `N` no | Is Subcontracting |
+| `seqno` | Sequence | numeric(10,0) |  |  |  | Method of ordering records; lowest number comes first |
+| `qty` | Quantity | numeric |  |  |  | Quantity |
+| `pp_order_node_product_uu` | PP_Order_Node_Product_UU | character varying(36) |  |  |  | PP_Order_Node_Product_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -104,8 +104,7 @@ erDiagram
 | 2014-05-02T10:09 | i2.0 | `modify_column` | updated | IDEMPIERE-709 |
 | 2014-05-02T10:09 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pp_order_node_product.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.0d09c9
+version: 2.67b490
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_DEPRECIATION
@@ -22,25 +22,27 @@ Application model: `org.compiere.model.X_A_Depreciation`, access level 7 - Syste
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_depreciation_id` | numeric(10,0) | PK | yes | Depreciation |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(120) |  | yes | Name |  |  |  |
-| `description` | character varying(510) |  |  | Description |  |  |  |
-| `depreciationtype` | character varying(10) |  | yes | Depreciation Type |  |  |  |
-| `script` | character varying(2000) |  |  |  |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `text` | character varying(2000) |  |  | Description |  |  |  |
-| `a_depreciation_uu` | character varying(36) |  |  | A_Depreciation_UU |  |  |  |
+15 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `a_depreciation_id` | Depreciation | numeric(10,0) | yes |  | Depreciation |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `name` | Name | character varying(120) | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(510) |  |  | Optional short description of the record |
+| `depreciationtype` | Depreciation Type | character varying(10) | yes |  | Depreciation Type |
+| `script` |  | character varying(2000) |  |  |  |
+| `processed` | Processed | character(1) | yes | `Y` yes, `N` no | The document has been processed; default `'Y'::bpchar` |
+| `text` | Description | character varying(2000) |  |  | Description |
+| `a_depreciation_uu` | A_Depreciation_UU | character varying(36) |  |  | A_Depreciation_UU; default `NULL::character varying` |
+
+key is given for 1 of 15 rows only: `a_depreciation_id` (PK).
 
 ## Check constraints
 
@@ -105,8 +107,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_depreciation.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

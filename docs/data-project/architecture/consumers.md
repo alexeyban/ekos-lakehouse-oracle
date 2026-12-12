@@ -6,11 +6,11 @@ doc_id: DA-CONS
 purpose: "Dashboards, exports and applications that read the data, and what they read."
 owner: "Data Owner"
 status: generated
-version: 1.c598ac
+version: 2.727f37
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Consumers
@@ -19,8 +19,7 @@ Who reads the data product: the consumers `lakehouse-docs.toml` declares and the
 
 _None._
 
-## Other consumers
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="consumers-other" -->
-_Exports, APIs, notebooks and teams that read the marts directly._
+<!-- Exports, APIs, notebooks and teams that read the marts directly. -->
 <!-- /ekos:manual -->

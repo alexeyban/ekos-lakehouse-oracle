@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.1e401c
+version: 2.56f94a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_CHART_TRL
@@ -20,25 +20,25 @@ Area [AD](../../../source/data-model/ad/index.md) · class **translation** (prop
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_chart_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_chart_trl_uu` | character varying(36) |  |  |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_language` | character varying(6) | PK | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `description` | character varying(255) |  |  |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `istranslated` | character(1) |  | yes |  |  |  |  |
-| `name` | character varying(60) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `domainlabel` | character varying(60) |  |  |  |  |  |  |
-| `rangelabel` | character varying(60) |  |  |  |  |  |  |
+15 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `ad_chart_id` | numeric(10,0) | PK → [AD_CHART](../../../source/data-model/ad/ad_chart.md) | yes |  |
+| `ad_chart_trl_uu` | character varying(36) |  |  | default `NULL::character varying` |
+| `ad_client_id` | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  |
+| `ad_language` | character varying(6) | PK → [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) | yes |  |
+| `ad_org_id` | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  |
+| `created` | timestamp without time zone |  | yes |  |
+| `createdby` | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  |
+| `description` | character varying(255) |  |  | default `NULL::character varying` |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `istranslated` | character(1) |  | yes | default `'N'::bpchar` |
+| `name` | character varying(60) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes |  |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `domainlabel` | character varying(60) |  |  | default `NULL::character varying` |
+| `rangelabel` | character varying(60) |  |  | default `NULL::character varying` |
 
 ## Check constraints
 
@@ -84,23 +84,27 @@ erDiagram
 
 34 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2020-08-04T01:00 | i7.1z | `modify_column` | DOMAINLABEL | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | RANGELABEL | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | AD_LANGUAGE | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | AD_CHART_TRL_UU | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
+release: i7.1z (all 15 rows).
+
+tickets: IDEMPIERE-3862 (all 15 rows).
+
+| applied | operation | column |
+|---|---|---|
+| 2020-08-04T01:00 | `modify_column` | DOMAINLABEL |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_3_tmp |
+| 2020-08-04T01:00 | `modify_column` | NAME |
+| 2020-08-04T01:00 | `modify_column` | NAME |
+| 2020-08-04T01:00 | `modify_column` | NAME |
+| 2020-08-04T01:00 | `modify_column` | RANGELABEL |
+| 2020-08-04T01:00 | `add_column` | tmp_col_2_tmp |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_2_tmp |
+| 2020-08-04T01:00 | `modify_column` | DESCRIPTION |
+| 2020-08-04T01:00 | `modify_column` | AD_LANGUAGE |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_1_tmp |
+| 2020-08-04T01:00 | `modify_column` | AD_CHART_TRL_UU |
+| 2020-08-04T01:00 | `add_column` | tmp_col_1_tmp |
+| 2020-08-04T01:00 | `add_column` | tmp_col_4_tmp |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_4_tmp |
 
 ## Open conflicts
 
@@ -108,8 +112,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_chart_trl.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

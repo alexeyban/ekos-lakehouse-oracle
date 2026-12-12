@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.4a551b
+version: 2.eabcec
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-524 ADEMPIERE__C_TAXDECLARATIONLINE
 
+How `silver_ADEMPIERE.C_TAXDECLARATIONLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-524 |
-| Input | `bronze_idem_ADEMPIERE.C_TAXDECLARATIONLINE` (from [ADEMPIERE.C_TAXDECLARATIONLINE](../../source/tables/adempiere.c_taxdeclarationline.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_TAXDECLARATIONLINE` (from [ADEMPIERE.C_TAXDECLARATIONLINE](../../source/data-model/c/c_taxdeclarationline.md)) |
 | Output | `silver_ADEMPIERE.C_TAXDECLARATIONLINE` — [model page](../../target/silver/tables/adempiere__c_taxdeclarationline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,15 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1376 | `silver_ADEMPIERE.C_TAXDECLARATIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_CURRENCY_ID`, `C_TAXDECLARATIONLINE_ID`, `C_TAXDECLARATION_ID`, `C_TAX_ID`, `DATEACCT`, `ISACTIVE`, `ISMANUAL`, `LINE`, `TAXAMT`, `TAXBASEAMT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (17 columns): not run 17 |
-| CON-2220 | `silver_ADEMPIERE.C_TAXDECLARATIONLINE` has one row per `C_TAXDECLARATIONLINE_ID`. | unique: not run |
-| CON-4559 | `ADEMPIERE__C_TAXDECLARATIONLINE`.`C_ALLOCATIONLINE_ID` references ADEMPIERE__C_ALLOCATIONLINE."C_ALLOCATIONLINE_ID". | relationships → ADEMPIERE__C_ALLOCATIONLINE."C_ALLOCATIONLINE_ID": not run |
-| CON-4560 | `ADEMPIERE__C_TAXDECLARATIONLINE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4561 | `ADEMPIERE__C_TAXDECLARATIONLINE`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| CON-4562 | `ADEMPIERE__C_TAXDECLARATIONLINE`.`C_INVOICELINE_ID` references ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID". | relationships → ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID": not run |
-| CON-4563 | `ADEMPIERE__C_TAXDECLARATIONLINE`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
-| CON-4564 | `ADEMPIERE__C_TAXDECLARATIONLINE`.`C_TAXDECLARATION_ID` references ADEMPIERE__C_TAXDECLARATION."C_TAXDECLARATION_ID". | relationships → ADEMPIERE__C_TAXDECLARATION."C_TAXDECLARATION_ID": not run |
-| CON-4565 | `ADEMPIERE__C_TAXDECLARATIONLINE`.`C_TAX_ID` references ADEMPIERE__C_TAX."C_TAX_ID". | relationships → ADEMPIERE__C_TAX."C_TAX_ID": not run |
+| CON-1917 | `silver_ADEMPIERE.C_TAXDECLARATIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_CURRENCY_ID`, `C_TAXDECLARATIONLINE_ID`, `C_TAXDECLARATION_ID`, `C_TAX_ID`, `DATEACCT`, `ISACTIVE`, `ISMANUAL`, `LINE`, `TAXAMT`, `TAXBASEAMT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (17 columns): not run 17 |
+| CON-2761 | `silver_ADEMPIERE.C_TAXDECLARATIONLINE` has one row per `C_TAXDECLARATIONLINE_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__C_TAXDECLARATIONLINE`.`C_ALLOCATIONLINE_ID` references ADEMPIERE__C_ALLOCATIONLINE."C_ALLOCATIONLINE_ID" on `C_ALLOCATIONLINE_ID`, `C_BPARTNER_ID`, `C_CURRENCY_ID`, `C_INVOICELINE_ID`, `C_INVOICE_ID`, `C_TAXDECLARATION_ID`, `C_TAX_ID` (CON-5100 to CON-5106; tests: not run 7).
 
 ## Error handling
 
@@ -65,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_taxdeclarationline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

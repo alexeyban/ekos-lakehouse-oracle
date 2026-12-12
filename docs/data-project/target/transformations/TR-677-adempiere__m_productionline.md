@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8ac99e
+version: 2.b7615a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-677 ADEMPIERE__M_PRODUCTIONLINE
 
+How `silver_ADEMPIERE.M_PRODUCTIONLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-677 |
-| Input | `bronze_idem_ADEMPIERE.M_PRODUCTIONLINE` (from [ADEMPIERE.M_PRODUCTIONLINE](../../source/tables/adempiere.m_productionline.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_PRODUCTIONLINE` (from [ADEMPIERE.M_PRODUCTIONLINE](../../source/data-model/m/m_productionline.md)) |
 | Output | `silver_ADEMPIERE.M_PRODUCTIONLINE` — [model page](../../target/silver/tables/adempiere__m_productionline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,13 +47,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1527 | `silver_ADEMPIERE.M_PRODUCTIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `LINE`, `MOVEMENTQTY`, `M_LOCATOR_ID`, `M_PRODUCTIONLINE_ID`, `M_PRODUCTION_ID`, `M_PRODUCT_ID`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2370 | `silver_ADEMPIERE.M_PRODUCTIONLINE` has one row per `M_PRODUCTIONLINE_ID`. | unique: not run |
-| CON-5244 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-5245 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_LOCATOR_ID` references ADEMPIERE__M_LOCATOR."M_LOCATOR_ID". | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID": not run |
-| CON-5246 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_PRODUCTIONPLAN_ID` references ADEMPIERE__M_PRODUCTIONPLAN."M_PRODUCTIONPLAN_ID". | relationships → ADEMPIERE__M_PRODUCTIONPLAN."M_PRODUCTIONPLAN_ID": not run |
-| CON-5247 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_PRODUCTION_ID` references ADEMPIERE__M_PRODUCTION."M_PRODUCTION_ID". | relationships → ADEMPIERE__M_PRODUCTION."M_PRODUCTION_ID": not run |
-| CON-5248 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-2068 | `silver_ADEMPIERE.M_PRODUCTIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `LINE`, `MOVEMENTQTY`, `M_LOCATOR_ID`, `M_PRODUCTIONLINE_ID`, `M_PRODUCTION_ID`, `M_PRODUCT_ID`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2911 | `silver_ADEMPIERE.M_PRODUCTIONLINE` has one row per `M_PRODUCTIONLINE_ID`. | unique: not run |
+| CON-5785 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
+| CON-5786 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_LOCATOR_ID` references ADEMPIERE__M_LOCATOR."M_LOCATOR_ID". | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID": not run |
+| CON-5787 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_PRODUCTIONPLAN_ID` references ADEMPIERE__M_PRODUCTIONPLAN."M_PRODUCTIONPLAN_ID". | relationships → ADEMPIERE__M_PRODUCTIONPLAN."M_PRODUCTIONPLAN_ID": not run |
+| CON-5788 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_PRODUCTION_ID` references ADEMPIERE__M_PRODUCTION."M_PRODUCTION_ID". | relationships → ADEMPIERE__M_PRODUCTION."M_PRODUCTION_ID": not run |
+| CON-5789 | `ADEMPIERE__M_PRODUCTIONLINE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
 
 ## Error handling
 
@@ -64,8 +66,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_productionline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

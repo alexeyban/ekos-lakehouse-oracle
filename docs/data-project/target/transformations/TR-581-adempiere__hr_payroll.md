@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.5c92aa
+version: 2.abf50e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-581 ADEMPIERE__HR_PAYROLL
 
+How `silver_ADEMPIERE.HR_PAYROLL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-581 |
-| Input | `bronze_idem_ADEMPIERE.HR_PAYROLL` (from [ADEMPIERE.HR_PAYROLL](../../source/tables/adempiere.hr_payroll.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_PAYROLL` (from [ADEMPIERE.HR_PAYROLL](../../source/data-model/hr/hr_payroll.md)) |
 | Output | `silver_ADEMPIERE.HR_PAYROLL` — [model page](../../target/silver/tables/adempiere__hr_payroll.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,12 +47,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-370 | `ADEMPIERE__HR_PAYROLL`.`PAYMENTRULE`: accepted_values ['A', 'C', 'D', 'K', 'T', 'X'] (from application code). | accepted_values ['A', 'C', 'D', 'K', 'T', 'X']: not run |
-| CON-1432 | `silver_ADEMPIERE.HR_PAYROLL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_CONTRACT_ID`, `HR_PAYROLL_ID`, `ISACTIVE`, `NAME`, `PAYMENTRULE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2275 | `silver_ADEMPIERE.HR_PAYROLL` has one row per `HR_PAYROLL_ID`. | unique: not run |
-| CON-4869 | `ADEMPIERE__HR_PAYROLL`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-4870 | `ADEMPIERE__HR_PAYROLL`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-4871 | `ADEMPIERE__HR_PAYROLL`.`HR_CONTRACT_ID` references ADEMPIERE__HR_CONTRACT."HR_CONTRACT_ID". | relationships → ADEMPIERE__HR_CONTRACT."HR_CONTRACT_ID": not run |
+| CON-1973 | `silver_ADEMPIERE.HR_PAYROLL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_CONTRACT_ID`, `HR_PAYROLL_ID`, `ISACTIVE`, `NAME`, `PAYMENTRULE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2816 | `silver_ADEMPIERE.HR_PAYROLL` has one row per `HR_PAYROLL_ID`. | unique: not run |
+| CON-370 | `ADEMPIERE__HR_PAYROLL`.`PAYMENTRULE`: accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash (from application code). | accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash: not run |
+| CON-5410 | `ADEMPIERE__HR_PAYROLL`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
+| CON-5411 | `ADEMPIERE__HR_PAYROLL`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
+| CON-5412 | `ADEMPIERE__HR_PAYROLL`.`HR_CONTRACT_ID` references ADEMPIERE__HR_CONTRACT."HR_CONTRACT_ID". | relationships → ADEMPIERE__HR_CONTRACT."HR_CONTRACT_ID": not run |
 
 ## Error handling
 
@@ -64,8 +66,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_payroll-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

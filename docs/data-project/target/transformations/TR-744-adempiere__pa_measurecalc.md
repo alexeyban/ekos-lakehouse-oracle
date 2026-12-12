@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a7e926
+version: 2.310531
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-744 ADEMPIERE__PA_MEASURECALC
 
+How `silver_ADEMPIERE.PA_MEASURECALC` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-744 |
-| Input | `bronze_idem_ADEMPIERE.PA_MEASURECALC` (from [ADEMPIERE.PA_MEASURECALC](../../source/tables/adempiere.pa_measurecalc.md)) |
+| Input | `bronze_idem_ADEMPIERE.PA_MEASURECALC` (from [ADEMPIERE.PA_MEASURECALC](../../source/data-model/pa/pa_measurecalc.md)) |
 | Output | `silver_ADEMPIERE.PA_MEASURECALC` — [model page](../../target/silver/tables/adempiere__pa_measurecalc.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1594 | `silver_ADEMPIERE.PA_MEASURECALC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `DATECOLUMN`, `ENTITYTYPE`, `ISACTIVE`, `KEYCOLUMN`, `NAME`, `ORGCOLUMN`, `PA_MEASURECALC_ID`, `SELECTCLAUSE`, `UPDATED`, `UPDATEDBY`, `WHERECLAUSE` never NULL. | not_null (16 columns): not run 16 |
-| CON-2437 | `silver_ADEMPIERE.PA_MEASURECALC` has one row per `PA_MEASURECALC_ID`. | unique: not run |
-| CON-5538 | `ADEMPIERE__PA_MEASURECALC`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-5539 | `ADEMPIERE__PA_MEASURECALC`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
+| CON-2135 | `silver_ADEMPIERE.PA_MEASURECALC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `DATECOLUMN`, `ENTITYTYPE`, `ISACTIVE`, `KEYCOLUMN`, `NAME`, `ORGCOLUMN`, `PA_MEASURECALC_ID`, `SELECTCLAUSE`, `UPDATED`, `UPDATEDBY`, `WHERECLAUSE` never NULL. | not_null (16 columns): not run 16 |
+| CON-2978 | `silver_ADEMPIERE.PA_MEASURECALC` has one row per `PA_MEASURECALC_ID`. | unique: not run |
+| CON-6079 | `ADEMPIERE__PA_MEASURECALC`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-6080 | `ADEMPIERE__PA_MEASURECALC`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pa_measurecalc-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

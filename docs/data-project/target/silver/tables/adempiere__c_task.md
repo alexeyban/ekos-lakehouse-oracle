@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.1de67e
+version: 2.a3fe9f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_TASK
 
+The silver table `silver_ADEMPIERE.C_TASK` holds the source table `ADEMPIERE.C_TASK` cleaned and typed for use: 16 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_TASK](../../../source/tables/adempiere.c_task.md) |
+| Source | [ADEMPIERE.C_TASK](../../../source/data-model/c/c_task.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_TASK` |
 | Relation | `silver_ADEMPIERE.C_TASK` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_TASK.sql` |
@@ -26,44 +28,44 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_TASK_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_TASK.C_TASK_ID](../../../source/tables/adempiere.c_task.md) | `latest."c_task_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TASK.AD_CLIENT_ID](../../../source/tables/adempiere.c_task.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TASK.AD_ORG_ID](../../../source/tables/adempiere.c_task.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_TASK.ISACTIVE](../../../source/tables/adempiere.c_task.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TASK.CREATED](../../../source/tables/adempiere.c_task.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TASK.CREATEDBY](../../../source/tables/adempiere.c_task.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TASK.UPDATED](../../../source/tables/adempiere.c_task.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TASK.UPDATEDBY](../../../source/tables/adempiere.c_task.md) | `latest."updatedby"` |
-| `SEQNO` | `bigint` |  | not_null | [ADEMPIERE.C_TASK.SEQNO](../../../source/tables/adempiere.c_task.md) | `latest."seqno"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_TASK.NAME](../../../source/tables/adempiere.c_task.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_TASK.DESCRIPTION](../../../source/tables/adempiere.c_task.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.C_TASK.HELP](../../../source/tables/adempiere.c_task.md) | `latest."help"` |
-| `C_PHASE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_PHASE."C_PHASE_ID" | [ADEMPIERE.C_TASK.C_PHASE_ID](../../../source/tables/adempiere.c_task.md) | `latest."c_phase_id"` |
-| `M_PRODUCT_ID` | `bigint` |  | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.C_TASK.M_PRODUCT_ID](../../../source/tables/adempiere.c_task.md) | `latest."m_product_id"` |
-| `STANDARDQTY` | `decimal(38,0)` |  | not_null | [ADEMPIERE.C_TASK.STANDARDQTY](../../../source/tables/adempiere.c_task.md) | `latest."standardqty"` |
-| `C_TASK_UU` | `varchar` |  |  | [ADEMPIERE.C_TASK.C_TASK_UU](../../../source/tables/adempiere.c_task.md) | `latest."c_task_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_TASK_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_TASK.C_TASK_ID](../../../source/data-model/c/c_task.md) | `latest."c_task_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_TASK.AD_CLIENT_ID](../../../source/data-model/c/c_task.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_TASK.AD_ORG_ID](../../../source/data-model/c/c_task.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_TASK.ISACTIVE](../../../source/data-model/c/c_task.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TASK.CREATED](../../../source/data-model/c/c_task.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TASK.CREATEDBY](../../../source/data-model/c/c_task.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TASK.UPDATED](../../../source/data-model/c/c_task.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TASK.UPDATEDBY](../../../source/data-model/c/c_task.md) | `latest."updatedby"` |
+| `SEQNO` | `bigint` | not_null | [ADEMPIERE.C_TASK.SEQNO](../../../source/data-model/c/c_task.md) | `latest."seqno"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_TASK.NAME](../../../source/data-model/c/c_task.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_TASK.DESCRIPTION](../../../source/data-model/c/c_task.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.C_TASK.HELP](../../../source/data-model/c/c_task.md) | `latest."help"` |
+| `C_PHASE_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_PHASE."C_PHASE_ID" | [ADEMPIERE.C_TASK.C_PHASE_ID](../../../source/data-model/c/c_task.md) | `latest."c_phase_id"` |
+| `M_PRODUCT_ID` | `bigint` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.C_TASK.M_PRODUCT_ID](../../../source/data-model/c/c_task.md) | `latest."m_product_id"` |
+| `STANDARDQTY` | `decimal(38,0)` | not_null | [ADEMPIERE.C_TASK.STANDARDQTY](../../../source/data-model/c/c_task.md) | `latest."standardqty"` |
+| `C_TASK_UU` | `varchar` |  | [ADEMPIERE.C_TASK.C_TASK_UU](../../../source/data-model/c/c_task.md) | `latest."c_task_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_TASK_ID` | unique | primary-key | the source's primary key | — |
-| `C_TASK_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `SEQNO` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `C_PHASE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_PHASE_ID` | relationships → ADEMPIERE__C_PHASE."C_PHASE_ID" | foreign-key | foreign key CPHASE_CTASK | — |
-| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_CTASK | — |
-| `STANDARDQTY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_TASK_ID` | unique | primary-key | the source's primary key |
+| `C_TASK_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `SEQNO` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `C_PHASE_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_PHASE_ID` | relationships → ADEMPIERE__C_PHASE."C_PHASE_ID" | foreign-key | foreign key CPHASE_CTASK |
+| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_CTASK |
+| `STANDARDQTY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

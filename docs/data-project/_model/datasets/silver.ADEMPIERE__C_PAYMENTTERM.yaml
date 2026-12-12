@@ -386,7 +386,7 @@ columns:
   - '7'
   rules:
   - id: DQ-9245
-    expression: NETDAY IN ('1', '2', '3', '4', '5', '6', '7')
+    expression: NETDAY is one of 1 Monday, 2 Tuesday, 3 Wednesday, 4 Thursday, 5 Friday, 6 Saturday, 7 Sunday
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTTERM.NETDAY
@@ -431,7 +431,7 @@ columns:
   - S
   rules:
   - id: DQ-9247
-    expression: PAYMENTTERMUSAGE IN ('B', 'P', 'S')
+    expression: PAYMENTTERMUSAGE is one of B Both, P Purchases, S Sales
     dimension: Validity
   - id: DQ-9248
     expression: PAYMENTTERMUSAGE IS NOT NULL

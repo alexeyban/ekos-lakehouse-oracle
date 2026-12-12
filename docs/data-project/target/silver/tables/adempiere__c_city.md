@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.9ccc0d
+version: 2.a0c89f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_CITY
 
+The silver table `silver_ADEMPIERE.C_CITY` holds the source table `ADEMPIERE.C_CITY` cleaned and typed for use: 16 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_CITY](../../../source/tables/adempiere.c_city.md) |
+| Source | [ADEMPIERE.C_CITY](../../../source/data-model/c/c_city.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_CITY` |
 | Relation | `silver_ADEMPIERE.C_CITY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_CITY.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_CITY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_CITY.C_CITY_ID](../../../source/tables/adempiere.c_city.md) | `latest."c_city_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_CITY.AD_CLIENT_ID](../../../source/tables/adempiere.c_city.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_CITY.AD_ORG_ID](../../../source/tables/adempiere.c_city.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CITY.ISACTIVE](../../../source/tables/adempiere.c_city.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CITY.CREATED](../../../source/tables/adempiere.c_city.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CITY.CREATEDBY](../../../source/tables/adempiere.c_city.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CITY.UPDATED](../../../source/tables/adempiere.c_city.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CITY.UPDATEDBY](../../../source/tables/adempiere.c_city.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_CITY.NAME](../../../source/tables/adempiere.c_city.md) | `latest."name"` |
-| `LOCODE` | `varchar` |  |  | [ADEMPIERE.C_CITY.LOCODE](../../../source/tables/adempiere.c_city.md) | `latest."locode"` |
-| `COORDINATES` | `varchar` |  |  | [ADEMPIERE.C_CITY.COORDINATES](../../../source/tables/adempiere.c_city.md) | `latest."coordinates"` |
-| `POSTAL` | `varchar` |  |  | [ADEMPIERE.C_CITY.POSTAL](../../../source/tables/adempiere.c_city.md) | `latest."postal"` |
-| `AREACODE` | `varchar` |  |  | [ADEMPIERE.C_CITY.AREACODE](../../../source/tables/adempiere.c_city.md) | `latest."areacode"` |
-| `C_COUNTRY_ID` | `bigint` |  | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | [ADEMPIERE.C_CITY.C_COUNTRY_ID](../../../source/tables/adempiere.c_city.md) | `latest."c_country_id"` |
-| `C_REGION_ID` | `bigint` |  | relationships → ADEMPIERE__C_REGION."C_REGION_ID" | [ADEMPIERE.C_CITY.C_REGION_ID](../../../source/tables/adempiere.c_city.md) | `latest."c_region_id"` |
-| `C_CITY_UU` | `varchar` |  |  | [ADEMPIERE.C_CITY.C_CITY_UU](../../../source/tables/adempiere.c_city.md) | `latest."c_city_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_CITY_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_CITY.C_CITY_ID](../../../source/data-model/c/c_city.md) | `latest."c_city_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_CITY.AD_CLIENT_ID](../../../source/data-model/c/c_city.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_CITY.AD_ORG_ID](../../../source/data-model/c/c_city.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_CITY.ISACTIVE](../../../source/data-model/c/c_city.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CITY.CREATED](../../../source/data-model/c/c_city.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CITY.CREATEDBY](../../../source/data-model/c/c_city.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CITY.UPDATED](../../../source/data-model/c/c_city.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CITY.UPDATEDBY](../../../source/data-model/c/c_city.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_CITY.NAME](../../../source/data-model/c/c_city.md) | `latest."name"` |
+| `LOCODE` | `varchar` |  | [ADEMPIERE.C_CITY.LOCODE](../../../source/data-model/c/c_city.md) | `latest."locode"` |
+| `COORDINATES` | `varchar` |  | [ADEMPIERE.C_CITY.COORDINATES](../../../source/data-model/c/c_city.md) | `latest."coordinates"` |
+| `POSTAL` | `varchar` |  | [ADEMPIERE.C_CITY.POSTAL](../../../source/data-model/c/c_city.md) | `latest."postal"` |
+| `AREACODE` | `varchar` |  | [ADEMPIERE.C_CITY.AREACODE](../../../source/data-model/c/c_city.md) | `latest."areacode"` |
+| `C_COUNTRY_ID` | `bigint` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | [ADEMPIERE.C_CITY.C_COUNTRY_ID](../../../source/data-model/c/c_city.md) | `latest."c_country_id"` |
+| `C_REGION_ID` | `bigint` | relationships → ADEMPIERE__C_REGION."C_REGION_ID" | [ADEMPIERE.C_CITY.C_REGION_ID](../../../source/data-model/c/c_city.md) | `latest."c_region_id"` |
+| `C_CITY_UU` | `varchar` |  | [ADEMPIERE.C_CITY.C_CITY_UU](../../../source/data-model/c/c_city.md) | `latest."c_city_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_CITY_ID` | unique | primary-key | the source's primary key | — |
-| `C_CITY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_CITYCLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_CITYORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `C_COUNTRY_ID` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | foreign-key | foreign key CCOUNTRY_CCITY | — |
-| `C_REGION_ID` | relationships → ADEMPIERE__C_REGION."C_REGION_ID" | foreign-key | foreign key CREGION_CCITY | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_CITY_ID` | unique | primary-key | the source's primary key |
+| `C_CITY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_CITYCLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_CITYORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `C_COUNTRY_ID` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | foreign-key | foreign key CCOUNTRY_CCITY |
+| `C_REGION_ID` | relationships → ADEMPIERE__C_REGION."C_REGION_ID" | foreign-key | foreign key CREGION_CCITY |
 
 ## SQL
 

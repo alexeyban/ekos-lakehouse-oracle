@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.464eec
+version: 2.36c9d6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-393 ADEMPIERE__C_CHARGE
 
+How `silver_ADEMPIERE.C_CHARGE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-393 |
-| Input | `bronze_idem_ADEMPIERE.C_CHARGE` (from [ADEMPIERE.C_CHARGE](../../source/tables/adempiere.c_charge.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_CHARGE` (from [ADEMPIERE.C_CHARGE](../../source/data-model/c/c_charge.md)) |
 | Output | `silver_ADEMPIERE.C_CHARGE` — [model page](../../target/silver/tables/adempiere__c_charge.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,11 +48,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1245 | `silver_ADEMPIERE.C_CHARGE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CHARGEAMT`, `CREATED`, `CREATEDBY`, `C_CHARGE_ID`, `ISACTIVE`, `ISSAMECURRENCY`, `ISSAMETAX`, `ISTAXINCLUDED`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2089 | `silver_ADEMPIERE.C_CHARGE` has one row per `C_CHARGE_ID`. | unique: not run |
-| CON-3999 | `ADEMPIERE__C_CHARGE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4000 | `ADEMPIERE__C_CHARGE`.`C_CHARGETYPE_ID` references ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID". | relationships → ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID": not run |
-| CON-4001 | `ADEMPIERE__C_CHARGE`.`C_TAXCATEGORY_ID` references ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID". | relationships → ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID": not run |
+| CON-1786 | `silver_ADEMPIERE.C_CHARGE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CHARGEAMT`, `CREATED`, `CREATEDBY`, `C_CHARGE_ID`, `ISACTIVE`, `ISSAMECURRENCY`, `ISSAMETAX`, `ISTAXINCLUDED`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2630 | `silver_ADEMPIERE.C_CHARGE` has one row per `C_CHARGE_ID`. | unique: not run |
+| CON-4540 | `ADEMPIERE__C_CHARGE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-4541 | `ADEMPIERE__C_CHARGE`.`C_CHARGETYPE_ID` references ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID". | relationships → ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID": not run |
+| CON-4542 | `ADEMPIERE__C_CHARGE`.`C_TAXCATEGORY_ID` references ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID". | relationships → ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_charge-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

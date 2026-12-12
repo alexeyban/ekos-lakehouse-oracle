@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.bf0a74
+version: 2.aeb98b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — S
@@ -41,7 +41,7 @@ erDiagram
     number dailycapacity "Daily Capacity"
     flag ismanufacturingresource "Manufacturing Resource"
     number waitingtime "Waiting Time"
-    text manufacturingresourcetype "Manufacturing Resource Type"
+    code manufacturingresourcetype "Manufacturing Resource Type"
     number queuingtime "Queuing Time"
     number planninghorizon "Planning Horizon"
     text s_resource_uu "S_Resource_UU"
@@ -94,8 +94,8 @@ erDiagram
     identifier m_pricelist_id FK "Price List"
     identifier m_warehouse_id FK "Warehouse"
     flag isapproved "Approved"
-    text docstatus "Document Status"
-    text docaction "Document Action"
+    code docstatus "Document Status"
+    code docaction "Document Action"
     amount approvalamt "Approval Amount"
     text s_timeexpense_uu "S_TimeExpense_UU"
   }
@@ -165,3 +165,5 @@ erDiagram
   S_TIMETYPE |o--o{ S_TIMEEXPENSELINE : "Time Type"
   S_TRAINING ||--o{ S_TRAINING_CLASS : "Training"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [S_RESOURCE.manufacturingresourcetype](../../source/data-model/s/s_resource.md#codes), [S_TIMEEXPENSE.docstatus](../../source/data-model/s/s_timeexpense.md#codes), [S_TIMEEXPENSE.docaction](../../source/data-model/s/s_timeexpense.md#codes).

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.174480
+version: 2.794cde
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_CURRENCY_TRL
 
+The silver table `silver_ADEMPIERE.C_CURRENCY_TRL` holds the source table `ADEMPIERE.C_CURRENCY_TRL` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_CURRENCY_TRL](../../../source/tables/adempiere.c_currency_trl.md) |
+| Source | [ADEMPIERE.C_CURRENCY_TRL](../../../source/data-model/c/c_currency_trl.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_CURRENCY_TRL` |
 | Relation | `silver_ADEMPIERE.C_CURRENCY_TRL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_CURRENCY_TRL.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_CURRENCY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | [ADEMPIERE.C_CURRENCY_TRL.C_CURRENCY_ID](../../../source/tables/adempiere.c_currency_trl.md) | `latest."c_currency_id"` |
-| `AD_LANGUAGE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.C_CURRENCY_TRL.AD_LANGUAGE](../../../source/tables/adempiere.c_currency_trl.md) | `latest."ad_language"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CURRENCY_TRL.AD_CLIENT_ID](../../../source/tables/adempiere.c_currency_trl.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CURRENCY_TRL.AD_ORG_ID](../../../source/tables/adempiere.c_currency_trl.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CURRENCY_TRL.ISACTIVE](../../../source/tables/adempiere.c_currency_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CURRENCY_TRL.CREATED](../../../source/tables/adempiere.c_currency_trl.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CURRENCY_TRL.CREATEDBY](../../../source/tables/adempiere.c_currency_trl.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CURRENCY_TRL.UPDATED](../../../source/tables/adempiere.c_currency_trl.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CURRENCY_TRL.UPDATEDBY](../../../source/tables/adempiere.c_currency_trl.md) | `latest."updatedby"` |
-| `ISTRANSLATED` | `boolean` |  | not_null | [ADEMPIERE.C_CURRENCY_TRL.ISTRANSLATED](../../../source/tables/adempiere.c_currency_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CURSYMBOL` | `varchar` |  |  | [ADEMPIERE.C_CURRENCY_TRL.CURSYMBOL](../../../source/tables/adempiere.c_currency_trl.md) | `latest."cursymbol"` |
-| `DESCRIPTION` | `varchar` |  | not_null | [ADEMPIERE.C_CURRENCY_TRL.DESCRIPTION](../../../source/tables/adempiere.c_currency_trl.md) | `latest."description"` |
-| `C_CURRENCY_TRL_UU` | `varchar` |  |  | [ADEMPIERE.C_CURRENCY_TRL.C_CURRENCY_TRL_UU](../../../source/tables/adempiere.c_currency_trl.md) | `latest."c_currency_trl_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_CURRENCY_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | [ADEMPIERE.C_CURRENCY_TRL.C_CURRENCY_ID](../../../source/data-model/c/c_currency_trl.md) | `latest."c_currency_id"` |
+| `AD_LANGUAGE` | `varchar` | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.C_CURRENCY_TRL.AD_LANGUAGE](../../../source/data-model/c/c_currency_trl.md) | `latest."ad_language"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_CURRENCY_TRL.AD_CLIENT_ID](../../../source/data-model/c/c_currency_trl.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_CURRENCY_TRL.AD_ORG_ID](../../../source/data-model/c/c_currency_trl.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_CURRENCY_TRL.ISACTIVE](../../../source/data-model/c/c_currency_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CURRENCY_TRL.CREATED](../../../source/data-model/c/c_currency_trl.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CURRENCY_TRL.CREATEDBY](../../../source/data-model/c/c_currency_trl.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CURRENCY_TRL.UPDATED](../../../source/data-model/c/c_currency_trl.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CURRENCY_TRL.UPDATEDBY](../../../source/data-model/c/c_currency_trl.md) | `latest."updatedby"` |
+| `ISTRANSLATED` | `boolean` | not_null | [ADEMPIERE.C_CURRENCY_TRL.ISTRANSLATED](../../../source/data-model/c/c_currency_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CURSYMBOL` | `varchar` |  | [ADEMPIERE.C_CURRENCY_TRL.CURSYMBOL](../../../source/data-model/c/c_currency_trl.md) | `latest."cursymbol"` |
+| `DESCRIPTION` | `varchar` | not_null | [ADEMPIERE.C_CURRENCY_TRL.DESCRIPTION](../../../source/data-model/c/c_currency_trl.md) | `latest."description"` |
+| `C_CURRENCY_TRL_UU` | `varchar` |  | [ADEMPIERE.C_CURRENCY_TRL.C_CURRENCY_TRL_UU](../../../source/data-model/c/c_currency_trl.md) | `latest."c_currency_trl_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (C_CURRENCY_ID, AD_LANGUAGE) | primary-key | the source's primary key | — |
-| `C_CURRENCY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CURRENCY_ID` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | foreign-key | foreign key CCURRENCY_CCURRENCYTRL | — |
-| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_CCURRENCYTRL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL | — |
-| `DESCRIPTION` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (C_CURRENCY_ID, AD_LANGUAGE) | primary-key | the source's primary key |
+| `C_CURRENCY_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_CURRENCY_ID` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | foreign-key | foreign key CCURRENCY_CCURRENCYTRL |
+| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_CCURRENCYTRL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL |
+| `DESCRIPTION` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

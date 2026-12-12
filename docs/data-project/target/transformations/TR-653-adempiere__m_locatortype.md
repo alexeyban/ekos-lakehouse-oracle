@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c1285f
+version: 2.b8bbae
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-653 ADEMPIERE__M_LOCATORTYPE
 
+How `silver_ADEMPIERE.M_LOCATORTYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-653 |
-| Input | `bronze_idem_ADEMPIERE.M_LOCATORTYPE` (from [ADEMPIERE.M_LOCATORTYPE](../../source/tables/adempiere.m_locatortype.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_LOCATORTYPE` (from [ADEMPIERE.M_LOCATORTYPE](../../source/data-model/m/m_locatortype.md)) |
 | Output | `silver_ADEMPIERE.M_LOCATORTYPE` — [model page](../../target/silver/tables/adempiere__m_locatortype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,12 +48,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1503 | `silver_ADEMPIERE.M_LOCATORTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISAVAILABLEFORREPLENISHMENT`, `ISAVAILABLEFORRESERVATION`, `ISAVAILABLEFORSHIPPING`, `M_LOCATORTYPE_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2346 | `silver_ADEMPIERE.M_LOCATORTYPE` has one row per `M_LOCATORTYPE_ID`. | unique: not run |
-| CON-5116 | `ADEMPIERE__M_LOCATORTYPE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-5117 | `ADEMPIERE__M_LOCATORTYPE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-5118 | `ADEMPIERE__M_LOCATORTYPE`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5119 | `ADEMPIERE__M_LOCATORTYPE`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-2044 | `silver_ADEMPIERE.M_LOCATORTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISAVAILABLEFORREPLENISHMENT`, `ISAVAILABLEFORRESERVATION`, `ISAVAILABLEFORSHIPPING`, `M_LOCATORTYPE_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2887 | `silver_ADEMPIERE.M_LOCATORTYPE` has one row per `M_LOCATORTYPE_ID`. | unique: not run |
+| CON-5657 | `ADEMPIERE__M_LOCATORTYPE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-5658 | `ADEMPIERE__M_LOCATORTYPE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-5659 | `ADEMPIERE__M_LOCATORTYPE`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-5660 | `ADEMPIERE__M_LOCATORTYPE`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -64,8 +66,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_locatortype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.679632
+version: 2.064788
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_TASK
@@ -22,26 +22,28 @@ Application model: `org.compiere.model.X_C_Task`, access level 3 - Client - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_task_id` | numeric(10,0) | PK | yes | Standard Task |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `c_phase_id` | numeric(10,0) |  | yes | Standard Phase | [C_PHASE](../../../source/data-model/c/c_phase.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `standardqty` | numeric |  | yes | Standard Quantity |  |  |  |
-| `c_task_uu` | character varying(36) |  |  | C_Task_UU |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `c_task_id` | Standard Task | numeric(10,0) | PK | yes | Standard Project Type Task |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `seqno` | Sequence | numeric(10,0) |  | yes | Method of ordering records; lowest number comes first |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  | Comment or Hint |
+| `c_phase_id` | Standard Phase | numeric(10,0) | → [C_PHASE](../../../source/data-model/c/c_phase.md) | yes | Standard Phase of the Project Type |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  | Product, Service, Item |
+| `standardqty` | Standard Quantity | numeric |  | yes | Standard Quantity; default `0` |
+| `c_task_uu` | C_Task_UU | character varying(36) |  |  | C_Task_UU; default `NULL::character varying` |
+
+values is given for 1 of 16 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Keys and references
 
@@ -103,8 +105,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | HELP | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_task.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

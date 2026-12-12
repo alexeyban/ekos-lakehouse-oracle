@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.6f9bcc
+version: 2.4e3971
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_REPORTVIEW_COLUMN
 
+The silver table `silver_ADEMPIERE.AD_REPORTVIEW_COLUMN` holds the source table `ADEMPIERE.AD_REPORTVIEW_COLUMN` cleaned and typed for use: 10 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_REPORTVIEW_COLUMN](../../../source/tables/adempiere.ad_reportview_column.md) |
+| Source | [ADEMPIERE.AD_REPORTVIEW_COLUMN](../../../source/data-model/ad/ad_reportview_column.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_REPORTVIEW_COLUMN` |
 | Relation | `silver_ADEMPIERE.AD_REPORTVIEW_COLUMN` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_REPORTVIEW_COLUMN.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_CLIENT_ID](../../../source/tables/adempiere.ad_reportview_column.md) | `latest."ad_client_id"` |
-| `AD_COLUMN_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_COLUMN_ID](../../../source/tables/adempiere.ad_reportview_column.md) | `latest."ad_column_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_ORG_ID](../../../source/tables/adempiere.ad_reportview_column.md) | `latest."ad_org_id"` |
-| `AD_REPORTVIEW_COLUMN_UU` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_REPORTVIEW_COLUMN_UU](../../../source/tables/adempiere.ad_reportview_column.md) | `latest."ad_reportview_column_uu"` |
-| `AD_REPORTVIEW_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_REPORTVIEW_ID](../../../source/tables/adempiere.ad_reportview_column.md) | `latest."ad_reportview_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COLUMN.CREATED](../../../source/tables/adempiere.ad_reportview_column.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.CREATEDBY](../../../source/tables/adempiere.ad_reportview_column.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COLUMN.ISACTIVE](../../../source/tables/adempiere.ad_reportview_column.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COLUMN.UPDATED](../../../source/tables/adempiere.ad_reportview_column.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.UPDATEDBY](../../../source/tables/adempiere.ad_reportview_column.md) | `latest."updatedby"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_CLIENT_ID](../../../source/data-model/ad/ad_reportview_column.md) | `latest."ad_client_id"` |
+| `AD_COLUMN_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_COLUMN_ID](../../../source/data-model/ad/ad_reportview_column.md) | `latest."ad_column_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_ORG_ID](../../../source/data-model/ad/ad_reportview_column.md) | `latest."ad_org_id"` |
+| `AD_REPORTVIEW_COLUMN_UU` | `varchar` |  | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_REPORTVIEW_COLUMN_UU](../../../source/data-model/ad/ad_reportview_column.md) | `latest."ad_reportview_column_uu"` |
+| `AD_REPORTVIEW_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.AD_REPORTVIEW_ID](../../../source/data-model/ad/ad_reportview_column.md) | `latest."ad_reportview_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REPORTVIEW_COLUMN.CREATED](../../../source/data-model/ad/ad_reportview_column.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.CREATEDBY](../../../source/data-model/ad/ad_reportview_column.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_REPORTVIEW_COLUMN.ISACTIVE](../../../source/data-model/ad/ad_reportview_column.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REPORTVIEW_COLUMN.UPDATED](../../../source/data-model/ad/ad_reportview_column.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_REPORTVIEW_COLUMN.UPDATEDBY](../../../source/data-model/ad/ad_reportview_column.md) | `latest."updatedby"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_COLUMN_ID, AD_REPORTVIEW_ID) | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADREPORTVIEWCOLUMN | — |
-| `AD_COLUMN_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_ADREPORTVIEWCOLUMN | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADREPORTVIEWCOLUMN | — |
-| `AD_REPORTVIEW_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_REPORTVIEW_ID` | relationships → ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID" | foreign-key | foreign key ADREPORTVIEW_ADREPORTVIEWCOLUM | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADREPORTVIEWCOLUMN | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADREPORTVIEWCOLUMN | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_COLUMN_ID, AD_REPORTVIEW_ID) | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADREPORTVIEWCOLUMN |
+| `AD_COLUMN_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_ADREPORTVIEWCOLUMN |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADREPORTVIEWCOLUMN |
+| `AD_REPORTVIEW_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_REPORTVIEW_ID` | relationships → ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID" | foreign-key | foreign key ADREPORTVIEW_ADREPORTVIEWCOLUM |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADREPORTVIEWCOLUMN |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADREPORTVIEWCOLUMN |
 
 ## SQL
 

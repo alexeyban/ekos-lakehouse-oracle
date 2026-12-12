@@ -217,7 +217,8 @@ columns:
   - V
   rules:
   - id: DQ-9165
-    expression: TRXTYPE IN ('A', 'C', 'D', 'F', 'S', 'V')
+    expression: TRXTYPE is one of A Authorization, C Credit (Payment), D Delayed Capture, F Voice Authorization, S Sales,
+      V Void
     dimension: Validity
   - id: DQ-9166
     expression: TRXTYPE IS NOT NULL
@@ -316,7 +317,7 @@ columns:
   - X
   rules:
   - id: DQ-9163
-    expression: TENDERTYPE IN ('A', 'C', 'D', 'K', 'T', 'X')
+    expression: TENDERTYPE is one of A Direct Deposit, C Credit Card, D Direct Debit, K Check, T Account, X Cash
     dimension: Validity
   - id: DQ-9164
     expression: TENDERTYPE IS NOT NULL
@@ -341,7 +342,7 @@ columns:
   - V
   rules:
   - id: DQ-9114
-    expression: CREDITCARDTYPE IN ('A', 'C', 'D', 'M', 'N', 'P', 'V')
+    expression: CREDITCARDTYPE is one of A Amex, C ATM, D Diners, M MasterCard, N Discover, P Purchase Card, V Visa
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PAYMENT.CREDITCARDTYPE
@@ -719,7 +720,7 @@ columns:
   - Y
   rules:
   - id: DQ-9161
-    expression: R_AVSADDR IN ('N', 'X', 'Y')
+    expression: R_AVSADDR is one of N No Match, X Unavailable, Y Match
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PAYMENT.R_AVSADDR
@@ -737,7 +738,7 @@ columns:
   - Y
   rules:
   - id: DQ-9162
-    expression: R_AVSZIP IN ('N', 'X', 'Y')
+    expression: R_AVSZIP is one of N No Match, X Unavailable, Y Match
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PAYMENT.R_AVSZIP
@@ -800,7 +801,8 @@ columns:
   - WP
   rules:
   - id: DQ-9141
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   - id: DQ-9142
     expression: DOCSTATUS IS NOT NULL
@@ -832,7 +834,8 @@ columns:
   - XL
   rules:
   - id: DQ-9139
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   - id: DQ-9140
     expression: DOCACTION IS NOT NULL

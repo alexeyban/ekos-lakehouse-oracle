@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.36f6d3
+version: 2.2bae8d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_LABELPRINTERFUNCTION
@@ -22,26 +22,26 @@ Application model: `org.compiere.model.X_AD_LabelPrinterFunction`, access level 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_labelprinterfunction_id` | numeric(10,0) | PK | yes | Label printer Function |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `ad_labelprinter_id` | numeric(10,0) |  | yes | Label printer | [AD_LABELPRINTER](../../../source/data-model/ad/ad_labelprinter.md) |  |  |
-| `functionprefix` | character varying(40) |  |  | Function Prefix |  |  |  |
-| `functionsuffix` | character varying(40) |  |  | Function Suffix |  |  |  |
-| `isxyposition` | character(1) |  | yes | XY Position |  |  |  |
-| `xyseparator` | character varying(20) |  |  | XY Separator |  |  |  |
-| `ad_labelprinterfunction_uu` | character varying(36) |  |  | AD_LabelPrinterFunction_UU |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_labelprinterfunction_id` | Label printer Function | numeric(10,0) | PK | yes |  | Function of Label Printer |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `ad_labelprinter_id` | Label printer | numeric(10,0) | → [AD_LABELPRINTER](../../../source/data-model/ad/ad_labelprinter.md) | yes |  | Label Printer Definition |
+| `functionprefix` | Function Prefix | character varying(40) |  |  |  | Data sent before the function |
+| `functionsuffix` | Function Suffix | character varying(40) |  |  |  | Data sent after the function |
+| `isxyposition` | XY Position | character(1) |  | yes | `Y` yes, `N` no | The Function is XY position; default `'N'::bpchar` |
+| `xyseparator` | XY Separator | character varying(20) |  |  |  | The separator between the X and Y function. |
+| `ad_labelprinterfunction_uu` | AD_LabelPrinterFunction_UU | character varying(36) |  |  |  | AD_LabelPrinterFunction_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -100,8 +100,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_6_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_labelprinterfunction.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

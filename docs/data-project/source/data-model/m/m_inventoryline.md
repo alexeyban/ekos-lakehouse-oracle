@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.36aa50
+version: 2.9f617e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_INVENTORYLINE
@@ -22,35 +22,35 @@ Application model: `org.compiere.model.X_M_InventoryLine`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_inventoryline_id` | numeric(10,0) | PK | yes | Phys.Inventory Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_inventory_id` | numeric(10,0) |  | yes | Phys.Inventory | [M_INVENTORY](../../../source/data-model/m/m_inventory.md) |  |  |
-| `m_locator_id` | numeric(10,0) |  |  | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `line` | numeric(10,0) |  |  | Line No |  |  |  |
-| `qtybook` | numeric |  | yes | Quantity book |  |  |  |
-| `qtycount` | numeric |  | yes | Quantity count |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `inventorytype` | character(1) |  | yes | Inventory Type |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `qtyinternaluse` | numeric |  |  | Internal Use Qty |  |  |  |
-| `reversalline_id` | numeric(10,0) |  |  | Reversal Line | [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) |  |  |
-| `qtycsv` | numeric |  | yes | Qty Csv |  |  |  |
-| `m_inventoryline_uu` | character varying(36) |  |  | M_InventoryLine_UU |  |  |  |
-| `currentcostprice` | numeric |  |  | Current Cost Price |  |  |  |
-| `newcostprice` | numeric |  |  | New Cost Price |  |  |  |
+25 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_inventoryline_id` | Phys.Inventory Line | numeric(10,0) | PK | yes |  | Unique line in an Inventory document |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `m_inventory_id` | Phys.Inventory | numeric(10,0) | → [M_INVENTORY](../../../source/data-model/m/m_inventory.md) | yes |  | Parameters for a Physical Inventory |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  | Warehouse Locator |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes |  | Product, Service, Item |
+| `line` | Line No | numeric(10,0) |  |  |  | Unique line for this document |
+| `qtybook` | Quantity book | numeric |  | yes |  | Book Quantity; default `0` |
+| `qtycount` | Quantity count | numeric |  | yes |  | Counted Quantity; default `0` |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  | Product Attribute Set Instance; default `0` |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  | Additional document charges |
+| `inventorytype` | Inventory Type | character(1) |  | yes | `C` Charge Account, `D` Inventory Difference | Type of inventory difference; default `'D'::bpchar` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `qtyinternaluse` | Internal Use Qty | numeric |  |  |  | Internal Use Quantity removed from Inventory |
+| `reversalline_id` | Reversal Line | numeric(10,0) | → [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) |  |  | Use to keep the reversal line ID for reversing costing purpose |
+| `qtycsv` | Qty Csv | numeric |  | yes |  | Qty Csv; default `0` |
+| `m_inventoryline_uu` | M_InventoryLine_UU | character varying(36) |  |  |  | M_InventoryLine_UU; default `NULL::character varying` |
+| `currentcostprice` | Current Cost Price | numeric |  |  |  | The currently used cost price; default `(0)::numeric` |
+| `newcostprice` | New Cost Price | numeric |  |  |  | New current cost price after processing of M_CostDetail; default `(0)::numeric` |
 
 ## Check constraints
 
@@ -103,6 +103,15 @@ erDiagram
   M_PRODUCT ||--o{ M_INVENTORYLINE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `INVENTORYTYPE` | `C` | Charge Account |
+| `INVENTORYTYPE` | `D` | Inventory Difference |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -115,34 +124,36 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read, update, delete |  |  |
-| routine | `m_transaction_v` | read |  |  |
-| routine | `rv_transaction` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read, update, delete |
+| routine | `m_transaction_v` | read |
+| routine | `rv_transaction` | read |
 
 ## Schema history
 
 46 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2026-05-19T18:39 | iD13 | `modify_column` | C_UOM_ID | IDEMPIERE-7010 |
-| 2026-05-19T18:39 | iD13 | `add_column` | C_UOM_ID | IDEMPIERE-7010 |
-| 2026-05-19T18:39 | iD13 | `add_column` | C_UOM_ID | IDEMPIERE-7010 |
-| 2026-05-19T18:39 | iD13 | `add_constraint` |  | IDEMPIERE-7010 |
-| 2026-05-19T18:39 | iD13 | `modify_column` | C_UOM_ID | IDEMPIERE-7010 |
-| 2026-05-19T18:39 | iD13 | `modify_column` | C_UOM_ID | IDEMPIERE-7010 |
-| 2026-05-19T18:39 | iD13 | `add_column` | QtyEntered | IDEMPIERE-7010 |
-| 2026-05-19T18:39 | iD13 | `add_constraint` |  | IDEMPIERE-7010 |
-| 2026-05-19T18:39 | iD13 | `add_column` | QtyEntered | IDEMPIERE-7010 |
-| 2026-05-19T18:39 | iD13 | `modify_column` | C_UOM_ID | IDEMPIERE-7010 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_Department_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_CostCenter_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
+release: iD13 (all 15 rows).
+
+| applied | operation | column | tickets |
+|---|---|---|---|
+| 2026-05-19T18:39 | `modify_column` | C_UOM_ID | IDEMPIERE-7010 |
+| 2026-05-19T18:39 | `add_column` | C_UOM_ID | IDEMPIERE-7010 |
+| 2026-05-19T18:39 | `add_column` | C_UOM_ID | IDEMPIERE-7010 |
+| 2026-05-19T18:39 | `add_constraint` |  | IDEMPIERE-7010 |
+| 2026-05-19T18:39 | `modify_column` | C_UOM_ID | IDEMPIERE-7010 |
+| 2026-05-19T18:39 | `modify_column` | C_UOM_ID | IDEMPIERE-7010 |
+| 2026-05-19T18:39 | `add_column` | QtyEntered | IDEMPIERE-7010 |
+| 2026-05-19T18:39 | `add_constraint` |  | IDEMPIERE-7010 |
+| 2026-05-19T18:39 | `add_column` | QtyEntered | IDEMPIERE-7010 |
+| 2026-05-19T18:39 | `modify_column` | C_UOM_ID | IDEMPIERE-7010 |
+| 2024-05-14T13:59 | `add_column` | C_Department_ID | IDEMPIERE-5598 |
+| 2024-05-14T13:59 | `add_column` | C_CostCenter_ID | IDEMPIERE-5598 |
+| 2024-05-14T13:59 | `add_constraint` |  | IDEMPIERE-5598 |
+| 2024-05-14T13:59 | `add_constraint` |  | IDEMPIERE-5598 |
+| 2024-05-14T13:59 | `add_constraint` |  | IDEMPIERE-5598 |
 
 ## Open conflicts
 
@@ -154,8 +165,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.M_AttributeSetInstance_ID.nullable` | unexplained |
 | `model_column_missing` | `columns.QtyEntered` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_inventoryline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

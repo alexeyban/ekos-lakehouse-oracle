@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.48690a
+version: 2.99ba62
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-110 ADEMPIERE__AD_PRINTGRAPH
 
+How `silver_ADEMPIERE.AD_PRINTGRAPH` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-110 |
-| Input | `bronze_idem_ADEMPIERE.AD_PRINTGRAPH` (from [ADEMPIERE.AD_PRINTGRAPH](../../source/tables/adempiere.ad_printgraph.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PRINTGRAPH` (from [ADEMPIERE.AD_PRINTGRAPH](../../source/data-model/ad/ad_printgraph.md)) |
 | Output | `silver_ADEMPIERE.AD_PRINTGRAPH` — [model page](../../target/silver/tables/adempiere__ad_printgraph.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,16 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-059 | `ADEMPIERE__AD_PRINTGRAPH`.`GRAPHTYPE`: accepted_values ['B', 'L', 'P'] (from application code). | accepted_values ['B', 'L', 'P']: not run |
-| CON-1809 | `silver_ADEMPIERE.AD_PRINTGRAPH` has one row per `AD_PRINTGRAPH_ID`. | unique: not run |
-| CON-2926 | `ADEMPIERE__AD_PRINTGRAPH`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2927 | `ADEMPIERE__AD_PRINTGRAPH`.`DATA1_PRINTFORMATITEM_ID` references ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID". | relationships → ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID": not run |
-| CON-2928 | `ADEMPIERE__AD_PRINTGRAPH`.`DATA2_PRINTFORMATITEM_ID` references ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID". | relationships → ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID": not run |
-| CON-2929 | `ADEMPIERE__AD_PRINTGRAPH`.`DATA3_PRINTFORMATITEM_ID` references ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID". | relationships → ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID": not run |
-| CON-2930 | `ADEMPIERE__AD_PRINTGRAPH`.`DATA4_PRINTFORMATITEM_ID` references ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID". | relationships → ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID": not run |
-| CON-2931 | `ADEMPIERE__AD_PRINTGRAPH`.`DATA_PRINTFORMATITEM_ID` references ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID". | relationships → ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID": not run |
-| CON-2932 | `ADEMPIERE__AD_PRINTGRAPH`.`DESCRIPTION_PRINTFORMATITEM_ID` references ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID". | relationships → ADEMPIERE__AD_PRINTFORMATITEM."AD_PRINTFORMATITEM_ID": not run |
-| CON-963 | `silver_ADEMPIERE.AD_PRINTGRAPH`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PRINTFORMAT_ID`, `AD_PRINTGRAPH_ID`, `CREATED`, `CREATEDBY`, `DATA_PRINTFORMATITEM_ID`, `DESCRIPTION_PRINTFORMATITEM_ID`, `GRAPHTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-059 | `ADEMPIERE__AD_PRINTGRAPH`.`GRAPHTYPE`: accepted values `B` Bar Chart, `L` Line Chart, `P` Pie Chart (from application code). | accepted values `B` Bar Chart, `L` Line Chart, `P` Pie Chart: not run |
+| CON-1504 | `silver_ADEMPIERE.AD_PRINTGRAPH`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PRINTFORMAT_ID`, `AD_PRINTGRAPH_ID`, `CREATED`, `CREATEDBY`, `DATA_PRINTFORMATITEM_ID`, `DESCRIPTION_PRINTFORMATITEM_ID`, `GRAPHTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2350 | `silver_ADEMPIERE.AD_PRINTGRAPH` has one row per `AD_PRINTGRAPH_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__AD_PRINTGRAPH`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID" on `AD_PRINTFORMAT_ID`, `DATA1_PRINTFORMATITEM_ID`, `DATA2_PRINTFORMATITEM_ID`, `DATA3_PRINTFORMATITEM_ID`, `DATA4_PRINTFORMATITEM_ID`, `DATA_PRINTFORMATITEM_ID`, `DESCRIPTION_PRINTFORMATITEM_ID` (CON-3467 to CON-3473; tests: not run 7).
 
 ## Error handling
 
@@ -66,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_printgraph-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

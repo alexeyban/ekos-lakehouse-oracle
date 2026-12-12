@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.f75ae4
+version: 2.e9409c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — FACT
@@ -34,7 +34,7 @@ erDiagram
     identifier gl_budget_id FK "Budget"
     identifier c_tax_id FK "Tax"
     identifier m_locator_id FK "Locator"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     identifier c_currency_id FK "Currency"
     amount amtsourcedr "Source Debit"
     amount amtsourcecr "Source Credit"
@@ -98,3 +98,5 @@ erDiagram
   }
   FACT_ACCT ||--o{ FACT_RECONCILIATION : "Accounting Fact"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [FACT_ACCT.postingtype](../../source/data-model/fact/fact_acct.md#codes).

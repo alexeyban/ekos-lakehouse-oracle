@@ -252,7 +252,8 @@ columns:
   - XL
   rules:
   - id: DQ-14695
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_COST_COLLECTOR.DOCACTION
@@ -279,7 +280,8 @@ columns:
   - WP
   rules:
   - id: DQ-14696
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_COST_COLLECTOR.DOCSTATUS
@@ -688,7 +690,8 @@ columns:
   - '160'
   rules:
   - id: DQ-14682
-    expression: COSTCOLLECTORTYPE IN ('100', '110', '120', '130', '140', '150', '160')
+    expression: COSTCOLLECTORTYPE is one of 100 Material Receipt, 110 Component Issue, 120 Usage Variance, 130 Method Change
+      Variance, 140 Rate Variance, 150 Mix Variance, 160 Activity Control
     dimension: Validity
   - id: DQ-14683
     expression: COSTCOLLECTORTYPE IS NOT NULL

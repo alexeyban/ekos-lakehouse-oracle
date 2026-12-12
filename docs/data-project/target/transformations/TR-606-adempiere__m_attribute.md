@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.dfb884
+version: 2.78e0e9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-606 ADEMPIERE__M_ATTRIBUTE
 
+How `silver_ADEMPIERE.M_ATTRIBUTE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-606 |
-| Input | `bronze_idem_ADEMPIERE.M_ATTRIBUTE` (from [ADEMPIERE.M_ATTRIBUTE](../../source/tables/adempiere.m_attribute.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_ATTRIBUTE` (from [ADEMPIERE.M_ATTRIBUTE](../../source/data-model/m/m_attribute.md)) |
 | Output | `silver_ADEMPIERE.M_ATTRIBUTE` — [model page](../../target/silver/tables/adempiere__m_attribute.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,13 +47,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-377 | `ADEMPIERE__M_ATTRIBUTE`.`ATTRIBUTEVALUETYPE`: accepted_values ['C', 'D', 'L', 'N', 'R', 'S'] (from application code). | accepted_values ['C', 'D', 'L', 'N', 'R', 'S']: not run |
-| CON-1456 | `silver_ADEMPIERE.M_ATTRIBUTE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ATTRIBUTEVALUETYPE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISINSTANCEATTRIBUTE`, `ISMANDATORY`, `M_ATTRIBUTE_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2299 | `silver_ADEMPIERE.M_ATTRIBUTE` has one row per `M_ATTRIBUTE_ID`. | unique: not run |
-| CON-4922 | `ADEMPIERE__M_ATTRIBUTE`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-4923 | `ADEMPIERE__M_ATTRIBUTE`.`AD_REFERENCE_VALUE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-4924 | `ADEMPIERE__M_ATTRIBUTE`.`AD_VAL_RULE_ID` references ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID". | relationships → ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID": not run |
-| CON-4925 | `ADEMPIERE__M_ATTRIBUTE`.`M_ATTRIBUTESEARCH_ID` references ADEMPIERE__M_ATTRIBUTESEARCH."M_ATTRIBUTESEARCH_ID". | relationships → ADEMPIERE__M_ATTRIBUTESEARCH."M_ATTRIBUTESEARCH_ID": not run |
+| CON-1997 | `silver_ADEMPIERE.M_ATTRIBUTE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ATTRIBUTEVALUETYPE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISINSTANCEATTRIBUTE`, `ISMANDATORY`, `M_ATTRIBUTE_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2840 | `silver_ADEMPIERE.M_ATTRIBUTE` has one row per `M_ATTRIBUTE_ID`. | unique: not run |
+| CON-377 | `ADEMPIERE__M_ATTRIBUTE`.`ATTRIBUTEVALUETYPE`: accepted values `C` Chosen Multiple Selection List, `D` Date, `L` List, `N` Number, `R` Reference, `S` String (max 40) (from application code). | accepted values `C` Chosen Multiple Selection List, `D` Date, `L` List, `N` Number, `R` Reference, `S` String (max 40): not run |
+| CON-5463 | `ADEMPIERE__M_ATTRIBUTE`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
+| CON-5464 | `ADEMPIERE__M_ATTRIBUTE`.`AD_REFERENCE_VALUE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
+| CON-5465 | `ADEMPIERE__M_ATTRIBUTE`.`AD_VAL_RULE_ID` references ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID". | relationships → ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID": not run |
+| CON-5466 | `ADEMPIERE__M_ATTRIBUTE`.`M_ATTRIBUTESEARCH_ID` references ADEMPIERE__M_ATTRIBUTESEARCH."M_ATTRIBUTESEARCH_ID". | relationships → ADEMPIERE__M_ATTRIBUTESEARCH."M_ATTRIBUTESEARCH_ID": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_attribute-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

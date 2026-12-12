@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c21560
+version: 2.ad3f6a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_STORAGEPROVIDER
 
+The silver table `silver_ADEMPIERE.AD_STORAGEPROVIDER` holds the source table `ADEMPIERE.AD_STORAGEPROVIDER` cleaned and typed for use: 16 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_STORAGEPROVIDER](../../../source/tables/adempiere.ad_storageprovider.md) |
+| Source | [ADEMPIERE.AD_STORAGEPROVIDER](../../../source/data-model/ad/ad_storageprovider.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER` |
 | Relation | `silver_ADEMPIERE.AD_STORAGEPROVIDER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_STORAGEPROVIDER.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.AD_CLIENT_ID](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.AD_ORG_ID](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."ad_org_id"` |
-| `AD_STORAGEPROVIDER_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_STORAGEPROVIDER.AD_STORAGEPROVIDER_ID](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."ad_storageprovider_id"` |
-| `AD_STORAGEPROVIDER_UU` | `varchar` |  |  | [ADEMPIERE.AD_STORAGEPROVIDER.AD_STORAGEPROVIDER_UU](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."ad_storageprovider_uu"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.CREATED](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.CREATEDBY](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."createdby"` |
-| `FOLDER` | `varchar` |  |  | [ADEMPIERE.AD_STORAGEPROVIDER.FOLDER](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."folder"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.ISACTIVE](../../../source/tables/adempiere.ad_storageprovider.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `METHOD` | `varchar` |  | accepted_values ['DB', 'DB_LOB', 'FileSystem'] | [ADEMPIERE.AD_STORAGEPROVIDER.METHOD](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."method"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.NAME](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."name"` |
-| `PASSWORD` | `varchar` |  |  | [ADEMPIERE.AD_STORAGEPROVIDER.PASSWORD](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."password"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.UPDATED](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.UPDATEDBY](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."updatedby"` |
-| `URL` | `varchar` |  |  | [ADEMPIERE.AD_STORAGEPROVIDER.URL](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."url"` |
-| `USERNAME` | `varchar` |  |  | [ADEMPIERE.AD_STORAGEPROVIDER.USERNAME](../../../source/tables/adempiere.ad_storageprovider.md) | `latest."username"` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.ISDEFAULT](../../../source/tables/adempiere.ad_storageprovider.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.AD_CLIENT_ID](../../../source/data-model/ad/ad_storageprovider.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.AD_ORG_ID](../../../source/data-model/ad/ad_storageprovider.md) | `latest."ad_org_id"` |
+| `AD_STORAGEPROVIDER_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_STORAGEPROVIDER.AD_STORAGEPROVIDER_ID](../../../source/data-model/ad/ad_storageprovider.md) | `latest."ad_storageprovider_id"` |
+| `AD_STORAGEPROVIDER_UU` | `varchar` |  | [ADEMPIERE.AD_STORAGEPROVIDER.AD_STORAGEPROVIDER_UU](../../../source/data-model/ad/ad_storageprovider.md) | `latest."ad_storageprovider_uu"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.CREATED](../../../source/data-model/ad/ad_storageprovider.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.CREATEDBY](../../../source/data-model/ad/ad_storageprovider.md) | `latest."createdby"` |
+| `FOLDER` | `varchar` |  | [ADEMPIERE.AD_STORAGEPROVIDER.FOLDER](../../../source/data-model/ad/ad_storageprovider.md) | `latest."folder"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.ISACTIVE](../../../source/data-model/ad/ad_storageprovider.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `METHOD` | `varchar` | accepted values `DB` Database, `DB_LOB` Database with Large Object Support, `FileSystem` File System | [ADEMPIERE.AD_STORAGEPROVIDER.METHOD](../../../source/data-model/ad/ad_storageprovider.md) | `latest."method"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.NAME](../../../source/data-model/ad/ad_storageprovider.md) | `latest."name"` |
+| `PASSWORD` | `varchar` |  | [ADEMPIERE.AD_STORAGEPROVIDER.PASSWORD](../../../source/data-model/ad/ad_storageprovider.md) | `latest."password"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.UPDATED](../../../source/data-model/ad/ad_storageprovider.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.UPDATEDBY](../../../source/data-model/ad/ad_storageprovider.md) | `latest."updatedby"` |
+| `URL` | `varchar` |  | [ADEMPIERE.AD_STORAGEPROVIDER.URL](../../../source/data-model/ad/ad_storageprovider.md) | `latest."url"` |
+| `USERNAME` | `varchar` |  | [ADEMPIERE.AD_STORAGEPROVIDER.USERNAME](../../../source/data-model/ad/ad_storageprovider.md) | `latest."username"` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.AD_STORAGEPROVIDER.ISDEFAULT](../../../source/data-model/ad/ad_storageprovider.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_STORAGEPROVIDER_ID` | unique | primary-key | the source's primary key | — |
-| `AD_STORAGEPROVIDER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `METHOD` | accepted_values ['DB', 'DB_LOB', 'FileSystem'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_STORAGEPROVIDER_ID` | unique | primary-key | the source's primary key |
+| `AD_STORAGEPROVIDER_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `METHOD` | accepted values `DB` Database, `DB_LOB` Database with Large Object Support, `FileSystem` File System | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

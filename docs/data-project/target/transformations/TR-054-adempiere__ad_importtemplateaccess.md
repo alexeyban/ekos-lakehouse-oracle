@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.42d27b
+version: 2.5bc224
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-054 ADEMPIERE__AD_IMPORTTEMPLATEACCESS
 
+How `silver_ADEMPIERE.AD_IMPORTTEMPLATEACCESS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-054 |
-| Input | `bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS` (from [ADEMPIERE.AD_IMPORTTEMPLATEACCESS](../../source/tables/adempiere.ad_importtemplateaccess.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_IMPORTTEMPLATEACCESS` (from [ADEMPIERE.AD_IMPORTTEMPLATEACCESS](../../source/data-model/ad/ad_importtemplateaccess.md)) |
 | Output | `silver_ADEMPIERE.AD_IMPORTTEMPLATEACCESS` — [model page](../../target/silver/tables/adempiere__ad_importtemplateaccess.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,14 +48,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1753 | `silver_ADEMPIERE.AD_IMPORTTEMPLATEACCESS` has one row per `AD_IMPORTTEMPLATEACCESS_ID`. | unique: not run |
-| CON-2708 | `ADEMPIERE__AD_IMPORTTEMPLATEACCESS`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2709 | `ADEMPIERE__AD_IMPORTTEMPLATEACCESS`.`AD_IMPORTTEMPLATE_ID` references ADEMPIERE__AD_IMPORTTEMPLATE."AD_IMPORTTEMPLATE_ID". | relationships → ADEMPIERE__AD_IMPORTTEMPLATE."AD_IMPORTTEMPLATE_ID": not run |
-| CON-2710 | `ADEMPIERE__AD_IMPORTTEMPLATEACCESS`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2711 | `ADEMPIERE__AD_IMPORTTEMPLATEACCESS`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-2712 | `ADEMPIERE__AD_IMPORTTEMPLATEACCESS`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-2713 | `ADEMPIERE__AD_IMPORTTEMPLATEACCESS`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-907 | `silver_ADEMPIERE.AD_IMPORTTEMPLATEACCESS`: `AD_IMPORTTEMPLATEACCESS_ID`, `CREATED`, `UPDATED` never NULL. | not_null (3 columns): not run 3 |
+| CON-1448 | `silver_ADEMPIERE.AD_IMPORTTEMPLATEACCESS`: `AD_IMPORTTEMPLATEACCESS_ID`, `CREATED`, `UPDATED` never NULL. | not_null (3 columns): not run 3 |
+| CON-2294 | `silver_ADEMPIERE.AD_IMPORTTEMPLATEACCESS` has one row per `AD_IMPORTTEMPLATEACCESS_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__AD_IMPORTTEMPLATEACCESS`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_IMPORTTEMPLATE_ID`, `AD_ORG_ID`, `AD_ROLE_ID`, `CREATEDBY`, `UPDATEDBY` (CON-3249 to CON-3254; tests: not run 6).
 
 ## Error handling
 
@@ -66,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_importtemplateaccess-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

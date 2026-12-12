@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.ed8181
+version: 2.f3c437
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_EDI
@@ -20,37 +20,37 @@ Area [M](../../../source/data-model/m/index.md) · class **business** (proposed)
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_edi_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `c_bp_edi_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `documentno` | character varying(30) |  | yes |  |  |  |  |
-| `line` | numeric(10,0) |  | yes |  |  |  |  |
-| `trxtype` | character(1) |  | yes |  |  |  |  |
-| `edistatus` | character(1) |  | yes |  |  |  |  |
-| `m_warehouse_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `m_product_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `request_qty` | numeric |  | yes |  |  |  |  |
-| `request_shipdate` | timestamp without time zone |  | yes |  |  |  |  |
-| `request_price` | numeric |  |  |  |  |  |  |
-| `trxsent` | timestamp without time zone |  | yes |  |  |  |  |
-| `trxreceived` | timestamp without time zone |  |  |  |  |  |  |
-| `reply_received` | timestamp without time zone |  |  |  |  |  |  |
-| `reply_qtyconfirmed` | numeric |  |  |  |  |  |  |
-| `reply_qtyavailable` | numeric |  |  |  |  |  |  |
-| `reply_shipdate` | timestamp without time zone |  |  |  |  |  |  |
-| `reply_price` | numeric |  |  |  |  |  |  |
-| `reply_remarks` | character varying(2000) |  |  |  |  |  |  |
-| `processed` | character(1) |  | yes |  |  |  |  |
+27 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `m_edi_id` | numeric(10,0) | PK | yes |  |
+| `ad_client_id` | numeric(10,0) |  | yes |  |
+| `ad_org_id` | numeric(10,0) |  | yes |  |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `created` | timestamp without time zone |  | yes | default `now()` |
+| `createdby` | numeric(10,0) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes | default `now()` |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `c_bp_edi_id` | numeric(10,0) | → [C_BP_EDI](../../../source/data-model/c/c_bp_edi.md) | yes |  |
+| `documentno` | character varying(30) |  | yes |  |
+| `line` | numeric(10,0) |  | yes |  |
+| `trxtype` | character(1) |  | yes |  |
+| `edistatus` | character(1) |  | yes |  |
+| `m_warehouse_id` | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | yes |  |
+| `m_product_id` | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes |  |
+| `request_qty` | numeric |  | yes | default `0` |
+| `request_shipdate` | timestamp without time zone |  | yes |  |
+| `request_price` | numeric |  |  | default `0` |
+| `trxsent` | timestamp without time zone |  | yes |  |
+| `trxreceived` | timestamp without time zone |  |  |  |
+| `reply_received` | timestamp without time zone |  |  |  |
+| `reply_qtyconfirmed` | numeric |  |  | default `0` |
+| `reply_qtyavailable` | numeric |  |  | default `0` |
+| `reply_shipdate` | timestamp without time zone |  |  |  |
+| `reply_price` | numeric |  |  | default `0` |
+| `reply_remarks` | character varying(2000) |  |  |  |
+| `processed` | character(1) |  | yes | default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -119,8 +119,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_edi.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

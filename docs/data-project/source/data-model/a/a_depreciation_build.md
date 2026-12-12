@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.fb4fd5
+version: 2.000674
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_DEPRECIATION_BUILD
@@ -22,28 +22,28 @@ Application model: `org.compiere.model.X_A_Depreciation_Build`, access level 7 -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_depreciation_build_id` | numeric(10,0) | PK | yes | Build Depreciation |  |  |  |
-| `ad_client_id` | numeric(10,0) |  |  | Tenant |  |  |  |
-| `a_end_asset_id` | numeric(10,0) |  |  | To Asset | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `c_period_id` | numeric(10,0) |  |  | Period | [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  |
-| `createdby` | numeric(10,0) |  |  | Created By |  |  |  |
-| `datedoc` | timestamp without time zone |  |  | Document Date |  |  |  |
-| `periodno` | numeric(10,0) |  |  | Period No |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  |  | Updated By |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `postingtype` | character(1) |  |  | Posting Type |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `dateacct` | timestamp without time zone |  |  | Account Date |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `a_start_asset_id` | numeric(10,0) |  |  | From Asset | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `ad_org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `a_depreciation_build_uu` | character varying(36) |  |  | A_Depreciation_Build_UU |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `a_depreciation_build_id` | Build Depreciation | numeric(10,0) | PK | yes |  | Build Depreciation |
+| `ad_client_id` | Tenant | numeric(10,0) |  |  |  | Tenant for this installation. |
+| `a_end_asset_id` | To Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  | To Asset |
+| `c_period_id` | Period | numeric(10,0) | → [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  | Period of the Calendar |
+| `createdby` | Created By | numeric(10,0) |  |  |  | User who created this records |
+| `datedoc` | Document Date | timestamp without time zone |  |  |  | Date of the Document |
+| `periodno` | Period No | numeric(10,0) |  |  |  | Unique Period Number |
+| `processed` | Processed | character(1) |  |  | `Y` yes, `N` no | The document has been processed |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  |  |  | User who updated this records |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `postingtype` | Posting Type | character(1) |  |  | `A` Actual, `B` Budget, `E` Commitment, [2 more](#codes) | The type of posted amount for the transaction; default `'A'::bpchar` |
+| `isactive` | Active | character(1) |  |  | `Y` yes, `N` no | The record is active in the system |
+| `dateacct` | Account Date | timestamp without time zone |  |  |  | Accounting Date |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `a_start_asset_id` | From Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) (code) |  |  | From Asset |
+| `ad_org_id` | Organization | numeric(10,0) |  |  |  | Organizational entity within tenant |
+| `a_depreciation_build_uu` | A_Depreciation_Build_UU | character varying(36) |  |  |  | A_Depreciation_Build_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -70,6 +70,18 @@ erDiagram
   A_ASSET ||--o{ A_DEPRECIATION_BUILD : ""
   C_PERIOD ||--o{ A_DEPRECIATION_BUILD : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `POSTINGTYPE` | `A` | Actual |
+| `POSTINGTYPE` | `B` | Budget |
+| `POSTINGTYPE` | `E` | Commitment |
+| `POSTINGTYPE` | `R` | Reservation |
+| `POSTINGTYPE` | `S` | Statistical |
 
 ## How it changes
 
@@ -101,8 +113,7 @@ erDiagram
 | 2014-04-17T15:00 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 | 2014-04-17T15:00 | i2.0 | `modify_column` | updated | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_depreciation_build.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

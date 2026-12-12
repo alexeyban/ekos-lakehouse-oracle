@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.450bde
+version: 2.5f704e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-472 ADEMPIERE__C_PERIOD
 
+How `silver_ADEMPIERE.C_PERIOD` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-472 |
-| Input | `bronze_idem_ADEMPIERE.C_PERIOD` (from [ADEMPIERE.C_PERIOD](../../source/tables/adempiere.c_period.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_PERIOD` (from [ADEMPIERE.C_PERIOD](../../source/data-model/c/c_period.md)) |
 | Output | `silver_ADEMPIERE.C_PERIOD` — [model page](../../target/silver/tables/adempiere__c_period.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,12 +46,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-316 | `ADEMPIERE__C_PERIOD`.`PERIODTYPE`: accepted_values ['A', 'S'] (from application code). | accepted_values ['A', 'S']: not run |
-| CON-1324 | `silver_ADEMPIERE.C_PERIOD`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PERIOD_ID`, `C_YEAR_ID`, `ISACTIVE`, `NAME`, `PERIODNO`, `PERIODTYPE`, `STARTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2168 | `silver_ADEMPIERE.C_PERIOD` has one row per `C_PERIOD_ID`. | unique: not run |
-| CON-4380 | `ADEMPIERE__C_PERIOD`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-4381 | `ADEMPIERE__C_PERIOD`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-4382 | `ADEMPIERE__C_PERIOD`.`C_YEAR_ID` references ADEMPIERE__C_YEAR."C_YEAR_ID". | relationships → ADEMPIERE__C_YEAR."C_YEAR_ID": not run |
+| CON-1865 | `silver_ADEMPIERE.C_PERIOD`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PERIOD_ID`, `C_YEAR_ID`, `ISACTIVE`, `NAME`, `PERIODNO`, `PERIODTYPE`, `STARTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2709 | `silver_ADEMPIERE.C_PERIOD` has one row per `C_PERIOD_ID`. | unique: not run |
+| CON-316 | `ADEMPIERE__C_PERIOD`.`PERIODTYPE`: accepted values `A` Adjustment Period, `S` Standard Calendar Period (from application code). | accepted values `A` Adjustment Period, `S` Standard Calendar Period: not run |
+| CON-4921 | `ADEMPIERE__C_PERIOD`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-4922 | `ADEMPIERE__C_PERIOD`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-4923 | `ADEMPIERE__C_PERIOD`.`C_YEAR_ID` references ADEMPIERE__C_YEAR."C_YEAR_ID". | relationships → ADEMPIERE__C_YEAR."C_YEAR_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_period-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

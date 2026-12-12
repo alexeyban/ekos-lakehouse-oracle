@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.e3d356
+version: 2.9b8d74
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Bompricestd()
 
+A plsql function of the source database: it reads 1 table(s) and writes none, returns `NUMBER`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration-historic/340s-351a/oracle/180_Bompricestd.sql`
-- language: plsql · fidelity: statements · statements recovered: 6 · unrecovered: 0
+- language: plsql · fidelity: statements · statements recovered: 6
 - arguments: `Product_ID IN NUMBER, PriceList_Version_ID IN NUMBER`
 - returns: `NUMBER`
 - also defined in `migration/iD11/postgresql/202412091327_IDEMPIERE-6329.sql` (plpgsql)
@@ -42,12 +44,12 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 37 | `sql` |  | m_productprice |  |
-| 44 | `if` | `(v_Price = 0)` |  |  |
-| 45 | · `loop` |  |  |  |
-| 46 | · · `assign` |  |  |  |
-| 47 | · · `assign` |  |  |  |
-| 52 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 37 | `sql` |  | m_productprice |
+| 44 | `if` | `(v_Price = 0)` |  |
+| 45 | · `loop` |  |  |
+| 46 | · · `assign` |  |  |
+| 47 | · · `assign` |  |  |
+| 52 | `return` |  |  |
 

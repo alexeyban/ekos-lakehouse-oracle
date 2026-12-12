@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.5d67b9
+version: 2.725713
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — PA
@@ -33,7 +33,7 @@ erDiagram
   PA_BENCHMARK {
     identifier pa_benchmark_id PK "Benchmark"
     text help "Comment/Help"
-    text accumulationtype "Accumulation Type"
+    code accumulationtype "Accumulation Type"
     text pa_benchmark_uu "PA_Benchmark_UU"
   }
   PA_BENCHMARKDATA {
@@ -65,7 +65,7 @@ erDiagram
     number columnno "Column No"
     text zulfilepath "Gadget URI"
     flag iscollapsible "Collapsible"
-    text goaldisplay "Goal Display"
+    code goaldisplay "Goal Display"
     text pa_dashboardcontent_uu "PA_DashboardContent_UU"
     flag isshowindashboard "Show in Dashboard"
     identifier ad_process_id FK "Process"
@@ -150,20 +150,20 @@ erDiagram
     identifier pa_measure_id FK "Measure"
     number relativeweight "Relative Weight"
     number measuretarget "Measure Target"
-    text measurescope "Measure Scope"
-    text measuredisplay "Measure Display"
+    code measurescope "Measure Scope"
+    code measuredisplay "Measure Display"
     timestamp datefrom "Date From"
     timestamp dateto "Date To"
     number measureactual "Measure Actual"
     number goalperformance "Performance Goal"
     timestamp datelastrun "Date Last Run"
     identifier ad_role_id FK "Role"
-    text charttype "Chart Type"
+    code charttype "Chart Type"
     text pa_goal_uu "PA_Goal_UU"
   }
   PA_GOALRESTRICTION {
     identifier pa_goalrestriction_id PK "Goal Restriction"
-    text goalrestrictiontype "Restriction Type"
+    code goalrestrictiontype "Restriction Type"
     identifier pa_goal_id FK "Goal"
     identifier c_bpartner_id FK "Business Partner"
     identifier m_product_id FK "Product"
@@ -187,7 +187,7 @@ erDiagram
   }
   PA_MEASURE {
     identifier pa_measure_id PK "Measure"
-    text measuretype "Measure Type"
+    code measuretype "Measure Type"
     number manualactual "Manual Actual"
     text manualnote "Note"
     text calculationclass "Calculation Class"
@@ -195,7 +195,7 @@ erDiagram
     identifier pa_benchmark_id FK "Benchmark"
     identifier pa_ratio_id FK "Ratio"
     identifier pa_hierarchy_id FK "Reporting Hierarchy"
-    text measuredatatype "Measure Data Type"
+    code measuredatatype "Measure Data Type"
     identifier r_requesttype_id FK "Request Type"
     identifier c_projecttype_id FK "Project Type"
     text pa_measure_uu "PA_Measure_UU"
@@ -222,14 +222,14 @@ erDiagram
   PA_RATIOELEMENT {
     identifier pa_ratioelement_id PK "Ratio Element"
     identifier pa_ratio_id FK "Ratio"
-    text ratiooperand "Operand"
-    text ratioelementtype "Element Type"
+    code ratiooperand "Operand"
+    code ratioelementtype "Element Type"
     identifier account_id FK "Account"
     identifier pa_ratioused_id "Ratio Used"
     identifier pa_measurecalc_id FK "Measure Calculation"
     number constantvalue "Constant Value"
     number seqno "Sequence"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     text pa_ratioelement_uu "PA_RatioElement_UU"
   }
   PA_REPORT {
@@ -247,25 +247,25 @@ erDiagram
     identifier pa_reportcube_id FK "Report Cube"
     text pa_report_uu "PA_Report_UU"
     flag listsourcesxtrx "Include source accounts with no transaction"
-    text excludeadjustmentperiods "Exclude Adjustment Periods"
+    code excludeadjustmentperiods "Exclude Adjustment Periods"
   }
   PA_REPORTCOLUMN {
     identifier pa_reportcolumn_id PK "Report Column"
     identifier pa_reportcolumnset_id FK "Report Column Set"
     number seqno "Sequence"
     flag isprinted "Printed"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     identifier gl_budget_id FK "Budget"
-    text columntype "Column Type"
+    code columntype "Column Type"
     number relativeperiod "Relative Period"
-    text currencytype "Currency Type"
-    text calculationtype "Calculation"
+    code currencytype "Currency Type"
+    code calculationtype "Calculation"
     text amounttype
     identifier c_currency_id FK "Currency"
     flag isadhocconversion "Ad hoc Conversion"
     identifier oper_1_id FK "Operand 1"
     identifier oper_2_id "Operand 2"
-    text elementtype "Type"
+    code elementtype "Type"
     identifier org_id FK "Organization"
     identifier c_elementvalue_id FK "Account Element"
     identifier c_project_id FK "Project"
@@ -288,12 +288,12 @@ erDiagram
     flag isincludenullscampaign "Include Nulls in Campaign"
     flag isincludenullsuserelement1 "Include Nulls in User Element 1"
     flag isincludenullsuserelement2 "Include Nulls in User Element 2"
-    text factor "Factor"
+    code factor "Factor"
     text formatpattern "Format Pattern"
     flag isincludenullsorgtrx "Include Nulls in Org Trx"
     identifier ad_orgtrx_id "Trx Organization"
-    text paperiodtype "Period Type"
-    text paamounttype "Amount Type"
+    code paperiodtype "Period Type"
+    code paamounttype "Amount Type"
     text pa_reportcolumn_uu "PA_ReportColumn_UU"
     text oper_2_linename "Operand 2 Line Name"
     flag isallowoppositesign "Allow Opposite Sign"
@@ -343,20 +343,20 @@ erDiagram
     flag isprinted "Printed"
     identifier parent_id
     text issummary
-    text linetype "Line Type"
-    text calculationtype "Calculation"
+    code linetype "Line Type"
+    code calculationtype "Calculation"
     identifier oper_1_id FK "Operand 1"
     identifier oper_2_id "Operand 2"
-    text postingtype "Posting Type"
+    code postingtype "Posting Type"
     identifier gl_budget_id FK "Budget"
     text amounttype
-    text paamounttype "Amount Type"
-    text paperiodtype "Period Type"
+    code paamounttype "Amount Type"
+    code paperiodtype "Period Type"
     text pa_reportline_uu "PA_ReportLine_UU"
     flag isinversedebitcreditonly "Inverse Operation for Debit/Credit Only Column"
     flag isshowoppositesign "Show Opposite Sign"
-    text overlinestroketype "Overline Stroke Type"
-    text underlinestroketype "Underline Stroke Type"
+    code overlinestroketype "Overline Stroke Type"
+    code underlinestroketype "Underline Stroke Type"
     number roundfactor "Round Factor"
     number multiplier "Multiplier"
   }
@@ -374,7 +374,7 @@ erDiagram
   PA_REPORTSOURCE {
     identifier pa_reportsource_id PK "Report Source"
     identifier pa_reportline_id FK "Report Line"
-    text elementtype "Type"
+    code elementtype "Type"
     identifier org_id FK "Organization"
     identifier c_elementvalue_id FK "Account Element"
     identifier c_project_id FK "Project"
@@ -464,3 +464,5 @@ erDiagram
   PA_SLA_CRITERIA ||--o{ PA_SLA_GOAL : "SLA Criteria"
   PA_SLA_GOAL ||--o{ PA_SLA_MEASURE : "SLA Goal"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [PA_BENCHMARK.accumulationtype](../../source/data-model/pa/pa_benchmark.md#codes), [PA_DASHBOARDCONTENT.goaldisplay](../../source/data-model/pa/pa_dashboardcontent.md#codes), [PA_GOAL.measurescope](../../source/data-model/pa/pa_goal.md#codes), [PA_GOAL.measuredisplay](../../source/data-model/pa/pa_goal.md#codes), [PA_GOAL.charttype](../../source/data-model/pa/pa_goal.md#codes), [PA_GOALRESTRICTION.goalrestrictiontype](../../source/data-model/pa/pa_goalrestriction.md#codes), [PA_MEASURE.measuretype](../../source/data-model/pa/pa_measure.md#codes), [PA_MEASURE.measuredatatype](../../source/data-model/pa/pa_measure.md#codes), [PA_RATIOELEMENT.ratiooperand](../../source/data-model/pa/pa_ratioelement.md#codes), [PA_RATIOELEMENT.ratioelementtype](../../source/data-model/pa/pa_ratioelement.md#codes), [PA_RATIOELEMENT.postingtype](../../source/data-model/pa/pa_ratioelement.md#codes), [PA_REPORT.excludeadjustmentperiods](../../source/data-model/pa/pa_report.md#codes), [PA_REPORTCOLUMN.postingtype](../../source/data-model/pa/pa_reportcolumn.md#codes), [PA_REPORTCOLUMN.columntype](../../source/data-model/pa/pa_reportcolumn.md#codes), [PA_REPORTCOLUMN.currencytype](../../source/data-model/pa/pa_reportcolumn.md#codes), [PA_REPORTCOLUMN.calculationtype](../../source/data-model/pa/pa_reportcolumn.md#codes), [PA_REPORTCOLUMN.elementtype](../../source/data-model/pa/pa_reportcolumn.md#codes), [PA_REPORTCOLUMN.factor](../../source/data-model/pa/pa_reportcolumn.md#codes), [PA_REPORTCOLUMN.paperiodtype](../../source/data-model/pa/pa_reportcolumn.md#codes), [PA_REPORTCOLUMN.paamounttype](../../source/data-model/pa/pa_reportcolumn.md#codes), [PA_REPORTLINE.linetype](../../source/data-model/pa/pa_reportline.md#codes), [PA_REPORTLINE.calculationtype](../../source/data-model/pa/pa_reportline.md#codes), [PA_REPORTLINE.postingtype](../../source/data-model/pa/pa_reportline.md#codes), [PA_REPORTLINE.paamounttype](../../source/data-model/pa/pa_reportline.md#codes), [PA_REPORTLINE.paperiodtype](../../source/data-model/pa/pa_reportline.md#codes), [PA_REPORTLINE.overlinestroketype](../../source/data-model/pa/pa_reportline.md#codes), [PA_REPORTLINE.underlinestroketype](../../source/data-model/pa/pa_reportline.md#codes), [PA_REPORTSOURCE.elementtype](../../source/data-model/pa/pa_reportsource.md#codes).

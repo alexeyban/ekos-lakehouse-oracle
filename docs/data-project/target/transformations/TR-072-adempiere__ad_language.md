@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.2d05e4
+version: 2.00a2a9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-072 ADEMPIERE__AD_LANGUAGE
 
+How `silver_ADEMPIERE.AD_LANGUAGE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-072 |
-| Input | `bronze_idem_ADEMPIERE.AD_LANGUAGE` (from [ADEMPIERE.AD_LANGUAGE](../../source/tables/adempiere.ad_language.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_LANGUAGE` (from [ADEMPIERE.AD_LANGUAGE](../../source/data-model/ad/ad_language.md)) |
 | Output | `silver_ADEMPIERE.AD_LANGUAGE` — [model page](../../target/silver/tables/adempiere__ad_language.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,24 +37,19 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `AD_LANGUAGE` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISBASELANGUAGE` = computed as `CASE "ISBASELANGUAGE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISSYSTEMLANGUAGE` = computed as `CASE "ISSYSTEMLANGUAGE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `ISDECIMALPOINT` = computed as `CASE "ISDECIMALPOINT" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISLOGINLOCALE` = computed as `CASE "ISLOGINLOCALE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-16. (result) Pass through `AD_LANGUAGE`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `LANGUAGEISO`, `COUNTRYCODE`, `AD_LANGUAGE_ID`, `DATEPATTERN` and 4 more.
+9. 6 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISBASELANGUAGE`, `ISSYSTEMLANGUAGE`, `PROCESSING`, `ISDECIMALPOINT`, `ISLOGINLOCALE`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `AD_LANGUAGE`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `LANGUAGEISO`, `COUNTRYCODE`, `AD_LANGUAGE_ID`, `DATEPATTERN` and 4 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1771 | `silver_ADEMPIERE.AD_LANGUAGE` has one row per `AD_LANGUAGE`. | unique: not run |
-| CON-2778 | `ADEMPIERE__AD_LANGUAGE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2779 | `ADEMPIERE__AD_LANGUAGE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2780 | `ADEMPIERE__AD_LANGUAGE`.`AD_PRINTPAPER_ID` references ADEMPIERE__AD_PRINTPAPER."AD_PRINTPAPER_ID". | relationships → ADEMPIERE__AD_PRINTPAPER."AD_PRINTPAPER_ID": not run |
-| CON-925 | `silver_ADEMPIERE.AD_LANGUAGE`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_LANGUAGE_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISBASELANGUAGE`, `ISSYSTEMLANGUAGE`, `NAME`, `PRINTNAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-1466 | `silver_ADEMPIERE.AD_LANGUAGE`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_LANGUAGE_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISBASELANGUAGE`, `ISSYSTEMLANGUAGE`, `NAME`, `PRINTNAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2312 | `silver_ADEMPIERE.AD_LANGUAGE` has one row per `AD_LANGUAGE`. | unique: not run |
+| CON-3319 | `ADEMPIERE__AD_LANGUAGE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-3320 | `ADEMPIERE__AD_LANGUAGE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-3321 | `ADEMPIERE__AD_LANGUAGE`.`AD_PRINTPAPER_ID` references ADEMPIERE__AD_PRINTPAPER."AD_PRINTPAPER_ID". | relationships → ADEMPIERE__AD_PRINTPAPER."AD_PRINTPAPER_ID": not run |
 
 ## Error handling
 
@@ -65,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_language-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

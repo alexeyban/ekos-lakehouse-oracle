@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.f8d4c3
+version: 2.9103a4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_COLUMN
@@ -22,73 +22,73 @@ Application model: `org.compiere.model.X_AD_Column`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_column_id` | numeric(10,0) | PK | yes | Column |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `version` | numeric |  | yes | Version |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `columnname` | character varying(63) |  | yes | DB Column Name |  |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `ad_reference_id` | numeric(10,0) |  | yes | Reference | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ad_reference_value_id` | numeric(10,0) |  |  | Reference Key | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ad_val_rule_id` | numeric(10,0) |  |  | Dynamic Validation | [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  |
-| `fieldlength` | numeric(10,0) |  |  | Length |  |  |  |
-| `defaultvalue` | character varying(2000) |  |  | Default Logic |  |  |  |
-| `iskey` | character(1) |  | yes | Key column |  |  |  |
-| `isparent` | character(1) |  | yes | Parent link column |  |  |  |
-| `ismandatory` | character(1) |  | yes | Mandatory |  |  |  |
-| `isupdateable` | character(1) |  | yes | Updatable |  |  |  |
-| `readonlylogic` | character varying(2000) |  |  | Read Only Logic |  |  |  |
-| `isidentifier` | character(1) |  | yes | Identifier |  |  |  |
-| `seqno` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `istranslated` | character(1) |  | yes | Translated |  |  |  |
-| `isencrypted` | character(1) |  | yes | Encrypted |  |  |  |
-| `callout` | character varying(255) |  |  | Callout |  |  |  |
-| `vformat` | character varying(255) |  |  | Value Format |  |  |  |
-| `valuemin` | character varying(20) |  |  | Min. Value |  |  |  |
-| `valuemax` | character varying(20) |  |  | Max. Value |  |  |  |
-| `isselectioncolumn` | character(1) |  | yes | Selection Column |  |  |  |
-| `ad_element_id` | numeric(10,0) |  |  | System Element | [AD_ELEMENT](../../../source/data-model/ad/ad_element.md) |  |  |
-| `ad_process_id` | numeric(10,0) |  |  | Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `issyncdatabase` | character(1) |  |  | Synchronize Database |  |  |  |
-| `isalwaysupdateable` | character(1) |  | yes | Always Updatable |  |  |  |
-| `columnsql` | character varying(4000) |  |  | Column SQL |  |  |  |
-| `mandatorylogic` | character varying(2000) |  |  | Mandatory Logic |  |  |  |
-| `infofactoryclass` | character varying(255) |  |  |  |  |  |  |
-| `isautocomplete` | character(1) |  | yes | Auto complete |  |  |  |
-| `isallowlogging` | character(1) |  |  | Allow Logging |  |  |  |
-| `formatpattern` | character varying(22) |  |  | Format Pattern |  |  |  |
-| `ad_column_uu` | character varying(36) |  |  | AD_Column_UU |  |  |  |
-| `isallowcopy` | character(1) |  | yes | Allow Copy |  |  |  |
-| `seqnoselection` | numeric(10,0) |  |  | Selection Column Sequence |  |  |  |
-| `istoolbarbutton` | character(1) |  | yes | Toolbar Button |  |  |  |
-| `issecure` | character(1) |  | yes | Secure content |  |  |  |
-| `ad_chart_id` | numeric(10,0) |  |  | Chart | [AD_CHART](../../../source/data-model/ad/ad_chart.md) |  |  |
-| `fkconstraintname` | character varying(63) |  |  | Constraint Name |  |  |  |
-| `fkconstrainttype` | character(1) |  |  | Constraint Type |  |  |  |
-| `pa_dashboardcontent_id` | numeric(10,0) |  |  | Dashboard Content | [PA_DASHBOARDCONTENT](../../../source/data-model/pa/pa_dashboardcontent.md) |  |  |
-| `placeholder` | character varying(255) |  |  | Placeholder |  |  |  |
-| `ishtml` | character(1) |  |  | HTML |  |  |  |
-| `ad_val_rule_lookup_id` | numeric(10,0) |  |  | Dynamic Validation (Lookup) | [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  |
-| `ad_infowindow_id` | numeric(10,0) |  |  | Info Window | [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) |  |  |
-| `alwaysupdatablelogic` | character varying(2000) |  |  | Always Updatable Logic |  |  |  |
-| `fkconstraintmsg_id` | numeric(10,0) |  |  | Constraint Message | [AD_MESSAGE](../../../source/data-model/ad/ad_message.md) |  |  |
-| `partitioningmethod` | character varying(2) |  |  | Partitioning Method |  |  |  |
-| `ispartitionkey` | character(1) |  | yes | Partition Key |  |  |  |
-| `seqnopartition` | numeric(10,0) |  |  | Partition Key Sequence |  |  |  |
-| `rangepartitioninterval` | character varying(30) |  |  | Range Partition Interval |  |  |  |
+63 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_column_id` | Column | numeric(10,0) | PK | yes |  | Column in the table |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `version` | Version | numeric |  | yes |  | Version of the table definition |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'D'::character varying` |
+| `columnname` | DB Column Name | character varying(63) |  | yes |  | Name of the column in the database |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes |  | Database Table information |
+| `ad_reference_id` | Reference | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) | yes |  | System Reference and Validation |
+| `ad_reference_value_id` | Reference Key | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) (code) |  |  | Required to specify, if data type is Table or List |
+| `ad_val_rule_id` | Dynamic Validation | numeric(10,0) | → [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  | Dynamic Validation Rule |
+| `fieldlength` | Length | numeric(10,0) |  |  |  | Length of the column in the database |
+| `defaultvalue` | Default Logic | character varying(2000) |  |  |  | Default value hierarchy, separated by ; |
+| `iskey` | Key column | character(1) |  | yes | `Y` yes, `N` no | This column is the key in this table; default `'N'::bpchar` |
+| `isparent` | Parent link column | character(1) |  | yes | `Y` yes, `N` no | This column is a link to the parent table (e.g. header from lines) - incl. Association key columns; default `'N'::bpchar` |
+| `ismandatory` | Mandatory | character(1) |  | yes | `Y` yes, `N` no | Data entry is required in this column; default `'N'::bpchar` |
+| `isupdateable` | Updatable | character(1) |  | yes | `Y` yes, `N` no | Determines, if the field can be updated; default `'Y'::bpchar` |
+| `readonlylogic` | Read Only Logic | character varying(2000) |  |  |  | Logic to determine if field is read only (applies only when field is read-write) |
+| `isidentifier` | Identifier | character(1) |  | yes | `Y` yes, `N` no | This column is part of the record identifier; default `'N'::bpchar` |
+| `seqno` | Sequence | numeric(10,0) |  |  |  | Method of ordering records; lowest number comes first |
+| `istranslated` | Translated | character(1) |  | yes | `Y` yes, `N` no | This column is translated; default `'N'::bpchar` |
+| `isencrypted` | Encrypted | character(1) |  | yes | `N` Not Encrypted, `Y` Encrypted | Display or Storage is encrypted; default `'N'::bpchar` |
+| `callout` | Callout | character varying(255) |  |  |  | Fully qualified class names and method - separated by semicolons |
+| `vformat` | Value Format | character varying(255) |  |  |  | Format of the value; Can contain fixed format elements, Variables: &quot;_lLoOaAcCa09&quot;, or ~regex |
+| `valuemin` | Min. Value | character varying(20) |  |  |  | Minimum Value for a field |
+| `valuemax` | Max. Value | character varying(20) |  |  |  | Maximum Value for a field |
+| `isselectioncolumn` | Selection Column | character(1) |  | yes | `Y` yes, `N` no | Is this column used for finding rows in windows; default `'N'::bpchar` |
+| `ad_element_id` | System Element | numeric(10,0) | → [AD_ELEMENT](../../../source/data-model/ad/ad_element.md) |  |  | System Element enables the central maintenance of column description and help. |
+| `ad_process_id` | Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  | Process or Report |
+| `issyncdatabase` | Synchronize Database | character(1) |  |  |  | Change database table definition when changing dictionary definition; default `'N'::bpchar` |
+| `isalwaysupdateable` | Always Updatable | character(1) |  | yes | `Y` yes, `N` no | The column is always updateable, even if the record is not active or processed; default `'N'::bpchar` |
+| `columnsql` | Column SQL | character varying(4000) |  |  |  | Virtual Column (r/o) |
+| `mandatorylogic` | Mandatory Logic | character varying(2000) |  |  |  | Mandatory Logic |
+| `infofactoryclass` |  | character varying(255) |  |  |  |  |
+| `isautocomplete` | Auto complete | character(1) |  | yes | `Y` yes, `N` no | Automatic completion for text fields; default `'N'::bpchar` |
+| `isallowlogging` | Allow Logging | character(1) |  |  | `Y` yes, `N` no | Determine if a column must be recorded into the change log; default `'Y'::bpchar` |
+| `formatpattern` | Format Pattern | character varying(22) |  |  |  | The pattern used to format a number or date. |
+| `ad_column_uu` | AD_Column_UU | character varying(36) |  |  |  | AD_Column_UU; default `NULL::character varying` |
+| `isallowcopy` | Allow Copy | character(1) |  | yes | `Y` yes, `N` no | Determine if a column must be copied when pushing the button to copy record; default `'Y'::bpchar` |
+| `seqnoselection` | Selection Column Sequence | numeric(10,0) |  |  |  | Selection Column Sequence; default `NULL::numeric` |
+| `istoolbarbutton` | Toolbar Button | character(1) |  | yes | `B` Both, `N` Window, `Y` Toolbar | Show the button on the toolbar, the window, or both; default `'Y'::bpchar` |
+| `issecure` | Secure content | character(1) |  | yes | `Y` yes, `N` no | Defines whether content must be treated as secure; default `'N'::bpchar` |
+| `ad_chart_id` | Chart | numeric(10,0) | → [AD_CHART](../../../source/data-model/ad/ad_chart.md) |  |  | Chart; default `NULL::numeric` |
+| `fkconstraintname` | Constraint Name | character varying(63) |  |  |  | Constraint Name |
+| `fkconstrainttype` | Constraint Type | character(1) |  |  | `C` Cascade, `D` Do Not Create - Ignore, `M` Model Cascade, [4 more](#codes) | Constraint Type; default `'N'::bpchar` |
+| `pa_dashboardcontent_id` | Dashboard Content | numeric(10,0) | → [PA_DASHBOARDCONTENT](../../../source/data-model/pa/pa_dashboardcontent.md) |  |  | Dashboard Content; default `NULL::numeric` |
+| `placeholder` | Placeholder | character varying(255) |  |  |  | Placeholder; default `NULL::character varying` |
+| `ishtml` | HTML | character(1) |  |  | `Y` yes, `N` no | Text has HTML tags; default `'N'::bpchar` |
+| `ad_val_rule_lookup_id` | Dynamic Validation (Lookup) | numeric(10,0) | → [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) (code) |  |  | Override Dynamic Validation Rule for Lookup Window; default `NULL::numeric` |
+| `ad_infowindow_id` | Info Window | numeric(10,0) | → [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) |  |  | Info and search/select Window |
+| `alwaysupdatablelogic` | Always Updatable Logic | character varying(2000) |  |  |  | Logic to determine if field is Updatable irrespective if record&#039;s active status or processed status. This logic Applicable only if Always Updatable is N.; default `NULL::character varying` |
+| `fkconstraintmsg_id` | Constraint Message | numeric(10,0) | → [AD_MESSAGE](../../../source/data-model/ad/ad_message.md) |  |  | Constraint Message; default `NULL::numeric` |
+| `partitioningmethod` | Partitioning Method | character varying(2) |  |  | `L` List, `R` Range | Indicates how the Table is partitioned; default `NULL::character varying` |
+| `ispartitionkey` | Partition Key | character(1) |  | yes | `Y` yes, `N` no | This is a partition key; default `'N'::bpchar` |
+| `seqnopartition` | Partition Key Sequence | numeric(10,0) |  |  |  | Indicates the order of partition keys; default `NULL::numeric` |
+| `rangepartitioninterval` | Range Partition Interval | character varying(30) |  |  |  | Indicates the interval used in a range partitioning; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -198,6 +198,27 @@ erDiagram
 
 11 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 4 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `FKCONSTRAINTTYPE` | `C` | Cascade |
+| `FKCONSTRAINTTYPE` | `D` | Do Not Create - Ignore |
+| `FKCONSTRAINTTYPE` | `M` | Model Cascade |
+| `FKCONSTRAINTTYPE` | `N` | No Action - Forbid Deletion |
+| `FKCONSTRAINTTYPE` | `O` | Model No Action - Forbid Deletion |
+| `FKCONSTRAINTTYPE` | `S` | Set Null |
+| `FKCONSTRAINTTYPE` | `T` | Model Set Null |
+| `ISENCRYPTED` | `N` | Not Encrypted |
+| `ISENCRYPTED` | `Y` | Encrypted |
+| `ISTOOLBARBUTTON` | `B` | Both |
+| `ISTOOLBARBUTTON` | `N` | Window |
+| `ISTOOLBARBUTTON` | `Y` | Toolbar |
+| `PARTITIONINGMETHOD` | `L` | List |
+| `PARTITIONINGMETHOD` | `R` | Range |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -210,47 +231,49 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read, update |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.pipo` | read |  |  |
-| component | `org.adempiere.pipo.handlers` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| component | `org.idempiere.tablepartition` | read |  |  |
-| component | `org.idempiere.webservices` | read |  |  |
-| routine | [AD_Column_Sync](../../../source/logic/ad_column_sync.md) | read |  |  |
-| routine | `ad_changelog_v` | read |  |  |
-| routine | `ad_field_v` | read |  |  |
-| routine | `ad_field_vt` | read |  |  |
-| routine | [add_missing_translations](../../../source/logic/add_missing_translations.md) | read |  |  |
-| routine | [torecordid](../../../source/logic/torecordid.md) | read |  |  |
-| routine | [update_sequences](../../../source/logic/update_sequences.md) | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read, update |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |
+| component | `org.adempiere.base.callout` | read |
+| component | `org.adempiere.pipo` | read |
+| component | `org.adempiere.pipo.handlers` | read |
+| component | `org.adempiere.ui` | read |
+| component | `org.adempiere.ui.zk` | read |
+| component | `org.idempiere.tablepartition` | read |
+| component | `org.idempiere.webservices` | read |
+| routine | [AD_Column_Sync](../../../source/logic/ad_column_sync.md) | read |
+| routine | `ad_changelog_v` | read |
+| routine | `ad_field_v` | read |
+| routine | `ad_field_vt` | read |
+| routine | [add_missing_translations](../../../source/logic/add_missing_translations.md) | read |
+| routine | [torecordid](../../../source/logic/torecordid.md) | read |
+| routine | [update_sequences](../../../source/logic/update_sequences.md) | read |
 
 ## Schema history
 
 148 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2024-04-03T12:26 | iD11 | `modify_column` | ColumnName | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | ColumnName | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | FKConstraintName | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `create_index` |  | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `create_index` |  | IDEMPIERE-6064 |
-| 2024-04-03T12:26 | iD11 | `modify_column` | FKConstraintName | IDEMPIERE-6064 |
-| 2023-12-13T10:39 | iD11 | `add_column` | RangePartitionInterval | IDEMPIERE-5943 |
-| 2023-12-13T10:39 | iD11 | `add_column` | RangePartitionInterval | IDEMPIERE-5943 |
-| 2023-12-04T15:49 | iD11 | `add_column` | SeqNoPartition | IDEMPIERE-5943 |
-| 2023-12-04T15:49 | iD11 | `add_column` | IsPartitionKey | IDEMPIERE-5943 |
-| 2023-12-04T15:49 | iD11 | `add_column` | PartitioningMethod | IDEMPIERE-5943 |
-| 2023-12-04T15:49 | iD11 | `add_column` | SeqNoPartition | IDEMPIERE-5943 |
-| 2023-12-04T15:49 | iD11 | `add_column` | IsPartitionKey | IDEMPIERE-5943 |
-| 2023-12-04T15:49 | iD11 | `add_column` | PartitioningMethod | IDEMPIERE-5943 |
-| 2023-10-17T12:31 | iD11 | `add_column` | FKConstraintMsg_ID | IDEMPIERE-5886 |
+release: iD11 (all 15 rows).
+
+| applied | operation | column | tickets |
+|---|---|---|---|
+| 2024-04-03T12:26 | `modify_column` | ColumnName | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | `modify_column` | ColumnName | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | `modify_column` | FKConstraintName | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | `create_index` |  | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | `create_index` |  | IDEMPIERE-6064 |
+| 2024-04-03T12:26 | `modify_column` | FKConstraintName | IDEMPIERE-6064 |
+| 2023-12-13T10:39 | `add_column` | RangePartitionInterval | IDEMPIERE-5943 |
+| 2023-12-13T10:39 | `add_column` | RangePartitionInterval | IDEMPIERE-5943 |
+| 2023-12-04T15:49 | `add_column` | SeqNoPartition | IDEMPIERE-5943 |
+| 2023-12-04T15:49 | `add_column` | IsPartitionKey | IDEMPIERE-5943 |
+| 2023-12-04T15:49 | `add_column` | PartitioningMethod | IDEMPIERE-5943 |
+| 2023-12-04T15:49 | `add_column` | SeqNoPartition | IDEMPIERE-5943 |
+| 2023-12-04T15:49 | `add_column` | IsPartitionKey | IDEMPIERE-5943 |
+| 2023-12-04T15:49 | `add_column` | PartitioningMethod | IDEMPIERE-5943 |
+| 2023-10-17T12:31 | `add_column` | FKConstraintMsg_ID | IDEMPIERE-5886 |
 
 ## Open conflicts
 
@@ -258,8 +281,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.AD_Element_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_column.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

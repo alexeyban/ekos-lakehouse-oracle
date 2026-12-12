@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.10a577
+version: 2.4fe244
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — EXP
@@ -54,7 +54,7 @@ Every column of area **EXP**. Allowed values come from code lists, the applicati
 | [EXP_FORMATLINE](../../source/data-model/exp/exp_formatline.md) | `exp_format_id` | numeric(10,0) | yes | identifier | Export Format | Export Format | → [EXP_FORMAT](../../source/data-model/exp/exp_format.md) |
 | [EXP_FORMATLINE](../../source/data-model/exp/exp_formatline.md) | `position` | numeric(10,0) | yes | number | Position | Position |  |
 | [EXP_FORMATLINE](../../source/data-model/exp/exp_formatline.md) | `ismandatory` | character(1) | yes | flag | Mandatory | Data entry is required in this column | `Y`, `N`<br>check `ismandatory = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [EXP_FORMATLINE](../../source/data-model/exp/exp_formatline.md) | `type` | character(1) | no | text | Type | Type of Validation (SQL, Java Script, Java Language) |  |
+| [EXP_FORMATLINE](../../source/data-model/exp/exp_formatline.md) | `type` | character(1) | no | code | Type | Type of Validation (SQL, Java Script, Java Language) | `A` = XML Attribute; `E` = XML Element; `M` = Embedded EXP Format; `R` = Referenced EXP Format |
 | [EXP_FORMATLINE](../../source/data-model/exp/exp_formatline.md) | `ad_column_id` | numeric(10,0) | yes | identifier | Column | Column in the table | → [AD_COLUMN](../../source/data-model/ad/ad_column.md) |
 | [EXP_FORMATLINE](../../source/data-model/exp/exp_formatline.md) | `exp_embeddedformat_id` | numeric(10,0) | yes | identifier | Embedded Format | Embedded Format | → [EXP_FORMAT](../../source/data-model/exp/exp_format.md) |
 | [EXP_FORMATLINE](../../source/data-model/exp/exp_formatline.md) | `ispartuniqueindex` | character(1) | yes | flag | Is Part Unique Index | Is Part Unique Index | `Y`, `N`<br>check `ispartuniqueindex = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |

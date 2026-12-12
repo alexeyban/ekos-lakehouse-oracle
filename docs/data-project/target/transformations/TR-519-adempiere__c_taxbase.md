@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.7acf9c
+version: 2.97a6b2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-519 ADEMPIERE__C_TAXBASE
 
+How `silver_ADEMPIERE.C_TAXBASE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-519 |
-| Input | `bronze_idem_ADEMPIERE.C_TAXBASE` (from [ADEMPIERE.C_TAXBASE](../../source/tables/adempiere.c_taxbase.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_TAXBASE` (from [ADEMPIERE.C_TAXBASE](../../source/data-model/c/c_taxbase.md)) |
 | Output | `silver_ADEMPIERE.C_TAXBASE` — [model page](../../target/silver/tables/adempiere__c_taxbase.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-341 | `ADEMPIERE__C_TAXBASE`.`BASE`: accepted_values ['C', 'P', 'Q', 'W'] (from application code). | accepted_values ['C', 'P', 'Q', 'W']: not run |
-| CON-1371 | `silver_ADEMPIERE.C_TAXBASE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_TAXBASE_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
-| CON-2215 | `silver_ADEMPIERE.C_TAXBASE` has one row per `C_TAXBASE_ID`. | unique: not run |
+| CON-1912 | `silver_ADEMPIERE.C_TAXBASE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_TAXBASE_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
+| CON-2756 | `silver_ADEMPIERE.C_TAXBASE` has one row per `C_TAXBASE_ID`. | unique: not run |
+| CON-341 | `ADEMPIERE__C_TAXBASE`.`BASE`: accepted values `C` Cost, `P` Price, `Q` Quantity, `W` Weight (from application code). | accepted values `C` Cost, `P` Price, `Q` Quantity, `W` Weight: not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_taxbase-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

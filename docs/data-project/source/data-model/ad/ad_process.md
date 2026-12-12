@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.fc3c86
+version: 2.20a147
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PROCESS
@@ -22,45 +22,45 @@ Application model: `org.compiere.model.X_AD_Process`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_process_id` | numeric(10,0) | PK | yes | Process |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `accesslevel` | character(1) |  | yes | Data Access Level |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `procedurename` | character varying(60) |  |  | Procedure |  |  |  |
-| `isreport` | character(1) |  | yes | Report |  |  |  |
-| `isdirectprint` | character(1) |  |  | Direct print |  |  |  |
-| `ad_reportview_id` | numeric(10,0) |  |  | Report View | [AD_REPORTVIEW](../../../source/data-model/ad/ad_reportview.md) |  |  |
-| `classname` | character varying(255) |  |  | Classname |  |  |  |
-| `statistic_count` | numeric(10,0) |  |  | Statistic Count |  |  |  |
-| `statistic_seconds` | numeric |  |  | Statistic Seconds |  |  |  |
-| `ad_printformat_id` | numeric(10,0) |  |  | Print Format | [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  |
-| `workflowvalue` | character varying(40) |  |  | Workflow Key |  |  |  |
-| `ad_workflow_id` | numeric(10,0) |  |  | Workflow | [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) |  |  |
-| `isbetafunctionality` | character(1) |  | yes | Beta Functionality |  |  |  |
-| `isserverprocess` | character(1) |  |  |  |  |  |  |
-| `showhelp` | character(1) |  |  | Show Help |  |  |  |
-| `jasperreport` | character varying(255) |  |  | Jasper Report |  |  |  |
-| `ad_form_id` | numeric(10,0) |  |  | Special Form | [AD_FORM](../../../source/data-model/ad/ad_form.md) |  |  |
-| `copyfromprocess` | character(1) |  |  | Copy From Report and Process |  |  |  |
-| `ad_process_uu` | character varying(36) |  |  | AD_Process_UU |  |  |  |
-| `ad_ctxhelp_id` | numeric(10,0) |  |  | Context Help | [AD_CTXHELP](../../../source/data-model/ad/ad_ctxhelp.md) |  |  |
-| `executiontype` | character(1) |  |  | Execution Type |  |  |  |
-| `allowmultipleexecution` | character varying(2) |  | yes | Allow Concurrent Execution |  |  |  |
-| `filenamepattern` | character varying(255) |  |  | File Name Pattern |  |  |  |
+35 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_process_id` | Process | numeric(10,0) | PK | yes |  | Process or Report |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `accesslevel` | Data Access Level | character(1) |  | yes | `1` Organization, `2` Client only, `3` Client+Organization, [3 more](#codes) | Access Level required |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'D'::character varying` |
+| `procedurename` | Procedure | character varying(60) |  |  |  | Name of the Database Procedure |
+| `isreport` | Report | character(1) |  | yes | `Y` yes, `N` no | Indicates a Report record; default `'Y'::bpchar` |
+| `isdirectprint` | Direct print | character(1) |  |  | `Y` yes, `N` no | Print without dialog; default `'N'::bpchar` |
+| `ad_reportview_id` | Report View | numeric(10,0) | → [AD_REPORTVIEW](../../../source/data-model/ad/ad_reportview.md) |  |  | View used to generate this report |
+| `classname` | Classname | character varying(255) |  |  |  | Java Classname; ⚠️ may hold personal data (national id) |
+| `statistic_count` | Statistic Count | numeric(10,0) |  |  |  | Internal statistics how often the entity was used |
+| `statistic_seconds` | Statistic Seconds | numeric |  |  |  | Internal statistics how many seconds a process took |
+| `ad_printformat_id` | Print Format | numeric(10,0) | → [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  | Data Print Format |
+| `workflowvalue` | Workflow Key | character varying(40) |  |  |  | Key of the Workflow to start |
+| `ad_workflow_id` | Workflow | numeric(10,0) | → [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) |  |  | Workflow or combination of tasks |
+| `isbetafunctionality` | Beta Functionality | character(1) |  | yes | `Y` yes, `N` no | This functionality is considered Beta; default `'N'::bpchar` |
+| `isserverprocess` |  | character(1) |  |  |  |  |
+| `showhelp` | Show Help | character(1) |  |  | `A` Ask user (for future use), `N` Don&#039;t show help, `S` Run silently - Take Defaults, [1 more](#codes) | Show Help; default `'Y'::bpchar` |
+| `jasperreport` | Jasper Report | character varying(255) |  |  |  | Jasper Report |
+| `ad_form_id` | Special Form | numeric(10,0) | → [AD_FORM](../../../source/data-model/ad/ad_form.md) |  |  | Special Form |
+| `copyfromprocess` | Copy From Report and Process | character(1) |  |  |  | Copy settings from one report and process to another.; default `NULL::bpchar` |
+| `ad_process_uu` | AD_Process_UU | character varying(36) |  |  |  | AD_Process_UU; default `NULL::character varying` |
+| `ad_ctxhelp_id` | Context Help | numeric(10,0) | → [AD_CTXHELP](../../../source/data-model/ad/ad_ctxhelp.md) |  |  | Context Help; default `NULL::numeric` |
+| `executiontype` | Execution Type | character(1) |  |  | `B` Force Background, `F` Force Foreground | Execution Type defines whether the report/process will always run in background or foreground.; default `NULL::bpchar` |
+| `allowmultipleexecution` | Allow Concurrent Execution | character varying(2) |  | yes | `N` Not from same user, `NA` Not from any user, `P` Not from same user and parameters, [2 more](#codes) | Allow or disallow executing a process/report multiple times concurrently; default `'P'::character varying` |
+| `filenamepattern` | File Name Pattern | character varying(255) |  |  |  | File Name Pattern; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -74,14 +74,16 @@ Application model: `org.compiere.model.X_AD_Process`, access level 4 - System.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_CTXHELP](../../../source/data-model/ad/ad_ctxhelp.md) | ad_process.ad_ctxhelp_id → ad_ctxhelp.ad_ctxhelp_id | NO ACTION |
-| [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | ad_process.entitytype → ad_entitytype.entitytype | NO ACTION |
-| [AD_FORM](../../../source/data-model/ad/ad_form.md) | ad_process.ad_form_id → ad_form.ad_form_id | NO ACTION |
-| [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) | ad_process.ad_printformat_id → ad_printformat.ad_printformat_id | NO ACTION |
-| [AD_REPORTVIEW](../../../source/data-model/ad/ad_reportview.md) | ad_process.ad_reportview_id → ad_reportview.ad_reportview_id | NO ACTION |
-| [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) | ad_process.ad_workflow_id → ad_workflow.ad_workflow_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [AD_CTXHELP](../../../source/data-model/ad/ad_ctxhelp.md) | ad_process.ad_ctxhelp_id → ad_ctxhelp.ad_ctxhelp_id |
+| [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | ad_process.entitytype → ad_entitytype.entitytype |
+| [AD_FORM](../../../source/data-model/ad/ad_form.md) | ad_process.ad_form_id → ad_form.ad_form_id |
+| [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) | ad_process.ad_printformat_id → ad_printformat.ad_printformat_id |
+| [AD_REPORTVIEW](../../../source/data-model/ad/ad_reportview.md) | ad_process.ad_reportview_id → ad_reportview.ad_reportview_id |
+| [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) | ad_process.ad_workflow_id → ad_workflow.ad_workflow_id |
 
 **Declared — referenced by**
 
@@ -152,6 +154,30 @@ erDiagram
 
 4 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 4 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ACCESSLEVEL` | `1` | Organization |
+| `ACCESSLEVEL` | `2` | Client only |
+| `ACCESSLEVEL` | `3` | Client+Organization |
+| `ACCESSLEVEL` | `4` | System only |
+| `ACCESSLEVEL` | `6` | System+Client |
+| `ACCESSLEVEL` | `7` | All |
+| `ALLOWMULTIPLEEXECUTION` | `N` | Not from same user |
+| `ALLOWMULTIPLEEXECUTION` | `NA` | Not from any user |
+| `ALLOWMULTIPLEEXECUTION` | `P` | Not from same user and parameters |
+| `ALLOWMULTIPLEEXECUTION` | `PA` | Not from any user and same parameters |
+| `ALLOWMULTIPLEEXECUTION` | `Y` | Yes |
+| `EXECUTIONTYPE` | `B` | Force Background |
+| `EXECUTIONTYPE` | `F` | Force Foreground |
+| `SHOWHELP` | `A` | Ask user (for future use) |
+| `SHOWHELP` | `N` | Don&#039;t show help |
+| `SHOWHELP` | `S` | Run silently - Take Defaults |
+| `SHOWHELP` | `Y` | Show Help |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -164,13 +190,13 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| component | `org.idempiere.webservices` | read |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui.zk` | read |
+| component | `org.idempiere.webservices` | read |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |
 
 ## Schema history
 
@@ -194,8 +220,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_process.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

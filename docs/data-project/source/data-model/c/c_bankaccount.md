@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.692060
+version: 2.b1daeb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_BANKACCOUNT
@@ -22,32 +22,32 @@ Application model: `org.compiere.model.X_C_BankAccount`, access level 3 - Client
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_bankaccount_id` | numeric(10,0) | PK | yes | Bank Account |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_bank_id` | numeric(10,0) |  | yes | Bank | [C_BANK](../../../source/data-model/c/c_bank.md) |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `bankaccounttype` | character(1) |  | yes | Bank Account Type |  |  |  |
-| `accountno` | character varying(20) |  | yes | Account No |  |  |  |
-| `currentbalance` | numeric |  | yes | Current balance |  |  |  |
-| `creditlimit` | numeric |  | yes | Credit limit |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `iban` | character varying(40) |  |  | IBAN |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `bban` | character varying(40) |  |  | BBAN |  |  |  |
-| `paymentexportclass` | character varying(60) |  |  | Payment Export Class |  |  |  |
-| `c_bankaccount_uu` | character varying(36) |  |  | C_BankAccount_UU |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
+22 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_bankaccount_id` | Bank Account | numeric(10,0) | PK | yes |  | Account at the Bank |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `c_bank_id` | Bank | numeric(10,0) | → [C_BANK](../../../source/data-model/c/c_bank.md) | yes |  | Bank |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes |  | The Currency for this record |
+| `bankaccounttype` | Bank Account Type | character(1) |  | yes | `B` Cash, `C` Checking, `D` Card, [1 more](#codes) | Bank Account Type |
+| `accountno` | Account No | character varying(20) |  | yes |  | Account Number |
+| `currentbalance` | Current balance | numeric |  | yes |  | Current Balance; default `0` |
+| `creditlimit` | Credit limit | numeric |  | yes |  | Amount of Credit allowed; default `0` |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `iban` | IBAN | character varying(40) |  |  |  | International Bank Account Number; ⚠️ may hold personal data (bank account) |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `bban` | BBAN | character varying(40) |  |  |  | Basic Bank Account Number |
+| `paymentexportclass` | Payment Export Class | character varying(60) |  |  |  | Payment Export Class; default `NULL::character varying` |
+| `c_bankaccount_uu` | C_BankAccount_UU | character varying(36) |  |  |  | C_BankAccount_UU; default `NULL::character varying` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity; default `NULL::character varying` |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -109,6 +109,17 @@ erDiagram
   C_CURRENCY ||--o{ C_BANKACCOUNT : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `BANKACCOUNTTYPE` | `B` | Cash |
+| `BANKACCOUNTTYPE` | `C` | Checking |
+| `BANKACCOUNTTYPE` | `D` | Card |
+| `BANKACCOUNTTYPE` | `S` | Savings |
+
 ## How it changes
 
 - updates: **po_only**
@@ -121,14 +132,16 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| routine | `c_payselection_check_v` | read |  |  |
-| routine | `c_payselection_check_vt` | read |  |  |
+declared: read (all 6 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.callout` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.ui` |
+| routine | `c_payselection_check_v` |
+| routine | `c_payselection_check_vt` |
 
 ## Schema history
 
@@ -152,8 +165,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_bankaccount.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

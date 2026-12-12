@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.15343b
+version: 2.12c073
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_TAXPOSTAL
 
+The silver table `silver_ADEMPIERE.C_TAXPOSTAL` holds the source table `ADEMPIERE.C_TAXPOSTAL` cleaned and typed for use: 12 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_TAXPOSTAL](../../../source/tables/adempiere.c_taxpostal.md) |
+| Source | [ADEMPIERE.C_TAXPOSTAL](../../../source/data-model/c/c_taxpostal.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_TAXPOSTAL` |
 | Relation | `silver_ADEMPIERE.C_TAXPOSTAL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_TAXPOSTAL.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_TAXPOSTAL_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_TAXPOSTAL.C_TAXPOSTAL_ID](../../../source/tables/adempiere.c_taxpostal.md) | `latest."c_taxpostal_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TAXPOSTAL.AD_CLIENT_ID](../../../source/tables/adempiere.c_taxpostal.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TAXPOSTAL.AD_ORG_ID](../../../source/tables/adempiere.c_taxpostal.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_TAXPOSTAL.ISACTIVE](../../../source/tables/adempiere.c_taxpostal.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAXPOSTAL.CREATED](../../../source/tables/adempiere.c_taxpostal.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TAXPOSTAL.CREATEDBY](../../../source/tables/adempiere.c_taxpostal.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAXPOSTAL.UPDATED](../../../source/tables/adempiere.c_taxpostal.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TAXPOSTAL.UPDATEDBY](../../../source/tables/adempiere.c_taxpostal.md) | `latest."updatedby"` |
-| `C_TAX_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_TAX."C_TAX_ID" | [ADEMPIERE.C_TAXPOSTAL.C_TAX_ID](../../../source/tables/adempiere.c_taxpostal.md) | `latest."c_tax_id"` |
-| `POSTAL` | `varchar` |  | not_null | [ADEMPIERE.C_TAXPOSTAL.POSTAL](../../../source/tables/adempiere.c_taxpostal.md) | `latest."postal"` |
-| `POSTAL_TO` | `varchar` |  |  | [ADEMPIERE.C_TAXPOSTAL.POSTAL_TO](../../../source/tables/adempiere.c_taxpostal.md) | `latest."postal_to"` |
-| `C_TAXPOSTAL_UU` | `varchar` |  |  | [ADEMPIERE.C_TAXPOSTAL.C_TAXPOSTAL_UU](../../../source/tables/adempiere.c_taxpostal.md) | `latest."c_taxpostal_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_TAXPOSTAL_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_TAXPOSTAL.C_TAXPOSTAL_ID](../../../source/data-model/c/c_taxpostal.md) | `latest."c_taxpostal_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_TAXPOSTAL.AD_CLIENT_ID](../../../source/data-model/c/c_taxpostal.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_TAXPOSTAL.AD_ORG_ID](../../../source/data-model/c/c_taxpostal.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_TAXPOSTAL.ISACTIVE](../../../source/data-model/c/c_taxpostal.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAXPOSTAL.CREATED](../../../source/data-model/c/c_taxpostal.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TAXPOSTAL.CREATEDBY](../../../source/data-model/c/c_taxpostal.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAXPOSTAL.UPDATED](../../../source/data-model/c/c_taxpostal.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TAXPOSTAL.UPDATEDBY](../../../source/data-model/c/c_taxpostal.md) | `latest."updatedby"` |
+| `C_TAX_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_TAX."C_TAX_ID" | [ADEMPIERE.C_TAXPOSTAL.C_TAX_ID](../../../source/data-model/c/c_taxpostal.md) | `latest."c_tax_id"` |
+| `POSTAL` | `varchar` | not_null | [ADEMPIERE.C_TAXPOSTAL.POSTAL](../../../source/data-model/c/c_taxpostal.md) | `latest."postal"` |
+| `POSTAL_TO` | `varchar` |  | [ADEMPIERE.C_TAXPOSTAL.POSTAL_TO](../../../source/data-model/c/c_taxpostal.md) | `latest."postal_to"` |
+| `C_TAXPOSTAL_UU` | `varchar` |  | [ADEMPIERE.C_TAXPOSTAL.C_TAXPOSTAL_UU](../../../source/data-model/c/c_taxpostal.md) | `latest."c_taxpostal_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_TAXPOSTAL_ID` | unique | primary-key | the source's primary key | — |
-| `C_TAXPOSTAL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `C_TAX_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_TAX_ID` | relationships → ADEMPIERE__C_TAX."C_TAX_ID" | foreign-key | foreign key CTAX_CTAXPOSTAL | — |
-| `POSTAL` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_TAXPOSTAL_ID` | unique | primary-key | the source's primary key |
+| `C_TAXPOSTAL_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `C_TAX_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_TAX_ID` | relationships → ADEMPIERE__C_TAX."C_TAX_ID" | foreign-key | foreign key CTAX_CTAXPOSTAL |
+| `POSTAL` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

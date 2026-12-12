@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.4ab67d
+version: 2.ac1b7e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PP_ORDER_NODE
@@ -22,80 +22,80 @@ Application model: `org.eevolution.model.X_PP_Order_Node`, access level 3 - Clie
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `ad_column_id` | numeric(10,0) |  |  | Column | [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  |
-| `ad_form_id` | numeric(10,0) |  |  | Special Form | [AD_FORM](../../../source/data-model/ad/ad_form.md) |  |  |
-| `ad_image_id` | numeric(10,0) |  |  | Image | [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_process_id` | numeric(10,0) |  |  | Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `ad_task_id` | numeric(10,0) |  |  | OS Task | [AD_TASK](../../../source/data-model/ad/ad_task.md) |  |  |
-| `ad_wf_block_id` | numeric(10,0) |  |  | Workflow Block | [AD_WF_BLOCK](../../../source/data-model/ad/ad_wf_block.md) |  |  |
-| `ad_wf_node_id` | numeric(10,0) |  | yes | Node | [AD_WF_NODE](../../../source/data-model/ad/ad_wf_node.md) |  |  |
-| `ad_wf_responsible_id` | numeric(10,0) |  |  | Workflow Responsible | [AD_WF_RESPONSIBLE](../../../source/data-model/ad/ad_wf_responsible.md) |  |  |
-| `ad_window_id` | numeric(10,0) |  |  | Window | [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  |
-| `ad_workflow_id` | numeric(10,0) |  | yes | Workflow | [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) |  |  |
-| `action` | character(1) |  | yes | Action |  |  |  |
-| `attributename` | character varying(60) |  |  | Attribute Name |  |  |  |
-| `attributevalue` | character varying(60) |  |  | Attribute Value |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `cost` | numeric |  | yes | Cost |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `datefinish` | timestamp without time zone |  |  | Finish Date |  |  |  |
-| `datefinishschedule` | timestamp without time zone |  |  | Date Finish Schedule |  |  |  |
-| `datestart` | timestamp without time zone |  |  | Date Start |  |  |  |
-| `datestartschedule` | timestamp without time zone |  |  | Date Start Schedule |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `docaction` | character(2) |  |  | Document Action |  |  |  |
-| `docstatus` | character(2) |  |  | Document Status |  |  |  |
-| `duration` | numeric(10,0) |  |  | Duration |  |  |  |
-| `durationreal` | numeric(10,0) |  |  | Duration Real |  |  |  |
-| `durationrequiered` | numeric(10,0) |  |  | Duration Required |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `finishmode` | character(1) |  |  | Finish Mode |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `iscentrallymaintained` | character(1) |  | yes | Centrally maintained |  |  |  |
-| `ismilestone` | character(1) |  |  | Is Milestone |  |  |  |
-| `issubcontracting` | character(1) |  |  | Is Subcontracting |  |  |  |
-| `joinelement` | character(1) |  | yes | Join Element |  |  |  |
-| `limit` | numeric(10,0) |  | yes | Duration Limit |  |  |  |
-| `movingtime` | numeric(10,0) |  |  | Moving Time |  |  |  |
-| `overlapunits` | numeric(10,0) |  |  | Overlap Units |  |  |  |
-| `pp_order_id` | numeric(10,0) |  | yes | Manufacturing Order | [PP_ORDER](../../../source/data-model/pp/pp_order.md) |  |  |
-| `pp_order_node_id` | numeric(10,0) | PK | yes | Manufacturing Order Activity |  |  |  |
-| `pp_order_workflow_id` | numeric(10,0) |  | yes | Manufacturing Order Workflow | [PP_ORDER_WORKFLOW](../../../source/data-model/pp/pp_order_workflow.md) |  |  |
-| `priority` | numeric(10,0) |  | yes | Priority |  |  |  |
-| `qtydelivered` | numeric |  |  | Delivered Quantity |  |  |  |
-| `qtyreject` | numeric |  |  | Qty Reject |  |  |  |
-| `qtyrequiered` | numeric |  |  | Qty Required |  |  |  |
-| `qtyscrap` | numeric |  |  | Scrap % |  |  |  |
-| `queuingtime` | numeric(10,0) |  |  | Queuing Time |  |  |  |
-| `s_resource_id` | numeric(10,0) |  |  | Resource | [S_RESOURCE](../../../source/data-model/s/s_resource.md) |  |  |
-| `setuptime` | numeric(10,0) |  |  | Setup Time |  |  |  |
-| `setuptimereal` | numeric(10,0) |  |  | Setup Time Real |  |  |  |
-| `setuptimerequiered` | numeric(10,0) |  |  | Setup Time Required |  |  |  |
-| `splitelement` | character(1) |  | yes | Split Element |  |  |  |
-| `startmode` | character(1) |  |  | Start Mode |  |  |  |
-| `subflowexecution` | character(1) |  |  | Subflow Execution |  |  |  |
-| `unitscycles` | numeric(10,0) |  |  | Units by Cycles |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `validfrom` | timestamp without time zone |  |  | Valid from |  |  |  |
-| `validto` | timestamp without time zone |  |  | Valid to |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `waitingtime` | numeric(10,0) |  | yes | Waiting Time |  |  |  |
-| `workflow_id` | numeric(10,0) |  |  | Workflow | [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) |  |  |
-| `workingtime` | numeric(10,0) |  | yes | Working Time |  |  |  |
-| `xposition` | numeric(10,0) |  | yes | X Position |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `yposition` | numeric(10,0) |  | yes | Y Position |  |  |  |
-| `yield` | numeric(10,0) |  |  | Yield % |  |  |  |
-| `pp_order_node_uu` | character varying(36) |  |  | PP_Order_Node_UU |  |  |  |
+70 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `ad_column_id` | Column | numeric(10,0) | → [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  | Column in the table |
+| `ad_form_id` | Special Form | numeric(10,0) | → [AD_FORM](../../../source/data-model/ad/ad_form.md) |  |  | Special Form |
+| `ad_image_id` | Image | numeric(10,0) | → [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  |  | Image or Icon |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `ad_process_id` | Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  | Process or Report |
+| `ad_task_id` | OS Task | numeric(10,0) | → [AD_TASK](../../../source/data-model/ad/ad_task.md) |  |  | Operation System Task |
+| `ad_wf_block_id` | Workflow Block | numeric(10,0) | → [AD_WF_BLOCK](../../../source/data-model/ad/ad_wf_block.md) |  |  | Workflow Transaction Execution Block |
+| `ad_wf_node_id` | Node | numeric(10,0) | → [AD_WF_NODE](../../../source/data-model/ad/ad_wf_node.md) | yes |  | Workflow Node (activity), step or process |
+| `ad_wf_responsible_id` | Workflow Responsible | numeric(10,0) | → [AD_WF_RESPONSIBLE](../../../source/data-model/ad/ad_wf_responsible.md) |  |  | Responsible for Workflow Execution |
+| `ad_window_id` | Window | numeric(10,0) | → [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  | Data entry or display window |
+| `ad_workflow_id` | Workflow | numeric(10,0) | → [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) | yes |  | Workflow or combination of tasks |
+| `action` | Action | character(1) |  | yes | `B` User Workbench, `C` User Choice, `D` Document Action, [10 more](#codes) | Indicates the Action to be performed; default `'N'::bpchar` |
+| `attributename` | Attribute Name | character varying(60) |  |  |  | Name of the Attribute |
+| `attributevalue` | Attribute Value | character varying(60) |  |  |  | Value of the Attribute |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `cost` | Cost | numeric |  | yes |  | Cost information |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `datefinish` | Finish Date | timestamp without time zone |  |  |  | Finish or (planned) completion date |
+| `datefinishschedule` | Date Finish Schedule | timestamp without time zone |  |  |  | Scheduled Finish date for this Order |
+| `datestart` | Date Start | timestamp without time zone |  |  |  | Date Start for this Order |
+| `datestartschedule` | Date Start Schedule | timestamp without time zone |  |  |  | Scheduled start date for this Order |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `docaction` | Document Action | character(2) |  |  | `--` &lt;None&gt;, `AP` Approve, `CL` Close, [11 more](#codes) | The targeted status of the document |
+| `docstatus` | Document Status | character(2) |  |  | `??` Unknown, `AP` Approved, `CL` Closed, [9 more](#codes) | The current status of the document |
+| `duration` | Duration | numeric(10,0) |  |  |  | Normal Duration in Duration Unit; default `(0)::numeric` |
+| `durationreal` | Duration Real | numeric(10,0) |  |  |  | Duration Real |
+| `durationrequiered` | Duration Required | numeric(10,0) |  |  |  | Duration Required |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
+| `finishmode` | Finish Mode | character(1) |  |  | `A` Automatic, `M` Manual | Workflow Activity Finish Mode |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `iscentrallymaintained` | Centrally maintained | character(1) |  | yes | `Y` yes, `N` no | Information maintained in System Element table |
+| `ismilestone` | Is Milestone | character(1) |  |  | `Y` yes, `N` no | Is Milestone |
+| `issubcontracting` | Is Subcontracting | character(1) |  |  | `Y` yes, `N` no | Is Subcontracting |
+| `joinelement` | Join Element | character(1) |  | yes | `A` AND, `X` XOR | Semantics for multiple incoming Transitions; default `'X'::bpchar` |
+| `limit` | Duration Limit | numeric(10,0) |  | yes |  | Maximum Duration in Duration Unit |
+| `movingtime` | Moving Time | numeric(10,0) |  |  |  | Moving Time |
+| `overlapunits` | Overlap Units | numeric(10,0) |  |  |  | Overlap Units are number of units that must be completed before they are moved the next activity |
+| `pp_order_id` | Manufacturing Order | numeric(10,0) | → [PP_ORDER](../../../source/data-model/pp/pp_order.md) | yes |  | Manufacturing Order |
+| `pp_order_node_id` | Manufacturing Order Activity | numeric(10,0) | PK | yes |  | Workflow Node (activity), step or process |
+| `pp_order_workflow_id` | Manufacturing Order Workflow | numeric(10,0) | → [PP_ORDER_WORKFLOW](../../../source/data-model/pp/pp_order_workflow.md) | yes |  | Manufacturing Order Workflow |
+| `priority` | Priority | numeric(10,0) |  | yes |  | Indicates if this request is of a high, medium or low priority. |
+| `qtydelivered` | Delivered Quantity | numeric |  |  |  | Delivered Quantity |
+| `qtyreject` | Qty Reject | numeric |  |  |  | Qty Reject |
+| `qtyrequiered` | Qty Required | numeric |  |  |  | Qty Required |
+| `qtyscrap` | Scrap % | numeric |  |  |  | Scrap % Quantity for this component |
+| `queuingtime` | Queuing Time | numeric(10,0) |  |  |  | Queue time is the time a job waits at a work center before begin handled. |
+| `s_resource_id` | Resource | numeric(10,0) | → [S_RESOURCE](../../../source/data-model/s/s_resource.md) |  |  | Resource |
+| `setuptime` | Setup Time | numeric(10,0) |  |  |  | Setup time before starting Production |
+| `setuptimereal` | Setup Time Real | numeric(10,0) |  |  |  | Setup Time Real |
+| `setuptimerequiered` | Setup Time Required | numeric(10,0) |  |  |  | Setup Time Required |
+| `splitelement` | Split Element | character(1) |  | yes | `A` AND, `X` XOR | Semantics for multiple outgoing Transitions; default `'X'::bpchar` |
+| `startmode` | Start Mode | character(1) |  |  | `A` Automatic, `M` Manual | Workflow Activity Start Mode |
+| `subflowexecution` | Subflow Execution | character(1) |  |  | `A` Asynchronously, `S` Synchronously | Mode how the sub-workflow is executed |
+| `unitscycles` | Units by Cycles | numeric(10,0) |  |  |  | The Units by Cycles are defined for process type  Flow Repetitive Dedicated and  indicated the product to be manufactured on a production line for duration unit. |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `validfrom` | Valid from | timestamp without time zone |  |  |  | Valid from including this date (first day) |
+| `validto` | Valid to | timestamp without time zone |  |  |  | Valid to including this date (last day) |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique |
+| `waitingtime` | Waiting Time | numeric(10,0) |  | yes |  | Workflow Simulation Waiting time |
+| `workflow_id` | Workflow | numeric(10,0) | → [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) (code) |  |  | Workflow or tasks |
+| `workingtime` | Working Time | numeric(10,0) |  | yes |  | Workflow Simulation Execution Time |
+| `xposition` | X Position | numeric(10,0) |  | yes |  | Absolute X (horizontal) position in 1/72 of an inch |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `yposition` | Y Position | numeric(10,0) |  | yes |  | Absolute Y (vertical) position in 1/72 of an inch |
+| `yield` | Yield % | numeric(10,0) |  |  |  | The Yield is the percentage of a lot that is expected to be of acceptable wuality may fall below 100 percent; default `(100)::numeric` |
+| `pp_order_node_uu` | PP_Order_Node_UU | character varying(36) |  |  |  | PP_Order_Node_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -110,34 +110,38 @@ Application model: `org.eevolution.model.X_PP_Order_Node`, access level 3 - Clie
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_COLUMN](../../../source/data-model/ad/ad_column.md) | pp_order_node.ad_column_id → ad_column.ad_column_id | NO ACTION |
-| [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | pp_order_node.entitytype → ad_entitytype.entitytype | NO ACTION |
-| [AD_FORM](../../../source/data-model/ad/ad_form.md) | pp_order_node.ad_form_id → ad_form.ad_form_id | NO ACTION |
-| [AD_IMAGE](../../../source/data-model/ad/ad_image.md) | pp_order_node.ad_image_id → ad_image.ad_image_id | NO ACTION |
-| [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | pp_order_node.ad_process_id → ad_process.ad_process_id | NO ACTION |
-| [AD_TASK](../../../source/data-model/ad/ad_task.md) | pp_order_node.ad_task_id → ad_task.ad_task_id | NO ACTION |
-| [AD_WF_BLOCK](../../../source/data-model/ad/ad_wf_block.md) | pp_order_node.ad_wf_block_id → ad_wf_block.ad_wf_block_id | NO ACTION |
-| [AD_WF_NODE](../../../source/data-model/ad/ad_wf_node.md) | pp_order_node.ad_wf_node_id → ad_wf_node.ad_wf_node_id | NO ACTION |
-| [AD_WF_RESPONSIBLE](../../../source/data-model/ad/ad_wf_responsible.md) | pp_order_node.ad_wf_responsible_id → ad_wf_responsible.ad_wf_responsible_id | NO ACTION |
-| [AD_WINDOW](../../../source/data-model/ad/ad_window.md) | pp_order_node.ad_window_id → ad_window.ad_window_id | NO ACTION |
-| [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) | pp_order_node.ad_workflow_id → ad_workflow.ad_workflow_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | pp_order_node.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [PP_ORDER](../../../source/data-model/pp/pp_order.md) | pp_order_node.pp_order_id → pp_order.pp_order_id | NO ACTION |
-| [PP_ORDER_WORKFLOW](../../../source/data-model/pp/pp_order_workflow.md) | pp_order_node.pp_order_workflow_id → pp_order_workflow.pp_order_workflow_id | NO ACTION |
-| [S_RESOURCE](../../../source/data-model/s/s_resource.md) | pp_order_node.s_resource_id → s_resource.s_resource_id | NO ACTION |
+on delete: NO ACTION (all 15 rows).
+
+| table | columns |
+|---|---|
+| [AD_COLUMN](../../../source/data-model/ad/ad_column.md) | pp_order_node.ad_column_id → ad_column.ad_column_id |
+| [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | pp_order_node.entitytype → ad_entitytype.entitytype |
+| [AD_FORM](../../../source/data-model/ad/ad_form.md) | pp_order_node.ad_form_id → ad_form.ad_form_id |
+| [AD_IMAGE](../../../source/data-model/ad/ad_image.md) | pp_order_node.ad_image_id → ad_image.ad_image_id |
+| [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | pp_order_node.ad_process_id → ad_process.ad_process_id |
+| [AD_TASK](../../../source/data-model/ad/ad_task.md) | pp_order_node.ad_task_id → ad_task.ad_task_id |
+| [AD_WF_BLOCK](../../../source/data-model/ad/ad_wf_block.md) | pp_order_node.ad_wf_block_id → ad_wf_block.ad_wf_block_id |
+| [AD_WF_NODE](../../../source/data-model/ad/ad_wf_node.md) | pp_order_node.ad_wf_node_id → ad_wf_node.ad_wf_node_id |
+| [AD_WF_RESPONSIBLE](../../../source/data-model/ad/ad_wf_responsible.md) | pp_order_node.ad_wf_responsible_id → ad_wf_responsible.ad_wf_responsible_id |
+| [AD_WINDOW](../../../source/data-model/ad/ad_window.md) | pp_order_node.ad_window_id → ad_window.ad_window_id |
+| [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) | pp_order_node.ad_workflow_id → ad_workflow.ad_workflow_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | pp_order_node.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [PP_ORDER](../../../source/data-model/pp/pp_order.md) | pp_order_node.pp_order_id → pp_order.pp_order_id |
+| [PP_ORDER_WORKFLOW](../../../source/data-model/pp/pp_order_workflow.md) | pp_order_node.pp_order_workflow_id → pp_order_workflow.pp_order_workflow_id |
+| [S_RESOURCE](../../../source/data-model/s/s_resource.md) | pp_order_node.s_resource_id → s_resource.s_resource_id |
 
 **Declared — referenced by**
 
-| table | columns | on delete |
-|---|---|---|
-| [PP_COST_COLLECTOR](../../../source/data-model/pp/pp_cost_collector.md) | pp_cost_collector.pp_order_node_id → pp_order_node.pp_order_node_id | NO ACTION |
-| [PP_ORDER_NODENEXT](../../../source/data-model/pp/pp_order_nodenext.md) | pp_order_nodenext.pp_order_next_id → pp_order_node.pp_order_node_id | NO ACTION |
-| [PP_ORDER_NODE_ASSET](../../../source/data-model/pp/pp_order_node_asset.md) | pp_order_node_asset.pp_order_node_id → pp_order_node.pp_order_node_id | NO ACTION |
-| [PP_ORDER_NODE_PRODUCT](../../../source/data-model/pp/pp_order_node_product.md) | pp_order_node_product.pp_order_node_id → pp_order_node.pp_order_node_id | NO ACTION |
-| [PP_ORDER_NODE_TRL](../../../source/data-model/pp/pp_order_node_trl.md) | pp_order_node_trl.pp_order_node_id → pp_order_node.pp_order_node_id | NO ACTION |
-| [PP_ORDER_WORKFLOW](../../../source/data-model/pp/pp_order_workflow.md) | pp_order_workflow.pp_order_node_id → pp_order_node.pp_order_node_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [PP_COST_COLLECTOR](../../../source/data-model/pp/pp_cost_collector.md) | pp_cost_collector.pp_order_node_id → pp_order_node.pp_order_node_id |
+| [PP_ORDER_NODENEXT](../../../source/data-model/pp/pp_order_nodenext.md) | pp_order_nodenext.pp_order_next_id → pp_order_node.pp_order_node_id |
+| [PP_ORDER_NODE_ASSET](../../../source/data-model/pp/pp_order_node_asset.md) | pp_order_node_asset.pp_order_node_id → pp_order_node.pp_order_node_id |
+| [PP_ORDER_NODE_PRODUCT](../../../source/data-model/pp/pp_order_node_product.md) | pp_order_node_product.pp_order_node_id → pp_order_node.pp_order_node_id |
+| [PP_ORDER_NODE_TRL](../../../source/data-model/pp/pp_order_node_trl.md) | pp_order_node_trl.pp_order_node_id → pp_order_node.pp_order_node_id |
+| [PP_ORDER_WORKFLOW](../../../source/data-model/pp/pp_order_workflow.md) | pp_order_workflow.pp_order_node_id → pp_order_node.pp_order_node_id |
 
 ```mermaid
 erDiagram
@@ -164,6 +168,62 @@ erDiagram
   S_RESOURCE ||--o{ PP_ORDER_NODE : ""
 ```
 
+## Codes
+
+The values the application's code names for 8 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ACTION` | `B` | User Workbench |
+| `ACTION` | `C` | User Choice |
+| `ACTION` | `D` | Document Action |
+| `ACTION` | `F` | Sub Workflow |
+| `ACTION` | `I` | User Info |
+| `ACTION` | `M` | EMail |
+| `ACTION` | `P` | Apps Process |
+| `ACTION` | `R` | Apps Report |
+| `ACTION` | `T` | Apps Task |
+| `ACTION` | `V` | Set Variable |
+| `ACTION` | `W` | User Window |
+| `ACTION` | `X` | User Form |
+| `ACTION` | `Z` | Wait (Sleep) |
+| `DOCACTION` | `--` | &lt;None&gt; |
+| `DOCACTION` | `AP` | Approve |
+| `DOCACTION` | `CL` | Close |
+| `DOCACTION` | `CO` | Complete |
+| `DOCACTION` | `IN` | Invalidate |
+| `DOCACTION` | `PO` | Post |
+| `DOCACTION` | `PR` | Prepare |
+| `DOCACTION` | `RA` | Reverse - Accrual |
+| `DOCACTION` | `RC` | Reverse - Correct |
+| `DOCACTION` | `RE` | Re-activate |
+| `DOCACTION` | `RJ` | Reject |
+| `DOCACTION` | `VO` | Void |
+| `DOCACTION` | `WC` | Wait Complete |
+| `DOCACTION` | `XL` | Unlock |
+| `DOCSTATUS` | `??` | Unknown |
+| `DOCSTATUS` | `AP` | Approved |
+| `DOCSTATUS` | `CL` | Closed |
+| `DOCSTATUS` | `CO` | Completed |
+| `DOCSTATUS` | `DR` | Drafted |
+| `DOCSTATUS` | `IN` | Invalid |
+| `DOCSTATUS` | `IP` | In Progress |
+| `DOCSTATUS` | `NA` | Not Approved |
+| `DOCSTATUS` | `RE` | Reversed |
+| `DOCSTATUS` | `VO` | Voided |
+| `DOCSTATUS` | `WC` | Waiting Confirmation |
+| `DOCSTATUS` | `WP` | Waiting Payment |
+| `FINISHMODE` | `A` | Automatic |
+| `FINISHMODE` | `M` | Manual |
+| `JOINELEMENT` | `A` | AND |
+| `JOINELEMENT` | `X` | XOR |
+| `SPLITELEMENT` | `A` | AND |
+| `SPLITELEMENT` | `X` | XOR |
+| `STARTMODE` | `A` | Automatic |
+| `STARTMODE` | `M` | Manual |
+| `SUBFLOWEXECUTION` | `A` | Asynchronously |
+| `SUBFLOWEXECUTION` | `S` | Synchronously |
+
 ## How it changes
 
 - updates: **po_only**
@@ -176,37 +236,36 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| routine | `pp_order_node_v` | read |  |  |
-| routine | `pp_order_node_vt` | read |  |  |
-| routine | `rv_pp_operation_activity` | read |  |  |
-| routine | `rv_pp_order_workflow` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| routine | `pp_order_node_v` | read |
+| routine | `pp_order_node_vt` | read |
+| routine | `rv_pp_operation_activity` | read |
+| routine | `rv_pp_order_workflow` | read |
 
 ## Schema history
 
 68 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pp_order_node.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

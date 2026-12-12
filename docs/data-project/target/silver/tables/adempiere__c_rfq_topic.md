@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.a67b02
+version: 2.4ceb91
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_RFQ_TOPIC
 
+The silver table `silver_ADEMPIERE.C_RFQ_TOPIC` holds the source table `ADEMPIERE.C_RFQ_TOPIC` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_RFQ_TOPIC](../../../source/tables/adempiere.c_rfq_topic.md) |
+| Source | [ADEMPIERE.C_RFQ_TOPIC](../../../source/data-model/c/c_rfq_topic.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_RFQ_TOPIC` |
 | Relation | `silver_ADEMPIERE.C_RFQ_TOPIC` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_RFQ_TOPIC.sql` |
@@ -26,38 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_RFQ_TOPIC_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_RFQ_TOPIC.C_RFQ_TOPIC_ID](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."c_rfq_topic_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_RFQ_TOPIC.AD_CLIENT_ID](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_RFQ_TOPIC.AD_ORG_ID](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_RFQ_TOPIC.ISACTIVE](../../../source/tables/adempiere.c_rfq_topic.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_RFQ_TOPIC.CREATED](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_RFQ_TOPIC.CREATEDBY](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_RFQ_TOPIC.UPDATED](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_RFQ_TOPIC.UPDATEDBY](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_RFQ_TOPIC.NAME](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_RFQ_TOPIC.DESCRIPTION](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."description"` |
-| `ISSELFSERVICE` | `boolean` | Was entered and/or can be edited by user via Self Service | not_null | [ADEMPIERE.C_RFQ_TOPIC.ISSELFSERVICE](../../../source/tables/adempiere.c_rfq_topic.md) | `CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_PRINTFORMAT_ID` | `bigint` |  | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID" | [ADEMPIERE.C_RFQ_TOPIC.AD_PRINTFORMAT_ID](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."ad_printformat_id"` |
-| `C_RFQ_TOPIC_UU` | `varchar` |  |  | [ADEMPIERE.C_RFQ_TOPIC.C_RFQ_TOPIC_UU](../../../source/tables/adempiere.c_rfq_topic.md) | `latest."c_rfq_topic_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_RFQ_TOPIC_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_RFQ_TOPIC.C_RFQ_TOPIC_ID](../../../source/data-model/c/c_rfq_topic.md) | `latest."c_rfq_topic_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_RFQ_TOPIC.AD_CLIENT_ID](../../../source/data-model/c/c_rfq_topic.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_RFQ_TOPIC.AD_ORG_ID](../../../source/data-model/c/c_rfq_topic.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_RFQ_TOPIC.ISACTIVE](../../../source/data-model/c/c_rfq_topic.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_RFQ_TOPIC.CREATED](../../../source/data-model/c/c_rfq_topic.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_RFQ_TOPIC.CREATEDBY](../../../source/data-model/c/c_rfq_topic.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_RFQ_TOPIC.UPDATED](../../../source/data-model/c/c_rfq_topic.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_RFQ_TOPIC.UPDATEDBY](../../../source/data-model/c/c_rfq_topic.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_RFQ_TOPIC.NAME](../../../source/data-model/c/c_rfq_topic.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_RFQ_TOPIC.DESCRIPTION](../../../source/data-model/c/c_rfq_topic.md) | `latest."description"` |
+| `ISSELFSERVICE` | `boolean` | not_null | [ADEMPIERE.C_RFQ_TOPIC.ISSELFSERVICE](../../../source/data-model/c/c_rfq_topic.md) | `CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_PRINTFORMAT_ID` | `bigint` | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID" | [ADEMPIERE.C_RFQ_TOPIC.AD_PRINTFORMAT_ID](../../../source/data-model/c/c_rfq_topic.md) | `latest."ad_printformat_id"` |
+| `C_RFQ_TOPIC_UU` | `varchar` |  | [ADEMPIERE.C_RFQ_TOPIC.C_RFQ_TOPIC_UU](../../../source/data-model/c/c_rfq_topic.md) | `latest."c_rfq_topic_uu"` |
+
+Description is given for 1 of 13 rows only: `ISSELFSERVICE` (Was entered and/or can be edited by user via Self Service).
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_RFQ_TOPIC_ID` | unique | primary-key | the source's primary key | — |
-| `C_RFQ_TOPIC_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISSELFSERVICE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_PRINTFORMAT_ID` | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID" | foreign-key | foreign key ADPRINTFORMAT_ARFQTOPIC | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_RFQ_TOPIC_ID` | unique | primary-key | the source's primary key |
+| `C_RFQ_TOPIC_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISSELFSERVICE` | not_null | not-null | the source column is NOT NULL |
+| `AD_PRINTFORMAT_ID` | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID" | foreign-key | foreign key ADPRINTFORMAT_ARFQTOPIC |
 
 ## SQL
 

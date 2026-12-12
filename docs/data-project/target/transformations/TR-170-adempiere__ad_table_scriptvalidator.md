@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.d5521f
+version: 2.a88a8e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-170 ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR
 
+How `silver_ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-170 |
-| Input | `bronze_idem_ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR` (from [ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR](../../source/tables/adempiere.ad_table_scriptvalidator.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR` (from [ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR](../../source/data-model/ad/ad_table_scriptvalidator.md)) |
 | Output | `silver_ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR` — [model page](../../target/silver/tables/adempiere__ad_table_scriptvalidator.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-098 | `ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR`.`EVENTMODELVALIDATOR`: accepted_values ['DAAC', 'DACL', 'DACO', 'DAPO', 'DAPR', 'DARA', 'DARC', 'DAVO', 'DBAC', 'DBCL', 'DBCO', 'DBPO', 'DBPR', 'DBRA', 'DBRC', 'DBVO', 'TAC', 'TACR', 'TAD', 'TAN', 'TANR', 'TBC', 'TBD', 'TBDR', 'TBN'] (from application code). | accepted_values ['DAAC', 'DACL', 'DACO', 'DAPO', 'DAPR', 'DARA', 'DARC', 'DAVO', 'DBAC', 'DBCL', 'DBCO', 'DBPO', 'DBPR', 'DBRA', 'DBRC', 'DBVO', 'TAC', 'TACR', 'TAD', 'TAN', 'TANR', 'TBC', 'TBD', 'TBDR', 'TBN']: not run |
-| CON-1023 | `silver_ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_RULE_ID`, `AD_TABLE_ID`, `AD_TABLE_SCRIPTVALIDATOR_ID`, `CREATED`, `CREATEDBY`, `EVENTMODELVALIDATOR`, `ISACTIVE`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-1868 | `silver_ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR` has one row per `AD_TABLE_SCRIPTVALIDATOR_ID`. | unique: not run |
-| CON-3132 | `ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR`.`AD_RULE_ID` references ADEMPIERE__AD_RULE."AD_RULE_ID". | relationships → ADEMPIERE__AD_RULE."AD_RULE_ID": not run |
-| CON-3133 | `ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-098 | `ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR`.`EVENTMODELVALIDATOR`: accepted values `DAAC` Document After Reactivate, `DACL` Document After Close, `DACO` Document After Complete, `DAPO` Document After Post, `DAPR` Document After Prepare, `DARA` Document After Reverse Accrual, `DARC` Document After Reverse Correct, `DAVO` Document After Void, `DBAC` Document Before Reactivate, `DBCL` Document Before Close, `DBCO` Document Before Complete, `DBPO` Document Before Post, `DBPR` Document Before Prepare, `DBRA` Document Before Reverse Accrual, `DBRC` Document Before Reverse Correct, `DBVO` Document Before Void, `TAC` Table After Change, `TACR` Table After Change Replication, `TAD` Table After Delete, `TAN` Table After New, `TANR` Table After New Replication, `TBC` Table Before Change, `TBD` Table Before Delete, `TBDR` Table Before Delete Replication, `TBN` Table Before New (from application code). | accepted values `DAAC` Document After Reactivate, `DACL` Document After Close, `DACO` Document After Complete, `DAPO` Document After Post, `DAPR` Document After Prepare, `DARA` Document After Reverse Accrual, `DARC` Document After Reverse Correct, `DAVO` Document After Void, `DBAC` Document Before Reactivate, `DBCL` Document Before Close, `DBCO` Document Before Complete, `DBPO` Document Before Post, `DBPR` Document Before Prepare, `DBRA` Document Before Reverse Accrual, `DBRC` Document Before Reverse Correct, `DBVO` Document Before Void, `TAC` Table After Change, `TACR` Table After Change Replication, `TAD` Table After Delete, `TAN` Table After New, `TANR` Table After New Replication, `TBC` Table Before Change, `TBD` Table Before Delete, `TBDR` Table Before Delete Replication, `TBN` Table Before New: not run |
+| CON-1564 | `silver_ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_RULE_ID`, `AD_TABLE_ID`, `AD_TABLE_SCRIPTVALIDATOR_ID`, `CREATED`, `CREATEDBY`, `EVENTMODELVALIDATOR`, `ISACTIVE`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2409 | `silver_ADEMPIERE.AD_TABLE_SCRIPTVALIDATOR` has one row per `AD_TABLE_SCRIPTVALIDATOR_ID`. | unique: not run |
+| CON-3673 | `ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR`.`AD_RULE_ID` references ADEMPIERE__AD_RULE."AD_RULE_ID". | relationships → ADEMPIERE__AD_RULE."AD_RULE_ID": not run |
+| CON-3674 | `ADEMPIERE__AD_TABLE_SCRIPTVALIDATOR`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_table_scriptvalidator-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

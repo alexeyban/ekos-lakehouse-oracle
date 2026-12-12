@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.f50d3c
+version: 2.d68ee2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_USERDEF_THEME_DETAIL
@@ -22,22 +22,24 @@ Application model: `org.compiere.model.X_AD_UserDef_Theme_Detail`, access level 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_userdef_theme_detail_id` | numeric(10,0) | PK | yes | Theme Customization Detail |  |  |  |
-| `ad_userdef_theme_detail_uu` | character varying(36) |  |  | AD_UserDef_Theme_Detail_UU |  |  |  |
-| `ad_userdef_theme_id` | numeric(10,0) |  | yes | Theme Customization | [AD_USERDEF_THEME](../../../source/data-model/ad/ad_userdef_theme.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `currentvalue` | character varying(255) |  | yes | Current Value |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `newvalue` | character varying(255) |  | yes | New Value |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `ad_userdef_theme_detail_id` | Theme Customization Detail | numeric(10,0) | PK | yes | Theme Customization Detail |
+| `ad_userdef_theme_detail_uu` | AD_UserDef_Theme_Detail_UU | character varying(36) |  |  | AD_UserDef_Theme_Detail_UU; default `NULL::character varying` |
+| `ad_userdef_theme_id` | Theme Customization | numeric(10,0) | → [AD_USERDEF_THEME](../../../source/data-model/ad/ad_userdef_theme.md) | yes | Theme Customization |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created |
+| `createdby` | Created By | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes | User who created this records |
+| `currentvalue` | Current Value | character varying(255) |  | yes | Current Value |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `newvalue` | New Value | character varying(255) |  | yes | New field value; default `NULL::character varying` |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -89,26 +91,29 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 16 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `modify_column` | NewValue | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `create_table` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `modify_column` | NewValue | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `modify_column` | NewValue | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `modify_column` | NewValue | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
-| 2024-11-12T11:04 | iD12 | `add_constraint` |  | IDEMPIERE-6293 |
+release: iD12 (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-6293 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `modify_column` | NewValue |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `create_table` |  |
+| 2024-11-12T11:04 | `modify_column` | NewValue |
+| 2024-11-12T11:04 | `modify_column` | NewValue |
+| 2024-11-12T11:04 | `modify_column` | NewValue |
+| 2024-11-12T11:04 | `add_constraint` |  |
+| 2024-11-12T11:04 | `add_constraint` |  |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_userdef_theme_detail.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

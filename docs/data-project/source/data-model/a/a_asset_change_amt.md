@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.be1e47
+version: 2.23eacb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_CHANGE_AMT
@@ -20,23 +20,25 @@ Area [A](../../../source/data-model/a/index.md) · class **business** (proposed)
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_change_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `c_acctschema_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `assetvalueamt` | numeric |  | yes |  |  |  |  |
-| `assetmarketvalueamt` | numeric |  | yes |  |  |  |  |
-| `assetbookvalueamt` | numeric |  | yes |  |  |  |  |
-| `assetaccumdepreciationamt` | numeric |  | yes |  |  |  |  |
+13 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+required: yes (all 13 rows).
+
+| column | type | key | notes |
+|---|---|---|---|
+| `a_asset_change_id` | numeric(10,0) | PK → [A_ASSET_CHANGE](../../../source/data-model/a/a_asset_change.md) |  |
+| `c_acctschema_id` | numeric(10,0) | PK → [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |
+| `ad_client_id` | numeric(10,0) |  |  |
+| `ad_org_id` | numeric(10,0) |  |  |
+| `isactive` | character(1) |  | default `'Y'::bpchar` |
+| `created` | timestamp without time zone |  | default `now()` |
+| `createdby` | numeric(10,0) |  |  |
+| `updated` | timestamp without time zone |  | default `now()` |
+| `updatedby` | numeric(10,0) |  |  |
+| `assetvalueamt` | numeric |  | default `0` |
+| `assetmarketvalueamt` | numeric |  | default `0` |
+| `assetbookvalueamt` | numeric |  | default `0` |
+| `assetaccumdepreciationamt` | numeric |  | default `0` |
 
 ## Check constraints
 
@@ -75,12 +77,12 @@ erDiagram
 
 4 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
 
 ## Open conflicts
 
@@ -88,8 +90,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_change_amt.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

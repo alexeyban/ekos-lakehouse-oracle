@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.363529
+version: 2.f00485
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_LABELASSIGNMENT
@@ -22,24 +22,26 @@ Application model: `org.compiere.model.X_AD_LabelAssignment`, access level 6 - S
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_labelassignment_id` | numeric(10,0) | PK | yes | Label Assignment |  |  |  |
-| `ad_labelassignment_uu` | character varying(36) |  |  | Label Assignment |  |  |  |
-| `ad_client_id` | numeric(10,0) |  |  | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `created` | timestamp without time zone |  |  | Created |  |  |  |
-| `createdby` | numeric(10,0) |  |  | Created By |  |  |  |
-| `updated` | timestamp without time zone |  |  | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  |  | Updated By |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `ad_label_id` | numeric(10,0) |  | yes | Label | [AD_LABEL](../../../source/data-model/ad/ad_label.md) |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `record_id` | numeric(10,0) |  |  | Record ID |  |  |  |
-| `record_uu` | character varying(36) |  |  | Record UUID |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_labelassignment_id` | Label Assignment | numeric(10,0) | PK | yes | Label Assignment; default `NULL::numeric` |
+| `ad_labelassignment_uu` | Label Assignment | character varying(36) |  |  | Label Assignment; default `NULL::character varying` |
+| `ad_client_id` | Tenant | numeric(10,0) |  |  | Tenant for this installation.; default `NULL::numeric` |
+| `ad_org_id` | Organization | numeric(10,0) |  |  | Organizational entity within tenant; default `NULL::numeric` |
+| `created` | Created | timestamp without time zone |  |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  |  | User who created this records; default `NULL::numeric` |
+| `updated` | Updated | timestamp without time zone |  |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  |  | User who updated this records; default `NULL::numeric` |
+| `isactive` | Active | character(1) |  |  | The record is active in the system; default `'Y'::bpchar` |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `ad_label_id` | Label | numeric(10,0) | → [AD_LABEL](../../../source/data-model/ad/ad_label.md) | yes | Record Label |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes | Database Table information |
+| `record_id` | Record ID | numeric(10,0) |  |  | Direct internal record ID |
+| `record_uu` | Record UUID | character varying(36) |  |  | Record UUID; default `NULL::character varying` |
+
+values is given for 1 of 14 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -106,8 +108,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2022-05-13T11:18 | iD10 | `add_column` | IsActive | IDEMPIERE-5259 |
 | 2022-05-13T11:18 | iD10 | `add_constraint` |  | IDEMPIERE-5259 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_labelassignment.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

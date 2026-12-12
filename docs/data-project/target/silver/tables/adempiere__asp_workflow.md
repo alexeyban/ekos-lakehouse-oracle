@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.df2b12
+version: 2.4e8606
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__ASP_WORKFLOW
 
+The silver table `silver_ADEMPIERE.ASP_WORKFLOW` holds the source table `ADEMPIERE.ASP_WORKFLOW` cleaned and typed for use: 12 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.ASP_WORKFLOW](../../../source/tables/adempiere.asp_workflow.md) |
+| Source | [ADEMPIERE.ASP_WORKFLOW](../../../source/data-model/asp/asp_workflow.md) |
 | Bronze | `bronze_idem_ADEMPIERE.ASP_WORKFLOW` |
 | Relation | `silver_ADEMPIERE.ASP_WORKFLOW` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__ASP_WORKFLOW.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.ASP_WORKFLOW.AD_CLIENT_ID](../../../source/tables/adempiere.asp_workflow.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.ASP_WORKFLOW.AD_ORG_ID](../../../source/tables/adempiere.asp_workflow.md) | `latest."ad_org_id"` |
-| `AD_WORKFLOW_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID" | [ADEMPIERE.ASP_WORKFLOW.AD_WORKFLOW_ID](../../../source/tables/adempiere.asp_workflow.md) | `latest."ad_workflow_id"` |
-| `ASP_LEVEL_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID" | [ADEMPIERE.ASP_WORKFLOW.ASP_LEVEL_ID](../../../source/tables/adempiere.asp_workflow.md) | `latest."asp_level_id"` |
-| `ASP_STATUS` | `varchar` |  | not_null, accepted_values ['H', 'S', 'U'] | [ADEMPIERE.ASP_WORKFLOW.ASP_STATUS](../../../source/tables/adempiere.asp_workflow.md) | `latest."asp_status"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.ASP_WORKFLOW.CREATED](../../../source/tables/adempiere.asp_workflow.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.ASP_WORKFLOW.CREATEDBY](../../../source/tables/adempiere.asp_workflow.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.ASP_WORKFLOW.ISACTIVE](../../../source/tables/adempiere.asp_workflow.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.ASP_WORKFLOW.UPDATED](../../../source/tables/adempiere.asp_workflow.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.ASP_WORKFLOW.UPDATEDBY](../../../source/tables/adempiere.asp_workflow.md) | `latest."updatedby"` |
-| `ASP_WORKFLOW_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.ASP_WORKFLOW.ASP_WORKFLOW_ID](../../../source/tables/adempiere.asp_workflow.md) | `latest."asp_workflow_id"` |
-| `ASP_WORKFLOW_UU` | `varchar` |  |  | [ADEMPIERE.ASP_WORKFLOW.ASP_WORKFLOW_UU](../../../source/tables/adempiere.asp_workflow.md) | `latest."asp_workflow_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.ASP_WORKFLOW.AD_CLIENT_ID](../../../source/data-model/asp/asp_workflow.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.ASP_WORKFLOW.AD_ORG_ID](../../../source/data-model/asp/asp_workflow.md) | `latest."ad_org_id"` |
+| `AD_WORKFLOW_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID" | [ADEMPIERE.ASP_WORKFLOW.AD_WORKFLOW_ID](../../../source/data-model/asp/asp_workflow.md) | `latest."ad_workflow_id"` |
+| `ASP_LEVEL_ID` | `bigint` | not_null, relationships → ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID" | [ADEMPIERE.ASP_WORKFLOW.ASP_LEVEL_ID](../../../source/data-model/asp/asp_workflow.md) | `latest."asp_level_id"` |
+| `ASP_STATUS` | `varchar` | not_null, accepted values `H` Hide, `S` Show, `U` Undefined | [ADEMPIERE.ASP_WORKFLOW.ASP_STATUS](../../../source/data-model/asp/asp_workflow.md) | `latest."asp_status"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.ASP_WORKFLOW.CREATED](../../../source/data-model/asp/asp_workflow.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.ASP_WORKFLOW.CREATEDBY](../../../source/data-model/asp/asp_workflow.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.ASP_WORKFLOW.ISACTIVE](../../../source/data-model/asp/asp_workflow.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.ASP_WORKFLOW.UPDATED](../../../source/data-model/asp/asp_workflow.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.ASP_WORKFLOW.UPDATEDBY](../../../source/data-model/asp/asp_workflow.md) | `latest."updatedby"` |
+| `ASP_WORKFLOW_ID` | `bigint` | unique, not_null | [ADEMPIERE.ASP_WORKFLOW.ASP_WORKFLOW_ID](../../../source/data-model/asp/asp_workflow.md) | `latest."asp_workflow_id"` |
+| `ASP_WORKFLOW_UU` | `varchar` |  | [ADEMPIERE.ASP_WORKFLOW.ASP_WORKFLOW_UU](../../../source/data-model/asp/asp_workflow.md) | `latest."asp_workflow_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_WORKFLOW_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_WORKFLOW_ID` | relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID" | foreign-key | foreign key ADWORKFLOW_ASPWORKFLOW | — |
-| `ASP_LEVEL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_LEVEL_ID` | relationships → ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID" | foreign-key | foreign key ASPLEVEL_ASPWORKFLOW | — |
-| `ASP_STATUS` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_STATUS` | accepted_values ['H', 'S', 'U'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_WORKFLOW_ID` | unique | primary-key | the source's primary key | — |
-| `ASP_WORKFLOW_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_WORKFLOW_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_WORKFLOW_ID` | relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID" | foreign-key | foreign key ADWORKFLOW_ASPWORKFLOW |
+| `ASP_LEVEL_ID` | not_null | not-null | the source column is NOT NULL |
+| `ASP_LEVEL_ID` | relationships → ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID" | foreign-key | foreign key ASPLEVEL_ASPWORKFLOW |
+| `ASP_STATUS` | not_null | not-null | the source column is NOT NULL |
+| `ASP_STATUS` | accepted values `H` Hide, `S` Show, `U` Undefined | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ASP_WORKFLOW_ID` | unique | primary-key | the source's primary key |
+| `ASP_WORKFLOW_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

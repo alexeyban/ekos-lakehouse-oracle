@@ -76,7 +76,8 @@ columns:
   - '7'
   rules:
   - id: DQ-3295
-    expression: ACCESSLEVEL IN ('1', '2', '3', '4', '6', '7')
+    expression: ACCESSLEVEL is one of 1 Organization, 2 Client only, 3 Client+Organization, 4 System only, 6 System+Client,
+      7 All
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_RULE.ACCESSLEVEL
@@ -156,7 +157,8 @@ columns:
   - T
   rules:
   - id: DQ-3303
-    expression: EVENTTYPE IN ('C', 'D', 'H', 'L', 'M', 'P', 'R', 'T')
+    expression: EVENTTYPE is one of C Callout, D Model Validator Document Event, H Human Resource &amp; Payroll, L Model Validator
+      Login Event, M Measure for Performance Analysis, P Process, R GL Reconciliation, T Model Validator Table Event
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_RULE.EVENTTYPE
@@ -217,7 +219,7 @@ columns:
   - S
   rules:
   - id: DQ-3306
-    expression: RULETYPE IN ('A', 'Q', 'R', 'S')
+    expression: RULETYPE is one of A Aspect Orient Program, Q SQL, R JSR 94 Rule Engine API, S JSR 223 Scripting APIs
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_RULE.RULETYPE

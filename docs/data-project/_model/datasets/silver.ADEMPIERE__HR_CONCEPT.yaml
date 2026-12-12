@@ -25,7 +25,7 @@ columns:
   - N
   rules:
   - id: DQ-11216
-    expression: ACCOUNTSIGN IN ('C', 'D', 'N')
+    expression: ACCOUNTSIGN is one of C Credit, D Debit, N Natural
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.HR_CONCEPT.ACCOUNTSIGN
@@ -251,7 +251,7 @@ columns:
   - R
   rules:
   - id: DQ-11232
-    expression: TYPE IN ('C', 'E', 'I', 'R')
+    expression: TYPE is one of C Concept, E Rule Engine, I Information, R Reference
     dimension: Validity
   - id: DQ-11233
     expression: TYPE IS NOT NULL
@@ -354,7 +354,7 @@ columns:
   - T
   rules:
   - id: DQ-11220
-    expression: COLUMNTYPE IN ('A', 'D', 'Q', 'T')
+    expression: COLUMNTYPE is one of A Amount, D Date, Q Quantity, T Text
     dimension: Validity
   - id: DQ-11221
     expression: COLUMNTYPE IS NOT NULL

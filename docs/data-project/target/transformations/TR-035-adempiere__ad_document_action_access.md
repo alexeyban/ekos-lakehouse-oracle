@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.3b24c6
+version: 2.0ed61a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-035 ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS
 
+How `silver_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-035 |
-| Input | `bronze_idem_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` (from [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS](../../source/tables/adempiere.ad_document_action_access.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` (from [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS](../../source/data-model/ad/ad_document_action_access.md)) |
 | Output | `silver_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` — [model page](../../target/silver/tables/adempiere__ad_document_action_access.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -38,11 +40,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1734 | `silver_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` has one row per `AD_ROLE_ID`, `C_DOCTYPE_ID`, `AD_REF_LIST_ID`. | unique combination (AD_ROLE_ID, C_DOCTYPE_ID, AD_REF_LIST_ID): not run |
-| CON-2659 | `ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS`.`AD_REF_LIST_ID` references ADEMPIERE__AD_REF_LIST."AD_REF_LIST_ID". | relationships → ADEMPIERE__AD_REF_LIST."AD_REF_LIST_ID": not run |
-| CON-2660 | `ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-2661 | `ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-888 | `silver_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REF_LIST_ID`, `AD_ROLE_ID`, `CREATED`, `CREATEDBY`, `C_DOCTYPE_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-1429 | `silver_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REF_LIST_ID`, `AD_ROLE_ID`, `CREATED`, `CREATEDBY`, `C_DOCTYPE_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2275 | `silver_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` has one row per `AD_ROLE_ID`, `C_DOCTYPE_ID`, `AD_REF_LIST_ID`. | unique combination (AD_ROLE_ID, C_DOCTYPE_ID, AD_REF_LIST_ID): not run |
+| CON-3200 | `ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS`.`AD_REF_LIST_ID` references ADEMPIERE__AD_REF_LIST."AD_REF_LIST_ID". | relationships → ADEMPIERE__AD_REF_LIST."AD_REF_LIST_ID": not run |
+| CON-3201 | `ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
+| CON-3202 | `ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
 
 ## Error handling
 
@@ -55,8 +57,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_document_action_access-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

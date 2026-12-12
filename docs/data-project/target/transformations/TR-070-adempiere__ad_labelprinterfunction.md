@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.004729
+version: 2.2a0bc2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-070 ADEMPIERE__AD_LABELPRINTERFUNCTION
 
+How `silver_ADEMPIERE.AD_LABELPRINTERFUNCTION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-070 |
-| Input | `bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION` (from [ADEMPIERE.AD_LABELPRINTERFUNCTION](../../source/tables/adempiere.ad_labelprinterfunction.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_LABELPRINTERFUNCTION` (from [ADEMPIERE.AD_LABELPRINTERFUNCTION](../../source/data-model/ad/ad_labelprinterfunction.md)) |
 | Output | `silver_ADEMPIERE.AD_LABELPRINTERFUNCTION` — [model page](../../target/silver/tables/adempiere__ad_labelprinterfunction.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1769 | `silver_ADEMPIERE.AD_LABELPRINTERFUNCTION` has one row per `AD_LABELPRINTERFUNCTION_ID`. | unique: not run |
-| CON-2771 | `ADEMPIERE__AD_LABELPRINTERFUNCTION`.`AD_LABELPRINTER_ID` references ADEMPIERE__AD_LABELPRINTER."AD_LABELPRINTER_ID". | relationships → ADEMPIERE__AD_LABELPRINTER."AD_LABELPRINTER_ID": not run |
-| CON-923 | `silver_ADEMPIERE.AD_LABELPRINTERFUNCTION`: `AD_CLIENT_ID`, `AD_LABELPRINTERFUNCTION_ID`, `AD_LABELPRINTER_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISXYPOSITION`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-1464 | `silver_ADEMPIERE.AD_LABELPRINTERFUNCTION`: `AD_CLIENT_ID`, `AD_LABELPRINTERFUNCTION_ID`, `AD_LABELPRINTER_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISXYPOSITION`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2310 | `silver_ADEMPIERE.AD_LABELPRINTERFUNCTION` has one row per `AD_LABELPRINTERFUNCTION_ID`. | unique: not run |
+| CON-3312 | `ADEMPIERE__AD_LABELPRINTERFUNCTION`.`AD_LABELPRINTER_ID` references ADEMPIERE__AD_LABELPRINTER."AD_LABELPRINTER_ID". | relationships → ADEMPIERE__AD_LABELPRINTER."AD_LABELPRINTER_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_labelprinterfunction-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

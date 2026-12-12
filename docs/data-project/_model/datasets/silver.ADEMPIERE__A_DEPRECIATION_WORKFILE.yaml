@@ -162,7 +162,7 @@ columns:
   - S
   rules:
   - id: DQ-5912
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_WORKFILE.POSTINGTYPE
@@ -567,7 +567,7 @@ columns:
   - T
   rules:
   - id: DQ-5906
-    expression: A_TIP_FINANTARE IN ('C', 'P', 'T')
+    expression: A_TIP_FINANTARE is one of C Cofinantare, P Proprie, T Terti
     dimension: Validity
   - id: DQ-5907
     expression: A_TIP_FINANTARE IS NOT NULL

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.952bd5
+version: 2.39f144
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__PP_ORDER_BOMLINE_TRL
 
+The silver table `silver_ADEMPIERE.PP_ORDER_BOMLINE_TRL` holds the source table `ADEMPIERE.PP_ORDER_BOMLINE_TRL` cleaned and typed for use: 13 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.PP_ORDER_BOMLINE_TRL](../../../source/tables/adempiere.pp_order_bomline_trl.md) |
+| Source | [ADEMPIERE.PP_ORDER_BOMLINE_TRL](../../../source/data-model/pp/pp_order_bomline_trl.md) |
 | Bronze | `bronze_idem_ADEMPIERE.PP_ORDER_BOMLINE_TRL` |
 | Relation | `silver_ADEMPIERE.PP_ORDER_BOMLINE_TRL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PP_ORDER_BOMLINE_TRL.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.AD_CLIENT_ID](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."ad_client_id"` |
-| `AD_LANGUAGE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.AD_LANGUAGE](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."ad_language"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.AD_ORG_ID](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.CREATED](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.CREATEDBY](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.DESCRIPTION](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.HELP](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.ISACTIVE](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISTRANSLATED` | `boolean` |  | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.ISTRANSLATED](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `PP_ORDER_BOMLINE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__PP_ORDER_BOMLINE."PP_ORDER_BOMLINE_ID" | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.PP_ORDER_BOMLINE_ID](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."pp_order_bomline_id"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.UPDATED](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.UPDATEDBY](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."updatedby"` |
-| `PP_ORDER_BOMLINE_TRL_UU` | `varchar` |  |  | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.PP_ORDER_BOMLINE_TRL_UU](../../../source/tables/adempiere.pp_order_bomline_trl.md) | `latest."pp_order_bomline_trl_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.AD_CLIENT_ID](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."ad_client_id"` |
+| `AD_LANGUAGE` | `varchar` | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.AD_LANGUAGE](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."ad_language"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.AD_ORG_ID](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.CREATED](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.CREATEDBY](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.DESCRIPTION](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.HELP](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.ISACTIVE](../../../source/data-model/pp/pp_order_bomline_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISTRANSLATED` | `boolean` | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.ISTRANSLATED](../../../source/data-model/pp/pp_order_bomline_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `PP_ORDER_BOMLINE_ID` | `bigint` | not_null, relationships → ADEMPIERE__PP_ORDER_BOMLINE."PP_ORDER_BOMLINE_ID" | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.PP_ORDER_BOMLINE_ID](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."pp_order_bomline_id"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.UPDATED](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.UPDATEDBY](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."updatedby"` |
+| `PP_ORDER_BOMLINE_TRL_UU` | `varchar` |  | [ADEMPIERE.PP_ORDER_BOMLINE_TRL.PP_ORDER_BOMLINE_TRL_UU](../../../source/data-model/pp/pp_order_bomline_trl.md) | `latest."pp_order_bomline_trl_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_LANGUAGE, PP_ORDER_BOMLINE_ID) | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGU_PPORDERBOMLINETRL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL | — |
-| `PP_ORDER_BOMLINE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `PP_ORDER_BOMLINE_ID` | relationships → ADEMPIERE__PP_ORDER_BOMLINE."PP_ORDER_BOMLINE_ID" | foreign-key | foreign key PPORDERBOMLINE_PPORDERBOMLINET | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_LANGUAGE, PP_ORDER_BOMLINE_ID) | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGU_PPORDERBOMLINETRL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL |
+| `PP_ORDER_BOMLINE_ID` | not_null | not-null | the source column is NOT NULL |
+| `PP_ORDER_BOMLINE_ID` | relationships → ADEMPIERE__PP_ORDER_BOMLINE."PP_ORDER_BOMLINE_ID" | foreign-key | foreign key PPORDERBOMLINE_PPORDERBOMLINET |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.972671
+version: 2.ec8472
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_BANKTRANSFER
@@ -22,44 +22,44 @@ Application model: `org.compiere.model.X_C_BankTransfer`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_banktransfer_id` | numeric(10,0) | PK | yes | Bank Transfer |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `docaction` | character(2) |  | yes | Document Action |  |  |  |
-| `docstatus` | character(2) |  | yes | Document Status |  |  |  |
-| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `c_banktransfer_uu` | character varying(36) |  |  | C_BankTransfer_UU |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `paydate` | timestamp without time zone |  | yes | Payment date |  |  |  |
-| `from_c_bankaccount_id` | numeric(10,0) |  | yes | From Bank Account | [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  |
-| `from_ad_org_id` | numeric(10,0) |  | yes | From Organization |  |  |  |
-| `from_c_charge_id` | numeric(10,0) |  | yes | From Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `from_c_currency_id` | numeric(10,0) |  | yes | From Bank Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `from_amt` | numeric |  | yes | From Amount |  |  |  |
-| `to_c_bankaccount_id` | numeric(10,0) |  | yes | To Bank Account | [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  |
-| `to_ad_org_id` | numeric(10,0) |  | yes | To Organization |  |  |  |
-| `to_c_charge_id` | numeric(10,0) |  | yes | To Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `to_c_currency_id` | numeric(10,0) |  | yes | To Bank Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `to_amt` | numeric |  | yes | To Amount |  |  |  |
-| `rate` | numeric |  | yes | Rate |  |  |  |
-| `from_tendertype` | character(1) |  | yes | From Tender Type |  |  |  |
-| `to_tendertype` | character(1) |  | yes | To Tender Type |  |  |  |
-| `to_c_bpartner_id` | numeric(10,0) |  | yes | To Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `from_c_bpartner_id` | numeric(10,0) |  | yes | From Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `dateacct` | timestamp without time zone |  | yes | Account Date |  |  |  |
-| `c_conversiontype_id` | numeric(10,0) |  |  | Currency Type | [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |  |  |
-| `isoverridecurrencyrate` | character(1) |  | yes | Override Currency Conversion Rate |  |  |  |
+34 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_banktransfer_id` | Bank Transfer | numeric(10,0) | PK | yes |  | Bank Transfer |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `docaction` | Document Action | character(2) |  | yes | `--` &lt;None&gt;, `AP` Approve, `CL` Close, [11 more](#codes) | The targeted status of the document; default `'CO'::bpchar` |
+| `docstatus` | Document Status | character(2) |  | yes | `??` Unknown, `AP` Approved, `CL` Closed, [9 more](#codes) | The current status of the document; default `'DR'::bpchar` |
+| `documentno` | Document No | character varying(30) |  | yes |  | Document sequence number of the document |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `c_banktransfer_uu` | C_BankTransfer_UU | character varying(36) |  |  |  | C_BankTransfer_UU; default `NULL::character varying` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now; default `NULL::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `paydate` | Payment date | timestamp without time zone |  | yes |  | Date Payment made |
+| `from_c_bankaccount_id` | From Bank Account | numeric(10,0) | → [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) | yes |  | From Bank Account |
+| `from_ad_org_id` | From Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | From Organization |
+| `from_c_charge_id` | From Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) | yes |  | From Charge |
+| `from_c_currency_id` | From Bank Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes |  | From Bank Currency |
+| `from_amt` | From Amount | numeric |  | yes |  | From Amount |
+| `to_c_bankaccount_id` | To Bank Account | numeric(10,0) | → [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) (code) | yes |  | To Bank Account |
+| `to_ad_org_id` | To Organization | numeric(10,0) |  | yes |  | To Organization |
+| `to_c_charge_id` | To Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) (code) | yes |  | To Charge |
+| `to_c_currency_id` | To Bank Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) (code) | yes |  | To Bank Currency |
+| `to_amt` | To Amount | numeric |  | yes |  | To Amount |
+| `rate` | Rate | numeric |  | yes |  | Rate or Tax or Exchange |
+| `from_tendertype` | From Tender Type | character(1) |  | yes | `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, [3 more](#codes) | From Tender Type; default `'A'::bpchar` |
+| `to_tendertype` | To Tender Type | character(1) |  | yes | `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, [3 more](#codes) | To Tender Type; default `'D'::bpchar` |
+| `to_c_bpartner_id` | To Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) (code) | yes |  | Identifies a Business Partner; default `NULL::numeric` |
+| `from_c_bpartner_id` | From Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | yes |  | Identifies a Business Partner; default `NULL::numeric` |
+| `dateacct` | Account Date | timestamp without time zone |  | yes |  | Accounting Date |
+| `c_conversiontype_id` | Currency Type | numeric(10,0) | → [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |  |  | Currency Conversion Rate Type |
+| `isoverridecurrencyrate` | Override Currency Conversion Rate | character(1) |  | yes | `Y` yes, `N` no | Override Currency Conversion Rate; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -74,14 +74,16 @@ Application model: `org.compiere.model.X_C_BankTransfer`, access level 1 - Org.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | c_banktransfer.from_ad_org_id → ad_org.ad_org_id | NO ACTION |
-| [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) | c_banktransfer.from_c_bankaccount_id → c_bankaccount.c_bankaccount_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | c_banktransfer.from_c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_CHARGE](../../../source/data-model/c/c_charge.md) | c_banktransfer.from_c_charge_id → c_charge.c_charge_id | NO ACTION |
-| [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) | c_banktransfer.c_conversiontype_id → c_conversiontype.c_conversiontype_id | NO ACTION |
-| [C_CURRENCY](../../../source/data-model/c/c_currency.md) | c_banktransfer.from_c_currency_id → c_currency.c_currency_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | c_banktransfer.from_ad_org_id → ad_org.ad_org_id |
+| [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) | c_banktransfer.from_c_bankaccount_id → c_bankaccount.c_bankaccount_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | c_banktransfer.from_c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_CHARGE](../../../source/data-model/c/c_charge.md) | c_banktransfer.from_c_charge_id → c_charge.c_charge_id |
+| [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) | c_banktransfer.c_conversiontype_id → c_conversiontype.c_conversiontype_id |
+| [C_CURRENCY](../../../source/data-model/c/c_currency.md) | c_banktransfer.from_c_currency_id → c_currency.c_currency_id |
 
 **Declared — referenced by**
 
@@ -101,6 +103,51 @@ erDiagram
   C_CONVERSIONTYPE ||--o{ C_BANKTRANSFER : ""
   C_CURRENCY ||--o{ C_BANKTRANSFER : ""
 ```
+
+## Codes
+
+The values the application's code names for 4 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DOCACTION` | `--` | &lt;None&gt; |
+| `DOCACTION` | `AP` | Approve |
+| `DOCACTION` | `CL` | Close |
+| `DOCACTION` | `CO` | Complete |
+| `DOCACTION` | `IN` | Invalidate |
+| `DOCACTION` | `PO` | Post |
+| `DOCACTION` | `PR` | Prepare |
+| `DOCACTION` | `RA` | Reverse - Accrual |
+| `DOCACTION` | `RC` | Reverse - Correct |
+| `DOCACTION` | `RE` | Re-activate |
+| `DOCACTION` | `RJ` | Reject |
+| `DOCACTION` | `VO` | Void |
+| `DOCACTION` | `WC` | Wait Complete |
+| `DOCACTION` | `XL` | Unlock |
+| `DOCSTATUS` | `??` | Unknown |
+| `DOCSTATUS` | `AP` | Approved |
+| `DOCSTATUS` | `CL` | Closed |
+| `DOCSTATUS` | `CO` | Completed |
+| `DOCSTATUS` | `DR` | Drafted |
+| `DOCSTATUS` | `IN` | Invalid |
+| `DOCSTATUS` | `IP` | In Progress |
+| `DOCSTATUS` | `NA` | Not Approved |
+| `DOCSTATUS` | `RE` | Reversed |
+| `DOCSTATUS` | `VO` | Voided |
+| `DOCSTATUS` | `WC` | Waiting Confirmation |
+| `DOCSTATUS` | `WP` | Waiting Payment |
+| `FROM_TENDERTYPE` | `A` | Direct Deposit |
+| `FROM_TENDERTYPE` | `C` | Credit Card |
+| `FROM_TENDERTYPE` | `D` | Direct Debit |
+| `FROM_TENDERTYPE` | `K` | Check |
+| `FROM_TENDERTYPE` | `T` | Account |
+| `FROM_TENDERTYPE` | `X` | Cash |
+| `TO_TENDERTYPE` | `A` | Direct Deposit |
+| `TO_TENDERTYPE` | `C` | Credit Card |
+| `TO_TENDERTYPE` | `D` | Direct Debit |
+| `TO_TENDERTYPE` | `K` | Check |
+| `TO_TENDERTYPE` | `T` | Account |
+| `TO_TENDERTYPE` | `X` | Cash |
 
 ## How it changes
 
@@ -139,8 +186,7 @@ erDiagram
 | `model_column_missing` | `columns.From_DocType_ID` | unexplained |
 | `model_column_missing` | `columns.To_DocType_ID` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_banktransfer.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -194,7 +194,7 @@ columns:
   - P
   rules:
   - id: DQ-6294
-    expression: CONFIDENTIALTYPE IN ('A', 'C', 'I', 'P')
+    expression: CONFIDENTIALTYPE is one of A Public Information, C Partner Confidential, I Internal, P Private Information
     dimension: Validity
   - id: DQ-6295
     expression: CONFIDENTIALTYPE IS NOT NULL
@@ -230,7 +230,7 @@ columns:
   - N
   rules:
   - id: DQ-6300
-    expression: MODERATIONTYPE IN ('A', 'B', 'N')
+    expression: MODERATIONTYPE is one of A After Publishing, B Before Publishing, N Not moderated
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.CM_CHAT.MODERATIONTYPE

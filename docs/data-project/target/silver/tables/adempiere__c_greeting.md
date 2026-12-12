@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.9970be
+version: 2.0990a2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_GREETING
 
+The silver table `silver_ADEMPIERE.C_GREETING` holds the source table `ADEMPIERE.C_GREETING` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_GREETING](../../../source/tables/adempiere.c_greeting.md) |
+| Source | [ADEMPIERE.C_GREETING](../../../source/data-model/c/c_greeting.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_GREETING` |
 | Relation | `silver_ADEMPIERE.C_GREETING` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_GREETING.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_GREETING_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_GREETING.C_GREETING_ID](../../../source/tables/adempiere.c_greeting.md) | `latest."c_greeting_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_GREETING.AD_CLIENT_ID](../../../source/tables/adempiere.c_greeting.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_GREETING.AD_ORG_ID](../../../source/tables/adempiere.c_greeting.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_GREETING.ISACTIVE](../../../source/tables/adempiere.c_greeting.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_GREETING.CREATED](../../../source/tables/adempiere.c_greeting.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_GREETING.CREATEDBY](../../../source/tables/adempiere.c_greeting.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_GREETING.UPDATED](../../../source/tables/adempiere.c_greeting.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_GREETING.UPDATEDBY](../../../source/tables/adempiere.c_greeting.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_GREETING.NAME](../../../source/tables/adempiere.c_greeting.md) | `latest."name"` |
-| `GREETING` | `varchar` |  |  | [ADEMPIERE.C_GREETING.GREETING](../../../source/tables/adempiere.c_greeting.md) | `latest."greeting"` |
-| `ISFIRSTNAMEONLY` | `boolean` |  | not_null | [ADEMPIERE.C_GREETING.ISFIRSTNAMEONLY](../../../source/tables/adempiere.c_greeting.md) | `CASE latest."isfirstnameonly" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.C_GREETING.ISDEFAULT](../../../source/tables/adempiere.c_greeting.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_GREETING_UU` | `varchar` |  |  | [ADEMPIERE.C_GREETING.C_GREETING_UU](../../../source/tables/adempiere.c_greeting.md) | `latest."c_greeting_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_GREETING_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_GREETING.C_GREETING_ID](../../../source/data-model/c/c_greeting.md) | `latest."c_greeting_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_GREETING.AD_CLIENT_ID](../../../source/data-model/c/c_greeting.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_GREETING.AD_ORG_ID](../../../source/data-model/c/c_greeting.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_GREETING.ISACTIVE](../../../source/data-model/c/c_greeting.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_GREETING.CREATED](../../../source/data-model/c/c_greeting.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_GREETING.CREATEDBY](../../../source/data-model/c/c_greeting.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_GREETING.UPDATED](../../../source/data-model/c/c_greeting.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_GREETING.UPDATEDBY](../../../source/data-model/c/c_greeting.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_GREETING.NAME](../../../source/data-model/c/c_greeting.md) | `latest."name"` |
+| `GREETING` | `varchar` |  | [ADEMPIERE.C_GREETING.GREETING](../../../source/data-model/c/c_greeting.md) | `latest."greeting"` |
+| `ISFIRSTNAMEONLY` | `boolean` | not_null | [ADEMPIERE.C_GREETING.ISFIRSTNAMEONLY](../../../source/data-model/c/c_greeting.md) | `CASE latest."isfirstnameonly" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.C_GREETING.ISDEFAULT](../../../source/data-model/c/c_greeting.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_GREETING_UU` | `varchar` |  | [ADEMPIERE.C_GREETING.C_GREETING_UU](../../../source/data-model/c/c_greeting.md) | `latest."c_greeting_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_GREETING_ID` | unique | primary-key | the source's primary key | — |
-| `C_GREETING_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISFIRSTNAMEONLY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_GREETING_ID` | unique | primary-key | the source's primary key |
+| `C_GREETING_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISFIRSTNAMEONLY` | not_null | not-null | the source column is NOT NULL |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

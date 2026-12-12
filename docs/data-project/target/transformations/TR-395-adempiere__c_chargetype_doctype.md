@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.89f363
+version: 2.0bbbd0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-395 ADEMPIERE__C_CHARGETYPE_DOCTYPE
 
+How `silver_ADEMPIERE.C_CHARGETYPE_DOCTYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-395 |
-| Input | `bronze_idem_ADEMPIERE.C_CHARGETYPE_DOCTYPE` (from [ADEMPIERE.C_CHARGETYPE_DOCTYPE](../../source/tables/adempiere.c_chargetype_doctype.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_CHARGETYPE_DOCTYPE` (from [ADEMPIERE.C_CHARGETYPE_DOCTYPE](../../source/data-model/c/c_chargetype_doctype.md)) |
 | Output | `silver_ADEMPIERE.C_CHARGETYPE_DOCTYPE` — [model page](../../target/silver/tables/adempiere__c_chargetype_doctype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,10 +47,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1247 | `silver_ADEMPIERE.C_CHARGETYPE_DOCTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_CHARGETYPE_ID`, `C_DOCTYPE_ID`, `ISACTIVE`, `ISALLOWNEGATIVE`, `ISALLOWPOSITIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2091 | `silver_ADEMPIERE.C_CHARGETYPE_DOCTYPE` has one row per `C_CHARGETYPE_ID`, `C_DOCTYPE_ID`. | unique combination (C_CHARGETYPE_ID, C_DOCTYPE_ID): not run |
-| CON-4002 | `ADEMPIERE__C_CHARGETYPE_DOCTYPE`.`C_CHARGETYPE_ID` references ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID". | relationships → ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID": not run |
-| CON-4003 | `ADEMPIERE__C_CHARGETYPE_DOCTYPE`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
+| CON-1788 | `silver_ADEMPIERE.C_CHARGETYPE_DOCTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_CHARGETYPE_ID`, `C_DOCTYPE_ID`, `ISACTIVE`, `ISALLOWNEGATIVE`, `ISALLOWPOSITIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2632 | `silver_ADEMPIERE.C_CHARGETYPE_DOCTYPE` has one row per `C_CHARGETYPE_ID`, `C_DOCTYPE_ID`. | unique combination (C_CHARGETYPE_ID, C_DOCTYPE_ID): not run |
+| CON-4543 | `ADEMPIERE__C_CHARGETYPE_DOCTYPE`.`C_CHARGETYPE_ID` references ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID". | relationships → ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID": not run |
+| CON-4544 | `ADEMPIERE__C_CHARGETYPE_DOCTYPE`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_chargetype_doctype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

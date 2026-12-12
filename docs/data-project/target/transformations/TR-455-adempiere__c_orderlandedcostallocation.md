@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c55c43
+version: 2.b30afb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-455 ADEMPIERE__C_ORDERLANDEDCOSTALLOCATION
 
+How `silver_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-455 |
-| Input | `bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION` (from [ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION](../../source/tables/adempiere.c_orderlandedcostallocation.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION` (from [ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION](../../source/data-model/c/c_orderlandedcostallocation.md)) |
 | Output | `silver_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION` — [model page](../../target/silver/tables/adempiere__c_orderlandedcostallocation.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1307 | `silver_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMT`, `BASE`, `CREATED`, `CREATEDBY`, `C_ORDERLANDEDCOSTALLOCATION_ID`, `C_ORDERLANDEDCOST_ID`, `C_ORDERLINE_ID`, `ISACTIVE`, `PROCESSED`, `QTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2151 | `silver_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION` has one row per `C_ORDERLANDEDCOSTALLOCATION_ID`. | unique: not run |
-| CON-4280 | `ADEMPIERE__C_ORDERLANDEDCOSTALLOCATION`.`C_ORDERLANDEDCOST_ID` references ADEMPIERE__C_ORDERLANDEDCOST."C_ORDERLANDEDCOST_ID". | relationships → ADEMPIERE__C_ORDERLANDEDCOST."C_ORDERLANDEDCOST_ID": not run |
-| CON-4281 | `ADEMPIERE__C_ORDERLANDEDCOSTALLOCATION`.`C_ORDERLINE_ID` references ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID". | relationships → ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID": not run |
+| CON-1848 | `silver_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMT`, `BASE`, `CREATED`, `CREATEDBY`, `C_ORDERLANDEDCOSTALLOCATION_ID`, `C_ORDERLANDEDCOST_ID`, `C_ORDERLINE_ID`, `ISACTIVE`, `PROCESSED`, `QTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2692 | `silver_ADEMPIERE.C_ORDERLANDEDCOSTALLOCATION` has one row per `C_ORDERLANDEDCOSTALLOCATION_ID`. | unique: not run |
+| CON-4821 | `ADEMPIERE__C_ORDERLANDEDCOSTALLOCATION`.`C_ORDERLANDEDCOST_ID` references ADEMPIERE__C_ORDERLANDEDCOST."C_ORDERLANDEDCOST_ID". | relationships → ADEMPIERE__C_ORDERLANDEDCOST."C_ORDERLANDEDCOST_ID": not run |
+| CON-4822 | `ADEMPIERE__C_ORDERLANDEDCOSTALLOCATION`.`C_ORDERLINE_ID` references ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID". | relationships → ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_orderlandedcostallocation-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

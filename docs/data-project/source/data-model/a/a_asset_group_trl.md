@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.370aa9
+version: 2.4d9d9d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_GROUP_TRL
@@ -20,24 +20,24 @@ Area [A](../../../source/data-model/a/index.md) · class **translation** (propos
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_group_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `a_asset_group_trl_uu` | character varying(36) |  |  |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_language` | character varying(6) | PK | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `description` | character varying(255) |  |  |  |  |  |  |
-| `help` | character varying(2000) |  |  |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `istranslated` | character(1) |  | yes |  |  |  |  |
-| `name` | character varying(60) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `a_asset_group_id` | numeric(10,0) | PK → [A_ASSET_GROUP](../../../source/data-model/a/a_asset_group.md) | yes |  |
+| `a_asset_group_trl_uu` | character varying(36) |  |  | default `NULL::character varying` |
+| `ad_client_id` | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  |
+| `ad_language` | character varying(6) | PK → [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) | yes |  |
+| `ad_org_id` | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  |
+| `created` | timestamp without time zone |  | yes |  |
+| `createdby` | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  |
+| `description` | character varying(255) |  |  | default `NULL::character varying` |
+| `help` | character varying(2000) |  |  | default `NULL::character varying` |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `istranslated` | character(1) |  | yes | default `'N'::bpchar` |
+| `name` | character varying(60) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes |  |
+| `updatedby` | numeric(10,0) |  | yes |  |
 
 ## Check constraints
 
@@ -107,8 +107,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_group_trl.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.537cc6
+version: 2.ce85a6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_FIELD
@@ -22,70 +22,70 @@ Application model: `org.compiere.model.X_AD_Field`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_field_id` | numeric(10,0) | PK | yes | Field |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `iscentrallymaintained` | character(1) |  | yes | Centrally maintained |  |  |  |
-| `ad_tab_id` | numeric(10,0) |  | yes | Tab | [AD_TAB](../../../source/data-model/ad/ad_tab.md) |  |  |
-| `ad_column_id` | numeric(10,0) |  |  | Column | [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  |
-| `ad_fieldgroup_id` | numeric(10,0) |  |  | Field Group | [AD_FIELDGROUP](../../../source/data-model/ad/ad_fieldgroup.md) |  |  |
-| `isdisplayed` | character(1) |  | yes | Displayed |  |  |  |
-| `displaylogic` | character varying(2000) |  |  | Display Logic |  |  |  |
-| `displaylength` | numeric(10,0) |  |  | Display Length |  |  |  |
-| `isreadonly` | character(1) |  | yes | Read Only |  |  |  |
-| `seqno` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `sortno` | numeric(10,0) |  |  | Record Sort No |  |  |  |
-| `issameline` | character(1) |  | yes | Same Line |  |  |  |
-| `isheading` | character(1) |  | yes | Heading only |  |  |  |
-| `isfieldonly` | character(1) |  | yes | Field Only |  |  |  |
-| `isencrypted` | character(1) |  | yes | Encrypted |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `obscuretype` | character(3) |  |  | Obscure |  |  |  |
-| `ad_reference_id` | numeric(10,0) |  |  | Reference | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ismandatory` | character(1) |  |  | Mandatory |  |  |  |
-| `included_tab_id` | numeric(10,0) |  |  | Included Tab | [AD_TAB](../../../source/data-model/ad/ad_tab.md) |  |  |
-| `defaultvalue` | character varying(2000) |  |  | Default Logic |  |  |  |
-| `ad_reference_value_id` | numeric(10,0) |  |  | Reference Key | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ad_val_rule_id` | numeric(10,0) |  |  | Dynamic Validation | [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  |
-| `infofactoryclass` | character varying(255) |  |  |  |  |  |  |
-| `ad_field_uu` | character varying(36) |  |  | AD_Field_UU |  |  |  |
-| `isallowcopy` | character(1) |  |  | Allow Copy |  |  |  |
-| `seqnogrid` | numeric(10,0) |  |  | Grid Sequence No |  |  |  |
-| `isdisplayedgrid` | character(1) |  |  | Show in Grid |  |  |  |
-| `xposition` | numeric(10,0) |  |  | X Position |  |  |  |
-| `numlines` | numeric(10,0) |  |  | Number of Lines |  |  |  |
-| `columnspan` | numeric(10,0) |  |  | Column Span |  |  |  |
-| `isquickentry` | character(1) |  | yes | Quick Entry |  |  |  |
-| `isupdateable` | character(1) |  |  | Updatable |  |  |  |
-| `isalwaysupdateable` | character(1) |  |  | Always Updatable |  |  |  |
-| `mandatorylogic` | character varying(2000) |  |  | Mandatory Logic |  |  |  |
-| `readonlylogic` | character varying(2000) |  |  | Read Only Logic |  |  |  |
-| `istoolbarbutton` | character(1) |  |  | Toolbar Button |  |  |  |
-| `isadvancedfield` | character(1) |  |  | Advanced Field |  |  |  |
-| `isdefaultfocus` | character(1) |  | yes | Default Focus |  |  |  |
-| `vformat` | character varying(255) |  |  | Value Format |  |  |  |
-| `ad_labelstyle_id` | numeric(10,0) |  |  | Label Style | [AD_STYLE](../../../source/data-model/ad/ad_style.md) |  |  |
-| `ad_fieldstyle_id` | numeric(10,0) |  |  | Field Style | [AD_STYLE](../../../source/data-model/ad/ad_style.md) |  |  |
-| `placeholder` | character varying(255) |  |  | Placeholder |  |  |  |
-| `isquickform` | character(1) |  | yes | Quick Form |  |  |  |
-| `isselectioncolumn` | character(1) |  |  | Selection Column |  |  |  |
-| `ad_val_rule_lookup_id` | numeric(10,0) |  |  | Dynamic Validation (Lookup) | [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  |
-| `columnsql` | character varying(4000) |  |  | Column SQL |  |  |  |
-| `ad_chart_id` | numeric(10,0) |  |  | Chart | [AD_CHART](../../../source/data-model/ad/ad_chart.md) |  |  |
-| `alwaysupdatablelogic` | character varying(2000) |  |  | Always Updatable Logic |  |  |  |
-| `ishtml` | character(1) |  |  | HTML |  |  |  |
+60 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_field_id` | Field | numeric(10,0) | PK | yes |  | Field on a database table |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `iscentrallymaintained` | Centrally maintained | character(1) |  | yes | `Y` yes, `N` no | Information maintained in System Element table; default `'Y'::bpchar` |
+| `ad_tab_id` | Tab | numeric(10,0) | → [AD_TAB](../../../source/data-model/ad/ad_tab.md) | yes |  | Tab within a Window |
+| `ad_column_id` | Column | numeric(10,0) | → [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  | Column in the table |
+| `ad_fieldgroup_id` | Field Group | numeric(10,0) | → [AD_FIELDGROUP](../../../source/data-model/ad/ad_fieldgroup.md) |  |  | Logical grouping of fields |
+| `isdisplayed` | Displayed | character(1) |  | yes | `Y` yes, `N` no | Determines, if this field is displayed; default `'Y'::bpchar` |
+| `displaylogic` | Display Logic | character varying(2000) |  |  |  | If the Field is displayed, the result determines if the field is actually displayed |
+| `displaylength` | Display Length | numeric(10,0) |  |  |  | Length of the display in characters |
+| `isreadonly` | Read Only | character(1) |  | yes | `Y` yes, `N` no | Field is read only; default `'N'::bpchar` |
+| `seqno` | Sequence | numeric(10,0) |  |  |  | Method of ordering records; lowest number comes first |
+| `sortno` | Record Sort No | numeric(10,0) |  |  |  | Determines in what order the records are displayed |
+| `issameline` | Same Line | character(1) |  | yes | `Y` yes, `N` no | Displayed on same line as previous field; default `'N'::bpchar` |
+| `isheading` | Heading only | character(1) |  | yes | `Y` yes, `N` no | Field without Column - Only label is displayed; default `'N'::bpchar` |
+| `isfieldonly` | Field Only | character(1) |  | yes | `Y` yes, `N` no | Label is not displayed; default `'N'::bpchar` |
+| `isencrypted` | Encrypted | character(1) |  | yes | `Y` yes, `N` no | Display or Storage is encrypted; default `'N'::bpchar` |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'D'::character varying` |
+| `obscuretype` | Obscure | character(3) |  |  | `904` Obscure Digits but last 4, `944` Obscure Digits but first/last 4, `A04` Obscure AlphaNumeric but last 4, [1 more](#codes) | Type of obscuring the data (limiting the display) |
+| `ad_reference_id` | Reference | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  | System Reference and Validation |
+| `ismandatory` | Mandatory | character(1) |  |  | `N` No, `Y` Yes | Data entry is required in this column |
+| `included_tab_id` | Included Tab | numeric(10,0) | → [AD_TAB](../../../source/data-model/ad/ad_tab.md) (code) |  |  | Included Tab in this Tab (Master Detail) |
+| `defaultvalue` | Default Logic | character varying(2000) |  |  |  | Default value hierarchy, separated by ; |
+| `ad_reference_value_id` | Reference Key | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) (code) |  |  | Required to specify, if data type is Table or List |
+| `ad_val_rule_id` | Dynamic Validation | numeric(10,0) | → [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  | Dynamic Validation Rule |
+| `infofactoryclass` |  | character varying(255) |  |  |  |  |
+| `ad_field_uu` | AD_Field_UU | character varying(36) |  |  |  | AD_Field_UU; default `NULL::character varying` |
+| `isallowcopy` | Allow Copy | character(1) |  |  | `N` No, `Y` Yes | Determine if a column must be copied when pushing the button to copy record; default `NULL::bpchar` |
+| `seqnogrid` | Grid Sequence No | numeric(10,0) |  |  |  | Grid Sequence No; default `NULL::numeric` |
+| `isdisplayedgrid` | Show in Grid | character(1) |  |  | `Y` yes, `N` no | Show in Grid; default `'Y'::bpchar` |
+| `xposition` | X Position | numeric(10,0) |  |  |  | Absolute X (horizontal) position in 1/72 of an inch; default `(1)::numeric` |
+| `numlines` | Number of Lines | numeric(10,0) |  |  |  | Number of lines for a field; default `(1)::numeric` |
+| `columnspan` | Column Span | numeric(10,0) |  |  |  | Number of column for a box of field; default `(1)::numeric` |
+| `isquickentry` | Quick Entry | character(1) |  | yes | `Y` yes, `N` no | Quick Entry; default `'N'::bpchar` |
+| `isupdateable` | Updatable | character(1) |  |  | `N` No, `Y` Yes | Determines, if the field can be updated; default `NULL::bpchar` |
+| `isalwaysupdateable` | Always Updatable | character(1) |  |  | `N` No, `Y` Yes | The column is always updateable, even if the record is not active or processed; default `NULL::bpchar` |
+| `mandatorylogic` | Mandatory Logic | character varying(2000) |  |  |  | Mandatory Logic; default `NULL::character varying` |
+| `readonlylogic` | Read Only Logic | character varying(2000) |  |  |  | Logic to determine if field is read only (applies only when field is read-write); default `NULL::character varying` |
+| `istoolbarbutton` | Toolbar Button | character(1) |  |  | `B` Both, `N` Window, `Y` Toolbar | Show the button on the toolbar, the window, or both |
+| `isadvancedfield` | Advanced Field | character(1) |  |  | `Y` yes, `N` no | Advanced Field; default `'N'::bpchar` |
+| `isdefaultfocus` | Default Focus | character(1) |  | yes | `Y` yes, `N` no | Default Focus; default `'N'::bpchar` |
+| `vformat` | Value Format | character varying(255) |  |  |  | Format of the value; Can contain fixed format elements, Variables: &quot;_lLoOaAcCa09&quot;, or ~regex; default `NULL::character varying` |
+| `ad_labelstyle_id` | Label Style | numeric(10,0) | → [AD_STYLE](../../../source/data-model/ad/ad_style.md) (code) |  |  | Label CSS Style; default `NULL::numeric` |
+| `ad_fieldstyle_id` | Field Style | numeric(10,0) | → [AD_STYLE](../../../source/data-model/ad/ad_style.md) |  |  | Field CSS Style; default `NULL::numeric` |
+| `placeholder` | Placeholder | character varying(255) |  |  |  | Placeholder; default `NULL::character varying` |
+| `isquickform` | Quick Form | character(1) |  | yes | `Y` yes, `N` no | Display in Quick Form; default `'N'::bpchar` |
+| `isselectioncolumn` | Selection Column | character(1) |  |  | `N` No, `Y` Yes | Is this column used for finding rows in windows; default `NULL::bpchar` |
+| `ad_val_rule_lookup_id` | Dynamic Validation (Lookup) | numeric(10,0) | → [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) (code) |  |  | Override Dynamic Validation Rule for Lookup Window; default `NULL::numeric` |
+| `columnsql` | Column SQL | character varying(4000) |  |  |  | Virtual Column (r/o) |
+| `ad_chart_id` | Chart | numeric(10,0) | → [AD_CHART](../../../source/data-model/ad/ad_chart.md) |  |  | Chart; default `NULL::numeric` |
+| `alwaysupdatablelogic` | Always Updatable Logic | character varying(2000) |  |  |  | Logic to determine if field is Updatable irrespective if record&#039;s active status or processed status. This logic Applicable only if Always Updatable is N.; default `NULL::character varying` |
+| `ishtml` | HTML | character(1) |  |  | `N` No, `Y` Yes | Text has HTML tags; default `NULL::bpchar` |
 
 ## Check constraints
 
@@ -151,6 +151,32 @@ erDiagram
   AD_VAL_RULE ||--o{ AD_FIELD : ""
 ```
 
+## Codes
+
+The values the application's code names for 8 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ISALLOWCOPY` | `N` | No |
+| `ISALLOWCOPY` | `Y` | Yes |
+| `ISALWAYSUPDATEABLE` | `N` | No |
+| `ISALWAYSUPDATEABLE` | `Y` | Yes |
+| `ISHTML` | `N` | No |
+| `ISHTML` | `Y` | Yes |
+| `ISMANDATORY` | `N` | No |
+| `ISMANDATORY` | `Y` | Yes |
+| `ISSELECTIONCOLUMN` | `N` | No |
+| `ISSELECTIONCOLUMN` | `Y` | Yes |
+| `ISTOOLBARBUTTON` | `B` | Both |
+| `ISTOOLBARBUTTON` | `N` | Window |
+| `ISTOOLBARBUTTON` | `Y` | Toolbar |
+| `ISUPDATEABLE` | `N` | No |
+| `ISUPDATEABLE` | `Y` | Yes |
+| `OBSCURETYPE` | `904` | Obscure Digits but last 4 |
+| `OBSCURETYPE` | `944` | Obscure Digits but first/last 4 |
+| `OBSCURETYPE` | `A04` | Obscure AlphaNumeric but last 4 |
+| `OBSCURETYPE` | `A44` | Obscure AlphaNumeric but first/last 4 |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -163,15 +189,15 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read, update |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |  |  |
-| component | `org.adempiere.pipo.handlers` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | `ad_field_v` | read |  |  |
-| routine | `ad_field_vt` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read, update |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |
+| component | `org.adempiere.pipo.handlers` | read |
+| component | `org.adempiere.ui.zk` | read |
+| routine | `ad_field_v` | read |
+| routine | `ad_field_vt` | read |
 
 ## Schema history
 
@@ -201,8 +227,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.AD_Column_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_field.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

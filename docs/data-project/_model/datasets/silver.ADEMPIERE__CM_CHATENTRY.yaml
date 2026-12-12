@@ -167,7 +167,7 @@ columns:
   - P
   rules:
   - id: DQ-6314
-    expression: CONFIDENTIALTYPE IN ('A', 'C', 'I', 'P')
+    expression: CONFIDENTIALTYPE is one of A Public Information, C Partner Confidential, I Internal, P Private Information
     dimension: Validity
   - id: DQ-6315
     expression: CONFIDENTIALTYPE IS NOT NULL
@@ -230,7 +230,7 @@ columns:
   - W
   rules:
   - id: DQ-6306
-    expression: CHATENTRYTYPE IN ('F', 'N', 'W')
+    expression: CHATENTRYTYPE is one of F Forum (threaded), N Note (flat), W Wiki
     dimension: Validity
   - id: DQ-6307
     expression: CHATENTRYTYPE IS NOT NULL
@@ -252,7 +252,7 @@ columns:
   - S
   rules:
   - id: DQ-6319
-    expression: MODERATORSTATUS IN ('N', 'P', 'R', 'S')
+    expression: MODERATORSTATUS is one of N Not Displayed, P Published, R To be reviewed, S Suspicious
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.CM_CHATENTRY.MODERATORSTATUS

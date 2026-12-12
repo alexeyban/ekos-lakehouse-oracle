@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.297107
+version: 2.74ac6e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-578 ADEMPIERE__HR_LISTTYPE
 
+How `silver_ADEMPIERE.HR_LISTTYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-578 |
-| Input | `bronze_idem_ADEMPIERE.HR_LISTTYPE` (from [ADEMPIERE.HR_LISTTYPE](../../source/tables/adempiere.hr_listtype.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_LISTTYPE` (from [ADEMPIERE.HR_LISTTYPE](../../source/data-model/hr/hr_listtype.md)) |
 | Output | `silver_ADEMPIERE.HR_LISTTYPE` — [model page](../../target/silver/tables/adempiere__hr_listtype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,8 +45,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1429 | `silver_ADEMPIERE.HR_LISTTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_LISTTYPE_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2272 | `silver_ADEMPIERE.HR_LISTTYPE` has one row per `HR_LISTTYPE_ID`. | unique: not run |
+| CON-1970 | `silver_ADEMPIERE.HR_LISTTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_LISTTYPE_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2813 | `silver_ADEMPIERE.HR_LISTTYPE` has one row per `HR_LISTTYPE_ID`. | unique: not run |
 
 ## Error handling
 
@@ -57,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_listtype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

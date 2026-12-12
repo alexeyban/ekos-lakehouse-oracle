@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.203131
+version: 2.721d39
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_SUBSTITUTE
 
+The silver table `silver_ADEMPIERE.M_SUBSTITUTE` holds the source table `ADEMPIERE.M_SUBSTITUTE` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_SUBSTITUTE](../../../source/tables/adempiere.m_substitute.md) |
+| Source | [ADEMPIERE.M_SUBSTITUTE](../../../source/data-model/m/m_substitute.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_SUBSTITUTE` |
 | Relation | `silver_ADEMPIERE.M_SUBSTITUTE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_SUBSTITUTE.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_PRODUCT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_SUBSTITUTE.M_PRODUCT_ID](../../../source/tables/adempiere.m_substitute.md) | `latest."m_product_id"` |
-| `SUBSTITUTE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_SUBSTITUTE.SUBSTITUTE_ID](../../../source/tables/adempiere.m_substitute.md) | `latest."substitute_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.M_SUBSTITUTE.AD_CLIENT_ID](../../../source/tables/adempiere.m_substitute.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.M_SUBSTITUTE.AD_ORG_ID](../../../source/tables/adempiere.m_substitute.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_SUBSTITUTE.ISACTIVE](../../../source/tables/adempiere.m_substitute.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_SUBSTITUTE.CREATED](../../../source/tables/adempiere.m_substitute.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_SUBSTITUTE.CREATEDBY](../../../source/tables/adempiere.m_substitute.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_SUBSTITUTE.UPDATED](../../../source/tables/adempiere.m_substitute.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_SUBSTITUTE.UPDATEDBY](../../../source/tables/adempiere.m_substitute.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  |  | [ADEMPIERE.M_SUBSTITUTE.NAME](../../../source/tables/adempiere.m_substitute.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_SUBSTITUTE.DESCRIPTION](../../../source/tables/adempiere.m_substitute.md) | `latest."description"` |
-| `M_SUBSTITUTE_UU` | `varchar` |  |  | [ADEMPIERE.M_SUBSTITUTE.M_SUBSTITUTE_UU](../../../source/tables/adempiere.m_substitute.md) | `latest."m_substitute_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_PRODUCT_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_SUBSTITUTE.M_PRODUCT_ID](../../../source/data-model/m/m_substitute.md) | `latest."m_product_id"` |
+| `SUBSTITUTE_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_SUBSTITUTE.SUBSTITUTE_ID](../../../source/data-model/m/m_substitute.md) | `latest."substitute_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.M_SUBSTITUTE.AD_CLIENT_ID](../../../source/data-model/m/m_substitute.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.M_SUBSTITUTE.AD_ORG_ID](../../../source/data-model/m/m_substitute.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_SUBSTITUTE.ISACTIVE](../../../source/data-model/m/m_substitute.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_SUBSTITUTE.CREATED](../../../source/data-model/m/m_substitute.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_SUBSTITUTE.CREATEDBY](../../../source/data-model/m/m_substitute.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_SUBSTITUTE.UPDATED](../../../source/data-model/m/m_substitute.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_SUBSTITUTE.UPDATEDBY](../../../source/data-model/m/m_substitute.md) | `latest."updatedby"` |
+| `NAME` | `varchar` |  | [ADEMPIERE.M_SUBSTITUTE.NAME](../../../source/data-model/m/m_substitute.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_SUBSTITUTE.DESCRIPTION](../../../source/data-model/m/m_substitute.md) | `latest."description"` |
+| `M_SUBSTITUTE_UU` | `varchar` |  | [ADEMPIERE.M_SUBSTITUTE.M_SUBSTITUTE_UU](../../../source/data-model/m/m_substitute.md) | `latest."m_substitute_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (M_PRODUCT_ID, SUBSTITUTE_ID) | primary-key | the source's primary key | — |
-| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_SUBSTITUTE | — |
-| `SUBSTITUTE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `SUBSTITUTE_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_SUBSTITUTESUB | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key M_SUBSTITUTE_CLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key M_SUBSTITUTE_ORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (M_PRODUCT_ID, SUBSTITUTE_ID) | primary-key | the source's primary key |
+| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_SUBSTITUTE |
+| `SUBSTITUTE_ID` | not_null | not-null | the source column is NOT NULL |
+| `SUBSTITUTE_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_SUBSTITUTESUB |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key M_SUBSTITUTE_CLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key M_SUBSTITUTE_ORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

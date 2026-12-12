@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.be7c79
+version: 2.2bd76e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-266 ADEMPIERE__A_ASSET_GROUP_ACCT
 
+How `silver_ADEMPIERE.A_ASSET_GROUP_ACCT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-266 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT` (from [ADEMPIERE.A_ASSET_GROUP_ACCT](../../source/tables/adempiere.a_asset_group_acct.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_GROUP_ACCT` (from [ADEMPIERE.A_ASSET_GROUP_ACCT](../../source/data-model/a/a_asset_group_acct.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_GROUP_ACCT` — [model page](../../target/silver/tables/adempiere__a_asset_group_acct.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,31 +46,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-186 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_MANUAL_PERIOD`: accepted_values ['PR', 'YR'] (from application code). | accepted_values ['PR', 'YR']: not run |
-| BR-187 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_REVAL_CAL_METHOD`: accepted_values ['DFT', 'IDF', 'YBF'] (from application code). | accepted_values ['DFT', 'IDF', 'YBF']: not run |
-| BR-188 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`POSTINGTYPE`: accepted_values ['A', 'B', 'E', 'R', 'S'] (from application code). | accepted_values ['A', 'B', 'E', 'R', 'S']: not run |
-| CON-1119 | `silver_ADEMPIERE.A_ASSET_GROUP_ACCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ACCUMDEPRECIATION_ACCT`, `A_ASSET_ACCT`, `A_ASSET_GROUP_ACCT_ID`, `A_ASSET_GROUP_ID`, `A_DEPRECIATION_ACCT`, `A_DEPRECIATION_F_ID`, `A_DEPRECIATION_ID`, `A_SPLIT_PERCENT`, `CREATED`, `C_ACCTSCHEMA_ID`, `POSTINGTYPE`, `UPDATED`, `USELIFEMONTHS_F`, `USELIFEYEARS_F` never NULL. | not_null (16 columns): not run 16 |
-| CON-1964 | `silver_ADEMPIERE.A_ASSET_GROUP_ACCT` has one row per `A_ASSET_GROUP_ACCT_ID`. | unique: not run |
-| CON-3504 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_ACCUMDEPRECIATION_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3505 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_ASSET_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3506 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_ASSET_GROUP_ID` references ADEMPIERE__A_ASSET_GROUP."A_ASSET_GROUP_ID". | relationships → ADEMPIERE__A_ASSET_GROUP."A_ASSET_GROUP_ID": not run |
-| CON-3507 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3508 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_CONV_F_ID` references ADEMPIERE__A_DEPRECIATION_CONVENTION."A_DEPRECIATION_CONVENTION_ID". | relationships → ADEMPIERE__A_DEPRECIATION_CONVENTION."A_DEPRECIATION_CONVENTION_ID": not run |
-| CON-3509 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_CONV_ID` references ADEMPIERE__A_DEPRECIATION_CONVENTION."A_DEPRECIATION_CONVENTION_ID". | relationships → ADEMPIERE__A_DEPRECIATION_CONVENTION."A_DEPRECIATION_CONVENTION_ID": not run |
-| CON-3510 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_F_ID` references ADEMPIERE__A_DEPRECIATION."A_DEPRECIATION_ID". | relationships → ADEMPIERE__A_DEPRECIATION."A_DEPRECIATION_ID": not run |
-| CON-3511 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_ID` references ADEMPIERE__A_DEPRECIATION."A_DEPRECIATION_ID". | relationships → ADEMPIERE__A_DEPRECIATION."A_DEPRECIATION_ID": not run |
-| CON-3512 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_METHOD_F_ID` references ADEMPIERE__A_DEPRECIATION_METHOD."A_DEPRECIATION_METHOD_ID". | relationships → ADEMPIERE__A_DEPRECIATION_METHOD."A_DEPRECIATION_METHOD_ID": not run |
-| CON-3513 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_METHOD_ID` references ADEMPIERE__A_DEPRECIATION_METHOD."A_DEPRECIATION_METHOD_ID". | relationships → ADEMPIERE__A_DEPRECIATION_METHOD."A_DEPRECIATION_METHOD_ID": not run |
-| CON-3514 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_TABLE_HEADER_ID` references ADEMPIERE__A_DEPRECIATION_TABLE_HEADER."A_DEPRECIATION_TABLE_HEADER_ID". | relationships → ADEMPIERE__A_DEPRECIATION_TABLE_HEADER."A_DEPRECIATION_TABLE_HEADER_ID": not run |
-| CON-3515 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DISPOSAL_GAIN_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3516 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DISPOSAL_LOSS_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3517 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DISPOSAL_REVENUE_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3518 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_REVAL_ADEP_OFFSET_CUR_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3519 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_REVAL_ADEP_OFFSET_PRIOR_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3520 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_REVAL_COST_OFFSET_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3521 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_REVAL_COST_OFFSET_PRIOR_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3522 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_REVAL_DEPEXP_OFFSET_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3523 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
+| CON-1660 | `silver_ADEMPIERE.A_ASSET_GROUP_ACCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ACCUMDEPRECIATION_ACCT`, `A_ASSET_ACCT`, `A_ASSET_GROUP_ACCT_ID`, `A_ASSET_GROUP_ID`, `A_DEPRECIATION_ACCT`, `A_DEPRECIATION_F_ID`, `A_DEPRECIATION_ID`, `A_SPLIT_PERCENT`, `CREATED`, `C_ACCTSCHEMA_ID`, `POSTINGTYPE`, `UPDATED`, `USELIFEMONTHS_F`, `USELIFEYEARS_F` never NULL. | not_null (16 columns): not run 16 |
+| CON-186 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_DEPRECIATION_MANUAL_PERIOD`: accepted values `PR` Period, `YR` Yearly (from application code). | accepted values `PR` Period, `YR` Yearly: not run |
+| CON-187 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_REVAL_CAL_METHOD`: accepted values `DFT` Default, `IDF` Inception to date, `YBF` Year Balances (from application code). | accepted values `DFT` Default, `IDF` Inception to date, `YBF` Year Balances: not run |
+| CON-188 | `ADEMPIERE__A_ASSET_GROUP_ACCT`.`POSTINGTYPE`: accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical (from application code). | accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical: not run |
+| CON-2505 | `silver_ADEMPIERE.A_ASSET_GROUP_ACCT` has one row per `A_ASSET_GROUP_ACCT_ID`. | unique: not run |
+
+- **20 foreign key rules** of one kind, like `ADEMPIERE__A_ASSET_GROUP_ACCT`.`A_ACCUMDEPRECIATION_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" on `A_ACCUMDEPRECIATION_ACCT`, `A_ASSET_ACCT`, `A_ASSET_GROUP_ID`, `A_DEPRECIATION_ACCT`, `A_DEPRECIATION_CONV_F_ID`, `A_DEPRECIATION_CONV_ID`, `A_DEPRECIATION_F_ID`, `A_DEPRECIATION_ID`, `A_DEPRECIATION_METHOD_F_ID`, `A_DEPRECIATION_METHOD_ID`, `A_DEPRECIATION_TABLE_HEADER_ID`, `A_DISPOSAL_GAIN_ACCT`, `A_DISPOSAL_LOSS_ACCT`, `A_DISPOSAL_REVENUE_ACCT`, `A_REVAL_ADEP_OFFSET_CUR_ACCT`, `A_REVAL_ADEP_OFFSET_PRIOR_ACCT`, `A_REVAL_COST_OFFSET_ACCT`, `A_REVAL_COST_OFFSET_PRIOR_ACCT`, `A_REVAL_DEPEXP_OFFSET_ACCT`, `C_ACCTSCHEMA_ID` (CON-4045 to CON-4064; tests: not run 20).
 
 ## Error handling
 
@@ -82,8 +66,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_group_acct-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.bc7d7a
+version: 2.51a0ef
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_WINDOW_ACCESS
 
+The silver table `silver_ADEMPIERE.AD_WINDOW_ACCESS` holds the source table `ADEMPIERE.AD_WINDOW_ACCESS` cleaned and typed for use: 11 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_WINDOW_ACCESS](../../../source/tables/adempiere.ad_window_access.md) |
+| Source | [ADEMPIERE.AD_WINDOW_ACCESS](../../../source/data-model/ad/ad_window_access.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_WINDOW_ACCESS` |
 | Relation | `silver_ADEMPIERE.AD_WINDOW_ACCESS` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_WINDOW_ACCESS.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_WINDOW_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID" | [ADEMPIERE.AD_WINDOW_ACCESS.AD_WINDOW_ID](../../../source/tables/adempiere.ad_window_access.md) | `bronze."ad_window_id"` |
-| `AD_ROLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_WINDOW_ACCESS.AD_ROLE_ID](../../../source/tables/adempiere.ad_window_access.md) | `bronze."ad_role_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_WINDOW_ACCESS.AD_CLIENT_ID](../../../source/tables/adempiere.ad_window_access.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_WINDOW_ACCESS.AD_ORG_ID](../../../source/tables/adempiere.ad_window_access.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.ISACTIVE](../../../source/tables/adempiere.ad_window_access.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.CREATED](../../../source/tables/adempiere.ad_window_access.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.CREATEDBY](../../../source/tables/adempiere.ad_window_access.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.UPDATED](../../../source/tables/adempiere.ad_window_access.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.UPDATEDBY](../../../source/tables/adempiere.ad_window_access.md) | `bronze."updatedby"` |
-| `ISREADWRITE` | `boolean` |  | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.ISREADWRITE](../../../source/tables/adempiere.ad_window_access.md) | `CASE bronze."isreadwrite" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_WINDOW_ACCESS_UU` | `varchar` |  |  | [ADEMPIERE.AD_WINDOW_ACCESS.AD_WINDOW_ACCESS_UU](../../../source/tables/adempiere.ad_window_access.md) | `bronze."ad_window_access_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_WINDOW_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID" | [ADEMPIERE.AD_WINDOW_ACCESS.AD_WINDOW_ID](../../../source/data-model/ad/ad_window_access.md) | `bronze."ad_window_id"` |
+| `AD_ROLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_WINDOW_ACCESS.AD_ROLE_ID](../../../source/data-model/ad/ad_window_access.md) | `bronze."ad_role_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_WINDOW_ACCESS.AD_CLIENT_ID](../../../source/data-model/ad/ad_window_access.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_WINDOW_ACCESS.AD_ORG_ID](../../../source/data-model/ad/ad_window_access.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.ISACTIVE](../../../source/data-model/ad/ad_window_access.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.CREATED](../../../source/data-model/ad/ad_window_access.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.CREATEDBY](../../../source/data-model/ad/ad_window_access.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.UPDATED](../../../source/data-model/ad/ad_window_access.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.UPDATEDBY](../../../source/data-model/ad/ad_window_access.md) | `bronze."updatedby"` |
+| `ISREADWRITE` | `boolean` | not_null | [ADEMPIERE.AD_WINDOW_ACCESS.ISREADWRITE](../../../source/data-model/ad/ad_window_access.md) | `CASE bronze."isreadwrite" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_WINDOW_ACCESS_UU` | `varchar` |  | [ADEMPIERE.AD_WINDOW_ACCESS.AD_WINDOW_ACCESS_UU](../../../source/data-model/ad/ad_window_access.md) | `bronze."ad_window_access_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_WINDOW_ID, AD_ROLE_ID) | primary-key | the source's primary key | — |
-| `AD_WINDOW_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_WINDOW_ID` | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID" | foreign-key | foreign key ADWINDOW_ADWINDOWACCESS | — |
-| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADWINDOWACCESS | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key AD_FUNCTACCESS_CLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key AD_FUNCTACCESSORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISREADWRITE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_WINDOW_ID, AD_ROLE_ID) | primary-key | the source's primary key |
+| `AD_WINDOW_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_WINDOW_ID` | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID" | foreign-key | foreign key ADWINDOW_ADWINDOWACCESS |
+| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADWINDOWACCESS |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key AD_FUNCTACCESS_CLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key AD_FUNCTACCESSORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISREADWRITE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

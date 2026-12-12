@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.0480ad
+version: 2.938bff
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_PROJECTLINE
@@ -22,41 +22,43 @@ Application model: `org.compiere.model.X_C_ProjectLine`, access level 3 - Client
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_projectline_id` | numeric(10,0) | PK | yes | Project Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_project_id` | numeric(10,0) |  | yes | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `plannedqty` | numeric |  | yes | Planned Quantity |  |  |  |
-| `plannedprice` | numeric |  | yes | Planned Price |  |  |  |
-| `plannedamt` | numeric |  | yes | Planned Amount |  |  |  |
-| `plannedmarginamt` | numeric |  | yes | Planned Margin |  |  |  |
-| `committedamt` | numeric |  |  | Committed Amount |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `m_product_category_id` | numeric(10,0) |  |  | Product Category | [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  |
-| `invoicedamt` | numeric |  | yes | Invoiced Amount |  |  |  |
-| `invoicedqty` | numeric |  | yes | Quantity Invoiced |  |  |  |
-| `committedqty` | numeric |  |  | Committed Quantity |  |  |  |
-| `c_projectissue_id` | numeric(10,0) |  |  | Project Issue | [C_PROJECTISSUE](../../../source/data-model/c/c_projectissue.md) |  |  |
-| `c_order_id` | numeric(10,0) |  |  | Order | [C_ORDER](../../../source/data-model/c/c_order.md) |  |  |
-| `c_orderpo_id` | numeric(10,0) |  |  | Purchase Order | [C_ORDER](../../../source/data-model/c/c_order.md) |  |  |
-| `isprinted` | character(1) |  | yes | Printed |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `dopricing` | character(1) |  |  | Pricing |  |  |  |
-| `c_projectphase_id` | numeric(10,0) |  |  | Project Phase | [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  |
-| `c_projecttask_id` | numeric(10,0) |  |  | Project Task | [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  |
-| `c_projectline_uu` | character varying(36) |  |  | C_ProjectLine_UU |  |  |  |
-| `m_production_id` | numeric(10,0) |  |  | Production | [M_PRODUCTION](../../../source/data-model/m/m_production.md) |  |  |
+31 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `c_projectline_id` | Project Line | numeric(10,0) | PK | yes | Task or step in a project |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) | yes | Financial Project |
+| `line` | Line No | numeric(10,0) |  | yes | Unique line for this document |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `plannedqty` | Planned Quantity | numeric |  | yes | Planned quantity for this project; default `0` |
+| `plannedprice` | Planned Price | numeric |  | yes | Planned price for this project line; default `0` |
+| `plannedamt` | Planned Amount | numeric |  | yes | Planned amount for this project; default `0` |
+| `plannedmarginamt` | Planned Margin | numeric |  | yes | Project&#039;s planned margin amount; default `0` |
+| `committedamt` | Committed Amount | numeric |  |  | The (legal) commitment amount; default `0` |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  | Product, Service, Item |
+| `m_product_category_id` | Product Category | numeric(10,0) | → [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  | Category of a Product |
+| `invoicedamt` | Invoiced Amount | numeric |  | yes | The amount invoiced; default `0` |
+| `invoicedqty` | Quantity Invoiced | numeric |  | yes | The quantity invoiced; default `0` |
+| `committedqty` | Committed Quantity | numeric |  |  | The (legal) commitment Quantity; default `0` |
+| `c_projectissue_id` | Project Issue | numeric(10,0) | → [C_PROJECTISSUE](../../../source/data-model/c/c_projectissue.md) |  | Project Issues (Material, Labor) |
+| `c_order_id` | Order | numeric(10,0) | → [C_ORDER](../../../source/data-model/c/c_order.md) |  | Order |
+| `c_orderpo_id` | Purchase Order | numeric(10,0) | → [C_ORDER](../../../source/data-model/c/c_order.md) (code) |  | Purchase Order |
+| `isprinted` | Printed | character(1) |  | yes | Indicates if this document / line is printed; default `'Y'::bpchar` |
+| `processed` | Processed | character(1) |  | yes | The document has been processed; default `'N'::bpchar` |
+| `dopricing` | Pricing | character(1) |  |  | Pricing; default `'Y'::bpchar` |
+| `c_projectphase_id` | Project Phase | numeric(10,0) | → [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  | Phase of a Project |
+| `c_projecttask_id` | Project Task | numeric(10,0) | → [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  | Actual Project Task in a Phase |
+| `c_projectline_uu` | C_ProjectLine_UU | character varying(36) |  |  | C_ProjectLine_UU; default `NULL::character varying` |
+| `m_production_id` | Production | numeric(10,0) | → [M_PRODUCTION](../../../source/data-model/m/m_production.md) |  | Plan for producing a product; default `NULL::numeric` |
+
+values is given for 3 of 31 rows only: `isactive` (`Y` yes, `N` no); `isprinted` (`Y` yes, `N` no); `processed` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -107,37 +109,36 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| routine | `c_project_details_v` | read |  |  |
-| routine | `c_project_details_vt` | read |  |  |
-| routine | `rv_projectlineissue` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read |
+| routine | `c_project_details_v` | read |
+| routine | `c_project_details_vt` | read |
+| routine | `rv_projectlineissue` | read |
 
 ## Schema history
 
 28 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_projectline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

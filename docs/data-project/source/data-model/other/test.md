@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.1c749b
+version: 2.615469
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TEST
@@ -22,46 +22,48 @@ Application model: `org.compiere.model.X_Test`, access level 7 - System - Client
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `test_id` | numeric(10,0) | PK | yes | Test ID |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `t_integer` | numeric(10,0) |  |  | Integer |  |  |  |
-| `t_number` | numeric |  |  | Number |  |  |  |
-| `t_date` | timestamp without time zone |  |  | Date |  |  |  |
-| `t_datetime` | timestamp without time zone |  |  | DateTime |  |  |  |
-| `c_uom_id` | numeric(10,0) |  |  | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `t_qty` | numeric |  |  | Qty |  |  |  |
-| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `t_amount` | numeric |  |  | Amount |  |  |  |
-| `c_location_id` | numeric(10,0) |  |  | Address | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `account_acct` | numeric(10,0) |  |  | Account_Acct |  |  |  |
-| `c_payment_id` | numeric(10,0) |  |  | Payment | [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `m_locator_id` | numeric(10,0) |  |  | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `binarydata` | bytea |  |  | Binary Data |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
-| `characterdata` | text |  |  | Character Data |  |  |  |
-| `test_uu` | character varying(36) |  |  | Test_UU |  |  |  |
-| `color` | character varying(7) |  |  | Color |  |  |  |
-| `t_timestamp` | timestamp with time zone |  |  | Timestamp |  |  |  |
-| `ad_table_id` | numeric(10,0) |  |  | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `record_id` | numeric(10,0) |  |  | Record ID |  |  |  |
-| `record_uu` | character varying(36) |  |  | Record UUID |  |  |  |
-| `jsondata` | json |  |  | JSON Data |  |  |  |
+36 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `test_id` | Test ID | numeric(10,0) | PK | yes | Test ID |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  | Comment or Hint |
+| `t_integer` | Integer | numeric(10,0) |  |  | Integer |
+| `t_number` | Number | numeric |  |  | Number; default `0` |
+| `t_date` | Date | timestamp without time zone |  |  | Date |
+| `t_datetime` | DateTime | timestamp without time zone |  |  | DateTime |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) (code) |  | Unit of Measure |
+| `t_qty` | Qty | numeric |  |  | Qty; default `0` |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) (code) |  | The Currency for this record |
+| `t_amount` | Amount | numeric |  |  | Amount; default `0` |
+| `c_location_id` | Address | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) (code) |  | Location or Address |
+| `account_acct` | Account_Acct | numeric(10,0) | → [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) |  | Account_Acct |
+| `c_payment_id` | Payment | numeric(10,0) | → [C_PAYMENT](../../../source/data-model/c/c_payment.md) (code) |  | Payment identifier |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) (code) |  | Product, Service, Item |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) (code) |  | Identifies a Business Partner |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) (code) |  | Warehouse Locator |
+| `processing` | Process Now | character(1) |  |  | Process Now |
+| `binarydata` | Binary Data | bytea |  |  | Binary Data |
+| `processed` | Processed | character(1) |  |  | The document has been processed; default `'N'::bpchar` |
+| `characterdata` | Character Data | text |  |  | Long Character Field |
+| `test_uu` | Test_UU | character varying(36) |  |  | Test_UU; default `NULL::character varying` |
+| `color` | Color | character varying(7) |  |  | Color; default `NULL::character varying` |
+| `t_timestamp` | Timestamp | timestamp with time zone |  |  | Timestamp with time zone |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  | Database Table information; default `NULL::numeric` |
+| `record_id` | Record ID | numeric(10,0) |  |  | Direct internal record ID; default `NULL::numeric` |
+| `record_uu` | Record UUID | character varying(36) |  |  | Record UUID; default `NULL::character varying` |
+| `jsondata` | JSON Data | json |  |  | The json field stores json data. |
+
+values is given for 3 of 36 rows only: `isactive` (`Y` yes, `N` no); `processing` (`Y` yes, `N` no); `processed` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -119,8 +121,7 @@ erDiagram
 | 2022-04-11T15:08 | iD10 | `add_column` | T_Timestamp | IDEMPIERE-5093 |
 | 2022-04-11T15:08 | iD10 | `add_column` | T_Timestamp | IDEMPIERE-5093 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.test.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

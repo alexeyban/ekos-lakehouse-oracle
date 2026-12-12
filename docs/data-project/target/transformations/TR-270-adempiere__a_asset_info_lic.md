@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.3b182f
+version: 2.a6216d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-270 ADEMPIERE__A_ASSET_INFO_LIC
 
+How `silver_ADEMPIERE.A_ASSET_INFO_LIC` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-270 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_INFO_LIC` (from [ADEMPIERE.A_ASSET_INFO_LIC](../../source/tables/adempiere.a_asset_info_lic.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_INFO_LIC` (from [ADEMPIERE.A_ASSET_INFO_LIC](../../source/data-model/a/a_asset_info_lic.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_INFO_LIC` — [model page](../../target/silver/tables/adempiere__a_asset_info_lic.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1123 | `silver_ADEMPIERE.A_ASSET_INFO_LIC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_ID`, `A_ASSET_INFO_LIC_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-1968 | `silver_ADEMPIERE.A_ASSET_INFO_LIC` has one row per `A_ASSET_INFO_LIC_ID`. | unique: not run |
-| CON-3532 | `ADEMPIERE__A_ASSET_INFO_LIC`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
+| CON-1664 | `silver_ADEMPIERE.A_ASSET_INFO_LIC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_ID`, `A_ASSET_INFO_LIC_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2509 | `silver_ADEMPIERE.A_ASSET_INFO_LIC` has one row per `A_ASSET_INFO_LIC_ID`. | unique: not run |
+| CON-4073 | `ADEMPIERE__A_ASSET_INFO_LIC`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_info_lic-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.e2029b
+version: 2.84d641
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_PROMOTION
 
+The silver table `silver_ADEMPIERE.M_PROMOTION` holds the source table `ADEMPIERE.M_PROMOTION` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_PROMOTION](../../../source/tables/adempiere.m_promotion.md) |
+| Source | [ADEMPIERE.M_PROMOTION](../../../source/data-model/m/m_promotion.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_PROMOTION` |
 | Relation | `silver_ADEMPIERE.M_PROMOTION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_PROMOTION.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PROMOTION.AD_CLIENT_ID](../../../source/tables/adempiere.m_promotion.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PROMOTION.AD_ORG_ID](../../../source/tables/adempiere.m_promotion.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PROMOTION.CREATED](../../../source/tables/adempiere.m_promotion.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PROMOTION.CREATEDBY](../../../source/tables/adempiere.m_promotion.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_PROMOTION.DESCRIPTION](../../../source/tables/adempiere.m_promotion.md) | `latest."description"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_PROMOTION.ISACTIVE](../../../source/tables/adempiere.m_promotion.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_PROMOTION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_PROMOTION.M_PROMOTION_ID](../../../source/tables/adempiere.m_promotion.md) | `latest."m_promotion_id"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_PROMOTION.NAME](../../../source/tables/adempiere.m_promotion.md) | `latest."name"` |
-| `PROMOTIONPRIORITY` | `bigint` |  | not_null | [ADEMPIERE.M_PROMOTION.PROMOTIONPRIORITY](../../../source/tables/adempiere.m_promotion.md) | `latest."promotionpriority"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PROMOTION.UPDATED](../../../source/tables/adempiere.m_promotion.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PROMOTION.UPDATEDBY](../../../source/tables/adempiere.m_promotion.md) | `latest."updatedby"` |
-| `C_CAMPAIGN_ID` | `bigint` |  | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | [ADEMPIERE.M_PROMOTION.C_CAMPAIGN_ID](../../../source/tables/adempiere.m_promotion.md) | `latest."c_campaign_id"` |
-| `M_PROMOTION_UU` | `varchar` |  |  | [ADEMPIERE.M_PROMOTION.M_PROMOTION_UU](../../../source/tables/adempiere.m_promotion.md) | `latest."m_promotion_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_PROMOTION.AD_CLIENT_ID](../../../source/data-model/m/m_promotion.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_PROMOTION.AD_ORG_ID](../../../source/data-model/m/m_promotion.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PROMOTION.CREATED](../../../source/data-model/m/m_promotion.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PROMOTION.CREATEDBY](../../../source/data-model/m/m_promotion.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_PROMOTION.DESCRIPTION](../../../source/data-model/m/m_promotion.md) | `latest."description"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_PROMOTION.ISACTIVE](../../../source/data-model/m/m_promotion.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_PROMOTION_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_PROMOTION.M_PROMOTION_ID](../../../source/data-model/m/m_promotion.md) | `latest."m_promotion_id"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_PROMOTION.NAME](../../../source/data-model/m/m_promotion.md) | `latest."name"` |
+| `PROMOTIONPRIORITY` | `bigint` | not_null | [ADEMPIERE.M_PROMOTION.PROMOTIONPRIORITY](../../../source/data-model/m/m_promotion.md) | `latest."promotionpriority"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PROMOTION.UPDATED](../../../source/data-model/m/m_promotion.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PROMOTION.UPDATEDBY](../../../source/data-model/m/m_promotion.md) | `latest."updatedby"` |
+| `C_CAMPAIGN_ID` | `bigint` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | [ADEMPIERE.M_PROMOTION.C_CAMPAIGN_ID](../../../source/data-model/m/m_promotion.md) | `latest."c_campaign_id"` |
+| `M_PROMOTION_UU` | `varchar` |  | [ADEMPIERE.M_PROMOTION.M_PROMOTION_UU](../../../source/data-model/m/m_promotion.md) | `latest."m_promotion_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PROMOTION_ID` | unique | primary-key | the source's primary key | — |
-| `M_PROMOTION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `PROMOTIONPRIORITY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CAMPAIGN_ID` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | foreign-key | foreign key CCAMPAIGN_MPROMOTION | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `M_PROMOTION_ID` | unique | primary-key | the source's primary key |
+| `M_PROMOTION_ID` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `PROMOTIONPRIORITY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `C_CAMPAIGN_ID` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | foreign-key | foreign key CCAMPAIGN_MPROMOTION |
 
 ## SQL
 

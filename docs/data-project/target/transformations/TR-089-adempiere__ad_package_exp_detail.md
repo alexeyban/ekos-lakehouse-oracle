@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.7ec143
+version: 2.3f6d3c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-089 ADEMPIERE__AD_PACKAGE_EXP_DETAIL
 
+How `silver_ADEMPIERE.AD_PACKAGE_EXP_DETAIL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-089 |
-| Input | `bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_DETAIL` (from [ADEMPIERE.AD_PACKAGE_EXP_DETAIL](../../source/tables/adempiere.ad_package_exp_detail.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PACKAGE_EXP_DETAIL` (from [ADEMPIERE.AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md)) |
 | Output | `silver_ADEMPIERE.AD_PACKAGE_EXP_DETAIL` — [model page](../../target/silver/tables/adempiere__ad_package_exp_detail.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,29 +47,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-047 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`DBTYPE`: accepted_values ['ALL', 'DB2', 'Firebird', 'MySQL', 'Oracle', 'Postgres', 'SQL', 'Sybase'] (from application code). | accepted_values ['ALL', 'DB2', 'Firebird', 'MySQL', 'Oracle', 'Postgres', 'SQL', 'Sybase']: not run |
-| BR-048 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`RELEASENO`: accepted_values ['Release 2.5.2a', 'Release 2.5.2b', 'Release 2.5.2c', 'Release 2.5.2d', 'Release 2.5.2e', 'Release 2.5.3a', 'Release 2.5.3b', 'Release 3.1.0', 'Release 3.2.0', 'Release 3.3.0', 'all'] (from application code). | accepted_values ['Release 2.5.2a', 'Release 2.5.2b', 'Release 2.5.2c', 'Release 2.5.2d', 'Release 2.5.2e', 'Release 2.5.3a', 'Release 2.5.3b', 'Release 3.1.0', 'Release 3.2.0', 'Release 3.3.0', 'all']: not run |
-| BR-049 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`TYPE`: accepted_values ['B', 'C', 'D', 'DS', 'ET', 'F', 'IMP', 'IW', 'M', 'MSG', 'MV', 'P', 'PFT', 'R', 'REF', 'S', 'SCJ', 'SH', 'SNI', 'SQL', 'SQM', 'T', 'V', 'W', 'X'] (from application code). | accepted_values ['B', 'C', 'D', 'DS', 'ET', 'F', 'IMP', 'IW', 'M', 'MSG', 'MV', 'P', 'PFT', 'R', 'REF', 'S', 'SCJ', 'SH', 'SNI', 'SQL', 'SQM', 'T', 'V', 'W', 'X']: not run |
-| CON-1788 | `silver_ADEMPIERE.AD_PACKAGE_EXP_DETAIL` has one row per `AD_PACKAGE_EXP_DETAIL_ID`. | unique: not run |
-| CON-2837 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_ENTITYTYPE_ID` references ADEMPIERE__AD_ENTITYTYPE."AD_ENTITYTYPE_ID". | relationships → ADEMPIERE__AD_ENTITYTYPE."AD_ENTITYTYPE_ID": not run |
-| CON-2838 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_FORM_ID` references ADEMPIERE__AD_FORM."AD_FORM_ID". | relationships → ADEMPIERE__AD_FORM."AD_FORM_ID": not run |
-| CON-2839 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_IMPFORMAT_ID` references ADEMPIERE__AD_IMPFORMAT."AD_IMPFORMAT_ID". | relationships → ADEMPIERE__AD_IMPFORMAT."AD_IMPFORMAT_ID": not run |
-| CON-2840 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_INFOWINDOW_ID` references ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID". | relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID": not run |
-| CON-2841 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_MENU_ID` references ADEMPIERE__AD_MENU."AD_MENU_ID". | relationships → ADEMPIERE__AD_MENU."AD_MENU_ID": not run |
-| CON-2842 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_MESSAGE_ID` references ADEMPIERE__AD_MESSAGE."AD_MESSAGE_ID". | relationships → ADEMPIERE__AD_MESSAGE."AD_MESSAGE_ID": not run |
-| CON-2843 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_MODELVALIDATOR_ID` references ADEMPIERE__AD_MODELVALIDATOR."AD_MODELVALIDATOR_ID". | relationships → ADEMPIERE__AD_MODELVALIDATOR."AD_MODELVALIDATOR_ID": not run |
-| CON-2844 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_PACKAGE_EXP_ID` references ADEMPIERE__AD_PACKAGE_EXP."AD_PACKAGE_EXP_ID". | relationships → ADEMPIERE__AD_PACKAGE_EXP."AD_PACKAGE_EXP_ID": not run |
-| CON-2845 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2846 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
-| CON-2847 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-2848 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_REPORTVIEW_ID` references ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID". | relationships → ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID": not run |
-| CON-2849 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-2850 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-2851 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_VAL_RULE_ID` references ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID". | relationships → ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID": not run |
-| CON-2852 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
-| CON-2853 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_WORKBENCH_ID` references ADEMPIERE__AD_WORKBENCH."AD_WORKBENCH_ID". | relationships → ADEMPIERE__AD_WORKBENCH."AD_WORKBENCH_ID": not run |
-| CON-2854 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_WORKFLOW_ID` references ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID". | relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID": not run |
-| CON-942 | `silver_ADEMPIERE.AD_PACKAGE_EXP_DETAIL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PACKAGE_EXP_DETAIL_ID`, `AD_PACKAGE_EXP_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `PROCESSING`, `TYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-047 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`DBTYPE`: accepted values `ALL` All Database Types, `DB2` DB2, `Firebird` Firebird, `MySQL` MySQL, `Oracle` Oracle, `Postgres` Postgres, `SQL` SQL Server, `Sybase` Sybase (from application code). | accepted values `ALL` All Database Types, `DB2` DB2, `Firebird` Firebird, `MySQL` MySQL, `Oracle` Oracle, `Postgres` Postgres, `SQL` SQL Server, `Sybase` Sybase: not run |
+| CON-048 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`RELEASENO`: accepted values `Release 2.5.2a` Release 2.5.2a, `Release 2.5.2b` Release 2.5.2b, `Release 2.5.2c` Release 2.5.2c, `Release 2.5.2d` Release 2.5.2d, `Release 2.5.2e` Release 2.5.2e, `Release 2.5.3a` Release 2.5.3a, `Release 2.5.3b` Release 2.5.3b, `Release 3.1.0` Release 3.1.0, `Release 3.2.0` Release 3.2.0, `Release 3.3.0` Release 3.3.0, `all` No specific release (from application code). | accepted values `Release 2.5.2a` Release 2.5.2a, `Release 2.5.2b` Release 2.5.2b, `Release 2.5.2c` Release 2.5.2c, `Release 2.5.2d` Release 2.5.2d, `Release 2.5.2e` Release 2.5.2e, `Release 2.5.3a` Release 2.5.3a, `Release 2.5.3b` Release 2.5.3b, `Release 3.1.0` Release 3.1.0, `Release 3.2.0` Release 3.2.0, `Release 3.3.0` Release 3.3.0, `all` No specific release: not run |
+| CON-049 | `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`TYPE`: accepted values `B` Workbench, `C` File - Code or other, `D` Data, `DS` Data Single, `ET` Entity Type, `F` Workflow, `IMP` Import Format, `IW` Info Window, `M` Application or Module, `MSG` Message, `MV` Model Validator, `P` Process/Report, `PFT` PrintFormat, `R` ReportView, `REF` Reference, `S` Role, `SCJ` Script JSR223, `SH` Shell Script, `SNI` Code Snippet, `SQL` SQL Statement, `SQM` SQL Mandatory, `T` Table, `V` Dynamic Validation Rule, `W` Window, `X` Form (from application code). | accepted values `B` Workbench, `C` File - Code or other, `D` Data, `DS` Data Single, `ET` Entity Type, `F` Workflow, `IMP` Import Format, `IW` Info Window, `M` Application or Module, `MSG` Message, `MV` Model Validator, `P` Process/Report, `PFT` PrintFormat, `R` ReportView, `REF` Reference, `S` Role, `SCJ` Script JSR223, `SH` Shell Script, `SNI` Code Snippet, `SQL` SQL Statement, `SQM` SQL Mandatory, `T` Table, `V` Dynamic Validation Rule, `W` Window, `X` Form: not run |
+| CON-1483 | `silver_ADEMPIERE.AD_PACKAGE_EXP_DETAIL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PACKAGE_EXP_DETAIL_ID`, `AD_PACKAGE_EXP_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `PROCESSING`, `TYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2329 | `silver_ADEMPIERE.AD_PACKAGE_EXP_DETAIL` has one row per `AD_PACKAGE_EXP_DETAIL_ID`. | unique: not run |
+
+- **18 foreign key rules** of one kind, like `ADEMPIERE__AD_PACKAGE_EXP_DETAIL`.`AD_ENTITYTYPE_ID` references ADEMPIERE__AD_ENTITYTYPE."AD_ENTITYTYPE_ID" on `AD_ENTITYTYPE_ID`, `AD_FORM_ID`, `AD_IMPFORMAT_ID`, `AD_INFOWINDOW_ID`, `AD_MENU_ID`, `AD_MESSAGE_ID`, `AD_MODELVALIDATOR_ID`, `AD_PACKAGE_EXP_ID`, `AD_PRINTFORMAT_ID`, `AD_PROCESS_ID`, `AD_REFERENCE_ID`, `AD_REPORTVIEW_ID`, `AD_ROLE_ID`, `AD_TABLE_ID`, `AD_VAL_RULE_ID`, `AD_WINDOW_ID`, `AD_WORKBENCH_ID`, `AD_WORKFLOW_ID` (CON-3378 to CON-3395; tests: not run 18).
 
 ## Error handling
 
@@ -81,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_package_exp_detail-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

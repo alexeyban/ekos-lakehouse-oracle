@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.517adb
+version: 2.065f4e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET
@@ -22,79 +22,79 @@ Application model: `org.compiere.model.X_A_Asset`, access level 3 - Client - Org
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_id` | numeric(10,0) | PK | yes | Asset |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `a_asset_group_id` | numeric(10,0) |  | yes | Asset Group | [A_ASSET_GROUP](../../../source/data-model/a/a_asset_group.md) |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `serno` | character varying(255) |  |  | Serial No |  |  |  |
-| `lot` | character varying(255) |  |  | Lot No |  |  |  |
-| `versionno` | character varying(20) |  |  | Version No |  |  |  |
-| `guaranteedate` | timestamp without time zone |  |  | Guarantee Date |  |  |  |
-| `assetservicedate` | timestamp without time zone |  |  | In Service Date |  |  |  |
-| `isowned` | character(1) |  | yes | Owned |  |  |  |
-| `assetdepreciationdate` | timestamp without time zone |  |  | Asset Depreciation Date |  |  |  |
-| `uselifeyears` | numeric |  |  | Usable Life - Years |  |  |  |
-| `uselifemonths` | numeric(10,0) |  |  | Usable Life - Months |  |  |  |
-| `lifeuseunits` | numeric |  |  | Life use |  |  |  |
-| `useunits` | numeric |  |  | Use units |  |  |  |
-| `isdisposed` | character(1) |  | yes | Disposed |  |  |  |
-| `assetdisposaldate` | timestamp without time zone |  |  | Asset Disposal Date |  |  |  |
-| `isinposession` | character(1) |  | yes | In Possession |  |  |  |
-| `locationcomment` | character varying(255) |  |  | Location comment |  |  |  |
-| `m_locator_id` | numeric(10,0) |  |  | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_bpartner_location_id` | numeric(10,0) |  |  | Partner Location | [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  |
-| `c_location_id` | numeric(10,0) |  |  | Address | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `isdepreciated` | character(1) |  | yes | Depreciate |  |  |  |
-| `isfullydepreciated` | character(1) |  | yes | Fully depreciated |  |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `qty` | numeric |  |  | Quantity |  |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_bpartnersr_id` | numeric(10,0) |  |  | BPartner (Agent) | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `m_inoutline_id` | numeric(10,0) |  |  | Shipment/Receipt Line | [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  |
-| `lastmaintenencedate` | timestamp without time zone |  |  |  |  |  |  |
-| `nextmaintenencedate` | timestamp without time zone |  |  | Next Maintenance |  |  |  |
-| `lastmaintenanceuseunit` | numeric(10,0) |  |  |  |  |  |  |
-| `nextmaintenanceuseunit` | numeric(10,0) |  |  |  |  |  |  |
-| `leaseterminationdate` | timestamp without time zone |  |  | Lease Termination |  |  |  |
-| `lease_bpartner_id` | numeric(10,0) |  |  | Lessor | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `lastmaintenancenote` | character varying(60) |  |  | Last Note |  |  |  |
-| `lastmaintenancedate` | timestamp without time zone |  |  | Last Maintenance |  |  |  |
-| `lastmaintenanceunit` | numeric(10,0) |  |  | Last Unit |  |  |  |
-| `nextmaintenenceunit` | numeric(10,0) |  |  | Next Unit |  |  |  |
-| `a_asset_createdate` | timestamp without time zone |  |  | Create Date |  |  |  |
-| `a_asset_revaldate` | timestamp without time zone |  |  | Revaluation Date |  |  |  |
-| `a_parent_asset_id` | numeric(10,0) |  |  | Parent Asset | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `a_qty_current` | numeric |  |  | Current Qty |  |  |  |
-| `a_qty_original` | numeric |  |  | A_QTY_Original |  |  |  |
-| `a_asset_uu` | character varying(36) |  |  | A_Asset_UU |  |  |  |
-| `a_asset_class_id` | numeric(10,0) |  |  | Asset class | [A_ASSET_CLASS](../../../source/data-model/a/a_asset_class.md) |  |  |
-| `a_asset_status` | character varying(2) |  | yes | Asset Status |  |  |  |
-| `a_asset_action` | character varying(2) |  | yes | Asset Action |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `assetactivationdate` | timestamp without time zone |  |  | Activation Date |  |  |  |
-| `inventoryno` | character varying(30) |  |  | Inventory No |  |  |  |
-| `a_asset_type_id` | numeric(10,0) |  |  | Asset Type | [A_ASSET_TYPE](../../../source/data-model/a/a_asset_type.md) |  |  |
-| `a_assettype` | character varying(3) |  | yes | Asset Type |  |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `manufacturer` | character varying(30) |  |  | Manufacturer |  |  |  |
-| `manufacturedyear` | numeric(10,0) |  |  | Manufactured Year |  |  |  |
+69 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `a_asset_id` | Asset | numeric(10,0) | PK | yes |  | Asset used internally or by customers |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `a_asset_group_id` | Asset Group | numeric(10,0) | → [A_ASSET_GROUP](../../../source/data-model/a/a_asset_group.md) | yes |  | Group of Assets |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes |  | Product, Service, Item |
+| `serno` | Serial No | character varying(255) |  |  |  | Product Serial Number |
+| `lot` | Lot No | character varying(255) |  |  |  | Lot number (alphanumeric) |
+| `versionno` | Version No | character varying(20) |  |  |  | Version Number |
+| `guaranteedate` | Guarantee Date | timestamp without time zone |  |  |  | Date when guarantee expires |
+| `assetservicedate` | In Service Date | timestamp without time zone |  |  |  | Date when Asset was put into service |
+| `isowned` | Owned | character(1) |  | yes | `Y` yes, `N` no | The asset is owned by the organization; default `'Y'::bpchar` |
+| `assetdepreciationdate` | Asset Depreciation Date | timestamp without time zone |  |  |  | Date of last depreciation |
+| `uselifeyears` | Usable Life - Years | numeric |  |  |  | Years of the usable life of the asset |
+| `uselifemonths` | Usable Life - Months | numeric(10,0) |  |  |  | Months of the usable life of the asset |
+| `lifeuseunits` | Life use | numeric |  |  |  | Units of use until the asset is not usable anymore |
+| `useunits` | Use units | numeric |  |  |  | Currently used units of the assets |
+| `isdisposed` | Disposed | character(1) |  | yes | `Y` yes, `N` no | The asset is disposed; default `'N'::bpchar` |
+| `assetdisposaldate` | Asset Disposal Date | timestamp without time zone |  |  |  | Date when the asset is/was disposed |
+| `isinposession` | In Possession | character(1) |  | yes | `Y` yes, `N` no | The asset is in the possession of the organization; default `'Y'::bpchar` |
+| `locationcomment` | Location comment | character varying(255) |  |  |  | Additional comments or remarks concerning the location |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  | Warehouse Locator |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `c_bpartner_location_id` | Partner Location | numeric(10,0) | → [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  | Identifies the (ship to) address for this Business Partner |
+| `c_location_id` | Address | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  | Location or Address |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now; default `'N'::bpchar` |
+| `isdepreciated` | Depreciate | character(1) |  | yes | `Y` yes, `N` no | The asset will be depreciated; default `'Y'::bpchar` |
+| `isfullydepreciated` | Fully depreciated | character(1) |  | yes | `Y` yes, `N` no | The asset is fully depreciated; default `'N'::bpchar` |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | User within the system - Internal or Business Partner Contact |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  | Product Attribute Set Instance; default `0` |
+| `qty` | Quantity | numeric |  |  |  | Quantity |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `c_bpartnersr_id` | BPartner (Agent) | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) (code) |  |  | Business Partner (Agent or Sales Rep) |
+| `m_inoutline_id` | Shipment/Receipt Line | numeric(10,0) | → [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  | Line on Shipment or Receipt document |
+| `lastmaintenencedate` |  | timestamp without time zone |  |  |  |  |
+| `nextmaintenencedate` | Next Maintenance | timestamp without time zone |  |  |  | Next Maintenance Date |
+| `lastmaintenanceuseunit` |  | numeric(10,0) |  |  |  |  |
+| `nextmaintenanceuseunit` |  | numeric(10,0) |  |  |  |  |
+| `leaseterminationdate` | Lease Termination | timestamp without time zone |  |  |  | Lease Termination Date |
+| `lease_bpartner_id` | Lessor | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) (code) |  |  | The Business Partner who rents or leases |
+| `lastmaintenancenote` | Last Note | character varying(60) |  |  |  | Last Maintenance Note |
+| `lastmaintenancedate` | Last Maintenance | timestamp without time zone |  |  |  | Last Maintenance Date |
+| `lastmaintenanceunit` | Last Unit | numeric(10,0) |  |  |  | Last Maintenance Unit |
+| `nextmaintenenceunit` | Next Unit | numeric(10,0) |  |  |  | Next Maintenance Unit |
+| `a_asset_createdate` | Create Date | timestamp without time zone |  |  |  | Create Date |
+| `a_asset_revaldate` | Revaluation Date | timestamp without time zone |  |  |  | Revaluation Date |
+| `a_parent_asset_id` | Parent Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  | Parent Asset |
+| `a_qty_current` | Current Qty | numeric |  |  |  | Current Qty |
+| `a_qty_original` | A_QTY_Original | numeric |  |  |  | A_QTY_Original |
+| `a_asset_uu` | A_Asset_UU | character varying(36) |  |  |  | A_Asset_UU; default `NULL::character varying` |
+| `a_asset_class_id` | Asset class | numeric(10,0) | → [A_ASSET_CLASS](../../../source/data-model/a/a_asset_class.md) |  |  | Asset class; default `NULL::numeric` |
+| `a_asset_status` | Asset Status | character varying(2) |  | yes | `AC` Activated, `DI` Disposed, `DP` Depreciated, [4 more](#codes) | Asset Status; default `'NW'::character varying` |
+| `a_asset_action` | Asset Action | character varying(2) |  | yes | `DI` Dispose, `IB` Inbound, `MD` Modify, [4 more](#codes) | Asset Action; default `'MD'::character varying` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `assetactivationdate` | Activation Date | timestamp without time zone |  |  |  | Activation Date |
+| `inventoryno` | Inventory No | character varying(30) |  |  |  | Inventory No; default `NULL::character varying` |
+| `a_asset_type_id` | Asset Type | numeric(10,0) | → [A_ASSET_TYPE](../../../source/data-model/a/a_asset_type.md) |  |  | Asset Type |
+| `a_assettype` | Asset Type | character varying(3) |  | yes |  | Asset Type; default `'MFX'::character varying` |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity; default `NULL::numeric` |
+| `manufacturer` | Manufacturer | character varying(30) |  |  |  | Manufacturer of the Product; default `NULL::character varying` |
+| `manufacturedyear` | Manufactured Year | numeric(10,0) |  |  |  | Manufactured Year; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -110,22 +110,24 @@ Application model: `org.compiere.model.X_A_Asset`, access level 3 - Client - Org
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_USER](../../../source/data-model/ad/ad_user.md) | a_asset.ad_user_id → ad_user.ad_user_id | NO ACTION |
-| [A_ASSET](../../../source/data-model/a/a_asset.md) | a_asset.a_parent_asset_id → a_asset.a_asset_id | NO ACTION |
-| [A_ASSET_CLASS](../../../source/data-model/a/a_asset_class.md) | a_asset.a_asset_class_id → a_asset_class.a_asset_class_id | NO ACTION |
-| [A_ASSET_GROUP](../../../source/data-model/a/a_asset_group.md) | a_asset.a_asset_group_id → a_asset_group.a_asset_group_id | NO ACTION |
-| [A_ASSET_TYPE](../../../source/data-model/a/a_asset_type.md) | a_asset.a_asset_type_id → a_asset_type.a_asset_type_id | NO ACTION |
-| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | a_asset.c_activity_id → c_activity.c_activity_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | a_asset.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) | a_asset.c_bpartner_location_id → c_bpartner_location.c_bpartner_location_id | NO ACTION |
-| [C_LOCATION](../../../source/data-model/c/c_location.md) | a_asset.c_location_id → c_location.c_location_id | NO ACTION |
-| [C_PROJECT](../../../source/data-model/c/c_project.md) | a_asset.c_project_id → c_project.c_project_id | NO ACTION |
-| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | a_asset.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id | NO ACTION |
-| [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | a_asset.m_inoutline_id → m_inoutline.m_inoutline_id | NO ACTION |
-| [M_LOCATOR](../../../source/data-model/m/m_locator.md) | a_asset.m_locator_id → m_locator.m_locator_id | NO ACTION |
-| [M_PRODUCT](../../../source/data-model/m/m_product.md) | a_asset.m_product_id → m_product.m_product_id | NO ACTION |
+on delete: NO ACTION (all 14 rows).
+
+| table | columns |
+|---|---|
+| [AD_USER](../../../source/data-model/ad/ad_user.md) | a_asset.ad_user_id → ad_user.ad_user_id |
+| [A_ASSET](../../../source/data-model/a/a_asset.md) | a_asset.a_parent_asset_id → a_asset.a_asset_id |
+| [A_ASSET_CLASS](../../../source/data-model/a/a_asset_class.md) | a_asset.a_asset_class_id → a_asset_class.a_asset_class_id |
+| [A_ASSET_GROUP](../../../source/data-model/a/a_asset_group.md) | a_asset.a_asset_group_id → a_asset_group.a_asset_group_id |
+| [A_ASSET_TYPE](../../../source/data-model/a/a_asset_type.md) | a_asset.a_asset_type_id → a_asset_type.a_asset_type_id |
+| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | a_asset.c_activity_id → c_activity.c_activity_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | a_asset.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) | a_asset.c_bpartner_location_id → c_bpartner_location.c_bpartner_location_id |
+| [C_LOCATION](../../../source/data-model/c/c_location.md) | a_asset.c_location_id → c_location.c_location_id |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | a_asset.c_project_id → c_project.c_project_id |
+| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | a_asset.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id |
+| [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | a_asset.m_inoutline_id → m_inoutline.m_inoutline_id |
+| [M_LOCATOR](../../../source/data-model/m/m_locator.md) | a_asset.m_locator_id → m_locator.m_locator_id |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | a_asset.m_product_id → m_product.m_product_id |
 
 **Declared — referenced by**
 
@@ -199,6 +201,27 @@ erDiagram
 
 14 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_ASSET_ACTION` | `DI` | Dispose |
+| `A_ASSET_ACTION` | `IB` | Inbound |
+| `A_ASSET_ACTION` | `MD` | Modify |
+| `A_ASSET_ACTION` | `OB` | Outbound |
+| `A_ASSET_ACTION` | `RE` | Reevaluate |
+| `A_ASSET_ACTION` | `RT` | Retire |
+| `A_ASSET_ACTION` | `TR` | Transfer |
+| `A_ASSET_STATUS` | `AC` | Activated |
+| `A_ASSET_STATUS` | `DI` | Disposed |
+| `A_ASSET_STATUS` | `DP` | Depreciated |
+| `A_ASSET_STATUS` | `NW` | New |
+| `A_ASSET_STATUS` | `PR` | Preservation |
+| `A_ASSET_STATUS` | `RE` | Retired |
+| `A_ASSET_STATUS` | `SO` | Sold |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -211,12 +234,12 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| routine | `rv_asset_customer` | read |  |  |
-| routine | `rv_asset_delivery` | read |  |  |
-| routine | `rv_asset_summonth` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| routine | `rv_asset_customer` | read |
+| routine | `rv_asset_delivery` | read |
+| routine | `rv_asset_summonth` | read |
 
 ## Schema history
 
@@ -246,8 +269,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.M_AttributeSetInstance_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

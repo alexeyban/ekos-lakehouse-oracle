@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.d836d8
+version: 2.92ae69
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PRINTFORMAT
@@ -22,42 +22,42 @@ Application model: `org.compiere.model.X_AD_PrintFormat`, access level 7 - Syste
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_printformat_id` | numeric(10,0) | PK | yes | Print Format |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `istablebased` | character(1) |  | yes | Table Based |  |  |  |
-| `isform` | character(1) |  | yes | Form |  |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `ad_printpaper_id` | numeric(10,0) |  | yes | Print Paper | [AD_PRINTPAPER](../../../source/data-model/ad/ad_printpaper.md) |  |  |
-| `ad_printcolor_id` | numeric(10,0) |  | yes | Print Color | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `ad_printfont_id` | numeric(10,0) |  | yes | Print Font | [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) |  |  |
-| `isstandardheaderfooter` | character(1) |  | yes | Standard Header/Footer |  |  |  |
-| `headermargin` | numeric(10,0) |  | yes | Header Margin |  |  |  |
-| `footermargin` | numeric(10,0) |  | yes | Footer Margin |  |  |  |
-| `createcopy` | character(1) |  |  | Create Copy |  |  |  |
-| `ad_reportview_id` | numeric(10,0) |  |  | Report View | [AD_REPORTVIEW](../../../source/data-model/ad/ad_reportview.md) |  |  |
-| `ad_printtableformat_id` | numeric(10,0) |  |  | Print Table Format | [AD_PRINTTABLEFORMAT](../../../source/data-model/ad/ad_printtableformat.md) |  |  |
-| `printername` | character varying(40) |  |  | Printer Name |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `jasperprocess_id` | numeric(10,0) |  |  | Jasper Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `classname` | character varying(240) |  |  |  |  |  |  |
-| `args` | character varying(510) |  |  |  |  |  |  |
-| `ad_printformat_uu` | character varying(36) |  |  | AD_PrintFormat_UU |  |  |  |
-| `ad_window_id` | numeric(10,0) |  |  | Window | [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  |
-| `isbreakpageperrecord` | character(1) |  | yes | Page break per record |  |  |  |
-| `ad_printheaderfooter_id` | numeric(10,0) |  |  | Print Header/Footer | [AD_PRINTHEADERFOOTER](../../../source/data-model/ad/ad_printheaderfooter.md) |  |  |
-| `filenamepattern` | character varying(255) |  |  | File Name Pattern |  |  |  |
+32 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_printformat_id` | Print Format | numeric(10,0) | PK | yes |  | Data Print Format |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `istablebased` | Table Based | character(1) |  | yes | `Y` yes, `N` no | Table based List Reporting; default `'Y'::bpchar` |
+| `isform` | Form | character(1) |  | yes | `Y` yes, `N` no | If Selected, a Form is printed, if not selected a columnar List report; default `'N'::bpchar` |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes |  | Database Table information |
+| `ad_printpaper_id` | Print Paper | numeric(10,0) | → [AD_PRINTPAPER](../../../source/data-model/ad/ad_printpaper.md) | yes |  | Printer paper definition |
+| `ad_printcolor_id` | Print Color | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) | yes |  | Color used for printing and display |
+| `ad_printfont_id` | Print Font | numeric(10,0) | → [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) | yes |  | Maintain Print Font |
+| `isstandardheaderfooter` | Standard Header/Footer | character(1) |  | yes | `Y` yes, `N` no | The standard Header and Footer is used; default `'Y'::bpchar` |
+| `headermargin` | Header Margin | numeric(10,0) |  | yes |  | Margin of the Header in 1/72 of an inch |
+| `footermargin` | Footer Margin | numeric(10,0) |  | yes |  | Margin of the Footer in 1/72 of an inch |
+| `createcopy` | Create Copy | character(1) |  |  |  | Create Copy |
+| `ad_reportview_id` | Report View | numeric(10,0) | → [AD_REPORTVIEW](../../../source/data-model/ad/ad_reportview.md) |  |  | View used to generate this report |
+| `ad_printtableformat_id` | Print Table Format | numeric(10,0) | → [AD_PRINTTABLEFORMAT](../../../source/data-model/ad/ad_printtableformat.md) |  |  | Table Format in Reports |
+| `printername` | Printer Name | character varying(40) |  |  |  | Name of the Printer |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `jasperprocess_id` | Jasper Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  | The Jasper Process used by the print engine if any process defined |
+| `classname` |  | character varying(240) |  |  |  | ⚠️ may hold personal data (national id) |
+| `args` |  | character varying(510) |  |  |  |  |
+| `ad_printformat_uu` | AD_PrintFormat_UU | character varying(36) |  |  |  | AD_PrintFormat_UU; default `NULL::character varying` |
+| `ad_window_id` | Window | numeric(10,0) | → [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  | Data entry or display window; default `NULL::numeric` |
+| `isbreakpageperrecord` | Page break per record | character(1) |  | yes | `Y` yes, `N` no | Page Break after each record; default `'Y'::bpchar` |
+| `ad_printheaderfooter_id` | Print Header/Footer | numeric(10,0) | → [AD_PRINTHEADERFOOTER](../../../source/data-model/ad/ad_printheaderfooter.md) |  |  | Print Header/Footer; default `NULL::numeric` |
+| `filenamepattern` | File Name Pattern | character varying(255) |  |  |  | File Name Pattern |
 
 ## Check constraints
 
@@ -73,17 +73,19 @@ Application model: `org.compiere.model.X_AD_PrintFormat`, access level 7 - Syste
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) | ad_printformat.ad_printcolor_id → ad_printcolor.ad_printcolor_id | NO ACTION |
-| [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) | ad_printformat.ad_printfont_id → ad_printfont.ad_printfont_id | NO ACTION |
-| [AD_PRINTHEADERFOOTER](../../../source/data-model/ad/ad_printheaderfooter.md) | ad_printformat.ad_printheaderfooter_id → ad_printheaderfooter.ad_printheaderfooter_id | NO ACTION |
-| [AD_PRINTPAPER](../../../source/data-model/ad/ad_printpaper.md) | ad_printformat.ad_printpaper_id → ad_printpaper.ad_printpaper_id | NO ACTION |
-| [AD_PRINTTABLEFORMAT](../../../source/data-model/ad/ad_printtableformat.md) | ad_printformat.ad_printtableformat_id → ad_printtableformat.ad_printtableformat_id | NO ACTION |
-| [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | ad_printformat.jasperprocess_id → ad_process.ad_process_id | NO ACTION |
-| [AD_REPORTVIEW](../../../source/data-model/ad/ad_reportview.md) | ad_printformat.ad_reportview_id → ad_reportview.ad_reportview_id | NO ACTION |
-| [AD_TABLE](../../../source/data-model/ad/ad_table.md) | ad_printformat.ad_table_id → ad_table.ad_table_id | NO ACTION |
-| [AD_WINDOW](../../../source/data-model/ad/ad_window.md) | ad_printformat.ad_window_id → ad_window.ad_window_id | NO ACTION |
+on delete: NO ACTION (all 9 rows).
+
+| table | columns |
+|---|---|
+| [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) | ad_printformat.ad_printcolor_id → ad_printcolor.ad_printcolor_id |
+| [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) | ad_printformat.ad_printfont_id → ad_printfont.ad_printfont_id |
+| [AD_PRINTHEADERFOOTER](../../../source/data-model/ad/ad_printheaderfooter.md) | ad_printformat.ad_printheaderfooter_id → ad_printheaderfooter.ad_printheaderfooter_id |
+| [AD_PRINTPAPER](../../../source/data-model/ad/ad_printpaper.md) | ad_printformat.ad_printpaper_id → ad_printpaper.ad_printpaper_id |
+| [AD_PRINTTABLEFORMAT](../../../source/data-model/ad/ad_printtableformat.md) | ad_printformat.ad_printtableformat_id → ad_printtableformat.ad_printtableformat_id |
+| [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | ad_printformat.jasperprocess_id → ad_process.ad_process_id |
+| [AD_REPORTVIEW](../../../source/data-model/ad/ad_reportview.md) | ad_printformat.ad_reportview_id → ad_reportview.ad_reportview_id |
+| [AD_TABLE](../../../source/data-model/ad/ad_table.md) | ad_printformat.ad_table_id → ad_table.ad_table_id |
+| [AD_WINDOW](../../../source/data-model/ad/ad_window.md) | ad_printformat.ad_window_id → ad_window.ad_window_id |
 
 **Declared — referenced by**
 
@@ -151,14 +153,14 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base.process` | read, update |  |  |
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.pipo.handlers` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |  |  |
-| routine | `rv_printformatdetail` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base.process` | read, update |
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.pipo.handlers` | read |
+| component | `org.adempiere.ui.zk` | read |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |
+| routine | `rv_printformatdetail` | read |
 
 ## Schema history
 
@@ -182,8 +184,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_printformat.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

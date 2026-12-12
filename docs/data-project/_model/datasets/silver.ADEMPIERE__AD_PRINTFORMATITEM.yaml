@@ -208,7 +208,7 @@ columns:
   - H
   rules:
   - id: DQ-2619
-    expression: PRINTAREATYPE IN ('C', 'F', 'H')
+    expression: PRINTAREATYPE is one of C Content, F Footer, H Header
     dimension: Validity
   - id: DQ-2620
     expression: PRINTAREATYPE IS NOT NULL
@@ -248,7 +248,7 @@ columns:
   - T
   rules:
   - id: DQ-2621
-    expression: PRINTFORMATTYPE IN ('F', 'I', 'L', 'P', 'R', 'S', 'T')
+    expression: PRINTFORMATTYPE is one of F Field, I Image, L Line, P Print Format, R Rectangle, S Script, T Text
     dimension: Validity
   - id: DQ-2622
     expression: PRINTFORMATTYPE IS NOT NULL
@@ -436,7 +436,7 @@ columns:
   - T
   rules:
   - id: DQ-2584
-    expression: FIELDALIGNMENTTYPE IN ('B', 'C', 'D', 'L', 'T')
+    expression: FIELDALIGNMENTTYPE is one of B Block, C Center, D Default, L Leading (left), T Trailing (right)
     dimension: Validity
   - id: DQ-2585
     expression: FIELDALIGNMENTTYPE IS NOT NULL
@@ -458,7 +458,7 @@ columns:
   - X
   rules:
   - id: DQ-2614
-    expression: LINEALIGNMENTTYPE IN ('C', 'L', 'T', 'X')
+    expression: LINEALIGNMENTTYPE is one of C Center, L Leading (left), T Trailing (right), X None
     dimension: Validity
   - id: DQ-2615
     expression: LINEALIGNMENTTYPE IS NOT NULL
@@ -867,7 +867,7 @@ columns:
   - R
   rules:
   - id: DQ-2624
-    expression: SHAPETYPE IN ('3', 'N', 'O', 'R')
+    expression: SHAPETYPE is one of 3 3D Rectangle, N Normal Rectangle, O Oval, R Round Rectangle
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMATITEM.SHAPETYPE
@@ -940,8 +940,13 @@ columns:
   - us3
   rules:
   - id: DQ-2581
-    expression: BARCODETYPE IN ('28A', '28B', '28C', '2o9', '39C', '39c', '3O9', '3o9', '417', 'C14', 'C18', 'C28', 'C39',
-      'COD', 'E13', 'E28', 'GTN', 'MON', 'NW7', 'QRC', 'SID', 'U28', 'UPA', 'US3', 'US4', 'USP', 'c39', 'us3')
+    expression: BARCODETYPE is one of 28A Code 128 A character set, 28B Code 128 B character set, 28C Code 128 C character
+      set, 2o9 Codabar 2 of 7 linear, 39C Code 39 with Checksum, 39c Code 39 w/o Checksum, 3O9 Code 39  3 of 9 linear with
+      Checksum, 3o9 Code 39  3 of 9 linear w/o Checksum, 417 PDF417 two dimensional, C14 SCC-14 shipping code UCC/EAN 128,
+      C18 SSCC-18 number UCC/EAN 128, C28 Code 128 dynamically switching, C39 Code 39 linear with Checksum, COD Codeabar linear,
+      E13 EAN 13, E28 EAN 128, GTN Global Trade Item No GTIN UCC/EAN 128, MON Codabar Monarch linear, NW7 Codabar NW-7 linear,
+      QRC QR Code, SID Shipment ID number UCC/EAN 128, U28 UCC 128, UPA UPC-A, US3 Code 39 USD3 with Checksum, US4 Codabar
+      USD-4 linear, USP US Postal Service UCC/EAN 128, c39 Code 39 linear w/o Checksum, us3 Code 39 USD3 w/o Checksum
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_PRINTFORMATITEM.BARCODETYPE

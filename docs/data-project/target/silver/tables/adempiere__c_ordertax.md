@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.864eca
+version: 2.afce45
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_ORDERTAX
 
+The silver table `silver_ADEMPIERE.C_ORDERTAX` holds the source table `ADEMPIERE.C_ORDERTAX` cleaned and typed for use: 15 column(s) checked by 17 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_ORDERTAX](../../../source/tables/adempiere.c_ordertax.md) |
+| Source | [ADEMPIERE.C_ORDERTAX](../../../source/data-model/c/c_ordertax.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_ORDERTAX` |
 | Relation | `silver_ADEMPIERE.C_ORDERTAX` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_ORDERTAX.sql` |
@@ -26,45 +28,45 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_ORDER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_ORDER."C_ORDER_ID" | [ADEMPIERE.C_ORDERTAX.C_ORDER_ID](../../../source/tables/adempiere.c_ordertax.md) | `bronze."c_order_id"` |
-| `C_TAX_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_TAX."C_TAX_ID" | [ADEMPIERE.C_ORDERTAX.C_TAX_ID](../../../source/tables/adempiere.c_ordertax.md) | `bronze."c_tax_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_ORDERTAX.AD_CLIENT_ID](../../../source/tables/adempiere.c_ordertax.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_ORDERTAX.AD_ORG_ID](../../../source/tables/adempiere.c_ordertax.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_ORDERTAX.ISACTIVE](../../../source/tables/adempiere.c_ordertax.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_ORDERTAX.CREATED](../../../source/tables/adempiere.c_ordertax.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_ORDERTAX.CREATEDBY](../../../source/tables/adempiere.c_ordertax.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_ORDERTAX.UPDATED](../../../source/tables/adempiere.c_ordertax.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_ORDERTAX.UPDATEDBY](../../../source/tables/adempiere.c_ordertax.md) | `bronze."updatedby"` |
-| `TAXBASEAMT` | `decimal(38,2)` |  | not_null | [ADEMPIERE.C_ORDERTAX.TAXBASEAMT](../../../source/tables/adempiere.c_ordertax.md) | `bronze."taxbaseamt"` |
-| `TAXAMT` | `decimal(38,2)` |  | not_null | [ADEMPIERE.C_ORDERTAX.TAXAMT](../../../source/tables/adempiere.c_ordertax.md) | `bronze."taxamt"` |
-| `PROCESSED` | `boolean` |  | not_null | [ADEMPIERE.C_ORDERTAX.PROCESSED](../../../source/tables/adempiere.c_ordertax.md) | `CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISTAXINCLUDED` | `boolean` |  | not_null | [ADEMPIERE.C_ORDERTAX.ISTAXINCLUDED](../../../source/tables/adempiere.c_ordertax.md) | `CASE bronze."istaxincluded" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_ORDERTAX_UU` | `varchar` |  |  | [ADEMPIERE.C_ORDERTAX.C_ORDERTAX_UU](../../../source/tables/adempiere.c_ordertax.md) | `bronze."c_ordertax_uu"` |
-| `C_TAXPROVIDER_ID` | `bigint` |  | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID" | [ADEMPIERE.C_ORDERTAX.C_TAXPROVIDER_ID](../../../source/tables/adempiere.c_ordertax.md) | `bronze."c_taxprovider_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_ORDER_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_ORDER."C_ORDER_ID" | [ADEMPIERE.C_ORDERTAX.C_ORDER_ID](../../../source/data-model/c/c_ordertax.md) | `bronze."c_order_id"` |
+| `C_TAX_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_TAX."C_TAX_ID" | [ADEMPIERE.C_ORDERTAX.C_TAX_ID](../../../source/data-model/c/c_ordertax.md) | `bronze."c_tax_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_ORDERTAX.AD_CLIENT_ID](../../../source/data-model/c/c_ordertax.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_ORDERTAX.AD_ORG_ID](../../../source/data-model/c/c_ordertax.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_ORDERTAX.ISACTIVE](../../../source/data-model/c/c_ordertax.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_ORDERTAX.CREATED](../../../source/data-model/c/c_ordertax.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_ORDERTAX.CREATEDBY](../../../source/data-model/c/c_ordertax.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_ORDERTAX.UPDATED](../../../source/data-model/c/c_ordertax.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_ORDERTAX.UPDATEDBY](../../../source/data-model/c/c_ordertax.md) | `bronze."updatedby"` |
+| `TAXBASEAMT` | `decimal(38,2)` | not_null | [ADEMPIERE.C_ORDERTAX.TAXBASEAMT](../../../source/data-model/c/c_ordertax.md) | `bronze."taxbaseamt"` |
+| `TAXAMT` | `decimal(38,2)` | not_null | [ADEMPIERE.C_ORDERTAX.TAXAMT](../../../source/data-model/c/c_ordertax.md) | `bronze."taxamt"` |
+| `PROCESSED` | `boolean` | not_null | [ADEMPIERE.C_ORDERTAX.PROCESSED](../../../source/data-model/c/c_ordertax.md) | `CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISTAXINCLUDED` | `boolean` | not_null | [ADEMPIERE.C_ORDERTAX.ISTAXINCLUDED](../../../source/data-model/c/c_ordertax.md) | `CASE bronze."istaxincluded" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_ORDERTAX_UU` | `varchar` |  | [ADEMPIERE.C_ORDERTAX.C_ORDERTAX_UU](../../../source/data-model/c/c_ordertax.md) | `bronze."c_ordertax_uu"` |
+| `C_TAXPROVIDER_ID` | `bigint` | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID" | [ADEMPIERE.C_ORDERTAX.C_TAXPROVIDER_ID](../../../source/data-model/c/c_ordertax.md) | `bronze."c_taxprovider_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (C_ORDER_ID, C_TAX_ID) | primary-key | the source's primary key | — |
-| `C_ORDER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ORDER_ID` | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID" | foreign-key | foreign key CORDER_CORDERTAX | — |
-| `C_TAX_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_TAX_ID` | relationships → ADEMPIERE__C_TAX."C_TAX_ID" | foreign-key | foreign key CTAX_CORDERTAX | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `TAXBASEAMT` | not_null | not-null | the source column is NOT NULL | — |
-| `TAXAMT` | not_null | not-null | the source column is NOT NULL | — |
-| `PROCESSED` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTAXINCLUDED` | not_null | not-null | the source column is NOT NULL | — |
-| `C_TAXPROVIDER_ID` | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID" | foreign-key | foreign key CTAXPROVIDER_CORDERTAX | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (C_ORDER_ID, C_TAX_ID) | primary-key | the source's primary key |
+| `C_ORDER_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ORDER_ID` | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID" | foreign-key | foreign key CORDER_CORDERTAX |
+| `C_TAX_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_TAX_ID` | relationships → ADEMPIERE__C_TAX."C_TAX_ID" | foreign-key | foreign key CTAX_CORDERTAX |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `TAXBASEAMT` | not_null | not-null | the source column is NOT NULL |
+| `TAXAMT` | not_null | not-null | the source column is NOT NULL |
+| `PROCESSED` | not_null | not-null | the source column is NOT NULL |
+| `ISTAXINCLUDED` | not_null | not-null | the source column is NOT NULL |
+| `C_TAXPROVIDER_ID` | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID" | foreign-key | foreign key CTAXPROVIDER_CORDERTAX |
 
 ## SQL
 

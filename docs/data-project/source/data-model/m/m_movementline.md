@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.1afc10
+version: 2.04c8b6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_MOVEMENTLINE
@@ -22,34 +22,36 @@ Application model: `org.compiere.model.X_M_MovementLine`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_movementline_id` | numeric(10,0) | PK | yes | Move Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_movement_id` | numeric(10,0) |  | yes | Inventory Move | [M_MOVEMENT](../../../source/data-model/m/m_movement.md) |  |  |
-| `m_locator_id` | numeric(10,0) |  | yes | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `m_locatorto_id` | numeric(10,0) |  | yes | Locator To | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `line` | numeric(10,0) |  |  | Line No |  |  |  |
-| `movementqty` | numeric |  | yes | Movement Quantity |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `confirmedqty` | numeric |  |  | Confirmed Quantity |  |  |  |
-| `scrappedqty` | numeric |  |  | Scrapped Quantity |  |  |  |
-| `targetqty` | numeric |  |  | Target Quantity |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `m_attributesetinstanceto_id` | numeric(10,0) |  |  | Attribute Set Instance To | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `dd_orderline_id` | numeric(10,0) |  |  | Distribution Order Line | [DD_ORDERLINE](../../../source/data-model/dd/dd_orderline.md) |  |  |
-| `reversalline_id` | numeric(10,0) |  |  | Reversal Line | [M_MOVEMENTLINE](../../../source/data-model/m/m_movementline.md) |  |  |
-| `m_movementline_uu` | character varying(36) |  |  | M_MovementLine_UU |  |  |  |
+24 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `m_movementline_id` | Move Line | numeric(10,0) | PK | yes | Inventory Move document Line |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `m_movement_id` | Inventory Move | numeric(10,0) | → [M_MOVEMENT](../../../source/data-model/m/m_movement.md) | yes | Movement of Inventory |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) (code) | yes | Warehouse Locator |
+| `m_locatorto_id` | Locator To | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) | yes | Location inventory is moved to |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes | Product, Service, Item |
+| `line` | Line No | numeric(10,0) |  |  | Unique line for this document |
+| `movementqty` | Movement Quantity | numeric |  | yes | Quantity of a product moved.; default `0` |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) (code) |  | Product Attribute Set Instance |
+| `confirmedqty` | Confirmed Quantity | numeric |  |  | Confirmation of a received quantity; default `0` |
+| `scrappedqty` | Scrapped Quantity | numeric |  |  | The Quantity scrapped due to QA issues; default `0` |
+| `targetqty` | Target Quantity | numeric |  |  | Target Movement Quantity; default `0` |
+| `processed` | Processed | character(1) |  | yes | The document has been processed; default `'N'::bpchar` |
+| `m_attributesetinstanceto_id` | Attribute Set Instance To | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  | Target Product Attribute Set Instance |
+| `dd_orderline_id` | Distribution Order Line | numeric(10,0) | → [DD_ORDERLINE](../../../source/data-model/dd/dd_orderline.md) |  | Distribution Order Line |
+| `reversalline_id` | Reversal Line | numeric(10,0) | → [M_MOVEMENTLINE](../../../source/data-model/m/m_movementline.md) |  | Use to keep the reversal line ID for reversing costing purpose |
+| `m_movementline_uu` | M_MovementLine_UU | character varying(36) |  |  | M_MovementLine_UU; default `NULL::character varying` |
+
+values is given for 2 of 24 rows only: `isactive` (`Y` yes, `N` no); `processed` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -110,14 +112,14 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| routine | `m_movement_candidate_v` | read |  |  |
-| routine | `m_movementlinema_v` | read |  |  |
-| routine | `m_movementlinema_vt` | read |  |  |
-| routine | `m_transaction_v` | read |  |  |
-| routine | `rv_transaction` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| routine | `m_movement_candidate_v` | read |
+| routine | `m_movementlinema_v` | read |
+| routine | `m_movementlinema_vt` | read |
+| routine | `m_transaction_v` | read |
+| routine | `rv_transaction` | read |
 
 ## Schema history
 
@@ -143,17 +145,18 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 ## Open conflicts
 
-| type | attribute | explanation |
-|---|---|---|
-| `model_column_missing` | `columns.C_CostCenter_ID` | unexplained |
-| `model_column_missing` | `columns.C_Department_ID` | unexplained |
-| `model_column_missing` | `columns.C_UOM_ID` | unexplained |
-| `mandatory_but_nullable` | `columns.Line.nullable` | unexplained |
-| `model_column_missing` | `columns.QtyEntered` | unexplained |
-| `mandatory_but_nullable` | `columns.TargetQty.nullable` | unexplained |
+explanation: unexplained (all 6 rows).
 
-## Notes
+| type | attribute |
+|---|---|
+| `model_column_missing` | `columns.C_CostCenter_ID` |
+| `model_column_missing` | `columns.C_Department_ID` |
+| `model_column_missing` | `columns.C_UOM_ID` |
+| `mandatory_but_nullable` | `columns.Line.nullable` |
+| `model_column_missing` | `columns.QtyEntered` |
+| `mandatory_but_nullable` | `columns.TargetQty.nullable` |
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_movementline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

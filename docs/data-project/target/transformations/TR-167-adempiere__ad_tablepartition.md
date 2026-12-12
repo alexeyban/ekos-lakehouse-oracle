@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.701687
+version: 2.e74831
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-167 ADEMPIERE__AD_TABLEPARTITION
 
+How `silver_ADEMPIERE.AD_TABLEPARTITION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-167 |
-| Input | `bronze_idem_ADEMPIERE.AD_TABLEPARTITION` (from [ADEMPIERE.AD_TABLEPARTITION](../../source/tables/adempiere.ad_tablepartition.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_TABLEPARTITION` (from [ADEMPIERE.AD_TABLEPARTITION](../../source/data-model/ad/ad_tablepartition.md)) |
 | Output | `silver_ADEMPIERE.AD_TABLEPARTITION` — [model page](../../target/silver/tables/adempiere__ad_tablepartition.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,11 +47,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1020 | `silver_ADEMPIERE.AD_TABLEPARTITION`: `AD_COLUMN_ID`, `AD_TABLEPARTITION_ID`, `AD_TABLE_ID`, `EXPRESSIONPARTITION`, `ISPARTITIONATTACHED`, `NAME` never NULL. | not_null (6 columns): not run 6 |
-| CON-1866 | `silver_ADEMPIERE.AD_TABLEPARTITION` has one row per `AD_TABLEPARTITION_ID`. | unique: not run |
-| CON-3118 | `ADEMPIERE__AD_TABLEPARTITION`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-3119 | `ADEMPIERE__AD_TABLEPARTITION`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3120 | `ADEMPIERE__AD_TABLEPARTITION`.`PARENT_TABLEPARTITION_ID` references ADEMPIERE__AD_TABLEPARTITION."AD_TABLEPARTITION_ID". | relationships → ADEMPIERE__AD_TABLEPARTITION."AD_TABLEPARTITION_ID": not run |
+| CON-1561 | `silver_ADEMPIERE.AD_TABLEPARTITION`: `AD_COLUMN_ID`, `AD_TABLEPARTITION_ID`, `AD_TABLE_ID`, `EXPRESSIONPARTITION`, `ISPARTITIONATTACHED`, `NAME` never NULL. | not_null (6 columns): not run 6 |
+| CON-2407 | `silver_ADEMPIERE.AD_TABLEPARTITION` has one row per `AD_TABLEPARTITION_ID`. | unique: not run |
+| CON-3659 | `ADEMPIERE__AD_TABLEPARTITION`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
+| CON-3660 | `ADEMPIERE__AD_TABLEPARTITION`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-3661 | `ADEMPIERE__AD_TABLEPARTITION`.`PARENT_TABLEPARTITION_ID` references ADEMPIERE__AD_TABLEPARTITION."AD_TABLEPARTITION_ID". | relationships → ADEMPIERE__AD_TABLEPARTITION."AD_TABLEPARTITION_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_tablepartition-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

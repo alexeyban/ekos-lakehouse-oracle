@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.5e977d
+version: 2.f6ce1c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_TABLEINDEX
@@ -22,30 +22,30 @@ Application model: `org.compiere.model.X_AD_TableIndex`, access level 4 - System
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `ad_tableindex_id` | numeric(10,0) | PK | yes | Table Index |  |  |  |
-| `ad_tableindex_uu` | character varying(36) |  |  | AD_TableIndex_UU |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `iscreateconstraint` | character(1) |  | yes | Create Constraint |  |  |  |
-| `isunique` | character(1) |  | yes | Unique |  |  |  |
-| `name` | character varying(63) |  | yes | Name |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_message_id` | numeric(10,0) |  |  | Message | [AD_MESSAGE](../../../source/data-model/ad/ad_message.md) |  |  |
-| `tableindexdrop` | character(1) |  |  | Drop table index |  |  |  |
-| `iskey` | character(1) |  | yes | Key column |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes |  | Database Table information |
+| `ad_tableindex_id` | Table Index | numeric(10,0) | PK | yes |  | Table Index |
+| `ad_tableindex_uu` | AD_TableIndex_UU | character varying(36) |  |  |  | AD_TableIndex_UU; default `NULL::character varying` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint; default `NULL::character varying` |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `iscreateconstraint` | Create Constraint | character(1) |  | yes | `Y` yes, `N` no | Create Constraint; default `'N'::bpchar` |
+| `isunique` | Unique | character(1) |  | yes | `Y` yes, `N` no | Unique; default `'N'::bpchar` |
+| `name` | Name | character varying(63) |  | yes |  | Alphanumeric identifier of the entity |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now; default `NULL::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `ad_message_id` | Message | numeric(10,0) | → [AD_MESSAGE](../../../source/data-model/ad/ad_message.md) |  |  | System Message; default `NULL::numeric` |
+| `tableindexdrop` | Drop table index | character(1) |  |  |  | Drop table index; default `NULL::bpchar` |
+| `iskey` | Key column | character(1) |  | yes | `Y` yes, `N` no | This column is the key in this table; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -119,8 +119,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_tableindex.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

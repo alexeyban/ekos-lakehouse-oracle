@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d39aac
+version: 2.a08357
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__B_SELLER
 
+The silver table `silver_ADEMPIERE.B_SELLER` holds the source table `ADEMPIERE.B_SELLER` cleaned and typed for use: 13 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.B_SELLER](../../../source/tables/adempiere.b_seller.md) |
+| Source | [ADEMPIERE.B_SELLER](../../../source/data-model/b/b_seller.md) |
 | Bronze | `bronze_idem_ADEMPIERE.B_SELLER` |
 | Relation | `silver_ADEMPIERE.B_SELLER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__B_SELLER.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_USER_ID` | `bigint` |  | unique, not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.B_SELLER.AD_USER_ID](../../../source/tables/adempiere.b_seller.md) | `latest."ad_user_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.B_SELLER.AD_CLIENT_ID](../../../source/tables/adempiere.b_seller.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.B_SELLER.AD_ORG_ID](../../../source/tables/adempiere.b_seller.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.B_SELLER.ISACTIVE](../../../source/tables/adempiere.b_seller.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.B_SELLER.CREATED](../../../source/tables/adempiere.b_seller.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.B_SELLER.CREATEDBY](../../../source/tables/adempiere.b_seller.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.B_SELLER.UPDATED](../../../source/tables/adempiere.b_seller.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.B_SELLER.UPDATEDBY](../../../source/tables/adempiere.b_seller.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.B_SELLER.NAME](../../../source/tables/adempiere.b_seller.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.B_SELLER.DESCRIPTION](../../../source/tables/adempiere.b_seller.md) | `latest."description"` |
-| `VALIDTO` | `timestamp(6)` |  | not_null | [ADEMPIERE.B_SELLER.VALIDTO](../../../source/tables/adempiere.b_seller.md) | `latest."validto"` |
-| `ISINTERNAL` | `boolean` |  | not_null | [ADEMPIERE.B_SELLER.ISINTERNAL](../../../source/tables/adempiere.b_seller.md) | `CASE latest."isinternal" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `B_SELLER_UU` | `varchar` |  |  | [ADEMPIERE.B_SELLER.B_SELLER_UU](../../../source/tables/adempiere.b_seller.md) | `latest."b_seller_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_USER_ID` | `bigint` | unique, not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.B_SELLER.AD_USER_ID](../../../source/data-model/b/b_seller.md) | `latest."ad_user_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.B_SELLER.AD_CLIENT_ID](../../../source/data-model/b/b_seller.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.B_SELLER.AD_ORG_ID](../../../source/data-model/b/b_seller.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.B_SELLER.ISACTIVE](../../../source/data-model/b/b_seller.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.B_SELLER.CREATED](../../../source/data-model/b/b_seller.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.B_SELLER.CREATEDBY](../../../source/data-model/b/b_seller.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.B_SELLER.UPDATED](../../../source/data-model/b/b_seller.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.B_SELLER.UPDATEDBY](../../../source/data-model/b/b_seller.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.B_SELLER.NAME](../../../source/data-model/b/b_seller.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.B_SELLER.DESCRIPTION](../../../source/data-model/b/b_seller.md) | `latest."description"` |
+| `VALIDTO` | `timestamp(6)` | not_null | [ADEMPIERE.B_SELLER.VALIDTO](../../../source/data-model/b/b_seller.md) | `latest."validto"` |
+| `ISINTERNAL` | `boolean` | not_null | [ADEMPIERE.B_SELLER.ISINTERNAL](../../../source/data-model/b/b_seller.md) | `CASE latest."isinternal" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `B_SELLER_UU` | `varchar` |  | [ADEMPIERE.B_SELLER.B_SELLER_UU](../../../source/data-model/b/b_seller.md) | `latest."b_seller_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_USER_ID` | unique | primary-key | the source's primary key | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_BSELLER | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `VALIDTO` | not_null | not-null | the source column is NOT NULL | — |
-| `ISINTERNAL` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_USER_ID` | unique | primary-key | the source's primary key |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_BSELLER |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `VALIDTO` | not_null | not-null | the source column is NOT NULL |
+| `ISINTERNAL` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

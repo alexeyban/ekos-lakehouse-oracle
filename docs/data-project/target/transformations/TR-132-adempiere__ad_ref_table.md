@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.056f22
+version: 2.29a6ec
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-132 ADEMPIERE__AD_REF_TABLE
 
+How `silver_ADEMPIERE.AD_REF_TABLE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-132 |
-| Input | `bronze_idem_ADEMPIERE.AD_REF_TABLE` (from [ADEMPIERE.AD_REF_TABLE](../../source/tables/adempiere.ad_ref_table.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_REF_TABLE` (from [ADEMPIERE.AD_REF_TABLE](../../source/data-model/ad/ad_ref_table.md)) |
 | Output | `silver_ADEMPIERE.AD_REF_TABLE` — [model page](../../target/silver/tables/adempiere__ad_ref_table.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,17 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1831 | `silver_ADEMPIERE.AD_REF_TABLE` has one row per `AD_REFERENCE_ID`. | unique: not run |
-| CON-3000 | `ADEMPIERE__AD_REF_TABLE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-3001 | `ADEMPIERE__AD_REF_TABLE`.`AD_DISPLAY` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-3002 | `ADEMPIERE__AD_REF_TABLE`.`AD_INFOWINDOW_ID` references ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID". | relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID": not run |
-| CON-3003 | `ADEMPIERE__AD_REF_TABLE`.`AD_KEY` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-3004 | `ADEMPIERE__AD_REF_TABLE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3005 | `ADEMPIERE__AD_REF_TABLE`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-3006 | `ADEMPIERE__AD_REF_TABLE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3007 | `ADEMPIERE__AD_REF_TABLE`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
-| CON-3008 | `ADEMPIERE__AD_REF_TABLE`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-985 | `silver_ADEMPIERE.AD_REF_TABLE`: `AD_CLIENT_ID`, `AD_DISPLAY`, `AD_KEY`, `AD_ORG_ID`, `AD_REFERENCE_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `ISVALUEDISPLAYED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-1526 | `silver_ADEMPIERE.AD_REF_TABLE`: `AD_CLIENT_ID`, `AD_DISPLAY`, `AD_KEY`, `AD_ORG_ID`, `AD_REFERENCE_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `ISVALUEDISPLAYED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2372 | `silver_ADEMPIERE.AD_REF_TABLE` has one row per `AD_REFERENCE_ID`. | unique: not run |
+
+- **9 foreign key rules** of one kind, like `ADEMPIERE__AD_REF_TABLE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_DISPLAY`, `AD_INFOWINDOW_ID`, `AD_KEY`, `AD_ORG_ID`, `AD_REFERENCE_ID`, `AD_TABLE_ID`, `AD_WINDOW_ID`, `ENTITYTYPE` (CON-3541 to CON-3549; tests: not run 9).
 
 ## Error handling
 
@@ -67,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_ref_table-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

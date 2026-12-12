@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.1f8d63
+version: 2.46b3fb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_POSTENDERTYPE
 
+The silver table `silver_ADEMPIERE.C_POSTENDERTYPE` holds the source table `ADEMPIERE.C_POSTENDERTYPE` cleaned and typed for use: 16 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_POSTENDERTYPE](../../../source/tables/adempiere.c_postendertype.md) |
+| Source | [ADEMPIERE.C_POSTENDERTYPE](../../../source/data-model/c/c_postendertype.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_POSTENDERTYPE` |
 | Relation | `silver_ADEMPIERE.C_POSTENDERTYPE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_POSTENDERTYPE.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.AD_CLIENT_ID](../../../source/tables/adempiere.c_postendertype.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.AD_ORG_ID](../../../source/tables/adempiere.c_postendertype.md) | `latest."ad_org_id"` |
-| `C_POSTENDERTYPE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_POSTENDERTYPE.C_POSTENDERTYPE_ID](../../../source/tables/adempiere.c_postendertype.md) | `latest."c_postendertype_id"` |
-| `C_POSTENDERTYPE_UU` | `varchar` |  |  | [ADEMPIERE.C_POSTENDERTYPE.C_POSTENDERTYPE_UU](../../../source/tables/adempiere.c_postendertype.md) | `latest."c_postendertype_uu"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.CREATED](../../../source/tables/adempiere.c_postendertype.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.CREATEDBY](../../../source/tables/adempiere.c_postendertype.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_POSTENDERTYPE.DESCRIPTION](../../../source/tables/adempiere.c_postendertype.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.C_POSTENDERTYPE.HELP](../../../source/tables/adempiere.c_postendertype.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.ISACTIVE](../../../source/tables/adempiere.c_postendertype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISGUARANTEE` | `boolean` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.ISGUARANTEE](../../../source/tables/adempiere.c_postendertype.md) | `CASE latest."isguarantee" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISPOSTDATED` | `boolean` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.ISPOSTDATED](../../../source/tables/adempiere.c_postendertype.md) | `CASE latest."ispostdated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.NAME](../../../source/tables/adempiere.c_postendertype.md) | `latest."name"` |
-| `TENDERTYPE` | `varchar` |  | accepted_values ['A', 'C', 'D', 'K', 'T', 'X'] | [ADEMPIERE.C_POSTENDERTYPE.TENDERTYPE](../../../source/tables/adempiere.c_postendertype.md) | `latest."tendertype"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.UPDATED](../../../source/tables/adempiere.c_postendertype.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.UPDATEDBY](../../../source/tables/adempiere.c_postendertype.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_POSTENDERTYPE.VALUE](../../../source/tables/adempiere.c_postendertype.md) | `latest."value"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_POSTENDERTYPE.AD_CLIENT_ID](../../../source/data-model/c/c_postendertype.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_POSTENDERTYPE.AD_ORG_ID](../../../source/data-model/c/c_postendertype.md) | `latest."ad_org_id"` |
+| `C_POSTENDERTYPE_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_POSTENDERTYPE.C_POSTENDERTYPE_ID](../../../source/data-model/c/c_postendertype.md) | `latest."c_postendertype_id"` |
+| `C_POSTENDERTYPE_UU` | `varchar` |  | [ADEMPIERE.C_POSTENDERTYPE.C_POSTENDERTYPE_UU](../../../source/data-model/c/c_postendertype.md) | `latest."c_postendertype_uu"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_POSTENDERTYPE.CREATED](../../../source/data-model/c/c_postendertype.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_POSTENDERTYPE.CREATEDBY](../../../source/data-model/c/c_postendertype.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_POSTENDERTYPE.DESCRIPTION](../../../source/data-model/c/c_postendertype.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.C_POSTENDERTYPE.HELP](../../../source/data-model/c/c_postendertype.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_POSTENDERTYPE.ISACTIVE](../../../source/data-model/c/c_postendertype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISGUARANTEE` | `boolean` | not_null | [ADEMPIERE.C_POSTENDERTYPE.ISGUARANTEE](../../../source/data-model/c/c_postendertype.md) | `CASE latest."isguarantee" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISPOSTDATED` | `boolean` | not_null | [ADEMPIERE.C_POSTENDERTYPE.ISPOSTDATED](../../../source/data-model/c/c_postendertype.md) | `CASE latest."ispostdated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_POSTENDERTYPE.NAME](../../../source/data-model/c/c_postendertype.md) | `latest."name"` |
+| `TENDERTYPE` | `varchar` | accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash | [ADEMPIERE.C_POSTENDERTYPE.TENDERTYPE](../../../source/data-model/c/c_postendertype.md) | `latest."tendertype"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_POSTENDERTYPE.UPDATED](../../../source/data-model/c/c_postendertype.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_POSTENDERTYPE.UPDATEDBY](../../../source/data-model/c/c_postendertype.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_POSTENDERTYPE.VALUE](../../../source/data-model/c/c_postendertype.md) | `latest."value"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_POSTENDERTYPE_ID` | unique | primary-key | the source's primary key | — |
-| `C_POSTENDERTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISGUARANTEE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISPOSTDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `TENDERTYPE` | accepted_values ['A', 'C', 'D', 'K', 'T', 'X'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_POSTENDERTYPE_ID` | unique | primary-key | the source's primary key |
+| `C_POSTENDERTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISGUARANTEE` | not_null | not-null | the source column is NOT NULL |
+| `ISPOSTDATED` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `TENDERTYPE` | accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

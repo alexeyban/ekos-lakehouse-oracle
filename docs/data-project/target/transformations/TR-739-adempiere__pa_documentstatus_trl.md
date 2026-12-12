@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0f7c09
+version: 2.19ed0f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-739 ADEMPIERE__PA_DOCUMENTSTATUS_TRL
 
+How `silver_ADEMPIERE.PA_DOCUMENTSTATUS_TRL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-739 |
-| Input | `bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS_TRL` (from [ADEMPIERE.PA_DOCUMENTSTATUS_TRL](../../source/tables/adempiere.pa_documentstatus_trl.md)) |
+| Input | `bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUS_TRL` (from [ADEMPIERE.PA_DOCUMENTSTATUS_TRL](../../source/data-model/pa/pa_documentstatus_trl.md)) |
 | Output | `silver_ADEMPIERE.PA_DOCUMENTSTATUS_TRL` — [model page](../../target/silver/tables/adempiere__pa_documentstatus_trl.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1589 | `silver_ADEMPIERE.PA_DOCUMENTSTATUS_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `NAME`, `PA_DOCUMENTSTATUS_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2432 | `silver_ADEMPIERE.PA_DOCUMENTSTATUS_TRL` has one row per `PA_DOCUMENTSTATUS_ID`, `AD_LANGUAGE`. | unique combination (PA_DOCUMENTSTATUS_ID, AD_LANGUAGE): not run |
-| CON-5510 | `ADEMPIERE__PA_DOCUMENTSTATUS_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-5511 | `ADEMPIERE__PA_DOCUMENTSTATUS_TRL`.`PA_DOCUMENTSTATUS_ID` references ADEMPIERE__PA_DOCUMENTSTATUS."PA_DOCUMENTSTATUS_ID". | relationships → ADEMPIERE__PA_DOCUMENTSTATUS."PA_DOCUMENTSTATUS_ID": not run |
+| CON-2130 | `silver_ADEMPIERE.PA_DOCUMENTSTATUS_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `NAME`, `PA_DOCUMENTSTATUS_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2973 | `silver_ADEMPIERE.PA_DOCUMENTSTATUS_TRL` has one row per `PA_DOCUMENTSTATUS_ID`, `AD_LANGUAGE`. | unique combination (PA_DOCUMENTSTATUS_ID, AD_LANGUAGE): not run |
+| CON-6051 | `ADEMPIERE__PA_DOCUMENTSTATUS_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
+| CON-6052 | `ADEMPIERE__PA_DOCUMENTSTATUS_TRL`.`PA_DOCUMENTSTATUS_ID` references ADEMPIERE__PA_DOCUMENTSTATUS."PA_DOCUMENTSTATUS_ID". | relationships → ADEMPIERE__PA_DOCUMENTSTATUS."PA_DOCUMENTSTATUS_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pa_documentstatus_trl-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

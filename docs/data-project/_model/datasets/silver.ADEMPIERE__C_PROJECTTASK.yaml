@@ -264,7 +264,8 @@ columns:
   - c
   rules:
   - id: DQ-9685
-    expression: PROJINVOICERULE IN ('-', 'C', 'P', 'T', 'c')
+    expression: PROJINVOICERULE is one of - None, C Committed Amount, P Product  Quantity, T Time&amp;Material, c Time&amp;Material
+      max Committed
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PROJECTTASK.PROJINVOICERULE

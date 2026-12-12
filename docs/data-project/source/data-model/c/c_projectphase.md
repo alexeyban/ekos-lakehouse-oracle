@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.2319cf
+version: 2.eadfd0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_PROJECTPHASE
@@ -22,37 +22,37 @@ Application model: `org.compiere.model.X_C_ProjectPhase`, access level 3 - Clien
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_project_id` | numeric(10,0) |  | yes | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `startdate` | timestamp without time zone |  |  | Start Date |  |  |  |
-| `enddate` | timestamp without time zone |  |  | End Date |  |  |  |
-| `iscomplete` | character(1) |  | yes | Complete |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `priceactual` | numeric |  |  | Unit Price |  |  |  |
-| `generateorder` | character(1) |  |  | Generate Order |  |  |  |
-| `c_order_id` | numeric(10,0) |  |  | Order | [C_ORDER](../../../source/data-model/c/c_order.md) |  |  |
-| `c_phase_id` | numeric(10,0) |  |  | Standard Phase | [C_PHASE](../../../source/data-model/c/c_phase.md) |  |  |
-| `c_projectphase_id` | numeric(10,0) | PK | yes | Project Phase |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `qty` | numeric |  |  | Quantity |  |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `committedamt` | numeric |  | yes | Committed Amount |  |  |  |
-| `iscommitceiling` | character(1) |  | yes | Commitment is Ceiling |  |  |  |
-| `projinvoicerule` | character(1) |  |  | Invoice Rule |  |  |  |
-| `plannedamt` | numeric |  | yes | Planned Amount |  |  |  |
-| `c_projectphase_uu` | character varying(36) |  |  | C_ProjectPhase_UU |  |  |  |
+27 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) | yes |  | Financial Project |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `startdate` | Start Date | timestamp without time zone |  |  |  | First effective day (inclusive) |
+| `enddate` | End Date | timestamp without time zone |  |  |  | Last effective date (inclusive) |
+| `iscomplete` | Complete | character(1) |  | yes | `Y` yes, `N` no | It is complete; default `'N'::bpchar` |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `priceactual` | Unit Price | numeric |  |  |  | Actual Price; default `0` |
+| `generateorder` | Generate Order | character(1) |  |  |  | Generate Order |
+| `c_order_id` | Order | numeric(10,0) | → [C_ORDER](../../../source/data-model/c/c_order.md) |  |  | Order |
+| `c_phase_id` | Standard Phase | numeric(10,0) | → [C_PHASE](../../../source/data-model/c/c_phase.md) |  |  | Standard Phase of the Project Type |
+| `c_projectphase_id` | Project Phase | numeric(10,0) | PK | yes |  | Phase of a Project |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `qty` | Quantity | numeric |  |  |  | Quantity; default `0` |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first |
+| `committedamt` | Committed Amount | numeric |  | yes |  | The (legal) commitment amount; default `0` |
+| `iscommitceiling` | Commitment is Ceiling | character(1) |  | yes | `Y` yes, `N` no | The commitment amount/quantity is the chargeable ceiling; default `'N'::bpchar` |
+| `projinvoicerule` | Invoice Rule | character(1) |  |  | `-` None, `C` Committed Amount, `P` Product  Quantity, [2 more](#codes) | Invoice Rule for the project |
+| `plannedamt` | Planned Amount | numeric |  | yes |  | Planned amount for this project; default `0` |
+| `c_projectphase_uu` | C_ProjectPhase_UU | character varying(36) |  |  |  | C_ProjectPhase_UU; default `NULL::character varying` |
 
 ## Keys and references
 
@@ -100,6 +100,18 @@ erDiagram
   M_PRODUCT ||--o{ C_PROJECTPHASE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `PROJINVOICERULE` | `-` | None |
+| `PROJINVOICERULE` | `C` | Committed Amount |
+| `PROJINVOICERULE` | `P` | Product  Quantity |
+| `PROJINVOICERULE` | `T` | Time&amp;Material |
+| `PROJINVOICERULE` | `c` | Time&amp;Material max Committed |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -144,8 +156,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.ProjInvoiceRule.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_projectphase.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

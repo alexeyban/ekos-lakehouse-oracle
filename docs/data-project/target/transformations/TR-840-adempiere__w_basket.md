@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.66294d
+version: 2.12f433
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-840 ADEMPIERE__W_BASKET
 
+How `silver_ADEMPIERE.W_BASKET` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-840 |
-| Input | `bronze_idem_ADEMPIERE.W_BASKET` (from [ADEMPIERE.W_BASKET](../../source/tables/adempiere.w_basket.md)) |
+| Input | `bronze_idem_ADEMPIERE.W_BASKET` (from [ADEMPIERE.W_BASKET](../../source/data-model/w/w_basket.md)) |
 | Output | `silver_ADEMPIERE.W_BASKET` — [model page](../../target/silver/tables/adempiere__w_basket.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1690 | `silver_ADEMPIERE.W_BASKET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `SESSION_ID`, `UPDATED`, `UPDATEDBY`, `W_BASKET_ID` never NULL. | not_null (10 columns): not run 10 |
-| CON-2533 | `silver_ADEMPIERE.W_BASKET` has one row per `W_BASKET_ID`. | unique: not run |
-| CON-5919 | `ADEMPIERE__W_BASKET`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5920 | `ADEMPIERE__W_BASKET`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-5921 | `ADEMPIERE__W_BASKET`.`M_PRICELIST_ID` references ADEMPIERE__M_PRICELIST."M_PRICELIST_ID". | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID": not run |
+| CON-2231 | `silver_ADEMPIERE.W_BASKET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `SESSION_ID`, `UPDATED`, `UPDATEDBY`, `W_BASKET_ID` never NULL. | not_null (10 columns): not run 10 |
+| CON-3074 | `silver_ADEMPIERE.W_BASKET` has one row per `W_BASKET_ID`. | unique: not run |
+| CON-6460 | `ADEMPIERE__W_BASKET`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-6461 | `ADEMPIERE__W_BASKET`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-6462 | `ADEMPIERE__W_BASKET`.`M_PRICELIST_ID` references ADEMPIERE__M_PRICELIST."M_PRICELIST_ID". | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__w_basket-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

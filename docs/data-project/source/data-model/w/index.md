@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.ad3134
+version: 2.a2cf1b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Area W
@@ -30,16 +30,18 @@ erDiagram
   W_STORE ||--o{ W_STORE_TRL : ""
 ```
 
-| table | class | scope | rows | description |
-|---|---|---|---|---|
-| [W_ADVERTISEMENT](../../../source/data-model/w/w_advertisement.md) | business | in |  |  |
-| [W_BASKET](../../../source/data-model/w/w_basket.md) | business | in |  |  |
-| [W_BASKETLINE](../../../source/data-model/w/w_basketline.md) | business | in |  |  |
-| [W_CLICK](../../../source/data-model/w/w_click.md) | business | in |  |  |
-| [W_CLICKCOUNT](../../../source/data-model/w/w_clickcount.md) | business | in |  |  |
-| [W_COUNTER](../../../source/data-model/w/w_counter.md) | business | in |  |  |
-| [W_COUNTERCOUNT](../../../source/data-model/w/w_countercount.md) | business | in |  |  |
-| [W_MAILMSG](../../../source/data-model/w/w_mailmsg.md) | business | in |  |  |
-| [W_MAILMSG_TRL](../../../source/data-model/w/w_mailmsg_trl.md) | translation | in |  |  |
-| [W_STORE](../../../source/data-model/w/w_store.md) | business | in |  |  |
-| [W_STORE_TRL](../../../source/data-model/w/w_store_trl.md) | translation | in |  |  |
+scope: in (all 11 rows).
+
+| table | class |
+|---|---|
+| [W_ADVERTISEMENT](../../../source/data-model/w/w_advertisement.md) | business |
+| [W_BASKET](../../../source/data-model/w/w_basket.md) | business |
+| [W_BASKETLINE](../../../source/data-model/w/w_basketline.md) | business |
+| [W_CLICK](../../../source/data-model/w/w_click.md) | business |
+| [W_CLICKCOUNT](../../../source/data-model/w/w_clickcount.md) | business |
+| [W_COUNTER](../../../source/data-model/w/w_counter.md) | business |
+| [W_COUNTERCOUNT](../../../source/data-model/w/w_countercount.md) | business |
+| [W_MAILMSG](../../../source/data-model/w/w_mailmsg.md) | business |
+| [W_MAILMSG_TRL](../../../source/data-model/w/w_mailmsg_trl.md) | translation |
+| [W_STORE](../../../source/data-model/w/w_store.md) | business |
+| [W_STORE_TRL](../../../source/data-model/w/w_store_trl.md) | translation |

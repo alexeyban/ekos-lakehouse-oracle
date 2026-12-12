@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.36db48
+version: 2.078c2d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__A_ASSET_REVAL_INDEX
 
+The silver table `silver_ADEMPIERE.A_ASSET_REVAL_INDEX` holds the source table `ADEMPIERE.A_ASSET_REVAL_INDEX` cleaned and typed for use: 13 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.A_ASSET_REVAL_INDEX](../../../source/tables/adempiere.a_asset_reval_index.md) |
+| Source | [ADEMPIERE.A_ASSET_REVAL_INDEX](../../../source/data-model/a/a_asset_reval_index.md) |
 | Bronze | `bronze_idem_ADEMPIERE.A_ASSET_REVAL_INDEX` |
 | Relation | `silver_ADEMPIERE.A_ASSET_REVAL_INDEX` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__A_ASSET_REVAL_INDEX.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `A_ASSET_REVAL_INDEX_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_ASSET_REVAL_INDEX_ID](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."a_asset_reval_index_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.AD_CLIENT_ID](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."ad_client_id"` |
-| `A_EFFECTIVE_DATE` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_EFFECTIVE_DATE](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."a_effective_date"` |
-| `A_REVAL_MULTIPLIER` | `varchar` |  | not_null, accepted_values ['FAC', 'IND'] | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_REVAL_MULTIPLIER](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."a_reval_multiplier"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.CREATED](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."created"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.ISACTIVE](../../../source/tables/adempiere.a_asset_reval_index.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.UPDATEDBY](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."updatedby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.UPDATED](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."updated"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.CREATEDBY](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."createdby"` |
-| `A_REVAL_RATE` | `decimal(38,10)` |  | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_REVAL_RATE](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."a_reval_rate"` |
-| `A_REVAL_CODE` | `varchar` |  | not_null, accepted_values ['R01', 'R02', 'R03'] | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_REVAL_CODE](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."a_reval_code"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.AD_ORG_ID](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."ad_org_id"` |
-| `A_ASSET_REVAL_INDEX_UU` | `varchar` |  |  | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_ASSET_REVAL_INDEX_UU](../../../source/tables/adempiere.a_asset_reval_index.md) | `latest."a_asset_reval_index_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `A_ASSET_REVAL_INDEX_ID` | `bigint` | unique, not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_ASSET_REVAL_INDEX_ID](../../../source/data-model/a/a_asset_reval_index.md) | `latest."a_asset_reval_index_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.AD_CLIENT_ID](../../../source/data-model/a/a_asset_reval_index.md) | `latest."ad_client_id"` |
+| `A_EFFECTIVE_DATE` | `timestamp(6)` | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_EFFECTIVE_DATE](../../../source/data-model/a/a_asset_reval_index.md) | `latest."a_effective_date"` |
+| `A_REVAL_MULTIPLIER` | `varchar` | not_null, accepted values `FAC` Factor, `IND` Index | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_REVAL_MULTIPLIER](../../../source/data-model/a/a_asset_reval_index.md) | `latest."a_reval_multiplier"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.CREATED](../../../source/data-model/a/a_asset_reval_index.md) | `latest."created"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.ISACTIVE](../../../source/data-model/a/a_asset_reval_index.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.UPDATEDBY](../../../source/data-model/a/a_asset_reval_index.md) | `latest."updatedby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.UPDATED](../../../source/data-model/a/a_asset_reval_index.md) | `latest."updated"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.CREATEDBY](../../../source/data-model/a/a_asset_reval_index.md) | `latest."createdby"` |
+| `A_REVAL_RATE` | `decimal(38,10)` | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_REVAL_RATE](../../../source/data-model/a/a_asset_reval_index.md) | `latest."a_reval_rate"` |
+| `A_REVAL_CODE` | `varchar` | not_null, accepted values `R01` Revaluation Code #1, `R02` Revaluation Code #2, `R03` Revaluation Code #3 | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_REVAL_CODE](../../../source/data-model/a/a_asset_reval_index.md) | `latest."a_reval_code"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.A_ASSET_REVAL_INDEX.AD_ORG_ID](../../../source/data-model/a/a_asset_reval_index.md) | `latest."ad_org_id"` |
+| `A_ASSET_REVAL_INDEX_UU` | `varchar` |  | [ADEMPIERE.A_ASSET_REVAL_INDEX.A_ASSET_REVAL_INDEX_UU](../../../source/data-model/a/a_asset_reval_index.md) | `latest."a_asset_reval_index_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `A_ASSET_REVAL_INDEX_ID` | unique | primary-key | the source's primary key | — |
-| `A_ASSET_REVAL_INDEX_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `A_EFFECTIVE_DATE` | not_null | not-null | the source column is NOT NULL | — |
-| `A_REVAL_MULTIPLIER` | not_null | not-null | the source column is NOT NULL | — |
-| `A_REVAL_MULTIPLIER` | accepted_values ['FAC', 'IND'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `A_REVAL_RATE` | not_null | not-null | the source column is NOT NULL | — |
-| `A_REVAL_CODE` | not_null | not-null | the source column is NOT NULL | — |
-| `A_REVAL_CODE` | accepted_values ['R01', 'R02', 'R03'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `A_ASSET_REVAL_INDEX_ID` | unique | primary-key | the source's primary key |
+| `A_ASSET_REVAL_INDEX_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `A_EFFECTIVE_DATE` | not_null | not-null | the source column is NOT NULL |
+| `A_REVAL_MULTIPLIER` | not_null | not-null | the source column is NOT NULL |
+| `A_REVAL_MULTIPLIER` | accepted values `FAC` Factor, `IND` Index | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `A_REVAL_RATE` | not_null | not-null | the source column is NOT NULL |
+| `A_REVAL_CODE` | not_null | not-null | the source column is NOT NULL |
+| `A_REVAL_CODE` | accepted values `R01` Revaluation Code #1, `R02` Revaluation Code #2, `R03` Revaluation Code #3 | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

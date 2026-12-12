@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.013bd2
+version: 2.631b3e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # CM_ACCESSNEWSCHANNEL
@@ -20,20 +20,20 @@ Area [CM](../../../source/data-model/cm/index.md) · class **business** (propose
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `cm_accessprofile_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `cm_newschannel_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `cm_accessnewschannel_uu` | character varying(36) |  |  |  |  |  |  |
+10 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `cm_accessprofile_id` | numeric(10,0) | PK → [CM_ACCESSPROFILE](../../../source/data-model/cm/cm_accessprofile.md) | yes |  |
+| `cm_newschannel_id` | numeric(10,0) | PK → [CM_NEWSCHANNEL](../../../source/data-model/cm/cm_newschannel.md) | yes |  |
+| `ad_client_id` | numeric(10,0) |  | yes |  |
+| `ad_org_id` | numeric(10,0) |  | yes |  |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `created` | timestamp without time zone |  | yes | default `now()` |
+| `createdby` | numeric(10,0) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes | default `now()` |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `cm_accessnewschannel_uu` | character varying(36) |  |  | ⚠️ may hold personal data (national id); default `NULL::character varying` |
 
 ## Check constraints
 
@@ -90,8 +90,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.cm_accessnewschannel.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.4d7699
+version: 2.d9c75b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_JOBREMUNERATION
 
+The silver table `silver_ADEMPIERE.C_JOBREMUNERATION` holds the source table `ADEMPIERE.C_JOBREMUNERATION` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_JOBREMUNERATION](../../../source/tables/adempiere.c_jobremuneration.md) |
+| Source | [ADEMPIERE.C_JOBREMUNERATION](../../../source/data-model/c/c_jobremuneration.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_JOBREMUNERATION` |
 | Relation | `silver_ADEMPIERE.C_JOBREMUNERATION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_JOBREMUNERATION.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_JOBREMUNERATION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_JOBREMUNERATION.C_JOBREMUNERATION_ID](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."c_jobremuneration_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_JOBREMUNERATION.AD_CLIENT_ID](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_JOBREMUNERATION.AD_ORG_ID](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_JOBREMUNERATION.ISACTIVE](../../../source/tables/adempiere.c_jobremuneration.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_JOBREMUNERATION.CREATED](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_JOBREMUNERATION.CREATEDBY](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_JOBREMUNERATION.UPDATED](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_JOBREMUNERATION.UPDATEDBY](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."updatedby"` |
-| `C_JOB_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_JOB."C_JOB_ID" | [ADEMPIERE.C_JOBREMUNERATION.C_JOB_ID](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."c_job_id"` |
-| `C_REMUNERATION_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_REMUNERATION."C_REMUNERATION_ID" | [ADEMPIERE.C_JOBREMUNERATION.C_REMUNERATION_ID](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."c_remuneration_id"` |
-| `VALIDFROM` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_JOBREMUNERATION.VALIDFROM](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."validfrom"` |
-| `VALIDTO` | `timestamp(6)` |  |  | [ADEMPIERE.C_JOBREMUNERATION.VALIDTO](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."validto"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_JOBREMUNERATION.DESCRIPTION](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."description"` |
-| `C_JOBREMUNERATION_UU` | `varchar` |  |  | [ADEMPIERE.C_JOBREMUNERATION.C_JOBREMUNERATION_UU](../../../source/tables/adempiere.c_jobremuneration.md) | `latest."c_jobremuneration_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_JOBREMUNERATION_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_JOBREMUNERATION.C_JOBREMUNERATION_ID](../../../source/data-model/c/c_jobremuneration.md) | `latest."c_jobremuneration_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_JOBREMUNERATION.AD_CLIENT_ID](../../../source/data-model/c/c_jobremuneration.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_JOBREMUNERATION.AD_ORG_ID](../../../source/data-model/c/c_jobremuneration.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_JOBREMUNERATION.ISACTIVE](../../../source/data-model/c/c_jobremuneration.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_JOBREMUNERATION.CREATED](../../../source/data-model/c/c_jobremuneration.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_JOBREMUNERATION.CREATEDBY](../../../source/data-model/c/c_jobremuneration.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_JOBREMUNERATION.UPDATED](../../../source/data-model/c/c_jobremuneration.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_JOBREMUNERATION.UPDATEDBY](../../../source/data-model/c/c_jobremuneration.md) | `latest."updatedby"` |
+| `C_JOB_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_JOB."C_JOB_ID" | [ADEMPIERE.C_JOBREMUNERATION.C_JOB_ID](../../../source/data-model/c/c_jobremuneration.md) | `latest."c_job_id"` |
+| `C_REMUNERATION_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_REMUNERATION."C_REMUNERATION_ID" | [ADEMPIERE.C_JOBREMUNERATION.C_REMUNERATION_ID](../../../source/data-model/c/c_jobremuneration.md) | `latest."c_remuneration_id"` |
+| `VALIDFROM` | `timestamp(6)` | not_null | [ADEMPIERE.C_JOBREMUNERATION.VALIDFROM](../../../source/data-model/c/c_jobremuneration.md) | `latest."validfrom"` |
+| `VALIDTO` | `timestamp(6)` |  | [ADEMPIERE.C_JOBREMUNERATION.VALIDTO](../../../source/data-model/c/c_jobremuneration.md) | `latest."validto"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_JOBREMUNERATION.DESCRIPTION](../../../source/data-model/c/c_jobremuneration.md) | `latest."description"` |
+| `C_JOBREMUNERATION_UU` | `varchar` |  | [ADEMPIERE.C_JOBREMUNERATION.C_JOBREMUNERATION_UU](../../../source/data-model/c/c_jobremuneration.md) | `latest."c_jobremuneration_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_JOBREMUNERATION_ID` | unique | primary-key | the source's primary key | — |
-| `C_JOBREMUNERATION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `C_JOB_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_JOB_ID` | relationships → ADEMPIERE__C_JOB."C_JOB_ID" | foreign-key | foreign key CJOB_CJOBREMUNERATION | — |
-| `C_REMUNERATION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_REMUNERATION_ID` | relationships → ADEMPIERE__C_REMUNERATION."C_REMUNERATION_ID" | foreign-key | foreign key CREMUNERATION_CJOBREM | — |
-| `VALIDFROM` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_JOBREMUNERATION_ID` | unique | primary-key | the source's primary key |
+| `C_JOBREMUNERATION_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `C_JOB_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_JOB_ID` | relationships → ADEMPIERE__C_JOB."C_JOB_ID" | foreign-key | foreign key CJOB_CJOBREMUNERATION |
+| `C_REMUNERATION_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_REMUNERATION_ID` | relationships → ADEMPIERE__C_REMUNERATION."C_REMUNERATION_ID" | foreign-key | foreign key CREMUNERATION_CJOBREM |
+| `VALIDFROM` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

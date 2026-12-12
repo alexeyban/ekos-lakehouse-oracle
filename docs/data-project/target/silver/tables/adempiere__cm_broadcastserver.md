@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.74e8e8
+version: 2.937c14
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_BROADCASTSERVER
 
+The silver table `silver_ADEMPIERE.CM_BROADCASTSERVER` holds the source table `ADEMPIERE.CM_BROADCASTSERVER` cleaned and typed for use: 15 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_BROADCASTSERVER](../../../source/tables/adempiere.cm_broadcastserver.md) |
+| Source | [ADEMPIERE.CM_BROADCASTSERVER](../../../source/data-model/cm/cm_broadcastserver.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_BROADCASTSERVER` |
 | Relation | `silver_ADEMPIERE.CM_BROADCASTSERVER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_BROADCASTSERVER.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_BROADCASTSERVER_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.CM_BROADCASTSERVER.CM_BROADCASTSERVER_ID](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."cm_broadcastserver_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_BROADCASTSERVER.AD_CLIENT_ID](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_BROADCASTSERVER.AD_ORG_ID](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_BROADCASTSERVER.ISACTIVE](../../../source/tables/adempiere.cm_broadcastserver.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_BROADCASTSERVER.CREATED](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_BROADCASTSERVER.CREATEDBY](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_BROADCASTSERVER.UPDATED](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_BROADCASTSERVER.UPDATEDBY](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.CM_BROADCASTSERVER.NAME](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.CM_BROADCASTSERVER.DESCRIPTION](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.CM_BROADCASTSERVER.HELP](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."help"` |
-| `IP_ADDRESS` | `varchar` |  | not_null | [ADEMPIERE.CM_BROADCASTSERVER.IP_ADDRESS](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."ip_address"` |
-| `LASTSYNCHRONIZED` | `timestamp(6)` |  |  | [ADEMPIERE.CM_BROADCASTSERVER.LASTSYNCHRONIZED](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."lastsynchronized"` |
-| `CM_WEBPROJECT_ID` | `bigint` |  | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | [ADEMPIERE.CM_BROADCASTSERVER.CM_WEBPROJECT_ID](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."cm_webproject_id"` |
-| `CM_BROADCASTSERVER_UU` | `varchar` |  |  | [ADEMPIERE.CM_BROADCASTSERVER.CM_BROADCASTSERVER_UU](../../../source/tables/adempiere.cm_broadcastserver.md) | `latest."cm_broadcastserver_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_BROADCASTSERVER_ID` | `bigint` | unique, not_null | [ADEMPIERE.CM_BROADCASTSERVER.CM_BROADCASTSERVER_ID](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."cm_broadcastserver_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_BROADCASTSERVER.AD_CLIENT_ID](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_BROADCASTSERVER.AD_ORG_ID](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_BROADCASTSERVER.ISACTIVE](../../../source/data-model/cm/cm_broadcastserver.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_BROADCASTSERVER.CREATED](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_BROADCASTSERVER.CREATEDBY](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_BROADCASTSERVER.UPDATED](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_BROADCASTSERVER.UPDATEDBY](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.CM_BROADCASTSERVER.NAME](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.CM_BROADCASTSERVER.DESCRIPTION](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.CM_BROADCASTSERVER.HELP](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."help"` |
+| `IP_ADDRESS` | `varchar` | not_null | [ADEMPIERE.CM_BROADCASTSERVER.IP_ADDRESS](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."ip_address"` |
+| `LASTSYNCHRONIZED` | `timestamp(6)` |  | [ADEMPIERE.CM_BROADCASTSERVER.LASTSYNCHRONIZED](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."lastsynchronized"` |
+| `CM_WEBPROJECT_ID` | `bigint` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | [ADEMPIERE.CM_BROADCASTSERVER.CM_WEBPROJECT_ID](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."cm_webproject_id"` |
+| `CM_BROADCASTSERVER_UU` | `varchar` |  | [ADEMPIERE.CM_BROADCASTSERVER.CM_BROADCASTSERVER_UU](../../../source/data-model/cm/cm_broadcastserver.md) | `latest."cm_broadcastserver_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `CM_BROADCASTSERVER_ID` | unique | primary-key | the source's primary key | — |
-| `CM_BROADCASTSERVER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `IP_ADDRESS` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_WEBPROJECT_ID` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | foreign-key | foreign key CMWEBPROJECT_CMBROADCASTSERVER | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `CM_BROADCASTSERVER_ID` | unique | primary-key | the source's primary key |
+| `CM_BROADCASTSERVER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `IP_ADDRESS` | not_null | not-null | the source column is NOT NULL |
+| `CM_WEBPROJECT_ID` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | foreign-key | foreign key CMWEBPROJECT_CMBROADCASTSERVER |
 
 ## SQL
 

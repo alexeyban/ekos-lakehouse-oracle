@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.fbadb3
+version: 2.987f86
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-504 ADEMPIERE__C_RFQ_TOPIC
 
+How `silver_ADEMPIERE.C_RFQ_TOPIC` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-504 |
-| Input | `bronze_idem_ADEMPIERE.C_RFQ_TOPIC` (from [ADEMPIERE.C_RFQ_TOPIC](../../source/tables/adempiere.c_rfq_topic.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_RFQ_TOPIC` (from [ADEMPIERE.C_RFQ_TOPIC](../../source/data-model/c/c_rfq_topic.md)) |
 | Output | `silver_ADEMPIERE.C_RFQ_TOPIC` — [model page](../../target/silver/tables/adempiere__c_rfq_topic.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1356 | `silver_ADEMPIERE.C_RFQ_TOPIC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_RFQ_TOPIC_ID`, `ISACTIVE`, `ISSELFSERVICE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2200 | `silver_ADEMPIERE.C_RFQ_TOPIC` has one row per `C_RFQ_TOPIC_ID`. | unique: not run |
-| CON-4513 | `ADEMPIERE__C_RFQ_TOPIC`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
+| CON-1897 | `silver_ADEMPIERE.C_RFQ_TOPIC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_RFQ_TOPIC_ID`, `ISACTIVE`, `ISSELFSERVICE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2741 | `silver_ADEMPIERE.C_RFQ_TOPIC` has one row per `C_RFQ_TOPIC_ID`. | unique: not run |
+| CON-5054 | `ADEMPIERE__C_RFQ_TOPIC`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_rfq_topic-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

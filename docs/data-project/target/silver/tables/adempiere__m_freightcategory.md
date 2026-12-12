@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.eb5828
+version: 2.e16483
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_FREIGHTCATEGORY
 
+The silver table `silver_ADEMPIERE.M_FREIGHTCATEGORY` holds the source table `ADEMPIERE.M_FREIGHTCATEGORY` cleaned and typed for use: 13 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_FREIGHTCATEGORY](../../../source/tables/adempiere.m_freightcategory.md) |
+| Source | [ADEMPIERE.M_FREIGHTCATEGORY](../../../source/data-model/m/m_freightcategory.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_FREIGHTCATEGORY` |
 | Relation | `silver_ADEMPIERE.M_FREIGHTCATEGORY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_FREIGHTCATEGORY.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_FREIGHTCATEGORY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_FREIGHTCATEGORY.M_FREIGHTCATEGORY_ID](../../../source/tables/adempiere.m_freightcategory.md) | `latest."m_freightcategory_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.AD_CLIENT_ID](../../../source/tables/adempiere.m_freightcategory.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.AD_ORG_ID](../../../source/tables/adempiere.m_freightcategory.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.ISACTIVE](../../../source/tables/adempiere.m_freightcategory.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.CREATED](../../../source/tables/adempiere.m_freightcategory.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.CREATEDBY](../../../source/tables/adempiere.m_freightcategory.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.UPDATED](../../../source/tables/adempiere.m_freightcategory.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.UPDATEDBY](../../../source/tables/adempiere.m_freightcategory.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.VALUE](../../../source/tables/adempiere.m_freightcategory.md) | `latest."value"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.NAME](../../../source/tables/adempiere.m_freightcategory.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_FREIGHTCATEGORY.DESCRIPTION](../../../source/tables/adempiere.m_freightcategory.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.M_FREIGHTCATEGORY.HELP](../../../source/tables/adempiere.m_freightcategory.md) | `latest."help"` |
-| `M_FREIGHTCATEGORY_UU` | `varchar` |  |  | [ADEMPIERE.M_FREIGHTCATEGORY.M_FREIGHTCATEGORY_UU](../../../source/tables/adempiere.m_freightcategory.md) | `latest."m_freightcategory_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_FREIGHTCATEGORY_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_FREIGHTCATEGORY.M_FREIGHTCATEGORY_ID](../../../source/data-model/m/m_freightcategory.md) | `latest."m_freightcategory_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.AD_CLIENT_ID](../../../source/data-model/m/m_freightcategory.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.AD_ORG_ID](../../../source/data-model/m/m_freightcategory.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.ISACTIVE](../../../source/data-model/m/m_freightcategory.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.CREATED](../../../source/data-model/m/m_freightcategory.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.CREATEDBY](../../../source/data-model/m/m_freightcategory.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.UPDATED](../../../source/data-model/m/m_freightcategory.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.UPDATEDBY](../../../source/data-model/m/m_freightcategory.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.VALUE](../../../source/data-model/m/m_freightcategory.md) | `latest."value"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_FREIGHTCATEGORY.NAME](../../../source/data-model/m/m_freightcategory.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_FREIGHTCATEGORY.DESCRIPTION](../../../source/data-model/m/m_freightcategory.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.M_FREIGHTCATEGORY.HELP](../../../source/data-model/m/m_freightcategory.md) | `latest."help"` |
+| `M_FREIGHTCATEGORY_UU` | `varchar` |  | [ADEMPIERE.M_FREIGHTCATEGORY.M_FREIGHTCATEGORY_UU](../../../source/data-model/m/m_freightcategory.md) | `latest."m_freightcategory_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_FREIGHTCATEGORY_ID` | unique | primary-key | the source's primary key | — |
-| `M_FREIGHTCATEGORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_FREIGHTCATEGORY_ID` | unique | primary-key | the source's primary key |
+| `M_FREIGHTCATEGORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

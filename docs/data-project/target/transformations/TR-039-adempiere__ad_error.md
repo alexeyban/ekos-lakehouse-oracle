@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f111ed
+version: 2.409187
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-039 ADEMPIERE__AD_ERROR
 
+How `silver_ADEMPIERE.AD_ERROR` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-039 |
-| Input | `bronze_idem_ADEMPIERE.AD_ERROR` (from [ADEMPIERE.AD_ERROR](../../source/tables/adempiere.ad_error.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_ERROR` (from [ADEMPIERE.AD_ERROR](../../source/data-model/ad/ad_error.md)) |
 | Output | `silver_ADEMPIERE.AD_ERROR` — [model page](../../target/silver/tables/adempiere__ad_error.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1738 | `silver_ADEMPIERE.AD_ERROR` has one row per `AD_ERROR_ID`. | unique: not run |
-| CON-2665 | `ADEMPIERE__AD_ERROR`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-892 | `silver_ADEMPIERE.AD_ERROR`: `AD_CLIENT_ID`, `AD_ERROR_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-1433 | `silver_ADEMPIERE.AD_ERROR`: `AD_CLIENT_ID`, `AD_ERROR_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2279 | `silver_ADEMPIERE.AD_ERROR` has one row per `AD_ERROR_ID`. | unique: not run |
+| CON-3206 | `ADEMPIERE__AD_ERROR`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_error-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

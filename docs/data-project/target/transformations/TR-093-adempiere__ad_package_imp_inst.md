@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.9e7987
+version: 2.e8c8c3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-093 ADEMPIERE__AD_PACKAGE_IMP_INST
 
+How `silver_ADEMPIERE.AD_PACKAGE_IMP_INST` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-093 |
-| Input | `bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_INST` (from [ADEMPIERE.AD_PACKAGE_IMP_INST](../../source/tables/adempiere.ad_package_imp_inst.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_INST` (from [ADEMPIERE.AD_PACKAGE_IMP_INST](../../source/data-model/ad/ad_package_imp_inst.md)) |
 | Output | `silver_ADEMPIERE.AD_PACKAGE_IMP_INST` — [model page](../../target/silver/tables/adempiere__ad_package_imp_inst.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,8 +48,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1792 | `silver_ADEMPIERE.AD_PACKAGE_IMP_INST` has one row per `AD_PACKAGE_IMP_INST_ID`. | unique: not run |
-| CON-946 | `silver_ADEMPIERE.AD_PACKAGE_IMP_INST`: `AD_PACKAGE_IMP_INST_ID`, `CREATED`, `UPDATED` never NULL. | not_null (3 columns): not run 3 |
+| CON-1487 | `silver_ADEMPIERE.AD_PACKAGE_IMP_INST`: `AD_PACKAGE_IMP_INST_ID`, `CREATED`, `UPDATED` never NULL. | not_null (3 columns): not run 3 |
+| CON-2333 | `silver_ADEMPIERE.AD_PACKAGE_IMP_INST` has one row per `AD_PACKAGE_IMP_INST_ID`. | unique: not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_package_imp_inst-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

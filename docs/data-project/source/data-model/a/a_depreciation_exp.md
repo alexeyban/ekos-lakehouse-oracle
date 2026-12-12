@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.d93d92
+version: 2.4b013f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_DEPRECIATION_EXP
@@ -22,48 +22,48 @@ Application model: `org.compiere.model.X_A_Depreciation_Exp`, access level 3 - C
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_depreciation_exp_id` | numeric(10,0) | PK | yes | A_Depreciation_Exp_ID |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `a_entry_type` | character varying(3) |  | yes | Entry Type |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `dateacct` | timestamp without time zone |  |  | Account Date |  |  |  |
-| `expense` | numeric |  | yes | Expense |  |  |  |
-| `isdepreciated` | character(1) |  | yes | Depreciate |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `postingtype` | character(1) |  |  | Posting Type |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `description` | character varying(255) |  | yes | Description |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `a_period` | numeric(10,0) |  | yes | Asset Period |  |  |  |
-| `a_asset_id` | numeric(10,0) |  | yes | Asset | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `a_depreciation_exp_uu` | character varying(36) |  |  | A_Depreciation_Exp_UU |  |  |  |
-| `dr_account_id` | numeric(10,0) |  |  | Account (debit) | [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) |  |  |
-| `cr_account_id` | numeric(10,0) |  |  | Account (credit) | [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) |  |  |
-| `expense_f` | numeric |  | yes | Expense (fiscal) |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `a_asset_cost` | numeric |  |  | Asset Cost |  |  |  |
-| `a_accumulated_depr` | numeric |  |  | Accumulated Depreciation |  |  |  |
-| `a_accumulated_depr_f` | numeric |  |  | Accumulated Depreciation (fiscal) |  |  |  |
-| `uselifemonths` | numeric(10,0) |  |  | Usable Life - Months |  |  |  |
-| `uselifemonths_f` | numeric(10,0) |  |  | Use Life - Months (fiscal) |  |  |  |
-| `a_asset_remaining` | numeric |  |  | Remaining Amt |  |  |  |
-| `a_asset_remaining_f` | numeric |  |  | Remaining Amt (fiscal) |  |  |  |
-| `a_asset_cost_delta` | numeric |  | yes | Delta Asset Cost |  |  |  |
-| `a_accumulated_depr_delta` | numeric |  | yes | Accumulated Depreciation (delta) |  |  |  |
-| `a_accumulated_depr_f_delta` | numeric |  | yes | Accumulated Depreciation - fiscal (delta) |  |  |  |
-| `a_asset_addition_id` | numeric(10,0) |  |  | Asset Addition | [A_ASSET_ADDITION](../../../source/data-model/a/a_asset_addition.md) |  |  |
-| `a_asset_disposed_id` | numeric(10,0) |  |  | Asset Disposed | [A_ASSET_DISPOSED](../../../source/data-model/a/a_asset_disposed.md) |  |  |
-| `a_depreciation_entry_id` | numeric(10,0) |  |  | Depreciation Entry | [A_DEPRECIATION_ENTRY](../../../source/data-model/a/a_depreciation_entry.md) |  |  |
-| `a_account_number_acct` | numeric(10,0) |  |  | A_Account_Number_Acct |  |  |  |
-| `c_acctschema_id` | numeric(10,0) |  |  | Accounting Schema | [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |  |
+38 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `a_depreciation_exp_id` | A_Depreciation_Exp_ID | numeric(10,0) | PK | yes |  | A_Depreciation_Exp_ID |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `a_entry_type` | Entry Type | character varying(3) |  | yes | `DEP` Depreciation, `DIS` Disposals, `FOR` Forecasts, [3 more](#codes) | Entry Type |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `dateacct` | Account Date | timestamp without time zone |  |  |  | Accounting Date |
+| `expense` | Expense | numeric |  | yes |  | Expense; default `(0)::numeric` |
+| `isdepreciated` | Depreciate | character(1) |  | yes | `Y` yes, `N` no | The asset will be depreciated |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `postingtype` | Posting Type | character(1) |  |  | `A` Actual, `B` Budget, `E` Commitment, [2 more](#codes) | The type of posted amount for the transaction; default `'A'::bpchar` |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `description` | Description | character varying(255) |  | yes |  | Optional short description of the record |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `a_period` | Asset Period | numeric(10,0) |  | yes |  | Asset Period |
+| `a_asset_id` | Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) | yes |  | Asset used internally or by customers |
+| `a_depreciation_exp_uu` | A_Depreciation_Exp_UU | character varying(36) |  |  |  | A_Depreciation_Exp_UU; default `NULL::character varying` |
+| `dr_account_id` | Account (debit) | numeric(10,0) | → [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) (code) |  |  | Account used; default `NULL::numeric` |
+| `cr_account_id` | Account (credit) | numeric(10,0) | → [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) (code) |  |  | Account used; default `NULL::numeric` |
+| `expense_f` | Expense (fiscal) | numeric |  | yes |  | Expense (fiscal); default `(0)::numeric` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now; default `NULL::bpchar` |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint; default `NULL::character varying` |
+| `a_asset_cost` | Asset Cost | numeric |  |  |  | Asset Cost |
+| `a_accumulated_depr` | Accumulated Depreciation | numeric |  |  |  | Accumulated Depreciation |
+| `a_accumulated_depr_f` | Accumulated Depreciation (fiscal) | numeric |  |  |  | Accumulated Depreciation (fiscal) |
+| `uselifemonths` | Usable Life - Months | numeric(10,0) |  |  |  | Months of the usable life of the asset; default `NULL::numeric` |
+| `uselifemonths_f` | Use Life - Months (fiscal) | numeric(10,0) |  |  |  | Use Life - Months (fiscal); default `NULL::numeric` |
+| `a_asset_remaining` | Remaining Amt | numeric |  |  |  | Remaining Amt |
+| `a_asset_remaining_f` | Remaining Amt (fiscal) | numeric |  |  |  | Remaining Amt (fiscal) |
+| `a_asset_cost_delta` | Delta Asset Cost | numeric |  | yes |  | Delta Asset Cost; default `(0)::numeric` |
+| `a_accumulated_depr_delta` | Accumulated Depreciation (delta) | numeric |  | yes |  | Accumulated Depreciation (delta); default `(0)::numeric` |
+| `a_accumulated_depr_f_delta` | Accumulated Depreciation - fiscal (delta) | numeric |  | yes |  | Accumulated Depreciation - fiscal (delta); default `(0)::numeric` |
+| `a_asset_addition_id` | Asset Addition | numeric(10,0) | → [A_ASSET_ADDITION](../../../source/data-model/a/a_asset_addition.md) |  |  | Asset Addition; default `NULL::numeric` |
+| `a_asset_disposed_id` | Asset Disposed | numeric(10,0) | → [A_ASSET_DISPOSED](../../../source/data-model/a/a_asset_disposed.md) |  |  | Asset Disposed; default `NULL::numeric` |
+| `a_depreciation_entry_id` | Depreciation Entry | numeric(10,0) | → [A_DEPRECIATION_ENTRY](../../../source/data-model/a/a_depreciation_entry.md) |  |  | Depreciation Entry; default `NULL::numeric` |
+| `a_account_number_acct` | A_Account_Number_Acct | numeric(10,0) | → [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) |  |  | A_Account_Number_Acct; ⚠️ may hold personal data (bank account); default `NULL::numeric` |
+| `c_acctschema_id` | Accounting Schema | numeric(10,0) | → [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |  | Rules for accounting; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -100,6 +100,24 @@ erDiagram
   C_VALIDCOMBINATION ||--o{ A_DEPRECIATION_EXP : ""
 ```
 
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_ENTRY_TYPE` | `DEP` | Depreciation |
+| `A_ENTRY_TYPE` | `DIS` | Disposals |
+| `A_ENTRY_TYPE` | `FOR` | Forecasts |
+| `A_ENTRY_TYPE` | `NEW` | New |
+| `A_ENTRY_TYPE` | `SPL` | Splits |
+| `A_ENTRY_TYPE` | `TRN` | Transfers |
+| `POSTINGTYPE` | `A` | Actual |
+| `POSTINGTYPE` | `B` | Budget |
+| `POSTINGTYPE` | `E` | Commitment |
+| `POSTINGTYPE` | `R` | Reservation |
+| `POSTINGTYPE` | `S` | Statistical |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -120,26 +138,25 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 44 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_depreciation_exp.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

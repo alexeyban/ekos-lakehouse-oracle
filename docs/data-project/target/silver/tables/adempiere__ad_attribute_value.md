@@ -6,20 +6,22 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8f709b
+version: 2.4a9761
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_ATTRIBUTE_VALUE
+
+The silver table `silver_ADEMPIERE.AD_ATTRIBUTE_VALUE` holds the source table `ADEMPIERE.AD_ATTRIBUTE_VALUE` cleaned and typed for use: 6 column(s) checked by 4 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
 
 Values for user defined attributes
 
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_ATTRIBUTE_VALUE](../../../source/tables/adempiere.ad_attribute_value.md) |
+| Source | [ADEMPIERE.AD_ATTRIBUTE_VALUE](../../../source/data-model/ad/ad_attribute_value.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_ATTRIBUTE_VALUE` |
 | Relation | `silver_ADEMPIERE.AD_ATTRIBUTE_VALUE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_ATTRIBUTE_VALUE.sql` |
@@ -28,23 +30,23 @@ Values for user defined attributes
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_ATTRIBUTE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ATTRIBUTE."AD_ATTRIBUTE_ID" | [ADEMPIERE.AD_ATTRIBUTE_VALUE.AD_ATTRIBUTE_ID](../../../source/tables/adempiere.ad_attribute_value.md) | `bronze."ad_attribute_id"` |
-| `RECORD_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_ATTRIBUTE_VALUE.RECORD_ID](../../../source/tables/adempiere.ad_attribute_value.md) | `bronze."record_id"` |
-| `V_NUMBER` | `decimal(38,10)` |  |  | [ADEMPIERE.AD_ATTRIBUTE_VALUE.V_NUMBER](../../../source/tables/adempiere.ad_attribute_value.md) | `bronze."v_number"` |
-| `V_DATE` | `timestamp(6)` |  |  | [ADEMPIERE.AD_ATTRIBUTE_VALUE.V_DATE](../../../source/tables/adempiere.ad_attribute_value.md) | `bronze."v_date"` |
-| `V_STRING` | `varchar` |  |  | [ADEMPIERE.AD_ATTRIBUTE_VALUE.V_STRING](../../../source/tables/adempiere.ad_attribute_value.md) | `bronze."v_string"` |
-| `AD_ATTRIBUTE_VALUE_UU` | `varchar` |  |  | [ADEMPIERE.AD_ATTRIBUTE_VALUE.AD_ATTRIBUTE_VALUE_UU](../../../source/tables/adempiere.ad_attribute_value.md) | `bronze."ad_attribute_value_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_ATTRIBUTE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ATTRIBUTE."AD_ATTRIBUTE_ID" | [ADEMPIERE.AD_ATTRIBUTE_VALUE.AD_ATTRIBUTE_ID](../../../source/data-model/ad/ad_attribute_value.md) | `bronze."ad_attribute_id"` |
+| `RECORD_ID` | `bigint` | not_null | [ADEMPIERE.AD_ATTRIBUTE_VALUE.RECORD_ID](../../../source/data-model/ad/ad_attribute_value.md) | `bronze."record_id"` |
+| `V_NUMBER` | `decimal(38,10)` |  | [ADEMPIERE.AD_ATTRIBUTE_VALUE.V_NUMBER](../../../source/data-model/ad/ad_attribute_value.md) | `bronze."v_number"` |
+| `V_DATE` | `timestamp(6)` |  | [ADEMPIERE.AD_ATTRIBUTE_VALUE.V_DATE](../../../source/data-model/ad/ad_attribute_value.md) | `bronze."v_date"` |
+| `V_STRING` | `varchar` |  | [ADEMPIERE.AD_ATTRIBUTE_VALUE.V_STRING](../../../source/data-model/ad/ad_attribute_value.md) | `bronze."v_string"` |
+| `AD_ATTRIBUTE_VALUE_UU` | `varchar` |  | [ADEMPIERE.AD_ATTRIBUTE_VALUE.AD_ATTRIBUTE_VALUE_UU](../../../source/data-model/ad/ad_attribute_value.md) | `bronze."ad_attribute_value_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_ATTRIBUTE_ID, RECORD_ID) | primary-key | the source's primary key | — |
-| `AD_ATTRIBUTE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ATTRIBUTE_ID` | relationships → ADEMPIERE__AD_ATTRIBUTE."AD_ATTRIBUTE_ID" | foreign-key | foreign key ADATTRIBUTE_ADATTRIBUTEVALUE | — |
-| `RECORD_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_ATTRIBUTE_ID, RECORD_ID) | primary-key | the source's primary key |
+| `AD_ATTRIBUTE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ATTRIBUTE_ID` | relationships → ADEMPIERE__AD_ATTRIBUTE."AD_ATTRIBUTE_ID" | foreign-key | foreign key ADATTRIBUTE_ADATTRIBUTEVALUE |
+| `RECORD_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

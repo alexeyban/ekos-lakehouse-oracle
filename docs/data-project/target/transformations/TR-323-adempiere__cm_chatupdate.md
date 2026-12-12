@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.44df08
+version: 2.1c7a7f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-323 ADEMPIERE__CM_CHATUPDATE
 
+How `silver_ADEMPIERE.CM_CHATUPDATE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-323 |
-| Input | `bronze_idem_ADEMPIERE.CM_CHATUPDATE` (from [ADEMPIERE.CM_CHATUPDATE](../../source/tables/adempiere.cm_chatupdate.md)) |
+| Input | `bronze_idem_ADEMPIERE.CM_CHATUPDATE` (from [ADEMPIERE.CM_CHATUPDATE](../../source/data-model/cm/cm_chatupdate.md)) |
 | Output | `silver_ADEMPIERE.CM_CHATUPDATE` — [model page](../../target/silver/tables/adempiere__cm_chatupdate.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1176 | `silver_ADEMPIERE.CM_CHATUPDATE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CM_CHAT_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSELFSERVICE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2020 | `silver_ADEMPIERE.CM_CHATUPDATE` has one row per `CM_CHAT_ID`, `AD_USER_ID`. | unique combination (CM_CHAT_ID, AD_USER_ID): not run |
-| CON-3642 | `ADEMPIERE__CM_CHATUPDATE`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3643 | `ADEMPIERE__CM_CHATUPDATE`.`CM_CHAT_ID` references ADEMPIERE__CM_CHAT."CM_CHAT_ID". | relationships → ADEMPIERE__CM_CHAT."CM_CHAT_ID": not run |
+| CON-1717 | `silver_ADEMPIERE.CM_CHATUPDATE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CM_CHAT_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSELFSERVICE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2561 | `silver_ADEMPIERE.CM_CHATUPDATE` has one row per `CM_CHAT_ID`, `AD_USER_ID`. | unique combination (CM_CHAT_ID, AD_USER_ID): not run |
+| CON-4183 | `ADEMPIERE__CM_CHATUPDATE`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-4184 | `ADEMPIERE__CM_CHATUPDATE`.`CM_CHAT_ID` references ADEMPIERE__CM_CHAT."CM_CHAT_ID". | relationships → ADEMPIERE__CM_CHAT."CM_CHAT_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__cm_chatupdate-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

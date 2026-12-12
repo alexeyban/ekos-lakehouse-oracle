@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.6888b2
+version: 2.0f71cd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-216 ADEMPIERE__AD_VIEWCOLUMN
 
+How `silver_ADEMPIERE.AD_VIEWCOLUMN` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-216 |
-| Input | `bronze_idem_ADEMPIERE.AD_VIEWCOLUMN` (from [ADEMPIERE.AD_VIEWCOLUMN](../../source/tables/adempiere.ad_viewcolumn.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_VIEWCOLUMN` (from [ADEMPIERE.AD_VIEWCOLUMN](../../source/data-model/ad/ad_viewcolumn.md)) |
 | Output | `silver_ADEMPIERE.AD_VIEWCOLUMN` — [model page](../../target/silver/tables/adempiere__ad_viewcolumn.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-131 | `ADEMPIERE__AD_VIEWCOLUMN`.`DBDATATYPE`: accepted_values ['B', 'C', 'D', 'I', 'L', 'N', 'T', 'V'] (from application code). | accepted_values ['B', 'C', 'D', 'I', 'L', 'N', 'T', 'V']: not run |
-| CON-1069 | `silver_ADEMPIERE.AD_VIEWCOLUMN`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_VIEWCOLUMN_ID`, `AD_VIEWCOMPONENT_ID`, `COLUMNNAME`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-1914 | `silver_ADEMPIERE.AD_VIEWCOLUMN` has one row per `AD_VIEWCOLUMN_ID`. | unique: not run |
-| CON-3281 | `ADEMPIERE__AD_VIEWCOLUMN`.`AD_VIEWCOMPONENT_ID` references ADEMPIERE__AD_VIEWCOMPONENT."AD_VIEWCOMPONENT_ID". | relationships → ADEMPIERE__AD_VIEWCOMPONENT."AD_VIEWCOMPONENT_ID": not run |
-| CON-3282 | `ADEMPIERE__AD_VIEWCOLUMN`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
+| CON-131 | `ADEMPIERE__AD_VIEWCOLUMN`.`DBDATATYPE`: accepted values `B` Binary LOB, `C` Character Fixed, `D` Decimal, `I` Integer, `L` Character LOB, `N` Number, `T` Timestamp, `V` Character Variable (from application code). | accepted values `B` Binary LOB, `C` Character Fixed, `D` Decimal, `I` Integer, `L` Character LOB, `N` Number, `T` Timestamp, `V` Character Variable: not run |
+| CON-1610 | `silver_ADEMPIERE.AD_VIEWCOLUMN`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_VIEWCOLUMN_ID`, `AD_VIEWCOMPONENT_ID`, `COLUMNNAME`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2455 | `silver_ADEMPIERE.AD_VIEWCOLUMN` has one row per `AD_VIEWCOLUMN_ID`. | unique: not run |
+| CON-3822 | `ADEMPIERE__AD_VIEWCOLUMN`.`AD_VIEWCOMPONENT_ID` references ADEMPIERE__AD_VIEWCOMPONENT."AD_VIEWCOMPONENT_ID". | relationships → ADEMPIERE__AD_VIEWCOMPONENT."AD_VIEWCOMPONENT_ID": not run |
+| CON-3823 | `ADEMPIERE__AD_VIEWCOLUMN`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_viewcolumn-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

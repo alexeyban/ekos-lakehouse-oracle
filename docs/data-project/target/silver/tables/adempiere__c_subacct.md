@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.3fb4fa
+version: 2.f05723
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_SUBACCT
 
+The silver table `silver_ADEMPIERE.C_SUBACCT` holds the source table `ADEMPIERE.C_SUBACCT` cleaned and typed for use: 14 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_SUBACCT](../../../source/tables/adempiere.c_subacct.md) |
+| Source | [ADEMPIERE.C_SUBACCT](../../../source/data-model/c/c_subacct.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_SUBACCT` |
 | Relation | `silver_ADEMPIERE.C_SUBACCT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_SUBACCT.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_SUBACCT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_SUBACCT.C_SUBACCT_ID](../../../source/tables/adempiere.c_subacct.md) | `latest."c_subacct_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SUBACCT.AD_CLIENT_ID](../../../source/tables/adempiere.c_subacct.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SUBACCT.AD_ORG_ID](../../../source/tables/adempiere.c_subacct.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_SUBACCT.ISACTIVE](../../../source/tables/adempiere.c_subacct.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SUBACCT.CREATED](../../../source/tables/adempiere.c_subacct.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SUBACCT.CREATEDBY](../../../source/tables/adempiere.c_subacct.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SUBACCT.UPDATED](../../../source/tables/adempiere.c_subacct.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SUBACCT.UPDATEDBY](../../../source/tables/adempiere.c_subacct.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_SUBACCT.VALUE](../../../source/tables/adempiere.c_subacct.md) | `latest."value"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_SUBACCT.NAME](../../../source/tables/adempiere.c_subacct.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_SUBACCT.DESCRIPTION](../../../source/tables/adempiere.c_subacct.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.C_SUBACCT.HELP](../../../source/tables/adempiere.c_subacct.md) | `latest."help"` |
-| `C_ELEMENTVALUE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | [ADEMPIERE.C_SUBACCT.C_ELEMENTVALUE_ID](../../../source/tables/adempiere.c_subacct.md) | `latest."c_elementvalue_id"` |
-| `C_SUBACCT_UU` | `varchar` |  |  | [ADEMPIERE.C_SUBACCT.C_SUBACCT_UU](../../../source/tables/adempiere.c_subacct.md) | `latest."c_subacct_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_SUBACCT_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_SUBACCT.C_SUBACCT_ID](../../../source/data-model/c/c_subacct.md) | `latest."c_subacct_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_SUBACCT.AD_CLIENT_ID](../../../source/data-model/c/c_subacct.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_SUBACCT.AD_ORG_ID](../../../source/data-model/c/c_subacct.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_SUBACCT.ISACTIVE](../../../source/data-model/c/c_subacct.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SUBACCT.CREATED](../../../source/data-model/c/c_subacct.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SUBACCT.CREATEDBY](../../../source/data-model/c/c_subacct.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SUBACCT.UPDATED](../../../source/data-model/c/c_subacct.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SUBACCT.UPDATEDBY](../../../source/data-model/c/c_subacct.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_SUBACCT.VALUE](../../../source/data-model/c/c_subacct.md) | `latest."value"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_SUBACCT.NAME](../../../source/data-model/c/c_subacct.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_SUBACCT.DESCRIPTION](../../../source/data-model/c/c_subacct.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.C_SUBACCT.HELP](../../../source/data-model/c/c_subacct.md) | `latest."help"` |
+| `C_ELEMENTVALUE_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | [ADEMPIERE.C_SUBACCT.C_ELEMENTVALUE_ID](../../../source/data-model/c/c_subacct.md) | `latest."c_elementvalue_id"` |
+| `C_SUBACCT_UU` | `varchar` |  | [ADEMPIERE.C_SUBACCT.C_SUBACCT_UU](../../../source/data-model/c/c_subacct.md) | `latest."c_subacct_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_SUBACCT_ID` | unique | primary-key | the source's primary key | — |
-| `C_SUBACCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ELEMENTVALUE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ELEMENTVALUE_ID` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | foreign-key | foreign key CELEMENTVALUE_CSUBACCT | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_SUBACCT_ID` | unique | primary-key | the source's primary key |
+| `C_SUBACCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `C_ELEMENTVALUE_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ELEMENTVALUE_ID` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | foreign-key | foreign key CELEMENTVALUE_CSUBACCT |
 
 ## SQL
 

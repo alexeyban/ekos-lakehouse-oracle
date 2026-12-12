@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.715460
+version: 2.7a0e8e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # HR_CONCEPT
@@ -22,40 +22,40 @@ Application model: `org.eevolution.model.X_HR_Concept`, access level 7 - System 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `accountsign` | character(1) |  |  | Account Sign |  |  |  |
-| `isreadwrite` | character(1) |  |  | Read Write |  |  |  |
-| `isreceipt` | character(1) |  |  | Receipt |  |  |  |
-| `ispaid` | character(1) |  |  | Paid |  |  |  |
-| `value` | character varying(40) |  |  | Search Key |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `hr_concept_category_id` | numeric(10,0) |  |  | Payroll Concept Category | [HR_CONCEPT_CATEGORY](../../../source/data-model/hr/hr_concept_category.md) |  |  |
-| `hr_concept_id` | numeric(10,0) | PK | yes | Payroll Concept |  |  |  |
-| `hr_department_id` | numeric(10,0) |  |  | Payroll Department | [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) |  |  |
-| `hr_job_id` | numeric(10,0) |  |  | Payroll Job | [HR_JOB](../../../source/data-model/hr/hr_job.md) |  |  |
-| `hr_payroll_id` | numeric(10,0) |  |  | Payroll | [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `isemployee` | character(1) |  |  | Employee |  |  |  |
-| `isprinted` | character(1) |  |  | Printed |  |  |  |
-| `isregistered` | character(1) |  |  | Registered |  |  |  |
-| `type` | character(1) |  | yes | Type |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `validfrom` | timestamp without time zone |  |  | Valid from |  |  |  |
-| `validto` | timestamp without time zone |  |  | Valid to |  |  |  |
-| `isdefault` | character(1) |  |  | Default |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `columntype` | character(1) |  | yes | Column Type |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `ad_reference_id` | numeric(10,0) |  |  | Reference | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `seqno` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `hr_concept_uu` | character varying(36) |  |  | HR_Concept_UU |  |  |  |
+30 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `accountsign` | Account Sign | character(1) |  |  | `C` Credit, `D` Debit, `N` Natural | Indicates the Natural Sign of the Account as a Debit or Credit |
+| `isreadwrite` | Read Write | character(1) |  |  | `Y` yes, `N` no | Field is read / write |
+| `isreceipt` | Receipt | character(1) |  |  | `Y` yes, `N` no | This is a sales transaction (receipt) |
+| `ispaid` | Paid | character(1) |  |  | `Y` yes, `N` no | The document is fully paid |
+| `value` | Search Key | character varying(40) |  |  |  | Search key for the record in the format required - must be unique |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `hr_concept_category_id` | Payroll Concept Category | numeric(10,0) | → [HR_CONCEPT_CATEGORY](../../../source/data-model/hr/hr_concept_category.md) |  |  | Payroll Concept Category |
+| `hr_concept_id` | Payroll Concept | numeric(10,0) | PK | yes |  | Payroll Concept |
+| `hr_department_id` | Payroll Department | numeric(10,0) | → [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) |  |  | Payroll Department |
+| `hr_job_id` | Payroll Job | numeric(10,0) | → [HR_JOB](../../../source/data-model/hr/hr_job.md) |  |  | Payroll Job |
+| `hr_payroll_id` | Payroll | numeric(10,0) | → [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) |  |  | Payroll |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `isemployee` | Employee | character(1) |  |  | `Y` yes, `N` no | Indicates if  this Business Partner is an employee |
+| `isprinted` | Printed | character(1) |  |  | `Y` yes, `N` no | Indicates if this document / line is printed |
+| `isregistered` | Registered | character(1) |  |  | `Y` yes, `N` no | The application is registered. |
+| `type` | Type | character(1) |  | yes | `C` Concept, `E` Rule Engine, `I` Information, [1 more](#codes) | Type of Validation (SQL, Java Script, Java Language) |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `validfrom` | Valid from | timestamp without time zone |  |  |  | Valid from including this date (first day) |
+| `validto` | Valid to | timestamp without time zone |  |  |  | Valid to including this date (last day) |
+| `isdefault` | Default | character(1) |  |  | `Y` yes, `N` no | Default value |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `columntype` | Column Type | character(1) |  | yes | `A` Amount, `D` Date, `Q` Quantity, [1 more](#codes) | Column Type |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `ad_reference_id` | Reference | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  | System Reference and Validation; default `NULL::numeric` |
+| `seqno` | Sequence | numeric(10,0) |  |  |  | Method of ordering records; lowest number comes first; default `NULL::numeric` |
+| `hr_concept_uu` | HR_Concept_UU | character varying(36) |  |  |  | HR_Concept_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -106,6 +106,24 @@ erDiagram
   HR_PAYROLL ||--o{ HR_CONCEPT : ""
 ```
 
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ACCOUNTSIGN` | `C` | Credit |
+| `ACCOUNTSIGN` | `D` | Debit |
+| `ACCOUNTSIGN` | `N` | Natural |
+| `COLUMNTYPE` | `A` | Amount |
+| `COLUMNTYPE` | `D` | Date |
+| `COLUMNTYPE` | `Q` | Quantity |
+| `COLUMNTYPE` | `T` | Text |
+| `TYPE` | `C` | Concept |
+| `TYPE` | `E` | Rule Engine |
+| `TYPE` | `I` | Information |
+| `TYPE` | `R` | Reference |
+
 ## How it changes
 
 - updates: **po_only**
@@ -136,8 +154,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.hr_concept.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

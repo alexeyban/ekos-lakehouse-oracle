@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.43a952
+version: 2.585848
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # invoiceWriteOff()
 
+A plsql function of the source database: it reads 1 table(s) and writes none, returns `NUMBER`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration/i4.1/oracle/201701131446_IDEMPIERE-3279.sql`
-- language: plsql · fidelity: statements · statements recovered: 7 · unrecovered: 0
+- language: plsql · fidelity: statements · statements recovered: 7
 - arguments: `p_C_Invoice_ID IN NUMBER`
 - returns: `NUMBER`
 - also defined in `migration/i4.1/postgresql/201701131446_IDEMPIERE-3279.sql` (plpgsql)
@@ -28,13 +30,13 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 188 | `sql` |  | c_invoice |  |
-| 189 | `assign` |  |  |  |
-| 190 | `if` | `LENGTH(custom_function) > 0` |  |  |
-| 192 | · `assign` |  |  |  |
-| 193 | · `dynamic_execute` |  |  |  |
-| 195 | · `assign` |  |  |  |
-| 197 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 188 | `sql` |  | c_invoice |
+| 189 | `assign` |  |  |
+| 190 | `if` | `LENGTH(custom_function) > 0` |  |
+| 192 | · `assign` |  |  |
+| 193 | · `dynamic_execute` |  |  |
+| 195 | · `assign` |  |  |
+| 197 | `return` |  |  |
 

@@ -6,14 +6,16 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.5aa74b
+version: 2.775576
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CREATE_JAVA_LOB_TABLE_7c31827c
+
+The silver table `silver_ADEMPIERE.CREATE_JAVA_LOB_TABLE_5f05e67e` holds its inputs cleaned and typed for use: 3 column(s) checked by 0 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
 
 |  |  |
 |---|---|
@@ -23,11 +25,11 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `NAME` | `varchar` |  |  |  | pass-through |
-| `LOB` | `varbinary` |  |  |  | pass-through |
-| `LOADTIME` | `timestamp(6)` |  |  |  | pass-through |
+| Column | Type | Transform |
+|---|---|---|
+| `NAME` | `varchar` | pass-through |
+| `LOB` | `varbinary` | pass-through |
+| `LOADTIME` | `timestamp(6)` | pass-through |
 
 ## Tests
 

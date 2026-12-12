@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.ca9c8e
+version: 2.8803c8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-554 ADEMPIERE__GL_BUDGET
 
+How `silver_ADEMPIERE.GL_BUDGET` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-554 |
-| Input | `bronze_idem_ADEMPIERE.GL_BUDGET` (from [ADEMPIERE.GL_BUDGET](../../source/tables/adempiere.gl_budget.md)) |
+| Input | `bronze_idem_ADEMPIERE.GL_BUDGET` (from [ADEMPIERE.GL_BUDGET](../../source/data-model/gl/gl_budget.md)) |
 | Output | `silver_ADEMPIERE.GL_BUDGET` — [model page](../../target/silver/tables/adempiere__gl_budget.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-351 | `ADEMPIERE__GL_BUDGET`.`BUDGETSTATUS`: accepted_values ['A', 'D'] (from application code). | accepted_values ['A', 'D']: not run |
-| CON-1405 | `silver_ADEMPIERE.GL_BUDGET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `GL_BUDGET_ID`, `ISACTIVE`, `ISPRIMARY`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2248 | `silver_ADEMPIERE.GL_BUDGET` has one row per `GL_BUDGET_ID`. | unique: not run |
+| CON-1946 | `silver_ADEMPIERE.GL_BUDGET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `GL_BUDGET_ID`, `ISACTIVE`, `ISPRIMARY`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2789 | `silver_ADEMPIERE.GL_BUDGET` has one row per `GL_BUDGET_ID`. | unique: not run |
+| CON-351 | `ADEMPIERE__GL_BUDGET`.`BUDGETSTATUS`: accepted values `A` Approved, `D` Draft (from application code). | accepted values `A` Approved, `D` Draft: not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__gl_budget-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

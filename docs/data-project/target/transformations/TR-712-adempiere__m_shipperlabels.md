@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.6d75b6
+version: 2.35be7f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-712 ADEMPIERE__M_SHIPPERLABELS
 
+How `silver_ADEMPIERE.M_SHIPPERLABELS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-712 |
-| Input | `bronze_idem_ADEMPIERE.M_SHIPPERLABELS` (from [ADEMPIERE.M_SHIPPERLABELS](../../source/tables/adempiere.m_shipperlabels.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_SHIPPERLABELS` (from [ADEMPIERE.M_SHIPPERLABELS](../../source/data-model/m/m_shipperlabels.md)) |
 | Output | `silver_ADEMPIERE.M_SHIPPERLABELS` — [model page](../../target/silver/tables/adempiere__m_shipperlabels.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,11 +46,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-434 | `ADEMPIERE__M_SHIPPERLABELS`.`LABELPRINTMETHOD`: accepted_values ['E', 'I', 'Z'] (from application code). | accepted_values ['E', 'I', 'Z']: not run |
-| CON-1562 | `silver_ADEMPIERE.M_SHIPPERLABELS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `M_SHIPPERLABELSCFG_ID`, `M_SHIPPERLABELS_ID`, `M_SHIPPER_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2405 | `silver_ADEMPIERE.M_SHIPPERLABELS` has one row per `M_SHIPPERLABELS_ID`. | unique: not run |
-| CON-5392 | `ADEMPIERE__M_SHIPPERLABELS`.`M_SHIPPERLABELSCFG_ID` references ADEMPIERE__M_SHIPPERLABELSCFG."M_SHIPPERLABELSCFG_ID". | relationships → ADEMPIERE__M_SHIPPERLABELSCFG."M_SHIPPERLABELSCFG_ID": not run |
-| CON-5393 | `ADEMPIERE__M_SHIPPERLABELS`.`M_SHIPPER_ID` references ADEMPIERE__M_SHIPPER."M_SHIPPER_ID". | relationships → ADEMPIERE__M_SHIPPER."M_SHIPPER_ID": not run |
+| CON-2103 | `silver_ADEMPIERE.M_SHIPPERLABELS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `M_SHIPPERLABELSCFG_ID`, `M_SHIPPERLABELS_ID`, `M_SHIPPER_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2946 | `silver_ADEMPIERE.M_SHIPPERLABELS` has one row per `M_SHIPPERLABELS_ID`. | unique: not run |
+| CON-434 | `ADEMPIERE__M_SHIPPERLABELS`.`LABELPRINTMETHOD`: accepted values `E` Eltron, `I` Image, `Z` Zebra (from application code). | accepted values `E` Eltron, `I` Image, `Z` Zebra: not run |
+| CON-5933 | `ADEMPIERE__M_SHIPPERLABELS`.`M_SHIPPERLABELSCFG_ID` references ADEMPIERE__M_SHIPPERLABELSCFG."M_SHIPPERLABELSCFG_ID". | relationships → ADEMPIERE__M_SHIPPERLABELSCFG."M_SHIPPERLABELSCFG_ID": not run |
+| CON-5934 | `ADEMPIERE__M_SHIPPERLABELS`.`M_SHIPPER_ID` references ADEMPIERE__M_SHIPPER."M_SHIPPER_ID". | relationships → ADEMPIERE__M_SHIPPER."M_SHIPPER_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_shipperlabels-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

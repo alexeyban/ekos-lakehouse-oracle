@@ -320,7 +320,7 @@ columns:
   - N
   rules:
   - id: DQ-1156
-    expression: AUTOARCHIVE IN ('1', '2', '3', 'N')
+    expression: AUTOARCHIVE is one of 1 All (Reports, Documents), 2 Documents, 3 External Documents, N None
     dimension: Validity
   - id: DQ-1157
     expression: AUTOARCHIVE IS NOT NULL
@@ -340,7 +340,7 @@ columns:
   - L
   rules:
   - id: DQ-1168
-    expression: MMPOLICY IN ('F', 'L')
+    expression: MMPOLICY is one of F FiFo, L LiFo
     dimension: Validity
   - id: DQ-1169
     expression: MMPOLICY IS NOT NULL
@@ -601,7 +601,7 @@ columns:
   - SSO
   rules:
   - id: DQ-1154
-    expression: AUTHENTICATIONTYPE IN ('AAS', 'APO', 'SSO')
+    expression: AUTHENTICATIONTYPE is one of AAS Application and SSO, APO Application Only, SSO SSO Only
     dimension: Validity
   - id: DQ-1155
     expression: AUTHENTICATIONTYPE IS NOT NULL

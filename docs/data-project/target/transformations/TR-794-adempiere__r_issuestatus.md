@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f2b872
+version: 2.34fead
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-794 ADEMPIERE__R_ISSUESTATUS
 
+How `silver_ADEMPIERE.R_ISSUESTATUS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-794 |
-| Input | `bronze_idem_ADEMPIERE.R_ISSUESTATUS` (from [ADEMPIERE.R_ISSUESTATUS](../../source/tables/adempiere.r_issuestatus.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_ISSUESTATUS` (from [ADEMPIERE.R_ISSUESTATUS](../../source/data-model/r/r_issuestatus.md)) |
 | Output | `silver_ADEMPIERE.R_ISSUESTATUS` — [model page](../../target/silver/tables/adempiere__r_issuestatus.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,8 +45,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1644 | `silver_ADEMPIERE.R_ISSUESTATUS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `R_ISSUESTATUS_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2487 | `silver_ADEMPIERE.R_ISSUESTATUS` has one row per `R_ISSUESTATUS_ID`. | unique: not run |
+| CON-2185 | `silver_ADEMPIERE.R_ISSUESTATUS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `R_ISSUESTATUS_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-3028 | `silver_ADEMPIERE.R_ISSUESTATUS` has one row per `R_ISSUESTATUS_ID`. | unique: not run |
 
 ## Error handling
 
@@ -57,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_issuestatus-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

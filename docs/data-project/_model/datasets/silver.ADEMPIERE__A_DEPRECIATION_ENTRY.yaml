@@ -61,7 +61,7 @@ columns:
   - TRN
   rules:
   - id: DQ-5774
-    expression: A_ENTRY_TYPE IN ('DEP', 'DIS', 'FOR', 'NEW', 'SPL', 'TRN')
+    expression: A_ENTRY_TYPE is one of DEP Depreciation, DIS Disposals, FOR Forecasts, NEW New, SPL Splits, TRN Transfers
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_ENTRY.A_ENTRY_TYPE
@@ -237,7 +237,7 @@ columns:
   - S
   rules:
   - id: DQ-5796
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   - id: DQ-5797
     expression: POSTINGTYPE IS NOT NULL
@@ -387,7 +387,8 @@ columns:
   - WP
   rules:
   - id: DQ-5789
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   - id: DQ-5790
     expression: DOCSTATUS IS NOT NULL
@@ -419,7 +420,8 @@ columns:
   - XL
   rules:
   - id: DQ-5787
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   - id: DQ-5788
     expression: DOCACTION IS NOT NULL

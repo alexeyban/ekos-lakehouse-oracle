@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.9c8d18
+version: 2.941e8a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # GL_JOURNALGENERATORLINE
@@ -22,32 +22,32 @@ Application model: `org.compiere.model.X_GL_JournalGeneratorLine`, access level 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `gl_journalgeneratorline_id` | numeric(10,0) | PK | yes | Generator Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `gl_journalgenerator_id` | numeric(10,0) |  | yes | GL Journal Generator | [GL_JOURNALGENERATOR](../../../source/data-model/gl/gl_journalgenerator.md) |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `c_elementvaluedr_id` | numeric(10,0) |  |  | Account DR | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `c_elementvaluecr_id` | numeric(10,0) |  |  | Account CR | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `bpdimensiontype` | character(1) |  |  | Type of BP Dimension |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `bpcolumn` | character varying(124) |  |  | BP Column |  |  |  |
-| `iscopyalldimensions` | character(1) |  | yes | Copy All Dimensions |  |  |  |
-| `issameproduct` | character(1) |  | yes | Same Product |  |  |  |
-| `amtmultiplier` | numeric |  |  | Multiplier Amount |  |  |  |
-| `roundfactor` | numeric(10,0) |  |  | Round Factor |  |  |  |
-| `gl_journalgeneratorline_uu` | character varying(36) |  |  | GL_JournalGeneratorLine_UU |  |  |  |
+22 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `gl_journalgeneratorline_id` | Generator Line | numeric(10,0) | PK | yes |  | Generator Line |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint; default `NULL::character varying` |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `gl_journalgenerator_id` | GL Journal Generator | numeric(10,0) | → [GL_JOURNALGENERATOR](../../../source/data-model/gl/gl_journalgenerator.md) | yes |  | GL Journal Generator |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first |
+| `c_elementvaluedr_id` | Account DR | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | Account DR; default `NULL::numeric` |
+| `c_elementvaluecr_id` | Account CR | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | Account CR; default `NULL::numeric` |
+| `bpdimensiontype` | Type of BP Dimension | character(1) |  |  | `C` Column, `F` Fixed, `S` Same | Type of BP Dimension; default `NULL::bpchar` |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner; default `NULL::numeric` |
+| `bpcolumn` | BP Column | character varying(124) |  |  |  | BP Column |
+| `iscopyalldimensions` | Copy All Dimensions | character(1) |  | yes | `Y` yes, `N` no | Copy All Dimensions; default `'N'::bpchar` |
+| `issameproduct` | Same Product | character(1) |  | yes | `Y` yes, `N` no | Same Product; default `'N'::bpchar` |
+| `amtmultiplier` | Multiplier Amount | numeric |  |  |  | Multiplier Amount for generating commissions; default `(1)::numeric` |
+| `roundfactor` | Round Factor | numeric(10,0) |  |  |  | Round Factor; default `(0)::numeric` |
+| `gl_journalgeneratorline_uu` | GL_JournalGeneratorLine_UU | character varying(36) |  |  |  | GL_JournalGeneratorLine_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -80,6 +80,16 @@ erDiagram
   GL_JOURNALGENERATOR ||--o{ GL_JOURNALGENERATORLINE : ""
   GL_JOURNALGENERATORLINE ||--o{ GL_JOURNALGENERATORSOURCE : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `BPDIMENSIONTYPE` | `C` | Column |
+| `BPDIMENSIONTYPE` | `F` | Fixed |
+| `BPDIMENSIONTYPE` | `S` | Same |
 
 ## How it changes
 
@@ -119,8 +129,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.gl_journalgeneratorline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

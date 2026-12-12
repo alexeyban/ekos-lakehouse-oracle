@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.e76fde
+version: 2.9bc864
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_JOBASSIGNMENT
 
+The silver table `silver_ADEMPIERE.C_JOBASSIGNMENT` holds the source table `ADEMPIERE.C_JOBASSIGNMENT` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_JOBASSIGNMENT](../../../source/tables/adempiere.c_jobassignment.md) |
+| Source | [ADEMPIERE.C_JOBASSIGNMENT](../../../source/data-model/c/c_jobassignment.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_JOBASSIGNMENT` |
 | Relation | `silver_ADEMPIERE.C_JOBASSIGNMENT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_JOBASSIGNMENT.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_JOBASSIGNMENT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_JOBASSIGNMENT.C_JOBASSIGNMENT_ID](../../../source/tables/adempiere.c_jobassignment.md) | `latest."c_jobassignment_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_JOBASSIGNMENT.AD_CLIENT_ID](../../../source/tables/adempiere.c_jobassignment.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_JOBASSIGNMENT.AD_ORG_ID](../../../source/tables/adempiere.c_jobassignment.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_JOBASSIGNMENT.ISACTIVE](../../../source/tables/adempiere.c_jobassignment.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_JOBASSIGNMENT.CREATED](../../../source/tables/adempiere.c_jobassignment.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_JOBASSIGNMENT.CREATEDBY](../../../source/tables/adempiere.c_jobassignment.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_JOBASSIGNMENT.UPDATED](../../../source/tables/adempiere.c_jobassignment.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_JOBASSIGNMENT.UPDATEDBY](../../../source/tables/adempiere.c_jobassignment.md) | `latest."updatedby"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_JOBASSIGNMENT.AD_USER_ID](../../../source/tables/adempiere.c_jobassignment.md) | `latest."ad_user_id"` |
-| `C_JOB_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_JOB."C_JOB_ID" | [ADEMPIERE.C_JOBASSIGNMENT.C_JOB_ID](../../../source/tables/adempiere.c_jobassignment.md) | `latest."c_job_id"` |
-| `VALIDFROM` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_JOBASSIGNMENT.VALIDFROM](../../../source/tables/adempiere.c_jobassignment.md) | `latest."validfrom"` |
-| `VALIDTO` | `timestamp(6)` |  |  | [ADEMPIERE.C_JOBASSIGNMENT.VALIDTO](../../../source/tables/adempiere.c_jobassignment.md) | `latest."validto"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_JOBASSIGNMENT.DESCRIPTION](../../../source/tables/adempiere.c_jobassignment.md) | `latest."description"` |
-| `C_JOBASSIGNMENT_UU` | `varchar` |  |  | [ADEMPIERE.C_JOBASSIGNMENT.C_JOBASSIGNMENT_UU](../../../source/tables/adempiere.c_jobassignment.md) | `latest."c_jobassignment_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_JOBASSIGNMENT_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_JOBASSIGNMENT.C_JOBASSIGNMENT_ID](../../../source/data-model/c/c_jobassignment.md) | `latest."c_jobassignment_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_JOBASSIGNMENT.AD_CLIENT_ID](../../../source/data-model/c/c_jobassignment.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_JOBASSIGNMENT.AD_ORG_ID](../../../source/data-model/c/c_jobassignment.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_JOBASSIGNMENT.ISACTIVE](../../../source/data-model/c/c_jobassignment.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_JOBASSIGNMENT.CREATED](../../../source/data-model/c/c_jobassignment.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_JOBASSIGNMENT.CREATEDBY](../../../source/data-model/c/c_jobassignment.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_JOBASSIGNMENT.UPDATED](../../../source/data-model/c/c_jobassignment.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_JOBASSIGNMENT.UPDATEDBY](../../../source/data-model/c/c_jobassignment.md) | `latest."updatedby"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_JOBASSIGNMENT.AD_USER_ID](../../../source/data-model/c/c_jobassignment.md) | `latest."ad_user_id"` |
+| `C_JOB_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_JOB."C_JOB_ID" | [ADEMPIERE.C_JOBASSIGNMENT.C_JOB_ID](../../../source/data-model/c/c_jobassignment.md) | `latest."c_job_id"` |
+| `VALIDFROM` | `timestamp(6)` | not_null | [ADEMPIERE.C_JOBASSIGNMENT.VALIDFROM](../../../source/data-model/c/c_jobassignment.md) | `latest."validfrom"` |
+| `VALIDTO` | `timestamp(6)` |  | [ADEMPIERE.C_JOBASSIGNMENT.VALIDTO](../../../source/data-model/c/c_jobassignment.md) | `latest."validto"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_JOBASSIGNMENT.DESCRIPTION](../../../source/data-model/c/c_jobassignment.md) | `latest."description"` |
+| `C_JOBASSIGNMENT_UU` | `varchar` |  | [ADEMPIERE.C_JOBASSIGNMENT.C_JOBASSIGNMENT_UU](../../../source/data-model/c/c_jobassignment.md) | `latest."c_jobassignment_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_JOBASSIGNMENT_ID` | unique | primary-key | the source's primary key | — |
-| `C_JOBASSIGNMENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_CJOBASSIGNMENT | — |
-| `C_JOB_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_JOB_ID` | relationships → ADEMPIERE__C_JOB."C_JOB_ID" | foreign-key | foreign key CJOB_CJOBASSIGNMENT | — |
-| `VALIDFROM` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_JOBASSIGNMENT_ID` | unique | primary-key | the source's primary key |
+| `C_JOBASSIGNMENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_CJOBASSIGNMENT |
+| `C_JOB_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_JOB_ID` | relationships → ADEMPIERE__C_JOB."C_JOB_ID" | foreign-key | foreign key CJOB_CJOBASSIGNMENT |
+| `VALIDFROM` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

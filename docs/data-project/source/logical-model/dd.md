@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.1f3bdb
+version: 2.c14bce
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — DD
@@ -68,12 +68,12 @@ erDiagram
     timestamp dateprinted "Date Printed"
     timestamp datepromised "Date Promised"
     timestamp datereceived "Date Received"
-    text deliveryrule "Delivery Rule"
-    text deliveryviarule "Delivery Via"
-    text docaction "Document Action"
-    text docstatus "Document Status"
+    code deliveryrule "Delivery Rule"
+    code deliveryviarule "Delivery Via"
+    code docaction "Document Action"
+    code docstatus "Document Status"
     amount freightamt "Freight Amount"
-    text freightcostrule "Freight Cost Rule"
+    code freightcostrule "Freight Cost Rule"
     text generateto "Generate To"
     flag isapproved "Approved"
     flag isdelivered "Delivered"
@@ -89,7 +89,7 @@ erDiagram
     text poreference "Order Reference"
     timestamp pickdate "Pick Date"
     flag posted "Posted"
-    text priorityrule "Priority"
+    code priorityrule "Priority"
     flag processed "Processed"
     flag processing "Process Now"
     identifier ref_order_id "Referenced Order"
@@ -144,3 +144,5 @@ erDiagram
   DD_NETWORKDISTRIBUTION ||--o{ DD_NETWORKDISTRIBUTIONLINE : "Network Distribution"
   DD_ORDER ||--o{ DD_ORDERLINE : "Distribution Order"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [DD_ORDER.deliveryrule](../../source/data-model/dd/dd_order.md#codes), [DD_ORDER.deliveryviarule](../../source/data-model/dd/dd_order.md#codes), [DD_ORDER.docaction](../../source/data-model/dd/dd_order.md#codes), [DD_ORDER.docstatus](../../source/data-model/dd/dd_order.md#codes), [DD_ORDER.freightcostrule](../../source/data-model/dd/dd_order.md#codes), [DD_ORDER.priorityrule](../../source/data-model/dd/dd_order.md#codes).

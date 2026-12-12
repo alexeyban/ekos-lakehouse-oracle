@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.1e1b0f
+version: 2.ace845
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__R_ISSUEUSER
 
+The silver table `silver_ADEMPIERE.R_ISSUEUSER` holds the source table `ADEMPIERE.R_ISSUEUSER` cleaned and typed for use: 12 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.R_ISSUEUSER](../../../source/tables/adempiere.r_issueuser.md) |
+| Source | [ADEMPIERE.R_ISSUEUSER](../../../source/data-model/r/r_issueuser.md) |
 | Bronze | `bronze_idem_ADEMPIERE.R_ISSUEUSER` |
 | Relation | `silver_ADEMPIERE.R_ISSUEUSER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__R_ISSUEUSER.sql` |
@@ -26,36 +28,36 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `R_ISSUEUSER_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.R_ISSUEUSER.R_ISSUEUSER_ID](../../../source/tables/adempiere.r_issueuser.md) | `latest."r_issueuser_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUEUSER.AD_CLIENT_ID](../../../source/tables/adempiere.r_issueuser.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUEUSER.AD_ORG_ID](../../../source/tables/adempiere.r_issueuser.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.R_ISSUEUSER.ISACTIVE](../../../source/tables/adempiere.r_issueuser.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUEUSER.CREATED](../../../source/tables/adempiere.r_issueuser.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUEUSER.CREATEDBY](../../../source/tables/adempiere.r_issueuser.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUEUSER.UPDATED](../../../source/tables/adempiere.r_issueuser.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUEUSER.UPDATEDBY](../../../source/tables/adempiere.r_issueuser.md) | `latest."updatedby"` |
-| `USERNAME` | `varchar` |  | not_null | [ADEMPIERE.R_ISSUEUSER.USERNAME](../../../source/tables/adempiere.r_issueuser.md) | `latest."username"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.R_ISSUEUSER.DESCRIPTION](../../../source/tables/adempiere.r_issueuser.md) | `latest."description"` |
-| `AD_USER_ID` | `bigint` |  | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.R_ISSUEUSER.AD_USER_ID](../../../source/tables/adempiere.r_issueuser.md) | `latest."ad_user_id"` |
-| `R_ISSUEUSER_UU` | `varchar` |  |  | [ADEMPIERE.R_ISSUEUSER.R_ISSUEUSER_UU](../../../source/tables/adempiere.r_issueuser.md) | `latest."r_issueuser_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `R_ISSUEUSER_ID` | `bigint` | unique, not_null | [ADEMPIERE.R_ISSUEUSER.R_ISSUEUSER_ID](../../../source/data-model/r/r_issueuser.md) | `latest."r_issueuser_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUEUSER.AD_CLIENT_ID](../../../source/data-model/r/r_issueuser.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUEUSER.AD_ORG_ID](../../../source/data-model/r/r_issueuser.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.R_ISSUEUSER.ISACTIVE](../../../source/data-model/r/r_issueuser.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUEUSER.CREATED](../../../source/data-model/r/r_issueuser.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUEUSER.CREATEDBY](../../../source/data-model/r/r_issueuser.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUEUSER.UPDATED](../../../source/data-model/r/r_issueuser.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUEUSER.UPDATEDBY](../../../source/data-model/r/r_issueuser.md) | `latest."updatedby"` |
+| `USERNAME` | `varchar` | not_null | [ADEMPIERE.R_ISSUEUSER.USERNAME](../../../source/data-model/r/r_issueuser.md) | `latest."username"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.R_ISSUEUSER.DESCRIPTION](../../../source/data-model/r/r_issueuser.md) | `latest."description"` |
+| `AD_USER_ID` | `bigint` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.R_ISSUEUSER.AD_USER_ID](../../../source/data-model/r/r_issueuser.md) | `latest."ad_user_id"` |
+| `R_ISSUEUSER_UU` | `varchar` |  | [ADEMPIERE.R_ISSUEUSER.R_ISSUEUSER_UU](../../../source/data-model/r/r_issueuser.md) | `latest."r_issueuser_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `R_ISSUEUSER_ID` | unique | primary-key | the source's primary key | — |
-| `R_ISSUEUSER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `USERNAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_RISSUEUSER | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `R_ISSUEUSER_ID` | unique | primary-key | the source's primary key |
+| `R_ISSUEUSER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `USERNAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_RISSUEUSER |
 
 ## SQL
 

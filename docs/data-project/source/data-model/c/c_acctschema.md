@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.921ca9
+version: 2.f1f854
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_ACCTSCHEMA
@@ -22,45 +22,45 @@ Application model: `org.compiere.model.X_C_AcctSchema`, access level 2 - Client.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_acctschema_id` | numeric(10,0) | PK | yes | Accounting Schema |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `gaap` | character(2) |  | yes | GAAP |  |  |  |
-| `isaccrual` | character(1) |  | yes | Accrual |  |  |  |
-| `costingmethod` | character(1) |  | yes | Costing Method |  |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `autoperiodcontrol` | character(1) |  | yes | Automatic Period Control |  |  |  |
-| `c_period_id` | numeric(10,0) |  |  | Period | [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  |
-| `period_openhistory` | numeric(10,0) |  |  | History Days |  |  |  |
-| `period_openfuture` | numeric(10,0) |  |  | Future Days |  |  |  |
-| `separator` | character(1) |  | yes | Element Separator |  |  |  |
-| `hasalias` | character(1) |  | yes | Use Account Alias |  |  |  |
-| `hascombination` | character(1) |  | yes | Use Account Combination Control |  |  |  |
-| `istradediscountposted` | character(1) |  | yes | Post Trade Discount |  |  |  |
-| `isdiscountcorrectstax` | character(1) |  | yes | Correct tax for Discounts/Charges |  |  |  |
-| `m_costtype_id` | numeric(10,0) |  |  | Cost Type | [M_COSTTYPE](../../../source/data-model/m/m_costtype.md) |  |  |
-| `costinglevel` | character(1) |  | yes | Costing Level |  |  |  |
-| `isadjustcogs` | character(1) |  | yes | Adjust COGS |  |  |  |
-| `ad_orgonly_id` | numeric(10,0) |  |  | Only Organization |  |  |  |
-| `ispostservices` | character(1) |  | yes | Post Services Separately |  |  |  |
-| `isexplicitcostadjustment` | character(1) |  | yes | Explicit Cost Adjustment |  |  |  |
-| `commitmenttype` | character(1) |  | yes | Commitment Type |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `taxcorrectiontype` | character(1) |  |  | Tax Correction |  |  |  |
-| `isallownegativeposting` | character(1) |  |  | Allow Negative Posting |  |  |  |
-| `ispostifclearingequal` | character(1) |  |  | Post if Clearing Equal |  |  |  |
-| `c_acctschema_uu` | character varying(36) |  |  | C_AcctSchema_UU |  |  |  |
+35 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_acctschema_id` | Accounting Schema | numeric(10,0) | PK | yes |  | Rules for accounting |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `gaap` | GAAP | character(2) |  | yes | `DE` German HGB, `FR` French Accounting Standard, `UN` International GAAP, [2 more](#codes) | Generally Accepted Accounting Principles |
+| `isaccrual` | Accrual | character(1) |  | yes | `Y` yes, `N` no | Indicates if Accrual or Cash Based accounting will be used; default `'Y'::bpchar` |
+| `costingmethod` | Costing Method | character(1) |  | yes | `A` Average PO, `F` Fifo, `I` Average Invoice, [6 more](#codes) | Indicates how Costs will be calculated |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes |  | The Currency for this record |
+| `autoperiodcontrol` | Automatic Period Control | character(1) |  | yes | `Y` yes, `N` no | If selected, the periods are automatically opened and closed; default `'N'::bpchar` |
+| `c_period_id` | Period | numeric(10,0) | → [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  | Period of the Calendar |
+| `period_openhistory` | History Days | numeric(10,0) |  |  |  | Number of days to be able to post in the past (based on system date) |
+| `period_openfuture` | Future Days | numeric(10,0) |  |  |  | Number of days to be able to post to a future date (based on system date) |
+| `separator` | Element Separator | character(1) |  | yes |  | Element Separator |
+| `hasalias` | Use Account Alias | character(1) |  | yes | `Y` yes, `N` no | Ability to select (partial) account combinations by an Alias; default `'Y'::bpchar` |
+| `hascombination` | Use Account Combination Control | character(1) |  | yes | `Y` yes, `N` no | Combination of account elements are checked; default `'Y'::bpchar` |
+| `istradediscountposted` | Post Trade Discount | character(1) |  | yes | `Y` yes, `N` no | Generate postings for trade discounts; default `'N'::bpchar` |
+| `isdiscountcorrectstax` | Correct tax for Discounts/Charges | character(1) |  | yes | `Y` yes, `N` no | Correct the tax for payment discount and charges; default `'N'::bpchar` |
+| `m_costtype_id` | Cost Type | numeric(10,0) | → [M_COSTTYPE](../../../source/data-model/m/m_costtype.md) |  |  | Type of Cost (e.g. Current, Plan, Future) |
+| `costinglevel` | Costing Level | character(1) |  | yes | `B` Batch/Lot, `C` Client, `O` Organization | The lowest level to accumulate Costing Information; default `'C'::bpchar` |
+| `isadjustcogs` | Adjust COGS | character(1) |  | yes | `Y` yes, `N` no | Adjust Cost of Good Sold; default `'N'::bpchar` |
+| `ad_orgonly_id` | Only Organization | numeric(10,0) |  |  |  | Create posting entries only for this organization |
+| `ispostservices` | Post Services Separately | character(1) |  | yes | `Y` yes, `N` no | Differentiate between Services and Product Receivable/Payables; default `'N'::bpchar` |
+| `isexplicitcostadjustment` | Explicit Cost Adjustment | character(1) |  | yes | `Y` yes, `N` no | Post the cost adjustment explicitly; default `'N'::bpchar` |
+| `commitmenttype` | Commitment Type | character(1) |  | yes | `A` PO/SO Commitment &amp; Reservation, `B` PO Commitment &amp; Reservation, `C` PO Commitment only, [3 more](#codes) | Create Commitment and/or Reservations for Budget Control; default `'N'::bpchar` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `taxcorrectiontype` | Tax Correction | character(1) |  |  | `B` Write-off and Discount, `D` Discount only, `N` None, [1 more](#codes) | Type of Tax Correction |
+| `isallownegativeposting` | Allow Negative Posting | character(1) |  |  | `Y` yes, `N` no | Allow to post negative accounting values; default `'Y'::bpchar` |
+| `ispostifclearingequal` | Post if Clearing Equal | character(1) |  |  | `Y` yes, `N` no | This flag controls if Adempiere must post when clearing (transit) and final accounts are the same; default `'Y'::bpchar` |
+| `c_acctschema_uu` | C_AcctSchema_UU | character varying(36) |  |  |  | C_AcctSchema_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -179,6 +179,40 @@ erDiagram
 
 27 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 5 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `COMMITMENTTYPE` | `A` | PO/SO Commitment &amp; Reservation |
+| `COMMITMENTTYPE` | `B` | PO Commitment &amp; Reservation |
+| `COMMITMENTTYPE` | `C` | PO Commitment only |
+| `COMMITMENTTYPE` | `N` | None |
+| `COMMITMENTTYPE` | `O` | PO/SO Commitment |
+| `COMMITMENTTYPE` | `S` | SO Commitment only |
+| `COSTINGLEVEL` | `B` | Batch/Lot |
+| `COSTINGLEVEL` | `C` | Client |
+| `COSTINGLEVEL` | `O` | Organization |
+| `COSTINGMETHOD` | `A` | Average PO |
+| `COSTINGMETHOD` | `F` | Fifo |
+| `COSTINGMETHOD` | `I` | Average Invoice |
+| `COSTINGMETHOD` | `L` | Lifo |
+| `COSTINGMETHOD` | `S` | Standard Costing |
+| `COSTINGMETHOD` | `U` | User Defined |
+| `COSTINGMETHOD` | `i` | Last Invoice |
+| `COSTINGMETHOD` | `p` | Last PO Price |
+| `COSTINGMETHOD` | `x` | _ |
+| `GAAP` | `DE` | German HGB |
+| `GAAP` | `FR` | French Accounting Standard |
+| `GAAP` | `UN` | International GAAP |
+| `GAAP` | `US` | US GAAP |
+| `GAAP` | `XX` | Custom Accounting Rules |
+| `TAXCORRECTIONTYPE` | `B` | Write-off and Discount |
+| `TAXCORRECTIONTYPE` | `D` | Discount only |
+| `TAXCORRECTIONTYPE` | `N` | None |
+| `TAXCORRECTIONTYPE` | `W` | Write-off only |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -191,20 +225,22 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| routine | [IsMemberOfAcctSchema](../../../source/logic/ismemberofacctschema.md) | read |  |  |
-| routine | [currencyBase](../../../source/logic/currencybase.md) | read |  |  |
-| routine | [currencyConvertInvoice](../../../source/logic/currencyconvertinvoice.md) | read |  |  |
-| routine | [currencyConvertPayment](../../../source/logic/currencyconvertpayment.md) | read |  |  |
-| routine | [ismemberofacctschema](../../../source/logic/ismemberofacctschema.md) | read |  |  |
-| routine | [paymentTermDiscount](../../../source/logic/paymenttermdiscount.md) | read |  |  |
-| routine | [paymenttermDiscount](../../../source/logic/paymenttermdiscount.md) | read |  |  |
-| routine | `rv_cost` | read |  |  |
-| routine | `rv_costdetail` | read |  |  |
-| routine | `rv_costsummary` | read |  |  |
+declared: read (all 12 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| routine | [IsMemberOfAcctSchema](../../../source/logic/ismemberofacctschema.md) |
+| routine | [currencyBase](../../../source/logic/currencybase.md) |
+| routine | [currencyConvertInvoice](../../../source/logic/currencyconvertinvoice.md) |
+| routine | [currencyConvertPayment](../../../source/logic/currencyconvertpayment.md) |
+| routine | [ismemberofacctschema](../../../source/logic/ismemberofacctschema.md) |
+| routine | [paymentTermDiscount](../../../source/logic/paymenttermdiscount.md) |
+| routine | [paymenttermDiscount](../../../source/logic/paymenttermdiscount.md) |
+| routine | `rv_cost` |
+| routine | `rv_costdetail` |
+| routine | `rv_costsummary` |
 
 ## Schema history
 
@@ -238,8 +274,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.StartDate` | unexplained |
 | `mandatory_but_nullable` | `columns.TaxCorrectionType.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_acctschema.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

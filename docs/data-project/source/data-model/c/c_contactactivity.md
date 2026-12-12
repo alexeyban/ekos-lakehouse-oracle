@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.2f9f70
+version: 2.755a5a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_CONTACTACTIVITY
@@ -22,28 +22,28 @@ Application model: `org.compiere.model.X_C_ContactActivity`, access level 3 - Cl
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_contactactivity_id` | numeric(10,0) | PK | yes | Contact Activity |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  | yes | Description |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `startdate` | timestamp without time zone |  | yes | Start Date |  |  |  |
-| `enddate` | timestamp without time zone |  |  | End Date |  |  |  |
-| `comments` | text |  |  | Comments |  |  |  |
-| `salesrep_id` | numeric(10,0) |  |  | Sales Representative | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `contactactivitytype` | character varying(10) |  | yes | Activity Type |  |  |  |
-| `iscomplete` | character(1) |  |  | Complete |  |  |  |
-| `c_opportunity_id` | numeric(10,0) |  |  | Sales Opportunity | [C_OPPORTUNITY](../../../source/data-model/c/c_opportunity.md) |  |  |
-| `c_contactactivity_uu` | character varying(36) |  |  | C_ContactActivity_UU |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_contactactivity_id` | Contact Activity | numeric(10,0) | PK | yes |  | Events, tasks, communications related to a contact |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  | yes |  | Optional short description of the record |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `startdate` | Start Date | timestamp without time zone |  | yes |  | First effective day (inclusive) |
+| `enddate` | End Date | timestamp without time zone |  |  |  | Last effective date (inclusive) |
+| `comments` | Comments | text |  |  |  | Comments or additional information |
+| `salesrep_id` | Sales Representative | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) (code) |  |  | Sales Representative or Company Agent; default `NULL::numeric` |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | User within the system - Internal or Business Partner Contact; default `NULL::numeric` |
+| `contactactivitytype` | Activity Type | character varying(10) |  | yes | `EM` Email, `ME` Meeting, `PC` Phone call, [1 more](#codes) | Type of activity, e.g. task, email, phone call |
+| `iscomplete` | Complete | character(1) |  |  | `Y` yes, `N` no | It is complete; default `NULL::bpchar` |
+| `c_opportunity_id` | Sales Opportunity | numeric(10,0) | → [C_OPPORTUNITY](../../../source/data-model/c/c_opportunity.md) |  |  | Sales Opportunity; default `NULL::numeric` |
+| `c_contactactivity_uu` | C_ContactActivity_UU | character varying(36) |  |  |  | C_ContactActivity_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -70,6 +70,17 @@ erDiagram
   AD_USER ||--o{ C_CONTACTACTIVITY : ""
   C_OPPORTUNITY ||--o{ C_CONTACTACTIVITY : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `CONTACTACTIVITYTYPE` | `EM` | Email |
+| `CONTACTACTIVITYTYPE` | `ME` | Meeting |
+| `CONTACTACTIVITYTYPE` | `PC` | Phone call |
+| `CONTACTACTIVITYTYPE` | `TA` | Task |
 
 ## How it changes
 
@@ -109,8 +120,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2014-10-30T19:04 | i2.0z | `add_constraint` |  |  |
 | 2014-10-30T19:04 | i2.0z | `add_constraint` |  |  |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_contactactivity.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.4c1159
+version: 2.eb3bb7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-412 ADEMPIERE__C_CURRENCY_ACCT
 
+How `silver_ADEMPIERE.C_CURRENCY_ACCT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-412 |
-| Input | `bronze_idem_ADEMPIERE.C_CURRENCY_ACCT` (from [ADEMPIERE.C_CURRENCY_ACCT](../../source/tables/adempiere.c_currency_acct.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_CURRENCY_ACCT` (from [ADEMPIERE.C_CURRENCY_ACCT](../../source/data-model/c/c_currency_acct.md)) |
 | Output | `silver_ADEMPIERE.C_CURRENCY_ACCT` — [model page](../../target/silver/tables/adempiere__c_currency_acct.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,14 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1264 | `silver_ADEMPIERE.C_CURRENCY_ACCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `C_CURRENCY_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2108 | `silver_ADEMPIERE.C_CURRENCY_ACCT` has one row per `C_ACCTSCHEMA_ID`, `C_CURRENCY_ID`. | unique combination (C_ACCTSCHEMA_ID, C_CURRENCY_ID): not run |
-| CON-4061 | `ADEMPIERE__C_CURRENCY_ACCT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
-| CON-4062 | `ADEMPIERE__C_CURRENCY_ACCT`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| CON-4063 | `ADEMPIERE__C_CURRENCY_ACCT`.`REALIZEDGAIN_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-4064 | `ADEMPIERE__C_CURRENCY_ACCT`.`REALIZEDLOSS_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-4065 | `ADEMPIERE__C_CURRENCY_ACCT`.`UNREALIZEDGAIN_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-4066 | `ADEMPIERE__C_CURRENCY_ACCT`.`UNREALIZEDLOSS_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
+| CON-1805 | `silver_ADEMPIERE.C_CURRENCY_ACCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `C_CURRENCY_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2649 | `silver_ADEMPIERE.C_CURRENCY_ACCT` has one row per `C_ACCTSCHEMA_ID`, `C_CURRENCY_ID`. | unique combination (C_ACCTSCHEMA_ID, C_CURRENCY_ID): not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__C_CURRENCY_ACCT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" on `C_ACCTSCHEMA_ID`, `C_CURRENCY_ID`, `REALIZEDGAIN_ACCT`, `REALIZEDLOSS_ACCT`, `UNREALIZEDGAIN_ACCT`, `UNREALIZEDLOSS_ACCT` (CON-4602 to CON-4607; tests: not run 6).
 
 ## Error handling
 
@@ -63,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_currency_acct-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

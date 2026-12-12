@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.ea72c0
+version: 2.68631b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-538 ADEMPIERE__C_WITHHOLDING
 
+How `silver_ADEMPIERE.C_WITHHOLDING` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-538 |
-| Input | `bronze_idem_ADEMPIERE.C_WITHHOLDING` (from [ADEMPIERE.C_WITHHOLDING](../../source/tables/adempiere.c_withholding.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_WITHHOLDING` (from [ADEMPIERE.C_WITHHOLDING](../../source/data-model/c/c_withholding.md)) |
 | Output | `silver_ADEMPIERE.C_WITHHOLDING` — [model page](../../target/silver/tables/adempiere__c_withholding.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -47,10 +49,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1390 | `silver_ADEMPIERE.C_WITHHOLDING`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PAYMENTTERM_ID`, `C_WITHHOLDING_ID`, `ISACTIVE`, `ISPAIDTO3PARTY`, `ISPERCENTWITHHOLDING`, `ISTAXPRORATED`, `ISTAXWITHHOLDING`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2234 | `silver_ADEMPIERE.C_WITHHOLDING` has one row per `C_WITHHOLDING_ID`. | unique: not run |
-| CON-4622 | `ADEMPIERE__C_WITHHOLDING`.`BENEFICIARY` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4623 | `ADEMPIERE__C_WITHHOLDING`.`C_PAYMENTTERM_ID` references ADEMPIERE__C_PAYMENTTERM."C_PAYMENTTERM_ID". | relationships → ADEMPIERE__C_PAYMENTTERM."C_PAYMENTTERM_ID": not run |
+| CON-1931 | `silver_ADEMPIERE.C_WITHHOLDING`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PAYMENTTERM_ID`, `C_WITHHOLDING_ID`, `ISACTIVE`, `ISPAIDTO3PARTY`, `ISPERCENTWITHHOLDING`, `ISTAXPRORATED`, `ISTAXWITHHOLDING`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2775 | `silver_ADEMPIERE.C_WITHHOLDING` has one row per `C_WITHHOLDING_ID`. | unique: not run |
+| CON-5163 | `ADEMPIERE__C_WITHHOLDING`.`BENEFICIARY` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-5164 | `ADEMPIERE__C_WITHHOLDING`.`C_PAYMENTTERM_ID` references ADEMPIERE__C_PAYMENTTERM."C_PAYMENTTERM_ID". | relationships → ADEMPIERE__C_PAYMENTTERM."C_PAYMENTTERM_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_withholding-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

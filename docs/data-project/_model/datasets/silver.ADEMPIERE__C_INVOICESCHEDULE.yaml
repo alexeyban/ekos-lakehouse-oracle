@@ -203,7 +203,7 @@ columns:
   - W
   rules:
   - id: DQ-8680
-    expression: INVOICEFREQUENCY IN ('D', 'M', 'T', 'W')
+    expression: INVOICEFREQUENCY is one of D Daily, M Monthly, T Twice Monthly, W Weekly
     dimension: Validity
   - id: DQ-8681
     expression: INVOICEFREQUENCY IS NOT NULL
@@ -228,7 +228,7 @@ columns:
   - '7'
   rules:
   - id: DQ-8682
-    expression: INVOICEWEEKDAY IN ('1', '2', '3', '4', '5', '6', '7')
+    expression: INVOICEWEEKDAY is one of 1 Monday, 2 Tuesday, 3 Wednesday, 4 Thursday, 5 Friday, 6 Saturday, 7 Sunday
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.INVOICEWEEKDAY
@@ -250,7 +250,7 @@ columns:
   - '7'
   rules:
   - id: DQ-8683
-    expression: INVOICEWEEKDAYCUTOFF IN ('1', '2', '3', '4', '5', '6', '7')
+    expression: INVOICEWEEKDAYCUTOFF is one of 1 Monday, 2 Tuesday, 3 Wednesday, 4 Thursday, 5 Friday, 6 Saturday, 7 Sunday
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_INVOICESCHEDULE.INVOICEWEEKDAYCUTOFF

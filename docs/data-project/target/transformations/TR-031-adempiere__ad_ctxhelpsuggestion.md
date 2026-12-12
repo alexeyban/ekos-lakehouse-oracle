@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.cf101a
+version: 2.d732ae
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-031 ADEMPIERE__AD_CTXHELPSUGGESTION
 
+How `silver_ADEMPIERE.AD_CTXHELPSUGGESTION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-031 |
-| Input | `bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION` (from [ADEMPIERE.AD_CTXHELPSUGGESTION](../../source/tables/adempiere.ad_ctxhelpsuggestion.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_CTXHELPSUGGESTION` (from [ADEMPIERE.AD_CTXHELPSUGGESTION](../../source/data-model/ad/ad_ctxhelpsuggestion.md)) |
 | Output | `silver_ADEMPIERE.AD_CTXHELPSUGGESTION` — [model page](../../target/silver/tables/adempiere__ad_ctxhelpsuggestion.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,13 +48,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1730 | `silver_ADEMPIERE.AD_CTXHELPSUGGESTION` has one row per `AD_CTXHELPSUGGESTION_ID`. | unique: not run |
-| CON-2648 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_CTXHELPMSG_ID` references ADEMPIERE__AD_CTXHELPMSG."AD_CTXHELPMSG_ID". | relationships → ADEMPIERE__AD_CTXHELPMSG."AD_CTXHELPMSG_ID": not run |
-| CON-2649 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_CTXHELP_ID` references ADEMPIERE__AD_CTXHELP."AD_CTXHELP_ID". | relationships → ADEMPIERE__AD_CTXHELP."AD_CTXHELP_ID": not run |
-| CON-2650 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-2651 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_USERCLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2652 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-884 | `silver_ADEMPIERE.AD_CTXHELPSUGGESTION`: `AD_CLIENT_ID`, `AD_CTXHELPMSG_ID`, `AD_CTXHELPSUGGESTION_ID`, `AD_CTXHELPSUGGESTION_UU`, `AD_CTXHELP_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `AD_USERCLIENT_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISAPPROVED`, `ISSAVEASTENANTCUSTOMIZATION`, `MSGTEXT`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (18 columns): not run 18 |
+| CON-1425 | `silver_ADEMPIERE.AD_CTXHELPSUGGESTION`: `AD_CLIENT_ID`, `AD_CTXHELPMSG_ID`, `AD_CTXHELPSUGGESTION_ID`, `AD_CTXHELPSUGGESTION_UU`, `AD_CTXHELP_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `AD_USERCLIENT_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISAPPROVED`, `ISSAVEASTENANTCUSTOMIZATION`, `MSGTEXT`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (18 columns): not run 18 |
+| CON-2271 | `silver_ADEMPIERE.AD_CTXHELPSUGGESTION` has one row per `AD_CTXHELPSUGGESTION_ID`. | unique: not run |
+| CON-3189 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_CTXHELPMSG_ID` references ADEMPIERE__AD_CTXHELPMSG."AD_CTXHELPMSG_ID". | relationships → ADEMPIERE__AD_CTXHELPMSG."AD_CTXHELPMSG_ID": not run |
+| CON-3190 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_CTXHELP_ID` references ADEMPIERE__AD_CTXHELP."AD_CTXHELP_ID". | relationships → ADEMPIERE__AD_CTXHELP."AD_CTXHELP_ID": not run |
+| CON-3191 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
+| CON-3192 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_USERCLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-3193 | `ADEMPIERE__AD_CTXHELPSUGGESTION`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_ctxhelpsuggestion-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

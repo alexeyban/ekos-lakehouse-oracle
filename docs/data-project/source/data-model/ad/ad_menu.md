@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.d52c8c
+version: 2.528f85
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_MENU
@@ -22,35 +22,35 @@ Application model: `org.compiere.model.X_AD_Menu`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_menu_id` | numeric(10,0) | PK | yes | Menu |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `issummary` | character(1) |  | yes | Summary Level |  |  |  |
-| `issotrx` | character(1) |  | yes | Sales Transaction |  |  |  |
-| `isreadonly` | character(1) |  | yes | Read Only |  |  |  |
-| `action` | character(1) |  |  | Action |  |  |  |
-| `ad_window_id` | numeric(10,0) |  |  | Window | [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  |
-| `ad_workflow_id` | numeric(10,0) |  |  | Workflow | [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) |  |  |
-| `ad_task_id` | numeric(10,0) |  |  | OS Task | [AD_TASK](../../../source/data-model/ad/ad_task.md) |  |  |
-| `ad_process_id` | numeric(10,0) |  |  | Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `ad_form_id` | numeric(10,0) |  |  | Special Form | [AD_FORM](../../../source/data-model/ad/ad_form.md) |  |  |
-| `ad_workbench_id` | numeric(10,0) |  |  |  |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `iscentrallymaintained` | character(1) |  |  | Centrally maintained |  |  |  |
-| `ad_menu_uu` | character varying(36) |  |  | AD_Menu_UU |  |  |  |
-| `ad_infowindow_id` | numeric(10,0) |  |  | Info Window | [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) |  |  |
-| `predefinedcontextvariables` | character varying(4000) |  |  | Predefined Context Variables |  |  |  |
+25 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_menu_id` | Menu | numeric(10,0) | PK | yes |  | Identifies a Menu |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `issummary` | Summary Level | character(1) |  | yes | `Y` yes, `N` no | This is a summary entity; default `'N'::bpchar` |
+| `issotrx` | Sales Transaction | character(1) |  | yes | `Y` yes, `N` no | This is a Sales Transaction; default `'Y'::bpchar` |
+| `isreadonly` | Read Only | character(1) |  | yes | `Y` yes, `N` no | Field is read only; default `'N'::bpchar` |
+| `action` | Action | character(1) |  |  | `B` Workbench, `D` Detail, `F` WorkFlow, [6 more](#codes) | Indicates the Action to be performed |
+| `ad_window_id` | Window | numeric(10,0) | → [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  | Data entry or display window |
+| `ad_workflow_id` | Workflow | numeric(10,0) | → [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) |  |  | Workflow or combination of tasks |
+| `ad_task_id` | OS Task | numeric(10,0) | → [AD_TASK](../../../source/data-model/ad/ad_task.md) |  |  | Operation System Task |
+| `ad_process_id` | Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  | Process or Report |
+| `ad_form_id` | Special Form | numeric(10,0) | → [AD_FORM](../../../source/data-model/ad/ad_form.md) |  |  | Special Form |
+| `ad_workbench_id` |  | numeric(10,0) | → [AD_WORKBENCH](../../../source/data-model/ad/ad_workbench.md) |  |  |  |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'D'::character varying` |
+| `iscentrallymaintained` | Centrally maintained | character(1) |  |  | `Y` yes, `N` no | Information maintained in System Element table; default `'Y'::bpchar` |
+| `ad_menu_uu` | AD_Menu_UU | character varying(36) |  |  |  | AD_Menu_UU; default `NULL::character varying` |
+| `ad_infowindow_id` | Info Window | numeric(10,0) | → [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) |  |  | Info and search/select Window; default `NULL::numeric` |
+| `predefinedcontextvariables` | Predefined Context Variables | character varying(4000) |  |  |  | Predefined context variables to inject when opening a menu entry or a window; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -65,18 +65,20 @@ Application model: `org.compiere.model.X_AD_Menu`, access level 4 - System.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | ad_menu.ad_client_id → ad_client.ad_client_id | NO ACTION |
-| [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | ad_menu.entitytype → ad_entitytype.entitytype | NO ACTION |
-| [AD_FORM](../../../source/data-model/ad/ad_form.md) | ad_menu.ad_form_id → ad_form.ad_form_id | NO ACTION |
-| [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) | ad_menu.ad_infowindow_id → ad_infowindow.ad_infowindow_id | NO ACTION |
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | ad_menu.ad_org_id → ad_org.ad_org_id | NO ACTION |
-| [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | ad_menu.ad_process_id → ad_process.ad_process_id | NO ACTION |
-| [AD_TASK](../../../source/data-model/ad/ad_task.md) | ad_menu.ad_task_id → ad_task.ad_task_id | NO ACTION |
-| [AD_WINDOW](../../../source/data-model/ad/ad_window.md) | ad_menu.ad_window_id → ad_window.ad_window_id | NO ACTION |
-| [AD_WORKBENCH](../../../source/data-model/ad/ad_workbench.md) | ad_menu.ad_workbench_id → ad_workbench.ad_workbench_id | NO ACTION |
-| [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) | ad_menu.ad_workflow_id → ad_workflow.ad_workflow_id | NO ACTION |
+on delete: NO ACTION (all 10 rows).
+
+| table | columns |
+|---|---|
+| [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | ad_menu.ad_client_id → ad_client.ad_client_id |
+| [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | ad_menu.entitytype → ad_entitytype.entitytype |
+| [AD_FORM](../../../source/data-model/ad/ad_form.md) | ad_menu.ad_form_id → ad_form.ad_form_id |
+| [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) | ad_menu.ad_infowindow_id → ad_infowindow.ad_infowindow_id |
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | ad_menu.ad_org_id → ad_org.ad_org_id |
+| [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | ad_menu.ad_process_id → ad_process.ad_process_id |
+| [AD_TASK](../../../source/data-model/ad/ad_task.md) | ad_menu.ad_task_id → ad_task.ad_task_id |
+| [AD_WINDOW](../../../source/data-model/ad/ad_window.md) | ad_menu.ad_window_id → ad_window.ad_window_id |
+| [AD_WORKBENCH](../../../source/data-model/ad/ad_workbench.md) | ad_menu.ad_workbench_id → ad_workbench.ad_workbench_id |
+| [AD_WORKFLOW](../../../source/data-model/ad/ad_workflow.md) | ad_menu.ad_workflow_id → ad_workflow.ad_workflow_id |
 
 **Declared — referenced by**
 
@@ -105,6 +107,22 @@ erDiagram
   AD_WORKFLOW ||--o{ AD_MENU : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ACTION` | `B` | Workbench |
+| `ACTION` | `D` | Detail |
+| `ACTION` | `F` | WorkFlow |
+| `ACTION` | `I` | Info |
+| `ACTION` | `P` | Process |
+| `ACTION` | `R` | Report |
+| `ACTION` | `T` | Task |
+| `ACTION` | `W` | Window |
+| `ACTION` | `X` | Form |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -117,38 +135,37 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base.process` | read, update |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |  |  |
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.pipo.handlers` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base.process` | read, update |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read, update |
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.pipo.handlers` | read |
+| component | `org.adempiere.ui.zk` | read |
 
 ## Schema history
 
 38 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_menu.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

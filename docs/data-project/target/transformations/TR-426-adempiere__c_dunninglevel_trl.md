@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.4a687c
+version: 2.3abb52
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-426 ADEMPIERE__C_DUNNINGLEVEL_TRL
 
+How `silver_ADEMPIERE.C_DUNNINGLEVEL_TRL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-426 |
-| Input | `bronze_idem_ADEMPIERE.C_DUNNINGLEVEL_TRL` (from [ADEMPIERE.C_DUNNINGLEVEL_TRL](../../source/tables/adempiere.c_dunninglevel_trl.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_DUNNINGLEVEL_TRL` (from [ADEMPIERE.C_DUNNINGLEVEL_TRL](../../source/data-model/c/c_dunninglevel_trl.md)) |
 | Output | `silver_ADEMPIERE.C_DUNNINGLEVEL_TRL` — [model page](../../target/silver/tables/adempiere__c_dunninglevel_trl.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1278 | `silver_ADEMPIERE.C_DUNNINGLEVEL_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_DUNNINGLEVEL_ID`, `ISACTIVE`, `ISTRANSLATED`, `PRINTNAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2122 | `silver_ADEMPIERE.C_DUNNINGLEVEL_TRL` has one row per `AD_LANGUAGE`, `C_DUNNINGLEVEL_ID`. | unique combination (AD_LANGUAGE, C_DUNNINGLEVEL_ID): not run |
-| CON-4102 | `ADEMPIERE__C_DUNNINGLEVEL_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-4103 | `ADEMPIERE__C_DUNNINGLEVEL_TRL`.`C_DUNNINGLEVEL_ID` references ADEMPIERE__C_DUNNINGLEVEL."C_DUNNINGLEVEL_ID". | relationships → ADEMPIERE__C_DUNNINGLEVEL."C_DUNNINGLEVEL_ID": not run |
+| CON-1819 | `silver_ADEMPIERE.C_DUNNINGLEVEL_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_DUNNINGLEVEL_ID`, `ISACTIVE`, `ISTRANSLATED`, `PRINTNAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2663 | `silver_ADEMPIERE.C_DUNNINGLEVEL_TRL` has one row per `AD_LANGUAGE`, `C_DUNNINGLEVEL_ID`. | unique combination (AD_LANGUAGE, C_DUNNINGLEVEL_ID): not run |
+| CON-4643 | `ADEMPIERE__C_DUNNINGLEVEL_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
+| CON-4644 | `ADEMPIERE__C_DUNNINGLEVEL_TRL`.`C_DUNNINGLEVEL_ID` references ADEMPIERE__C_DUNNINGLEVEL."C_DUNNINGLEVEL_ID". | relationships → ADEMPIERE__C_DUNNINGLEVEL."C_DUNNINGLEVEL_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_dunninglevel_trl-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

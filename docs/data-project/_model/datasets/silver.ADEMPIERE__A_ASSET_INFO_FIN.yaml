@@ -74,7 +74,8 @@ columns:
   - YER
   rules:
   - id: DQ-5470
-    expression: A_DUE_ON IN ('15T', '1st', 'BEG', 'YER')
+    expression: A_DUE_ON is one of 15T 15th of every month, 1st 1st of every month, BEG Beginning of every month, YER Yearly
+      on or before contract date
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_DUE_ON
@@ -93,7 +94,7 @@ columns:
   - RE
   rules:
   - id: DQ-5471
-    expression: A_FINANCE_METH IN ('CL', 'NL', 'OW', 'RE')
+    expression: A_FINANCE_METH is one of CL Capitalized Lease, NL Non-Capitalized Lease, OW Owned, RE Rented
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_INFO_FIN.A_FINANCE_METH

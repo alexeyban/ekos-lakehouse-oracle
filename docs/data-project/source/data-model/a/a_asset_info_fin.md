@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.733ee7
+version: 2.8610f9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_INFO_FIN
@@ -22,32 +22,32 @@ Application model: `org.compiere.model.X_A_Asset_Info_Fin`, access level 3 - Cli
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_info_fin_id` | numeric(10,0) | PK | yes | Asset Info Financial ID |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `a_due_on` | character varying(22) |  |  | Asset Due On |  |  |  |
-| `a_finance_meth` | character varying(2) |  |  | Asset Finance Method |  |  |  |
-| `a_purchase_option` | character(1) |  |  | Purchase Option |  |  |  |
-| `a_purchase_option_credit_per` | numeric |  |  | Purchase Option Credit % |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `textmsg` | character varying(510) |  |  | Text Message |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `a_purchase_price` | numeric |  |  | Purchase Price |  |  |  |
-| `a_purchase_option_credit` | numeric(10,0) |  |  | Purchase Option Credit |  |  |  |
-| `a_monthly_payment` | numeric |  |  | Asset Monthly Payment |  |  |  |
-| `a_expired_date` | timestamp without time zone |  |  | Asset Expired Date |  |  |  |
-| `a_contract_date` | timestamp without time zone |  |  | Contract Date |  |  |  |
-| `a_asset_id` | numeric(10,0) |  | yes | Asset | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `a_asset_info_fin_uu` | character varying(36) |  |  | A_Asset_Info_Fin_UU |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
+22 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `a_asset_info_fin_id` | Asset Info Financial ID | numeric(10,0) | PK | yes |  | Asset Info Financial ID |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `a_due_on` | Asset Due On | character varying(22) |  |  | `15T` 15th of every month, `1st` 1st of every month, `BEG` Beginning of every month, [1 more](#codes) | Asset Due On |
+| `a_finance_meth` | Asset Finance Method | character varying(2) |  |  | `CL` Capitalized Lease, `NL` Non-Capitalized Lease, `OW` Owned, [1 more](#codes) | Asset Finance Method |
+| `a_purchase_option` | Purchase Option | character(1) |  |  | `Y` yes, `N` no | Purchase Option |
+| `a_purchase_option_credit_per` | Purchase Option Credit % | numeric |  |  |  | Purchase Option Credit % |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `textmsg` | Text Message | character varying(510) |  |  |  | Text Message |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `a_purchase_price` | Purchase Price | numeric |  |  |  | Purchase Price |
+| `a_purchase_option_credit` | Purchase Option Credit | numeric(10,0) |  |  |  | Purchase Option Credit |
+| `a_monthly_payment` | Asset Monthly Payment | numeric |  |  |  | Asset Monthly Payment |
+| `a_expired_date` | Asset Expired Date | timestamp without time zone |  |  |  | Asset Expired Date |
+| `a_contract_date` | Contract Date | timestamp without time zone |  |  |  | Contract Date |
+| `a_asset_id` | Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) | yes |  | Asset used internally or by customers |
+| `a_asset_info_fin_uu` | A_Asset_Info_Fin_UU | character varying(36) |  |  |  | A_Asset_Info_Fin_UU; default `NULL::character varying` |
+| `processed` | Processed | character(1) |  |  | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -75,6 +75,21 @@ erDiagram
   A_ASSET ||--o{ A_ASSET_INFO_FIN : ""
   C_BPARTNER ||--o{ A_ASSET_INFO_FIN : ""
 ```
+
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_DUE_ON` | `15T` | 15th of every month |
+| `A_DUE_ON` | `1st` | 1st of every month |
+| `A_DUE_ON` | `BEG` | Beginning of every month |
+| `A_DUE_ON` | `YER` | Yearly on or before contract date |
+| `A_FINANCE_METH` | `CL` | Capitalized Lease |
+| `A_FINANCE_METH` | `NL` | Non-Capitalized Lease |
+| `A_FINANCE_METH` | `OW` | Owned |
+| `A_FINANCE_METH` | `RE` | Rented |
 
 ## How it changes
 
@@ -106,8 +121,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | TEXTMSG | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_info_fin.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

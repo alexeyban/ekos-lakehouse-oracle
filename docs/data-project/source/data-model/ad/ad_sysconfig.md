@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.a9b95a
+version: 2.23df9e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_SYSCONFIG
@@ -22,24 +22,24 @@ Application model: `org.compiere.model.X_AD_SysConfig`, access level 6 - System 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_sysconfig_id` | numeric(10,0) | PK | yes | System Configurator |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `name` | character varying(50) |  | yes | Name |  |  |  |
-| `value` | character varying(4000) |  | yes | Search Key |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `configurationlevel` | character(1) |  |  | Configuration Level |  |  |  |
-| `ad_sysconfig_uu` | character varying(36) |  |  | AD_SysConfig_UU |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_sysconfig_id` | System Configurator | numeric(10,0) | PK | yes |  | System Configurator |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `name` | Name | character varying(50) |  | yes |  | Alphanumeric identifier of the entity |
+| `value` | Search Key | character varying(4000) |  | yes |  | Search key for the record in the format required - must be unique |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
+| `configurationlevel` | Configuration Level | character(1) |  |  | `C` Client, `O` Organization, `S` System | Configuration Level for this parameter; default `'S'::bpchar` |
+| `ad_sysconfig_uu` | AD_SysConfig_UU | character varying(36) |  |  |  | AD_SysConfig_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -64,6 +64,16 @@ erDiagram
   AD_ENTITYTYPE ||--o{ AD_SYSCONFIG : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `CONFIGURATIONLEVEL` | `C` | Client |
+| `CONFIGURATIONLEVEL` | `O` | Organization |
+| `CONFIGURATIONLEVEL` | `S` | System |
+
 ## How it changes
 
 - updates: **po_only**
@@ -76,12 +86,12 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.plugin.utils` | read |  |  |
-| component | `org.adempiere.server` | read |  |  |
-| routine | [get_Sysconfig](../../../source/logic/get_sysconfig.md) | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.plugin.utils` | read |
+| component | `org.adempiere.server` | read |
+| routine | [get_Sysconfig](../../../source/logic/get_sysconfig.md) | read |
 
 ## Schema history
 
@@ -105,8 +115,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | VALUE | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_sysconfig.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

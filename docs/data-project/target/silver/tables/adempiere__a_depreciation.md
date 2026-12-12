@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.f090b4
+version: 2.96cbb0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__A_DEPRECIATION
 
+The silver table `silver_ADEMPIERE.A_DEPRECIATION` holds the source table `ADEMPIERE.A_DEPRECIATION` cleaned and typed for use: 15 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.A_DEPRECIATION](../../../source/tables/adempiere.a_depreciation.md) |
+| Source | [ADEMPIERE.A_DEPRECIATION](../../../source/data-model/a/a_depreciation.md) |
 | Bronze | `bronze_idem_ADEMPIERE.A_DEPRECIATION` |
 | Relation | `silver_ADEMPIERE.A_DEPRECIATION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__A_DEPRECIATION.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `A_DEPRECIATION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.A_DEPRECIATION.A_DEPRECIATION_ID](../../../source/tables/adempiere.a_depreciation.md) | `latest."a_depreciation_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.A_DEPRECIATION.AD_CLIENT_ID](../../../source/tables/adempiere.a_depreciation.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.A_DEPRECIATION.AD_ORG_ID](../../../source/tables/adempiere.a_depreciation.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.A_DEPRECIATION.ISACTIVE](../../../source/tables/adempiere.a_depreciation.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_DEPRECIATION.CREATED](../../../source/tables/adempiere.a_depreciation.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_DEPRECIATION.CREATEDBY](../../../source/tables/adempiere.a_depreciation.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_DEPRECIATION.UPDATED](../../../source/tables/adempiere.a_depreciation.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_DEPRECIATION.UPDATEDBY](../../../source/tables/adempiere.a_depreciation.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.A_DEPRECIATION.NAME](../../../source/tables/adempiere.a_depreciation.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.A_DEPRECIATION.DESCRIPTION](../../../source/tables/adempiere.a_depreciation.md) | `latest."description"` |
-| `DEPRECIATIONTYPE` | `varchar` |  | not_null | [ADEMPIERE.A_DEPRECIATION.DEPRECIATIONTYPE](../../../source/tables/adempiere.a_depreciation.md) | `latest."depreciationtype"` |
-| `SCRIPT` | `varchar` |  |  | [ADEMPIERE.A_DEPRECIATION.SCRIPT](../../../source/tables/adempiere.a_depreciation.md) | `latest."script"` |
-| `PROCESSED` | `boolean` |  | not_null | [ADEMPIERE.A_DEPRECIATION.PROCESSED](../../../source/tables/adempiere.a_depreciation.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `TEXT` | `varchar` |  |  | [ADEMPIERE.A_DEPRECIATION.TEXT](../../../source/tables/adempiere.a_depreciation.md) | `latest."text"` |
-| `A_DEPRECIATION_UU` | `varchar` |  |  | [ADEMPIERE.A_DEPRECIATION.A_DEPRECIATION_UU](../../../source/tables/adempiere.a_depreciation.md) | `latest."a_depreciation_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `A_DEPRECIATION_ID` | `bigint` | unique, not_null | [ADEMPIERE.A_DEPRECIATION.A_DEPRECIATION_ID](../../../source/data-model/a/a_depreciation.md) | `latest."a_depreciation_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.A_DEPRECIATION.AD_CLIENT_ID](../../../source/data-model/a/a_depreciation.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.A_DEPRECIATION.AD_ORG_ID](../../../source/data-model/a/a_depreciation.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.A_DEPRECIATION.ISACTIVE](../../../source/data-model/a/a_depreciation.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_DEPRECIATION.CREATED](../../../source/data-model/a/a_depreciation.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.A_DEPRECIATION.CREATEDBY](../../../source/data-model/a/a_depreciation.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_DEPRECIATION.UPDATED](../../../source/data-model/a/a_depreciation.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.A_DEPRECIATION.UPDATEDBY](../../../source/data-model/a/a_depreciation.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.A_DEPRECIATION.NAME](../../../source/data-model/a/a_depreciation.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.A_DEPRECIATION.DESCRIPTION](../../../source/data-model/a/a_depreciation.md) | `latest."description"` |
+| `DEPRECIATIONTYPE` | `varchar` | not_null | [ADEMPIERE.A_DEPRECIATION.DEPRECIATIONTYPE](../../../source/data-model/a/a_depreciation.md) | `latest."depreciationtype"` |
+| `SCRIPT` | `varchar` |  | [ADEMPIERE.A_DEPRECIATION.SCRIPT](../../../source/data-model/a/a_depreciation.md) | `latest."script"` |
+| `PROCESSED` | `boolean` | not_null | [ADEMPIERE.A_DEPRECIATION.PROCESSED](../../../source/data-model/a/a_depreciation.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `TEXT` | `varchar` |  | [ADEMPIERE.A_DEPRECIATION.TEXT](../../../source/data-model/a/a_depreciation.md) | `latest."text"` |
+| `A_DEPRECIATION_UU` | `varchar` |  | [ADEMPIERE.A_DEPRECIATION.A_DEPRECIATION_UU](../../../source/data-model/a/a_depreciation.md) | `latest."a_depreciation_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `A_DEPRECIATION_ID` | unique | primary-key | the source's primary key | — |
-| `A_DEPRECIATION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `DEPRECIATIONTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `PROCESSED` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `A_DEPRECIATION_ID` | unique | primary-key | the source's primary key |
+| `A_DEPRECIATION_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `DEPRECIATIONTYPE` | not_null | not-null | the source column is NOT NULL |
+| `PROCESSED` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

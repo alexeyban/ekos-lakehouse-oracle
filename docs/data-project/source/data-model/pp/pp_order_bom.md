@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c1015a
+version: 2.850c32
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PP_ORDER_BOM
@@ -22,36 +22,36 @@ Application model: `org.eevolution.model.X_PP_Order_BOM`, access level 3 - Clien
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `bomtype` | character(1) |  |  | BOM Type |  |  |  |
-| `bomuse` | character(1) |  |  | BOM Use |  |  |  |
-| `c_uom_id` | numeric(10,0) |  | yes | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `copyfrom` | character(1) |  |  | Copy From |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `documentno` | character varying(20) |  |  | Document No |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `m_changenotice_id` | numeric(10,0) |  |  | Change Notice | [M_CHANGENOTICE](../../../source/data-model/m/m_changenotice.md) |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `pp_order_bom_id` | numeric(10,0) | PK | yes | Manufacturing Order BOM |  |  |  |
-| `pp_order_id` | numeric(10,0) |  | yes | Manufacturing Order | [PP_ORDER](../../../source/data-model/pp/pp_order.md) |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `revision` | character varying(10) |  |  | Revision |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `validfrom` | timestamp without time zone |  | yes | Valid from |  |  |  |
-| `validto` | timestamp without time zone |  |  | Valid to |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `value` | character varying(80) |  | yes | Search Key |  |  |  |
-| `pp_order_bom_uu` | character varying(36) |  |  | PP_Order_BOM_UU |  |  |  |
+26 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `bomtype` | BOM Type | character(1) |  |  | `A` Current Active, `C` Product Configure, `F` Future, [6 more](#codes) | Type of BOM |
+| `bomuse` | BOM Use | character(1) |  |  | `A` Master, `E` Engineering, `M` Manufacturing, [2 more](#codes) | The use of the Bill of Material |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) | yes |  | Unit of Measure |
+| `copyfrom` | Copy From | character(1) |  |  |  | Copy From Record |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `documentno` | Document No | character varying(20) |  |  |  | Document sequence number of the document |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  | Product Attribute Set Instance |
+| `m_changenotice_id` | Change Notice | numeric(10,0) | → [M_CHANGENOTICE](../../../source/data-model/m/m_changenotice.md) |  |  | Bill of Materials (Engineering) Change Notice (Version) |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes |  | Product, Service, Item |
+| `pp_order_bom_id` | Manufacturing Order BOM | numeric(10,0) | PK | yes |  | Manufacturing Order BOM |
+| `pp_order_id` | Manufacturing Order | numeric(10,0) | → [PP_ORDER](../../../source/data-model/pp/pp_order.md) | yes |  | Manufacturing Order |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `revision` | Revision | character varying(10) |  |  |  | Revision |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `validfrom` | Valid from | timestamp without time zone |  | yes |  | Valid from including this date (first day) |
+| `validto` | Valid to | timestamp without time zone |  |  |  | Valid to including this date (last day) |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `value` | Search Key | character varying(80) |  | yes |  | Search key for the record in the format required - must be unique |
+| `pp_order_bom_uu` | PP_Order_BOM_UU | character varying(36) |  |  |  | PP_Order_BOM_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -88,6 +88,27 @@ erDiagram
   PP_ORDER_BOM ||--o{ PP_ORDER_BOMLINE : ""
   PP_ORDER_BOM ||--o{ PP_ORDER_BOM_TRL : ""
 ```
+
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `BOMTYPE` | `A` | Current Active |
+| `BOMTYPE` | `C` | Product Configure |
+| `BOMTYPE` | `F` | Future |
+| `BOMTYPE` | `K` | Make-To-Kit |
+| `BOMTYPE` | `M` | Maintenance |
+| `BOMTYPE` | `O` | Make-To-Order |
+| `BOMTYPE` | `P` | Previous |
+| `BOMTYPE` | `R` | Repair |
+| `BOMTYPE` | `S` | Previous, Spare |
+| `BOMUSE` | `A` | Master |
+| `BOMUSE` | `E` | Engineering |
+| `BOMUSE` | `M` | Manufacturing |
+| `BOMUSE` | `P` | Planning |
+| `BOMUSE` | `Q` | Quality |
 
 ## How it changes
 
@@ -128,8 +149,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pp_order_bom.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

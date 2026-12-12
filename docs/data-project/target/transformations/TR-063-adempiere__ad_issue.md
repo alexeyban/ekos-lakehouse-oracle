@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.ed5082
+version: 2.a4d8f7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-063 ADEMPIERE__AD_ISSUE
 
+How `silver_ADEMPIERE.AD_ISSUE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-063 |
-| Input | `bronze_idem_ADEMPIERE.AD_ISSUE` (from [ADEMPIERE.AD_ISSUE](../../source/tables/adempiere.ad_issue.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_ISSUE` (from [ADEMPIERE.AD_ISSUE](../../source/data-model/ad/ad_issue.md)) |
 | Output | `silver_ADEMPIERE.AD_ISSUE` — [model page](../../target/silver/tables/adempiere__ad_issue.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -47,19 +49,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-040 | `ADEMPIERE__AD_ISSUE`.`ISSUESOURCE`: accepted_values ['B', 'D', 'F', 'I', 'P', 'R', 'T', 'W', 'X'] (from application code). | accepted_values ['B', 'D', 'F', 'I', 'P', 'R', 'T', 'W', 'X']: not run |
-| BR-041 | `ADEMPIERE__AD_ISSUE`.`SYSTEMSTATUS`: accepted_values ['E', 'I', 'P'] (from application code). | accepted_values ['E', 'I', 'P']: not run |
-| CON-1762 | `silver_ADEMPIERE.AD_ISSUE` has one row per `AD_ISSUE_ID`. | unique: not run |
-| CON-2749 | `ADEMPIERE__AD_ISSUE`.`AD_FORM_ID` references ADEMPIERE__AD_FORM."AD_FORM_ID". | relationships → ADEMPIERE__AD_FORM."AD_FORM_ID": not run |
-| CON-2750 | `ADEMPIERE__AD_ISSUE`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
-| CON-2751 | `ADEMPIERE__AD_ISSUE`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
-| CON-2752 | `ADEMPIERE__AD_ISSUE`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
-| CON-2753 | `ADEMPIERE__AD_ISSUE`.`R_ISSUEKNOWN_ID` references ADEMPIERE__R_ISSUEKNOWN."R_ISSUEKNOWN_ID". | relationships → ADEMPIERE__R_ISSUEKNOWN."R_ISSUEKNOWN_ID": not run |
-| CON-2754 | `ADEMPIERE__AD_ISSUE`.`R_ISSUEPROJECT_ID` references ADEMPIERE__R_ISSUEPROJECT."R_ISSUEPROJECT_ID". | relationships → ADEMPIERE__R_ISSUEPROJECT."R_ISSUEPROJECT_ID": not run |
-| CON-2755 | `ADEMPIERE__AD_ISSUE`.`R_ISSUESYSTEM_ID` references ADEMPIERE__R_ISSUESYSTEM."R_ISSUESYSTEM_ID". | relationships → ADEMPIERE__R_ISSUESYSTEM."R_ISSUESYSTEM_ID": not run |
-| CON-2756 | `ADEMPIERE__AD_ISSUE`.`R_ISSUEUSER_ID` references ADEMPIERE__R_ISSUEUSER."R_ISSUEUSER_ID". | relationships → ADEMPIERE__R_ISSUEUSER."R_ISSUEUSER_ID": not run |
-| CON-2757 | `ADEMPIERE__AD_ISSUE`.`R_REQUEST_ID` references ADEMPIERE__R_REQUEST."R_REQUEST_ID". | relationships → ADEMPIERE__R_REQUEST."R_REQUEST_ID": not run |
-| CON-916 | `silver_ADEMPIERE.AD_ISSUE`: `AD_CLIENT_ID`, `AD_ISSUE_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSUESUMMARY`, `NAME`, `PROCESSED`, `RELEASENO`, `SYSTEMSTATUS`, `UPDATED`, `UPDATEDBY`, `USERNAME`, `VERSION` never NULL. | not_null (15 columns): not run 15 |
+| CON-040 | `ADEMPIERE__AD_ISSUE`.`ISSUESOURCE`: accepted values `B` Workbench, `D` Detail, `F` WorkFlow, `I` Info, `P` Process, `R` Report, `T` Task, `W` Window, `X` Form (from application code). | accepted values `B` Workbench, `D` Detail, `F` WorkFlow, `I` Info, `P` Process, `R` Report, `T` Task, `W` Window, `X` Form: not run |
+| CON-041 | `ADEMPIERE__AD_ISSUE`.`SYSTEMSTATUS`: accepted values `E` Evaluation, `I` Implementation, `P` Production (from application code). | accepted values `E` Evaluation, `I` Implementation, `P` Production: not run |
+| CON-1457 | `silver_ADEMPIERE.AD_ISSUE`: `AD_CLIENT_ID`, `AD_ISSUE_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSUESUMMARY`, `NAME`, `PROCESSED`, `RELEASENO`, `SYSTEMSTATUS`, `UPDATED`, `UPDATEDBY`, `USERNAME`, `VERSION` never NULL. | not_null (15 columns): not run 15 |
+| CON-2303 | `silver_ADEMPIERE.AD_ISSUE` has one row per `AD_ISSUE_ID`. | unique: not run |
+
+- **9 foreign key rules** of one kind, like `ADEMPIERE__AD_ISSUE`.`AD_FORM_ID` references ADEMPIERE__AD_FORM."AD_FORM_ID" on `AD_FORM_ID`, `AD_PROCESS_ID`, `AD_WINDOW_ID`, `A_ASSET_ID`, `R_ISSUEKNOWN_ID`, `R_ISSUEPROJECT_ID`, `R_ISSUESYSTEM_ID`, `R_ISSUEUSER_ID`, `R_REQUEST_ID` (CON-3290 to CON-3298; tests: not run 9).
 
 ## Error handling
 
@@ -73,8 +68,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_issue-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8df632
+version: 2.d64b9e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__GL_FUNDRESTRICTION
 
+The silver table `silver_ADEMPIERE.GL_FUNDRESTRICTION` holds the source table `ADEMPIERE.GL_FUNDRESTRICTION` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.GL_FUNDRESTRICTION](../../../source/tables/adempiere.gl_fundrestriction.md) |
+| Source | [ADEMPIERE.GL_FUNDRESTRICTION](../../../source/data-model/gl/gl_fundrestriction.md) |
 | Bronze | `bronze_idem_ADEMPIERE.GL_FUNDRESTRICTION` |
 | Relation | `silver_ADEMPIERE.GL_FUNDRESTRICTION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__GL_FUNDRESTRICTION.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `GL_FUNDRESTRICTION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.GL_FUNDRESTRICTION.GL_FUNDRESTRICTION_ID](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."gl_fundrestriction_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.AD_CLIENT_ID](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.AD_ORG_ID](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.ISACTIVE](../../../source/tables/adempiere.gl_fundrestriction.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.CREATED](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.CREATEDBY](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.UPDATED](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.UPDATEDBY](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.NAME](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.GL_FUNDRESTRICTION.DESCRIPTION](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."description"` |
-| `GL_FUND_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__GL_FUND."GL_FUND_ID" | [ADEMPIERE.GL_FUNDRESTRICTION.GL_FUND_ID](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."gl_fund_id"` |
-| `C_ELEMENTVALUE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | [ADEMPIERE.GL_FUNDRESTRICTION.C_ELEMENTVALUE_ID](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."c_elementvalue_id"` |
-| `GL_FUNDRESTRICTION_UU` | `varchar` |  |  | [ADEMPIERE.GL_FUNDRESTRICTION.GL_FUNDRESTRICTION_UU](../../../source/tables/adempiere.gl_fundrestriction.md) | `latest."gl_fundrestriction_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `GL_FUNDRESTRICTION_ID` | `bigint` | unique, not_null | [ADEMPIERE.GL_FUNDRESTRICTION.GL_FUNDRESTRICTION_ID](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."gl_fundrestriction_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.AD_CLIENT_ID](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.AD_ORG_ID](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.ISACTIVE](../../../source/data-model/gl/gl_fundrestriction.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.CREATED](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.CREATEDBY](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.UPDATED](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.UPDATEDBY](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.GL_FUNDRESTRICTION.NAME](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.GL_FUNDRESTRICTION.DESCRIPTION](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."description"` |
+| `GL_FUND_ID` | `bigint` | not_null, relationships → ADEMPIERE__GL_FUND."GL_FUND_ID" | [ADEMPIERE.GL_FUNDRESTRICTION.GL_FUND_ID](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."gl_fund_id"` |
+| `C_ELEMENTVALUE_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | [ADEMPIERE.GL_FUNDRESTRICTION.C_ELEMENTVALUE_ID](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."c_elementvalue_id"` |
+| `GL_FUNDRESTRICTION_UU` | `varchar` |  | [ADEMPIERE.GL_FUNDRESTRICTION.GL_FUNDRESTRICTION_UU](../../../source/data-model/gl/gl_fundrestriction.md) | `latest."gl_fundrestriction_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `GL_FUNDRESTRICTION_ID` | unique | primary-key | the source's primary key | — |
-| `GL_FUNDRESTRICTION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `GL_FUND_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `GL_FUND_ID` | relationships → ADEMPIERE__GL_FUND."GL_FUND_ID" | foreign-key | foreign key GLFUND_GLFUNDRESTRICTION | — |
-| `C_ELEMENTVALUE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ELEMENTVALUE_ID` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | foreign-key | foreign key CELEMENTVALUE_GLFUNDRESTR | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `GL_FUNDRESTRICTION_ID` | unique | primary-key | the source's primary key |
+| `GL_FUNDRESTRICTION_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `GL_FUND_ID` | not_null | not-null | the source column is NOT NULL |
+| `GL_FUND_ID` | relationships → ADEMPIERE__GL_FUND."GL_FUND_ID" | foreign-key | foreign key GLFUND_GLFUNDRESTRICTION |
+| `C_ELEMENTVALUE_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ELEMENTVALUE_ID` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | foreign-key | foreign key CELEMENTVALUE_GLFUNDRESTR |
 
 ## SQL
 

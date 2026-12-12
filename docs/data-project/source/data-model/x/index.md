@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.b2f041
+version: 2.d3af60
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Area X
@@ -40,14 +40,18 @@ erDiagram
   }
 ```
 
-| table | class | scope | rows | description |
-|---|---|---|---|---|
-| [X_COMMODITYSHIPMENT](../../../source/data-model/x/x_commodityshipment.md) | unclassified | in |  |  |
-| [X_DEPOSITBATCH](../../../source/data-model/x/x_depositbatch.md) | unclassified | in |  |  |
-| [X_DEPOSITBATCHLINE](../../../source/data-model/x/x_depositbatchline.md) | unclassified | in |  |  |
-| [X_ONLINETRXHISTORY](../../../source/data-model/x/x_onlinetrxhistory.md) | unclassified | in |  |  |
-| [X_SHIPPER](../../../source/data-model/x/x_shipper.md) | unclassified | in |  |  |
-| [X_SHIPPERLABELS](../../../source/data-model/x/x_shipperlabels.md) | unclassified | in |  |  |
-| [X_SHIPPERPACKAGING](../../../source/data-model/x/x_shipperpackaging.md) | unclassified | in |  |  |
-| [X_SHIPPERPICKUPTYPES](../../../source/data-model/x/x_shipperpickuptypes.md) | unclassified | in |  |  |
-| [X_SHIPPINGPROCESSOR](../../../source/data-model/x/x_shippingprocessor.md) | unclassified | in |  |  |
+class: unclassified (all 9 rows).
+
+scope: in (all 9 rows).
+
+| table |
+|---|
+| [X_COMMODITYSHIPMENT](../../../source/data-model/x/x_commodityshipment.md) |
+| [X_DEPOSITBATCH](../../../source/data-model/x/x_depositbatch.md) |
+| [X_DEPOSITBATCHLINE](../../../source/data-model/x/x_depositbatchline.md) |
+| [X_ONLINETRXHISTORY](../../../source/data-model/x/x_onlinetrxhistory.md) |
+| [X_SHIPPER](../../../source/data-model/x/x_shipper.md) |
+| [X_SHIPPERLABELS](../../../source/data-model/x/x_shipperlabels.md) |
+| [X_SHIPPERPACKAGING](../../../source/data-model/x/x_shipperpackaging.md) |
+| [X_SHIPPERPICKUPTYPES](../../../source/data-model/x/x_shipperpickuptypes.md) |
+| [X_SHIPPINGPROCESSOR](../../../source/data-model/x/x_shippingprocessor.md) |

@@ -328,7 +328,8 @@ columns:
   - S
   rules:
   - id: DQ-15099
-    expression: BOMTYPE IN ('A', 'C', 'F', 'K', 'M', 'O', 'P', 'R', 'S')
+    expression: BOMTYPE is one of A Current Active, C Product Configure, F Future, K Make-To-Kit, M Maintenance, O Make-To-Order,
+      P Previous, R Repair, S Previous, Spare
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_PRODUCT_BOM.BOMTYPE
@@ -348,7 +349,7 @@ columns:
   - Q
   rules:
   - id: DQ-15100
-    expression: BOMUSE IN ('A', 'E', 'M', 'P', 'Q')
+    expression: BOMUSE is one of A Master, E Engineering, M Manufacturing, P Planning, Q Quality
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_PRODUCT_BOM.BOMUSE

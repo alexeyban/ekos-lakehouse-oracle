@@ -6,14 +6,16 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.58ae5a
+version: 2.d59377
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-852 gold__orders_per_customer
+
+How `gold.orders_per_customer` is built from 2 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
 
 |  |  |
 |---|---|
@@ -40,12 +42,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-553 | `orders_per_customer.count_of_c_order_id` is count of c_order. | — |
-| BR-554 | `orders_per_customer.customer` is c_bpartner.name via c_order.c_bpartner_id. | — |
-| BR-555 | `orders_per_customer` counts only rows where `C_ORDER.ISACTIVE = true`. | — |
-| BR-556 | `orders_per_customer` counts only rows where `c_order.docstatus = 'CO'`. | — |
-| BR-557 | `orders_per_customer.month` is month of C_ORDER.CREATED. | — |
-| CON-003 | `gold.orders_per_customer` has one row per `month`, `customer`. | unique combination (month, customer): not run |
+| BR-012 | `orders_per_customer.count_of_c_order_id` is count of c_order. | — |
+| BR-013 | `orders_per_customer.customer` is c_bpartner.name via c_order.c_bpartner_id. | — |
+| BR-014 | `orders_per_customer` counts only rows where `C_ORDER.ISACTIVE = true`. | — |
+| BR-015 | `orders_per_customer` counts only rows where `c_order.docstatus = 'CO'`. | — |
+| BR-016 | `orders_per_customer.month` is month of C_ORDER.CREATED. | — |
+| CON-544 | `gold.orders_per_customer` has one row per `month`, `customer`. | unique combination (month, customer): not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-gold__orders_per_customer-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c3ed29
+version: 2.5d6009
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-096 ADEMPIERE__AD_PASSWORDRULE
 
+How `silver_ADEMPIERE.AD_PASSWORDRULE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-096 |
-| Input | `bronze_idem_ADEMPIERE.AD_PASSWORDRULE` (from [ADEMPIERE.AD_PASSWORDRULE](../../source/tables/adempiere.ad_passwordrule.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PASSWORDRULE` (from [ADEMPIERE.AD_PASSWORDRULE](../../source/data-model/ad/ad_passwordrule.md)) |
 | Output | `silver_ADEMPIERE.AD_PASSWORDRULE` — [model page](../../target/silver/tables/adempiere__ad_passwordrule.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -47,8 +49,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1795 | `silver_ADEMPIERE.AD_PASSWORDRULE` has one row per `AD_PASSWORDRULE_ID`. | unique: not run |
-| CON-949 | `silver_ADEMPIERE.AD_PASSWORDRULE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PASSWORDRULE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED` never NULL. | not_null (8 columns): not run 8 |
+| CON-1490 | `silver_ADEMPIERE.AD_PASSWORDRULE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PASSWORDRULE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED` never NULL. | not_null (8 columns): not run 8 |
+| CON-2336 | `silver_ADEMPIERE.AD_PASSWORDRULE` has one row per `AD_PASSWORDRULE_ID`. | unique: not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_passwordrule-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

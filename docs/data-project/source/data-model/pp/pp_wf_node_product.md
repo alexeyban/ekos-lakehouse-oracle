@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.16e3cb
+version: 2.e07598
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PP_WF_NODE_PRODUCT
@@ -22,27 +22,27 @@ Application model: `org.eevolution.model.X_PP_WF_Node_Product`, access level 3 -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `configurationlevel` | character(1) |  |  | Configuration Level |  |  |  |
-| `ad_wf_node_id` | numeric(10,0) |  | yes | Node | [AD_WF_NODE](../../../source/data-model/ad/ad_wf_node.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `pp_wf_node_product_id` | numeric(10,0) | PK | yes | Workflow Node Product |  |  |  |
-| `qty` | numeric |  |  | Quantity |  |  |  |
-| `seqno` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `issubcontracting` | character(1) |  |  | Is Subcontracting |  |  |  |
-| `yield` | numeric(10,0) |  |  |  |  |  |  |
-| `pp_wf_node_product_uu` | character varying(36) |  |  | PP_WF_Node_Product_UU |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
+| `configurationlevel` | Configuration Level | character(1) |  |  | `C` Client, `O` Organization, `S` System | Configuration Level for this parameter; default `'S'::bpchar` |
+| `ad_wf_node_id` | Node | numeric(10,0) | → [AD_WF_NODE](../../../source/data-model/ad/ad_wf_node.md) | yes |  | Workflow Node (activity), step or process |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes |  | Product, Service, Item |
+| `pp_wf_node_product_id` | Workflow Node Product | numeric(10,0) | PK | yes |  | Workflow Node Product |
+| `qty` | Quantity | numeric |  |  |  | Quantity |
+| `seqno` | Sequence | numeric(10,0) |  |  |  | Method of ordering records; lowest number comes first |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `issubcontracting` | Is Subcontracting | character(1) |  |  | `Y` yes, `N` no | Is Subcontracting; default `'N'::bpchar` |
+| `yield` |  | numeric(10,0) |  |  |  |  |
+| `pp_wf_node_product_uu` | PP_WF_Node_Product_UU | character varying(36) |  |  |  | PP_WF_Node_Product_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -71,6 +71,16 @@ erDiagram
   AD_WF_NODE ||--o{ PP_WF_NODE_PRODUCT : ""
   M_PRODUCT ||--o{ PP_WF_NODE_PRODUCT : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `CONFIGURATIONLEVEL` | `C` | Client |
+| `CONFIGURATIONLEVEL` | `O` | Organization |
+| `CONFIGURATIONLEVEL` | `S` | System |
 
 ## How it changes
 
@@ -102,8 +112,7 @@ erDiagram
 | 2014-05-02T10:09 | i2.0 | `modify_column` | updated | IDEMPIERE-709 |
 | 2014-04-17T15:00 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pp_wf_node_product.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

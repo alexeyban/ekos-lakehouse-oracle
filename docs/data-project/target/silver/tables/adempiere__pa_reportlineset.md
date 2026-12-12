@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.daac85
+version: 2.29b3c2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__PA_REPORTLINESET
 
+The silver table `silver_ADEMPIERE.PA_REPORTLINESET` holds the source table `ADEMPIERE.PA_REPORTLINESET` cleaned and typed for use: 12 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.PA_REPORTLINESET](../../../source/tables/adempiere.pa_reportlineset.md) |
+| Source | [ADEMPIERE.PA_REPORTLINESET](../../../source/data-model/pa/pa_reportlineset.md) |
 | Bronze | `bronze_idem_ADEMPIERE.PA_REPORTLINESET` |
 | Relation | `silver_ADEMPIERE.PA_REPORTLINESET` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PA_REPORTLINESET.sql` |
@@ -26,36 +28,36 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `PA_REPORTLINESET_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.PA_REPORTLINESET.PA_REPORTLINESET_ID](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."pa_reportlineset_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_REPORTLINESET.AD_CLIENT_ID](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_REPORTLINESET.AD_ORG_ID](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PA_REPORTLINESET.ISACTIVE](../../../source/tables/adempiere.pa_reportlineset.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_REPORTLINESET.CREATED](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_REPORTLINESET.CREATEDBY](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_REPORTLINESET.UPDATED](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_REPORTLINESET.UPDATEDBY](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.PA_REPORTLINESET.NAME](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.PA_REPORTLINESET.DESCRIPTION](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."description"` |
-| `PROCESSING` | `boolean` |  | not_null | [ADEMPIERE.PA_REPORTLINESET.PROCESSING](../../../source/tables/adempiere.pa_reportlineset.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `PA_REPORTLINESET_UU` | `varchar` |  |  | [ADEMPIERE.PA_REPORTLINESET.PA_REPORTLINESET_UU](../../../source/tables/adempiere.pa_reportlineset.md) | `latest."pa_reportlineset_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `PA_REPORTLINESET_ID` | `bigint` | unique, not_null | [ADEMPIERE.PA_REPORTLINESET.PA_REPORTLINESET_ID](../../../source/data-model/pa/pa_reportlineset.md) | `latest."pa_reportlineset_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.PA_REPORTLINESET.AD_CLIENT_ID](../../../source/data-model/pa/pa_reportlineset.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.PA_REPORTLINESET.AD_ORG_ID](../../../source/data-model/pa/pa_reportlineset.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.PA_REPORTLINESET.ISACTIVE](../../../source/data-model/pa/pa_reportlineset.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_REPORTLINESET.CREATED](../../../source/data-model/pa/pa_reportlineset.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_REPORTLINESET.CREATEDBY](../../../source/data-model/pa/pa_reportlineset.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_REPORTLINESET.UPDATED](../../../source/data-model/pa/pa_reportlineset.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_REPORTLINESET.UPDATEDBY](../../../source/data-model/pa/pa_reportlineset.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.PA_REPORTLINESET.NAME](../../../source/data-model/pa/pa_reportlineset.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.PA_REPORTLINESET.DESCRIPTION](../../../source/data-model/pa/pa_reportlineset.md) | `latest."description"` |
+| `PROCESSING` | `boolean` | not_null | [ADEMPIERE.PA_REPORTLINESET.PROCESSING](../../../source/data-model/pa/pa_reportlineset.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `PA_REPORTLINESET_UU` | `varchar` |  | [ADEMPIERE.PA_REPORTLINESET.PA_REPORTLINESET_UU](../../../source/data-model/pa/pa_reportlineset.md) | `latest."pa_reportlineset_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `PA_REPORTLINESET_ID` | unique | primary-key | the source's primary key | — |
-| `PA_REPORTLINESET_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `PROCESSING` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `PA_REPORTLINESET_ID` | unique | primary-key | the source's primary key |
+| `PA_REPORTLINESET_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `PROCESSING` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

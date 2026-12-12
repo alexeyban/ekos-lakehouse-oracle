@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0fa416
+version: 2.a32509
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-798 ADEMPIERE__R_MAILTEXT_TRL
 
+How `silver_ADEMPIERE.R_MAILTEXT_TRL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-798 |
-| Input | `bronze_idem_ADEMPIERE.R_MAILTEXT_TRL` (from [ADEMPIERE.R_MAILTEXT_TRL](../../source/tables/adempiere.r_mailtext_trl.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_MAILTEXT_TRL` (from [ADEMPIERE.R_MAILTEXT_TRL](../../source/data-model/r/r_mailtext_trl.md)) |
 | Output | `silver_ADEMPIERE.R_MAILTEXT_TRL` — [model page](../../target/silver/tables/adempiere__r_mailtext_trl.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1648 | `silver_ADEMPIERE.R_MAILTEXT_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `NAME`, `R_MAILTEXT_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2491 | `silver_ADEMPIERE.R_MAILTEXT_TRL` has one row per `R_MAILTEXT_ID`, `AD_LANGUAGE`. | unique combination (R_MAILTEXT_ID, AD_LANGUAGE): not run |
-| CON-5766 | `ADEMPIERE__R_MAILTEXT_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-5767 | `ADEMPIERE__R_MAILTEXT_TRL`.`R_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
+| CON-2189 | `silver_ADEMPIERE.R_MAILTEXT_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `NAME`, `R_MAILTEXT_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-3032 | `silver_ADEMPIERE.R_MAILTEXT_TRL` has one row per `R_MAILTEXT_ID`, `AD_LANGUAGE`. | unique combination (R_MAILTEXT_ID, AD_LANGUAGE): not run |
+| CON-6307 | `ADEMPIERE__R_MAILTEXT_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
+| CON-6308 | `ADEMPIERE__R_MAILTEXT_TRL`.`R_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_mailtext_trl-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

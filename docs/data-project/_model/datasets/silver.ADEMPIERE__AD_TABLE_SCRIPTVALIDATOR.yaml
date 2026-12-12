@@ -161,8 +161,13 @@ columns:
   - TBN
   rules:
   - id: DQ-3723
-    expression: EVENTMODELVALIDATOR IN ('DAAC', 'DACL', 'DACO', 'DAPO', 'DAPR', 'DARA', 'DARC', 'DAVO', 'DBAC', 'DBCL', 'DBCO',
-      'DBPO', 'DBPR', 'DBRA', 'DBRC', 'DBVO', 'TAC', 'TACR', 'TAD', 'TAN', 'TANR', 'TBC', 'TBD', 'TBDR', 'TBN')
+    expression: EVENTMODELVALIDATOR is one of DAAC Document After Reactivate, DACL Document After Close, DACO Document After
+      Complete, DAPO Document After Post, DAPR Document After Prepare, DARA Document After Reverse Accrual, DARC Document
+      After Reverse Correct, DAVO Document After Void, DBAC Document Before Reactivate, DBCL Document Before Close, DBCO Document
+      Before Complete, DBPO Document Before Post, DBPR Document Before Prepare, DBRA Document Before Reverse Accrual, DBRC
+      Document Before Reverse Correct, DBVO Document Before Void, TAC Table After Change, TACR Table After Change Replication,
+      TAD Table After Delete, TAN Table After New, TANR Table After New Replication, TBC Table Before Change, TBD Table Before
+      Delete, TBDR Table Before Delete Replication, TBN Table Before New
     dimension: Validity
   - id: DQ-3724
     expression: EVENTMODELVALIDATOR IS NOT NULL

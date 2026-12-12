@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.1915a0
+version: 2.f72d7c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PRINTLABEL
@@ -22,27 +22,27 @@ Application model: `org.compiere.model.X_AD_PrintLabel`, access level 6 - System
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_printlabel_id` | numeric(10,0) | PK | yes | Print Label |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `printername` | character varying(40) |  |  | Printer Name |  |  |  |
-| `islandscape` | character(1) |  | yes | Landscape |  |  |  |
-| `labelheight` | numeric(10,0) |  | yes | Label Height |  |  |  |
-| `labelwidth` | numeric(10,0) |  | yes | Label Width |  |  |  |
-| `ad_labelprinter_id` | numeric(10,0) |  | yes | Label printer | [AD_LABELPRINTER](../../../source/data-model/ad/ad_labelprinter.md) |  |  |
-| `ad_printlabel_uu` | character varying(36) |  |  | AD_PrintLabel_UU |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_printlabel_id` | Print Label | numeric(10,0) | PK | yes |  | Label Format to print |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes |  | Database Table information |
+| `printername` | Printer Name | character varying(40) |  |  |  | Name of the Printer |
+| `islandscape` | Landscape | character(1) |  | yes | `Y` yes, `N` no | Landscape orientation; default `'Y'::bpchar` |
+| `labelheight` | Label Height | numeric(10,0) |  | yes |  | Height of the label |
+| `labelwidth` | Label Width | numeric(10,0) |  | yes |  | Width of the Label |
+| `ad_labelprinter_id` | Label printer | numeric(10,0) | → [AD_LABELPRINTER](../../../source/data-model/ad/ad_labelprinter.md) | yes |  | Label Printer Definition |
+| `ad_printlabel_uu` | AD_PrintLabel_UU | character varying(36) |  |  |  | AD_PrintLabel_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -103,8 +103,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_printlabel.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.1e96af
+version: 2.dedf38
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__FACT_RECONCILIATION
 
+The silver table `silver_ADEMPIERE.FACT_RECONCILIATION` holds the source table `ADEMPIERE.FACT_RECONCILIATION` cleaned and typed for use: 11 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.FACT_RECONCILIATION](../../../source/tables/adempiere.fact_reconciliation.md) |
+| Source | [ADEMPIERE.FACT_RECONCILIATION](../../../source/data-model/fact/fact_reconciliation.md) |
 | Bronze | `bronze_idem_ADEMPIERE.FACT_RECONCILIATION` |
 | Relation | `silver_ADEMPIERE.FACT_RECONCILIATION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__FACT_RECONCILIATION.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.FACT_RECONCILIATION.UPDATEDBY](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."updatedby"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.FACT_RECONCILIATION.AD_CLIENT_ID](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.FACT_RECONCILIATION.AD_ORG_ID](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.FACT_RECONCILIATION.CREATED](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.FACT_RECONCILIATION.CREATEDBY](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.FACT_RECONCILIATION.ISACTIVE](../../../source/tables/adempiere.fact_reconciliation.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `MATCHCODE` | `varchar` |  |  | [ADEMPIERE.FACT_RECONCILIATION.MATCHCODE](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."matchcode"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.FACT_RECONCILIATION.UPDATED](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."updated"` |
-| `FACT_ACCT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__FACT_ACCT."FACT_ACCT_ID" | [ADEMPIERE.FACT_RECONCILIATION.FACT_ACCT_ID](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."fact_acct_id"` |
-| `FACT_RECONCILIATION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.FACT_RECONCILIATION.FACT_RECONCILIATION_ID](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."fact_reconciliation_id"` |
-| `FACT_RECONCILIATION_UU` | `varchar` |  |  | [ADEMPIERE.FACT_RECONCILIATION.FACT_RECONCILIATION_UU](../../../source/tables/adempiere.fact_reconciliation.md) | `bronze."fact_reconciliation_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.FACT_RECONCILIATION.UPDATEDBY](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."updatedby"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.FACT_RECONCILIATION.AD_CLIENT_ID](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.FACT_RECONCILIATION.AD_ORG_ID](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.FACT_RECONCILIATION.CREATED](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.FACT_RECONCILIATION.CREATEDBY](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.FACT_RECONCILIATION.ISACTIVE](../../../source/data-model/fact/fact_reconciliation.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `MATCHCODE` | `varchar` |  | [ADEMPIERE.FACT_RECONCILIATION.MATCHCODE](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."matchcode"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.FACT_RECONCILIATION.UPDATED](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."updated"` |
+| `FACT_ACCT_ID` | `bigint` | not_null, relationships → ADEMPIERE__FACT_ACCT."FACT_ACCT_ID" | [ADEMPIERE.FACT_RECONCILIATION.FACT_ACCT_ID](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."fact_acct_id"` |
+| `FACT_RECONCILIATION_ID` | `bigint` | unique, not_null | [ADEMPIERE.FACT_RECONCILIATION.FACT_RECONCILIATION_ID](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."fact_reconciliation_id"` |
+| `FACT_RECONCILIATION_UU` | `varchar` |  | [ADEMPIERE.FACT_RECONCILIATION.FACT_RECONCILIATION_UU](../../../source/data-model/fact/fact_reconciliation.md) | `bronze."fact_reconciliation_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `FACT_ACCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `FACT_ACCT_ID` | relationships → ADEMPIERE__FACT_ACCT."FACT_ACCT_ID" | foreign-key | foreign key FACTACCT_FACTRECONCILIATION | — |
-| `FACT_RECONCILIATION_ID` | unique | primary-key | the source's primary key | — |
-| `FACT_RECONCILIATION_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `FACT_ACCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `FACT_ACCT_ID` | relationships → ADEMPIERE__FACT_ACCT."FACT_ACCT_ID" | foreign-key | foreign key FACTACCT_FACTRECONCILIATION |
+| `FACT_RECONCILIATION_ID` | unique | primary-key | the source's primary key |
+| `FACT_RECONCILIATION_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

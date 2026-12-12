@@ -6,11 +6,11 @@ doc_id: GOV-META
 purpose: "How technical, business, operational and lineage metadata are kept, and the machine-readable exports."
 owner: "Data Architect"
 status: generated
-version: 1.7930ce
+version: 2.260ee2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Metadata management
@@ -46,8 +46,7 @@ What each silver and gold column (a data element) carries, and where:
 | Provenance | the column's lineage roots and transformation steps | [Data dictionary](../governance/data-dictionary.md) |
 | Steward | `[[owners]]`, per dataset | [Data ownership](../governance/data-ownership.md) |
 
-## Retention of metadata
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="metadata-retention" -->
-_Who keeps the metadata stores, how long run evidence is kept, and where it is backed up._
+<!-- Who keeps the metadata stores, how long run evidence is kept, and where it is backed up. -->
 <!-- /ekos:manual -->

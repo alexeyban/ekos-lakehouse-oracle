@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e0ff01
+version: 2.42beb3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-307 ADEMPIERE__B_TOPICCATEGORY
 
+How `silver_ADEMPIERE.B_TOPICCATEGORY` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-307 |
-| Input | `bronze_idem_ADEMPIERE.B_TOPICCATEGORY` (from [ADEMPIERE.B_TOPICCATEGORY](../../source/tables/adempiere.b_topiccategory.md)) |
+| Input | `bronze_idem_ADEMPIERE.B_TOPICCATEGORY` (from [ADEMPIERE.B_TOPICCATEGORY](../../source/data-model/b/b_topiccategory.md)) |
 | Output | `silver_ADEMPIERE.B_TOPICCATEGORY` — [model page](../../target/silver/tables/adempiere__b_topiccategory.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1160 | `silver_ADEMPIERE.B_TOPICCATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `B_TOPICCATEGORY_ID`, `B_TOPICTYPE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2004 | `silver_ADEMPIERE.B_TOPICCATEGORY` has one row per `B_TOPICCATEGORY_ID`. | unique: not run |
-| CON-3613 | `ADEMPIERE__B_TOPICCATEGORY`.`B_TOPICTYPE_ID` references ADEMPIERE__B_TOPICTYPE."B_TOPICTYPE_ID". | relationships → ADEMPIERE__B_TOPICTYPE."B_TOPICTYPE_ID": not run |
+| CON-1701 | `silver_ADEMPIERE.B_TOPICCATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `B_TOPICCATEGORY_ID`, `B_TOPICTYPE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2545 | `silver_ADEMPIERE.B_TOPICCATEGORY` has one row per `B_TOPICCATEGORY_ID`. | unique: not run |
+| CON-4154 | `ADEMPIERE__B_TOPICCATEGORY`.`B_TOPICTYPE_ID` references ADEMPIERE__B_TOPICTYPE."B_TOPICTYPE_ID". | relationships → ADEMPIERE__B_TOPICTYPE."B_TOPICTYPE_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__b_topiccategory-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

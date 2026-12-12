@@ -6,20 +6,22 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.f25dba
+version: 2.408e29
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_TREENODEMM
+
+The silver table `silver_ADEMPIERE.AD_TREENODEMM` holds the source table `ADEMPIERE.AD_TREENODEMM` cleaned and typed for use: 12 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
 
 TreeNodes for Menues
 
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_TREENODEMM](../../../source/tables/adempiere.ad_treenodemm.md) |
+| Source | [ADEMPIERE.AD_TREENODEMM](../../../source/data-model/ad/ad_treenodemm.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_TREENODEMM` |
 | Relation | `silver_ADEMPIERE.AD_TREENODEMM` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_TREENODEMM.sql` |
@@ -28,36 +30,36 @@ TreeNodes for Menues
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_TREE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TREE."AD_TREE_ID" | [ADEMPIERE.AD_TREENODEMM.AD_TREE_ID](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."ad_tree_id"` |
-| `NODE_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_TREENODEMM.NODE_ID](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."node_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_TREENODEMM.AD_CLIENT_ID](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_TREENODEMM.AD_ORG_ID](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_TREENODEMM.ISACTIVE](../../../source/tables/adempiere.ad_treenodemm.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_TREENODEMM.CREATED](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_TREENODEMM.CREATEDBY](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_TREENODEMM.UPDATED](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_TREENODEMM.UPDATEDBY](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."updatedby"` |
-| `PARENT_ID` | `bigint` |  |  | [ADEMPIERE.AD_TREENODEMM.PARENT_ID](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."parent_id"` |
-| `SEQNO` | `bigint` |  |  | [ADEMPIERE.AD_TREENODEMM.SEQNO](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."seqno"` |
-| `AD_TREENODEMM_UU` | `varchar` |  |  | [ADEMPIERE.AD_TREENODEMM.AD_TREENODEMM_UU](../../../source/tables/adempiere.ad_treenodemm.md) | `bronze."ad_treenodemm_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_TREE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TREE."AD_TREE_ID" | [ADEMPIERE.AD_TREENODEMM.AD_TREE_ID](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."ad_tree_id"` |
+| `NODE_ID` | `bigint` | not_null | [ADEMPIERE.AD_TREENODEMM.NODE_ID](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."node_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_TREENODEMM.AD_CLIENT_ID](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_TREENODEMM.AD_ORG_ID](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_TREENODEMM.ISACTIVE](../../../source/data-model/ad/ad_treenodemm.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_TREENODEMM.CREATED](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_TREENODEMM.CREATEDBY](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_TREENODEMM.UPDATED](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_TREENODEMM.UPDATEDBY](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."updatedby"` |
+| `PARENT_ID` | `bigint` |  | [ADEMPIERE.AD_TREENODEMM.PARENT_ID](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."parent_id"` |
+| `SEQNO` | `bigint` |  | [ADEMPIERE.AD_TREENODEMM.SEQNO](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."seqno"` |
+| `AD_TREENODEMM_UU` | `varchar` |  | [ADEMPIERE.AD_TREENODEMM.AD_TREENODEMM_UU](../../../source/data-model/ad/ad_treenodemm.md) | `bronze."ad_treenodemm_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_TREE_ID, NODE_ID) | primary-key | the source's primary key | — |
-| `AD_TREE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TREE_ID` | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID" | foreign-key | foreign key ADTREE_ADTREENODEMM | — |
-| `NODE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_TREE_ID, NODE_ID) | primary-key | the source's primary key |
+| `AD_TREE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TREE_ID` | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID" | foreign-key | foreign key ADTREE_ADTREENODEMM |
+| `NODE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

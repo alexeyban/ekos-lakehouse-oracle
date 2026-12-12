@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.4e346d
+version: 2.95e3bc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — EXP
@@ -39,7 +39,7 @@ erDiagram
     identifier exp_format_id "Export Format"
     number position "Position"
     flag ismandatory "Mandatory"
-    text type "Type"
+    code type "Type"
     identifier ad_column_id FK "Column"
     identifier exp_embeddedformat_id FK "Embedded Format"
     flag ispartuniqueindex "Is Part Unique Index"
@@ -76,3 +76,5 @@ erDiagram
   EXP_PROCESSOR_TYPE ||--o{ EXP_PROCESSOR : "Export Processor Type"
   EXP_PROCESSOR ||--o{ EXP_PROCESSORPARAMETER : "Export Processor"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [EXP_FORMATLINE.type](../../source/data-model/exp/exp_formatline.md#codes).

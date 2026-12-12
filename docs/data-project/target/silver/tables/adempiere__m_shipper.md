@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.4db354
+version: 2.215ca1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_SHIPPER
 
+The silver table `silver_ADEMPIERE.M_SHIPPER` holds the source table `ADEMPIERE.M_SHIPPER` cleaned and typed for use: 14 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_SHIPPER](../../../source/tables/adempiere.m_shipper.md) |
+| Source | [ADEMPIERE.M_SHIPPER](../../../source/data-model/m/m_shipper.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_SHIPPER` |
 | Relation | `silver_ADEMPIERE.M_SHIPPER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_SHIPPER.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_SHIPPER_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_SHIPPER.M_SHIPPER_ID](../../../source/tables/adempiere.m_shipper.md) | `latest."m_shipper_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_SHIPPER.AD_CLIENT_ID](../../../source/tables/adempiere.m_shipper.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_SHIPPER.AD_ORG_ID](../../../source/tables/adempiere.m_shipper.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_SHIPPER.ISACTIVE](../../../source/tables/adempiere.m_shipper.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_SHIPPER.CREATED](../../../source/tables/adempiere.m_shipper.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_SHIPPER.CREATEDBY](../../../source/tables/adempiere.m_shipper.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_SHIPPER.UPDATED](../../../source/tables/adempiere.m_shipper.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_SHIPPER.UPDATEDBY](../../../source/tables/adempiere.m_shipper.md) | `latest."updatedby"` |
-| `C_BPARTNER_ID` | `bigint` |  | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.M_SHIPPER.C_BPARTNER_ID](../../../source/tables/adempiere.m_shipper.md) | `latest."c_bpartner_id"` |
-| `M_SHIPPER_UU` | `varchar` |  |  | [ADEMPIERE.M_SHIPPER.M_SHIPPER_UU](../../../source/tables/adempiere.m_shipper.md) | `latest."m_shipper_uu"` |
-| `M_SHIPPINGPROCESSOR_ID` | `bigint` |  | relationships → ADEMPIERE__M_SHIPPINGPROCESSOR."M_SHIPPINGPROCESSOR_ID" | [ADEMPIERE.M_SHIPPER.M_SHIPPINGPROCESSOR_ID](../../../source/tables/adempiere.m_shipper.md) | `latest."m_shippingprocessor_id"` |
-| `M_SHIPPERCFG_ID` | `bigint` |  | relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID" | [ADEMPIERE.M_SHIPPER.M_SHIPPERCFG_ID](../../../source/tables/adempiere.m_shipper.md) | `latest."m_shippercfg_id"` |
-| `CREATEFROM` | `varchar` |  |  | [ADEMPIERE.M_SHIPPER.CREATEFROM](../../../source/tables/adempiere.m_shipper.md) | `latest."createfrom"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_SHIPPER.NAME](../../../source/tables/adempiere.m_shipper.md) | `latest."name"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_SHIPPER_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_SHIPPER.M_SHIPPER_ID](../../../source/data-model/m/m_shipper.md) | `latest."m_shipper_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_SHIPPER.AD_CLIENT_ID](../../../source/data-model/m/m_shipper.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_SHIPPER.AD_ORG_ID](../../../source/data-model/m/m_shipper.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_SHIPPER.ISACTIVE](../../../source/data-model/m/m_shipper.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_SHIPPER.CREATED](../../../source/data-model/m/m_shipper.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_SHIPPER.CREATEDBY](../../../source/data-model/m/m_shipper.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_SHIPPER.UPDATED](../../../source/data-model/m/m_shipper.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_SHIPPER.UPDATEDBY](../../../source/data-model/m/m_shipper.md) | `latest."updatedby"` |
+| `C_BPARTNER_ID` | `bigint` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.M_SHIPPER.C_BPARTNER_ID](../../../source/data-model/m/m_shipper.md) | `latest."c_bpartner_id"` |
+| `M_SHIPPER_UU` | `varchar` |  | [ADEMPIERE.M_SHIPPER.M_SHIPPER_UU](../../../source/data-model/m/m_shipper.md) | `latest."m_shipper_uu"` |
+| `M_SHIPPINGPROCESSOR_ID` | `bigint` | relationships → ADEMPIERE__M_SHIPPINGPROCESSOR."M_SHIPPINGPROCESSOR_ID" | [ADEMPIERE.M_SHIPPER.M_SHIPPINGPROCESSOR_ID](../../../source/data-model/m/m_shipper.md) | `latest."m_shippingprocessor_id"` |
+| `M_SHIPPERCFG_ID` | `bigint` | relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID" | [ADEMPIERE.M_SHIPPER.M_SHIPPERCFG_ID](../../../source/data-model/m/m_shipper.md) | `latest."m_shippercfg_id"` |
+| `CREATEFROM` | `varchar` |  | [ADEMPIERE.M_SHIPPER.CREATEFROM](../../../source/data-model/m/m_shipper.md) | `latest."createfrom"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_SHIPPER.NAME](../../../source/data-model/m/m_shipper.md) | `latest."name"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_SHIPPER_ID` | unique | primary-key | the source's primary key | — |
-| `M_SHIPPER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_MSHIPPER | — |
-| `M_SHIPPINGPROCESSOR_ID` | relationships → ADEMPIERE__M_SHIPPINGPROCESSOR."M_SHIPPINGPROCESSOR_ID" | foreign-key | foreign key MSHIPPINGPROCESSOR_MSHIPPER | — |
-| `M_SHIPPERCFG_ID` | relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID" | foreign-key | foreign key MSHIPPERCFG_MSHIPPER | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_SHIPPER_ID` | unique | primary-key | the source's primary key |
+| `M_SHIPPER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_MSHIPPER |
+| `M_SHIPPINGPROCESSOR_ID` | relationships → ADEMPIERE__M_SHIPPINGPROCESSOR."M_SHIPPINGPROCESSOR_ID" | foreign-key | foreign key MSHIPPINGPROCESSOR_MSHIPPER |
+| `M_SHIPPERCFG_ID` | relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID" | foreign-key | foreign key MSHIPPERCFG_MSHIPPER |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

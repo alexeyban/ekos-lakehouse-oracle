@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d73de6
+version: 2.570bca
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_SHIPPERPACKAGINGCFG
 
+The silver table `silver_ADEMPIERE.M_SHIPPERPACKAGINGCFG` holds the source table `ADEMPIERE.M_SHIPPERPACKAGINGCFG` cleaned and typed for use: 15 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_SHIPPERPACKAGINGCFG](../../../source/tables/adempiere.m_shipperpackagingcfg.md) |
+| Source | [ADEMPIERE.M_SHIPPERPACKAGINGCFG](../../../source/data-model/m/m_shipperpackagingcfg.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_SHIPPERPACKAGINGCFG` |
 | Relation | `silver_ADEMPIERE.M_SHIPPERPACKAGINGCFG` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_SHIPPERPACKAGINGCFG.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.AD_CLIENT_ID](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.AD_ORG_ID](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.CREATED](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.CREATEDBY](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.DESCRIPTION](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."description"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.ISACTIVE](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.ISDEFAULT](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.NAME](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.UPDATED](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.UPDATEDBY](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.VALUE](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."value"` |
-| `WEIGHT` | `decimal(38,10)` |  |  | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.WEIGHT](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."weight"` |
-| `M_SHIPPERCFG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID" | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.M_SHIPPERCFG_ID](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."m_shippercfg_id"` |
-| `M_SHIPPERPACKAGINGCFG_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.M_SHIPPERPACKAGINGCFG_ID](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."m_shipperpackagingcfg_id"` |
-| `M_SHIPPERPACKAGINGCFG_UU` | `varchar` |  |  | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.M_SHIPPERPACKAGINGCFG_UU](../../../source/tables/adempiere.m_shipperpackagingcfg.md) | `latest."m_shipperpackagingcfg_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.AD_CLIENT_ID](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.AD_ORG_ID](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.CREATED](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.CREATEDBY](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.DESCRIPTION](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."description"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.ISACTIVE](../../../source/data-model/m/m_shipperpackagingcfg.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.ISDEFAULT](../../../source/data-model/m/m_shipperpackagingcfg.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.NAME](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.UPDATED](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.UPDATEDBY](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.VALUE](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."value"` |
+| `WEIGHT` | `decimal(38,10)` |  | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.WEIGHT](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."weight"` |
+| `M_SHIPPERCFG_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID" | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.M_SHIPPERCFG_ID](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."m_shippercfg_id"` |
+| `M_SHIPPERPACKAGINGCFG_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.M_SHIPPERPACKAGINGCFG_ID](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."m_shipperpackagingcfg_id"` |
+| `M_SHIPPERPACKAGINGCFG_UU` | `varchar` |  | [ADEMPIERE.M_SHIPPERPACKAGINGCFG.M_SHIPPERPACKAGINGCFG_UU](../../../source/data-model/m/m_shipperpackagingcfg.md) | `latest."m_shipperpackagingcfg_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `M_SHIPPERCFG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_SHIPPERCFG_ID` | relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID" | foreign-key | foreign key MSHIPPERCFG_MSHIPPERPACKAGINGC | — |
-| `M_SHIPPERPACKAGINGCFG_ID` | unique | primary-key | the source's primary key | — |
-| `M_SHIPPERPACKAGINGCFG_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `M_SHIPPERCFG_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_SHIPPERCFG_ID` | relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID" | foreign-key | foreign key MSHIPPERCFG_MSHIPPERPACKAGINGC |
+| `M_SHIPPERPACKAGINGCFG_ID` | unique | primary-key | the source's primary key |
+| `M_SHIPPERPACKAGINGCFG_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

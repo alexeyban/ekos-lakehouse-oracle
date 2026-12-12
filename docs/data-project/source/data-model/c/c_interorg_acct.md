@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.09c90b
+version: 2.ad601b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_INTERORG_ACCT
@@ -22,22 +22,24 @@ Application model: `org.compiere.model.X_C_InterOrg_Acct`, access level 3 - Clie
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_acctschema_id` | numeric(10,0) | PK | yes | Accounting Schema | [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |  |
-| `ad_org_id` | numeric(10,0) | PK | yes | Organization |  |  |  |
-| `ad_orgto_id` | numeric(10,0) | PK | yes | Inter-Organization |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `intercompanydueto_acct` | numeric(10,0) |  | yes | Intercompany Due To Acct |  |  |  |
-| `intercompanyduefrom_acct` | numeric(10,0) |  | yes | Intercompany Due From Acct |  |  |  |
-| `c_interorg_acct_uu` | character varying(36) |  |  | C_InterOrg_Acct_UU |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `c_acctschema_id` | Accounting Schema | numeric(10,0) | PK → [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | yes | Rules for accounting |
+| `ad_org_id` | Organization | numeric(10,0) | PK → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `ad_orgto_id` | Inter-Organization | numeric(10,0) | PK | yes | Organization valid for intercompany documents |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `intercompanydueto_acct` | Intercompany Due To Acct | numeric(10,0) |  | yes | Intercompany Due To / Payable Account |
+| `intercompanyduefrom_acct` | Intercompany Due From Acct | numeric(10,0) | → [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) | yes | Intercompany Due From / Receivables Account |
+| `c_interorg_acct_uu` | C_InterOrg_Acct_UU | character varying(36) |  |  | C_InterOrg_Acct_UU; default `NULL::character varying` |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -96,8 +98,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | C_INTERORG_ACCT_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_interorg_acct.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.031200
+version: 2.28da25
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # GL_DISTRIBUTIONLINE
@@ -22,49 +22,49 @@ Application model: `org.compiere.model.X_GL_DistributionLine`, access level 2 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `gl_distributionline_id` | numeric(10,0) | PK | yes | GL Distribution Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `gl_distribution_id` | numeric(10,0) |  | yes | GL Distribution | [GL_DISTRIBUTION](../../../source/data-model/gl/gl_distribution.md) |  |  |
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `percent` | numeric |  | yes | Percent |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `overwriteorg` | character(1) |  | yes | Overwrite Organization |  |  |  |
-| `org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `overwriteacct` | character(1) |  | yes | Overwrite Account |  |  |  |
-| `account_id` | numeric(10,0) |  |  | Account |  |  |  |
-| `overwriteproduct` | character(1) |  | yes | Overwrite Product |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `overwritebpartner` | character(1) |  | yes | Overwrite Bus.Partner |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `overwriteproject` | character(1) |  | yes | Overwrite Project |  |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `overwritecampaign` | character(1) |  | yes | Overwrite Campaign |  |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `overwriteactivity` | character(1) |  | yes | Overwrite Activity |  |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `overwritesalesregion` | character(1) |  | yes | Overwrite Sales Region |  |  |  |
-| `c_salesregion_id` | numeric(10,0) |  |  | Sales Region | [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  |
-| `overwriteorgtrx` | character(1) |  | yes | Overwrite Trx Organization |  |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `overwritelocto` | character(1) |  | yes | Overwrite Location To |  |  |  |
-| `c_locto_id` | numeric(10,0) |  |  | Location To | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `overwritelocfrom` | character(1) |  | yes | Overwrite Location From |  |  |  |
-| `c_locfrom_id` | numeric(10,0) |  |  | Location From | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `overwriteuser1` | character(1) |  | yes | Overwrite User1 |  |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `overwriteuser2` | character(1) |  | yes | Overwrite User2 |  |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `gl_distributionline_uu` | character varying(36) |  |  | GL_DistributionLine_UU |  |  |  |
+39 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `gl_distributionline_id` | GL Distribution Line | numeric(10,0) | PK | yes |  | General Ledger Distribution Line |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `gl_distribution_id` | GL Distribution | numeric(10,0) | → [GL_DISTRIBUTION](../../../source/data-model/gl/gl_distribution.md) | yes |  | General Ledger Distribution |
+| `line` | Line No | numeric(10,0) |  | yes |  | Unique line for this document; default `0` |
+| `percent` | Percent | numeric |  | yes |  | Percentage |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `overwriteorg` | Overwrite Organization | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Organization with the value specified; default `'N'::bpchar` |
+| `org_id` | Organization | numeric(10,0) |  |  |  | Organizational entity within tenant |
+| `overwriteacct` | Overwrite Account | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Account with the value specified; default `'N'::bpchar` |
+| `account_id` | Account | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | Account used |
+| `overwriteproduct` | Overwrite Product | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Product with the value specified; default `'N'::bpchar` |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `overwritebpartner` | Overwrite Bus.Partner | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Business Partner with the value specified; default `'N'::bpchar` |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `overwriteproject` | Overwrite Project | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Project with the value specified; default `'N'::bpchar` |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `overwritecampaign` | Overwrite Campaign | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Campaign with the value specified; default `'N'::bpchar` |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `overwriteactivity` | Overwrite Activity | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Activity with the value specified; default `'N'::bpchar` |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `overwritesalesregion` | Overwrite Sales Region | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Sales Region with the value specified; default `'N'::bpchar` |
+| `c_salesregion_id` | Sales Region | numeric(10,0) | → [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  | Sales coverage region |
+| `overwriteorgtrx` | Overwrite Trx Organization | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Transaction Organization with the value specified; default `'N'::bpchar` |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `overwritelocto` | Overwrite Location To | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Location From with the value specified; default `'N'::bpchar` |
+| `c_locto_id` | Location To | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) (code) |  |  | Location that inventory was moved to |
+| `overwritelocfrom` | Overwrite Location From | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment Location From with the value specified; default `'N'::bpchar` |
+| `c_locfrom_id` | Location From | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  | Location that inventory was moved from |
+| `overwriteuser1` | Overwrite User1 | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment User 1 with the value specified; default `'N'::bpchar` |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #1 |
+| `overwriteuser2` | Overwrite User2 | character(1) |  | yes | `Y` yes, `N` no | Overwrite the account segment User 2 with the value specified; default `'N'::bpchar` |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #2 |
+| `gl_distributionline_uu` | GL_DistributionLine_UU | character varying(36) |  |  |  | GL_DistributionLine_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -140,45 +140,50 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 80 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2024-05-14T13:59 | iD13 | `add_column` | OverwriteEmployee | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | OverwriteDepartment | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | M_AttributeSetInstance_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | A_Asset_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | OverwriteAttributeSetInstance | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | M_Warehouse_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_Department_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | OverwriteWarehouse | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | OverwriteCharge | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | OverwriteAsset | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | OverwriteEmployee | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | OverwriteAsset | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
+release: iD13 (all 15 rows).
+
+tickets: IDEMPIERE-5598 (all 15 rows).
+
+| applied | operation | column |
+|---|---|---|
+| 2024-05-14T13:59 | `add_column` | OverwriteEmployee |
+| 2024-05-14T13:59 | `add_constraint` |  |
+| 2024-05-14T13:59 | `add_column` | OverwriteDepartment |
+| 2024-05-14T13:59 | `add_column` | M_AttributeSetInstance_ID |
+| 2024-05-14T13:59 | `add_column` | A_Asset_ID |
+| 2024-05-14T13:59 | `add_column` | OverwriteAttributeSetInstance |
+| 2024-05-14T13:59 | `add_column` | M_Warehouse_ID |
+| 2024-05-14T13:59 | `add_column` | C_Department_ID |
+| 2024-05-14T13:59 | `add_constraint` |  |
+| 2024-05-14T13:59 | `add_column` | OverwriteWarehouse |
+| 2024-05-14T13:59 | `add_column` | OverwriteCharge |
+| 2024-05-14T13:59 | `add_column` | OverwriteAsset |
+| 2024-05-14T13:59 | `add_column` | OverwriteEmployee |
+| 2024-05-14T13:59 | `add_column` | OverwriteAsset |
+| 2024-05-14T13:59 | `add_constraint` |  |
 
 ## Open conflicts
 
-| type | attribute | explanation |
-|---|---|---|
-| `model_column_missing` | `columns.A_Asset_ID` | unexplained |
-| `model_column_missing` | `columns.C_Charge_ID` | unexplained |
-| `model_column_missing` | `columns.C_CostCenter_ID` | unexplained |
-| `model_column_missing` | `columns.C_Department_ID` | unexplained |
-| `model_column_missing` | `columns.C_Employee_ID` | unexplained |
-| `model_column_missing` | `columns.M_AttributeSetInstance_ID` | unexplained |
-| `model_column_missing` | `columns.M_Warehouse_ID` | unexplained |
-| `model_column_missing` | `columns.OverwriteAsset` | unexplained |
-| `model_column_missing` | `columns.OverwriteAttributeSetInstance` | unexplained |
-| `model_column_missing` | `columns.OverwriteCharge` | unexplained |
-| `model_column_missing` | `columns.OverwriteCostCenter` | unexplained |
-| `model_column_missing` | `columns.OverwriteDepartment` | unexplained |
-| `model_column_missing` | `columns.OverwriteEmployee` | unexplained |
-| `model_column_missing` | `columns.OverwriteWarehouse` | unexplained |
+explanation: unexplained (all 14 rows).
 
-## Notes
+| type | attribute |
+|---|---|
+| `model_column_missing` | `columns.A_Asset_ID` |
+| `model_column_missing` | `columns.C_Charge_ID` |
+| `model_column_missing` | `columns.C_CostCenter_ID` |
+| `model_column_missing` | `columns.C_Department_ID` |
+| `model_column_missing` | `columns.C_Employee_ID` |
+| `model_column_missing` | `columns.M_AttributeSetInstance_ID` |
+| `model_column_missing` | `columns.M_Warehouse_ID` |
+| `model_column_missing` | `columns.OverwriteAsset` |
+| `model_column_missing` | `columns.OverwriteAttributeSetInstance` |
+| `model_column_missing` | `columns.OverwriteCharge` |
+| `model_column_missing` | `columns.OverwriteCostCenter` |
+| `model_column_missing` | `columns.OverwriteDepartment` |
+| `model_column_missing` | `columns.OverwriteEmployee` |
+| `model_column_missing` | `columns.OverwriteWarehouse` |
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.gl_distributionline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

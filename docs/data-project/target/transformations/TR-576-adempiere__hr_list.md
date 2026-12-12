@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8d3bc1
+version: 2.d1485b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-576 ADEMPIERE__HR_LIST
 
+How `silver_ADEMPIERE.HR_LIST` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-576 |
-| Input | `bronze_idem_ADEMPIERE.HR_LIST` (from [ADEMPIERE.HR_LIST](../../source/tables/adempiere.hr_list.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_LIST` (from [ADEMPIERE.HR_LIST](../../source/data-model/hr/hr_list.md)) |
 | Output | `silver_ADEMPIERE.HR_LIST` — [model page](../../target/silver/tables/adempiere__hr_list.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,12 +46,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1427 | `silver_ADEMPIERE.HR_LIST`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_LIST_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2270 | `silver_ADEMPIERE.HR_LIST` has one row per `HR_LIST_ID`. | unique: not run |
-| CON-4844 | `ADEMPIERE__HR_LIST`.`HR_DEPARTMENT_ID` references ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID". | relationships → ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID": not run |
-| CON-4845 | `ADEMPIERE__HR_LIST`.`HR_EMPLOYEE_ID` references ADEMPIERE__HR_EMPLOYEE."HR_EMPLOYEE_ID". | relationships → ADEMPIERE__HR_EMPLOYEE."HR_EMPLOYEE_ID": not run |
-| CON-4846 | `ADEMPIERE__HR_LIST`.`HR_LISTTYPE_ID` references ADEMPIERE__HR_LISTTYPE."HR_LISTTYPE_ID". | relationships → ADEMPIERE__HR_LISTTYPE."HR_LISTTYPE_ID": not run |
-| CON-4847 | `ADEMPIERE__HR_LIST`.`HR_PAYROLL_ID` references ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID". | relationships → ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID": not run |
+| CON-1968 | `silver_ADEMPIERE.HR_LIST`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_LIST_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2811 | `silver_ADEMPIERE.HR_LIST` has one row per `HR_LIST_ID`. | unique: not run |
+| CON-5385 | `ADEMPIERE__HR_LIST`.`HR_DEPARTMENT_ID` references ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID". | relationships → ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID": not run |
+| CON-5386 | `ADEMPIERE__HR_LIST`.`HR_EMPLOYEE_ID` references ADEMPIERE__HR_EMPLOYEE."HR_EMPLOYEE_ID". | relationships → ADEMPIERE__HR_EMPLOYEE."HR_EMPLOYEE_ID": not run |
+| CON-5387 | `ADEMPIERE__HR_LIST`.`HR_LISTTYPE_ID` references ADEMPIERE__HR_LISTTYPE."HR_LISTTYPE_ID". | relationships → ADEMPIERE__HR_LISTTYPE."HR_LISTTYPE_ID": not run |
+| CON-5388 | `ADEMPIERE__HR_LIST`.`HR_PAYROLL_ID` references ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID". | relationships → ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_list-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

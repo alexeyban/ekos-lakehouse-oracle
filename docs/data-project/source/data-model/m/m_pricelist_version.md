@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c08cc3
+version: 2.26a206
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_PRICELIST_VERSION
@@ -22,26 +22,28 @@ Application model: `org.compiere.model.X_M_PriceList_Version`, access level 3 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_pricelist_version_id` | numeric(10,0) | PK | yes | Price List Version |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `m_pricelist_id` | numeric(10,0) |  | yes | Price List | [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) |  |  |
-| `m_discountschema_id` | numeric(10,0) |  | yes | Discount Schema | [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) |  |  |
-| `validfrom` | timestamp without time zone |  | yes | Valid from |  |  |  |
-| `proccreate` | character(1) |  |  | Create |  |  |  |
-| `m_pricelist_version_base_id` | numeric(10,0) |  |  | Base Price List | [M_PRICELIST_VERSION](../../../source/data-model/m/m_pricelist_version.md) |  |  |
-| `m_pricelist_version_uu` | character varying(36) |  |  | M_PriceList_Version_UU |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `m_pricelist_version_id` | Price List Version | numeric(10,0) | PK | yes | Identifies a unique instance of a Price List |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `m_pricelist_id` | Price List | numeric(10,0) | → [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) | yes | Unique identifier of a Price List |
+| `m_discountschema_id` | Discount Schema | numeric(10,0) | → [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) | yes | Schema to calculate the trade discount percentage |
+| `validfrom` | Valid from | timestamp without time zone |  | yes | Valid from including this date (first day) |
+| `proccreate` | Create | character(1) |  |  | Create |
+| `m_pricelist_version_base_id` | Base Price List | numeric(10,0) | → [M_PRICELIST_VERSION](../../../source/data-model/m/m_pricelist_version.md) |  | Source for Price list calculations |
+| `m_pricelist_version_uu` | M_PriceList_Version_UU | character varying(36) |  |  | M_PriceList_Version_UU; default `NULL::character varying` |
+
+values is given for 1 of 16 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -96,15 +98,17 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [M_PRICELIST_CREATE](../../../source/logic/m_pricelist_create.md) | read |  |  |
-| routine | `m_product_substituterelated_v` | read |  |  |
-| routine | `rv_m_forecast` | read |  |  |
+declared: read (all 7 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.callout` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.ui.zk` |
+| routine | [M_PRICELIST_CREATE](../../../source/logic/m_pricelist_create.md) |
+| routine | `m_product_substituterelated_v` |
+| routine | `rv_m_forecast` |
 
 ## Schema history
 
@@ -128,8 +132,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_pricelist_version.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

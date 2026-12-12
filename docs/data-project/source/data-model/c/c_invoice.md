@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.e2bb5e
+version: 2.49b2ba
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_INVOICE
@@ -22,82 +22,82 @@ Application model: `org.compiere.model.X_C_Invoice`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_invoice_id` | numeric(10,0) | PK | yes | Invoice |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `issotrx` | character(1) |  | yes | Sales Transaction |  |  |  |
-| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
-| `docstatus` | character(2) |  | yes | Document Status |  |  |  |
-| `docaction` | character(2) |  | yes | Document Action |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `posted` | character(1) |  | yes | Posted |  |  |  |
-| `c_doctype_id` | numeric(10,0) |  | yes | Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `c_doctypetarget_id` | numeric(10,0) |  | yes | Target Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `c_order_id` | numeric(10,0) |  |  | Order | [C_ORDER](../../../source/data-model/c/c_order.md) |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isapproved` | character(1) |  | yes | Approved |  |  |  |
-| `istransferred` | character(1) |  | yes | Transferred |  |  |  |
-| `isprinted` | character(1) |  | yes | Printed |  |  |  |
-| `salesrep_id` | numeric(10,0) |  |  | Sales Representative | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `dateinvoiced` | timestamp without time zone |  | yes | Date Invoiced |  |  |  |
-| `dateprinted` | timestamp without time zone |  |  | Date Printed |  |  |  |
-| `dateacct` | timestamp without time zone |  | yes | Account Date |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  | yes | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_bpartner_location_id` | numeric(10,0) |  | yes | Partner Location | [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  |
-| `poreference` | character varying(20) |  |  | Order Reference |  |  |  |
-| `isdiscountprinted` | character(1) |  | yes | Discount Printed |  |  |  |
-| `dateordered` | timestamp without time zone |  |  | Date Ordered |  |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `paymentrule` | character(1) |  | yes | Payment Rule |  |  |  |
-| `c_paymentterm_id` | numeric(10,0) |  | yes | Payment Term | [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `chargeamt` | numeric |  |  | Charge amount |  |  |  |
-| `totallines` | numeric |  | yes | Total Lines |  |  |  |
-| `grandtotal` | numeric |  | yes | Grand Total |  |  |  |
-| `m_pricelist_id` | numeric(10,0) |  | yes | Price List | [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) |  |  |
-| `istaxincluded` | character(1) |  | yes | Price includes Tax |  |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `ispaid` | character(1) |  | yes | Paid |  |  |  |
-| `c_payment_id` | numeric(10,0) |  |  | Payment | [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  |
-| `c_cashline_id` | numeric(10,0) |  |  | Cash Journal Line | [C_CASHLINE](../../../source/data-model/c/c_cashline.md) |  |  |
-| `createfrom` | character(1) |  |  | Create lines from |  |  |  |
-| `generateto` | character(1) |  |  | Generate To |  |  |  |
-| `sendemail` | character(1) |  | yes | Send EMail |  |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `copyfrom` | character(1) |  |  | Copy From |  |  |  |
-| `isselfservice` | character(1) |  | yes | Self-Service |  |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `c_conversiontype_id` | numeric(10,0) |  |  | Currency Type | [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |  |  |
-| `ispayschedulevalid` | character(1) |  | yes | Pay Schedule valid |  |  |  |
-| `ref_invoice_id` | numeric(10,0) |  |  | Referenced Invoice |  |  |  |
-| `isindispute` | character(1) |  | yes | In Dispute |  |  |  |
-| `invoicecollectiontype` | character(1) |  |  | Collection Status |  |  |  |
-| `m_rma_id` | numeric(10,0) |  |  | RMA | [M_RMA](../../../source/data-model/m/m_rma.md) |  |  |
-| `dunninggrace` | timestamp without time zone |  |  | Dunning Grace Date |  |  |  |
-| `c_dunninglevel_id` | numeric(10,0) |  |  | Dunning Level | [C_DUNNINGLEVEL](../../../source/data-model/c/c_dunninglevel.md) |  |  |
-| `reversal_id` | numeric(10,0) |  |  | Reversal ID | [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  |
-| `processedon` | numeric |  |  | Processed On |  |  |  |
-| `c_cashplanline_id` | numeric(10,0) |  |  | Cash Plan Line | [C_CASHPLANLINE](../../../source/data-model/c/c_cashplanline.md) |  |  |
-| `c_invoice_uu` | character varying(36) |  |  | C_Invoice_UU |  |  |  |
-| `isfixedassetinvoice` | character(1) |  |  | Is Fixed Asset Invoice |  |  |  |
-| `relatedinvoice_id` | numeric(10,0) |  |  | Related Invoice | [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  |
-| `isoverridecurrencyrate` | character(1) |  | yes | Override Currency Conversion Rate |  |  |  |
-| `currencyrate` | numeric |  |  | Rate |  |  |  |
-| `createlinesfrom` | character(1) |  |  | Create lines from |  |  |  |
+72 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_invoice_id` | Invoice | numeric(10,0) | PK | yes |  | Invoice Identifier |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `issotrx` | Sales Transaction | character(1) |  | yes | `Y` yes, `N` no | This is a Sales Transaction; default `'Y'::bpchar` |
+| `documentno` | Document No | character varying(30) |  | yes |  | Document sequence number of the document |
+| `docstatus` | Document Status | character(2) |  | yes | `??` Unknown, `AP` Approved, `CL` Closed, [9 more](#codes) | The current status of the document |
+| `docaction` | Document Action | character(2) |  | yes | `--` &lt;None&gt;, `AP` Approve, `CL` Close, [11 more](#codes) | The targeted status of the document |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `posted` | Posted | character(1) |  | yes | `Y` yes, `N` no | Posting status; default `'N'::bpchar` |
+| `c_doctype_id` | Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | yes |  | Document type or rules |
+| `c_doctypetarget_id` | Target Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) (code) | yes |  | Target document type for conversing documents |
+| `c_order_id` | Order | numeric(10,0) | → [C_ORDER](../../../source/data-model/c/c_order.md) |  |  | Order |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `isapproved` | Approved | character(1) |  | yes | `Y` yes, `N` no | Indicates if this document requires approval; default `'N'::bpchar` |
+| `istransferred` | Transferred | character(1) |  | yes | `Y` yes, `N` no | Transferred to General Ledger (i.e. accounted); default `'N'::bpchar` |
+| `isprinted` | Printed | character(1) |  | yes | `Y` yes, `N` no | Indicates if this document / line is printed; default `'N'::bpchar` |
+| `salesrep_id` | Sales Representative | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) (code) |  |  | Sales Representative or Company Agent |
+| `dateinvoiced` | Date Invoiced | timestamp without time zone |  | yes |  | Date printed on Invoice |
+| `dateprinted` | Date Printed | timestamp without time zone |  |  |  | Date the document was printed. |
+| `dateacct` | Account Date | timestamp without time zone |  | yes |  | Accounting Date |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | yes |  | Identifies a Business Partner |
+| `c_bpartner_location_id` | Partner Location | numeric(10,0) | → [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) | yes |  | Identifies the (ship to) address for this Business Partner |
+| `poreference` | Order Reference | character varying(20) |  |  |  | Transaction Reference Number (Sales Order, Purchase Order) of your Business Partner |
+| `isdiscountprinted` | Discount Printed | character(1) |  | yes | `Y` yes, `N` no | Print Discount on Invoice and Order; default `'Y'::bpchar` |
+| `dateordered` | Date Ordered | timestamp without time zone |  |  |  | Date of Order |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes |  | The Currency for this record |
+| `paymentrule` | Payment Rule | character(1) |  | yes | `B` Cash, `D` Direct Debit, `K` Credit Card, [4 more](#codes) | How you pay the invoice |
+| `c_paymentterm_id` | Payment Term | numeric(10,0) | → [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) | yes |  | The terms of Payment (timing, discount) |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  | Additional document charges |
+| `chargeamt` | Charge amount | numeric |  |  |  | Charge Amount; default `0` |
+| `totallines` | Total Lines | numeric |  | yes |  | Total of all document lines; default `0` |
+| `grandtotal` | Grand Total | numeric |  | yes |  | Total amount of document; default `0` |
+| `m_pricelist_id` | Price List | numeric(10,0) | → [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) | yes |  | Unique identifier of a Price List |
+| `istaxincluded` | Price includes Tax | character(1) |  | yes | `Y` yes, `N` no | Tax is included in the price; default `'N'::bpchar` |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `ispaid` | Paid | character(1) |  | yes | `Y` yes, `N` no | The document is fully paid; default `'N'::bpchar` |
+| `c_payment_id` | Payment | numeric(10,0) | → [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  | Payment identifier |
+| `c_cashline_id` | Cash Journal Line | numeric(10,0) | → [C_CASHLINE](../../../source/data-model/c/c_cashline.md) |  |  | Cash Journal Line |
+| `createfrom` | Create lines from | character(1) |  |  |  | Process which will generate a new document lines based on an existing document |
+| `generateto` | Generate To | character(1) |  |  |  | Generate To |
+| `sendemail` | Send EMail | character(1) |  | yes | `Y` yes, `N` no | Enable sending Document EMail; named like personal data (email) but a yes/no flag; default `'N'::bpchar` |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | User within the system - Internal or Business Partner Contact |
+| `copyfrom` | Copy From | character(1) |  |  |  | Copy From Record |
+| `isselfservice` | Self-Service | character(1) |  | yes | `Y` yes, `N` no | This is a Self-Service entry or this entry can be changed via Self-Service; default `'N'::bpchar` |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | User defined list element #1 |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #2 |
+| `c_conversiontype_id` | Currency Type | numeric(10,0) | → [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |  |  | Currency Conversion Rate Type |
+| `ispayschedulevalid` | Pay Schedule valid | character(1) |  | yes | `Y` yes, `N` no | Is the Payment Schedule is valid; default `'N'::bpchar` |
+| `ref_invoice_id` | Referenced Invoice | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  | Referenced Invoice |
+| `isindispute` | In Dispute | character(1) |  | yes | `Y` yes, `N` no | Document is in dispute; default `'N'::bpchar` |
+| `invoicecollectiontype` | Collection Status | character(1) |  |  | `C` Collection Agency, `D` Dunning, `L` Legal Procedure, [1 more](#codes) | Invoice Collection Status |
+| `m_rma_id` | RMA | numeric(10,0) | → [M_RMA](../../../source/data-model/m/m_rma.md) |  |  | Return Material Authorization |
+| `dunninggrace` | Dunning Grace Date | timestamp without time zone |  |  |  | Dunning Grace Date |
+| `c_dunninglevel_id` | Dunning Level | numeric(10,0) | → [C_DUNNINGLEVEL](../../../source/data-model/c/c_dunninglevel.md) |  |  | Dunning Level |
+| `reversal_id` | Reversal ID | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) (code) |  |  | ID of document reversal |
+| `processedon` | Processed On | numeric |  |  |  | The date+time (expressed in decimal format) when the document has been processed |
+| `c_cashplanline_id` | Cash Plan Line | numeric(10,0) | → [C_CASHPLANLINE](../../../source/data-model/c/c_cashplanline.md) |  |  | Cash Plan Line; default `NULL::numeric` |
+| `c_invoice_uu` | C_Invoice_UU | character varying(36) |  |  |  | C_Invoice_UU; default `NULL::character varying` |
+| `isfixedassetinvoice` | Is Fixed Asset Invoice | character(1) |  |  | `Y` yes, `N` no | Is Fixed Asset Invoice |
+| `relatedinvoice_id` | Related Invoice | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) (code) |  |  | Related Invoice; default `NULL::numeric` |
+| `isoverridecurrencyrate` | Override Currency Conversion Rate | character(1) |  | yes | `Y` yes, `N` no | Override Currency Conversion Rate; default `'N'::bpchar` |
+| `currencyrate` | Rate | numeric |  |  |  | Currency Conversion Rate |
+| `createlinesfrom` | Create lines from | character(1) |  |  |  | Process which will generate a new document lines based on an existing document; default `NULL::bpchar` |
 
 ## Check constraints
 
@@ -121,29 +121,31 @@ Application model: `org.compiere.model.X_C_Invoice`, access level 1 - Org.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | c_invoice.ad_org_id → ad_org.ad_org_id | NO ACTION |
-| [AD_USER](../../../source/data-model/ad/ad_user.md) | c_invoice.ad_user_id → ad_user.ad_user_id | NO ACTION |
-| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | c_invoice.c_activity_id → c_activity.c_activity_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | c_invoice.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) | c_invoice.c_bpartner_location_id → c_bpartner_location.c_bpartner_location_id | NO ACTION |
-| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | c_invoice.c_campaign_id → c_campaign.c_campaign_id | NO ACTION |
-| [C_CASHLINE](../../../source/data-model/c/c_cashline.md) | c_invoice.c_cashline_id → c_cashline.c_cashline_id | NO ACTION |
-| [C_CASHPLANLINE](../../../source/data-model/c/c_cashplanline.md) | c_invoice.c_cashplanline_id → c_cashplanline.c_cashplanline_id | NO ACTION |
-| [C_CHARGE](../../../source/data-model/c/c_charge.md) | c_invoice.c_charge_id → c_charge.c_charge_id | NO ACTION |
-| [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) | c_invoice.c_conversiontype_id → c_conversiontype.c_conversiontype_id | NO ACTION |
-| [C_CURRENCY](../../../source/data-model/c/c_currency.md) | c_invoice.c_currency_id → c_currency.c_currency_id | NO ACTION |
-| [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | c_invoice.c_doctype_id → c_doctype.c_doctype_id | NO ACTION |
-| [C_DUNNINGLEVEL](../../../source/data-model/c/c_dunninglevel.md) | c_invoice.c_dunninglevel_id → c_dunninglevel.c_dunninglevel_id | NO ACTION |
-| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | c_invoice.user1_id → c_elementvalue.c_elementvalue_id | NO ACTION |
-| [C_INVOICE](../../../source/data-model/c/c_invoice.md) | c_invoice.ref_invoice_id → c_invoice.c_invoice_id | NO ACTION |
-| [C_ORDER](../../../source/data-model/c/c_order.md) | c_invoice.c_order_id → c_order.c_order_id | NO ACTION |
-| [C_PAYMENT](../../../source/data-model/c/c_payment.md) | c_invoice.c_payment_id → c_payment.c_payment_id | NO ACTION |
-| [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) | c_invoice.c_paymentterm_id → c_paymentterm.c_paymentterm_id | NO ACTION |
-| [C_PROJECT](../../../source/data-model/c/c_project.md) | c_invoice.c_project_id → c_project.c_project_id | NO ACTION |
-| [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) | c_invoice.m_pricelist_id → m_pricelist.m_pricelist_id | NO ACTION |
-| [M_RMA](../../../source/data-model/m/m_rma.md) | c_invoice.m_rma_id → m_rma.m_rma_id | NO ACTION |
+on delete: NO ACTION (all 21 rows).
+
+| table | columns |
+|---|---|
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | c_invoice.ad_org_id → ad_org.ad_org_id |
+| [AD_USER](../../../source/data-model/ad/ad_user.md) | c_invoice.ad_user_id → ad_user.ad_user_id |
+| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | c_invoice.c_activity_id → c_activity.c_activity_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | c_invoice.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) | c_invoice.c_bpartner_location_id → c_bpartner_location.c_bpartner_location_id |
+| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | c_invoice.c_campaign_id → c_campaign.c_campaign_id |
+| [C_CASHLINE](../../../source/data-model/c/c_cashline.md) | c_invoice.c_cashline_id → c_cashline.c_cashline_id |
+| [C_CASHPLANLINE](../../../source/data-model/c/c_cashplanline.md) | c_invoice.c_cashplanline_id → c_cashplanline.c_cashplanline_id |
+| [C_CHARGE](../../../source/data-model/c/c_charge.md) | c_invoice.c_charge_id → c_charge.c_charge_id |
+| [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) | c_invoice.c_conversiontype_id → c_conversiontype.c_conversiontype_id |
+| [C_CURRENCY](../../../source/data-model/c/c_currency.md) | c_invoice.c_currency_id → c_currency.c_currency_id |
+| [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | c_invoice.c_doctype_id → c_doctype.c_doctype_id |
+| [C_DUNNINGLEVEL](../../../source/data-model/c/c_dunninglevel.md) | c_invoice.c_dunninglevel_id → c_dunninglevel.c_dunninglevel_id |
+| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | c_invoice.user1_id → c_elementvalue.c_elementvalue_id |
+| [C_INVOICE](../../../source/data-model/c/c_invoice.md) | c_invoice.ref_invoice_id → c_invoice.c_invoice_id |
+| [C_ORDER](../../../source/data-model/c/c_order.md) | c_invoice.c_order_id → c_order.c_order_id |
+| [C_PAYMENT](../../../source/data-model/c/c_payment.md) | c_invoice.c_payment_id → c_payment.c_payment_id |
+| [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) | c_invoice.c_paymentterm_id → c_paymentterm.c_paymentterm_id |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | c_invoice.c_project_id → c_project.c_project_id |
+| [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) | c_invoice.m_pricelist_id → m_pricelist.m_pricelist_id |
+| [M_RMA](../../../source/data-model/m/m_rma.md) | c_invoice.m_rma_id → m_rma.m_rma_id |
 
 **Declared — referenced by**
 
@@ -217,6 +219,82 @@ erDiagram
 
 17 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 5 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DOCACTION` | `--` | &lt;None&gt; |
+| `DOCACTION` | `AP` | Approve |
+| `DOCACTION` | `CL` | Close |
+| `DOCACTION` | `CO` | Complete |
+| `DOCACTION` | `IN` | Invalidate |
+| `DOCACTION` | `PO` | Post |
+| `DOCACTION` | `PR` | Prepare |
+| `DOCACTION` | `RA` | Reverse - Accrual |
+| `DOCACTION` | `RC` | Reverse - Correct |
+| `DOCACTION` | `RE` | Re-activate |
+| `DOCACTION` | `RJ` | Reject |
+| `DOCACTION` | `VO` | Void |
+| `DOCACTION` | `WC` | Wait Complete |
+| `DOCACTION` | `XL` | Unlock |
+| `DOCBASETYPE` | `APC` | AP Credit Memo |
+| `DOCBASETYPE` | `API` | AP Invoice |
+| `DOCBASETYPE` | `APP` | AP Payment |
+| `DOCBASETYPE` | `ARC` | AR Credit Memo |
+| `DOCBASETYPE` | `ARF` | AR Pro Forma Invoice |
+| `DOCBASETYPE` | `ARI` | AR Invoice |
+| `DOCBASETYPE` | `ARR` | AR Receipt |
+| `DOCBASETYPE` | `CMA` | Payment Allocation |
+| `DOCBASETYPE` | `CMB` | Bank Statement |
+| `DOCBASETYPE` | `CMC` | Cash Journal |
+| `DOCBASETYPE` | `DOO` | Distribution Order |
+| `DOCBASETYPE` | `FAA` | Fixed Assets Addition |
+| `DOCBASETYPE` | `FAD` | Fixed Assets Disposal |
+| `DOCBASETYPE` | `FDP` | Fixed Assets Depreciation |
+| `DOCBASETYPE` | `GLD` | GL Document |
+| `DOCBASETYPE` | `GLJ` | GL Journal |
+| `DOCBASETYPE` | `HRP` | Payroll |
+| `DOCBASETYPE` | `MCC` | Manufacturing Cost Collector |
+| `DOCBASETYPE` | `MMI` | Material Physical Inventory |
+| `DOCBASETYPE` | `MMM` | Material Movement |
+| `DOCBASETYPE` | `MMP` | Material Production |
+| `DOCBASETYPE` | `MMR` | Material Receipt |
+| `DOCBASETYPE` | `MMS` | Material Delivery |
+| `DOCBASETYPE` | `MOF` | Maintenance Order |
+| `DOCBASETYPE` | `MOP` | Manufacturing Order |
+| `DOCBASETYPE` | `MQO` | Quality Order |
+| `DOCBASETYPE` | `MXI` | Match Invoice |
+| `DOCBASETYPE` | `MXP` | Match PO |
+| `DOCBASETYPE` | `PJI` | Project Issue |
+| `DOCBASETYPE` | `POO` | Purchase Order |
+| `DOCBASETYPE` | `POR` | Purchase Requisition |
+| `DOCBASETYPE` | `SOO` | Sales Order |
+| `DOCSTATUS` | `??` | Unknown |
+| `DOCSTATUS` | `AP` | Approved |
+| `DOCSTATUS` | `CL` | Closed |
+| `DOCSTATUS` | `CO` | Completed |
+| `DOCSTATUS` | `DR` | Drafted |
+| `DOCSTATUS` | `IN` | Invalid |
+| `DOCSTATUS` | `IP` | In Progress |
+| `DOCSTATUS` | `NA` | Not Approved |
+| `DOCSTATUS` | `RE` | Reversed |
+| `DOCSTATUS` | `VO` | Voided |
+| `DOCSTATUS` | `WC` | Waiting Confirmation |
+| `DOCSTATUS` | `WP` | Waiting Payment |
+| `INVOICECOLLECTIONTYPE` | `C` | Collection Agency |
+| `INVOICECOLLECTIONTYPE` | `D` | Dunning |
+| `INVOICECOLLECTIONTYPE` | `L` | Legal Procedure |
+| `INVOICECOLLECTIONTYPE` | `U` | Uncollectable |
+| `PAYMENTRULE` | `B` | Cash |
+| `PAYMENTRULE` | `D` | Direct Debit |
+| `PAYMENTRULE` | `K` | Credit Card |
+| `PAYMENTRULE` | `M` | Mixed POS Payment |
+| `PAYMENTRULE` | `P` | On Credit |
+| `PAYMENTRULE` | `S` | Check |
+| `PAYMENTRULE` | `T` | Direct Deposit |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -229,47 +307,47 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read, update |  |  |
-| component | `org.adempiere.ui` | read, update |  |  |
-| component | `org.adempiere.ui.zk` | update |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| routine | [asu_get1099bucket](../../../source/logic/asu_get1099bucket.md) | read |  |  |
-| routine | `c_dunning_line_v` | read |  |  |
-| routine | `c_dunning_line_vt` | read |  |  |
-| routine | `c_invoice_candidate_v` | read |  |  |
-| routine | `c_invoice_header_v` | read |  |  |
-| routine | `c_invoice_header_vt` | read |  |  |
-| routine | `c_invoice_linetax_v` | read |  |  |
-| routine | `c_invoice_linetax_vt` | read |  |  |
-| routine | `c_invoice_v` | read |  |  |
-| routine | `c_invoice_v1` | read |  |  |
-| routine | `c_payselection_remittance_v` | read |  |  |
-| routine | `c_payselection_remittance_vt` | read |  |  |
-| routine | [currencyConvertInvoice](../../../source/logic/currencyconvertinvoice.md) | read |  |  |
-| routine | [get1099bucket](../../../source/logic/get1099bucket.md) | read |  |  |
-| routine | [invoiceDiscount](../../../source/logic/invoicediscount.md) | read |  |  |
-| routine | [invoiceWriteOff](../../../source/logic/invoicewriteoff.md) | read |  |  |
-| routine | `m_inout_createfrom_v` | read |  |  |
-| routine | `rv_c_invoice` | read |  |  |
-| routine | `rv_c_invoice_customerprodqtr` | read |  |  |
-| routine | `rv_c_invoice_customervendqtr` | read |  |  |
-| routine | `rv_c_invoice_day` | read |  |  |
-| routine | `rv_c_invoice_month` | read |  |  |
-| routine | `rv_c_invoice_prodmonth` | read |  |  |
-| routine | `rv_c_invoice_productmonth` | read |  |  |
-| routine | `rv_c_invoice_productqtr` | read |  |  |
-| routine | `rv_c_invoice_prodweek` | read |  |  |
-| routine | `rv_c_invoice_vendormonth` | read |  |  |
-| routine | `rv_c_invoice_week` | read |  |  |
-| routine | `rv_c_invoicetax` | read |  |  |
-| routine | `rv_commissionrundetail` | read |  |  |
-| routine | `rv_unposted` | read |  |  |
-| routine | `rv_unprocessed` | read |  |  |
-| routine | `t_invoicegl_v` | read |  |  |
-| routine | `t_invoicegl_vt` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read, update |
+| component | `org.adempiere.ui` | read, update |
+| component | `org.adempiere.ui.zk` | update |
+| component | `org.adempiere.base.callout` | read |
+| routine | [asu_get1099bucket](../../../source/logic/asu_get1099bucket.md) | read |
+| routine | `c_dunning_line_v` | read |
+| routine | `c_dunning_line_vt` | read |
+| routine | `c_invoice_candidate_v` | read |
+| routine | `c_invoice_header_v` | read |
+| routine | `c_invoice_header_vt` | read |
+| routine | `c_invoice_linetax_v` | read |
+| routine | `c_invoice_linetax_vt` | read |
+| routine | `c_invoice_v` | read |
+| routine | `c_invoice_v1` | read |
+| routine | `c_payselection_remittance_v` | read |
+| routine | `c_payselection_remittance_vt` | read |
+| routine | [currencyConvertInvoice](../../../source/logic/currencyconvertinvoice.md) | read |
+| routine | [get1099bucket](../../../source/logic/get1099bucket.md) | read |
+| routine | [invoiceDiscount](../../../source/logic/invoicediscount.md) | read |
+| routine | [invoiceWriteOff](../../../source/logic/invoicewriteoff.md) | read |
+| routine | `m_inout_createfrom_v` | read |
+| routine | `rv_c_invoice` | read |
+| routine | `rv_c_invoice_customerprodqtr` | read |
+| routine | `rv_c_invoice_customervendqtr` | read |
+| routine | `rv_c_invoice_day` | read |
+| routine | `rv_c_invoice_month` | read |
+| routine | `rv_c_invoice_prodmonth` | read |
+| routine | `rv_c_invoice_productmonth` | read |
+| routine | `rv_c_invoice_productqtr` | read |
+| routine | `rv_c_invoice_prodweek` | read |
+| routine | `rv_c_invoice_vendormonth` | read |
+| routine | `rv_c_invoice_week` | read |
+| routine | `rv_c_invoicetax` | read |
+| routine | `rv_commissionrundetail` | read |
+| routine | `rv_unposted` | read |
+| routine | `rv_unprocessed` | read |
+| routine | `t_invoicegl_v` | read |
+| routine | `t_invoicegl_vt` | read |
 
 ## Schema history
 
@@ -301,8 +379,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.C_Department_ID` | unexplained |
 | `model_column_missing` | `columns.C_Employee_ID` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_invoice.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

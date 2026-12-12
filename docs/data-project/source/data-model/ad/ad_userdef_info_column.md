@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.728484
+version: 2.9adf4a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_USERDEF_INFO_COLUMN
@@ -22,42 +22,42 @@ Application model: `org.compiere.model.X_AD_UserDef_Info_Column`, access level 6
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_userdef_info_column_id` | numeric(10,0) | PK | yes | User defined Info Column |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_infocolumn_id` | numeric(10,0) |  | yes | Info Column | [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) |  |  |
-| `name` | character varying(60) |  |  | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `ad_userdef_info_column_uu` | character varying(36) |  |  | AD_UserDef_Info_Column_UU |  |  |  |
-| `seqno` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `isdisplayed` | character(1) |  |  | Displayed |  |  |  |
-| `isquerycriteria` | character(1) |  |  | Query Criteria |  |  |  |
-| `ad_reference_id` | numeric(10,0) |  |  | Reference | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ad_reference_value_id` | numeric(10,0) |  |  | Reference Key | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ad_val_rule_id` | numeric(10,0) |  |  | Dynamic Validation | [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  |
-| `displaylogic` | character varying(2000) |  |  | Display Logic |  |  |  |
-| `queryoperator` | character varying(10) |  |  | Query Operator |  |  |  |
-| `queryfunction` | character varying(2000) |  |  | Query Function |  |  |  |
-| `seqnoselection` | numeric(10,0) |  |  | Selection Column Sequence |  |  |  |
-| `defaultvalue` | character varying(2000) |  |  | Default Logic |  |  |  |
-| `ismandatory` | character(1) |  |  | Mandatory |  |  |  |
-| `isreadonly` | character(1) |  |  | Read Only |  |  |  |
-| `placeholder` | character varying(255) |  |  | Placeholder |  |  |  |
-| `inputfieldvalidation` | character varying(2000) |  |  | Input field validation |  |  |  |
-| `ad_fieldstyle_id` | numeric(10,0) |  |  | Field Style | [AD_STYLE](../../../source/data-model/ad/ad_style.md) |  |  |
-| `isautocomplete` | character(1) |  |  | Auto complete |  |  |  |
-| `ad_userdef_info_id` | numeric(10,0) |  | yes | User defined Info Window | [AD_USERDEF_INFO](../../../source/data-model/ad/ad_userdef_info.md) |  |  |
-| `isqueryafterchange` | character(1) |  |  | Query After Change |  |  |  |
+32 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_userdef_info_column_id` | User defined Info Column | numeric(10,0) | PK | yes |  | User defined Info Column |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `ad_infocolumn_id` | Info Column | numeric(10,0) | → [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) | yes |  | Info Window Column |
+| `name` | Name | character varying(60) |  |  |  | Alphanumeric identifier of the entity; default `NULL::character varying` |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint; default `NULL::character varying` |
+| `ad_userdef_info_column_uu` | AD_UserDef_Info_Column_UU | character varying(36) |  |  |  | AD_UserDef_Info_Column_UU; default `NULL::character varying` |
+| `seqno` | Sequence | numeric(10,0) |  |  |  | Method of ordering records; lowest number comes first |
+| `isdisplayed` | Displayed | character(1) |  |  | `N` No, `Y` Yes | Determines, if this field is displayed; default `NULL::bpchar` |
+| `isquerycriteria` | Query Criteria | character(1) |  |  | `N` No, `Y` Yes | The column is also used as a query criteria; default `NULL::bpchar` |
+| `ad_reference_id` | Reference | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  | System Reference and Validation; default `NULL::numeric` |
+| `ad_reference_value_id` | Reference Key | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) (code) |  |  | Required to specify, if data type is Table or List; default `NULL::numeric` |
+| `ad_val_rule_id` | Dynamic Validation | numeric(10,0) | → [AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |  |  | Dynamic Validation Rule; default `NULL::numeric` |
+| `displaylogic` | Display Logic | character varying(2000) |  |  |  | If the Field is displayed, the result determines if the field is actually displayed; default `NULL::character varying` |
+| `queryoperator` | Query Operator | character varying(10) |  |  | `!=` !=, `<` &lt;, `<=` &lt;=, [5 more](#codes) | Operator for database query; default `NULL::character varying` |
+| `queryfunction` | Query Function | character varying(2000) |  |  |  | Database function for query; default `NULL::character varying` |
+| `seqnoselection` | Selection Column Sequence | numeric(10,0) |  |  |  | Selection Column Sequence; default `'0'::numeric` |
+| `defaultvalue` | Default Logic | character varying(2000) |  |  |  | Default value hierarchy, separated by ;; default `NULL::character varying` |
+| `ismandatory` | Mandatory | character(1) |  |  | `N` No, `Y` Yes | Data entry is required in this column; default `NULL::bpchar` |
+| `isreadonly` | Read Only | character(1) |  |  | `N` No, `Y` Yes | Field is read only; default `NULL::bpchar` |
+| `placeholder` | Placeholder | character varying(255) |  |  |  | Placeholder; default `NULL::character varying` |
+| `inputfieldvalidation` | Input field validation | character varying(2000) |  |  |  | Input field validation query; default `NULL::character varying` |
+| `ad_fieldstyle_id` | Field Style | numeric(10,0) | → [AD_STYLE](../../../source/data-model/ad/ad_style.md) |  |  | Field CSS Style; default `NULL::numeric` |
+| `isautocomplete` | Auto complete | character(1) |  |  | `N` No, `Y` Yes | Automatic completion for text fields; default `NULL::bpchar` |
+| `ad_userdef_info_id` | User defined Info Window | numeric(10,0) | → [AD_USERDEF_INFO](../../../source/data-model/ad/ad_userdef_info.md) | yes |  | User defined Info Window |
+| `isqueryafterchange` | Query After Change | character(1) |  |  | `N` No, `Y` Yes | Issues a query request after the user has made changes to the field; default `NULL::bpchar` |
 
 ## Check constraints
 
@@ -90,6 +90,33 @@ erDiagram
   AD_USERDEF_INFO ||--o{ AD_USERDEF_INFO_COLUMN : ""
   AD_VAL_RULE ||--o{ AD_USERDEF_INFO_COLUMN : ""
 ```
+
+## Codes
+
+The values the application's code names for 7 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ISAUTOCOMPLETE` | `N` | No |
+| `ISAUTOCOMPLETE` | `Y` | Yes |
+| `ISDISPLAYED` | `N` | No |
+| `ISDISPLAYED` | `Y` | Yes |
+| `ISMANDATORY` | `N` | No |
+| `ISMANDATORY` | `Y` | Yes |
+| `ISQUERYAFTERCHANGE` | `N` | No |
+| `ISQUERYAFTERCHANGE` | `Y` | Yes |
+| `ISQUERYCRITERIA` | `N` | No |
+| `ISQUERYCRITERIA` | `Y` | Yes |
+| `ISREADONLY` | `N` | No |
+| `ISREADONLY` | `Y` | Yes |
+| `QUERYOPERATOR` | `!=` | != |
+| `QUERYOPERATOR` | `<` | &lt; |
+| `QUERYOPERATOR` | `<=` | &lt;= |
+| `QUERYOPERATOR` | `=` | = |
+| `QUERYOPERATOR` | `>` | &gt; |
+| `QUERYOPERATOR` | `>=` | &gt;= |
+| `QUERYOPERATOR` | `LIKE` | Full Like |
+| `QUERYOPERATOR` | `Like` | Like |
 
 ## How it changes
 
@@ -129,8 +156,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-09-29T07:30 | i7.1z | `add_column` | QueryFunction | IDEMPIERE-4459 |
 | 2020-09-29T07:30 | i7.1z | `add_column` | DisplayLogic | IDEMPIERE-4459 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_userdef_info_column.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

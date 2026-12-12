@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.66d547
+version: 2.c9a808
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_INVENTORY
@@ -22,45 +22,45 @@ Application model: `org.compiere.model.X_M_Inventory`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_inventory_id` | numeric(10,0) | PK | yes | Phys.Inventory |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `m_warehouse_id` | numeric(10,0) |  |  | Warehouse | [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
-| `movementdate` | timestamp without time zone |  | yes | Movement Date |  |  |  |
-| `posted` | character(1) |  | yes | Posted |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `updateqty` | character(1) |  |  | Update Quantities |  |  |  |
-| `generatelist` | character(1) |  |  | Generate List |  |  |  |
-| `m_perpetualinv_id` | numeric(10,0) |  |  | Perpetual Inventory | [M_PERPETUALINV](../../../source/data-model/m/m_perpetualinv.md) |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `isapproved` | character(1) |  | yes | Approved |  |  |  |
-| `docstatus` | character(2) |  | yes | Document Status |  |  |  |
-| `docaction` | character(2) |  | yes | Document Action |  |  |  |
-| `approvalamt` | numeric |  |  | Approval Amount |  |  |  |
-| `c_doctype_id` | numeric(10,0) |  | yes | Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `reversal_id` | numeric(10,0) |  |  | Reversal ID | [M_INVENTORY](../../../source/data-model/m/m_inventory.md) |  |  |
-| `processedon` | numeric |  |  | Processed On |  |  |  |
-| `m_inventory_uu` | character varying(36) |  |  | M_Inventory_UU |  |  |  |
-| `costingmethod` | character(1) |  |  | Costing Method |  |  |  |
-| `c_conversiontype_id` | numeric(10,0) |  |  | Currency Type | [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |  |  |
-| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
+35 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_inventory_id` | Phys.Inventory | numeric(10,0) | PK | yes |  | Parameters for a Physical Inventory |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `documentno` | Document No | character varying(30) |  | yes |  | Document sequence number of the document |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `m_warehouse_id` | Warehouse | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  | Storage Warehouse and Service Point |
+| `movementdate` | Movement Date | timestamp without time zone |  | yes |  | Date a product was moved in or out of inventory |
+| `posted` | Posted | character(1) |  | yes | `Y` yes, `N` no | Posting status; default `'N'::bpchar` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `updateqty` | Update Quantities | character(1) |  |  |  | Update Quantities; default `'N'::bpchar` |
+| `generatelist` | Generate List | character(1) |  |  |  | Generate List; default `'Y'::bpchar` |
+| `m_perpetualinv_id` | Perpetual Inventory | numeric(10,0) | → [M_PERPETUALINV](../../../source/data-model/m/m_perpetualinv.md) |  |  | Rules for generating physical inventory |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | User defined list element #1 |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #2 |
+| `isapproved` | Approved | character(1) |  | yes | `Y` yes, `N` no | Indicates if this document requires approval; default `'N'::bpchar` |
+| `docstatus` | Document Status | character(2) |  | yes | `??` Unknown, `AP` Approved, `CL` Closed, [9 more](#codes) | The current status of the document |
+| `docaction` | Document Action | character(2) |  | yes | `--` &lt;None&gt;, `AP` Approve, `CL` Close, [11 more](#codes) | The targeted status of the document |
+| `approvalamt` | Approval Amount | numeric |  |  |  | Document Approval Amount |
+| `c_doctype_id` | Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | yes |  | Document type or rules |
+| `reversal_id` | Reversal ID | numeric(10,0) | → [M_INVENTORY](../../../source/data-model/m/m_inventory.md) |  |  | ID of document reversal |
+| `processedon` | Processed On | numeric |  |  |  | The date+time (expressed in decimal format) when the document has been processed |
+| `m_inventory_uu` | M_Inventory_UU | character varying(36) |  |  |  | M_Inventory_UU; default `NULL::character varying` |
+| `costingmethod` | Costing Method | character(1) |  |  | `A` Average PO, `F` Fifo, `I` Average Invoice, [6 more](#codes) | Indicates how Costs will be calculated; default `NULL::bpchar` |
+| `c_conversiontype_id` | Currency Type | numeric(10,0) | → [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |  |  | Currency Conversion Rate Type; default `NULL::numeric` |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  | The Currency for this record; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -75,19 +75,21 @@ Application model: `org.compiere.model.X_M_Inventory`, access level 1 - Org.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | m_inventory.ad_org_id → ad_org.ad_org_id | NO ACTION |
-| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | m_inventory.c_activity_id → c_activity.c_activity_id | NO ACTION |
-| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | m_inventory.c_campaign_id → c_campaign.c_campaign_id | NO ACTION |
-| [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) | m_inventory.c_conversiontype_id → c_conversiontype.c_conversiontype_id | NO ACTION |
-| [C_CURRENCY](../../../source/data-model/c/c_currency.md) | m_inventory.c_currency_id → c_currency.c_currency_id | NO ACTION |
-| [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | m_inventory.c_doctype_id → c_doctype.c_doctype_id | NO ACTION |
-| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | m_inventory.user1_id → c_elementvalue.c_elementvalue_id | NO ACTION |
-| [C_PROJECT](../../../source/data-model/c/c_project.md) | m_inventory.c_project_id → c_project.c_project_id | NO ACTION |
-| [M_INVENTORY](../../../source/data-model/m/m_inventory.md) | m_inventory.reversal_id → m_inventory.m_inventory_id | NO ACTION |
-| [M_PERPETUALINV](../../../source/data-model/m/m_perpetualinv.md) | m_inventory.m_perpetualinv_id → m_perpetualinv.m_perpetualinv_id | NO ACTION |
-| [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | m_inventory.m_warehouse_id → m_warehouse.m_warehouse_id | NO ACTION |
+on delete: NO ACTION (all 11 rows).
+
+| table | columns |
+|---|---|
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | m_inventory.ad_org_id → ad_org.ad_org_id |
+| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | m_inventory.c_activity_id → c_activity.c_activity_id |
+| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | m_inventory.c_campaign_id → c_campaign.c_campaign_id |
+| [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) | m_inventory.c_conversiontype_id → c_conversiontype.c_conversiontype_id |
+| [C_CURRENCY](../../../source/data-model/c/c_currency.md) | m_inventory.c_currency_id → c_currency.c_currency_id |
+| [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | m_inventory.c_doctype_id → c_doctype.c_doctype_id |
+| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | m_inventory.user1_id → c_elementvalue.c_elementvalue_id |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | m_inventory.c_project_id → c_project.c_project_id |
+| [M_INVENTORY](../../../source/data-model/m/m_inventory.md) | m_inventory.reversal_id → m_inventory.m_inventory_id |
+| [M_PERPETUALINV](../../../source/data-model/m/m_perpetualinv.md) | m_inventory.m_perpetualinv_id → m_perpetualinv.m_perpetualinv_id |
+| [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | m_inventory.m_warehouse_id → m_warehouse.m_warehouse_id |
 
 **Declared — referenced by**
 
@@ -117,6 +119,48 @@ erDiagram
   M_PERPETUALINV ||--o{ M_INVENTORY : ""
   M_WAREHOUSE ||--o{ M_INVENTORY : ""
 ```
+
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `COSTINGMETHOD` | `A` | Average PO |
+| `COSTINGMETHOD` | `F` | Fifo |
+| `COSTINGMETHOD` | `I` | Average Invoice |
+| `COSTINGMETHOD` | `L` | Lifo |
+| `COSTINGMETHOD` | `S` | Standard Costing |
+| `COSTINGMETHOD` | `U` | User Defined |
+| `COSTINGMETHOD` | `i` | Last Invoice |
+| `COSTINGMETHOD` | `p` | Last PO Price |
+| `COSTINGMETHOD` | `x` | _ |
+| `DOCACTION` | `--` | &lt;None&gt; |
+| `DOCACTION` | `AP` | Approve |
+| `DOCACTION` | `CL` | Close |
+| `DOCACTION` | `CO` | Complete |
+| `DOCACTION` | `IN` | Invalidate |
+| `DOCACTION` | `PO` | Post |
+| `DOCACTION` | `PR` | Prepare |
+| `DOCACTION` | `RA` | Reverse - Accrual |
+| `DOCACTION` | `RC` | Reverse - Correct |
+| `DOCACTION` | `RE` | Re-activate |
+| `DOCACTION` | `RJ` | Reject |
+| `DOCACTION` | `VO` | Void |
+| `DOCACTION` | `WC` | Wait Complete |
+| `DOCACTION` | `XL` | Unlock |
+| `DOCSTATUS` | `??` | Unknown |
+| `DOCSTATUS` | `AP` | Approved |
+| `DOCSTATUS` | `CL` | Closed |
+| `DOCSTATUS` | `CO` | Completed |
+| `DOCSTATUS` | `DR` | Drafted |
+| `DOCSTATUS` | `IN` | Invalid |
+| `DOCSTATUS` | `IP` | In Progress |
+| `DOCSTATUS` | `NA` | Not Approved |
+| `DOCSTATUS` | `RE` | Reversed |
+| `DOCSTATUS` | `VO` | Voided |
+| `DOCSTATUS` | `WC` | Waiting Confirmation |
+| `DOCSTATUS` | `WP` | Waiting Payment |
 
 ## How it changes
 
@@ -164,8 +208,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.C_CostCenter_ID` | unexplained |
 | `model_column_missing` | `columns.C_Department_ID` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_inventory.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

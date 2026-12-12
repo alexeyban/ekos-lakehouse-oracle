@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.9eb2d7
+version: 2.4e5e65
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — HR
@@ -24,7 +24,7 @@ erDiagram
     identifier ad_rule_id FK "Rule"
     amount amount "Amount"
     identifier c_bpartner_id FK "Business Partner"
-    text columntype "Column Type"
+    code columntype "Column Type"
     identifier hr_attribute_acct FK "Payroll Attribute Account"
     identifier hr_attribute_id PK "Payroll Employee Attribute"
     identifier hr_concept_id FK "Payroll Concept"
@@ -43,7 +43,7 @@ erDiagram
     text hr_attribute_uu "HR_Attribute_UU"
   }
   HR_CONCEPT {
-    text accountsign "Account Sign"
+    code accountsign "Account Sign"
     flag isreadwrite "Read Write"
     flag isreceipt "Receipt"
     flag ispaid "Paid"
@@ -56,11 +56,11 @@ erDiagram
     flag isemployee "Employee"
     flag isprinted "Printed"
     flag isregistered "Registered"
-    text type "Type"
+    code type "Type"
     timestamp validfrom "Valid from"
     timestamp validto "Valid to"
     flag isdefault "Default"
-    text columntype "Column Type"
+    code columntype "Column Type"
     identifier ad_reference_id FK "Reference"
     number seqno "Sequence"
     text hr_concept_uu "HR_Concept_UU"
@@ -172,7 +172,7 @@ erDiagram
     identifier hr_process_id FK "Payroll Process"
     identifier c_bpartner_id FK "Business Partner"
     identifier hr_concept_id FK "Payroll Concept"
-    text columntype "Column Type"
+    code columntype "Column Type"
     identifier hr_department_id FK "Payroll Department"
     identifier hr_job_id FK "Payroll Job"
     identifier hr_movement_id PK "Payroll Movement"
@@ -196,7 +196,7 @@ erDiagram
     identifier pp_cost_collector_id FK "Manufacturing Cost Collector"
     identifier c_bp_group_id FK "Business Partner Group"
     identifier c_bp_bankaccount_id FK "Partner Bank Account"
-    text accountsign "Account Sign"
+    code accountsign "Account Sign"
     text hr_movement_uu "HR_Movement_UU"
   }
   HR_PAYROLL {
@@ -204,7 +204,7 @@ erDiagram
     identifier ad_printformat_id FK "Print Format"
     identifier c_charge_id FK "Charge"
     identifier hr_contract_id FK "Payroll Contract"
-    text paymentrule "Payment Rule"
+    code paymentrule "Payment Rule"
     flag processed "Processed"
     flag processing "Process Now"
     identifier hr_payroll_id PK "Payroll"
@@ -246,8 +246,8 @@ erDiagram
     identifier c_doctypetarget_id "Target Document Type"
     text columnsql "Column SQL"
     timestamp dateacct "Account Date"
-    text docaction "Document Action"
-    text docstatus "Document Status"
+    code docaction "Document Action"
+    code docstatus "Document Status"
     text documentno "Document No"
     identifier hr_department_id FK "Payroll Department"
     identifier hr_payroll_id FK "Payroll"
@@ -313,3 +313,5 @@ erDiagram
   HR_PROCESS |o--o{ HR_PROCESS : "Reversal ID"
   HR_PAYROLL ||--o{ HR_YEAR : "Payroll"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [HR_ATTRIBUTE.columntype](../../source/data-model/hr/hr_attribute.md#codes), [HR_CONCEPT.accountsign](../../source/data-model/hr/hr_concept.md#codes), [HR_CONCEPT.type](../../source/data-model/hr/hr_concept.md#codes), [HR_CONCEPT.columntype](../../source/data-model/hr/hr_concept.md#codes), [HR_MOVEMENT.columntype](../../source/data-model/hr/hr_movement.md#codes), [HR_MOVEMENT.accountsign](../../source/data-model/hr/hr_movement.md#codes), [HR_PAYROLL.paymentrule](../../source/data-model/hr/hr_payroll.md#codes), [HR_PROCESS.docaction](../../source/data-model/hr/hr_process.md#codes), [HR_PROCESS.docstatus](../../source/data-model/hr/hr_process.md#codes).

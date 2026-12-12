@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.7cfc4a
+version: 2.66cbe0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — S
@@ -56,7 +56,7 @@ Every column of area **S**. Allowed values come from code lists, the application
 | [S_RESOURCE](../../source/data-model/s/s_resource.md) | `dailycapacity` | numeric | yes | number | Daily Capacity | Daily Capacity |  |
 | [S_RESOURCE](../../source/data-model/s/s_resource.md) | `ismanufacturingresource` | character(1) | yes | flag | Manufacturing Resource | Manufacturing Resource | `Y`, `N`<br>check `ismanufacturingresource = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [S_RESOURCE](../../source/data-model/s/s_resource.md) | `waitingtime` | numeric | yes | number | Waiting Time | Workflow Simulation Waiting time |  |
-| [S_RESOURCE](../../source/data-model/s/s_resource.md) | `manufacturingresourcetype` | character(2) | yes | text | Manufacturing Resource Type | Manufacturing Resource Type |  |
+| [S_RESOURCE](../../source/data-model/s/s_resource.md) | `manufacturingresourcetype` | character(2) | yes | code | Manufacturing Resource Type | Manufacturing Resource Type | `PL` = Production Line; `PT` = Plant; `WC` = Work Center; `WS` = Work Station |
 | [S_RESOURCE](../../source/data-model/s/s_resource.md) | `queuingtime` | numeric | yes | number | Queuing Time | Queue time is the time a job waits at a work center before begin handled. |  |
 | [S_RESOURCE](../../source/data-model/s/s_resource.md) | `planninghorizon` | numeric(10,0) | yes | number | Planning Horizon | The planning horizon is the amount of time (Days) an organisation will look into the future when preparing a strategic plan. |  |
 | [S_RESOURCE](../../source/data-model/s/s_resource.md) | `s_resource_uu` | character varying(36) | yes | text | S_Resource_UU | S_Resource_UU |  |
@@ -135,8 +135,8 @@ Every column of area **S**. Allowed values come from code lists, the application
 | [S_TIMEEXPENSE](../../source/data-model/s/s_timeexpense.md) | `m_pricelist_id` | numeric(10,0) | no | identifier | Price List | Unique identifier of a Price List | → [M_PRICELIST](../../source/data-model/m/m_pricelist.md) |
 | [S_TIMEEXPENSE](../../source/data-model/s/s_timeexpense.md) | `m_warehouse_id` | numeric(10,0) | no | identifier | Warehouse | Storage Warehouse and Service Point | → [M_WAREHOUSE](../../source/data-model/m/m_warehouse.md) |
 | [S_TIMEEXPENSE](../../source/data-model/s/s_timeexpense.md) | `isapproved` | character(1) | no | flag | Approved | Indicates if this document requires approval | `Y`, `N` |
-| [S_TIMEEXPENSE](../../source/data-model/s/s_timeexpense.md) | `docstatus` | character(2) | no | text | Document Status | The current status of the document |  |
-| [S_TIMEEXPENSE](../../source/data-model/s/s_timeexpense.md) | `docaction` | character(2) | no | text | Document Action | The targeted status of the document |  |
+| [S_TIMEEXPENSE](../../source/data-model/s/s_timeexpense.md) | `docstatus` | character(2) | no | code | Document Status | The current status of the document | `??` = Unknown; `AP` = Approved; `CL` = Closed; `CO` = Completed; `DR` = Drafted; `IN` = Invalid; `IP` = In Progress; `NA` = Not Approved; [and 4 more](../../source/data-model/s/s_timeexpense.md#codes) |
+| [S_TIMEEXPENSE](../../source/data-model/s/s_timeexpense.md) | `docaction` | character(2) | no | code | Document Action | The targeted status of the document | `--` = &lt;None&gt;; `AP` = Approve; `CL` = Close; `CO` = Complete; `IN` = Invalidate; `PO` = Post; `PR` = Prepare; `RA` = Reverse - Accrual; [and 6 more](../../source/data-model/s/s_timeexpense.md#codes) |
 | [S_TIMEEXPENSE](../../source/data-model/s/s_timeexpense.md) | `approvalamt` | numeric | yes | amount | Approval Amount | Document Approval Amount |  |
 | [S_TIMEEXPENSE](../../source/data-model/s/s_timeexpense.md) | `s_timeexpense_uu` | character varying(36) | yes | text | S_TimeExpense_UU | S_TimeExpense_UU |  |
 | [S_TIMEEXPENSELINE](../../source/data-model/s/s_timeexpenseline.md) | `s_timeexpenseline_id` | numeric(10,0) | no | identifier | Expense Line | Time and Expense Report Line |  |

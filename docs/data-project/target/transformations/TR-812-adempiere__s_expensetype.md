@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0b7f44
+version: 2.9a708d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-812 ADEMPIERE__S_EXPENSETYPE
 
+How `silver_ADEMPIERE.S_EXPENSETYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-812 |
-| Input | `bronze_idem_ADEMPIERE.S_EXPENSETYPE` (from [ADEMPIERE.S_EXPENSETYPE](../../source/tables/adempiere.s_expensetype.md)) |
+| Input | `bronze_idem_ADEMPIERE.S_EXPENSETYPE` (from [ADEMPIERE.S_EXPENSETYPE](../../source/data-model/s/s_expensetype.md)) |
 | Output | `silver_ADEMPIERE.S_EXPENSETYPE` — [model page](../../target/silver/tables/adempiere__s_expensetype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,11 +46,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1662 | `silver_ADEMPIERE.S_EXPENSETYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_TAXCATEGORY_ID`, `C_UOM_ID`, `ISACTIVE`, `ISINVOICED`, `M_PRODUCT_CATEGORY_ID`, `NAME`, `S_EXPENSETYPE_ID`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (14 columns): not run 14 |
-| CON-2505 | `silver_ADEMPIERE.S_EXPENSETYPE` has one row per `S_EXPENSETYPE_ID`. | unique: not run |
-| CON-5831 | `ADEMPIERE__S_EXPENSETYPE`.`C_TAXCATEGORY_ID` references ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID". | relationships → ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID": not run |
-| CON-5832 | `ADEMPIERE__S_EXPENSETYPE`.`C_UOM_ID` references ADEMPIERE__C_UOM."C_UOM_ID". | relationships → ADEMPIERE__C_UOM."C_UOM_ID": not run |
-| CON-5833 | `ADEMPIERE__S_EXPENSETYPE`.`M_PRODUCT_CATEGORY_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
+| CON-2203 | `silver_ADEMPIERE.S_EXPENSETYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_TAXCATEGORY_ID`, `C_UOM_ID`, `ISACTIVE`, `ISINVOICED`, `M_PRODUCT_CATEGORY_ID`, `NAME`, `S_EXPENSETYPE_ID`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (14 columns): not run 14 |
+| CON-3046 | `silver_ADEMPIERE.S_EXPENSETYPE` has one row per `S_EXPENSETYPE_ID`. | unique: not run |
+| CON-6372 | `ADEMPIERE__S_EXPENSETYPE`.`C_TAXCATEGORY_ID` references ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID". | relationships → ADEMPIERE__C_TAXCATEGORY."C_TAXCATEGORY_ID": not run |
+| CON-6373 | `ADEMPIERE__S_EXPENSETYPE`.`C_UOM_ID` references ADEMPIERE__C_UOM."C_UOM_ID". | relationships → ADEMPIERE__C_UOM."C_UOM_ID": not run |
+| CON-6374 | `ADEMPIERE__S_EXPENSETYPE`.`M_PRODUCT_CATEGORY_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__s_expensetype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

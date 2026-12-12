@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.454c0b
+version: 2.95176c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_LANGUAGE
@@ -22,32 +22,32 @@ Application model: `org.compiere.model.X_AD_Language`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_language` | character varying(6) | PK | yes | Language |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `languageiso` | character(2) |  |  | ISO Language Code |  |  |  |
-| `countrycode` | character(2) |  |  | ISO Country Code |  |  |  |
-| `isbaselanguage` | character(1) |  | yes | Base Language |  |  |  |
-| `issystemlanguage` | character(1) |  | yes | System Language |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `ad_language_id` | numeric(10,0) |  | yes | Language ID |  |  |  |
-| `isdecimalpoint` | character(1) |  |  | Decimal Point |  |  |  |
-| `datepattern` | character varying(20) |  |  | Date Pattern |  |  |  |
-| `timepattern` | character varying(20) |  |  | Time Pattern |  |  |  |
-| `ad_language_uu` | character varying(36) |  |  | AD_Language_UU |  |  |  |
-| `isloginlocale` | character(1) |  |  | Login Locale |  |  |  |
-| `ad_printpaper_id` | numeric(10,0) |  |  | Print Paper | [AD_PRINTPAPER](../../../source/data-model/ad/ad_printpaper.md) |  |  |
-| `printname` | character varying(60) |  | yes | Print Text |  |  |  |
+22 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_language` | Language | character varying(6) | PK | yes |  | Language for this entity |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'N'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `languageiso` | ISO Language Code | character(2) |  |  |  | Lower-case two-letter ISO-3166 code - http://www.ics.uci.edu/pub/ietf/http/related/iso639.txt |
+| `countrycode` | ISO Country Code | character(2) |  |  |  | Upper-case two-letter alphanumeric ISO Country code according to ISO 3166-1 |
+| `isbaselanguage` | Base Language | character(1) |  | yes | `Y` yes, `N` no | The system information is maintained in this language; default `'N'::bpchar` |
+| `issystemlanguage` | System Language | character(1) |  | yes | `Y` yes, `N` no | The screens, etc. are maintained in this Language; default `'N'::bpchar` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `ad_language_id` | Language ID | numeric(10,0) |  | yes |  | Language ID |
+| `isdecimalpoint` | Decimal Point | character(1) |  |  | `Y` yes, `N` no | The number notation has a decimal point (no decimal comma) |
+| `datepattern` | Date Pattern | character varying(20) |  |  |  | Java Date Pattern |
+| `timepattern` | Time Pattern | character varying(20) |  |  |  | Java Time Pattern |
+| `ad_language_uu` | AD_Language_UU | character varying(36) |  |  |  | AD_Language_UU; default `NULL::character varying` |
+| `isloginlocale` | Login Locale | character(1) |  |  | `Y` yes, `N` no | Login Locale; default `'N'::bpchar` |
+| `ad_printpaper_id` | Print Paper | numeric(10,0) | → [AD_PRINTPAPER](../../../source/data-model/ad/ad_printpaper.md) |  |  | Printer paper definition; default `NULL::numeric` |
+| `printname` | Print Text | character varying(60) |  | yes |  | The label text to be printed on a document or correspondence.; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -207,22 +207,24 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |  |  |
-| routine | `c_invoice_linetax_vt` | read |  |  |
-| routine | `c_order_linetax_vt` | read |  |  |
-| routine | `c_payselection_check_vt` | read |  |  |
-| routine | `c_payselection_remittance_vt` | read |  |  |
-| routine | `c_project_details_vt` | read |  |  |
-| routine | `c_rfqresponse_vt` | read |  |  |
-| routine | `c_rfqresponseline_vt` | read |  |  |
-| routine | `c_rfqresponselineqty_vt` | read |  |  |
-| routine | [nextBusinessDay](../../../source/logic/nextbusinessday.md) | read |  |  |
-| routine | [nextbusinessday](../../../source/logic/nextbusinessday.md) | read |  |  |
+declared: read (all 14 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.ui` |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) |
+| routine | `c_invoice_linetax_vt` |
+| routine | `c_order_linetax_vt` |
+| routine | `c_payselection_check_vt` |
+| routine | `c_payselection_remittance_vt` |
+| routine | `c_project_details_vt` |
+| routine | `c_rfqresponse_vt` |
+| routine | `c_rfqresponseline_vt` |
+| routine | `c_rfqresponselineqty_vt` |
+| routine | [nextBusinessDay](../../../source/logic/nextbusinessday.md) |
+| routine | [nextbusinessday](../../../source/logic/nextbusinessday.md) |
 
 ## Schema history
 
@@ -246,8 +248,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | AD_LANGUAGE | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_language.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

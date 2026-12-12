@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.2968d3
+version: 2.ee3fc0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-732 ADEMPIERE__PA_COLORSCHEMA
 
+How `silver_ADEMPIERE.PA_COLORSCHEMA` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-732 |
-| Input | `bronze_idem_ADEMPIERE.PA_COLORSCHEMA` (from [ADEMPIERE.PA_COLORSCHEMA](../../source/tables/adempiere.pa_colorschema.md)) |
+| Input | `bronze_idem_ADEMPIERE.PA_COLORSCHEMA` (from [ADEMPIERE.PA_COLORSCHEMA](../../source/data-model/pa/pa_colorschema.md)) |
 | Output | `silver_ADEMPIERE.PA_COLORSCHEMA` — [model page](../../target/silver/tables/adempiere__pa_colorschema.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,13 +45,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1582 | `silver_ADEMPIERE.PA_COLORSCHEMA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PRINTCOLOR1_ID`, `AD_PRINTCOLOR2_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `MARK1PERCENT`, `MARK2PERCENT`, `NAME`, `PA_COLORSCHEMA_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2425 | `silver_ADEMPIERE.PA_COLORSCHEMA` has one row per `PA_COLORSCHEMA_ID`. | unique: not run |
-| CON-5471 | `ADEMPIERE__PA_COLORSCHEMA`.`AD_PRINTCOLOR1_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
-| CON-5472 | `ADEMPIERE__PA_COLORSCHEMA`.`AD_PRINTCOLOR2_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
-| CON-5473 | `ADEMPIERE__PA_COLORSCHEMA`.`AD_PRINTCOLOR3_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
-| CON-5474 | `ADEMPIERE__PA_COLORSCHEMA`.`AD_PRINTCOLOR4_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
-| CON-5475 | `ADEMPIERE__PA_COLORSCHEMA`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
+| CON-2123 | `silver_ADEMPIERE.PA_COLORSCHEMA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PRINTCOLOR1_ID`, `AD_PRINTCOLOR2_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `MARK1PERCENT`, `MARK2PERCENT`, `NAME`, `PA_COLORSCHEMA_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2966 | `silver_ADEMPIERE.PA_COLORSCHEMA` has one row per `PA_COLORSCHEMA_ID`. | unique: not run |
+| CON-6012 | `ADEMPIERE__PA_COLORSCHEMA`.`AD_PRINTCOLOR1_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
+| CON-6013 | `ADEMPIERE__PA_COLORSCHEMA`.`AD_PRINTCOLOR2_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
+| CON-6014 | `ADEMPIERE__PA_COLORSCHEMA`.`AD_PRINTCOLOR3_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
+| CON-6015 | `ADEMPIERE__PA_COLORSCHEMA`.`AD_PRINTCOLOR4_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
+| CON-6016 | `ADEMPIERE__PA_COLORSCHEMA`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pa_colorschema-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

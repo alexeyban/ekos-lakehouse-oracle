@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c17f3a
+version: 2.17563f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-611 ADEMPIERE__M_ATTRIBUTESETEXCLUDE
 
+How `silver_ADEMPIERE.M_ATTRIBUTESETEXCLUDE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-611 |
-| Input | `bronze_idem_ADEMPIERE.M_ATTRIBUTESETEXCLUDE` (from [ADEMPIERE.M_ATTRIBUTESETEXCLUDE](../../source/tables/adempiere.m_attributesetexclude.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_ATTRIBUTESETEXCLUDE` (from [ADEMPIERE.M_ATTRIBUTESETEXCLUDE](../../source/data-model/m/m_attributesetexclude.md)) |
 | Output | `silver_ADEMPIERE.M_ATTRIBUTESETEXCLUDE` — [model page](../../target/silver/tables/adempiere__m_attributesetexclude.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1461 | `silver_ADEMPIERE.M_ATTRIBUTESETEXCLUDE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSOTRX`, `M_ATTRIBUTESETEXCLUDE_ID`, `M_ATTRIBUTESET_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2304 | `silver_ADEMPIERE.M_ATTRIBUTESETEXCLUDE` has one row per `M_ATTRIBUTESETEXCLUDE_ID`. | unique: not run |
-| CON-4937 | `ADEMPIERE__M_ATTRIBUTESETEXCLUDE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-4938 | `ADEMPIERE__M_ATTRIBUTESETEXCLUDE`.`M_ATTRIBUTESET_ID` references ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID". | relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID": not run |
+| CON-2002 | `silver_ADEMPIERE.M_ATTRIBUTESETEXCLUDE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSOTRX`, `M_ATTRIBUTESETEXCLUDE_ID`, `M_ATTRIBUTESET_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2845 | `silver_ADEMPIERE.M_ATTRIBUTESETEXCLUDE` has one row per `M_ATTRIBUTESETEXCLUDE_ID`. | unique: not run |
+| CON-5478 | `ADEMPIERE__M_ATTRIBUTESETEXCLUDE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-5479 | `ADEMPIERE__M_ATTRIBUTESETEXCLUDE`.`M_ATTRIBUTESET_ID` references ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID". | relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_attributesetexclude-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

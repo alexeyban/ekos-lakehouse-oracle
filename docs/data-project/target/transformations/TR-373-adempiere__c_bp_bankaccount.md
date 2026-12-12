@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f82cba
+version: 2.38af3f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-373 ADEMPIERE__C_BP_BANKACCOUNT
 
+How `silver_ADEMPIERE.C_BP_BANKACCOUNT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-373 |
-| Input | `bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT` (from [ADEMPIERE.C_BP_BANKACCOUNT](../../source/tables/adempiere.c_bp_bankaccount.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT` (from [ADEMPIERE.C_BP_BANKACCOUNT](../../source/data-model/c/c_bp_bankaccount.md)) |
 | Output | `silver_ADEMPIERE.C_BP_BANKACCOUNT` — [model page](../../target/silver/tables/adempiere__c_bp_bankaccount.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,17 +46,17 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-253 | `ADEMPIERE__C_BP_BANKACCOUNT`.`BANKACCOUNTTYPE`: accepted_values ['B', 'C', 'D', 'S'] (from application code). | accepted_values ['B', 'C', 'D', 'S']: not run |
-| BR-254 | `ADEMPIERE__C_BP_BANKACCOUNT`.`BPBANKACCTUSE`: accepted_values ['B', 'D', 'N', 'T'] (from application code). | accepted_values ['B', 'D', 'N', 'T']: not run |
-| BR-255 | `ADEMPIERE__C_BP_BANKACCOUNT`.`CREDITCARDTYPE`: accepted_values ['A', 'C', 'D', 'M', 'N', 'P', 'V'] (from application code). | accepted_values ['A', 'C', 'D', 'M', 'N', 'P', 'V']: not run |
-| BR-256 | `ADEMPIERE__C_BP_BANKACCOUNT`.`R_AVSADDR`: accepted_values ['N', 'X', 'Y'] (from application code). | accepted_values ['N', 'X', 'Y']: not run |
-| BR-257 | `ADEMPIERE__C_BP_BANKACCOUNT`.`R_AVSZIP`: accepted_values ['N', 'X', 'Y'] (from application code). | accepted_values ['N', 'X', 'Y']: not run |
-| CON-1225 | `silver_ADEMPIERE.C_BP_BANKACCOUNT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_BP_BANKACCOUNT_ID`, `ISACH`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2069 | `silver_ADEMPIERE.C_BP_BANKACCOUNT` has one row per `C_BP_BANKACCOUNT_ID`. | unique: not run |
-| CON-3897 | `ADEMPIERE__C_BP_BANKACCOUNT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3898 | `ADEMPIERE__C_BP_BANKACCOUNT`.`C_BANK_ID` references ADEMPIERE__C_BANK."C_BANK_ID". | relationships → ADEMPIERE__C_BANK."C_BANK_ID": not run |
-| CON-3899 | `ADEMPIERE__C_BP_BANKACCOUNT`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3900 | `ADEMPIERE__C_BP_BANKACCOUNT`.`C_PAYMENTPROCESSOR_ID` references ADEMPIERE__C_PAYMENTPROCESSOR."C_PAYMENTPROCESSOR_ID". | relationships → ADEMPIERE__C_PAYMENTPROCESSOR."C_PAYMENTPROCESSOR_ID": not run |
+| CON-1766 | `silver_ADEMPIERE.C_BP_BANKACCOUNT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_BP_BANKACCOUNT_ID`, `ISACH`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-253 | `ADEMPIERE__C_BP_BANKACCOUNT`.`BANKACCOUNTTYPE`: accepted values `B` Cash, `C` Checking, `D` Card, `S` Savings (from application code). | accepted values `B` Cash, `C` Checking, `D` Card, `S` Savings: not run |
+| CON-254 | `ADEMPIERE__C_BP_BANKACCOUNT`.`BPBANKACCTUSE`: accepted values `B` Both, `D` Direct Debit, `N` None, `T` Direct Deposit (from application code). | accepted values `B` Both, `D` Direct Debit, `N` None, `T` Direct Deposit: not run |
+| CON-255 | `ADEMPIERE__C_BP_BANKACCOUNT`.`CREDITCARDTYPE`: accepted values `A` Amex, `C` ATM, `D` Diners, `M` MasterCard, `N` Discover, `P` Purchase Card, `V` Visa (from application code). | accepted values `A` Amex, `C` ATM, `D` Diners, `M` MasterCard, `N` Discover, `P` Purchase Card, `V` Visa: not run |
+| CON-256 | `ADEMPIERE__C_BP_BANKACCOUNT`.`R_AVSADDR`: accepted values `N` No Match, `X` Unavailable, `Y` Match (from application code). | accepted values `N` No Match, `X` Unavailable, `Y` Match: not run |
+| CON-257 | `ADEMPIERE__C_BP_BANKACCOUNT`.`R_AVSZIP`: accepted values `N` No Match, `X` Unavailable, `Y` Match (from application code). | accepted values `N` No Match, `X` Unavailable, `Y` Match: not run |
+| CON-2610 | `silver_ADEMPIERE.C_BP_BANKACCOUNT` has one row per `C_BP_BANKACCOUNT_ID`. | unique: not run |
+| CON-4438 | `ADEMPIERE__C_BP_BANKACCOUNT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-4439 | `ADEMPIERE__C_BP_BANKACCOUNT`.`C_BANK_ID` references ADEMPIERE__C_BANK."C_BANK_ID". | relationships → ADEMPIERE__C_BANK."C_BANK_ID": not run |
+| CON-4440 | `ADEMPIERE__C_BP_BANKACCOUNT`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-4441 | `ADEMPIERE__C_BP_BANKACCOUNT`.`C_PAYMENTPROCESSOR_ID` references ADEMPIERE__C_PAYMENTPROCESSOR."C_PAYMENTPROCESSOR_ID". | relationships → ADEMPIERE__C_PAYMENTPROCESSOR."C_PAYMENTPROCESSOR_ID": not run |
 
 ## Error handling
 
@@ -68,8 +70,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_bp_bankaccount-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

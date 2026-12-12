@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.1a3abe
+version: 2.ab9afe
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-662 ADEMPIERE__M_MOVEMENTLINECONFIRM
 
+How `silver_ADEMPIERE.M_MOVEMENTLINECONFIRM` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-662 |
-| Input | `bronze_idem_ADEMPIERE.M_MOVEMENTLINECONFIRM` (from [ADEMPIERE.M_MOVEMENTLINECONFIRM](../../source/tables/adempiere.m_movementlineconfirm.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_MOVEMENTLINECONFIRM` (from [ADEMPIERE.M_MOVEMENTLINECONFIRM](../../source/data-model/m/m_movementlineconfirm.md)) |
 | Output | `silver_ADEMPIERE.M_MOVEMENTLINECONFIRM` — [model page](../../target/silver/tables/adempiere__m_movementlineconfirm.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,11 +46,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1512 | `silver_ADEMPIERE.M_MOVEMENTLINECONFIRM`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CONFIRMEDQTY`, `CREATED`, `CREATEDBY`, `DIFFERENCEQTY`, `ISACTIVE`, `M_MOVEMENTCONFIRM_ID`, `M_MOVEMENTLINECONFIRM_ID`, `M_MOVEMENTLINE_ID`, `PROCESSED`, `SCRAPPEDQTY`, `TARGETQTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
-| CON-2355 | `silver_ADEMPIERE.M_MOVEMENTLINECONFIRM` has one row per `M_MOVEMENTLINECONFIRM_ID`. | unique: not run |
-| CON-5165 | `ADEMPIERE__M_MOVEMENTLINECONFIRM`.`M_INVENTORYLINE_ID` references ADEMPIERE__M_INVENTORYLINE."M_INVENTORYLINE_ID". | relationships → ADEMPIERE__M_INVENTORYLINE."M_INVENTORYLINE_ID": not run |
-| CON-5166 | `ADEMPIERE__M_MOVEMENTLINECONFIRM`.`M_MOVEMENTCONFIRM_ID` references ADEMPIERE__M_MOVEMENTCONFIRM."M_MOVEMENTCONFIRM_ID". | relationships → ADEMPIERE__M_MOVEMENTCONFIRM."M_MOVEMENTCONFIRM_ID": not run |
-| CON-5167 | `ADEMPIERE__M_MOVEMENTLINECONFIRM`.`M_MOVEMENTLINE_ID` references ADEMPIERE__M_MOVEMENTLINE."M_MOVEMENTLINE_ID". | relationships → ADEMPIERE__M_MOVEMENTLINE."M_MOVEMENTLINE_ID": not run |
+| CON-2053 | `silver_ADEMPIERE.M_MOVEMENTLINECONFIRM`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CONFIRMEDQTY`, `CREATED`, `CREATEDBY`, `DIFFERENCEQTY`, `ISACTIVE`, `M_MOVEMENTCONFIRM_ID`, `M_MOVEMENTLINECONFIRM_ID`, `M_MOVEMENTLINE_ID`, `PROCESSED`, `SCRAPPEDQTY`, `TARGETQTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
+| CON-2896 | `silver_ADEMPIERE.M_MOVEMENTLINECONFIRM` has one row per `M_MOVEMENTLINECONFIRM_ID`. | unique: not run |
+| CON-5706 | `ADEMPIERE__M_MOVEMENTLINECONFIRM`.`M_INVENTORYLINE_ID` references ADEMPIERE__M_INVENTORYLINE."M_INVENTORYLINE_ID". | relationships → ADEMPIERE__M_INVENTORYLINE."M_INVENTORYLINE_ID": not run |
+| CON-5707 | `ADEMPIERE__M_MOVEMENTLINECONFIRM`.`M_MOVEMENTCONFIRM_ID` references ADEMPIERE__M_MOVEMENTCONFIRM."M_MOVEMENTCONFIRM_ID". | relationships → ADEMPIERE__M_MOVEMENTCONFIRM."M_MOVEMENTCONFIRM_ID": not run |
+| CON-5708 | `ADEMPIERE__M_MOVEMENTLINECONFIRM`.`M_MOVEMENTLINE_ID` references ADEMPIERE__M_MOVEMENTLINE."M_MOVEMENTLINE_ID". | relationships → ADEMPIERE__M_MOVEMENTLINE."M_MOVEMENTLINE_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_movementlineconfirm-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

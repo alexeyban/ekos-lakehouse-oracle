@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.aaf2b0
+version: 2.9b8742
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_REGION
 
+The silver table `silver_ADEMPIERE.C_REGION` holds the source table `ADEMPIERE.C_REGION` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_REGION](../../../source/tables/adempiere.c_region.md) |
+| Source | [ADEMPIERE.C_REGION](../../../source/data-model/c/c_region.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_REGION` |
 | Relation | `silver_ADEMPIERE.C_REGION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_REGION.sql` |
@@ -27,40 +29,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_REGION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_REGION.C_REGION_ID](../../../source/tables/adempiere.c_region.md) | `latest."c_region_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_REGION.AD_CLIENT_ID](../../../source/tables/adempiere.c_region.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_REGION.AD_ORG_ID](../../../source/tables/adempiere.c_region.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_REGION.ISACTIVE](../../../source/tables/adempiere.c_region.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_REGION.CREATED](../../../source/tables/adempiere.c_region.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_REGION.CREATEDBY](../../../source/tables/adempiere.c_region.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_REGION.UPDATED](../../../source/tables/adempiere.c_region.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_REGION.UPDATEDBY](../../../source/tables/adempiere.c_region.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_REGION.NAME](../../../source/tables/adempiere.c_region.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_REGION.DESCRIPTION](../../../source/tables/adempiere.c_region.md) | `latest."description"` |
-| `C_COUNTRY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | [ADEMPIERE.C_REGION.C_COUNTRY_ID](../../../source/tables/adempiere.c_region.md) | `latest."c_country_id"` |
-| `ISDEFAULT` | `boolean` |  |  | [ADEMPIERE.C_REGION.ISDEFAULT](../../../source/tables/adempiere.c_region.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_REGION_UU` | `varchar` |  |  | [ADEMPIERE.C_REGION.C_REGION_UU](../../../source/tables/adempiere.c_region.md) | `latest."c_region_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_REGION_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_REGION.C_REGION_ID](../../../source/data-model/c/c_region.md) | `latest."c_region_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_REGION.AD_CLIENT_ID](../../../source/data-model/c/c_region.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_REGION.AD_ORG_ID](../../../source/data-model/c/c_region.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_REGION.ISACTIVE](../../../source/data-model/c/c_region.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_REGION.CREATED](../../../source/data-model/c/c_region.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_REGION.CREATEDBY](../../../source/data-model/c/c_region.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_REGION.UPDATED](../../../source/data-model/c/c_region.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_REGION.UPDATEDBY](../../../source/data-model/c/c_region.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_REGION.NAME](../../../source/data-model/c/c_region.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_REGION.DESCRIPTION](../../../source/data-model/c/c_region.md) | `latest."description"` |
+| `C_COUNTRY_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | [ADEMPIERE.C_REGION.C_COUNTRY_ID](../../../source/data-model/c/c_region.md) | `latest."c_country_id"` |
+| `ISDEFAULT` | `boolean` |  | [ADEMPIERE.C_REGION.ISDEFAULT](../../../source/data-model/c/c_region.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_REGION_UU` | `varchar` |  | [ADEMPIERE.C_REGION.C_REGION_UU](../../../source/data-model/c/c_region.md) | `latest."c_region_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_REGION_ID` | unique | primary-key | the source's primary key | — |
-| `C_REGION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_REGIONCLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_REGIONORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `C_COUNTRY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_COUNTRY_ID` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | foreign-key | foreign key CCOUNTRY_CREGION | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_REGION_ID` | unique | primary-key | the source's primary key |
+| `C_REGION_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_REGIONCLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_REGIONORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `C_COUNTRY_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_COUNTRY_ID` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | foreign-key | foreign key CCOUNTRY_CREGION |
 
 ## SQL
 

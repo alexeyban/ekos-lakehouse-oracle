@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.417a92
+version: 2.bd1894
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — CM
@@ -93,21 +93,21 @@ erDiagram
     identifier cm_chat_id PK "Chat"
     identifier ad_table_id FK "Table"
     identifier record_id "Record ID"
-    text confidentialtype "Confidentiality"
+    code confidentialtype "Confidentiality"
     identifier cm_chattype_id FK "Chat Type"
-    text moderationtype "Moderation Type"
+    code moderationtype "Moderation Type"
     text cm_chat_uu "CM_Chat_UU"
     text record_uu "Record UUID"
   }
   CM_CHATENTRY {
     identifier cm_chatentry_id PK "Chat Entry"
     identifier cm_chat_id FK "Chat"
-    text confidentialtype "Confidentiality"
+    code confidentialtype "Confidentiality"
     text characterdata "Character Data"
     identifier cm_chatentryparent_id "Chat Entry Parent"
     identifier cm_chatentrygrandparent_id FK "Chat Entry Grandparent"
-    text chatentrytype "Chat Entry Type"
-    text moderatorstatus "Moderation Status"
+    code chatentrytype "Chat Entry Type"
+    code moderatorstatus "Moderation Status"
     text subject "Subject"
     identifier ad_user_id FK "User/Contact"
     text cm_chatentry_uu "CM_ChatEntry_UU"
@@ -115,7 +115,7 @@ erDiagram
   CM_CHATTYPE {
     identifier cm_chattype_id PK "Chat Type"
     identifier ad_table_id FK "Table"
-    text moderationtype "Moderation Type"
+    code moderationtype "Moderation Type"
     text cm_chattype_uu "CM_ChatType_UU"
   }
   CM_CHATTYPEUPDATE {
@@ -356,3 +356,5 @@ erDiagram
 ```
 
 7 more table(s) of this area are not drawn (the best connected are): [CM_CONTAINER_ELEMENT_TRL](../../source/data-model/cm/cm_container_element_trl.md), [CM_CONTAINER_TRL](../../source/data-model/cm/cm_container_trl.md), [CM_CONTAINER_URL](../../source/data-model/cm/cm_container_url.md), [CM_CSTAGE_ELEMENT_TRL](../../source/data-model/cm/cm_cstage_element_trl.md), [CM_CSTAGE_TRL](../../source/data-model/cm/cm_cstage_trl.md), [CM_NEWSITEM](../../source/data-model/cm/cm_newsitem.md), [CM_WIKITOKEN](../../source/data-model/cm/cm_wikitoken.md).
+
+**Coded columns** (their values and meanings are on the table page): [CM_CHAT.confidentialtype](../../source/data-model/cm/cm_chat.md#codes), [CM_CHAT.moderationtype](../../source/data-model/cm/cm_chat.md#codes), [CM_CHATENTRY.confidentialtype](../../source/data-model/cm/cm_chatentry.md#codes), [CM_CHATENTRY.chatentrytype](../../source/data-model/cm/cm_chatentry.md#codes), [CM_CHATENTRY.moderatorstatus](../../source/data-model/cm/cm_chatentry.md#codes), [CM_CHATTYPE.moderationtype](../../source/data-model/cm/cm_chattype.md#codes).

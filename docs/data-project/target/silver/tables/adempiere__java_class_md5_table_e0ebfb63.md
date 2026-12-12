@@ -6,14 +6,16 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.9c6b7d
+version: 2.30bf30
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__JAVA_CLASS_MD5_TABLE_e0ebfb63
+
+The silver table `silver_ADEMPIERE.JAVA_CLASS_MD5_TABLE_5138513d` holds its inputs cleaned and typed for use: 2 column(s) checked by 0 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
 
 |  |  |
 |---|---|

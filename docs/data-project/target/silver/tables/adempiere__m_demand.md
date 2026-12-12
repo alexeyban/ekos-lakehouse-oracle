@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.34c65a
+version: 2.045667
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_DEMAND
 
+The silver table `silver_ADEMPIERE.M_DEMAND` holds the source table `ADEMPIERE.M_DEMAND` cleaned and typed for use: 16 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_DEMAND](../../../source/tables/adempiere.m_demand.md) |
+| Source | [ADEMPIERE.M_DEMAND](../../../source/data-model/m/m_demand.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_DEMAND` |
 | Relation | `silver_ADEMPIERE.M_DEMAND` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_DEMAND.sql` |
@@ -26,44 +28,44 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_DEMAND_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_DEMAND.M_DEMAND_ID](../../../source/tables/adempiere.m_demand.md) | `latest."m_demand_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_DEMAND.AD_CLIENT_ID](../../../source/tables/adempiere.m_demand.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_DEMAND.AD_ORG_ID](../../../source/tables/adempiere.m_demand.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_DEMAND.ISACTIVE](../../../source/tables/adempiere.m_demand.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_DEMAND.CREATED](../../../source/tables/adempiere.m_demand.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_DEMAND.CREATEDBY](../../../source/tables/adempiere.m_demand.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_DEMAND.UPDATED](../../../source/tables/adempiere.m_demand.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_DEMAND.UPDATEDBY](../../../source/tables/adempiere.m_demand.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_DEMAND.NAME](../../../source/tables/adempiere.m_demand.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_DEMAND.DESCRIPTION](../../../source/tables/adempiere.m_demand.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.M_DEMAND.HELP](../../../source/tables/adempiere.m_demand.md) | `latest."help"` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.M_DEMAND.ISDEFAULT](../../../source/tables/adempiere.m_demand.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_CALENDAR_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | [ADEMPIERE.M_DEMAND.C_CALENDAR_ID](../../../source/tables/adempiere.m_demand.md) | `latest."c_calendar_id"` |
-| `C_YEAR_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_YEAR."C_YEAR_ID" | [ADEMPIERE.M_DEMAND.C_YEAR_ID](../../../source/tables/adempiere.m_demand.md) | `latest."c_year_id"` |
-| `PROCESSING` | `boolean` |  |  | [ADEMPIERE.M_DEMAND.PROCESSING](../../../source/tables/adempiere.m_demand.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_DEMAND_UU` | `varchar` |  |  | [ADEMPIERE.M_DEMAND.M_DEMAND_UU](../../../source/tables/adempiere.m_demand.md) | `latest."m_demand_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_DEMAND_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_DEMAND.M_DEMAND_ID](../../../source/data-model/m/m_demand.md) | `latest."m_demand_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_DEMAND.AD_CLIENT_ID](../../../source/data-model/m/m_demand.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_DEMAND.AD_ORG_ID](../../../source/data-model/m/m_demand.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_DEMAND.ISACTIVE](../../../source/data-model/m/m_demand.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_DEMAND.CREATED](../../../source/data-model/m/m_demand.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_DEMAND.CREATEDBY](../../../source/data-model/m/m_demand.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_DEMAND.UPDATED](../../../source/data-model/m/m_demand.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_DEMAND.UPDATEDBY](../../../source/data-model/m/m_demand.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_DEMAND.NAME](../../../source/data-model/m/m_demand.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_DEMAND.DESCRIPTION](../../../source/data-model/m/m_demand.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.M_DEMAND.HELP](../../../source/data-model/m/m_demand.md) | `latest."help"` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.M_DEMAND.ISDEFAULT](../../../source/data-model/m/m_demand.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_CALENDAR_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | [ADEMPIERE.M_DEMAND.C_CALENDAR_ID](../../../source/data-model/m/m_demand.md) | `latest."c_calendar_id"` |
+| `C_YEAR_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_YEAR."C_YEAR_ID" | [ADEMPIERE.M_DEMAND.C_YEAR_ID](../../../source/data-model/m/m_demand.md) | `latest."c_year_id"` |
+| `PROCESSING` | `boolean` |  | [ADEMPIERE.M_DEMAND.PROCESSING](../../../source/data-model/m/m_demand.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_DEMAND_UU` | `varchar` |  | [ADEMPIERE.M_DEMAND.M_DEMAND_UU](../../../source/data-model/m/m_demand.md) | `latest."m_demand_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_DEMAND_ID` | unique | primary-key | the source's primary key | — |
-| `M_DEMAND_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CALENDAR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CALENDAR_ID` | relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | foreign-key | foreign key CCALENDAR_MDEMAND | — |
-| `C_YEAR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_YEAR_ID` | relationships → ADEMPIERE__C_YEAR."C_YEAR_ID" | foreign-key | foreign key CYEAR_MDEMAND | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_DEMAND_ID` | unique | primary-key | the source's primary key |
+| `M_DEMAND_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
+| `C_CALENDAR_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_CALENDAR_ID` | relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | foreign-key | foreign key CCALENDAR_MDEMAND |
+| `C_YEAR_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_YEAR_ID` | relationships → ADEMPIERE__C_YEAR."C_YEAR_ID" | foreign-key | foreign key CYEAR_MDEMAND |
 
 ## SQL
 

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.4e55cd
+version: 2.60fc52
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__A_REGISTRATIONVALUE
 
+The silver table `silver_ADEMPIERE.A_REGISTRATIONVALUE` holds the source table `ADEMPIERE.A_REGISTRATIONVALUE` cleaned and typed for use: 12 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.A_REGISTRATIONVALUE](../../../source/tables/adempiere.a_registrationvalue.md) |
+| Source | [ADEMPIERE.A_REGISTRATIONVALUE](../../../source/data-model/a/a_registrationvalue.md) |
 | Bronze | `bronze_idem_ADEMPIERE.A_REGISTRATIONVALUE` |
 | Relation | `silver_ADEMPIERE.A_REGISTRATIONVALUE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__A_REGISTRATIONVALUE.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `A_REGISTRATION_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__A_REGISTRATION."A_REGISTRATION_ID" | [ADEMPIERE.A_REGISTRATIONVALUE.A_REGISTRATION_ID](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."a_registration_id"` |
-| `A_REGISTRATIONATTRIBUTE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__A_REGISTRATIONATTRIBUTE."A_REGISTRATIONATTRIBUTE_ID" | [ADEMPIERE.A_REGISTRATIONVALUE.A_REGISTRATIONATTRIBUTE_ID](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."a_registrationattribute_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.AD_CLIENT_ID](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.AD_ORG_ID](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.ISACTIVE](../../../source/tables/adempiere.a_registrationvalue.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.CREATED](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.CREATEDBY](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.UPDATED](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.UPDATEDBY](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.NAME](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.A_REGISTRATIONVALUE.DESCRIPTION](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."description"` |
-| `A_REGISTRATIONVALUE_UU` | `varchar` |  |  | [ADEMPIERE.A_REGISTRATIONVALUE.A_REGISTRATIONVALUE_UU](../../../source/tables/adempiere.a_registrationvalue.md) | `latest."a_registrationvalue_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `A_REGISTRATION_ID` | `bigint` | not_null, relationships → ADEMPIERE__A_REGISTRATION."A_REGISTRATION_ID" | [ADEMPIERE.A_REGISTRATIONVALUE.A_REGISTRATION_ID](../../../source/data-model/a/a_registrationvalue.md) | `latest."a_registration_id"` |
+| `A_REGISTRATIONATTRIBUTE_ID` | `bigint` | not_null, relationships → ADEMPIERE__A_REGISTRATIONATTRIBUTE."A_REGISTRATIONATTRIBUTE_ID" | [ADEMPIERE.A_REGISTRATIONVALUE.A_REGISTRATIONATTRIBUTE_ID](../../../source/data-model/a/a_registrationvalue.md) | `latest."a_registrationattribute_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.AD_CLIENT_ID](../../../source/data-model/a/a_registrationvalue.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.AD_ORG_ID](../../../source/data-model/a/a_registrationvalue.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.ISACTIVE](../../../source/data-model/a/a_registrationvalue.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.CREATED](../../../source/data-model/a/a_registrationvalue.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.CREATEDBY](../../../source/data-model/a/a_registrationvalue.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.UPDATED](../../../source/data-model/a/a_registrationvalue.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.UPDATEDBY](../../../source/data-model/a/a_registrationvalue.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.A_REGISTRATIONVALUE.NAME](../../../source/data-model/a/a_registrationvalue.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.A_REGISTRATIONVALUE.DESCRIPTION](../../../source/data-model/a/a_registrationvalue.md) | `latest."description"` |
+| `A_REGISTRATIONVALUE_UU` | `varchar` |  | [ADEMPIERE.A_REGISTRATIONVALUE.A_REGISTRATIONVALUE_UU](../../../source/data-model/a/a_registrationvalue.md) | `latest."a_registrationvalue_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (A_REGISTRATION_ID, A_REGISTRATIONATTRIBUTE_ID) | primary-key | the source's primary key | — |
-| `A_REGISTRATION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `A_REGISTRATION_ID` | relationships → ADEMPIERE__A_REGISTRATION."A_REGISTRATION_ID" | foreign-key | foreign key AREGISTRATION_AREGVALUE | — |
-| `A_REGISTRATIONATTRIBUTE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `A_REGISTRATIONATTRIBUTE_ID` | relationships → ADEMPIERE__A_REGISTRATIONATTRIBUTE."A_REGISTRATIONATTRIBUTE_ID" | foreign-key | foreign key AREGATTRIBUTE_AREGVALUE | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (A_REGISTRATION_ID, A_REGISTRATIONATTRIBUTE_ID) | primary-key | the source's primary key |
+| `A_REGISTRATION_ID` | not_null | not-null | the source column is NOT NULL |
+| `A_REGISTRATION_ID` | relationships → ADEMPIERE__A_REGISTRATION."A_REGISTRATION_ID" | foreign-key | foreign key AREGISTRATION_AREGVALUE |
+| `A_REGISTRATIONATTRIBUTE_ID` | not_null | not-null | the source column is NOT NULL |
+| `A_REGISTRATIONATTRIBUTE_ID` | relationships → ADEMPIERE__A_REGISTRATIONATTRIBUTE."A_REGISTRATIONATTRIBUTE_ID" | foreign-key | foreign key AREGATTRIBUTE_AREGVALUE |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

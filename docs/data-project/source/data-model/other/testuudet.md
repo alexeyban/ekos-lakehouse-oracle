@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.77586b
+version: 2.188011
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TESTUUDET
@@ -22,22 +22,24 @@ Application model: `org.compiere.model.X_TestUUDet`, access level 7 - System - C
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `alttestuu_uu` | character varying(36) |  |  | Alternate Test UU |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `testuudet_uu` | character varying(36) | PK | yes | TestUUDet_UU |  |  |  |
-| `testuu_uu` | character varying(36) |  | yes | Test UU |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `testuu_uus` | character varying(2000) |  |  | Multi Test UU |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `alttestuu_uu` | Alternate Test UU | character varying(36) | → [TESTUU](../../../source/data-model/other/testuu.md) |  | Alternate Test UU |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created |
+| `createdby` | Created By | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes | User who created this records |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `testuudet_uu` | TestUUDet_UU | character varying(36) | PK | yes | TestUUDet_UU; default `NULL::character varying` |
+| `testuu_uu` | Test UU | character varying(36) |  | yes | Test UU |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `testuu_uus` | Multi Test UU | character varying(2000) |  |  | Multi Test UU; default `NULL::character varying` |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -88,26 +90,29 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 20 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-03-24T16:37 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `add_column` | TestUU_UUs | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `modify_column` | AltTestUU_UU | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `modify_column` | AltTestUU_UU | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `modify_column` | AltTestUU_UU | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `create_table` |  | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `add_column` | TestUU_UUs | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `create_table` |  | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-03-24T16:37 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
+release: iD11 (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-5567 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2023-03-24T16:37 | `add_constraint` |  |
+| 2023-03-24T16:37 | `add_column` | TestUU_UUs |
+| 2023-03-24T16:37 | `add_constraint` |  |
+| 2023-03-24T16:37 | `modify_column` | AltTestUU_UU |
+| 2023-03-24T16:37 | `add_constraint` |  |
+| 2023-03-24T16:37 | `modify_column` | AltTestUU_UU |
+| 2023-03-24T16:37 | `modify_column` | AltTestUU_UU |
+| 2023-03-24T16:37 | `create_table` |  |
+| 2023-03-24T16:37 | `add_column` | TestUU_UUs |
+| 2023-03-24T16:37 | `add_constraint` |  |
+| 2023-03-24T16:37 | `add_constraint` |  |
+| 2023-03-24T16:37 | `add_constraint` |  |
+| 2023-03-24T16:37 | `create_table` |  |
+| 2023-03-24T16:37 | `add_constraint` |  |
+| 2023-03-24T16:37 | `add_constraint` |  |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.testuudet.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

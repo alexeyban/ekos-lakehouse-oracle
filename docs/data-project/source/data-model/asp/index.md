@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.ffb9c4
+version: 2.a86c69
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Area ASP
@@ -36,18 +36,22 @@ erDiagram
   }
 ```
 
-| table | class | scope | rows | description |
-|---|---|---|---|---|
-| [ASP_CLIENTEXCEPTION](../../../source/data-model/asp/asp_clientexception.md) | business | in |  |  |
-| [ASP_CLIENTLEVEL](../../../source/data-model/asp/asp_clientlevel.md) | business | in |  |  |
-| [ASP_FIELD](../../../source/data-model/asp/asp_field.md) | business | in |  |  |
-| [ASP_FORM](../../../source/data-model/asp/asp_form.md) | business | in |  |  |
-| [ASP_LEVEL](../../../source/data-model/asp/asp_level.md) | business | in |  |  |
-| [ASP_MODULE](../../../source/data-model/asp/asp_module.md) | business | in |  |  |
-| [ASP_PROCESS](../../../source/data-model/asp/asp_process.md) | business | in |  |  |
-| [ASP_PROCESS_PARA](../../../source/data-model/asp/asp_process_para.md) | business | in |  |  |
-| [ASP_REF_LIST](../../../source/data-model/asp/asp_ref_list.md) | business | in |  |  |
-| [ASP_TAB](../../../source/data-model/asp/asp_tab.md) | business | in |  |  |
-| [ASP_TASK](../../../source/data-model/asp/asp_task.md) | business | in |  |  |
-| [ASP_WINDOW](../../../source/data-model/asp/asp_window.md) | business | in |  |  |
-| [ASP_WORKFLOW](../../../source/data-model/asp/asp_workflow.md) | business | in |  |  |
+class: business (all 13 rows).
+
+scope: in (all 13 rows).
+
+| table |
+|---|
+| [ASP_CLIENTEXCEPTION](../../../source/data-model/asp/asp_clientexception.md) |
+| [ASP_CLIENTLEVEL](../../../source/data-model/asp/asp_clientlevel.md) |
+| [ASP_FIELD](../../../source/data-model/asp/asp_field.md) |
+| [ASP_FORM](../../../source/data-model/asp/asp_form.md) |
+| [ASP_LEVEL](../../../source/data-model/asp/asp_level.md) |
+| [ASP_MODULE](../../../source/data-model/asp/asp_module.md) |
+| [ASP_PROCESS](../../../source/data-model/asp/asp_process.md) |
+| [ASP_PROCESS_PARA](../../../source/data-model/asp/asp_process_para.md) |
+| [ASP_REF_LIST](../../../source/data-model/asp/asp_ref_list.md) |
+| [ASP_TAB](../../../source/data-model/asp/asp_tab.md) |
+| [ASP_TASK](../../../source/data-model/asp/asp_task.md) |
+| [ASP_WINDOW](../../../source/data-model/asp/asp_window.md) |
+| [ASP_WORKFLOW](../../../source/data-model/asp/asp_workflow.md) |

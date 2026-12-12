@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8ef8c5
+version: 2.9ac81b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-369 ADEMPIERE__C_BANKTRANSFER
 
+How `silver_ADEMPIERE.C_BANKTRANSFER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-369 |
-| Input | `bronze_idem_ADEMPIERE.C_BANKTRANSFER` (from [ADEMPIERE.C_BANKTRANSFER](../../source/tables/adempiere.c_banktransfer.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_BANKTRANSFER` (from [ADEMPIERE.C_BANKTRANSFER](../../source/data-model/c/c_banktransfer.md)) |
 | Output | `silver_ADEMPIERE.C_BANKTRANSFER` — [model page](../../target/silver/tables/adempiere__c_banktransfer.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,23 +48,14 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-242 | `ADEMPIERE__C_BANKTRANSFER`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-243 | `ADEMPIERE__C_BANKTRANSFER`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| BR-244 | `ADEMPIERE__C_BANKTRANSFER`.`FROM_TENDERTYPE`: accepted_values ['A', 'C', 'D', 'K', 'T', 'X'] (from application code). | accepted_values ['A', 'C', 'D', 'K', 'T', 'X']: not run |
-| BR-245 | `ADEMPIERE__C_BANKTRANSFER`.`TO_TENDERTYPE`: accepted_values ['A', 'C', 'D', 'K', 'T', 'X'] (from application code). | accepted_values ['A', 'C', 'D', 'K', 'T', 'X']: not run |
-| CON-1221 | `silver_ADEMPIERE.C_BANKTRANSFER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BANKTRANSFER_ID`, `DATEACCT`, `DOCACTION`, `DOCSTATUS`, `DOCUMENTNO`, `FROM_AD_ORG_ID`, `FROM_AMT`, `FROM_C_BANKACCOUNT_ID`, `FROM_C_BPARTNER_ID`, `FROM_C_CHARGE_ID`, `FROM_C_CURRENCY_ID`, `FROM_TENDERTYPE`, `ISACTIVE`, `ISOVERRIDECURRENCYRATE`, `PAYDATE`, `PROCESSED`, `RATE`, `TO_AD_ORG_ID`, `TO_AMT`, `TO_C_BANKACCOUNT_ID`, `TO_C_BPARTNER_ID`, `TO_C_CHARGE_ID`, `TO_C_CURRENCY_ID`, `TO_TENDERTYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (30 columns): not run 30 |
-| CON-2065 | `silver_ADEMPIERE.C_BANKTRANSFER` has one row per `C_BANKTRANSFER_ID`. | unique: not run |
-| CON-3859 | `ADEMPIERE__C_BANKTRANSFER`.`C_CONVERSIONTYPE_ID` references ADEMPIERE__C_CONVERSIONTYPE."C_CONVERSIONTYPE_ID". | relationships → ADEMPIERE__C_CONVERSIONTYPE."C_CONVERSIONTYPE_ID": not run |
-| CON-3860 | `ADEMPIERE__C_BANKTRANSFER`.`FROM_AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3861 | `ADEMPIERE__C_BANKTRANSFER`.`FROM_C_BANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
-| CON-3862 | `ADEMPIERE__C_BANKTRANSFER`.`FROM_C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3863 | `ADEMPIERE__C_BANKTRANSFER`.`FROM_C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-3864 | `ADEMPIERE__C_BANKTRANSFER`.`FROM_C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| CON-3865 | `ADEMPIERE__C_BANKTRANSFER`.`TO_AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3866 | `ADEMPIERE__C_BANKTRANSFER`.`TO_C_BANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
-| CON-3867 | `ADEMPIERE__C_BANKTRANSFER`.`TO_C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3868 | `ADEMPIERE__C_BANKTRANSFER`.`TO_C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-3869 | `ADEMPIERE__C_BANKTRANSFER`.`TO_C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
+| CON-1762 | `silver_ADEMPIERE.C_BANKTRANSFER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BANKTRANSFER_ID`, `DATEACCT`, `DOCACTION`, `DOCSTATUS`, `DOCUMENTNO`, `FROM_AD_ORG_ID`, `FROM_AMT`, `FROM_C_BANKACCOUNT_ID`, `FROM_C_BPARTNER_ID`, `FROM_C_CHARGE_ID`, `FROM_C_CURRENCY_ID`, `FROM_TENDERTYPE`, `ISACTIVE`, `ISOVERRIDECURRENCYRATE`, `PAYDATE`, `PROCESSED`, `RATE`, `TO_AD_ORG_ID`, `TO_AMT`, `TO_C_BANKACCOUNT_ID`, `TO_C_BPARTNER_ID`, `TO_C_CHARGE_ID`, `TO_C_CURRENCY_ID`, `TO_TENDERTYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (30 columns): not run 30 |
+| CON-242 | `ADEMPIERE__C_BANKTRANSFER`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-243 | `ADEMPIERE__C_BANKTRANSFER`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+| CON-244 | `ADEMPIERE__C_BANKTRANSFER`.`FROM_TENDERTYPE`: accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash (from application code). | accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash: not run |
+| CON-245 | `ADEMPIERE__C_BANKTRANSFER`.`TO_TENDERTYPE`: accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash (from application code). | accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash: not run |
+| CON-2606 | `silver_ADEMPIERE.C_BANKTRANSFER` has one row per `C_BANKTRANSFER_ID`. | unique: not run |
+
+- **11 foreign key rules** of one kind, like `ADEMPIERE__C_BANKTRANSFER`.`C_CONVERSIONTYPE_ID` references ADEMPIERE__C_CONVERSIONTYPE."C_CONVERSIONTYPE_ID" on `C_CONVERSIONTYPE_ID`, `FROM_AD_ORG_ID`, `FROM_C_BANKACCOUNT_ID`, `FROM_C_BPARTNER_ID`, `FROM_C_CHARGE_ID`, `FROM_C_CURRENCY_ID`, `TO_AD_ORG_ID`, `TO_C_BANKACCOUNT_ID`, `TO_C_BPARTNER_ID`, `TO_C_CHARGE_ID`, `TO_C_CURRENCY_ID` (CON-4400 to CON-4410; tests: not run 11).
 
 ## Error handling
 
@@ -76,8 +69,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_banktransfer-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.584953
+version: 2.96936a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-448 ADEMPIERE__C_LANDEDCOSTALLOCATION
 
+How `silver_ADEMPIERE.C_LANDEDCOSTALLOCATION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-448 |
-| Input | `bronze_idem_ADEMPIERE.C_LANDEDCOSTALLOCATION` (from [ADEMPIERE.C_LANDEDCOSTALLOCATION](../../source/tables/adempiere.c_landedcostallocation.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_LANDEDCOSTALLOCATION` (from [ADEMPIERE.C_LANDEDCOSTALLOCATION](../../source/data-model/c/c_landedcostallocation.md)) |
 | Output | `silver_ADEMPIERE.C_LANDEDCOSTALLOCATION` — [model page](../../target/silver/tables/adempiere__c_landedcostallocation.md) |
 | Type | deduplication, filter |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -42,13 +44,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1300 | `silver_ADEMPIERE.C_LANDEDCOSTALLOCATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMT`, `BASE`, `CREATED`, `CREATEDBY`, `C_INVOICELINE_ID`, `C_LANDEDCOSTALLOCATION_ID`, `M_COSTELEMENT_ID`, `M_PRODUCT_ID`, `QTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2144 | `silver_ADEMPIERE.C_LANDEDCOSTALLOCATION` has one row per `C_LANDEDCOSTALLOCATION_ID`. | unique: not run |
-| CON-4217 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`C_INVOICELINE_ID` references ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID". | relationships → ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID": not run |
-| CON-4218 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-4219 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`M_COSTELEMENT_ID` references ADEMPIERE__M_COSTELEMENT."M_COSTELEMENT_ID". | relationships → ADEMPIERE__M_COSTELEMENT."M_COSTELEMENT_ID": not run |
-| CON-4220 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`M_INOUTLINE_ID` references ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID". | relationships → ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID": not run |
-| CON-4221 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-1841 | `silver_ADEMPIERE.C_LANDEDCOSTALLOCATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMT`, `BASE`, `CREATED`, `CREATEDBY`, `C_INVOICELINE_ID`, `C_LANDEDCOSTALLOCATION_ID`, `M_COSTELEMENT_ID`, `M_PRODUCT_ID`, `QTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2685 | `silver_ADEMPIERE.C_LANDEDCOSTALLOCATION` has one row per `C_LANDEDCOSTALLOCATION_ID`. | unique: not run |
+| CON-4758 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`C_INVOICELINE_ID` references ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID". | relationships → ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID": not run |
+| CON-4759 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
+| CON-4760 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`M_COSTELEMENT_ID` references ADEMPIERE__M_COSTELEMENT."M_COSTELEMENT_ID". | relationships → ADEMPIERE__M_COSTELEMENT."M_COSTELEMENT_ID": not run |
+| CON-4761 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`M_INOUTLINE_ID` references ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID". | relationships → ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID": not run |
+| CON-4762 | `ADEMPIERE__C_LANDEDCOSTALLOCATION`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_landedcostallocation-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

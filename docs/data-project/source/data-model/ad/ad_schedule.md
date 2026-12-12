@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.7843c7
+version: 2.dfdda2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_SCHEDULE
@@ -22,30 +22,32 @@ Application model: `org.compiere.model.X_AD_Schedule`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_schedule_id` | numeric(10,0) | PK | yes | Schedule |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `cronpattern` | character varying(255) |  |  | Cron Scheduling Pattern |  |  |  |
-| `description` | character varying(225) |  |  | Description |  |  |  |
-| `frequency` | numeric(10,0) |  |  | Frequency |  |  |  |
-| `frequencytype` | character(1) |  |  | Frequency Type |  |  |  |
-| `isactive` | character varying(1) |  | yes | Active |  |  |  |
-| `monthday` | numeric(10,0) |  |  | Day of the Month |  |  |  |
-| `runonlyonip` | character varying(60) |  |  | Run only on IP |  |  |  |
-| `scheduletype` | character(1) |  |  | Schedule Type |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `weekday` | character(1) |  |  | Day of the Week |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `ad_schedule_uu` | character varying(36) |  |  | AD_Schedule_UU |  |  |  |
-| `isignoreprocessingtime` | character(1) |  | yes | Ignore Processing Time |  |  |  |
-| `issystemschedule` | character(1) |  | yes | System Schedule |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `ad_schedule_id` | Schedule | numeric(10,0) | yes |  | Schedule; default `NULL::numeric` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `cronpattern` | Cron Scheduling Pattern | character varying(255) |  |  | Cron pattern to define when the process should be invoked.; default `NULL::character varying` |
+| `description` | Description | character varying(225) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `frequency` | Frequency | numeric(10,0) |  |  | Frequency of events; default `NULL::numeric` |
+| `frequencytype` | Frequency Type | character(1) |  | `D` Day, `H` Hour, `M` Minute | Frequency of event; default `NULL::bpchar` |
+| `isactive` | Active | character varying(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::character varying` |
+| `monthday` | Day of the Month | numeric(10,0) |  |  | Day of the month 1 to 28/29/30/31; default `NULL::numeric` |
+| `runonlyonip` | Run only on IP | character varying(60) |  |  | Run only on IP; default `NULL::character varying` |
+| `scheduletype` | Schedule Type | character(1) |  | `C` Cron Scheduling Pattern, `F` Frequency, `M` Month Day, [1 more](#codes) | Type of schedule; default `'F'::bpchar` |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `weekday` | Day of the Week | character(1) |  | `1` Monday, `2` Tuesday, `3` Wednesday, [4 more](#codes) | Day of the Week; default `NULL::bpchar` |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity; default `NULL::character varying` |
+| `ad_schedule_uu` | AD_Schedule_UU | character varying(36) |  |  | AD_Schedule_UU; default `NULL::character varying` |
+| `isignoreprocessingtime` | Ignore Processing Time | character(1) | yes | `Y` yes, `N` no | Do not include processing time for the DateNextRun calculation; default `'N'::bpchar` |
+| `issystemschedule` | System Schedule | character(1) | yes | `Y` yes, `N` no | Schedule Just For System; default `'N'::bpchar` |
+
+key is given for 1 of 20 rows only: `ad_schedule_id` (PK).
 
 ## Check constraints
 
@@ -79,6 +81,27 @@ erDiagram
   AD_SCHEDULE ||--o{ R_REQUESTPROCESSOR : ""
 ```
 
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `FREQUENCYTYPE` | `D` | Day |
+| `FREQUENCYTYPE` | `H` | Hour |
+| `FREQUENCYTYPE` | `M` | Minute |
+| `SCHEDULETYPE` | `C` | Cron Scheduling Pattern |
+| `SCHEDULETYPE` | `F` | Frequency |
+| `SCHEDULETYPE` | `M` | Month Day |
+| `SCHEDULETYPE` | `W` | Week Day |
+| `WEEKDAY` | `1` | Monday |
+| `WEEKDAY` | `2` | Tuesday |
+| `WEEKDAY` | `3` | Wednesday |
+| `WEEKDAY` | `4` | Thursday |
+| `WEEKDAY` | `5` | Friday |
+| `WEEKDAY` | `6` | Saturday |
+| `WEEKDAY` | `7` | Sunday |
+
 ## How it changes
 
 - updates: **po_only**
@@ -109,8 +132,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_schedule.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.0978ad
+version: 2.9c5b91
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_PROMOTIONREWARD
@@ -20,30 +20,30 @@ Area [M](../../../source/data-model/m/index.md) · class **business** (proposed)
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `amount` | numeric |  |  |  |  |  |  |
-| `c_charge_id` | numeric(10,0) |  |  |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `distributionsorting` | character(1) |  |  |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `isforalldistribution` | character(1) |  | yes |  |  |  |  |
-| `issamedistribution` | character(1) |  | yes |  |  |  |  |
-| `m_promotiondistribution_id` | numeric(10,0) |  |  |  |  |  |  |
-| `m_promotionreward_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `m_promotion_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `m_targetdistribution_id` | numeric(10,0) |  |  |  |  |  |  |
-| `qty` | numeric |  |  |  |  |  |  |
-| `rewardtype` | character(1) |  | yes |  |  |  |  |
-| `seqno` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `m_promotionreward_uu` | character varying(36) |  |  |  |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `ad_client_id` | numeric(10,0) |  | yes | default `NULL::numeric` |
+| `ad_org_id` | numeric(10,0) |  | yes | default `NULL::numeric` |
+| `amount` | numeric |  |  |  |
+| `c_charge_id` | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
+| `created` | timestamp without time zone |  | yes | default `statement_timestamp()` |
+| `createdby` | numeric(10,0) |  | yes |  |
+| `distributionsorting` | character(1) |  |  |  |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `isforalldistribution` | character(1) |  | yes | default `'N'::bpchar` |
+| `issamedistribution` | character(1) |  | yes | default `'Y'::bpchar` |
+| `m_promotiondistribution_id` | numeric(10,0) | → [M_PROMOTIONDISTRIBUTION](../../../source/data-model/m/m_promotiondistribution.md) |  |  |
+| `m_promotionreward_id` | numeric(10,0) | PK | yes |  |
+| `m_promotion_id` | numeric(10,0) | → [M_PROMOTION](../../../source/data-model/m/m_promotion.md) | yes |  |
+| `m_targetdistribution_id` | numeric(10,0) |  |  |  |
+| `qty` | numeric |  |  |  |
+| `rewardtype` | character(1) |  | yes |  |
+| `seqno` | numeric(10,0) |  | yes | default `NULL::numeric` |
+| `updated` | timestamp without time zone |  | yes | default `statement_timestamp()` |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `m_promotionreward_uu` | character varying(36) |  |  | default `NULL::character varying` |
 
 ## Check constraints
 
@@ -110,8 +110,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_promotionreward.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -183,7 +183,8 @@ columns:
   - XX
   rules:
   - id: DQ-6728
-    expression: GAAP IN ('DE', 'FR', 'UN', 'US', 'XX')
+    expression: GAAP is one of DE German HGB, FR French Accounting Standard, UN International GAAP, US US GAAP, XX Custom
+      Accounting Rules
     dimension: Validity
   - id: DQ-6729
     expression: GAAP IS NOT NULL
@@ -225,7 +226,8 @@ columns:
   - x
   rules:
   - id: DQ-6719
-    expression: COSTINGMETHOD IN ('A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x')
+    expression: COSTINGMETHOD is one of A Average PO, F Fifo, I Average Invoice, L Lifo, S Standard Costing, U User Defined,
+      i Last Invoice, p Last PO Price, x _
     dimension: Validity
   - id: DQ-6720
     expression: COSTINGMETHOD IS NOT NULL
@@ -408,7 +410,7 @@ columns:
   - O
   rules:
   - id: DQ-6717
-    expression: COSTINGLEVEL IN ('B', 'C', 'O')
+    expression: COSTINGLEVEL is one of B Batch/Lot, C Client, O Organization
     dimension: Validity
   - id: DQ-6718
     expression: COSTINGLEVEL IS NOT NULL
@@ -492,7 +494,8 @@ columns:
   - S
   rules:
   - id: DQ-6715
-    expression: COMMITMENTTYPE IN ('A', 'B', 'C', 'N', 'O', 'S')
+    expression: COMMITMENTTYPE is one of A PO/SO Commitment &amp; Reservation, B PO Commitment &amp; Reservation, C PO Commitment
+      only, N None, O PO/SO Commitment, S SO Commitment only
     dimension: Validity
   - id: DQ-6716
     expression: COMMITMENTTYPE IS NOT NULL
@@ -526,7 +529,7 @@ columns:
   - W
   rules:
   - id: DQ-6742
-    expression: TAXCORRECTIONTYPE IN ('B', 'D', 'N', 'W')
+    expression: TAXCORRECTIONTYPE is one of B Write-off and Discount, D Discount only, N None, W Write-off only
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_ACCTSCHEMA.TAXCORRECTIONTYPE

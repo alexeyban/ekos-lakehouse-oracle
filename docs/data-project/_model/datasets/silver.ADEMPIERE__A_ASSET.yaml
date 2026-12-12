@@ -833,7 +833,8 @@ columns:
   - SO
   rules:
   - id: DQ-5151
-    expression: A_ASSET_STATUS IN ('AC', 'DI', 'DP', 'NW', 'PR', 'RE', 'SO')
+    expression: A_ASSET_STATUS is one of AC Activated, DI Disposed, DP Depreciated, NW New, PR Preservation, RE Retired, SO
+      Sold
     dimension: Validity
   - id: DQ-5152
     expression: A_ASSET_STATUS IS NOT NULL
@@ -858,7 +859,7 @@ columns:
   - TR
   rules:
   - id: DQ-5144
-    expression: A_ASSET_ACTION IN ('DI', 'IB', 'MD', 'OB', 'RE', 'RT', 'TR')
+    expression: A_ASSET_ACTION is one of DI Dispose, IB Inbound, MD Modify, OB Outbound, RE Reevaluate, RT Retire, TR Transfer
     dimension: Validity
   - id: DQ-5145
     expression: A_ASSET_ACTION IS NOT NULL

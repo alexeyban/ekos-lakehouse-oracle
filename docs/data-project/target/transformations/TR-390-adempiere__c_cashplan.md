@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e86771
+version: 2.a09132
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-390 ADEMPIERE__C_CASHPLAN
 
+How `silver_ADEMPIERE.C_CASHPLAN` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-390 |
-| Input | `bronze_idem_ADEMPIERE.C_CASHPLAN` (from [ADEMPIERE.C_CASHPLAN](../../source/tables/adempiere.c_cashplan.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_CASHPLAN` (from [ADEMPIERE.C_CASHPLAN](../../source/data-model/c/c_cashplan.md)) |
 | Output | `silver_ADEMPIERE.C_CASHPLAN` — [model page](../../target/silver/tables/adempiere__c_cashplan.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -41,16 +43,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-263 | `ADEMPIERE__C_CASHPLAN`.`CASHFLOWTYPE`: accepted_values ['F', 'I', 'O'] (from application code). | accepted_values ['F', 'I', 'O']: not run |
-| CON-1242 | `silver_ADEMPIERE.C_CASHPLAN`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_CASHPLAN_ID`, `DATEDOC`, `DOCUMENTNO`, `GRANDTOTAL`, `ISACTIVE`, `ISAPPROVED`, `ISSOTRX`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2086 | `silver_ADEMPIERE.C_CASHPLAN` has one row per `C_CASHPLAN_ID`. | unique: not run |
-| CON-3979 | `ADEMPIERE__C_CASHPLAN`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3980 | `ADEMPIERE__C_CASHPLAN`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
-| CON-3981 | `ADEMPIERE__C_CASHPLAN`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3982 | `ADEMPIERE__C_CASHPLAN`.`C_CAMPAIGN_ID` references ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID". | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID": not run |
-| CON-3983 | `ADEMPIERE__C_CASHPLAN`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-3984 | `ADEMPIERE__C_CASHPLAN`.`USER1_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
-| CON-3985 | `ADEMPIERE__C_CASHPLAN`.`USER2_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
+| CON-1783 | `silver_ADEMPIERE.C_CASHPLAN`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_CASHPLAN_ID`, `DATEDOC`, `DOCUMENTNO`, `GRANDTOTAL`, `ISACTIVE`, `ISAPPROVED`, `ISSOTRX`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2627 | `silver_ADEMPIERE.C_CASHPLAN` has one row per `C_CASHPLAN_ID`. | unique: not run |
+| CON-263 | `ADEMPIERE__C_CASHPLAN`.`CASHFLOWTYPE`: accepted values `F` Financing, `I` Investment, `O` Operational (from application code). | accepted values `F` Financing, `I` Investment, `O` Operational: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__C_CASHPLAN`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID" on `AD_ORGTRX_ID`, `C_ACTIVITY_ID`, `C_BPARTNER_ID`, `C_CAMPAIGN_ID`, `C_PROJECT_ID`, `USER1_ID`, `USER2_ID` (CON-4520 to CON-4526; tests: not run 7).
 
 ## Error handling
 
@@ -64,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_cashplan-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

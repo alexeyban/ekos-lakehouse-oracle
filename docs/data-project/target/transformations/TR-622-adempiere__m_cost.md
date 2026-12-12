@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a883c9
+version: 2.3e8969
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-622 ADEMPIERE__M_COST
 
+How `silver_ADEMPIERE.M_COST` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-622 |
-| Input | `bronze_idem_ADEMPIERE.M_COST` (from [ADEMPIERE.M_COST](../../source/tables/adempiere.m_cost.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_COST` (from [ADEMPIERE.M_COST](../../source/data-model/m/m_cost.md)) |
 | Output | `silver_ADEMPIERE.M_COST` — [model page](../../target/silver/tables/adempiere__m_cost.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,15 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1472 | `silver_ADEMPIERE.M_COST`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `CURRENTCOSTPRICE`, `CURRENTQTY`, `C_ACCTSCHEMA_ID`, `ISACTIVE`, `M_ATTRIBUTESETINSTANCE_ID`, `M_COSTELEMENT_ID`, `M_COSTTYPE_ID`, `M_PRODUCT_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2315 | `silver_ADEMPIERE.M_COST` has one row per `AD_CLIENT_ID`, `AD_ORG_ID`, `M_PRODUCT_ID`, `M_COSTTYPE_ID`, `C_ACCTSCHEMA_ID`, `M_COSTELEMENT_ID`, `M_ATTRIBUTESETINSTANCE_ID`. | unique combination (AD_CLIENT_ID, AD_ORG_ID, M_PRODUCT_ID, M_COSTTYPE_ID, C_ACCTSCHEMA_ID, M_COSTELEMENT_ID, M_ATTRIBUTESETINSTANCE_ID): not run |
-| CON-4961 | `ADEMPIERE__M_COST`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-4962 | `ADEMPIERE__M_COST`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-4963 | `ADEMPIERE__M_COST`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
-| CON-4964 | `ADEMPIERE__M_COST`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-4965 | `ADEMPIERE__M_COST`.`M_COSTELEMENT_ID` references ADEMPIERE__M_COSTELEMENT."M_COSTELEMENT_ID". | relationships → ADEMPIERE__M_COSTELEMENT."M_COSTELEMENT_ID": not run |
-| CON-4966 | `ADEMPIERE__M_COST`.`M_COSTTYPE_ID` references ADEMPIERE__M_COSTTYPE."M_COSTTYPE_ID". | relationships → ADEMPIERE__M_COSTTYPE."M_COSTTYPE_ID": not run |
-| CON-4967 | `ADEMPIERE__M_COST`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-2013 | `silver_ADEMPIERE.M_COST`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `CURRENTCOSTPRICE`, `CURRENTQTY`, `C_ACCTSCHEMA_ID`, `ISACTIVE`, `M_ATTRIBUTESETINSTANCE_ID`, `M_COSTELEMENT_ID`, `M_COSTTYPE_ID`, `M_PRODUCT_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2856 | `silver_ADEMPIERE.M_COST` has one row per `AD_CLIENT_ID`, `AD_ORG_ID`, `M_PRODUCT_ID`, `M_COSTTYPE_ID`, `C_ACCTSCHEMA_ID`, `M_COSTELEMENT_ID`, `M_ATTRIBUTESETINSTANCE_ID`. | unique combination (AD_CLIENT_ID, AD_ORG_ID, M_PRODUCT_ID, M_COSTTYPE_ID, C_ACCTSCHEMA_ID, M_COSTELEMENT_ID, M_ATTRIBUTESETINSTANCE_ID): not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__M_COST`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_ORG_ID`, `C_ACCTSCHEMA_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `M_COSTELEMENT_ID`, `M_COSTTYPE_ID`, `M_PRODUCT_ID` (CON-5502 to CON-5508; tests: not run 7).
 
 ## Error handling
 
@@ -65,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_cost-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.cd32c4
+version: 2.29b94a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # nextBusinessDay()
 
+A plsql function of the source database: it reads 4 table(s) and writes none, returns `date`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration-historic/i2.0z/oracle/201401150958_IDEMPIERE-1588.sql`
-- language: plsql · fidelity: statements · statements recovered: 12 · unrecovered: 0
+- language: plsql · fidelity: statements · statements recovered: 12
 - arguments: `p_Date in date, p_AD_Client_ID in number`
 - returns: `date`
 - also defined in `migration-historic/352a-353a/postgresql/343_nextBusinessDay.sql` (plpgsql)
@@ -31,18 +33,18 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 138 | `assign` |  |  |  |
-| 139 | `sql` |  | ad_client, ad_language, c_country |  |
-| 145 | `loop` |  |  |  |
-| 146 | · `sql` |  | dual |  |
-| 147 | · `assign` |  |  |  |
-| 148 | · `assign` |  |  |  |
-| 149 | · `loop` |  |  |  |
-| 150 | · · `exit` |  |  |  |
-| 151 | · · `assign` |  |  |  |
-| 152 | · · `assign` |  |  |  |
-| 154 | · `exit` |  |  |  |
-| 157 | `return` |  |  |  |
+| line | statement | reads |
+|---|---|---|
+| 138 | `assign` |  |
+| 139 | `sql` | ad_client, ad_language, c_country |
+| 145 | `loop` |  |
+| 146 | · `sql` | dual |
+| 147 | · `assign` |  |
+| 148 | · `assign` |  |
+| 149 | · `loop` |  |
+| 150 | · · `exit` |  |
+| 151 | · · `assign` |  |
+| 152 | · · `assign` |  |
+| 154 | · `exit` |  |
+| 157 | `return` |  |
 

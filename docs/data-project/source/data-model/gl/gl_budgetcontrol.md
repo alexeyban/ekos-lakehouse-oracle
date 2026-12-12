@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.29d32c
+version: 2.10e3e8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # GL_BUDGETCONTROL
@@ -22,27 +22,27 @@ Application model: `org.compiere.model.X_GL_BudgetControl`, access level 2 - Cli
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `gl_budgetcontrol_id` | numeric(10,0) | PK | yes | Budget Control |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `c_acctschema_id` | numeric(10,0) |  | yes | Accounting Schema | [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |  |
-| `gl_budget_id` | numeric(10,0) |  | yes | Budget | [GL_BUDGET](../../../source/data-model/gl/gl_budget.md) |  |  |
-| `commitmenttype` | character(1) |  | yes | Commitment Type |  |  |  |
-| `isbeforeapproval` | character(1) |  | yes | Before Approval |  |  |  |
-| `budgetcontrolscope` | character(1) |  | yes | Control Scope |  |  |  |
-| `gl_budgetcontrol_uu` | character varying(36) |  |  | GL_BudgetControl_UU |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `gl_budgetcontrol_id` | Budget Control | numeric(10,0) | PK | yes |  | Budget Control |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `c_acctschema_id` | Accounting Schema | numeric(10,0) | → [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | yes |  | Rules for accounting |
+| `gl_budget_id` | Budget | numeric(10,0) | → [GL_BUDGET](../../../source/data-model/gl/gl_budget.md) | yes |  | General Ledger Budget |
+| `commitmenttype` | Commitment Type | character(1) |  | yes | `A` PO/SO Commitment &amp; Reservation, `B` PO Commitment &amp; Reservation, `C` PO Commitment only, [3 more](#codes) | Create Commitment and/or Reservations for Budget Control |
+| `isbeforeapproval` | Before Approval | character(1) |  | yes | `Y` yes, `N` no | The Check is before the (manual) approval; default `'N'::bpchar` |
+| `budgetcontrolscope` | Control Scope | character(1) |  | yes | `P` Period only, `T` Total, `Y` Year To Date | Scope of the Budget Control |
+| `gl_budgetcontrol_uu` | GL_BudgetControl_UU | character varying(36) |  |  |  | GL_BudgetControl_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -69,6 +69,22 @@ erDiagram
   C_ACCTSCHEMA ||--o{ GL_BUDGETCONTROL : ""
   GL_BUDGET ||--o{ GL_BUDGETCONTROL : ""
 ```
+
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `BUDGETCONTROLSCOPE` | `P` | Period only |
+| `BUDGETCONTROLSCOPE` | `T` | Total |
+| `BUDGETCONTROLSCOPE` | `Y` | Year To Date |
+| `COMMITMENTTYPE` | `A` | PO/SO Commitment &amp; Reservation |
+| `COMMITMENTTYPE` | `B` | PO Commitment &amp; Reservation |
+| `COMMITMENTTYPE` | `C` | PO Commitment only |
+| `COMMITMENTTYPE` | `N` | None |
+| `COMMITMENTTYPE` | `O` | PO/SO Commitment |
+| `COMMITMENTTYPE` | `S` | SO Commitment only |
 
 ## How it changes
 
@@ -100,8 +116,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | HELP | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.gl_budgetcontrol.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.4180af
+version: 2.13caa7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — DD
@@ -82,13 +82,13 @@ Every column of area **DD**. Allowed values come from code lists, the applicatio
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `dateprinted` | timestamp without time zone | yes | timestamp | Date Printed | Date the document was printed. |  |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `datepromised` | timestamp without time zone | no | timestamp | Date Promised | Date Order was promised |  |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `datereceived` | timestamp without time zone | yes | timestamp | Date Received | Date a product was received |  |
-| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `deliveryrule` | character(1) | no | text | Delivery Rule | Defines the timing of Delivery |  |
-| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `deliveryviarule` | character(1) | no | text | Delivery Via | How the order will be delivered |  |
+| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `deliveryrule` | character(1) | no | code | Delivery Rule | Defines the timing of Delivery | `A` = Availability; `F` = Force; `L` = Complete Line; `M` = Manual; `O` = Complete Order; `R` = After Payment |
+| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `deliveryviarule` | character(1) | no | code | Delivery Via | How the order will be delivered | `D` = Delivery; `P` = Pickup; `S` = Shipper |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
-| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `docaction` | character(2) | no | text | Document Action | The targeted status of the document |  |
-| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `docstatus` | character(2) | no | text | Document Status | The current status of the document |  |
+| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `docaction` | character(2) | no | code | Document Action | The targeted status of the document | `--` = &lt;None&gt;; `AP` = Approve; `CL` = Close; `CO` = Complete; `IN` = Invalidate; `PO` = Post; `PR` = Prepare; `RA` = Reverse - Accrual; [and 6 more](../../source/data-model/dd/dd_order.md#codes) |
+| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `docstatus` | character(2) | no | code | Document Status | The current status of the document | `??` = Unknown; `AP` = Approved; `CL` = Closed; `CO` = Completed; `DR` = Drafted; `IN` = Invalid; `IP` = In Progress; `NA` = Not Approved; [and 4 more](../../source/data-model/dd/dd_order.md#codes) |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `freightamt` | numeric | yes | amount | Freight Amount | Freight Amount |  |
-| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `freightcostrule` | character(1) | no | text | Freight Cost Rule | Method for charging Freight |  |
+| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `freightcostrule` | character(1) | no | code | Freight Cost Rule | Method for charging Freight | `C` = Calculated; `F` = Fix price; `I` = Freight included; `L` = Line; `U` = Customer Account |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `generateto` | character(1) | yes | text | Generate To | Generate To |  |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `isapproved` | character(1) | no | flag | Approved | Indicates if this document requires approval | `Y`, `N`<br>check `isapproved = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -105,7 +105,7 @@ Every column of area **DD**. Allowed values come from code lists, the applicatio
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `poreference` | character varying(20) | yes | text | Order Reference | Transaction Reference Number (Sales Order, Purchase Order) of your Business Partner |  |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `pickdate` | timestamp without time zone | yes | timestamp | Pick Date | Date/Time when picked for Shipment |  |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `posted` | character(1) | no | flag | Posted | Posting status | `Y`, `N` |
-| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `priorityrule` | character(1) | no | text | Priority | Priority of a document |  |
+| [DD_ORDER](../../source/data-model/dd/dd_order.md) | `priorityrule` | character(1) | no | code | Priority | Priority of a document | `1` = Urgent; `3` = High; `5` = Medium; `7` = Low; `9` = Minor |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `processed` | character(1) | no | flag | Processed | The document has been processed | `Y`, `N`<br>check `processed = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `processing` | character(1) | yes | flag | Process Now | Process Now | `Y`, `N` |
 | [DD_ORDER](../../source/data-model/dd/dd_order.md) | `ref_order_id` | numeric(10,0) | yes | identifier | Referenced Order | Reference to corresponding Sales/Purchase Order | → [C_ORDER](../../source/data-model/c/c_order.md) |

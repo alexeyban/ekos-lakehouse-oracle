@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e34857
+version: 2.67dcfd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-533 ADEMPIERE__C_UOM
 
+How `silver_ADEMPIERE.C_UOM` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-533 |
-| Input | `bronze_idem_ADEMPIERE.C_UOM` (from [ADEMPIERE.C_UOM](../../source/tables/adempiere.c_uom.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_UOM` (from [ADEMPIERE.C_UOM](../../source/data-model/c/c_uom.md)) |
 | Output | `silver_ADEMPIERE.C_UOM` — [model page](../../target/silver/tables/adempiere__c_uom.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,11 +46,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-342 | `ADEMPIERE__C_UOM`.`UOMTYPE`: accepted_values ['AN', 'AR', 'CU', 'DE', 'DS', 'DV', 'EN', 'FO', 'FR', 'KI', 'LE', 'OT', 'PO', 'PR', 'TE', 'TM', 'TO', 'VD', 'VE', 'VL', 'WE'] (from application code). | accepted_values ['AN', 'AR', 'CU', 'DE', 'DS', 'DV', 'EN', 'FO', 'FR', 'KI', 'LE', 'OT', 'PO', 'PR', 'TE', 'TM', 'TO', 'VD', 'VE', 'VL', 'WE']: not run |
-| CON-1385 | `silver_ADEMPIERE.C_UOM`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COSTINGPRECISION`, `CREATED`, `CREATEDBY`, `C_UOM_ID`, `ISACTIVE`, `ISDEFAULT`, `NAME`, `STDPRECISION`, `UPDATED`, `UPDATEDBY`, `X12DE355` never NULL. | not_null (13 columns): not run 13 |
-| CON-2229 | `silver_ADEMPIERE.C_UOM` has one row per `C_UOM_ID`. | unique: not run |
-| CON-4595 | `ADEMPIERE__C_UOM`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-4596 | `ADEMPIERE__C_UOM`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-1926 | `silver_ADEMPIERE.C_UOM`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COSTINGPRECISION`, `CREATED`, `CREATEDBY`, `C_UOM_ID`, `ISACTIVE`, `ISDEFAULT`, `NAME`, `STDPRECISION`, `UPDATED`, `UPDATEDBY`, `X12DE355` never NULL. | not_null (13 columns): not run 13 |
+| CON-2770 | `silver_ADEMPIERE.C_UOM` has one row per `C_UOM_ID`. | unique: not run |
+| CON-342 | `ADEMPIERE__C_UOM`.`UOMTYPE`: accepted values `AN` Angle, `AR` Area, `CU` Currency, `DE` Density, `DS` Data Storage, `DV` Data Speed, `EN` Energy, `FO` Force, `FR` Frequency, `KI` Kitchen Measures, `LE` Length, `OT` Other, `PO` Power, `PR` Pressure, `TE` Temperature, `TM` Time, `TO` Torque, `VD` Volume Dry, `VE` Velocity, `VL` Volume Liquid, `WE` Weight (from application code). | accepted values `AN` Angle, `AR` Area, `CU` Currency, `DE` Density, `DS` Data Storage, `DV` Data Speed, `EN` Energy, `FO` Force, `FR` Frequency, `KI` Kitchen Measures, `LE` Length, `OT` Other, `PO` Power, `PR` Pressure, `TE` Temperature, `TM` Time, `TO` Torque, `VD` Volume Dry, `VE` Velocity, `VL` Volume Liquid, `WE` Weight: not run |
+| CON-5136 | `ADEMPIERE__C_UOM`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-5137 | `ADEMPIERE__C_UOM`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_uom-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

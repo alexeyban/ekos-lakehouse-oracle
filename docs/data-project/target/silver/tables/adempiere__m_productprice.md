@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.726666
+version: 2.1b50b2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_PRODUCTPRICE
 
+The silver table `silver_ADEMPIERE.M_PRODUCTPRICE` holds the source table `ADEMPIERE.M_PRODUCTPRICE` cleaned and typed for use: 14 column(s) checked by 16 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_PRODUCTPRICE](../../../source/tables/adempiere.m_productprice.md) |
+| Source | [ADEMPIERE.M_PRODUCTPRICE](../../../source/data-model/m/m_productprice.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_PRODUCTPRICE` |
 | Relation | `silver_ADEMPIERE.M_PRODUCTPRICE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_PRODUCTPRICE.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_PRICELIST_VERSION_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRICELIST_VERSION."M_PRICELIST_VERSION_ID" | [ADEMPIERE.M_PRODUCTPRICE.M_PRICELIST_VERSION_ID](../../../source/tables/adempiere.m_productprice.md) | `latest."m_pricelist_version_id"` |
-| `M_PRODUCT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_PRODUCTPRICE.M_PRODUCT_ID](../../../source/tables/adempiere.m_productprice.md) | `latest."m_product_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.AD_CLIENT_ID](../../../source/tables/adempiere.m_productprice.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.AD_ORG_ID](../../../source/tables/adempiere.m_productprice.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.ISACTIVE](../../../source/tables/adempiere.m_productprice.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.CREATED](../../../source/tables/adempiere.m_productprice.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.CREATEDBY](../../../source/tables/adempiere.m_productprice.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.UPDATED](../../../source/tables/adempiere.m_productprice.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.UPDATEDBY](../../../source/tables/adempiere.m_productprice.md) | `latest."updatedby"` |
-| `PRICELIST` | `decimal(38,2)` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.PRICELIST](../../../source/tables/adempiere.m_productprice.md) | `latest."pricelist"` |
-| `PRICESTD` | `decimal(38,3)` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.PRICESTD](../../../source/tables/adempiere.m_productprice.md) | `latest."pricestd"` |
-| `PRICELIMIT` | `decimal(38,3)` |  | not_null | [ADEMPIERE.M_PRODUCTPRICE.PRICELIMIT](../../../source/tables/adempiere.m_productprice.md) | `latest."pricelimit"` |
-| `M_PRODUCTPRICE_UU` | `varchar` |  |  | [ADEMPIERE.M_PRODUCTPRICE.M_PRODUCTPRICE_UU](../../../source/tables/adempiere.m_productprice.md) | `latest."m_productprice_uu"` |
-| `M_PRODUCTPRICE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_PRODUCTPRICE.M_PRODUCTPRICE_ID](../../../source/tables/adempiere.m_productprice.md) | `latest."m_productprice_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_PRICELIST_VERSION_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRICELIST_VERSION."M_PRICELIST_VERSION_ID" | [ADEMPIERE.M_PRODUCTPRICE.M_PRICELIST_VERSION_ID](../../../source/data-model/m/m_productprice.md) | `latest."m_pricelist_version_id"` |
+| `M_PRODUCT_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_PRODUCTPRICE.M_PRODUCT_ID](../../../source/data-model/m/m_productprice.md) | `latest."m_product_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTPRICE.AD_CLIENT_ID](../../../source/data-model/m/m_productprice.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTPRICE.AD_ORG_ID](../../../source/data-model/m/m_productprice.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_PRODUCTPRICE.ISACTIVE](../../../source/data-model/m/m_productprice.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PRODUCTPRICE.CREATED](../../../source/data-model/m/m_productprice.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTPRICE.CREATEDBY](../../../source/data-model/m/m_productprice.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PRODUCTPRICE.UPDATED](../../../source/data-model/m/m_productprice.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTPRICE.UPDATEDBY](../../../source/data-model/m/m_productprice.md) | `latest."updatedby"` |
+| `PRICELIST` | `decimal(38,2)` | not_null | [ADEMPIERE.M_PRODUCTPRICE.PRICELIST](../../../source/data-model/m/m_productprice.md) | `latest."pricelist"` |
+| `PRICESTD` | `decimal(38,3)` | not_null | [ADEMPIERE.M_PRODUCTPRICE.PRICESTD](../../../source/data-model/m/m_productprice.md) | `latest."pricestd"` |
+| `PRICELIMIT` | `decimal(38,3)` | not_null | [ADEMPIERE.M_PRODUCTPRICE.PRICELIMIT](../../../source/data-model/m/m_productprice.md) | `latest."pricelimit"` |
+| `M_PRODUCTPRICE_UU` | `varchar` |  | [ADEMPIERE.M_PRODUCTPRICE.M_PRODUCTPRICE_UU](../../../source/data-model/m/m_productprice.md) | `latest."m_productprice_uu"` |
+| `M_PRODUCTPRICE_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_PRODUCTPRICE.M_PRODUCTPRICE_ID](../../../source/data-model/m/m_productprice.md) | `latest."m_productprice_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_PRICELIST_VERSION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRICELIST_VERSION_ID` | relationships → ADEMPIERE__M_PRICELIST_VERSION."M_PRICELIST_VERSION_ID" | foreign-key | foreign key MPRICELISTVER_MPRODUCTPRICE | — |
-| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MPRODUCTPRICE | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `PRICELIST` | not_null | not-null | the source column is NOT NULL | — |
-| `PRICESTD` | not_null | not-null | the source column is NOT NULL | — |
-| `PRICELIMIT` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCTPRICE_ID` | unique | primary-key | the source's primary key | — |
-| `M_PRODUCTPRICE_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_PRICELIST_VERSION_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PRICELIST_VERSION_ID` | relationships → ADEMPIERE__M_PRICELIST_VERSION."M_PRICELIST_VERSION_ID" | foreign-key | foreign key MPRICELISTVER_MPRODUCTPRICE |
+| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MPRODUCTPRICE |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `PRICELIST` | not_null | not-null | the source column is NOT NULL |
+| `PRICESTD` | not_null | not-null | the source column is NOT NULL |
+| `PRICELIMIT` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCTPRICE_ID` | unique | primary-key | the source's primary key |
+| `M_PRODUCTPRICE_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

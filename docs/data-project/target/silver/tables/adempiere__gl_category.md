@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.206fa4
+version: 2.e7f71a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__GL_CATEGORY
 
+The silver table `silver_ADEMPIERE.GL_CATEGORY` holds the source table `ADEMPIERE.GL_CATEGORY` cleaned and typed for use: 16 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.GL_CATEGORY](../../../source/tables/adempiere.gl_category.md) |
+| Source | [ADEMPIERE.GL_CATEGORY](../../../source/data-model/gl/gl_category.md) |
 | Bronze | `bronze_idem_ADEMPIERE.GL_CATEGORY` |
 | Relation | `silver_ADEMPIERE.GL_CATEGORY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__GL_CATEGORY.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `GL_CATEGORY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.GL_CATEGORY.GL_CATEGORY_ID](../../../source/tables/adempiere.gl_category.md) | `latest."gl_category_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.GL_CATEGORY.AD_CLIENT_ID](../../../source/tables/adempiere.gl_category.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.GL_CATEGORY.AD_ORG_ID](../../../source/tables/adempiere.gl_category.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.GL_CATEGORY.ISACTIVE](../../../source/tables/adempiere.gl_category.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.GL_CATEGORY.CREATED](../../../source/tables/adempiere.gl_category.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.GL_CATEGORY.CREATEDBY](../../../source/tables/adempiere.gl_category.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.GL_CATEGORY.UPDATED](../../../source/tables/adempiere.gl_category.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.GL_CATEGORY.UPDATEDBY](../../../source/tables/adempiere.gl_category.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.GL_CATEGORY.NAME](../../../source/tables/adempiere.gl_category.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.GL_CATEGORY.DESCRIPTION](../../../source/tables/adempiere.gl_category.md) | `latest."description"` |
-| `CATEGORYTYPE` | `varchar` |  | not_null, accepted_values ['D', 'I', 'M', 'S'] | [ADEMPIERE.GL_CATEGORY.CATEGORYTYPE](../../../source/tables/adempiere.gl_category.md) | `latest."categorytype"` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.GL_CATEGORY.ISDEFAULT](../../../source/tables/adempiere.gl_category.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `DOCBASETYPE` | `varchar` |  |  | [ADEMPIERE.GL_CATEGORY.DOCBASETYPE](../../../source/tables/adempiere.gl_category.md) | `latest."docbasetype"` |
-| `GL_CATEGORY_UU` | `varchar` |  |  | [ADEMPIERE.GL_CATEGORY.GL_CATEGORY_UU](../../../source/tables/adempiere.gl_category.md) | `latest."gl_category_uu"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.GL_CATEGORY.VALUE](../../../source/tables/adempiere.gl_category.md) | `latest."value"` |
-| `PRINTNAME` | `varchar` |  |  | [ADEMPIERE.GL_CATEGORY.PRINTNAME](../../../source/tables/adempiere.gl_category.md) | `latest."printname"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `GL_CATEGORY_ID` | `bigint` | unique, not_null | [ADEMPIERE.GL_CATEGORY.GL_CATEGORY_ID](../../../source/data-model/gl/gl_category.md) | `latest."gl_category_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.GL_CATEGORY.AD_CLIENT_ID](../../../source/data-model/gl/gl_category.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.GL_CATEGORY.AD_ORG_ID](../../../source/data-model/gl/gl_category.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.GL_CATEGORY.ISACTIVE](../../../source/data-model/gl/gl_category.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.GL_CATEGORY.CREATED](../../../source/data-model/gl/gl_category.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.GL_CATEGORY.CREATEDBY](../../../source/data-model/gl/gl_category.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.GL_CATEGORY.UPDATED](../../../source/data-model/gl/gl_category.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.GL_CATEGORY.UPDATEDBY](../../../source/data-model/gl/gl_category.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.GL_CATEGORY.NAME](../../../source/data-model/gl/gl_category.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.GL_CATEGORY.DESCRIPTION](../../../source/data-model/gl/gl_category.md) | `latest."description"` |
+| `CATEGORYTYPE` | `varchar` | not_null, accepted values `D` Document, `I` Import, `M` Manual, `S` System generated | [ADEMPIERE.GL_CATEGORY.CATEGORYTYPE](../../../source/data-model/gl/gl_category.md) | `latest."categorytype"` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.GL_CATEGORY.ISDEFAULT](../../../source/data-model/gl/gl_category.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `DOCBASETYPE` | `varchar` |  | [ADEMPIERE.GL_CATEGORY.DOCBASETYPE](../../../source/data-model/gl/gl_category.md) | `latest."docbasetype"` |
+| `GL_CATEGORY_UU` | `varchar` |  | [ADEMPIERE.GL_CATEGORY.GL_CATEGORY_UU](../../../source/data-model/gl/gl_category.md) | `latest."gl_category_uu"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.GL_CATEGORY.VALUE](../../../source/data-model/gl/gl_category.md) | `latest."value"` |
+| `PRINTNAME` | `varchar` |  | [ADEMPIERE.GL_CATEGORY.PRINTNAME](../../../source/data-model/gl/gl_category.md) | `latest."printname"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `GL_CATEGORY_ID` | unique | primary-key | the source's primary key | — |
-| `GL_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `CATEGORYTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `CATEGORYTYPE` | accepted_values ['D', 'I', 'M', 'S'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `GL_CATEGORY_ID` | unique | primary-key | the source's primary key |
+| `GL_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `CATEGORYTYPE` | not_null | not-null | the source column is NOT NULL |
+| `CATEGORYTYPE` | accepted values `D` Document, `I` Import, `M` Manual, `S` System generated | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

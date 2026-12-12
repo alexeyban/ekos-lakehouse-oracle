@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.dddd7f
+version: 2.2d89df
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-158 ADEMPIERE__AD_STATUSLINEUSEDIN
 
+How `silver_ADEMPIERE.AD_STATUSLINEUSEDIN` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-158 |
-| Input | `bronze_idem_ADEMPIERE.AD_STATUSLINEUSEDIN` (from [ADEMPIERE.AD_STATUSLINEUSEDIN](../../source/tables/adempiere.ad_statuslineusedin.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_STATUSLINEUSEDIN` (from [ADEMPIERE.AD_STATUSLINEUSEDIN](../../source/data-model/ad/ad_statuslineusedin.md)) |
 | Output | `silver_ADEMPIERE.AD_STATUSLINEUSEDIN` — [model page](../../target/silver/tables/adempiere__ad_statuslineusedin.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,18 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1011 | `silver_ADEMPIERE.AD_STATUSLINEUSEDIN`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_STATUSLINEUSEDIN_ID`, `AD_STATUSLINE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSTATUSLINE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-1857 | `silver_ADEMPIERE.AD_STATUSLINEUSEDIN` has one row per `AD_STATUSLINEUSEDIN_ID`. | unique: not run |
-| CON-3082 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-3083 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`AD_INFOWINDOW_ID` references ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID". | relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID": not run |
-| CON-3084 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3085 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`AD_STATUSLINE_ID` references ADEMPIERE__AD_STATUSLINE."AD_STATUSLINE_ID". | relationships → ADEMPIERE__AD_STATUSLINE."AD_STATUSLINE_ID": not run |
-| CON-3086 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3087 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`AD_TAB_ID` references ADEMPIERE__AD_TAB."AD_TAB_ID". | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID": not run |
-| CON-3088 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
-| CON-3089 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3090 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-3091 | `ADEMPIERE__AD_STATUSLINEUSEDIN`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1552 | `silver_ADEMPIERE.AD_STATUSLINEUSEDIN`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_STATUSLINEUSEDIN_ID`, `AD_STATUSLINE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSTATUSLINE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2398 | `silver_ADEMPIERE.AD_STATUSLINEUSEDIN` has one row per `AD_STATUSLINEUSEDIN_ID`. | unique: not run |
+
+- **10 foreign key rules** of one kind, like `ADEMPIERE__AD_STATUSLINEUSEDIN`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_INFOWINDOW_ID`, `AD_ORG_ID`, `AD_STATUSLINE_ID`, `AD_TABLE_ID`, `AD_TAB_ID`, `AD_WINDOW_ID`, `CREATEDBY`, `ENTITYTYPE`, `UPDATEDBY` (CON-3623 to CON-3632; tests: not run 10).
 
 ## Error handling
 
@@ -68,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_statuslineusedin-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

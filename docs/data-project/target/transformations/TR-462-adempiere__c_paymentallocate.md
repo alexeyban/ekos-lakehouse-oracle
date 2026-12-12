@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.ab48d4
+version: 2.7d4af4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-462 ADEMPIERE__C_PAYMENTALLOCATE
 
+How `silver_ADEMPIERE.C_PAYMENTALLOCATE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-462 |
-| Input | `bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE` (from [ADEMPIERE.C_PAYMENTALLOCATE](../../source/tables/adempiere.c_paymentallocate.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_PAYMENTALLOCATE` (from [ADEMPIERE.C_PAYMENTALLOCATE](../../source/data-model/c/c_paymentallocate.md)) |
 | Output | `silver_ADEMPIERE.C_PAYMENTALLOCATE` — [model page](../../target/silver/tables/adempiere__c_paymentallocate.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1314 | `silver_ADEMPIERE.C_PAYMENTALLOCATE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMOUNT`, `CREATED`, `CREATEDBY`, `C_INVOICE_ID`, `C_PAYMENTALLOCATE_ID`, `C_PAYMENT_ID`, `DISCOUNTAMT`, `ISACTIVE`, `OVERUNDERAMT`, `UPDATED`, `UPDATEDBY`, `WRITEOFFAMT` never NULL. | not_null (14 columns): not run 14 |
-| CON-2158 | `silver_ADEMPIERE.C_PAYMENTALLOCATE` has one row per `C_PAYMENTALLOCATE_ID`. | unique: not run |
-| CON-4342 | `ADEMPIERE__C_PAYMENTALLOCATE`.`C_ALLOCATIONLINE_ID` references ADEMPIERE__C_ALLOCATIONLINE."C_ALLOCATIONLINE_ID". | relationships → ADEMPIERE__C_ALLOCATIONLINE."C_ALLOCATIONLINE_ID": not run |
-| CON-4343 | `ADEMPIERE__C_PAYMENTALLOCATE`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
-| CON-4344 | `ADEMPIERE__C_PAYMENTALLOCATE`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
+| CON-1855 | `silver_ADEMPIERE.C_PAYMENTALLOCATE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMOUNT`, `CREATED`, `CREATEDBY`, `C_INVOICE_ID`, `C_PAYMENTALLOCATE_ID`, `C_PAYMENT_ID`, `DISCOUNTAMT`, `ISACTIVE`, `OVERUNDERAMT`, `UPDATED`, `UPDATEDBY`, `WRITEOFFAMT` never NULL. | not_null (14 columns): not run 14 |
+| CON-2699 | `silver_ADEMPIERE.C_PAYMENTALLOCATE` has one row per `C_PAYMENTALLOCATE_ID`. | unique: not run |
+| CON-4883 | `ADEMPIERE__C_PAYMENTALLOCATE`.`C_ALLOCATIONLINE_ID` references ADEMPIERE__C_ALLOCATIONLINE."C_ALLOCATIONLINE_ID". | relationships → ADEMPIERE__C_ALLOCATIONLINE."C_ALLOCATIONLINE_ID": not run |
+| CON-4884 | `ADEMPIERE__C_PAYMENTALLOCATE`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
+| CON-4885 | `ADEMPIERE__C_PAYMENTALLOCATE`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_paymentallocate-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

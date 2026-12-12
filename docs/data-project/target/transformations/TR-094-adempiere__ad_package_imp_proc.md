@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.9e7239
+version: 2.e1acc7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-094 ADEMPIERE__AD_PACKAGE_IMP_PROC
 
+How `silver_ADEMPIERE.AD_PACKAGE_IMP_PROC` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-094 |
-| Input | `bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_PROC` (from [ADEMPIERE.AD_PACKAGE_IMP_PROC](../../source/tables/adempiere.ad_package_imp_proc.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PACKAGE_IMP_PROC` (from [ADEMPIERE.AD_PACKAGE_IMP_PROC](../../source/data-model/ad/ad_package_imp_proc.md)) |
 | Output | `silver_ADEMPIERE.AD_PACKAGE_IMP_PROC` — [model page](../../target/silver/tables/adempiere__ad_package_imp_proc.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,9 +47,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-050 | `ADEMPIERE__AD_PACKAGE_IMP_PROC`.`AD_PACKAGE_SOURCE_TYPE`: accepted_values ['File', 'WS'] (from application code). | accepted_values ['File', 'WS']: not run |
-| CON-1793 | `silver_ADEMPIERE.AD_PACKAGE_IMP_PROC` has one row per `AD_PACKAGE_IMP_PROC_ID`. | unique: not run |
-| CON-947 | `silver_ADEMPIERE.AD_PACKAGE_IMP_PROC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PACKAGE_IMP_PROC_ID`, `AD_PACKAGE_SOURCE_TYPE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-050 | `ADEMPIERE__AD_PACKAGE_IMP_PROC`.`AD_PACKAGE_SOURCE_TYPE`: accepted values `File` File, `WS` WebService (from application code). | accepted values `File` File, `WS` WebService: not run |
+| CON-1488 | `silver_ADEMPIERE.AD_PACKAGE_IMP_PROC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PACKAGE_IMP_PROC_ID`, `AD_PACKAGE_SOURCE_TYPE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2334 | `silver_ADEMPIERE.AD_PACKAGE_IMP_PROC` has one row per `AD_PACKAGE_IMP_PROC_ID`. | unique: not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_package_imp_proc-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

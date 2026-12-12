@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.aef41d
+version: 2.e341e1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-366 ADEMPIERE__C_BANKSTATEMENTLINE
 
+How `silver_ADEMPIERE.C_BANKSTATEMENTLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-366 |
-| Input | `bronze_idem_ADEMPIERE.C_BANKSTATEMENTLINE` (from [ADEMPIERE.C_BANKSTATEMENTLINE](../../source/tables/adempiere.c_bankstatementline.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_BANKSTATEMENTLINE` (from [ADEMPIERE.C_BANKSTATEMENTLINE](../../source/data-model/c/c_bankstatementline.md)) |
 | Output | `silver_ADEMPIERE.C_BANKSTATEMENTLINE` — [model page](../../target/silver/tables/adempiere__c_bankstatementline.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -41,15 +43,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1218 | `silver_ADEMPIERE.C_BANKSTATEMENTLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CHARGEAMT`, `CREATED`, `CREATEDBY`, `C_BANKSTATEMENTLINE_ID`, `C_BANKSTATEMENT_ID`, `C_CURRENCY_ID`, `DATEACCT`, `INTERESTAMT`, `ISACTIVE`, `ISMANUAL`, `ISREVERSAL`, `LINE`, `PROCESSED`, `STATEMENTLINEDATE`, `STMTAMT`, `TRXAMT`, `UPDATED`, `UPDATEDBY`, `VALUTADATE` never NULL. | not_null (21 columns): not run 21 |
-| CON-2062 | `silver_ADEMPIERE.C_BANKSTATEMENTLINE` has one row per `C_BANKSTATEMENTLINE_ID`. | unique: not run |
-| CON-3851 | `ADEMPIERE__C_BANKSTATEMENTLINE`.`C_BANKSTATEMENT_ID` references ADEMPIERE__C_BANKSTATEMENT."C_BANKSTATEMENT_ID". | relationships → ADEMPIERE__C_BANKSTATEMENT."C_BANKSTATEMENT_ID": not run |
-| CON-3852 | `ADEMPIERE__C_BANKSTATEMENTLINE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3853 | `ADEMPIERE__C_BANKSTATEMENTLINE`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-3854 | `ADEMPIERE__C_BANKSTATEMENTLINE`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| CON-3855 | `ADEMPIERE__C_BANKSTATEMENTLINE`.`C_DEPOSITBATCH_ID` references ADEMPIERE__C_DEPOSITBATCH."C_DEPOSITBATCH_ID". | relationships → ADEMPIERE__C_DEPOSITBATCH."C_DEPOSITBATCH_ID": not run |
-| CON-3856 | `ADEMPIERE__C_BANKSTATEMENTLINE`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
-| CON-3857 | `ADEMPIERE__C_BANKSTATEMENTLINE`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
+| CON-1759 | `silver_ADEMPIERE.C_BANKSTATEMENTLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CHARGEAMT`, `CREATED`, `CREATEDBY`, `C_BANKSTATEMENTLINE_ID`, `C_BANKSTATEMENT_ID`, `C_CURRENCY_ID`, `DATEACCT`, `INTERESTAMT`, `ISACTIVE`, `ISMANUAL`, `ISREVERSAL`, `LINE`, `PROCESSED`, `STATEMENTLINEDATE`, `STMTAMT`, `TRXAMT`, `UPDATED`, `UPDATEDBY`, `VALUTADATE` never NULL. | not_null (21 columns): not run 21 |
+| CON-2603 | `silver_ADEMPIERE.C_BANKSTATEMENTLINE` has one row per `C_BANKSTATEMENTLINE_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__C_BANKSTATEMENTLINE`.`C_BANKSTATEMENT_ID` references ADEMPIERE__C_BANKSTATEMENT."C_BANKSTATEMENT_ID" on `C_BANKSTATEMENT_ID`, `C_BPARTNER_ID`, `C_CHARGE_ID`, `C_CURRENCY_ID`, `C_DEPOSITBATCH_ID`, `C_INVOICE_ID`, `C_PAYMENT_ID` (CON-4392 to CON-4398; tests: not run 7).
 
 ## Error handling
 
@@ -62,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_bankstatementline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

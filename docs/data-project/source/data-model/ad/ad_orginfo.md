@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.7c7125
+version: 2.7bef1d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_ORGINFO
@@ -22,37 +22,39 @@ Application model: `org.compiere.model.X_AD_OrgInfo`, access level 7 - System - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_org_id` | numeric(10,0) | PK | yes | Organization |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_location_id` | numeric(10,0) |  |  | Address | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `duns` | character varying(11) |  | yes | D-U-N-S |  |  |  |
-| `taxid` | character varying(20) |  | yes | Tax ID |  |  |  |
-| `pa_goal_id` | numeric(10,0) |  |  |  |  |  |  |
-| `supervisor_id` | numeric(10,0) |  |  | Supervisor | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `parent_org_id` | numeric(10,0) |  |  | Parent Organization |  |  |  |
-| `ad_orgtype_id` | numeric(10,0) |  |  | Organization Type | [AD_ORGTYPE](../../../source/data-model/ad/ad_orgtype.md) |  |  |
-| `m_warehouse_id` | numeric(10,0) |  |  | Warehouse | [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
-| `transferbank_id` | numeric |  |  | Bank for transfers | [C_BANK](../../../source/data-model/c/c_bank.md) |  |  |
-| `transfercashbook_id` | numeric |  |  | CashBook for transfers | [C_CASHBOOK](../../../source/data-model/c/c_cashbook.md) |  |  |
-| `receiptfootermsg` | character varying(1023) |  |  | Receipt Footer Msg |  |  |  |
-| `dropship_warehouse_id` | numeric(10,0) |  |  | Drop Ship Warehouse | [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
-| `c_calendar_id` | numeric(10,0) |  |  | Calendar | [C_CALENDAR](../../../source/data-model/c/c_calendar.md) |  |  |
-| `logo_id` | numeric(10,0) |  |  | Logo |  |  |  |
-| `phone` | character varying(40) |  |  | Phone |  |  |  |
-| `phone2` | character varying(40) |  |  | 2nd Phone |  |  |  |
-| `fax` | character varying(40) |  |  | Fax |  |  |  |
-| `email` | character varying(60) |  |  | EMail Address |  |  |  |
-| `ad_orginfo_uu` | character varying(36) |  |  | AD_OrgInfo_UU |  |  |  |
-| `timezone` | character varying(60) |  |  | Time Zone |  |  |  |
+27 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_org_id` | Organization | numeric(10,0) | PK → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `c_location_id` | Address | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  | Location or Address |
+| `duns` | D-U-N-S | character varying(11) |  | yes | Dun &amp; Bradstreet Number |
+| `taxid` | Tax ID | character varying(20) |  | yes | Tax Identification |
+| `pa_goal_id` |  | numeric(10,0) |  |  |  |
+| `supervisor_id` | Supervisor | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  | Supervisor for this user/organization - used for escalation and approval |
+| `parent_org_id` | Parent Organization | numeric(10,0) |  |  | Parent (superior) Organization |
+| `ad_orgtype_id` | Organization Type | numeric(10,0) | → [AD_ORGTYPE](../../../source/data-model/ad/ad_orgtype.md) |  | Organization Type |
+| `m_warehouse_id` | Warehouse | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) (code) |  | Storage Warehouse and Service Point |
+| `transferbank_id` | Bank for transfers | numeric | → [C_BANK](../../../source/data-model/c/c_bank.md) |  | Bank account depending on currency will be used from this bank for doing transfers |
+| `transfercashbook_id` | CashBook for transfers | numeric | → [C_CASHBOOK](../../../source/data-model/c/c_cashbook.md) |  | CashBook for transfers |
+| `receiptfootermsg` | Receipt Footer Msg | character varying(1023) |  |  | This message will be displayed at the bottom of a receipt when doing a sales or purchase |
+| `dropship_warehouse_id` | Drop Ship Warehouse | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  | The (logical) warehouse to use for recording drop ship receipts and shipments. |
+| `c_calendar_id` | Calendar | numeric(10,0) | → [C_CALENDAR](../../../source/data-model/c/c_calendar.md) |  | Accounting Calendar Name |
+| `logo_id` | Logo | numeric(10,0) | → [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  | Logo; default `NULL::numeric` |
+| `phone` | Phone | character varying(40) |  |  | Identifies a telephone number; ⚠️ may hold personal data (phone); default `NULL::character varying` |
+| `phone2` | 2nd Phone | character varying(40) |  |  | Identifies an alternate telephone number.; ⚠️ may hold personal data (phone); default `NULL::character varying` |
+| `fax` | Fax | character varying(40) |  |  | Facsimile number; default `NULL::character varying` |
+| `email` | EMail Address | character varying(60) |  |  | Electronic Mail Address; ⚠️ may hold personal data (email); default `NULL::character varying` |
+| `ad_orginfo_uu` | AD_OrgInfo_UU | character varying(36) |  |  | AD_OrgInfo_UU; default `NULL::character varying` |
+| `timezone` | Time Zone | character varying(60) |  |  | Time zone name; default `NULL::character varying` |
+
+values is given for 1 of 27 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -105,39 +107,39 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.server` | read |  |  |
-| routine | `C_ORDER_HEADER_V` | read |  |  |
-| routine | `C_ORDER_HEADER_VT` | read |  |  |
-| routine | `M_INOUT_HEADER_V` | read |  |  |
-| routine | `M_INOUT_HEADER_VT` | read |  |  |
-| routine | `ad_org_v` | read |  |  |
-| routine | `c_dunning_header_v` | read |  |  |
-| routine | `c_dunning_header_vt` | read |  |  |
-| routine | `c_invoice_header_v` | read |  |  |
-| routine | `c_invoice_header_vt` | read |  |  |
-| routine | `c_order_header_v` | read |  |  |
-| routine | `c_order_header_vt` | read |  |  |
-| routine | `c_payselection_check_v` | read |  |  |
-| routine | `c_payselection_check_vt` | read |  |  |
-| routine | `c_project_header_v` | read |  |  |
-| routine | `c_project_header_vt` | read |  |  |
-| routine | `c_rfqresponse_v` | read |  |  |
-| routine | `c_rfqresponse_vt` | read |  |  |
-| routine | `dd_order_header_v` | read |  |  |
-| routine | `dd_order_header_vt` | read |  |  |
-| routine | `m_inout_header_v` | read |  |  |
-| routine | `m_inout_header_vt` | read |  |  |
-| routine | `pp_order_bom_header_v` | read |  |  |
-| routine | `pp_order_bom_header_vt` | read |  |  |
-| routine | `pp_order_header_v` | read |  |  |
-| routine | `pp_order_header_vt` | read |  |  |
-| routine | `pp_order_workflow_header_v` | read |  |  |
-| routine | `pp_order_workflow_header_vt` | read |  |  |
-| routine | `pp_product_bom_header_v` | read |  |  |
-| routine | `pp_product_bom_header_vt` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.server` | read |
+| routine | `C_ORDER_HEADER_V` | read |
+| routine | `C_ORDER_HEADER_VT` | read |
+| routine | `M_INOUT_HEADER_V` | read |
+| routine | `M_INOUT_HEADER_VT` | read |
+| routine | `ad_org_v` | read |
+| routine | `c_dunning_header_v` | read |
+| routine | `c_dunning_header_vt` | read |
+| routine | `c_invoice_header_v` | read |
+| routine | `c_invoice_header_vt` | read |
+| routine | `c_order_header_v` | read |
+| routine | `c_order_header_vt` | read |
+| routine | `c_payselection_check_v` | read |
+| routine | `c_payselection_check_vt` | read |
+| routine | `c_project_header_v` | read |
+| routine | `c_project_header_vt` | read |
+| routine | `c_rfqresponse_v` | read |
+| routine | `c_rfqresponse_vt` | read |
+| routine | `dd_order_header_v` | read |
+| routine | `dd_order_header_vt` | read |
+| routine | `m_inout_header_v` | read |
+| routine | `m_inout_header_vt` | read |
+| routine | `pp_order_bom_header_v` | read |
+| routine | `pp_order_bom_header_vt` | read |
+| routine | `pp_order_header_v` | read |
+| routine | `pp_order_header_vt` | read |
+| routine | `pp_order_workflow_header_v` | read |
+| routine | `pp_order_workflow_header_vt` | read |
+| routine | `pp_product_bom_header_v` | read |
+| routine | `pp_product_bom_header_vt` | read |
 
 ## Schema history
 
@@ -167,8 +169,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.ReceiptFooterMsg.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_orginfo.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

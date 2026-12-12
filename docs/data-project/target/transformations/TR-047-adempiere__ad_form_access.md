@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.dc8b87
+version: 2.623a45
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-047 ADEMPIERE__AD_FORM_ACCESS
 
+How `silver_ADEMPIERE.AD_FORM_ACCESS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-047 |
-| Input | `bronze_idem_ADEMPIERE.AD_FORM_ACCESS` (from [ADEMPIERE.AD_FORM_ACCESS](../../source/tables/adempiere.ad_form_access.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_FORM_ACCESS` (from [ADEMPIERE.AD_FORM_ACCESS](../../source/data-model/ad/ad_form_access.md)) |
 | Output | `silver_ADEMPIERE.AD_FORM_ACCESS` — [model page](../../target/silver/tables/adempiere__ad_form_access.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -39,10 +41,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1746 | `silver_ADEMPIERE.AD_FORM_ACCESS` has one row per `AD_FORM_ID`, `AD_ROLE_ID`. | unique combination (AD_FORM_ID, AD_ROLE_ID): not run |
-| CON-2692 | `ADEMPIERE__AD_FORM_ACCESS`.`AD_FORM_ID` references ADEMPIERE__AD_FORM."AD_FORM_ID". | relationships → ADEMPIERE__AD_FORM."AD_FORM_ID": not run |
-| CON-2693 | `ADEMPIERE__AD_FORM_ACCESS`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-900 | `silver_ADEMPIERE.AD_FORM_ACCESS`: `AD_CLIENT_ID`, `AD_FORM_ID`, `AD_ORG_ID`, `AD_ROLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISREADWRITE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-1441 | `silver_ADEMPIERE.AD_FORM_ACCESS`: `AD_CLIENT_ID`, `AD_FORM_ID`, `AD_ORG_ID`, `AD_ROLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISREADWRITE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2287 | `silver_ADEMPIERE.AD_FORM_ACCESS` has one row per `AD_FORM_ID`, `AD_ROLE_ID`. | unique combination (AD_FORM_ID, AD_ROLE_ID): not run |
+| CON-3233 | `ADEMPIERE__AD_FORM_ACCESS`.`AD_FORM_ID` references ADEMPIERE__AD_FORM."AD_FORM_ID". | relationships → ADEMPIERE__AD_FORM."AD_FORM_ID": not run |
+| CON-3234 | `ADEMPIERE__AD_FORM_ACCESS`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
 
 ## Error handling
 
@@ -55,8 +57,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_form_access-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

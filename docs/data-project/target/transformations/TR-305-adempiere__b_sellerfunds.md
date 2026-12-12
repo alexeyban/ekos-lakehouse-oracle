@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.1262cf
+version: 2.58936d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-305 ADEMPIERE__B_SELLERFUNDS
 
+How `silver_ADEMPIERE.B_SELLERFUNDS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-305 |
-| Input | `bronze_idem_ADEMPIERE.B_SELLERFUNDS` (from [ADEMPIERE.B_SELLERFUNDS](../../source/tables/adempiere.b_sellerfunds.md)) |
+| Input | `bronze_idem_ADEMPIERE.B_SELLERFUNDS` (from [ADEMPIERE.B_SELLERFUNDS](../../source/data-model/b/b_sellerfunds.md)) |
 | Output | `silver_ADEMPIERE.B_SELLERFUNDS` — [model page](../../target/silver/tables/adempiere__b_sellerfunds.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1158 | `silver_ADEMPIERE.B_SELLERFUNDS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `B_SELLERFUNDS_ID`, `COMMITTEDAMT`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NONCOMMITTEDAMT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2002 | `silver_ADEMPIERE.B_SELLERFUNDS` has one row per `B_SELLERFUNDS_ID`. | unique: not run |
-| CON-3608 | `ADEMPIERE__B_SELLERFUNDS`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run<br>relationships → ADEMPIERE__B_SELLER."AD_USER_ID": not run |
-| CON-3609 | `ADEMPIERE__B_SELLERFUNDS`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
-| CON-3610 | `ADEMPIERE__B_SELLERFUNDS`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
+| CON-1699 | `silver_ADEMPIERE.B_SELLERFUNDS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `B_SELLERFUNDS_ID`, `COMMITTEDAMT`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NONCOMMITTEDAMT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2543 | `silver_ADEMPIERE.B_SELLERFUNDS` has one row per `B_SELLERFUNDS_ID`. | unique: not run |
+| CON-4149 | `ADEMPIERE__B_SELLERFUNDS`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run<br>relationships → ADEMPIERE__B_SELLER."AD_USER_ID": not run |
+| CON-4150 | `ADEMPIERE__B_SELLERFUNDS`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
+| CON-4151 | `ADEMPIERE__B_SELLERFUNDS`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__b_sellerfunds-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -199,7 +199,7 @@ columns:
   - R
   rules:
   - id: DQ-8397
-    expression: ACCOUNTTYPE IN ('A', 'E', 'L', 'M', 'O', 'R')
+    expression: ACCOUNTTYPE is one of A Asset, E Expense, L Liability, M Memo, O Owner&#039;s Equity, R Revenue
     dimension: Validity
   - id: DQ-8398
     expression: ACCOUNTTYPE IS NOT NULL
@@ -220,7 +220,7 @@ columns:
   - N
   rules:
   - id: DQ-8395
-    expression: ACCOUNTSIGN IN ('C', 'D', 'N')
+    expression: ACCOUNTSIGN is one of C Credit, D Debit, N Natural
     dimension: Validity
   - id: DQ-8396
     expression: ACCOUNTSIGN IS NOT NULL
@@ -466,7 +466,7 @@ columns:
   - V
   rules:
   - id: DQ-8403
-    expression: BPARTNERTYPE IN ('C', 'E', 'V')
+    expression: BPARTNERTYPE is one of C Customer, E Employee, V Vendor
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_ELEMENTVALUE.BPARTNERTYPE

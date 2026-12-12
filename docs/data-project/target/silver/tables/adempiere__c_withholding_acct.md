@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c585cb
+version: 2.bc01e3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_WITHHOLDING_ACCT
 
+The silver table `silver_ADEMPIERE.C_WITHHOLDING_ACCT` holds the source table `ADEMPIERE.C_WITHHOLDING_ACCT` cleaned and typed for use: 11 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_WITHHOLDING_ACCT](../../../source/tables/adempiere.c_withholding_acct.md) |
+| Source | [ADEMPIERE.C_WITHHOLDING_ACCT](../../../source/data-model/c/c_withholding_acct.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_WITHHOLDING_ACCT` |
 | Relation | `silver_ADEMPIERE.C_WITHHOLDING_ACCT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_WITHHOLDING_ACCT.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_WITHHOLDING_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_WITHHOLDING."C_WITHHOLDING_ID" | [ADEMPIERE.C_WITHHOLDING_ACCT.C_WITHHOLDING_ID](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."c_withholding_id"` |
-| `C_ACCTSCHEMA_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.C_WITHHOLDING_ACCT.C_ACCTSCHEMA_ID](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."c_acctschema_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.AD_CLIENT_ID](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.AD_ORG_ID](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.ISACTIVE](../../../source/tables/adempiere.c_withholding_acct.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.CREATED](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.CREATEDBY](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.UPDATED](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.UPDATEDBY](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."updatedby"` |
-| `WITHHOLDING_ACCT` | `bigint` |  | not_null, relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.C_WITHHOLDING_ACCT.WITHHOLDING_ACCT](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."withholding_acct"` |
-| `C_WITHHOLDING_ACCT_UU` | `varchar` |  |  | [ADEMPIERE.C_WITHHOLDING_ACCT.C_WITHHOLDING_ACCT_UU](../../../source/tables/adempiere.c_withholding_acct.md) | `latest."c_withholding_acct_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_WITHHOLDING_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_WITHHOLDING."C_WITHHOLDING_ID" | [ADEMPIERE.C_WITHHOLDING_ACCT.C_WITHHOLDING_ID](../../../source/data-model/c/c_withholding_acct.md) | `latest."c_withholding_id"` |
+| `C_ACCTSCHEMA_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.C_WITHHOLDING_ACCT.C_ACCTSCHEMA_ID](../../../source/data-model/c/c_withholding_acct.md) | `latest."c_acctschema_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.AD_CLIENT_ID](../../../source/data-model/c/c_withholding_acct.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.AD_ORG_ID](../../../source/data-model/c/c_withholding_acct.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.ISACTIVE](../../../source/data-model/c/c_withholding_acct.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.CREATED](../../../source/data-model/c/c_withholding_acct.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.CREATEDBY](../../../source/data-model/c/c_withholding_acct.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.UPDATED](../../../source/data-model/c/c_withholding_acct.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_WITHHOLDING_ACCT.UPDATEDBY](../../../source/data-model/c/c_withholding_acct.md) | `latest."updatedby"` |
+| `WITHHOLDING_ACCT` | `bigint` | not_null, relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.C_WITHHOLDING_ACCT.WITHHOLDING_ACCT](../../../source/data-model/c/c_withholding_acct.md) | `latest."withholding_acct"` |
+| `C_WITHHOLDING_ACCT_UU` | `varchar` |  | [ADEMPIERE.C_WITHHOLDING_ACCT.C_WITHHOLDING_ACCT_UU](../../../source/data-model/c/c_withholding_acct.md) | `latest."c_withholding_acct_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (C_WITHHOLDING_ID, C_ACCTSCHEMA_ID) | primary-key | the source's primary key | — |
-| `C_WITHHOLDING_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_WITHHOLDING_ID` | relationships → ADEMPIERE__C_WITHHOLDING."C_WITHHOLDING_ID" | foreign-key | foreign key CWITHHOLDING_CWITHHOLDINGACCT | — |
-| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_CWITHHOLDINGACCT | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `WITHHOLDING_ACCT` | not_null | not-null | the source column is NOT NULL | — |
-| `WITHHOLDING_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key VC_WITHHOLDING_CWITHHOLDING | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (C_WITHHOLDING_ID, C_ACCTSCHEMA_ID) | primary-key | the source's primary key |
+| `C_WITHHOLDING_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_WITHHOLDING_ID` | relationships → ADEMPIERE__C_WITHHOLDING."C_WITHHOLDING_ID" | foreign-key | foreign key CWITHHOLDING_CWITHHOLDINGACCT |
+| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_CWITHHOLDINGACCT |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `WITHHOLDING_ACCT` | not_null | not-null | the source column is NOT NULL |
+| `WITHHOLDING_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key VC_WITHHOLDING_CWITHHOLDING |
 
 ## SQL
 

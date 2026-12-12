@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.ee7919
+version: 2.cb6f2a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # W_STORE
@@ -20,53 +20,53 @@ Area [W](../../../source/data-model/w/index.md) · class **business** (proposed)
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `w_store_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `name` | character varying(60) |  | yes |  |  |  |  |
-| `description` | character varying(255) |  |  |  |  |  |  |
-| `help` | character varying(2000) |  |  |  |  |  |  |
-| `wstoreemail` | character varying(60) |  |  |  |  |  |  |
-| `wstoreuser` | character varying(60) |  |  |  |  |  |  |
-| `wstoreuserpw` | character varying(20) |  |  |  |  |  |  |
-| `webinfo` | character varying(2000) |  |  |  |  |  |  |
-| `webparam1` | character varying(2000) |  |  |  |  |  |  |
-| `webparam2` | character varying(2000) |  |  |  |  |  |  |
-| `webparam3` | character varying(2000) |  |  |  |  |  |  |
-| `webparam4` | character varying(2000) |  |  |  |  |  |  |
-| `webparam5` | character varying(2000) |  |  |  |  |  |  |
-| `webparam6` | character varying(2000) |  |  |  |  |  |  |
-| `ismenuassets` | character(1) |  | yes |  |  |  |  |
-| `ismenuorders` | character(1) |  | yes |  |  |  |  |
-| `ismenuinvoices` | character(1) |  | yes |  |  |  |  |
-| `ismenushipments` | character(1) |  | yes |  |  |  |  |
-| `ismenupayments` | character(1) |  | yes |  |  |  |  |
-| `ismenurfqs` | character(1) |  | yes |  |  |  |  |
-| `ismenurequests` | character(1) |  | yes |  |  |  |  |
-| `ismenuinterests` | character(1) |  | yes |  |  |  |  |
-| `ismenuregistrations` | character(1) |  | yes |  |  |  |  |
-| `ismenucontact` | character(1) |  | yes |  |  |  |  |
-| `emailheader` | character varying(2000) |  |  |  |  |  |  |
-| `emailfooter` | character varying(2000) |  |  |  |  |  |  |
-| `salesrep_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `m_warehouse_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `m_pricelist_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `webcontext` | character varying(20) |  | yes |  |  |  |  |
-| `weborderemail` | character varying(60) |  |  |  |  |  |  |
-| `c_paymentterm_id` | numeric(10,0) |  |  |  |  |  |  |
-| `isdefault` | character(1) |  | yes |  |  |  |  |
-| `url` | character varying(120) |  | yes |  |  |  |  |
-| `stylesheet` | character varying(60) |  |  |  |  |  |  |
-| `w_store_uu` | character varying(36) |  |  |  |  |  |  |
+43 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `w_store_id` | numeric(10,0) | PK | yes |  |
+| `ad_client_id` | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  |
+| `ad_org_id` | numeric(10,0) |  | yes |  |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `created` | timestamp without time zone |  | yes | default `now()` |
+| `createdby` | numeric(10,0) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes | default `now()` |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `name` | character varying(60) |  | yes |  |
+| `description` | character varying(255) |  |  |  |
+| `help` | character varying(2000) |  |  |  |
+| `wstoreemail` | character varying(60) |  |  | ⚠️ may hold personal data (email) |
+| `wstoreuser` | character varying(60) |  |  |  |
+| `wstoreuserpw` | character varying(20) |  |  |  |
+| `webinfo` | character varying(2000) |  |  |  |
+| `webparam1` | character varying(2000) |  |  |  |
+| `webparam2` | character varying(2000) |  |  |  |
+| `webparam3` | character varying(2000) |  |  |  |
+| `webparam4` | character varying(2000) |  |  |  |
+| `webparam5` | character varying(2000) |  |  |  |
+| `webparam6` | character varying(2000) |  |  |  |
+| `ismenuassets` | character(1) |  | yes | default `'Y'::bpchar` |
+| `ismenuorders` | character(1) |  | yes | default `'Y'::bpchar` |
+| `ismenuinvoices` | character(1) |  | yes | default `'Y'::bpchar` |
+| `ismenushipments` | character(1) |  | yes | default `'Y'::bpchar` |
+| `ismenupayments` | character(1) |  | yes | default `'Y'::bpchar` |
+| `ismenurfqs` | character(1) |  | yes | default `'Y'::bpchar` |
+| `ismenurequests` | character(1) |  | yes | default `'Y'::bpchar` |
+| `ismenuinterests` | character(1) |  | yes | default `'Y'::bpchar` |
+| `ismenuregistrations` | character(1) |  | yes | default `'Y'::bpchar` |
+| `ismenucontact` | character(1) |  | yes | default `'Y'::bpchar` |
+| `emailheader` | character varying(2000) |  |  | ⚠️ may hold personal data (email) |
+| `emailfooter` | character varying(2000) |  |  | ⚠️ may hold personal data (email) |
+| `salesrep_id` | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  |
+| `m_warehouse_id` | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | yes |  |
+| `m_pricelist_id` | numeric(10,0) | → [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) | yes |  |
+| `webcontext` | character varying(20) |  | yes |  |
+| `weborderemail` | character varying(60) |  |  | ⚠️ may hold personal data (email) |
+| `c_paymentterm_id` | numeric(10,0) | → [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) |  |  |
+| `isdefault` | character(1) |  | yes | default `'N'::bpchar` |
+| `url` | character varying(120) |  | yes | default `'http://localhost'::character varying` |
+| `stylesheet` | character varying(60) |  |  |  |
+| `w_store_uu` | character varying(36) |  |  | default `NULL::character varying` |
 
 ## Check constraints
 
@@ -158,8 +158,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.w_store.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

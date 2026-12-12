@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.5c2f1c
+version: 2.f80ada
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-632 ADEMPIERE__M_DISCOUNTSCHEMABREAK
 
+How `silver_ADEMPIERE.M_DISCOUNTSCHEMABREAK` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-632 |
-| Input | `bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK` (from [ADEMPIERE.M_DISCOUNTSCHEMABREAK](../../source/tables/adempiere.m_discountschemabreak.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMABREAK` (from [ADEMPIERE.M_DISCOUNTSCHEMABREAK](../../source/data-model/m/m_discountschemabreak.md)) |
 | Output | `silver_ADEMPIERE.M_DISCOUNTSCHEMABREAK` — [model page](../../target/silver/tables/adempiere__m_discountschemabreak.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,11 +46,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1482 | `silver_ADEMPIERE.M_DISCOUNTSCHEMABREAK`: `AD_CLIENT_ID`, `AD_ORG_ID`, `BREAKDISCOUNT`, `BREAKVALUE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISBPARTNERFLATDISCOUNT`, `M_DISCOUNTSCHEMABREAK_ID`, `M_DISCOUNTSCHEMA_ID`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2325 | `silver_ADEMPIERE.M_DISCOUNTSCHEMABREAK` has one row per `M_DISCOUNTSCHEMABREAK_ID`. | unique: not run |
-| CON-5002 | `ADEMPIERE__M_DISCOUNTSCHEMABREAK`.`M_DISCOUNTSCHEMA_ID` references ADEMPIERE__M_DISCOUNTSCHEMA."M_DISCOUNTSCHEMA_ID". | relationships → ADEMPIERE__M_DISCOUNTSCHEMA."M_DISCOUNTSCHEMA_ID": not run |
-| CON-5003 | `ADEMPIERE__M_DISCOUNTSCHEMABREAK`.`M_PRODUCT_CATEGORY_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
-| CON-5004 | `ADEMPIERE__M_DISCOUNTSCHEMABREAK`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-2023 | `silver_ADEMPIERE.M_DISCOUNTSCHEMABREAK`: `AD_CLIENT_ID`, `AD_ORG_ID`, `BREAKDISCOUNT`, `BREAKVALUE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISBPARTNERFLATDISCOUNT`, `M_DISCOUNTSCHEMABREAK_ID`, `M_DISCOUNTSCHEMA_ID`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2866 | `silver_ADEMPIERE.M_DISCOUNTSCHEMABREAK` has one row per `M_DISCOUNTSCHEMABREAK_ID`. | unique: not run |
+| CON-5543 | `ADEMPIERE__M_DISCOUNTSCHEMABREAK`.`M_DISCOUNTSCHEMA_ID` references ADEMPIERE__M_DISCOUNTSCHEMA."M_DISCOUNTSCHEMA_ID". | relationships → ADEMPIERE__M_DISCOUNTSCHEMA."M_DISCOUNTSCHEMA_ID": not run |
+| CON-5544 | `ADEMPIERE__M_DISCOUNTSCHEMABREAK`.`M_PRODUCT_CATEGORY_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
+| CON-5545 | `ADEMPIERE__M_DISCOUNTSCHEMABREAK`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_discountschemabreak-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

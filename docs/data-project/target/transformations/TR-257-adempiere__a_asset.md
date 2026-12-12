@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.4a8c86
+version: 2.ce10d3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-257 ADEMPIERE__A_ASSET
 
+How `silver_ADEMPIERE.A_ASSET` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-257 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET` (from [ADEMPIERE.A_ASSET](../../source/tables/adempiere.a_asset.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET` (from [ADEMPIERE.A_ASSET](../../source/data-model/a/a_asset.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET` — [model page](../../target/silver/tables/adempiere__a_asset.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,41 +37,20 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `A_ASSET_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISOWNED` = computed as `CASE "ISOWNED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISDISPOSED` = computed as `CASE "ISDISPOSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISINPOSESSION` = computed as `CASE "ISINPOSESSION" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISDEPRECIATED` = computed as `CASE "ISDEPRECIATED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) `ISFULLYDEPRECIATED` = computed as `CASE "ISFULLYDEPRECIATED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-16. (result) `PROCESSED` = computed as `CASE "PROCESSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-17. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-18. (result) Pass through `A_ASSET_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `VALUE`, `NAME`, `DESCRIPTION`, `HELP`, `A_ASSET_GROUP_ID` and 49 more.
+9. 8 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISOWNED`, `ISDISPOSED`, `ISINPOSESSION`, `PROCESSING`, `ISDEPRECIATED`, `ISFULLYDEPRECIATED`, `PROCESSED`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `A_ASSET_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `VALUE`, `NAME`, `DESCRIPTION`, `HELP`, `A_ASSET_GROUP_ID` and 49 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-165 | `ADEMPIERE__A_ASSET`.`A_ASSET_ACTION`: accepted_values ['DI', 'IB', 'MD', 'OB', 'RE', 'RT', 'TR'] (from application code). | accepted_values ['DI', 'IB', 'MD', 'OB', 'RE', 'RT', 'TR']: not run |
-| BR-166 | `ADEMPIERE__A_ASSET`.`A_ASSET_STATUS`: accepted_values ['AC', 'DI', 'DP', 'NW', 'PR', 'RE', 'SO'] (from application code). | accepted_values ['AC', 'DI', 'DP', 'NW', 'PR', 'RE', 'SO']: not run |
-| CON-1110 | `silver_ADEMPIERE.A_ASSET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSETTYPE`, `A_ASSET_ACTION`, `A_ASSET_GROUP_ID`, `A_ASSET_ID`, `A_ASSET_STATUS`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEPRECIATED`, `ISDISPOSED`, `ISFULLYDEPRECIATED`, `ISINPOSESSION`, `ISOWNED`, `M_PRODUCT_ID`, `NAME`, `PROCESSED`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (21 columns): not run 21 |
-| CON-1955 | `silver_ADEMPIERE.A_ASSET` has one row per `A_ASSET_ID`. | unique: not run |
-| CON-3423 | `ADEMPIERE__A_ASSET`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3424 | `ADEMPIERE__A_ASSET`.`A_ASSET_CLASS_ID` references ADEMPIERE__A_ASSET_CLASS."A_ASSET_CLASS_ID". | relationships → ADEMPIERE__A_ASSET_CLASS."A_ASSET_CLASS_ID": not run |
-| CON-3425 | `ADEMPIERE__A_ASSET`.`A_ASSET_GROUP_ID` references ADEMPIERE__A_ASSET_GROUP."A_ASSET_GROUP_ID". | relationships → ADEMPIERE__A_ASSET_GROUP."A_ASSET_GROUP_ID": not run |
-| CON-3426 | `ADEMPIERE__A_ASSET`.`A_ASSET_TYPE_ID` references ADEMPIERE__A_ASSET_TYPE."A_ASSET_TYPE_ID". | relationships → ADEMPIERE__A_ASSET_TYPE."A_ASSET_TYPE_ID": not run |
-| CON-3427 | `ADEMPIERE__A_ASSET`.`A_PARENT_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
-| CON-3428 | `ADEMPIERE__A_ASSET`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
-| CON-3429 | `ADEMPIERE__A_ASSET`.`C_BPARTNERSR_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3430 | `ADEMPIERE__A_ASSET`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3431 | `ADEMPIERE__A_ASSET`.`C_BPARTNER_LOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
-| CON-3432 | `ADEMPIERE__A_ASSET`.`C_LOCATION_ID` references ADEMPIERE__C_LOCATION."C_LOCATION_ID". | relationships → ADEMPIERE__C_LOCATION."C_LOCATION_ID": not run |
-| CON-3433 | `ADEMPIERE__A_ASSET`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-3434 | `ADEMPIERE__A_ASSET`.`LEASE_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3435 | `ADEMPIERE__A_ASSET`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-3436 | `ADEMPIERE__A_ASSET`.`M_INOUTLINE_ID` references ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID". | relationships → ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID": not run |
-| CON-3437 | `ADEMPIERE__A_ASSET`.`M_LOCATOR_ID` references ADEMPIERE__M_LOCATOR."M_LOCATOR_ID". | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID": not run |
-| CON-3438 | `ADEMPIERE__A_ASSET`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-165 | `ADEMPIERE__A_ASSET`.`A_ASSET_ACTION`: accepted values `DI` Dispose, `IB` Inbound, `MD` Modify, `OB` Outbound, `RE` Reevaluate, `RT` Retire, `TR` Transfer (from application code). | accepted values `DI` Dispose, `IB` Inbound, `MD` Modify, `OB` Outbound, `RE` Reevaluate, `RT` Retire, `TR` Transfer: not run |
+| CON-1651 | `silver_ADEMPIERE.A_ASSET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSETTYPE`, `A_ASSET_ACTION`, `A_ASSET_GROUP_ID`, `A_ASSET_ID`, `A_ASSET_STATUS`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEPRECIATED`, `ISDISPOSED`, `ISFULLYDEPRECIATED`, `ISINPOSESSION`, `ISOWNED`, `M_PRODUCT_ID`, `NAME`, `PROCESSED`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (21 columns): not run 21 |
+| CON-166 | `ADEMPIERE__A_ASSET`.`A_ASSET_STATUS`: accepted values `AC` Activated, `DI` Disposed, `DP` Depreciated, `NW` New, `PR` Preservation, `RE` Retired, `SO` Sold (from application code). | accepted values `AC` Activated, `DI` Disposed, `DP` Depreciated, `NW` New, `PR` Preservation, `RE` Retired, `SO` Sold: not run |
+| CON-2496 | `silver_ADEMPIERE.A_ASSET` has one row per `A_ASSET_ID`. | unique: not run |
+
+- **16 foreign key rules** of one kind, like `ADEMPIERE__A_ASSET`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID" on `AD_USER_ID`, `A_ASSET_CLASS_ID`, `A_ASSET_GROUP_ID`, `A_ASSET_TYPE_ID`, `A_PARENT_ASSET_ID`, `C_ACTIVITY_ID`, `C_BPARTNERSR_ID`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_LOCATION_ID`, `C_PROJECT_ID`, `LEASE_BPARTNER_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `M_INOUTLINE_ID`, `M_LOCATOR_ID`, `M_PRODUCT_ID` (CON-3964 to CON-3979; tests: not run 16).
 
 ## Error handling
 
@@ -83,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

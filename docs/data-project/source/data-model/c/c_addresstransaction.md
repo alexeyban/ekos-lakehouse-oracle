@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.3445fd
+version: 2.7e2497
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_ADDRESSTRANSACTION
@@ -22,34 +22,34 @@ Application model: `org.compiere.model.X_C_AddressTransaction`, access level 3 -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `address1` | character varying(60) |  |  | Address 1 |  |  |  |
-| `address2` | character varying(60) |  |  | Address 2 |  |  |  |
-| `address3` | character varying(60) |  |  | Address 3 |  |  |  |
-| `address4` | character varying(60) |  |  | Address 4 |  |  |  |
-| `c_addresstransaction_id` | numeric(10,0) | PK | yes | Address Transaction |  |  |  |
-| `c_addresstransaction_uu` | character varying(36) |  |  | C_AddressTransaction_UU |  |  |  |
-| `c_addressvalidation_id` | numeric(10,0) |  | yes | Address Validation | [C_ADDRESSVALIDATION](../../../source/data-model/c/c_addressvalidation.md) |  |  |
-| `c_location_id` | numeric(10,0) |  |  | Address | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `city` | character varying(60) |  |  | City |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `isvalid` | character(1) |  | yes | Valid |  |  |  |
-| `postal` | character varying(10) |  |  | ZIP |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `region` | character varying(60) |  |  | Region |  |  |  |
-| `result` | character varying(2000) |  |  | Result |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `country` | character varying(60) |  |  | Country |  |  |  |
-| `comments` | character varying(2000) |  |  | Comments |  |  |  |
-| `address5` | character varying(60) |  |  | Address 5 |  |  |  |
+24 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `address1` | Address 1 | character varying(60) |  |  |  | Address line 1 for this location; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `address2` | Address 2 | character varying(60) |  |  |  | Address line 2 for this location; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `address3` | Address 3 | character varying(60) |  |  |  | Address Line 3 for the location; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `address4` | Address 4 | character varying(60) |  |  |  | Address Line 4 for the location; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `c_addresstransaction_id` | Address Transaction | numeric(10,0) | PK | yes |  | Address Transaction; ⚠️ may hold personal data (postal address) |
+| `c_addresstransaction_uu` | C_AddressTransaction_UU | character varying(36) |  |  |  | C_AddressTransaction_UU; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `c_addressvalidation_id` | Address Validation | numeric(10,0) | → [C_ADDRESSVALIDATION](../../../source/data-model/c/c_addressvalidation.md) | yes |  | Address Validation; ⚠️ may hold personal data (postal address) |
+| `c_location_id` | Address | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  | Location or Address; default `NULL::numeric` |
+| `city` | City | character varying(60) |  |  |  | Identifies a City; default `NULL::character varying` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `isvalid` | Valid | character(1) |  | yes | `Y` yes, `N` no | Element is valid; default `'N'::bpchar` |
+| `postal` | ZIP | character varying(10) |  |  |  | Postal code; default `NULL::character varying` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `region` | Region | character varying(60) |  |  |  | Region; default `NULL::character varying` |
+| `result` | Result | character varying(2000) |  |  |  | Result of the action taken; default `NULL::character varying` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `country` | Country | character varying(60) |  |  |  | Country; default `NULL::character varying` |
+| `comments` | Comments | character varying(2000) |  |  |  | Comments or additional information; default `NULL::character varying` |
+| `address5` | Address 5 | character varying(60) |  |  |  | Address Line 5 for the location; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
 
 ## Check constraints
 
@@ -97,26 +97,29 @@ erDiagram
 
 96 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_6_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | CITY | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | COUNTRY | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_6_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | ADDRESS3 | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | ADDRESS1 | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_10_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_7_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_8_tmp | IDEMPIERE-3862 |
+release: i7.1z (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-3862 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2020-08-04T01:00 | `add_column` | tmp_col_6_tmp |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_2_tmp |
+| 2020-08-04T01:00 | `add_column` | tmp_col_1_tmp |
+| 2020-08-04T01:00 | `modify_column` | CITY |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_4_tmp |
+| 2020-08-04T01:00 | `modify_column` | COUNTRY |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_6_tmp |
+| 2020-08-04T01:00 | `add_column` | tmp_col_2_tmp |
+| 2020-08-04T01:00 | `add_column` | tmp_col_4_tmp |
+| 2020-08-04T01:00 | `modify_column` | ADDRESS3 |
+| 2020-08-04T01:00 | `add_column` | tmp_col_3_tmp |
+| 2020-08-04T01:00 | `modify_column` | ADDRESS1 |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_10_tmp |
+| 2020-08-04T01:00 | `add_column` | tmp_col_7_tmp |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_8_tmp |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_addresstransaction.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

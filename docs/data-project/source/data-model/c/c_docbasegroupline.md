@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.87d01b
+version: 2.efead9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_DOCBASEGROUPLINE
@@ -22,21 +22,21 @@ Application model: `org.compiere.model.X_C_DocBaseGroupLine`, access level 6 - S
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `c_docbasegroupline_id` | numeric(10,0) | PK | yes | Document Base Type Group Line |  |  |  |
-| `c_docbasegroupline_uu` | character varying(36) |  |  | C_DocBaseGroupLine_UU |  |  |  |
-| `c_docbasegroup_id` | numeric(10,0) |  | yes | Document Base Type Group | [C_DOCBASEGROUP](../../../source/data-model/c/c_docbasegroup.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `docbasetype` | character varying(3) |  | yes | Document Base Type |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
+11 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `c_docbasegroupline_id` | Document Base Type Group Line | numeric(10,0) | PK | yes |  | Line Items of a Document Base Type Group |
+| `c_docbasegroupline_uu` | C_DocBaseGroupLine_UU | character varying(36) |  |  |  | C_DocBaseGroupLine_UU; default `NULL::character varying` |
+| `c_docbasegroup_id` | Document Base Type Group | numeric(10,0) | → [C_DOCBASEGROUP](../../../source/data-model/c/c_docbasegroup.md) | yes |  | Group of Document Base Type for Period Control |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created |
+| `createdby` | Created By | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  | User who created this records |
+| `docbasetype` | Document Base Type | character varying(3) |  | yes | `APC` AP Credit Memo, `API` AP Invoice, `APP` AP Payment, [29 more](#codes) | Logical type of document |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
 
 ## Check constraints
 
@@ -68,6 +68,45 @@ erDiagram
   C_DOCBASEGROUP ||--o{ C_DOCBASEGROUPLINE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DOCBASETYPE` | `APC` | AP Credit Memo |
+| `DOCBASETYPE` | `API` | AP Invoice |
+| `DOCBASETYPE` | `APP` | AP Payment |
+| `DOCBASETYPE` | `ARC` | AR Credit Memo |
+| `DOCBASETYPE` | `ARF` | AR Pro Forma Invoice |
+| `DOCBASETYPE` | `ARI` | AR Invoice |
+| `DOCBASETYPE` | `ARR` | AR Receipt |
+| `DOCBASETYPE` | `CMA` | Payment Allocation |
+| `DOCBASETYPE` | `CMB` | Bank Statement |
+| `DOCBASETYPE` | `CMC` | Cash Journal |
+| `DOCBASETYPE` | `DOO` | Distribution Order |
+| `DOCBASETYPE` | `FAA` | Fixed Assets Addition |
+| `DOCBASETYPE` | `FAD` | Fixed Assets Disposal |
+| `DOCBASETYPE` | `FDP` | Fixed Assets Depreciation |
+| `DOCBASETYPE` | `GLD` | GL Document |
+| `DOCBASETYPE` | `GLJ` | GL Journal |
+| `DOCBASETYPE` | `HRP` | Payroll |
+| `DOCBASETYPE` | `MCC` | Manufacturing Cost Collector |
+| `DOCBASETYPE` | `MMI` | Material Physical Inventory |
+| `DOCBASETYPE` | `MMM` | Material Movement |
+| `DOCBASETYPE` | `MMP` | Material Production |
+| `DOCBASETYPE` | `MMR` | Material Receipt |
+| `DOCBASETYPE` | `MMS` | Material Delivery |
+| `DOCBASETYPE` | `MOF` | Maintenance Order |
+| `DOCBASETYPE` | `MOP` | Manufacturing Order |
+| `DOCBASETYPE` | `MQO` | Quality Order |
+| `DOCBASETYPE` | `MXI` | Match Invoice |
+| `DOCBASETYPE` | `MXP` | Match PO |
+| `DOCBASETYPE` | `PJI` | Project Issue |
+| `DOCBASETYPE` | `POO` | Purchase Order |
+| `DOCBASETYPE` | `POR` | Purchase Requisition |
+| `DOCBASETYPE` | `SOO` | Sales Order |
+
 ## How it changes
 
 - updates: **po_only**
@@ -88,25 +127,28 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 14 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-03T11:42 | iD11 | `create_table` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `create_index` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `create_table` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `create_index` |  | IDEMPIERE-5659 |
-| 2023-04-03T11:42 | iD11 | `add_constraint` |  | IDEMPIERE-5659 |
+release: iD11 (all 14 rows).
 
-## Notes
+tickets: IDEMPIERE-5659 (all 14 rows).
 
+| applied | operation |
+|---|---|
+| 2023-04-03T11:42 | `create_table` |
+| 2023-04-03T11:42 | `add_constraint` |
+| 2023-04-03T11:42 | `add_constraint` |
+| 2023-04-03T11:42 | `add_constraint` |
+| 2023-04-03T11:42 | `add_constraint` |
+| 2023-04-03T11:42 | `add_constraint` |
+| 2023-04-03T11:42 | `create_index` |
+| 2023-04-03T11:42 | `add_constraint` |
+| 2023-04-03T11:42 | `create_table` |
+| 2023-04-03T11:42 | `add_constraint` |
+| 2023-04-03T11:42 | `add_constraint` |
+| 2023-04-03T11:42 | `add_constraint` |
+| 2023-04-03T11:42 | `create_index` |
+| 2023-04-03T11:42 | `add_constraint` |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_docbasegroupline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

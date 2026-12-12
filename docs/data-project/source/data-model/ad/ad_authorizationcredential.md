@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.7bcb13
+version: 2.5a4407
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_AUTHORIZATIONCREDENTIAL
@@ -22,26 +22,26 @@ Application model: `org.compiere.model.X_AD_AuthorizationCredential`, access lev
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_authorizationcredential_id` | numeric(10,0) | PK | yes | Authorization Credential |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `ad_authorizationcredential_uu` | character varying(36) |  |  | AD_AuthorizationCredential_UU |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `authorizationclientid` | character varying(2000) |  | yes | Authorization client-id |  |  |  |
-| `authorizationclientsecret` | character varying(2000) |  | yes | Authorization client-secret |  |  |  |
-| `authorizationredirecturl` | character varying(2000) |  | yes | Authorization Redirect URL |  |  |  |
-| `ad_authorizationprovider_id` | numeric(10,0) |  | yes | Authorization Provider | [AD_AUTHORIZATIONPROVIDER](../../../source/data-model/ad/ad_authorizationprovider.md) |  |  |
-| `ad_authorizationscopelist` | character varying(2000) |  | yes | Scope List |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_authorizationcredential_id` | Authorization Credential | numeric(10,0) | PK | yes |  | Authorization Credential |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint; default `NULL::character varying` |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `ad_authorizationcredential_uu` | AD_AuthorizationCredential_UU | character varying(36) |  |  |  | AD_AuthorizationCredential_UU; default `NULL::character varying` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `authorizationclientid` | Authorization client-id | character varying(2000) |  | yes |  | Authorization client-id; default `NULL::character varying` |
+| `authorizationclientsecret` | Authorization client-secret | character varying(2000) |  | yes |  | Authorization client-secret; ⚠️ may hold personal data (credential); default `NULL::character varying` |
+| `authorizationredirecturl` | Authorization Redirect URL | character varying(2000) |  | yes |  | Authorization Redirect URL; default `NULL::character varying` |
+| `ad_authorizationprovider_id` | Authorization Provider | numeric(10,0) | → [AD_AUTHORIZATIONPROVIDER](../../../source/data-model/ad/ad_authorizationprovider.md) | yes |  | Authorization Provider |
+| `ad_authorizationscopelist` | Scope List | character varying(2000) |  | yes | `Calendar` Calendar, `Document` Document, `EMail` EMail, [2 more](#codes) | Scope List; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -71,6 +71,18 @@ erDiagram
   AD_AUTHORIZATIONPROVIDER ||--o{ AD_AUTHORIZATIONCREDENTIAL : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `AD_AUTHORIZATIONSCOPELIST` | `Calendar` | Calendar |
+| `AD_AUTHORIZATIONSCOPELIST` | `Document` | Document |
+| `AD_AUTHORIZATIONSCOPELIST` | `EMail` | EMail |
+| `AD_AUTHORIZATIONSCOPELIST` | `Profile` | Profile |
+| `AD_AUTHORIZATIONSCOPELIST` | `Storage` | Storage |
+
 ## How it changes
 
 - updates: **po_only**
@@ -83,26 +95,29 @@ erDiagram
 
 54 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2021-02-24T18:58 | i8.2 | `add_column` | AD_Org_ID | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | AD_AuthorizationScopeList | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | AD_AuthorizationProvider_ID | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | Updated | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `modify_column` | AuthorizationRedirectURL | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_constraint` |  | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_constraint` |  | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | CreatedBy | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_constraint` |  | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | IsActive | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | Name | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | AD_AuthorizationCredential_UU | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `create_table` |  | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | AuthorizationRedirectURL | IDEMPIERE-3101 |
-| 2021-02-24T18:58 | i8.2 | `add_column` | AuthorizationClientId | IDEMPIERE-3101 |
+release: i8.2 (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-3101 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2021-02-24T18:58 | `add_column` | AD_Org_ID |
+| 2021-02-24T18:58 | `add_column` | AD_AuthorizationScopeList |
+| 2021-02-24T18:58 | `add_column` | AD_AuthorizationProvider_ID |
+| 2021-02-24T18:58 | `add_column` | Updated |
+| 2021-02-24T18:58 | `modify_column` | AuthorizationRedirectURL |
+| 2021-02-24T18:58 | `add_constraint` |  |
+| 2021-02-24T18:58 | `add_constraint` |  |
+| 2021-02-24T18:58 | `add_column` | CreatedBy |
+| 2021-02-24T18:58 | `add_constraint` |  |
+| 2021-02-24T18:58 | `add_column` | IsActive |
+| 2021-02-24T18:58 | `add_column` | Name |
+| 2021-02-24T18:58 | `add_column` | AD_AuthorizationCredential_UU |
+| 2021-02-24T18:58 | `create_table` |  |
+| 2021-02-24T18:58 | `add_column` | AuthorizationRedirectURL |
+| 2021-02-24T18:58 | `add_column` | AuthorizationClientId |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_authorizationcredential.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

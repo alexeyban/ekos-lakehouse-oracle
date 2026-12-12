@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.1b22be
+version: 2.cb31dc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_TREE_FAVORITE_NODE
@@ -22,28 +22,28 @@ Application model: `org.compiere.model.X_AD_Tree_Favorite_Node`, access level 7 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_menu_id` | numeric(10,0) |  |  | Menu | [AD_MENU](../../../source/data-model/ad/ad_menu.md) |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_tree_favorite_id` | numeric(10,0) |  | yes | Favorite Tree | [AD_TREE_FAVORITE](../../../source/data-model/ad/ad_tree_favorite.md) |  |  |
-| `ad_tree_favorite_node_id` | numeric(10,0) | PK | yes | Favorite Node Tree |  |  |  |
-| `ad_tree_favorite_node_uu` | character varying(36) |  |  | Favorite Node Tree |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `iscollapsible` | character(1) |  | yes | Collapsible |  |  |  |
-| `issummary` | character(1) |  | yes | Summary Level |  |  |  |
-| `name` | character varying(120) |  |  | Name |  |  |  |
-| `parent_id` | numeric(10,0) |  |  | Parent | [AD_TREE_FAVORITE_NODE](../../../source/data-model/ad/ad_tree_favorite_node.md) |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `isfavourite` | character(1) |  | yes | Favourite |  |  |  |
-| `loginopenseqno` | numeric(10,0) |  |  | Login automatic open sequence |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_menu_id` | Menu | numeric(10,0) | → [AD_MENU](../../../source/data-model/ad/ad_menu.md) |  |  | Identifies a Menu; default `NULL::numeric` |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `ad_tree_favorite_id` | Favorite Tree | numeric(10,0) | → [AD_TREE_FAVORITE](../../../source/data-model/ad/ad_tree_favorite.md) | yes |  | Favorite Tree |
+| `ad_tree_favorite_node_id` | Favorite Node Tree | numeric(10,0) | PK | yes |  | Favorite Node Tree |
+| `ad_tree_favorite_node_uu` | Favorite Node Tree | character varying(36) |  |  |  | Favorite Node Tree; default `NULL::character varying` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `iscollapsible` | Collapsible | character(1) |  | yes | `Y` yes, `N` no | Flag to indicate the state of the dashboard panel; default `'Y'::bpchar` |
+| `issummary` | Summary Level | character(1) |  | yes | `Y` yes, `N` no | This is a summary entity; default `'N'::bpchar` |
+| `name` | Name | character varying(120) |  |  |  | Alphanumeric identifier of the entity; default `NULL::character varying` |
+| `parent_id` | Parent | numeric(10,0) | → [AD_TREE_FAVORITE_NODE](../../../source/data-model/ad/ad_tree_favorite_node.md) |  |  | Parent of Entity; default `NULL::numeric` |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `isfavourite` | Favourite | character(1) |  | yes | `Y` yes, `N` no | This record is a favourite; default `'N'::bpchar` |
+| `loginopenseqno` | Login automatic open sequence | numeric(10,0) |  |  |  | Determine the order items will be automatically opened when user logs in; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -101,23 +101,26 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 12 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2020-10-28T19:00 | i8.2z | `add_column` | IsFavourite | IDEMPIERE-3340 |
-| 2020-10-28T19:00 | i8.2z | `add_column` | LoginOpenSeqNo | IDEMPIERE-3340 |
-| 2020-10-28T19:00 | i8.2z | `add_column` | IsFavourite | IDEMPIERE-3340 |
-| 2020-10-28T19:00 | i8.2z | `add_column` | LoginOpenSeqNo | IDEMPIERE-3340 |
-| 2017-06-13T12:00 | i8.2z | `add_constraint` |  | IDEMPIERE-3340 |
-| 2017-06-13T12:00 | i8.2z | `add_constraint` |  | IDEMPIERE-3340 |
-| 2017-06-13T12:00 | i8.2z | `add_constraint` |  | IDEMPIERE-3340 |
-| 2017-06-13T12:00 | i8.2z | `create_table` |  | IDEMPIERE-3340 |
-| 2017-06-13T12:00 | i8.2z | `create_table` |  | IDEMPIERE-3340 |
-| 2017-06-13T12:00 | i8.2z | `add_constraint` |  | IDEMPIERE-3340 |
-| 2017-06-13T12:00 | i8.2z | `add_constraint` |  | IDEMPIERE-3340 |
-| 2017-06-13T12:00 | i8.2z | `add_constraint` |  | IDEMPIERE-3340 |
+release: i8.2z (all 12 rows).
 
-## Notes
+tickets: IDEMPIERE-3340 (all 12 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2020-10-28T19:00 | `add_column` | IsFavourite |
+| 2020-10-28T19:00 | `add_column` | LoginOpenSeqNo |
+| 2020-10-28T19:00 | `add_column` | IsFavourite |
+| 2020-10-28T19:00 | `add_column` | LoginOpenSeqNo |
+| 2017-06-13T12:00 | `add_constraint` |  |
+| 2017-06-13T12:00 | `add_constraint` |  |
+| 2017-06-13T12:00 | `add_constraint` |  |
+| 2017-06-13T12:00 | `create_table` |  |
+| 2017-06-13T12:00 | `create_table` |  |
+| 2017-06-13T12:00 | `add_constraint` |  |
+| 2017-06-13T12:00 | `add_constraint` |  |
+| 2017-06-13T12:00 | `add_constraint` |  |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_tree_favorite_node.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

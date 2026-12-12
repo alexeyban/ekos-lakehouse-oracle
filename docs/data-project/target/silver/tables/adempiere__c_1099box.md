@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.36798e
+version: 2.dbb098
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_1099BOX
 
+The silver table `silver_ADEMPIERE.C_1099BOX` holds the source table `ADEMPIERE.C_1099BOX` cleaned and typed for use: 14 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_1099BOX](../../../source/tables/adempiere.c_1099box.md) |
+| Source | [ADEMPIERE.C_1099BOX](../../../source/data-model/c/c_1099box.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_1099BOX` |
 | Relation | `silver_ADEMPIERE.C_1099BOX` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_1099BOX.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_1099BOX.AD_CLIENT_ID](../../../source/tables/adempiere.c_1099box.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_1099BOX.AD_ORG_ID](../../../source/tables/adempiere.c_1099box.md) | `latest."ad_org_id"` |
-| `C_1099BOX_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_1099BOX.C_1099BOX_ID](../../../source/tables/adempiere.c_1099box.md) | `latest."c_1099box_id"` |
-| `C_1099BOX_UU` | `varchar` |  |  | [ADEMPIERE.C_1099BOX.C_1099BOX_UU](../../../source/tables/adempiere.c_1099box.md) | `latest."c_1099box_uu"` |
-| `BUCKET` | `bigint` |  | not_null | [ADEMPIERE.C_1099BOX.BUCKET](../../../source/tables/adempiere.c_1099box.md) | `latest."bucket"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_1099BOX.CREATED](../../../source/tables/adempiere.c_1099box.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_1099BOX.CREATEDBY](../../../source/tables/adempiere.c_1099box.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_1099BOX.DESCRIPTION](../../../source/tables/adempiere.c_1099box.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.C_1099BOX.HELP](../../../source/tables/adempiere.c_1099box.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_1099BOX.ISACTIVE](../../../source/tables/adempiere.c_1099box.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_1099BOX.NAME](../../../source/tables/adempiere.c_1099box.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_1099BOX.UPDATED](../../../source/tables/adempiere.c_1099box.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_1099BOX.UPDATEDBY](../../../source/tables/adempiere.c_1099box.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_1099BOX.VALUE](../../../source/tables/adempiere.c_1099box.md) | `latest."value"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_1099BOX.AD_CLIENT_ID](../../../source/data-model/c/c_1099box.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_1099BOX.AD_ORG_ID](../../../source/data-model/c/c_1099box.md) | `latest."ad_org_id"` |
+| `C_1099BOX_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_1099BOX.C_1099BOX_ID](../../../source/data-model/c/c_1099box.md) | `latest."c_1099box_id"` |
+| `C_1099BOX_UU` | `varchar` |  | [ADEMPIERE.C_1099BOX.C_1099BOX_UU](../../../source/data-model/c/c_1099box.md) | `latest."c_1099box_uu"` |
+| `BUCKET` | `bigint` | not_null | [ADEMPIERE.C_1099BOX.BUCKET](../../../source/data-model/c/c_1099box.md) | `latest."bucket"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_1099BOX.CREATED](../../../source/data-model/c/c_1099box.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_1099BOX.CREATEDBY](../../../source/data-model/c/c_1099box.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_1099BOX.DESCRIPTION](../../../source/data-model/c/c_1099box.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.C_1099BOX.HELP](../../../source/data-model/c/c_1099box.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_1099BOX.ISACTIVE](../../../source/data-model/c/c_1099box.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_1099BOX.NAME](../../../source/data-model/c/c_1099box.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_1099BOX.UPDATED](../../../source/data-model/c/c_1099box.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_1099BOX.UPDATEDBY](../../../source/data-model/c/c_1099box.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_1099BOX.VALUE](../../../source/data-model/c/c_1099box.md) | `latest."value"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_1099BOX_ID` | unique | primary-key | the source's primary key | — |
-| `C_1099BOX_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `BUCKET` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_1099BOX_ID` | unique | primary-key | the source's primary key |
+| `C_1099BOX_ID` | not_null | not-null | the source column is NOT NULL |
+| `BUCKET` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

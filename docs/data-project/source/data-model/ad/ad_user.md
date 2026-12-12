@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.d5db73
+version: 2.338c15
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_USER
@@ -22,79 +22,79 @@ Application model: `org.compiere.model.X_AD_User`, access level 7 - System - Cli
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_user_id` | numeric(10,0) | PK | yes | User/Contact |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `password` | character varying(1024) |  |  |  |  |  |  |
-| `email` | character varying(60) |  |  | EMail Address |  |  |  |
-| `supervisor_id` | numeric(10,0) |  |  | Supervisor | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `emailuser` | character varying(60) |  |  | EMail User ID |  |  |  |
-| `emailuserpw` | character varying(255) |  |  | EMail User Password |  |  |  |
-| `c_bpartner_location_id` | numeric(10,0) |  |  | Partner Location | [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  |
-| `c_greeting_id` | numeric(10,0) |  |  | Greeting | [C_GREETING](../../../source/data-model/c/c_greeting.md) |  |  |
-| `title` | character varying(40) |  |  | Title |  |  |  |
-| `comments` | character varying(2000) |  |  | Comments |  |  |  |
-| `phone` | character varying(40) |  |  | Phone |  |  |  |
-| `phone2` | character varying(40) |  |  | 2nd Phone |  |  |  |
-| `fax` | character varying(40) |  |  | Fax |  |  |  |
-| `lastcontact` | timestamp without time zone |  |  | Last Contact |  |  |  |
-| `lastresult` | character varying(255) |  |  | Last Result |  |  |  |
-| `birthday` | timestamp without time zone |  |  | Birthday |  |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `emailverify` | character varying(40) |  |  | Verification Info |  |  |  |
-| `emailverifydate` | timestamp without time zone |  |  | EMail Verify |  |  |  |
-| `notificationtype` | character(1) |  | yes | Notification Type |  |  |  |
-| `isfullbpaccess` | character(1) |  | yes | Full BP Access |  |  |  |
-| `c_job_id` | numeric(10,0) |  |  | Position | [C_JOB](../../../source/data-model/c/c_job.md) |  |  |
-| `ldapuser` | character varying(60) |  |  | LDAP User Name |  |  |  |
-| `connectionprofile` | character(1) |  |  |  |  |  |  |
-| `value` | character varying(40) |  |  | Search Key |  |  |  |
-| `userpin` | character varying(20) |  |  | User PIN |  |  |  |
-| `isinpayroll` | character(1) |  | yes | Is In Payroll |  |  |  |
-| `ad_user_uu` | character varying(36) |  |  | AD_User_UU |  |  |  |
-| `ismenuautoexpand` | character(1) |  |  | Auto expand menu |  |  |  |
-| `salt` | character varying(16) |  |  | Salt |  |  |  |
-| `islocked` | character(1) |  | yes | Locked |  |  |  |
-| `dateaccountlocked` | timestamp without time zone |  |  | Date Account Locked |  |  |  |
-| `failedlogincount` | numeric(10,0) |  | yes | Failed Login Count |  |  |  |
-| `datepasswordchanged` | timestamp without time zone |  |  | Date Password Changed |  |  |  |
-| `datelastlogin` | timestamp without time zone |  |  | Date Last Login |  |  |  |
-| `isnopasswordreset` | character(1) |  | yes | No Password Reset |  |  |  |
-| `isexpired` | character(1) |  | yes | Expired |  |  |  |
-| `securityquestion` | character varying(1024) |  |  | Security Question |  |  |  |
-| `answer` | character varying(1024) |  |  | Answer |  |  |  |
-| `issaleslead` | character(1) |  | yes | Sales Lead |  |  |  |
-| `c_location_id` | numeric(10,0) |  |  | Address | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `leadsource` | character varying(10) |  |  | Lead Source |  |  |  |
-| `leadstatus` | character varying(10) |  |  | Lead Status |  |  |  |
-| `leadsourcedescription` | character varying(255) |  |  | Lead Source Description |  |  |  |
-| `leadstatusdescription` | character varying(255) |  |  | Lead Status Description |  |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `salesrep_id` | numeric(10,0) |  |  | Sales Representative | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `bpname` | character varying(60) |  |  | BP Name |  |  |  |
-| `bp_location_id` | numeric(10,0) |  |  | BP Address | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `isaddmailtextautomatically` | character(1) |  | yes | Add Mail Text Automatically |  |  |  |
-| `r_defaultmailtext_id` | numeric(10,0) |  |  | Default mail template | [R_MAILTEXT](../../../source/data-model/r/r_mailtext.md) |  |  |
-| `ad_image_id` | numeric(10,0) |  |  | Image |  |  |  |
-| `isnoexpire` | character(1) |  | yes | No Expire |  |  |  |
-| `issupportuser` | character(1) |  | yes | Support User |  |  |  |
-| `isbillto` | character(1) |  | yes | Invoice Address |  |  |  |
-| `isshipto` | character(1) |  | yes | Ship Address |  |  |  |
-| `isvendorlead` | character(1) |  | yes | Vendor Lead |  |  |  |
-| `authenticationtype` | character varying(10) |  |  | Authentication Type |  |  |  |
+69 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_user_id` | User/Contact | numeric(10,0) | PK | yes |  | User within the system - Internal or Business Partner Contact |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `password` |  | character varying(1024) |  |  |  | ⚠️ may hold personal data (credential) |
+| `email` | EMail Address | character varying(60) |  |  |  | Electronic Mail Address; ⚠️ may hold personal data (email) |
+| `supervisor_id` | Supervisor | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | Supervisor for this user/organization - used for escalation and approval |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `emailuser` | EMail User ID | character varying(60) |  |  |  | User Name (ID) in the Mail System; ⚠️ may hold personal data (email) |
+| `emailuserpw` | EMail User Password | character varying(255) |  |  |  | Password of your email user id; ⚠️ may hold personal data (email) |
+| `c_bpartner_location_id` | Partner Location | numeric(10,0) | → [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  | Identifies the (ship to) address for this Business Partner |
+| `c_greeting_id` | Greeting | numeric(10,0) | → [C_GREETING](../../../source/data-model/c/c_greeting.md) |  |  | Greeting to print on correspondence |
+| `title` | Title | character varying(40) |  |  |  | Name this entity is referred to as |
+| `comments` | Comments | character varying(2000) |  |  |  | Comments or additional information |
+| `phone` | Phone | character varying(40) |  |  |  | Identifies a telephone number; ⚠️ may hold personal data (phone) |
+| `phone2` | 2nd Phone | character varying(40) |  |  |  | Identifies an alternate telephone number.; ⚠️ may hold personal data (phone) |
+| `fax` | Fax | character varying(40) |  |  |  | Facsimile number |
+| `lastcontact` | Last Contact | timestamp without time zone |  |  |  | Date this individual was last contacted |
+| `lastresult` | Last Result | character varying(255) |  |  |  | Result of last contact |
+| `birthday` | Birthday | timestamp without time zone |  |  |  | Birthday or Anniversary day; ⚠️ may hold personal data (date of birth) |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `emailverify` | Verification Info | character varying(40) |  |  |  | Verification information of EMail Address; ⚠️ may hold personal data (email) |
+| `emailverifydate` | EMail Verify | timestamp without time zone |  |  |  | Date Email was verified; ⚠️ may hold personal data (email) |
+| `notificationtype` | Notification Type | character(1) |  | yes | `B` EMail+Notice, `E` EMail, `N` Notice, [1 more](#codes) | Type of Notifications; default `'X'::bpchar` |
+| `isfullbpaccess` | Full BP Access | character(1) |  | yes | `Y` yes, `N` no | The user/contact has full access to Business Partner information and resources; default `'Y'::bpchar` |
+| `c_job_id` | Position | numeric(10,0) | → [C_JOB](../../../source/data-model/c/c_job.md) |  |  | Job Position |
+| `ldapuser` | LDAP User Name | character varying(60) |  |  |  | User Name used for authorization via LDAP (directory) services |
+| `connectionprofile` |  | character(1) |  |  |  |  |
+| `value` | Search Key | character varying(40) |  |  |  | Search key for the record in the format required - must be unique |
+| `userpin` | User PIN | character varying(20) |  |  |  | User PIN |
+| `isinpayroll` | Is In Payroll | character(1) |  | yes | `Y` yes, `N` no | Defined if any User Contact will be used for Calculate Payroll; default `'N'::bpchar` |
+| `ad_user_uu` | AD_User_UU | character varying(36) |  |  |  | AD_User_UU; default `NULL::character varying` |
+| `ismenuautoexpand` | Auto expand menu | character(1) |  |  | `N` No, `Y` Yes | If ticked, the menu is automatically expanded |
+| `salt` | Salt | character varying(16) |  |  |  | Random data added to improve password hash effectiveness; default `NULL::character varying` |
+| `islocked` | Locked | character(1) |  | yes | `Y` yes, `N` no | Locked; default `'N'::bpchar` |
+| `dateaccountlocked` | Date Account Locked | timestamp without time zone |  |  |  | Date Account Locked |
+| `failedlogincount` | Failed Login Count | numeric(10,0) |  | yes |  | Failed Login Count; default `(0)::numeric` |
+| `datepasswordchanged` | Date Password Changed | timestamp without time zone |  |  |  | Date Password Changed; ⚠️ may hold personal data (credential) |
+| `datelastlogin` | Date Last Login | timestamp without time zone |  |  |  | Date Last Login |
+| `isnopasswordreset` | No Password Reset | character(1) |  | yes | `Y` yes, `N` no | No Password Reset; named like personal data (credential) but a yes/no flag; default `'N'::bpchar` |
+| `isexpired` | Expired | character(1) |  | yes | `Y` yes, `N` no | Expired; default `'N'::bpchar` |
+| `securityquestion` | Security Question | character varying(1024) |  |  |  | Security Question |
+| `answer` | Answer | character varying(1024) |  |  |  | Answer; default `NULL::character varying` |
+| `issaleslead` | Sales Lead | character(1) |  | yes | `Y` yes, `N` no | This contact is a sales lead; default `'N'::bpchar` |
+| `c_location_id` | Address | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) (code) |  |  | Location or Address; default `NULL::numeric` |
+| `leadsource` | Lead Source | character varying(10) |  |  | `CC` Cold Call, `CN` Conference, `EC` Existing Customer, [6 more](#codes) | The source of this lead/opportunity; default `NULL::character varying` |
+| `leadstatus` | Lead Status | character varying(10) |  |  | `C` Converted, `E` Expired, `N` New, [2 more](#codes) | The status of this lead/opportunity in the sales cycle; default `NULL::character varying` |
+| `leadsourcedescription` | Lead Source Description | character varying(255) |  |  |  | Additional information on the source of this lead/opportunity; default `NULL::character varying` |
+| `leadstatusdescription` | Lead Status Description | character varying(255) |  |  |  | Additional information on the status of this lead/opportunity; default `NULL::character varying` |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign; default `NULL::numeric` |
+| `salesrep_id` | Sales Representative | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) (code) |  |  | Sales Representative or Company Agent; default `NULL::numeric` |
+| `bpname` | BP Name | character varying(60) |  |  |  | BP Name; default `NULL::character varying` |
+| `bp_location_id` | BP Address | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  | Address of the Business Partner; default `NULL::numeric` |
+| `isaddmailtextautomatically` | Add Mail Text Automatically | character(1) |  | yes | `Y` yes, `N` no | The selected mail template will be automatically inserted when creating an email; default `'N'::bpchar` |
+| `r_defaultmailtext_id` | Default mail template | numeric(10,0) | → [R_MAILTEXT](../../../source/data-model/r/r_mailtext.md) |  |  | Default mail template; default `NULL::numeric` |
+| `ad_image_id` | Image | numeric(10,0) | → [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  |  | Image or Icon; default `NULL::numeric` |
+| `isnoexpire` | No Expire | character(1) |  | yes | `Y` yes, `N` no | No Expire; default `'N'::bpchar` |
+| `issupportuser` | Support User | character(1) |  | yes | `Y` yes, `N` no | Support User; default `'N'::bpchar` |
+| `isbillto` | Invoice Address | character(1) |  | yes | `Y` yes, `N` no | Business Partner Invoice/Bill Address; default `'N'::bpchar` |
+| `isshipto` | Ship Address | character(1) |  | yes | `Y` yes, `N` no | Business Partner Shipment Address; default `'N'::bpchar` |
+| `isvendorlead` | Vendor Lead | character(1) |  | yes | `Y` yes, `N` no | This contact is a vendor lead; default `'N'::bpchar` |
+| `authenticationtype` | Authentication Type | character varying(10) |  |  | `AAS` Application and SSO, `APO` Application Only, `SSO` SSO Only | Authentication Type; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -340,6 +340,39 @@ erDiagram
 
 145 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 6 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `AUTHENTICATIONTYPE` | `AAS` | Application and SSO |
+| `AUTHENTICATIONTYPE` | `APO` | Application Only |
+| `AUTHENTICATIONTYPE` | `SSO` | SSO Only |
+| `ISMENUAUTOEXPAND` | `N` | No |
+| `ISMENUAUTOEXPAND` | `Y` | Yes |
+| `LEADSOURCE` | `CC` | Cold Call |
+| `LEADSOURCE` | `CN` | Conference |
+| `LEADSOURCE` | `EC` | Existing Customer |
+| `LEADSOURCE` | `EL` | Email |
+| `LEADSOURCE` | `EM` | Employee |
+| `LEADSOURCE` | `PT` | Partner |
+| `LEADSOURCE` | `TS` | Trade Show |
+| `LEADSOURCE` | `WM` | Word of Mouth |
+| `LEADSOURCE` | `WS` | Web Site |
+| `LEADSTATUS` | `C` | Converted |
+| `LEADSTATUS` | `E` | Expired |
+| `LEADSTATUS` | `N` | New |
+| `LEADSTATUS` | `R` | Recycled |
+| `LEADSTATUS` | `W` | Working |
+| `NOTIFICATIONTYPE` | `B` | EMail+Notice |
+| `NOTIFICATIONTYPE` | `E` | EMail |
+| `NOTIFICATIONTYPE` | `N` | Notice |
+| `NOTIFICATIONTYPE` | `X` | None |
+| `PASSWORDHASHALGORITHM` | `Argon2` | Argon2 |
+| `PASSWORDHASHALGORITHM` | `PBKDF2` | PBKDF2 |
+| `PASSWORDHASHALGORITHM` | `SHA-512` | SHA-512 |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -352,45 +385,45 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| component | `org.idempiere.webservices` | read |  |  |
-| routine | `C_ORDER_HEADER_V` | read |  |  |
-| routine | `C_ORDER_HEADER_VT` | read |  |  |
-| routine | `M_INOUT_HEADER_V` | read |  |  |
-| routine | `M_INOUT_HEADER_VT` | read |  |  |
-| routine | `ad_allusers_v` | read |  |  |
-| routine | `ad_changelog_v` | read |  |  |
-| routine | `ad_sessioninfo_v` | read |  |  |
-| routine | `ad_user_roles_v` | read |  |  |
-| routine | `c_dunning_header_v` | read |  |  |
-| routine | `c_dunning_header_vt` | read |  |  |
-| routine | `c_invoice_header_v` | read |  |  |
-| routine | `c_invoice_header_vt` | read |  |  |
-| routine | `c_order_header_v` | read |  |  |
-| routine | `c_order_header_vt` | read |  |  |
-| routine | `c_project_header_v` | read |  |  |
-| routine | `c_project_header_vt` | read |  |  |
-| routine | `c_rfqresponse_v` | read |  |  |
-| routine | `c_rfqresponse_vt` | read |  |  |
-| routine | `c_salesdashboard` | read |  |  |
-| routine | `dd_order_header_v` | read |  |  |
-| routine | `dd_order_header_vt` | read |  |  |
-| routine | `m_inout_header_v` | read |  |  |
-| routine | `m_inout_header_vt` | read |  |  |
-| routine | `pp_order_bom_header_v` | read |  |  |
-| routine | `pp_order_bom_header_vt` | read |  |  |
-| routine | `pp_order_header_v` | read |  |  |
-| routine | `pp_order_header_vt` | read |  |  |
-| routine | `pp_order_workflow_header_v` | read |  |  |
-| routine | `pp_order_workflow_header_vt` | read |  |  |
-| routine | `rv_bpartner` | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
-| routine | `rv_requestupdates` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.callout` | read |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui.zk` | read |
+| component | `org.idempiere.webservices` | read |
+| routine | `C_ORDER_HEADER_V` | read |
+| routine | `C_ORDER_HEADER_VT` | read |
+| routine | `M_INOUT_HEADER_V` | read |
+| routine | `M_INOUT_HEADER_VT` | read |
+| routine | `ad_allusers_v` | read |
+| routine | `ad_changelog_v` | read |
+| routine | `ad_sessioninfo_v` | read |
+| routine | `ad_user_roles_v` | read |
+| routine | `c_dunning_header_v` | read |
+| routine | `c_dunning_header_vt` | read |
+| routine | `c_invoice_header_v` | read |
+| routine | `c_invoice_header_vt` | read |
+| routine | `c_order_header_v` | read |
+| routine | `c_order_header_vt` | read |
+| routine | `c_project_header_v` | read |
+| routine | `c_project_header_vt` | read |
+| routine | `c_rfqresponse_v` | read |
+| routine | `c_rfqresponse_vt` | read |
+| routine | `c_salesdashboard` | read |
+| routine | `dd_order_header_v` | read |
+| routine | `dd_order_header_vt` | read |
+| routine | `m_inout_header_v` | read |
+| routine | `m_inout_header_vt` | read |
+| routine | `pp_order_bom_header_v` | read |
+| routine | `pp_order_bom_header_vt` | read |
+| routine | `pp_order_header_v` | read |
+| routine | `pp_order_header_vt` | read |
+| routine | `pp_order_workflow_header_v` | read |
+| routine | `pp_order_workflow_header_vt` | read |
+| routine | `rv_bpartner` | read |
+| routine | `rv_fact_adaxa` | read |
+| routine | `rv_requestupdates` | read |
 
 ## Schema history
 
@@ -421,8 +454,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.PasswordHashAlgorithm` | unexplained |
 | `model_column_missing` | `columns.SaltAlgorithm` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_user.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -191,7 +191,7 @@ columns:
   - S
   rules:
   - id: DQ-12174
-    expression: DISCOUNTTYPE IN ('B', 'F', 'P', 'S')
+    expression: DISCOUNTTYPE is one of B Breaks, F Flat Percent, P Pricelist, S Formula
     dimension: Validity
   - id: DQ-12175
     expression: DISCOUNTTYPE IS NOT NULL
@@ -249,7 +249,7 @@ columns:
   - L
   rules:
   - id: DQ-12173
-    expression: CUMULATIVELEVEL IN ('L')
+    expression: CUMULATIVELEVEL is one of L Line
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_DISCOUNTSCHEMA.CUMULATIVELEVEL

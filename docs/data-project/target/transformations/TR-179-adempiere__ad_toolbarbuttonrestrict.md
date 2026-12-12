@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a9e8bc
+version: 2.5e6b5d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-179 ADEMPIERE__AD_TOOLBARBUTTONRESTRICT
 
+How `silver_ADEMPIERE.AD_TOOLBARBUTTONRESTRICT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-179 |
-| Input | `bronze_idem_ADEMPIERE.AD_TOOLBARBUTTONRESTRICT` (from [ADEMPIERE.AD_TOOLBARBUTTONRESTRICT](../../source/tables/adempiere.ad_toolbarbuttonrestrict.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_TOOLBARBUTTONRESTRICT` (from [ADEMPIERE.AD_TOOLBARBUTTONRESTRICT](../../source/data-model/ad/ad_toolbarbuttonrestrict.md)) |
 | Output | `silver_ADEMPIERE.AD_TOOLBARBUTTONRESTRICT` — [model page](../../target/silver/tables/adempiere__ad_toolbarbuttonrestrict.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,14 +46,14 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-103 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`ACTION`: accepted_values ['B', 'D', 'F', 'I', 'P', 'R', 'T', 'W', 'X'] (from application code). | accepted_values ['B', 'D', 'F', 'I', 'P', 'R', 'T', 'W', 'X']: not run |
-| CON-1032 | `silver_ADEMPIERE.AD_TOOLBARBUTTONRESTRICT`: `ACTION`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TOOLBARBUTTONRESTRICT_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISEXCLUDE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-1877 | `silver_ADEMPIERE.AD_TOOLBARBUTTONRESTRICT` has one row per `AD_TOOLBARBUTTONRESTRICT_ID`. | unique: not run |
-| CON-3156 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
-| CON-3157 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-3158 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_TAB_ID` references ADEMPIERE__AD_TAB."AD_TAB_ID". | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID": not run |
-| CON-3159 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_TOOLBARBUTTON_ID` references ADEMPIERE__AD_TOOLBARBUTTON."AD_TOOLBARBUTTON_ID". | relationships → ADEMPIERE__AD_TOOLBARBUTTON."AD_TOOLBARBUTTON_ID": not run |
-| CON-3160 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
+| CON-103 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`ACTION`: accepted values `B` Workbench, `D` Detail, `F` WorkFlow, `I` Info, `P` Process, `R` Report, `T` Task, `W` Window, `X` Form (from application code). | accepted values `B` Workbench, `D` Detail, `F` WorkFlow, `I` Info, `P` Process, `R` Report, `T` Task, `W` Window, `X` Form: not run |
+| CON-1573 | `silver_ADEMPIERE.AD_TOOLBARBUTTONRESTRICT`: `ACTION`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TOOLBARBUTTONRESTRICT_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISEXCLUDE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2418 | `silver_ADEMPIERE.AD_TOOLBARBUTTONRESTRICT` has one row per `AD_TOOLBARBUTTONRESTRICT_ID`. | unique: not run |
+| CON-3697 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
+| CON-3698 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
+| CON-3699 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_TAB_ID` references ADEMPIERE__AD_TAB."AD_TAB_ID". | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID": not run |
+| CON-3700 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_TOOLBARBUTTON_ID` references ADEMPIERE__AD_TOOLBARBUTTON."AD_TOOLBARBUTTON_ID". | relationships → ADEMPIERE__AD_TOOLBARBUTTON."AD_TOOLBARBUTTON_ID": not run |
+| CON-3701 | `ADEMPIERE__AD_TOOLBARBUTTONRESTRICT`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_toolbarbuttonrestrict-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

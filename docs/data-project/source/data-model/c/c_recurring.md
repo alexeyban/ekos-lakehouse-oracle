@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.390c73
+version: 2.55f81c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_RECURRING
@@ -22,36 +22,36 @@ Application model: `org.compiere.model.X_C_Recurring`, access level 3 - Client -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_recurring_id` | numeric(10,0) | PK | yes | Recurring |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `recurringtype` | character(1) |  | yes | Recurring Type |  |  |  |
-| `c_order_id` | numeric(10,0) |  |  | Order | [C_ORDER](../../../source/data-model/c/c_order.md) |  |  |
-| `c_invoice_id` | numeric(10,0) |  |  | Invoice | [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  |
-| `c_payment_id` | numeric(10,0) |  |  | Payment | [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `gl_journalbatch_id` | numeric(10,0) |  |  | Journal Batch | [GL_JOURNALBATCH](../../../source/data-model/gl/gl_journalbatch.md) |  |  |
-| `frequencytype` | character(1) |  | yes | Frequency Type |  |  |  |
-| `runsmax` | numeric(10,0) |  | yes | Maximum Runs |  |  |  |
-| `runsremaining` | numeric(10,0) |  | yes | Remaining Runs |  |  |  |
-| `datelastrun` | timestamp without time zone |  |  | Date Last Run |  |  |  |
-| `datenextrun` | timestamp without time zone |  |  | Date Next Run |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `frequency` | numeric(10,0) |  |  | Frequency |  |  |  |
-| `c_recurring_uu` | character varying(36) |  |  | C_Recurring_UU |  |  |  |
-| `c_recurringgroup_id` | numeric(10,0) |  |  | Recurring Group | [C_RECURRINGGROUP](../../../source/data-model/c/c_recurringgroup.md) |  |  |
+26 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_recurring_id` | Recurring | numeric(10,0) | PK | yes |  | Recurring Document |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `recurringtype` | Recurring Type | character(1) |  | yes | `G` GL Journal, `I` Invoice, `J` Project, [2 more](#codes) | Type of Recurring Document |
+| `c_order_id` | Order | numeric(10,0) | → [C_ORDER](../../../source/data-model/c/c_order.md) |  |  | Order |
+| `c_invoice_id` | Invoice | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  | Invoice Identifier |
+| `c_payment_id` | Payment | numeric(10,0) | → [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  | Payment identifier |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `gl_journalbatch_id` | Journal Batch | numeric(10,0) | → [GL_JOURNALBATCH](../../../source/data-model/gl/gl_journalbatch.md) |  |  | General Ledger Journal Batch |
+| `frequencytype` | Frequency Type | character(1) |  | yes | `D` Daily, `M` Monthly, `Q` Quarterly, [1 more](#codes) | Frequency of event |
+| `runsmax` | Maximum Runs | numeric(10,0) |  | yes |  | Number of recurring runs |
+| `runsremaining` | Remaining Runs | numeric(10,0) |  | yes |  | Number of recurring runs remaining |
+| `datelastrun` | Date Last Run | timestamp without time zone |  |  |  | Date the process was last run. |
+| `datenextrun` | Date Next Run | timestamp without time zone |  |  |  | Date the process will run next |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `frequency` | Frequency | numeric(10,0) |  |  |  | Frequency of events |
+| `c_recurring_uu` | C_Recurring_UU | character varying(36) |  |  |  | C_Recurring_UU; default `NULL::character varying` |
+| `c_recurringgroup_id` | Recurring Group | numeric(10,0) | → [C_RECURRINGGROUP](../../../source/data-model/c/c_recurringgroup.md) |  |  | Recurring Group; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -63,14 +63,16 @@ Application model: `org.compiere.model.X_C_Recurring`, access level 3 - Client -
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [C_INVOICE](../../../source/data-model/c/c_invoice.md) | c_recurring.c_invoice_id → c_invoice.c_invoice_id | NO ACTION |
-| [C_ORDER](../../../source/data-model/c/c_order.md) | c_recurring.c_order_id → c_order.c_order_id | NO ACTION |
-| [C_PAYMENT](../../../source/data-model/c/c_payment.md) | c_recurring.c_payment_id → c_payment.c_payment_id | NO ACTION |
-| [C_PROJECT](../../../source/data-model/c/c_project.md) | c_recurring.c_project_id → c_project.c_project_id | NO ACTION |
-| [C_RECURRINGGROUP](../../../source/data-model/c/c_recurringgroup.md) | c_recurring.c_recurringgroup_id → c_recurringgroup.c_recurringgroup_id | NO ACTION |
-| [GL_JOURNALBATCH](../../../source/data-model/gl/gl_journalbatch.md) | c_recurring.gl_journalbatch_id → gl_journalbatch.gl_journalbatch_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [C_INVOICE](../../../source/data-model/c/c_invoice.md) | c_recurring.c_invoice_id → c_invoice.c_invoice_id |
+| [C_ORDER](../../../source/data-model/c/c_order.md) | c_recurring.c_order_id → c_order.c_order_id |
+| [C_PAYMENT](../../../source/data-model/c/c_payment.md) | c_recurring.c_payment_id → c_payment.c_payment_id |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | c_recurring.c_project_id → c_project.c_project_id |
+| [C_RECURRINGGROUP](../../../source/data-model/c/c_recurringgroup.md) | c_recurring.c_recurringgroup_id → c_recurringgroup.c_recurringgroup_id |
+| [GL_JOURNALBATCH](../../../source/data-model/gl/gl_journalbatch.md) | c_recurring.gl_journalbatch_id → gl_journalbatch.gl_journalbatch_id |
 
 **Declared — referenced by**
 
@@ -88,6 +90,22 @@ erDiagram
   C_RECURRINGGROUP ||--o{ C_RECURRING : ""
   GL_JOURNALBATCH ||--o{ C_RECURRING : ""
 ```
+
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `FREQUENCYTYPE` | `D` | Daily |
+| `FREQUENCYTYPE` | `M` | Monthly |
+| `FREQUENCYTYPE` | `Q` | Quarterly |
+| `FREQUENCYTYPE` | `W` | Weekly |
+| `RECURRINGTYPE` | `G` | GL Journal |
+| `RECURRINGTYPE` | `I` | Invoice |
+| `RECURRINGTYPE` | `J` | Project |
+| `RECURRINGTYPE` | `O` | Order |
+| `RECURRINGTYPE` | `P` | Payment |
 
 ## How it changes
 
@@ -133,8 +151,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.DateNextRun.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_recurring.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

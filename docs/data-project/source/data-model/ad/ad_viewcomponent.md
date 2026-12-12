@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.e32585
+version: 2.fc0764
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_VIEWCOMPONENT
@@ -22,31 +22,31 @@ Application model: `org.compiere.model.X_AD_ViewComponent`, access level 4 - Sys
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `ad_viewcomponent_id` | numeric(10,0) | PK | yes | Database View Component |  |  |  |
-| `ad_viewcomponent_uu` | character varying(36) |  |  | AD_ViewComponent_UU |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `fromclause` | character varying(4000) |  | yes | Sql FROM |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `name` | character varying(50) |  | yes | Name |  |  |  |
-| `otherclause` | character varying(2000) |  |  | Other SQL Clause |  |  |  |
-| `referenced_table_id` | numeric(10,0) |  |  | Referenced Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `seqno` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `whereclause` | character varying(2000) |  |  | Sql WHERE |  |  |  |
-| `isunionall` | character(1) |  | yes | Is UNION ALL |  |  |  |
-| `isdistinct` | character(1) |  | yes | Distinct |  |  |  |
+21 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes |  | Database Table information |
+| `ad_viewcomponent_id` | Database View Component | numeric(10,0) | PK | yes |  | Database View Component |
+| `ad_viewcomponent_uu` | AD_ViewComponent_UU | character varying(36) |  |  |  | AD_ViewComponent_UU; default `NULL::character varying` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
+| `fromclause` | Sql FROM | character varying(4000) |  | yes |  | SQL FROM clause; default `NULL::character varying` |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint; default `NULL::character varying` |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `name` | Name | character varying(50) |  | yes |  | Alphanumeric identifier of the entity |
+| `otherclause` | Other SQL Clause | character varying(2000) |  |  |  | Other SQL Clause; default `NULL::character varying` |
+| `referenced_table_id` | Referenced Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) (code) |  |  | Referenced Table; default `NULL::numeric` |
+| `seqno` | Sequence | numeric(10,0) |  |  |  | Method of ordering records; lowest number comes first; default `NULL::numeric` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `whereclause` | Sql WHERE | character varying(2000) |  |  |  | Fully qualified SQL WHERE clause; default `NULL::character varying` |
+| `isunionall` | Is UNION ALL | character(1) |  | yes | `Y` yes, `N` no | The component view is UNION ALL; default `'N'::bpchar` |
+| `isdistinct` | Distinct | character(1) |  | yes | `Y` yes, `N` no | Select Distinct; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -117,8 +117,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | FROMCLAUSE | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_viewcomponent.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

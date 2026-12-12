@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.70e71f
+version: 2.c3ec8b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_REVENUERECOGNITION
 
+The silver table `silver_ADEMPIERE.C_REVENUERECOGNITION` holds the source table `ADEMPIERE.C_REVENUERECOGNITION` cleaned and typed for use: 15 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_REVENUERECOGNITION](../../../source/tables/adempiere.c_revenuerecognition.md) |
+| Source | [ADEMPIERE.C_REVENUERECOGNITION](../../../source/data-model/c/c_revenuerecognition.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_REVENUERECOGNITION` |
 | Relation | `silver_ADEMPIERE.C_REVENUERECOGNITION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_REVENUERECOGNITION.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_REVENUERECOGNITION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_REVENUERECOGNITION.C_REVENUERECOGNITION_ID](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."c_revenuerecognition_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_REVENUERECOGNITION.AD_CLIENT_ID](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_REVENUERECOGNITION.AD_ORG_ID](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_REVENUERECOGNITION.ISACTIVE](../../../source/tables/adempiere.c_revenuerecognition.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_REVENUERECOGNITION.CREATED](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_REVENUERECOGNITION.CREATEDBY](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_REVENUERECOGNITION.UPDATED](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_REVENUERECOGNITION.UPDATEDBY](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_REVENUERECOGNITION.NAME](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_REVENUERECOGNITION.DESCRIPTION](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."description"` |
-| `ISTIMEBASED` | `boolean` |  | not_null | [ADEMPIERE.C_REVENUERECOGNITION.ISTIMEBASED](../../../source/tables/adempiere.c_revenuerecognition.md) | `CASE latest."istimebased" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `RECOGNITIONFREQUENCY` | `varchar` |  | accepted_values ['M', 'Q', 'Y'] | [ADEMPIERE.C_REVENUERECOGNITION.RECOGNITIONFREQUENCY](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."recognitionfrequency"` |
-| `NOMONTHS` | `bigint` |  |  | [ADEMPIERE.C_REVENUERECOGNITION.NOMONTHS](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."nomonths"` |
-| `C_REVENUERECOGNITION_UU` | `varchar` |  |  | [ADEMPIERE.C_REVENUERECOGNITION.C_REVENUERECOGNITION_UU](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."c_revenuerecognition_uu"` |
-| `FIXEDRECOGDAY` | `bigint` |  |  | [ADEMPIERE.C_REVENUERECOGNITION.FIXEDRECOGDAY](../../../source/tables/adempiere.c_revenuerecognition.md) | `latest."fixedrecogday"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_REVENUERECOGNITION_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_REVENUERECOGNITION.C_REVENUERECOGNITION_ID](../../../source/data-model/c/c_revenuerecognition.md) | `latest."c_revenuerecognition_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_REVENUERECOGNITION.AD_CLIENT_ID](../../../source/data-model/c/c_revenuerecognition.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_REVENUERECOGNITION.AD_ORG_ID](../../../source/data-model/c/c_revenuerecognition.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_REVENUERECOGNITION.ISACTIVE](../../../source/data-model/c/c_revenuerecognition.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_REVENUERECOGNITION.CREATED](../../../source/data-model/c/c_revenuerecognition.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_REVENUERECOGNITION.CREATEDBY](../../../source/data-model/c/c_revenuerecognition.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_REVENUERECOGNITION.UPDATED](../../../source/data-model/c/c_revenuerecognition.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_REVENUERECOGNITION.UPDATEDBY](../../../source/data-model/c/c_revenuerecognition.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_REVENUERECOGNITION.NAME](../../../source/data-model/c/c_revenuerecognition.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_REVENUERECOGNITION.DESCRIPTION](../../../source/data-model/c/c_revenuerecognition.md) | `latest."description"` |
+| `ISTIMEBASED` | `boolean` | not_null | [ADEMPIERE.C_REVENUERECOGNITION.ISTIMEBASED](../../../source/data-model/c/c_revenuerecognition.md) | `CASE latest."istimebased" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `RECOGNITIONFREQUENCY` | `varchar` | accepted values `M` Month, `Q` Quarter, `Y` Year | [ADEMPIERE.C_REVENUERECOGNITION.RECOGNITIONFREQUENCY](../../../source/data-model/c/c_revenuerecognition.md) | `latest."recognitionfrequency"` |
+| `NOMONTHS` | `bigint` |  | [ADEMPIERE.C_REVENUERECOGNITION.NOMONTHS](../../../source/data-model/c/c_revenuerecognition.md) | `latest."nomonths"` |
+| `C_REVENUERECOGNITION_UU` | `varchar` |  | [ADEMPIERE.C_REVENUERECOGNITION.C_REVENUERECOGNITION_UU](../../../source/data-model/c/c_revenuerecognition.md) | `latest."c_revenuerecognition_uu"` |
+| `FIXEDRECOGDAY` | `bigint` |  | [ADEMPIERE.C_REVENUERECOGNITION.FIXEDRECOGDAY](../../../source/data-model/c/c_revenuerecognition.md) | `latest."fixedrecogday"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_REVENUERECOGNITION_ID` | unique | primary-key | the source's primary key | — |
-| `C_REVENUERECOGNITION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTIMEBASED` | not_null | not-null | the source column is NOT NULL | — |
-| `RECOGNITIONFREQUENCY` | accepted_values ['M', 'Q', 'Y'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_REVENUERECOGNITION_ID` | unique | primary-key | the source's primary key |
+| `C_REVENUERECOGNITION_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISTIMEBASED` | not_null | not-null | the source column is NOT NULL |
+| `RECOGNITIONFREQUENCY` | accepted values `M` Month, `Q` Quarter, `Y` Year | code-list | the application model's list (code-declared; the dictionary can add values) |
 
 ## SQL
 

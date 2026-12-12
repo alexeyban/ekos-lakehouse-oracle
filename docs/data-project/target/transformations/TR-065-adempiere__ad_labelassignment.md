@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.5e7c7a
+version: 2.cb85c5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-065 ADEMPIERE__AD_LABELASSIGNMENT
 
+How `silver_ADEMPIERE.AD_LABELASSIGNMENT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-065 |
-| Input | `bronze_idem_ADEMPIERE.AD_LABELASSIGNMENT` (from [ADEMPIERE.AD_LABELASSIGNMENT](../../source/tables/adempiere.ad_labelassignment.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_LABELASSIGNMENT` (from [ADEMPIERE.AD_LABELASSIGNMENT](../../source/data-model/ad/ad_labelassignment.md)) |
 | Output | `silver_ADEMPIERE.AD_LABELASSIGNMENT` — [model page](../../target/silver/tables/adempiere__ad_labelassignment.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1764 | `silver_ADEMPIERE.AD_LABELASSIGNMENT` has one row per `AD_LABELASSIGNMENT_ID`. | unique: not run |
-| CON-2760 | `ADEMPIERE__AD_LABELASSIGNMENT`.`AD_LABEL_ID` references ADEMPIERE__AD_LABEL."AD_LABEL_ID". | relationships → ADEMPIERE__AD_LABEL."AD_LABEL_ID": not run |
-| CON-2761 | `ADEMPIERE__AD_LABELASSIGNMENT`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-918 | `silver_ADEMPIERE.AD_LABELASSIGNMENT`: `AD_LABELASSIGNMENT_ID`, `AD_LABEL_ID`, `AD_TABLE_ID` never NULL. | not_null (3 columns): not run 3 |
+| CON-1459 | `silver_ADEMPIERE.AD_LABELASSIGNMENT`: `AD_LABELASSIGNMENT_ID`, `AD_LABEL_ID`, `AD_TABLE_ID` never NULL. | not_null (3 columns): not run 3 |
+| CON-2305 | `silver_ADEMPIERE.AD_LABELASSIGNMENT` has one row per `AD_LABELASSIGNMENT_ID`. | unique: not run |
+| CON-3301 | `ADEMPIERE__AD_LABELASSIGNMENT`.`AD_LABEL_ID` references ADEMPIERE__AD_LABEL."AD_LABEL_ID". | relationships → ADEMPIERE__AD_LABEL."AD_LABEL_ID": not run |
+| CON-3302 | `ADEMPIERE__AD_LABELASSIGNMENT`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_labelassignment-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.eadfc6
+version: 2.1faed2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_CHARGETYPE_DOCTYPE
 
+The silver table `silver_ADEMPIERE.C_CHARGETYPE_DOCTYPE` holds the source table `ADEMPIERE.C_CHARGETYPE_DOCTYPE` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_CHARGETYPE_DOCTYPE](../../../source/tables/adempiere.c_chargetype_doctype.md) |
+| Source | [ADEMPIERE.C_CHARGETYPE_DOCTYPE](../../../source/data-model/c/c_chargetype_doctype.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_CHARGETYPE_DOCTYPE` |
 | Relation | `silver_ADEMPIERE.C_CHARGETYPE_DOCTYPE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_CHARGETYPE_DOCTYPE.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.AD_CLIENT_ID](../../../source/tables/adempiere.c_chargetype_doctype.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.AD_ORG_ID](../../../source/tables/adempiere.c_chargetype_doctype.md) | `latest."ad_org_id"` |
-| `C_CHARGETYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID" | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.C_CHARGETYPE_ID](../../../source/tables/adempiere.c_chargetype_doctype.md) | `latest."c_chargetype_id"` |
-| `C_DOCTYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.C_DOCTYPE_ID](../../../source/tables/adempiere.c_chargetype_doctype.md) | `latest."c_doctype_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.CREATED](../../../source/tables/adempiere.c_chargetype_doctype.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.CREATEDBY](../../../source/tables/adempiere.c_chargetype_doctype.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.ISACTIVE](../../../source/tables/adempiere.c_chargetype_doctype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISALLOWNEGATIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.ISALLOWNEGATIVE](../../../source/tables/adempiere.c_chargetype_doctype.md) | `CASE latest."isallownegative" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISALLOWPOSITIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.ISALLOWPOSITIVE](../../../source/tables/adempiere.c_chargetype_doctype.md) | `CASE latest."isallowpositive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.UPDATED](../../../source/tables/adempiere.c_chargetype_doctype.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.UPDATEDBY](../../../source/tables/adempiere.c_chargetype_doctype.md) | `latest."updatedby"` |
-| `C_CHARGETYPE_DOCTYPE_UU` | `varchar` |  |  | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.C_CHARGETYPE_DOCTYPE_UU](../../../source/tables/adempiere.c_chargetype_doctype.md) | `latest."c_chargetype_doctype_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.AD_CLIENT_ID](../../../source/data-model/c/c_chargetype_doctype.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.AD_ORG_ID](../../../source/data-model/c/c_chargetype_doctype.md) | `latest."ad_org_id"` |
+| `C_CHARGETYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID" | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.C_CHARGETYPE_ID](../../../source/data-model/c/c_chargetype_doctype.md) | `latest."c_chargetype_id"` |
+| `C_DOCTYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.C_DOCTYPE_ID](../../../source/data-model/c/c_chargetype_doctype.md) | `latest."c_doctype_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.CREATED](../../../source/data-model/c/c_chargetype_doctype.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.CREATEDBY](../../../source/data-model/c/c_chargetype_doctype.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.ISACTIVE](../../../source/data-model/c/c_chargetype_doctype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISALLOWNEGATIVE` | `boolean` | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.ISALLOWNEGATIVE](../../../source/data-model/c/c_chargetype_doctype.md) | `CASE latest."isallownegative" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISALLOWPOSITIVE` | `boolean` | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.ISALLOWPOSITIVE](../../../source/data-model/c/c_chargetype_doctype.md) | `CASE latest."isallowpositive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.UPDATED](../../../source/data-model/c/c_chargetype_doctype.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.UPDATEDBY](../../../source/data-model/c/c_chargetype_doctype.md) | `latest."updatedby"` |
+| `C_CHARGETYPE_DOCTYPE_UU` | `varchar` |  | [ADEMPIERE.C_CHARGETYPE_DOCTYPE.C_CHARGETYPE_DOCTYPE_UU](../../../source/data-model/c/c_chargetype_doctype.md) | `latest."c_chargetype_doctype_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (C_CHARGETYPE_ID, C_DOCTYPE_ID) | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CHARGETYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CHARGETYPE_ID` | relationships → ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID" | foreign-key | foreign key CCHARGETYPE_CCHARGETYPEDOCTYPE | — |
-| `C_DOCTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_DOCTYPE_ID` | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | foreign-key | foreign key CDOCTYPE_CCHARGETYPEDOCTYPE | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISALLOWNEGATIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISALLOWPOSITIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (C_CHARGETYPE_ID, C_DOCTYPE_ID) | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_CHARGETYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_CHARGETYPE_ID` | relationships → ADEMPIERE__C_CHARGETYPE."C_CHARGETYPE_ID" | foreign-key | foreign key CCHARGETYPE_CCHARGETYPEDOCTYPE |
+| `C_DOCTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_DOCTYPE_ID` | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | foreign-key | foreign key CDOCTYPE_CCHARGETYPEDOCTYPE |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISALLOWNEGATIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISALLOWPOSITIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.dac1cb
+version: 2.c9fcf5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_RMATYPE
 
+The silver table `silver_ADEMPIERE.M_RMATYPE` holds the source table `ADEMPIERE.M_RMATYPE` cleaned and typed for use: 12 column(s) checked by 10 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_RMATYPE](../../../source/tables/adempiere.m_rmatype.md) |
+| Source | [ADEMPIERE.M_RMATYPE](../../../source/data-model/m/m_rmatype.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_RMATYPE` |
 | Relation | `silver_ADEMPIERE.M_RMATYPE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_RMATYPE.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_RMATYPE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_RMATYPE.M_RMATYPE_ID](../../../source/tables/adempiere.m_rmatype.md) | `latest."m_rmatype_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_RMATYPE.AD_CLIENT_ID](../../../source/tables/adempiere.m_rmatype.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_RMATYPE.AD_ORG_ID](../../../source/tables/adempiere.m_rmatype.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_RMATYPE.ISACTIVE](../../../source/tables/adempiere.m_rmatype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_RMATYPE.CREATED](../../../source/tables/adempiere.m_rmatype.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_RMATYPE.CREATEDBY](../../../source/tables/adempiere.m_rmatype.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_RMATYPE.UPDATED](../../../source/tables/adempiere.m_rmatype.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_RMATYPE.UPDATEDBY](../../../source/tables/adempiere.m_rmatype.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_RMATYPE.NAME](../../../source/tables/adempiere.m_rmatype.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_RMATYPE.DESCRIPTION](../../../source/tables/adempiere.m_rmatype.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.M_RMATYPE.HELP](../../../source/tables/adempiere.m_rmatype.md) | `latest."help"` |
-| `M_RMATYPE_UU` | `varchar` |  |  | [ADEMPIERE.M_RMATYPE.M_RMATYPE_UU](../../../source/tables/adempiere.m_rmatype.md) | `latest."m_rmatype_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_RMATYPE_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_RMATYPE.M_RMATYPE_ID](../../../source/data-model/m/m_rmatype.md) | `latest."m_rmatype_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_RMATYPE.AD_CLIENT_ID](../../../source/data-model/m/m_rmatype.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_RMATYPE.AD_ORG_ID](../../../source/data-model/m/m_rmatype.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_RMATYPE.ISACTIVE](../../../source/data-model/m/m_rmatype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_RMATYPE.CREATED](../../../source/data-model/m/m_rmatype.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_RMATYPE.CREATEDBY](../../../source/data-model/m/m_rmatype.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_RMATYPE.UPDATED](../../../source/data-model/m/m_rmatype.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_RMATYPE.UPDATEDBY](../../../source/data-model/m/m_rmatype.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_RMATYPE.NAME](../../../source/data-model/m/m_rmatype.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_RMATYPE.DESCRIPTION](../../../source/data-model/m/m_rmatype.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.M_RMATYPE.HELP](../../../source/data-model/m/m_rmatype.md) | `latest."help"` |
+| `M_RMATYPE_UU` | `varchar` |  | [ADEMPIERE.M_RMATYPE.M_RMATYPE_UU](../../../source/data-model/m/m_rmatype.md) | `latest."m_rmatype_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_RMATYPE_ID` | unique | primary-key | the source's primary key | — |
-| `M_RMATYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_RMATYPE_ID` | unique | primary-key | the source's primary key |
+| `M_RMATYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

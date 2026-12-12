@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.f92cb2
+version: 2.d0710a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__R_ISSUESYSTEM
 
+The silver table `silver_ADEMPIERE.R_ISSUESYSTEM` holds the source table `ADEMPIERE.R_ISSUESYSTEM` cleaned and typed for use: 14 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.R_ISSUESYSTEM](../../../source/tables/adempiere.r_issuesystem.md) |
+| Source | [ADEMPIERE.R_ISSUESYSTEM](../../../source/data-model/r/r_issuesystem.md) |
 | Bronze | `bronze_idem_ADEMPIERE.R_ISSUESYSTEM` |
 | Relation | `silver_ADEMPIERE.R_ISSUESYSTEM` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__R_ISSUESYSTEM.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `R_ISSUESYSTEM_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.R_ISSUESYSTEM.R_ISSUESYSTEM_ID](../../../source/tables/adempiere.r_issuesystem.md) | `latest."r_issuesystem_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESYSTEM.AD_CLIENT_ID](../../../source/tables/adempiere.r_issuesystem.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESYSTEM.AD_ORG_ID](../../../source/tables/adempiere.r_issuesystem.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.R_ISSUESYSTEM.ISACTIVE](../../../source/tables/adempiere.r_issuesystem.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUESYSTEM.CREATED](../../../source/tables/adempiere.r_issuesystem.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESYSTEM.CREATEDBY](../../../source/tables/adempiere.r_issuesystem.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUESYSTEM.UPDATED](../../../source/tables/adempiere.r_issuesystem.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESYSTEM.UPDATEDBY](../../../source/tables/adempiere.r_issuesystem.md) | `latest."updatedby"` |
-| `DBADDRESS` | `varchar` |  | not_null | [ADEMPIERE.R_ISSUESYSTEM.DBADDRESS](../../../source/tables/adempiere.r_issuesystem.md) | `latest."dbaddress"` |
-| `STATISTICSINFO` | `varchar` |  |  | [ADEMPIERE.R_ISSUESYSTEM.STATISTICSINFO](../../../source/tables/adempiere.r_issuesystem.md) | `latest."statisticsinfo"` |
-| `PROFILEINFO` | `varchar` |  |  | [ADEMPIERE.R_ISSUESYSTEM.PROFILEINFO](../../../source/tables/adempiere.r_issuesystem.md) | `latest."profileinfo"` |
-| `SYSTEMSTATUS` | `varchar` |  | not_null, accepted_values ['E', 'I', 'P'] | [ADEMPIERE.R_ISSUESYSTEM.SYSTEMSTATUS](../../../source/tables/adempiere.r_issuesystem.md) | `latest."systemstatus"` |
-| `A_ASSET_ID` | `bigint` |  | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | [ADEMPIERE.R_ISSUESYSTEM.A_ASSET_ID](../../../source/tables/adempiere.r_issuesystem.md) | `latest."a_asset_id"` |
-| `R_ISSUESYSTEM_UU` | `varchar` |  |  | [ADEMPIERE.R_ISSUESYSTEM.R_ISSUESYSTEM_UU](../../../source/tables/adempiere.r_issuesystem.md) | `latest."r_issuesystem_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `R_ISSUESYSTEM_ID` | `bigint` | unique, not_null | [ADEMPIERE.R_ISSUESYSTEM.R_ISSUESYSTEM_ID](../../../source/data-model/r/r_issuesystem.md) | `latest."r_issuesystem_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUESYSTEM.AD_CLIENT_ID](../../../source/data-model/r/r_issuesystem.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUESYSTEM.AD_ORG_ID](../../../source/data-model/r/r_issuesystem.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.R_ISSUESYSTEM.ISACTIVE](../../../source/data-model/r/r_issuesystem.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUESYSTEM.CREATED](../../../source/data-model/r/r_issuesystem.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUESYSTEM.CREATEDBY](../../../source/data-model/r/r_issuesystem.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUESYSTEM.UPDATED](../../../source/data-model/r/r_issuesystem.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUESYSTEM.UPDATEDBY](../../../source/data-model/r/r_issuesystem.md) | `latest."updatedby"` |
+| `DBADDRESS` | `varchar` | not_null | [ADEMPIERE.R_ISSUESYSTEM.DBADDRESS](../../../source/data-model/r/r_issuesystem.md) | `latest."dbaddress"` |
+| `STATISTICSINFO` | `varchar` |  | [ADEMPIERE.R_ISSUESYSTEM.STATISTICSINFO](../../../source/data-model/r/r_issuesystem.md) | `latest."statisticsinfo"` |
+| `PROFILEINFO` | `varchar` |  | [ADEMPIERE.R_ISSUESYSTEM.PROFILEINFO](../../../source/data-model/r/r_issuesystem.md) | `latest."profileinfo"` |
+| `SYSTEMSTATUS` | `varchar` | not_null, accepted values `E` Evaluation, `I` Implementation, `P` Production | [ADEMPIERE.R_ISSUESYSTEM.SYSTEMSTATUS](../../../source/data-model/r/r_issuesystem.md) | `latest."systemstatus"` |
+| `A_ASSET_ID` | `bigint` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | [ADEMPIERE.R_ISSUESYSTEM.A_ASSET_ID](../../../source/data-model/r/r_issuesystem.md) | `latest."a_asset_id"` |
+| `R_ISSUESYSTEM_UU` | `varchar` |  | [ADEMPIERE.R_ISSUESYSTEM.R_ISSUESYSTEM_UU](../../../source/data-model/r/r_issuesystem.md) | `latest."r_issuesystem_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `R_ISSUESYSTEM_ID` | unique | primary-key | the source's primary key | — |
-| `R_ISSUESYSTEM_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `DBADDRESS` | not_null | not-null | the source column is NOT NULL | — |
-| `SYSTEMSTATUS` | not_null | not-null | the source column is NOT NULL | — |
-| `SYSTEMSTATUS` | accepted_values ['E', 'I', 'P'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `A_ASSET_ID` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | foreign-key | foreign key AASSET_RISSUESYSTEM | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `R_ISSUESYSTEM_ID` | unique | primary-key | the source's primary key |
+| `R_ISSUESYSTEM_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `DBADDRESS` | not_null | not-null | the source column is NOT NULL |
+| `SYSTEMSTATUS` | not_null | not-null | the source column is NOT NULL |
+| `SYSTEMSTATUS` | accepted values `E` Evaluation, `I` Implementation, `P` Production | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `A_ASSET_ID` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | foreign-key | foreign key AASSET_RISSUESYSTEM |
 
 ## SQL
 

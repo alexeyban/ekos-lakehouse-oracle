@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d1135b
+version: 2.57a7f7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS
 
+The silver table `silver_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` holds the source table `ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` cleaned and typed for use: 11 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS](../../../source/tables/adempiere.ad_document_action_access.md) |
+| Source | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS](../../../source/data-model/ad/ad_document_action_access.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` |
 | Relation | `silver_ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_DOCUMENT_ACTION_ACCESS.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_CLIENT_ID](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_ORG_ID](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.ISACTIVE](../../../source/tables/adempiere.ad_document_action_access.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.CREATED](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.CREATEDBY](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.UPDATED](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.UPDATEDBY](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."updatedby"` |
-| `C_DOCTYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.C_DOCTYPE_ID](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."c_doctype_id"` |
-| `AD_ROLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_ROLE_ID](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."ad_role_id"` |
-| `AD_REF_LIST_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_REF_LIST."AD_REF_LIST_ID" | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_REF_LIST_ID](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."ad_ref_list_id"` |
-| `AD_DOCUMENT_ACTION_ACCESS_UU` | `varchar` |  |  | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_DOCUMENT_ACTION_ACCESS_UU](../../../source/tables/adempiere.ad_document_action_access.md) | `bronze."ad_document_action_access_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_CLIENT_ID](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_ORG_ID](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.ISACTIVE](../../../source/data-model/ad/ad_document_action_access.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.CREATED](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.CREATEDBY](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.UPDATED](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.UPDATEDBY](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."updatedby"` |
+| `C_DOCTYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.C_DOCTYPE_ID](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."c_doctype_id"` |
+| `AD_ROLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_ROLE_ID](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."ad_role_id"` |
+| `AD_REF_LIST_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_REF_LIST."AD_REF_LIST_ID" | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_REF_LIST_ID](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."ad_ref_list_id"` |
+| `AD_DOCUMENT_ACTION_ACCESS_UU` | `varchar` |  | [ADEMPIERE.AD_DOCUMENT_ACTION_ACCESS.AD_DOCUMENT_ACTION_ACCESS_UU](../../../source/data-model/ad/ad_document_action_access.md) | `bronze."ad_document_action_access_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_ROLE_ID, C_DOCTYPE_ID, AD_REF_LIST_ID) | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `C_DOCTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_DOCTYPE_ID` | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | foreign-key | foreign key CDOCTYPE_ADDOCUMENTACTIONACCES | — |
-| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADDOCUMENTACTIONACCESS | — |
-| `AD_REF_LIST_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_REF_LIST_ID` | relationships → ADEMPIERE__AD_REF_LIST."AD_REF_LIST_ID" | foreign-key | foreign key ADREFLIST_ADDOCUMENTACTIONACCE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_ROLE_ID, C_DOCTYPE_ID, AD_REF_LIST_ID) | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `C_DOCTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_DOCTYPE_ID` | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID" | foreign-key | foreign key CDOCTYPE_ADDOCUMENTACTIONACCES |
+| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADDOCUMENTACTIONACCESS |
+| `AD_REF_LIST_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_REF_LIST_ID` | relationships → ADEMPIERE__AD_REF_LIST."AD_REF_LIST_ID" | foreign-key | foreign key ADREFLIST_ADDOCUMENTACTIONACCE |
 
 ## SQL
 

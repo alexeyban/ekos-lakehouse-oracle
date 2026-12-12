@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.131b89
+version: 2.dc1ec7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_INFORELATED
@@ -22,29 +22,31 @@ Application model: `org.compiere.model.X_AD_InfoRelated`, access level 4 - Syste
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_inforelated_id` | numeric(10,0) | PK | yes | Info Related |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `ad_infowindow_id` | numeric(10,0) |  | yes | Info Window | [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `relatedinfo_id` | numeric(10,0) |  | yes | Related Info Window | [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) |  |  |
-| `relatedcolumn_id` | numeric(10,0) |  | yes | Related Info Column | [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) |  |  |
-| `ad_inforelated_uu` | character varying(36) |  |  | AD_InfoRelated_UU |  |  |  |
-| `parentrelatedcolumn_id` | numeric(10,0) |  |  | Parent Related Column | [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `displaylogic` | character varying(2000) |  |  | Display Logic |  |  |  |
+19 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_inforelated_id` | Info Related | numeric(10,0) | PK | yes | Info Related |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created |
+| `createdby` | Created By | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `help` | Comment/Help | character varying(2000) |  |  | Comment or Hint; default `NULL::character varying` |
+| `ad_infowindow_id` | Info Window | numeric(10,0) | → [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) | yes | Info and search/select Window |
+| `seqno` | Sequence | numeric(10,0) |  | yes | Method of ordering records; lowest number comes first |
+| `relatedinfo_id` | Related Info Window | numeric(10,0) | → [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) (code) | yes | Related Info Window; default `(0)::numeric` |
+| `relatedcolumn_id` | Related Info Column | numeric(10,0) | → [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) (code) | yes | Related Info Column; default `(0)::numeric` |
+| `ad_inforelated_uu` | AD_InfoRelated_UU | character varying(36) |  |  | AD_InfoRelated_UU; default `NULL::character varying` |
+| `parentrelatedcolumn_id` | Parent Related Column | numeric(10,0) | → [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) |  | column in parent info window, link with column in this relate info; default `NULL::numeric` |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
+| `displaylogic` | Display Logic | character varying(2000) |  |  | If the Field is displayed, the result determines if the field is actually displayed; default `NULL::character varying` |
+
+values is given for 1 of 19 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -56,14 +58,16 @@ Application model: `org.compiere.model.X_AD_InfoRelated`, access level 4 - Syste
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | ad_inforelated.ad_client_id → ad_client.ad_client_id | NO ACTION |
-| [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | ad_inforelated.entitytype → ad_entitytype.entitytype | NO ACTION |
-| [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) | ad_inforelated.parentrelatedcolumn_id → ad_infocolumn.ad_infocolumn_id | NO ACTION |
-| [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) | ad_inforelated.ad_infowindow_id → ad_infowindow.ad_infowindow_id | NO ACTION |
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | ad_inforelated.ad_org_id → ad_org.ad_org_id | NO ACTION |
-| [AD_USER](../../../source/data-model/ad/ad_user.md) | ad_inforelated.createdby → ad_user.ad_user_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | ad_inforelated.ad_client_id → ad_client.ad_client_id |
+| [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | ad_inforelated.entitytype → ad_entitytype.entitytype |
+| [AD_INFOCOLUMN](../../../source/data-model/ad/ad_infocolumn.md) | ad_inforelated.parentrelatedcolumn_id → ad_infocolumn.ad_infocolumn_id |
+| [AD_INFOWINDOW](../../../source/data-model/ad/ad_infowindow.md) | ad_inforelated.ad_infowindow_id → ad_infowindow.ad_infowindow_id |
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | ad_inforelated.ad_org_id → ad_org.ad_org_id |
+| [AD_USER](../../../source/data-model/ad/ad_user.md) | ad_inforelated.createdby → ad_user.ad_user_id |
 
 **Declared — referenced by**
 
@@ -103,26 +107,27 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 77 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2020-10-15T09:40 | i7.1z | `add_column` | DisplayLogic | IDEMPIERE-4459 |
-| 2020-10-15T09:40 | i7.1z | `add_column` | DisplayLogic | IDEMPIERE-4459 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | ENTITYTYPE | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | HELP | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | AD_INFORELATED_UU | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
+release: i7.1z (all 15 rows).
 
-## Notes
+| applied | operation | column | tickets |
+|---|---|---|---|
+| 2020-10-15T09:40 | `add_column` | DisplayLogic | IDEMPIERE-4459 |
+| 2020-10-15T09:40 | `add_column` | DisplayLogic | IDEMPIERE-4459 |
+| 2020-08-04T01:00 | `modify_column` | NAME | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `modify_column` | NAME | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `modify_column` | ENTITYTYPE | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `add_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `modify_column` | HELP | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `modify_column` | AD_INFORELATED_UU | IDEMPIERE-3862 |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_inforelated.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

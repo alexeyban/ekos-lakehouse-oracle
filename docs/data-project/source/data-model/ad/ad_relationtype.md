@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c9a1df
+version: 2.acfc0f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_RELATIONTYPE
@@ -22,28 +22,28 @@ Application model: `org.compiere.model.X_AD_RelationType`, access level 7 - Syst
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_reference_source_id` | numeric(10,0) |  |  | Source Reference | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ad_reference_target_id` | numeric(10,0) |  |  | Target Reference | [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  |
-| `ad_relationtype_id` | numeric(10,0) | PK | yes | Relation Type |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `isdirected` | character(1) |  | yes | Directed |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `role_source` | character varying(50) |  |  | Source Role |  |  |  |
-| `role_target` | character varying(50) |  |  | Target Role |  |  |  |
-| `type` | character(1) |  | yes | Type |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_relationtype_uu` | character varying(36) |  |  | AD_RelationType_UU |  |  |  |
-| `entitytype` | character varying(40) |  |  | Entity Type |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `ad_reference_source_id` | Source Reference | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) |  |  | Source Reference; default `NULL::numeric` |
+| `ad_reference_target_id` | Target Reference | numeric(10,0) | → [AD_REFERENCE](../../../source/data-model/ad/ad_reference.md) (code) |  |  | Target Reference; default `NULL::numeric` |
+| `ad_relationtype_id` | Relation Type | numeric(10,0) | PK | yes |  | Relation Type |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `isdirected` | Directed | character(1) |  | yes | `Y` yes, `N` no | Tells whether one &quot;sees&quot; the other end of the relation from each end or just from the source; default `'N'::bpchar` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `role_source` | Source Role | character varying(50) |  |  | `Invoice` Invoice, `Order` Order | If set, this role will be used as label for the zoom destination instead of the destinations&#039;s window name |
+| `role_target` | Target Role | character varying(50) |  |  | `Invoice` Invoice, `Order` Order | If set, this role will be used as label for the zoom destination instead of the destinations&#039;s window name |
+| `type` | Type | character(1) |  | yes | `E` Explicit, `I` Implicit | Type of Validation (SQL, Java Script, Java Language); default `'I'::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `ad_relationtype_uu` | AD_RelationType_UU | character varying(36) |  |  |  | AD_RelationType_UU; default `NULL::character varying` |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) |  |  | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
 
 ## Check constraints
 
@@ -70,6 +70,19 @@ erDiagram
   AD_ENTITYTYPE ||--o{ AD_RELATIONTYPE : ""
   AD_REFERENCE ||--o{ AD_RELATIONTYPE : ""
 ```
+
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ROLE_SOURCE` | `Invoice` | Invoice |
+| `ROLE_SOURCE` | `Order` | Order |
+| `ROLE_TARGET` | `Invoice` | Invoice |
+| `ROLE_TARGET` | `Order` | Order |
+| `TYPE` | `E` | Explicit |
+| `TYPE` | `I` | Implicit |
 
 ## How it changes
 
@@ -115,8 +128,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.EntityType.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_relationtype.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

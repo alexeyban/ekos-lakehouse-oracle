@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.13f63a
+version: 2.690247
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # FACT_RECONCILIATION
@@ -22,21 +22,23 @@ Application model: `org.compiere.model.X_Fact_Reconciliation`, access level 3 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `matchcode` | character varying(60) |  |  | Match Code |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `fact_acct_id` | numeric(10,0) |  | yes | Accounting Fact | [FACT_ACCT](../../../source/data-model/fact/fact_acct.md) |  |  |
-| `fact_reconciliation_id` | numeric(10,0) | PK | yes | Accounting Fact Reconciliation |  |  |  |
-| `fact_reconciliation_uu` | character varying(36) |  |  | Fact_Reconciliation_UU |  |  |  |
+11 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `matchcode` | Match Code | character varying(60) |  |  | String identifying related accounting facts; default `NULL::character varying` |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `fact_acct_id` | Accounting Fact | numeric(10,0) | → [FACT_ACCT](../../../source/data-model/fact/fact_acct.md) | yes | Accounting Fact |
+| `fact_reconciliation_id` | Accounting Fact Reconciliation | numeric(10,0) | PK | yes | Accounting Fact Reconciliation |
+| `fact_reconciliation_uu` | Fact_Reconciliation_UU | character varying(36) |  |  | Fact_Reconciliation_UU; default `NULL::character varying` |
+
+values is given for 1 of 11 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -73,11 +75,11 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, insert, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, insert, update |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui` | read |
 
 ## Schema history
 
@@ -101,8 +103,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2014-05-02T10:09 | i2.0 | `modify_column` | updated | IDEMPIERE-709 |
 | 2014-04-17T15:00 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.fact_reconciliation.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.eaa183
+version: 2.b72fbb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_ATTRIBUTEINSTANCELINE
@@ -22,22 +22,26 @@ Application model: `org.compiere.model.X_M_AttributeInstanceLine`, access level 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `m_attributeinstanceline_id` | numeric(10,0) | PK | yes | Attribute Instance Values |  |  |  |
-| `m_attributeinstanceline_uu` | character varying(36) |  | yes | M_AttributeInstanceLine_UU |  |  |  |
-| `m_attributeinstance_uu` | character varying(36) |  | yes | M_AttributeInstance_UU |  |  |  |
-| `m_attributevalue_id` | numeric(10,0) |  | yes | Attribute Value | [M_ATTRIBUTEVALUE](../../../source/data-model/m/m_attributevalue.md) |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+required: yes (all 12 rows).
+
+| column | business name | type | key | notes |
+|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | Date this record was created |
+| `createdby` | Created By | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | User who created this records |
+| `isactive` | Active | character(1) |  | The record is active in the system; default `'Y'::bpchar` |
+| `line` | Line No | numeric(10,0) |  | Unique line for this document |
+| `m_attributeinstanceline_id` | Attribute Instance Values | numeric(10,0) | PK | Selected attribute values of an attribute instance |
+| `m_attributeinstanceline_uu` | M_AttributeInstanceLine_UU | character varying(36) |  | M_AttributeInstanceLine_UU; default `NULL::character varying` |
+| `m_attributeinstance_uu` | M_AttributeInstance_UU | character varying(36) | → [M_ATTRIBUTEINSTANCE](../../../source/data-model/m/m_attributeinstance.md) | M_AttributeInstance_UU |
+| `m_attributevalue_id` | Attribute Value | numeric(10,0) | → [M_ATTRIBUTEVALUE](../../../source/data-model/m/m_attributevalue.md) | Product Attribute Value |
+| `updated` | Updated | timestamp without time zone |  | Date this record was updated |
+| `updatedby` | Updated By | numeric(10,0) |  | User who updated this records |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -90,26 +94,29 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 18 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2024-02-27T16:13 | iD12 | `modify_column` | M_AttributeInstanceLine_UU | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `modify_column` | M_AttributeInstanceLine_UU | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `create_table` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `modify_column` | M_AttributeInstanceLine_UU | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `modify_column` | M_AttributeInstanceLine_UU | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
-| 2024-02-27T16:13 | iD12 | `add_constraint` |  | IDEMPIERE-5859 |
+release: iD12 (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-5859 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2024-02-27T16:13 | `modify_column` | M_AttributeInstanceLine_UU |
+| 2024-02-27T16:13 | `add_constraint` |  |
+| 2024-02-27T16:13 | `add_constraint` |  |
+| 2024-02-27T16:13 | `add_constraint` |  |
+| 2024-02-27T16:13 | `add_constraint` |  |
+| 2024-02-27T16:13 | `modify_column` | M_AttributeInstanceLine_UU |
+| 2024-02-27T16:13 | `add_constraint` |  |
+| 2024-02-27T16:13 | `add_constraint` |  |
+| 2024-02-27T16:13 | `create_table` |  |
+| 2024-02-27T16:13 | `add_constraint` |  |
+| 2024-02-27T16:13 | `modify_column` | M_AttributeInstanceLine_UU |
+| 2024-02-27T16:13 | `add_constraint` |  |
+| 2024-02-27T16:13 | `modify_column` | M_AttributeInstanceLine_UU |
+| 2024-02-27T16:13 | `add_constraint` |  |
+| 2024-02-27T16:13 | `add_constraint` |  |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_attributeinstanceline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

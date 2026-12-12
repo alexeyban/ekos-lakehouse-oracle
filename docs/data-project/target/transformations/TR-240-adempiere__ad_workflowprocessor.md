@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.264260
+version: 2.7f0b7e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-240 ADEMPIERE__AD_WORKFLOWPROCESSOR
 
+How `silver_ADEMPIERE.AD_WORKFLOWPROCESSOR` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-240 |
-| Input | `bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR` (from [ADEMPIERE.AD_WORKFLOWPROCESSOR](../../source/tables/adempiere.ad_workflowprocessor.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_WORKFLOWPROCESSOR` (from [ADEMPIERE.AD_WORKFLOWPROCESSOR](../../source/data-model/ad/ad_workflowprocessor.md)) |
 | Output | `silver_ADEMPIERE.AD_WORKFLOWPROCESSOR` — [model page](../../target/silver/tables/adempiere__ad_workflowprocessor.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1093 | `silver_ADEMPIERE.AD_WORKFLOWPROCESSOR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_SCHEDULE_ID`, `AD_WORKFLOWPROCESSOR_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `KEEPLOGDAYS`, `NAME`, `SUPERVISOR_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-1938 | `silver_ADEMPIERE.AD_WORKFLOWPROCESSOR` has one row per `AD_WORKFLOWPROCESSOR_ID`. | unique: not run |
-| CON-3381 | `ADEMPIERE__AD_WORKFLOWPROCESSOR`.`AD_SCHEDULE_ID` references ADEMPIERE__AD_SCHEDULE."AD_SCHEDULE_ID". | relationships → ADEMPIERE__AD_SCHEDULE."AD_SCHEDULE_ID": not run |
-| CON-3382 | `ADEMPIERE__AD_WORKFLOWPROCESSOR`.`SUPERVISOR_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1634 | `silver_ADEMPIERE.AD_WORKFLOWPROCESSOR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_SCHEDULE_ID`, `AD_WORKFLOWPROCESSOR_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `KEEPLOGDAYS`, `NAME`, `SUPERVISOR_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2479 | `silver_ADEMPIERE.AD_WORKFLOWPROCESSOR` has one row per `AD_WORKFLOWPROCESSOR_ID`. | unique: not run |
+| CON-3922 | `ADEMPIERE__AD_WORKFLOWPROCESSOR`.`AD_SCHEDULE_ID` references ADEMPIERE__AD_SCHEDULE."AD_SCHEDULE_ID". | relationships → ADEMPIERE__AD_SCHEDULE."AD_SCHEDULE_ID": not run |
+| CON-3923 | `ADEMPIERE__AD_WORKFLOWPROCESSOR`.`SUPERVISOR_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_workflowprocessor-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

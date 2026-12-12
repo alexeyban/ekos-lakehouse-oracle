@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.f5ba6f
+version: 2.303e26
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_ACCESSCONTAINER
 
+The silver table `silver_ADEMPIERE.CM_ACCESSCONTAINER` holds the source table `ADEMPIERE.CM_ACCESSCONTAINER` cleaned and typed for use: 10 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_ACCESSCONTAINER](../../../source/tables/adempiere.cm_accesscontainer.md) |
+| Source | [ADEMPIERE.CM_ACCESSCONTAINER](../../../source/data-model/cm/cm_accesscontainer.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_ACCESSCONTAINER` |
 | Relation | `silver_ADEMPIERE.CM_ACCESSCONTAINER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_ACCESSCONTAINER.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_ACCESSPROFILE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSCONTAINER.CM_ACCESSPROFILE_ID](../../../source/tables/adempiere.cm_accesscontainer.md) | `latest."cm_accessprofile_id"` |
-| `CM_CONTAINER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_CONTAINER."CM_CONTAINER_ID" | [ADEMPIERE.CM_ACCESSCONTAINER.CM_CONTAINER_ID](../../../source/tables/adempiere.cm_accesscontainer.md) | `latest."cm_container_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.AD_CLIENT_ID](../../../source/tables/adempiere.cm_accesscontainer.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.AD_ORG_ID](../../../source/tables/adempiere.cm_accesscontainer.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.ISACTIVE](../../../source/tables/adempiere.cm_accesscontainer.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.CREATED](../../../source/tables/adempiere.cm_accesscontainer.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.CREATEDBY](../../../source/tables/adempiere.cm_accesscontainer.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.UPDATED](../../../source/tables/adempiere.cm_accesscontainer.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.UPDATEDBY](../../../source/tables/adempiere.cm_accesscontainer.md) | `latest."updatedby"` |
-| `CM_ACCESSCONTAINER_UU` | `varchar` |  |  | [ADEMPIERE.CM_ACCESSCONTAINER.CM_ACCESSCONTAINER_UU](../../../source/tables/adempiere.cm_accesscontainer.md) | `latest."cm_accesscontainer_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_ACCESSPROFILE_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSCONTAINER.CM_ACCESSPROFILE_ID](../../../source/data-model/cm/cm_accesscontainer.md) | `latest."cm_accessprofile_id"` |
+| `CM_CONTAINER_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_CONTAINER."CM_CONTAINER_ID" | [ADEMPIERE.CM_ACCESSCONTAINER.CM_CONTAINER_ID](../../../source/data-model/cm/cm_accesscontainer.md) | `latest."cm_container_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.AD_CLIENT_ID](../../../source/data-model/cm/cm_accesscontainer.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.AD_ORG_ID](../../../source/data-model/cm/cm_accesscontainer.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.ISACTIVE](../../../source/data-model/cm/cm_accesscontainer.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.CREATED](../../../source/data-model/cm/cm_accesscontainer.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.CREATEDBY](../../../source/data-model/cm/cm_accesscontainer.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.UPDATED](../../../source/data-model/cm/cm_accesscontainer.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSCONTAINER.UPDATEDBY](../../../source/data-model/cm/cm_accesscontainer.md) | `latest."updatedby"` |
+| `CM_ACCESSCONTAINER_UU` | `varchar` |  | [ADEMPIERE.CM_ACCESSCONTAINER.CM_ACCESSCONTAINER_UU](../../../source/data-model/cm/cm_accesscontainer.md) | `latest."cm_accesscontainer_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (CM_ACCESSPROFILE_ID, CM_CONTAINER_ID) | primary-key | the source's primary key | — |
-| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESSPROFILE_CMACCCONTAINER | — |
-| `CM_CONTAINER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_CONTAINER_ID` | relationships → ADEMPIERE__CM_CONTAINER."CM_CONTAINER_ID" | foreign-key | foreign key CMCONTAINER_CMACCESSCONTAINER | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (CM_ACCESSPROFILE_ID, CM_CONTAINER_ID) | primary-key | the source's primary key |
+| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESSPROFILE_CMACCCONTAINER |
+| `CM_CONTAINER_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_CONTAINER_ID` | relationships → ADEMPIERE__CM_CONTAINER."CM_CONTAINER_ID" | foreign-key | foreign key CMCONTAINER_CMACCESSCONTAINER |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

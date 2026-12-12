@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.11d6c8
+version: 2.9b6714
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_DISCOUNTSCHEMABREAK
@@ -22,27 +22,27 @@ Application model: `org.compiere.model.X_M_DiscountSchemaBreak`, access level 3 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_discountschemabreak_id` | numeric(10,0) | PK | yes | Discount Schema Break |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_discountschema_id` | numeric(10,0) |  | yes | Discount Schema | [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `breakvalue` | numeric |  | yes | Break Value |  |  |  |
-| `breakdiscount` | numeric |  | yes | Break Discount % |  |  |  |
-| `m_product_category_id` | numeric(10,0) |  |  | Product Category | [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `isbpartnerflatdiscount` | character(1) |  | yes | B.Partner Flat Discount |  |  |  |
-| `m_discountschemabreak_uu` | character varying(36) |  |  | M_DiscountSchemaBreak_UU |  |  |  |
-| `fixedprice` | numeric |  |  | Fixed Price |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_discountschemabreak_id` | Discount Schema Break | numeric(10,0) | PK | yes |  | Trade Discount Break |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `m_discountschema_id` | Discount Schema | numeric(10,0) | → [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) | yes |  | Schema to calculate the trade discount percentage |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first |
+| `breakvalue` | Break Value | numeric |  | yes |  | Low Value of trade discount break level |
+| `breakdiscount` | Break Discount % | numeric |  | yes |  | Trade Discount in Percent for the break level |
+| `m_product_category_id` | Product Category | numeric(10,0) | → [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  | Category of a Product |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `isbpartnerflatdiscount` | B.Partner Flat Discount | character(1) |  | yes | `Y` yes, `N` no | Use flat discount defined on Business Partner Level; default `'N'::bpchar` |
+| `m_discountschemabreak_uu` | M_DiscountSchemaBreak_UU | character varying(36) |  |  |  | M_DiscountSchemaBreak_UU; default `NULL::character varying` |
+| `fixedprice` | Fixed Price | numeric |  |  |  | Fixed Price for Product; default `0` |
 
 ## Check constraints
 
@@ -107,8 +107,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | M_DISCOUNTSCHEMABREAK_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_discountschemabreak.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

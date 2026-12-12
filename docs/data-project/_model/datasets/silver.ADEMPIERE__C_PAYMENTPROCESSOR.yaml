@@ -526,7 +526,8 @@ columns:
   - V
   rules:
   - id: DQ-9226
-    expression: TRXTYPE IN ('A', 'C', 'D', 'F', 'S', 'V')
+    expression: TRXTYPE is one of A Authorization, C Credit (Payment), D Delayed Capture, F Voice Authorization, S Sales,
+      V Void
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTPROCESSOR.TRXTYPE

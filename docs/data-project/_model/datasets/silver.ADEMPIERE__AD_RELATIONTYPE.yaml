@@ -189,7 +189,7 @@ columns:
   - Order
   rules:
   - id: DQ-3093
-    expression: ROLE_SOURCE IN ('Invoice', 'Order')
+    expression: ROLE_SOURCE is one of Invoice Invoice, Order Order
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_RELATIONTYPE.ROLE_SOURCE
@@ -206,7 +206,7 @@ columns:
   - Order
   rules:
   - id: DQ-3094
-    expression: ROLE_TARGET IN ('Invoice', 'Order')
+    expression: ROLE_TARGET is one of Invoice Invoice, Order Order
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_RELATIONTYPE.ROLE_TARGET
@@ -223,7 +223,7 @@ columns:
   - I
   rules:
   - id: DQ-3095
-    expression: TYPE IN ('E', 'I')
+    expression: TYPE is one of E Explicit, I Implicit
     dimension: Validity
   - id: DQ-3096
     expression: TYPE IS NOT NULL

@@ -560,7 +560,7 @@ columns:
   - V
   rules:
   - id: DQ-9271
-    expression: CREDITCARDTYPE IN ('A', 'C', 'D', 'M', 'N', 'P', 'V')
+    expression: CREDITCARDTYPE is one of A Amex, C ATM, D Diners, M MasterCard, N Discover, P Purchase Card, V Visa
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTTRANSACTION.CREDITCARDTYPE
@@ -821,7 +821,7 @@ columns:
   - Y
   rules:
   - id: DQ-9303
-    expression: R_AVSADDR IN ('N', 'X', 'Y')
+    expression: R_AVSADDR is one of N No Match, X Unavailable, Y Match
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTTRANSACTION.R_AVSADDR
@@ -839,7 +839,7 @@ columns:
   - Y
   rules:
   - id: DQ-9304
-    expression: R_AVSZIP IN ('N', 'X', 'Y')
+    expression: R_AVSZIP is one of N No Match, X Unavailable, Y Match
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PAYMENTTRANSACTION.R_AVSZIP
@@ -971,7 +971,7 @@ columns:
   - X
   rules:
   - id: DQ-9305
-    expression: TENDERTYPE IN ('A', 'C', 'D', 'K', 'T', 'X')
+    expression: TENDERTYPE is one of A Direct Deposit, C Credit Card, D Direct Debit, K Check, T Account, X Cash
     dimension: Validity
   - id: DQ-9306
     expression: TENDERTYPE IS NOT NULL
@@ -995,7 +995,8 @@ columns:
   - V
   rules:
   - id: DQ-9307
-    expression: TRXTYPE IN ('A', 'C', 'D', 'F', 'S', 'V')
+    expression: TRXTYPE is one of A Authorization, C Credit (Payment), D Delayed Capture, F Voice Authorization, S Sales,
+      V Void
     dimension: Validity
   - id: DQ-9308
     expression: TRXTYPE IS NOT NULL

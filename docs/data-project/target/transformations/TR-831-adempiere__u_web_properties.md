@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f7da6e
+version: 2.233e16
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-831 ADEMPIERE__U_WEB_PROPERTIES
 
+How `silver_ADEMPIERE.U_WEB_PROPERTIES` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-831 |
-| Input | `bronze_idem_ADEMPIERE.U_WEB_PROPERTIES` (from [ADEMPIERE.U_WEB_PROPERTIES](../../source/tables/adempiere.u_web_properties.md)) |
+| Input | `bronze_idem_ADEMPIERE.U_WEB_PROPERTIES` (from [ADEMPIERE.U_WEB_PROPERTIES](../../source/data-model/u/u_web_properties.md)) |
 | Output | `silver_ADEMPIERE.U_WEB_PROPERTIES` — [model page](../../target/silver/tables/adempiere__u_web_properties.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,8 +45,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1681 | `silver_ADEMPIERE.U_WEB_PROPERTIES`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY`, `U_KEY`, `U_VALUE`, `U_WEB_PROPERTIES_ID` never NULL. | not_null (10 columns): not run 10 |
-| CON-2524 | `silver_ADEMPIERE.U_WEB_PROPERTIES` has one row per `U_WEB_PROPERTIES_ID`. | unique: not run |
+| CON-2222 | `silver_ADEMPIERE.U_WEB_PROPERTIES`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY`, `U_KEY`, `U_VALUE`, `U_WEB_PROPERTIES_ID` never NULL. | not_null (10 columns): not run 10 |
+| CON-3065 | `silver_ADEMPIERE.U_WEB_PROPERTIES` has one row per `U_WEB_PROPERTIES_ID`. | unique: not run |
 
 ## Error handling
 
@@ -57,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__u_web_properties-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.dfb37e
+version: 2.193d49
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_BOMPRODUCT
@@ -20,33 +20,33 @@ Area [M](../../../source/data-model/m/index.md) · class **business** (proposed)
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_bomproduct_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `line` | numeric(10,0) |  | yes |  |  |  |  |
-| `m_bom_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `bomproducttype` | character(1) |  | yes |  |  |  |  |
-| `isphantom` | character(1) |  | yes |  |  |  |  |
-| `m_productbom_id` | numeric(10,0) |  |  |  |  |  |  |
-| `m_changenotice_id` | numeric(10,0) |  |  |  |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  |  |  |  |  |
-| `m_bomalternative_id` | numeric(10,0) |  |  |  |  |  |  |
-| `bomqty` | numeric |  | yes |  |  |  |  |
-| `description` | character varying(255) |  |  |  |  |  |  |
-| `help` | character varying(2000) |  |  |  |  |  |  |
-| `m_productoperation_id` | numeric(10,0) |  |  |  |  |  |  |
-| `seqno` | numeric(10,0) |  |  |  |  |  |  |
-| `leadtimeoffset` | numeric(10,0) |  | yes |  |  |  |  |
-| `m_bomproduct_uu` | character varying(36) |  |  |  |  |  |  |
+23 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `m_bomproduct_id` | numeric(10,0) | PK | yes |  |
+| `ad_client_id` | numeric(10,0) |  | yes |  |
+| `ad_org_id` | numeric(10,0) |  | yes |  |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `created` | timestamp without time zone |  | yes | default `now()` |
+| `createdby` | numeric(10,0) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes | default `now()` |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `line` | numeric(10,0) |  | yes | default `0` |
+| `m_bom_id` | numeric(10,0) | → [M_BOM](../../../source/data-model/m/m_bom.md) | yes |  |
+| `bomproducttype` | character(1) |  | yes |  |
+| `isphantom` | character(1) |  | yes | default `'N'::bpchar` |
+| `m_productbom_id` | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
+| `m_changenotice_id` | numeric(10,0) | → [M_CHANGENOTICE](../../../source/data-model/m/m_changenotice.md) |  |  |
+| `m_attributesetinstance_id` | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
+| `m_bomalternative_id` | numeric(10,0) | → [M_BOMALTERNATIVE](../../../source/data-model/m/m_bomalternative.md) |  |  |
+| `bomqty` | numeric |  | yes | default `0` |
+| `description` | character varying(255) |  |  |  |
+| `help` | character varying(2000) |  |  |  |
+| `m_productoperation_id` | numeric(10,0) | → [M_PRODUCTOPERATION](../../../source/data-model/m/m_productoperation.md) |  |  |
+| `seqno` | numeric(10,0) |  |  | default `0` |
+| `leadtimeoffset` | numeric(10,0) |  | yes | default `0` |
+| `m_bomproduct_uu` | character varying(36) |  |  | default `NULL::character varying` |
 
 ## Check constraints
 
@@ -94,23 +94,25 @@ erDiagram
 
 23 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2020-08-04T01:00 | i7.1z | `drop_column` | IDEMPIERE-3862 |
+
+column is given for 1 of 15 rows only: 2020-08-04T01:00 i7.1z (tmp_col_3_tmp).
 
 ## Open conflicts
 
@@ -118,8 +120,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_bomproduct.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

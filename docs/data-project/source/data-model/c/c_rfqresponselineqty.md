@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.f47e93
+version: 2.bc6b10
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_RFQRESPONSELINEQTY
@@ -22,24 +22,26 @@ Application model: `org.compiere.model.X_C_RfQResponseLineQty`, access level 1 -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_rfqresponselineqty_id` | numeric(10,0) | PK | yes | RfQ Response Line Qty |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_rfqresponseline_id` | numeric(10,0) |  | yes | RfQ Response Line | [C_RFQRESPONSELINE](../../../source/data-model/c/c_rfqresponseline.md) |  |  |
-| `c_rfqlineqty_id` | numeric(10,0) |  | yes | RfQ Line Quantity | [C_RFQLINEQTY](../../../source/data-model/c/c_rfqlineqty.md) |  |  |
-| `price` | numeric |  | yes | Price |  |  |  |
-| `discount` | numeric |  |  | Discount % |  |  |  |
-| `ranking` | numeric(10,0) |  |  | Ranking |  |  |  |
-| `c_rfqresponselineqty_uu` | character varying(36) |  |  | C_RfQResponseLineQty_UU |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `c_rfqresponselineqty_id` | RfQ Response Line Qty | numeric(10,0) | PK | yes | Request for Quotation Response Line Quantity |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `c_rfqresponseline_id` | RfQ Response Line | numeric(10,0) | → [C_RFQRESPONSELINE](../../../source/data-model/c/c_rfqresponseline.md) | yes | Request for Quotation Response Line |
+| `c_rfqlineqty_id` | RfQ Line Quantity | numeric(10,0) | → [C_RFQLINEQTY](../../../source/data-model/c/c_rfqlineqty.md) | yes | Request for Quotation Line Quantity |
+| `price` | Price | numeric |  | yes | Price; default `0` |
+| `discount` | Discount % | numeric |  |  | Discount in percent |
+| `ranking` | Ranking | numeric(10,0) |  |  | Relative Rank Number; default `0` |
+| `c_rfqresponselineqty_uu` | C_RfQResponseLineQty_UU | character varying(36) |  |  | C_RfQResponseLineQty_UU; default `NULL::character varying` |
+
+values is given for 1 of 14 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -78,14 +80,16 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| routine | `c_rfqresponseline_v` | read |  |  |
-| routine | `c_rfqresponseline_vt` | read |  |  |
-| routine | `c_rfqresponselineqty_v` | read |  |  |
-| routine | `c_rfqresponselineqty_vt` | read |  |  |
-| routine | `rv_c_rfqresponse` | read |  |  |
+declared: read (all 6 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| routine | `c_rfqresponseline_v` |
+| routine | `c_rfqresponseline_vt` |
+| routine | `c_rfqresponselineqty_v` |
+| routine | `c_rfqresponselineqty_vt` |
+| routine | `rv_c_rfqresponse` |
 
 ## Schema history
 
@@ -103,8 +107,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_rfqresponselineqty.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

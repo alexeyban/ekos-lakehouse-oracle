@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c3dca1
+version: 2.6a0c1b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-261 ADEMPIERE__A_ASSET_CHANGE_AMT
 
+How `silver_ADEMPIERE.A_ASSET_CHANGE_AMT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-261 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_CHANGE_AMT` (from [ADEMPIERE.A_ASSET_CHANGE_AMT](../../source/tables/adempiere.a_asset_change_amt.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_CHANGE_AMT` (from [ADEMPIERE.A_ASSET_CHANGE_AMT](../../source/data-model/a/a_asset_change_amt.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_CHANGE_AMT` — [model page](../../target/silver/tables/adempiere__a_asset_change_amt.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1114 | `silver_ADEMPIERE.A_ASSET_CHANGE_AMT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ASSETACCUMDEPRECIATIONAMT`, `ASSETBOOKVALUEAMT`, `ASSETMARKETVALUEAMT`, `ASSETVALUEAMT`, `A_ASSET_CHANGE_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-1959 | `silver_ADEMPIERE.A_ASSET_CHANGE_AMT` has one row per `A_ASSET_CHANGE_ID`, `C_ACCTSCHEMA_ID`. | unique combination (A_ASSET_CHANGE_ID, C_ACCTSCHEMA_ID): not run |
-| CON-3490 | `ADEMPIERE__A_ASSET_CHANGE_AMT`.`A_ASSET_CHANGE_ID` references ADEMPIERE__A_ASSET_CHANGE."A_ASSET_CHANGE_ID". | relationships → ADEMPIERE__A_ASSET_CHANGE."A_ASSET_CHANGE_ID": not run |
-| CON-3491 | `ADEMPIERE__A_ASSET_CHANGE_AMT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
+| CON-1655 | `silver_ADEMPIERE.A_ASSET_CHANGE_AMT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ASSETACCUMDEPRECIATIONAMT`, `ASSETBOOKVALUEAMT`, `ASSETMARKETVALUEAMT`, `ASSETVALUEAMT`, `A_ASSET_CHANGE_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2500 | `silver_ADEMPIERE.A_ASSET_CHANGE_AMT` has one row per `A_ASSET_CHANGE_ID`, `C_ACCTSCHEMA_ID`. | unique combination (A_ASSET_CHANGE_ID, C_ACCTSCHEMA_ID): not run |
+| CON-4031 | `ADEMPIERE__A_ASSET_CHANGE_AMT`.`A_ASSET_CHANGE_ID` references ADEMPIERE__A_ASSET_CHANGE."A_ASSET_CHANGE_ID". | relationships → ADEMPIERE__A_ASSET_CHANGE."A_ASSET_CHANGE_ID": not run |
+| CON-4032 | `ADEMPIERE__A_ASSET_CHANGE_AMT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_change_amt-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

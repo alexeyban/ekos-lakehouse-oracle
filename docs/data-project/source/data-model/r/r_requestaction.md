@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.ddc176
+version: 2.8a59e2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # R_REQUESTACTION
@@ -22,56 +22,56 @@ Application model: `org.compiere.model.X_R_RequestAction`, access level 7 - Syst
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `r_requestaction_id` | numeric(10,0) | PK | yes | Request History |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `r_request_id` | numeric(10,0) |  | yes | Request | [R_REQUEST](../../../source/data-model/r/r_request.md) |  |  |
-| `r_group_id` | numeric(10,0) |  |  | Group | [R_GROUP](../../../source/data-model/r/r_group.md) |  |  |
-| `r_category_id` | numeric(10,0) |  |  | Category | [R_CATEGORY](../../../source/data-model/r/r_category.md) |  |  |
-| `r_status_id` | numeric(10,0) |  |  | Status | [R_STATUS](../../../source/data-model/r/r_status.md) |  |  |
-| `r_resolution_id` | numeric(10,0) |  |  | Resolution | [R_RESOLUTION](../../../source/data-model/r/r_resolution.md) |  |  |
-| `salesrep_id` | numeric(10,0) |  |  | Sales Representative | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `ad_role_id` | numeric(10,0) |  |  | Role | [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  |
-| `isescalated` | character(1) |  |  | Escalated |  |  |  |
-| `isinvoiced` | character(1) |  |  | Invoiced |  |  |  |
-| `confidentialtype` | character(1) |  |  | Confidentiality |  |  |  |
-| `isselfservice` | character(1) |  |  | Self-Service |  |  |  |
-| `priority` | character(1) |  |  | Priority |  |  |  |
-| `priorityuser` | character(1) |  |  | User Importance |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `c_order_id` | numeric(10,0) |  |  | Order | [C_ORDER](../../../source/data-model/c/c_order.md) |  |  |
-| `c_invoice_id` | numeric(10,0) |  |  | Invoice | [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  |
-| `c_payment_id` | numeric(10,0) |  |  | Payment | [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `summary` | character varying(2000) |  |  | Summary |  |  |  |
-| `datenextaction` | timestamp without time zone |  |  | Date Next Action |  |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `r_requesttype_id` | numeric(10,0) |  |  | Request Type | [R_REQUESTTYPE](../../../source/data-model/r/r_requesttype.md) |  |  |
-| `a_asset_id` | numeric(10,0) |  |  | Asset | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `m_inout_id` | numeric(10,0) |  |  | Shipment/Receipt | [M_INOUT](../../../source/data-model/m/m_inout.md) |  |  |
-| `m_rma_id` | numeric(10,0) |  |  | RMA | [M_RMA](../../../source/data-model/m/m_rma.md) |  |  |
-| `nullcolumns` | character varying(255) |  |  | Null Columns |  |  |  |
-| `taskstatus` | character(1) |  |  | Task Status |  |  |  |
-| `datecompleteplan` | timestamp without time zone |  |  | Complete Plan |  |  |  |
-| `qtyplan` | numeric |  |  | Quantity Plan |  |  |  |
-| `qtyspent` | numeric |  |  | Quantity Used |  |  |  |
-| `startdate` | timestamp without time zone |  |  | Start Date |  |  |  |
-| `enddate` | timestamp without time zone |  |  | End Date |  |  |  |
-| `datestartplan` | timestamp without time zone |  |  | Start Plan |  |  |  |
-| `qtyinvoiced` | numeric |  |  | Quantity Invoiced |  |  |  |
-| `m_productspent_id` | numeric(10,0) |  |  | Product Used | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `r_requestaction_uu` | character varying(36) |  |  | R_RequestAction_UU |  |  |  |
+46 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `r_requestaction_id` | Request History | numeric(10,0) | PK | yes |  | Request has been changed |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `r_request_id` | Request | numeric(10,0) | → [R_REQUEST](../../../source/data-model/r/r_request.md) | yes |  | Request from a Business Partner or Prospect |
+| `r_group_id` | Group | numeric(10,0) | → [R_GROUP](../../../source/data-model/r/r_group.md) |  |  | Request Group |
+| `r_category_id` | Category | numeric(10,0) | → [R_CATEGORY](../../../source/data-model/r/r_category.md) |  |  | Request Category |
+| `r_status_id` | Status | numeric(10,0) | → [R_STATUS](../../../source/data-model/r/r_status.md) |  |  | Request Status |
+| `r_resolution_id` | Resolution | numeric(10,0) | → [R_RESOLUTION](../../../source/data-model/r/r_resolution.md) |  |  | Request Resolution |
+| `salesrep_id` | Sales Representative | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) (code) |  |  | Sales Representative or Company Agent |
+| `ad_role_id` | Role | numeric(10,0) | → [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  | Responsibility Role |
+| `isescalated` | Escalated | character(1) |  |  | `N` No, `Y` Yes | This request has been escalated |
+| `isinvoiced` | Invoiced | character(1) |  |  | `Y` yes, `N` no | Is this invoiced? |
+| `confidentialtype` | Confidentiality | character(1) |  |  | `A` Public Information, `C` Partner Confidential, `I` Internal, [1 more](#codes) | Type of Confidentiality |
+| `isselfservice` | Self-Service | character(1) |  |  | `N` No, `Y` Yes | This is a Self-Service entry or this entry can be changed via Self-Service |
+| `priority` | Priority | character(1) |  |  | `1` Urgent, `3` High, `5` Medium, [2 more](#codes) | Indicates if this request is of a high, medium or low priority. |
+| `priorityuser` | User Importance | character(1) |  |  | `1` Urgent, `3` High, `5` Medium, [2 more](#codes) | Priority of the issue for the User |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | User within the system - Internal or Business Partner Contact |
+| `c_order_id` | Order | numeric(10,0) | → [C_ORDER](../../../source/data-model/c/c_order.md) |  |  | Order |
+| `c_invoice_id` | Invoice | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  | Invoice Identifier |
+| `c_payment_id` | Payment | numeric(10,0) | → [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  | Payment identifier |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `summary` | Summary | character varying(2000) |  |  |  | Textual summary of this request |
+| `datenextaction` | Date Next Action | timestamp without time zone |  |  |  | Date that this request should be acted on |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `r_requesttype_id` | Request Type | numeric(10,0) | → [R_REQUESTTYPE](../../../source/data-model/r/r_requesttype.md) |  |  | Type of request (e.g. Inquiry, Complaint, ..) |
+| `a_asset_id` | Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  | Asset used internally or by customers |
+| `m_inout_id` | Shipment/Receipt | numeric(10,0) | → [M_INOUT](../../../source/data-model/m/m_inout.md) |  |  | Material Shipment Document |
+| `m_rma_id` | RMA | numeric(10,0) | → [M_RMA](../../../source/data-model/m/m_rma.md) |  |  | Return Material Authorization |
+| `nullcolumns` | Null Columns | character varying(255) |  |  |  | Columns with NULL value |
+| `taskstatus` | Task Status | character(1) |  |  | `0` 0% Not Started, `2` 20% Started, `4` 40% Busy, [6 more](#codes) | Status of the Task |
+| `datecompleteplan` | Complete Plan | timestamp without time zone |  |  |  | Planned Completion Date |
+| `qtyplan` | Quantity Plan | numeric |  |  |  | Planned Quantity |
+| `qtyspent` | Quantity Used | numeric |  |  |  | Quantity used for this event |
+| `startdate` | Start Date | timestamp without time zone |  |  |  | First effective day (inclusive) |
+| `enddate` | End Date | timestamp without time zone |  |  |  | Last effective date (inclusive) |
+| `datestartplan` | Start Plan | timestamp without time zone |  |  |  | Planned Start Date |
+| `qtyinvoiced` | Quantity Invoiced | numeric |  |  |  | Invoiced Quantity |
+| `m_productspent_id` | Product Used | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) (code) |  |  | Product/Resource/Service used in Request |
+| `r_requestaction_uu` | R_RequestAction_UU | character varying(36) |  |  |  | R_RequestAction_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -83,26 +83,28 @@ Application model: `org.compiere.model.X_R_RequestAction`, access level 7 - Syst
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_ROLE](../../../source/data-model/ad/ad_role.md) | r_requestaction.ad_role_id → ad_role.ad_role_id | NO ACTION |
-| [AD_USER](../../../source/data-model/ad/ad_user.md) | r_requestaction.ad_user_id → ad_user.ad_user_id | NO ACTION |
-| [A_ASSET](../../../source/data-model/a/a_asset.md) | r_requestaction.a_asset_id → a_asset.a_asset_id | NO ACTION |
-| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | r_requestaction.c_activity_id → c_activity.c_activity_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | r_requestaction.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_INVOICE](../../../source/data-model/c/c_invoice.md) | r_requestaction.c_invoice_id → c_invoice.c_invoice_id | NO ACTION |
-| [C_ORDER](../../../source/data-model/c/c_order.md) | r_requestaction.c_order_id → c_order.c_order_id | NO ACTION |
-| [C_PAYMENT](../../../source/data-model/c/c_payment.md) | r_requestaction.c_payment_id → c_payment.c_payment_id | NO ACTION |
-| [C_PROJECT](../../../source/data-model/c/c_project.md) | r_requestaction.c_project_id → c_project.c_project_id | NO ACTION |
-| [M_INOUT](../../../source/data-model/m/m_inout.md) | r_requestaction.m_inout_id → m_inout.m_inout_id | NO ACTION |
-| [M_PRODUCT](../../../source/data-model/m/m_product.md) | r_requestaction.m_product_id → m_product.m_product_id | NO ACTION |
-| [M_RMA](../../../source/data-model/m/m_rma.md) | r_requestaction.m_rma_id → m_rma.m_rma_id | NO ACTION |
-| [R_CATEGORY](../../../source/data-model/r/r_category.md) | r_requestaction.r_category_id → r_category.r_category_id | NO ACTION |
-| [R_GROUP](../../../source/data-model/r/r_group.md) | r_requestaction.r_group_id → r_group.r_group_id | NO ACTION |
-| [R_REQUEST](../../../source/data-model/r/r_request.md) | r_requestaction.r_request_id → r_request.r_request_id | NO ACTION |
-| [R_REQUESTTYPE](../../../source/data-model/r/r_requesttype.md) | r_requestaction.r_requesttype_id → r_requesttype.r_requesttype_id | NO ACTION |
-| [R_RESOLUTION](../../../source/data-model/r/r_resolution.md) | r_requestaction.r_resolution_id → r_resolution.r_resolution_id | NO ACTION |
-| [R_STATUS](../../../source/data-model/r/r_status.md) | r_requestaction.r_status_id → r_status.r_status_id | NO ACTION |
+on delete: NO ACTION (all 18 rows).
+
+| table | columns |
+|---|---|
+| [AD_ROLE](../../../source/data-model/ad/ad_role.md) | r_requestaction.ad_role_id → ad_role.ad_role_id |
+| [AD_USER](../../../source/data-model/ad/ad_user.md) | r_requestaction.ad_user_id → ad_user.ad_user_id |
+| [A_ASSET](../../../source/data-model/a/a_asset.md) | r_requestaction.a_asset_id → a_asset.a_asset_id |
+| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | r_requestaction.c_activity_id → c_activity.c_activity_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | r_requestaction.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_INVOICE](../../../source/data-model/c/c_invoice.md) | r_requestaction.c_invoice_id → c_invoice.c_invoice_id |
+| [C_ORDER](../../../source/data-model/c/c_order.md) | r_requestaction.c_order_id → c_order.c_order_id |
+| [C_PAYMENT](../../../source/data-model/c/c_payment.md) | r_requestaction.c_payment_id → c_payment.c_payment_id |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | r_requestaction.c_project_id → c_project.c_project_id |
+| [M_INOUT](../../../source/data-model/m/m_inout.md) | r_requestaction.m_inout_id → m_inout.m_inout_id |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | r_requestaction.m_product_id → m_product.m_product_id |
+| [M_RMA](../../../source/data-model/m/m_rma.md) | r_requestaction.m_rma_id → m_rma.m_rma_id |
+| [R_CATEGORY](../../../source/data-model/r/r_category.md) | r_requestaction.r_category_id → r_category.r_category_id |
+| [R_GROUP](../../../source/data-model/r/r_group.md) | r_requestaction.r_group_id → r_group.r_group_id |
+| [R_REQUEST](../../../source/data-model/r/r_request.md) | r_requestaction.r_request_id → r_request.r_request_id |
+| [R_REQUESTTYPE](../../../source/data-model/r/r_requesttype.md) | r_requestaction.r_requesttype_id → r_requesttype.r_requesttype_id |
+| [R_RESOLUTION](../../../source/data-model/r/r_resolution.md) | r_requestaction.r_resolution_id → r_resolution.r_resolution_id |
+| [R_STATUS](../../../source/data-model/r/r_status.md) | r_requestaction.r_status_id → r_status.r_status_id |
 
 **Declared — referenced by**
 
@@ -130,6 +132,40 @@ erDiagram
   R_STATUS ||--o{ R_REQUESTACTION : ""
 ```
 
+## Codes
+
+The values the application's code names for 6 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `CONFIDENTIALTYPE` | `A` | Public Information |
+| `CONFIDENTIALTYPE` | `C` | Partner Confidential |
+| `CONFIDENTIALTYPE` | `I` | Internal |
+| `CONFIDENTIALTYPE` | `P` | Private Information |
+| `ISESCALATED` | `N` | No |
+| `ISESCALATED` | `Y` | Yes |
+| `ISSELFSERVICE` | `N` | No |
+| `ISSELFSERVICE` | `Y` | Yes |
+| `PRIORITY` | `1` | Urgent |
+| `PRIORITY` | `3` | High |
+| `PRIORITY` | `5` | Medium |
+| `PRIORITY` | `7` | Low |
+| `PRIORITY` | `9` | Minor |
+| `PRIORITYUSER` | `1` | Urgent |
+| `PRIORITYUSER` | `3` | High |
+| `PRIORITYUSER` | `5` | Medium |
+| `PRIORITYUSER` | `7` | Low |
+| `PRIORITYUSER` | `9` | Minor |
+| `TASKSTATUS` | `0` | 0% Not Started |
+| `TASKSTATUS` | `2` | 20% Started |
+| `TASKSTATUS` | `4` | 40% Busy |
+| `TASKSTATUS` | `6` | 60% Good Progress |
+| `TASKSTATUS` | `8` | 80% Nearly Done |
+| `TASKSTATUS` | `9` | 90% Finishing |
+| `TASKSTATUS` | `A` | 95% Almost Done |
+| `TASKSTATUS` | `C` | 99% Cleaning up |
+| `TASKSTATUS` | `D` | 100% Complete |
+
 ## How it changes
 
 - updates: **po_only**
@@ -150,26 +186,25 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 51 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.r_requestaction.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

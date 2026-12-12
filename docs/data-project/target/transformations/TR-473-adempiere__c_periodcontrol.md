@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.63bb13
+version: 2.4fc991
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-473 ADEMPIERE__C_PERIODCONTROL
 
+How `silver_ADEMPIERE.C_PERIODCONTROL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-473 |
-| Input | `bronze_idem_ADEMPIERE.C_PERIODCONTROL` (from [ADEMPIERE.C_PERIODCONTROL](../../source/tables/adempiere.c_periodcontrol.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_PERIODCONTROL` (from [ADEMPIERE.C_PERIODCONTROL](../../source/data-model/c/c_periodcontrol.md)) |
 | Output | `silver_ADEMPIERE.C_PERIODCONTROL` — [model page](../../target/silver/tables/adempiere__c_periodcontrol.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,12 +46,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-317 | `ADEMPIERE__C_PERIODCONTROL`.`DOCBASETYPE`: accepted_values ['APC', 'API', 'APP', 'ARC', 'ARF', 'ARI', 'ARR', 'CMA', 'CMB', 'CMC', 'DOO', 'FAA', 'FAD', 'FDP', 'GLD', 'GLJ', 'HRP', 'MCC', 'MMI', 'MMM', 'MMP', 'MMR', 'MMS', 'MOF', 'MOP', 'MQO', 'MXI', 'MXP', 'PJI', 'POO', 'POR', 'SOO'] (from application code). | accepted_values ['APC', 'API', 'APP', 'ARC', 'ARF', 'ARI', 'ARR', 'CMA', 'CMB', 'CMC', 'DOO', 'FAA', 'FAD', 'FDP', 'GLD', 'GLJ', 'HRP', 'MCC', 'MMI', 'MMM', 'MMP', 'MMR', 'MMS', 'MOF', 'MOP', 'MQO', 'MXI', 'MXP', 'PJI', 'POO', 'POR', 'SOO']: not run |
-| BR-318 | `ADEMPIERE__C_PERIODCONTROL`.`PERIODACTION`: accepted_values ['C', 'D', 'N', 'O', 'P'] (from application code). | accepted_values ['C', 'D', 'N', 'O', 'P']: not run |
-| BR-319 | `ADEMPIERE__C_PERIODCONTROL`.`PERIODSTATUS`: accepted_values ['C', 'D', 'N', 'O', 'P'] (from application code). | accepted_values ['C', 'D', 'N', 'O', 'P']: not run |
-| CON-1325 | `silver_ADEMPIERE.C_PERIODCONTROL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PERIODCONTROL_ID`, `C_PERIOD_ID`, `DOCBASETYPE`, `ISACTIVE`, `PERIODACTION`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2169 | `silver_ADEMPIERE.C_PERIODCONTROL` has one row per `C_PERIODCONTROL_ID`. | unique: not run |
-| CON-4383 | `ADEMPIERE__C_PERIODCONTROL`.`C_PERIOD_ID` references ADEMPIERE__C_PERIOD."C_PERIOD_ID". | relationships → ADEMPIERE__C_PERIOD."C_PERIOD_ID": not run |
+| CON-1866 | `silver_ADEMPIERE.C_PERIODCONTROL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PERIODCONTROL_ID`, `C_PERIOD_ID`, `DOCBASETYPE`, `ISACTIVE`, `PERIODACTION`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2710 | `silver_ADEMPIERE.C_PERIODCONTROL` has one row per `C_PERIODCONTROL_ID`. | unique: not run |
+| CON-317 | `ADEMPIERE__C_PERIODCONTROL`.`DOCBASETYPE`: accepted values `APC` AP Credit Memo, `API` AP Invoice, `APP` AP Payment, `ARC` AR Credit Memo, `ARF` AR Pro Forma Invoice, `ARI` AR Invoice, `ARR` AR Receipt, `CMA` Payment Allocation, `CMB` Bank Statement, `CMC` Cash Journal, `DOO` Distribution Order, `FAA` Fixed Assets Addition, `FAD` Fixed Assets Disposal, `FDP` Fixed Assets Depreciation, `GLD` GL Document, `GLJ` GL Journal, `HRP` Payroll, `MCC` Manufacturing Cost Collector, `MMI` Material Physical Inventory, `MMM` Material Movement, `MMP` Material Production, `MMR` Material Receipt, `MMS` Material Delivery, `MOF` Maintenance Order, `MOP` Manufacturing Order, `MQO` Quality Order, `MXI` Match Invoice, `MXP` Match PO, `PJI` Project Issue, `POO` Purchase Order, `POR` Purchase Requisition, `SOO` Sales Order (from application code). | accepted values `APC` AP Credit Memo, `API` AP Invoice, `APP` AP Payment, `ARC` AR Credit Memo, `ARF` AR Pro Forma Invoice, `ARI` AR Invoice, `ARR` AR Receipt, `CMA` Payment Allocation, `CMB` Bank Statement, `CMC` Cash Journal, `DOO` Distribution Order, `FAA` Fixed Assets Addition, `FAD` Fixed Assets Disposal, `FDP` Fixed Assets Depreciation, `GLD` GL Document, `GLJ` GL Journal, `HRP` Payroll, `MCC` Manufacturing Cost Collector, `MMI` Material Physical Inventory, `MMM` Material Movement, `MMP` Material Production, `MMR` Material Receipt, `MMS` Material Delivery, `MOF` Maintenance Order, `MOP` Manufacturing Order, `MQO` Quality Order, `MXI` Match Invoice, `MXP` Match PO, `PJI` Project Issue, `POO` Purchase Order, `POR` Purchase Requisition, `SOO` Sales Order: not run |
+| CON-318 | `ADEMPIERE__C_PERIODCONTROL`.`PERIODACTION`: accepted values `C` Close Period, `D` Document Close Period, `N` &lt;No Action&gt;, `O` Open Period, `P` Permanently Close Period (from application code). | accepted values `C` Close Period, `D` Document Close Period, `N` &lt;No Action&gt;, `O` Open Period, `P` Permanently Close Period: not run |
+| CON-319 | `ADEMPIERE__C_PERIODCONTROL`.`PERIODSTATUS`: accepted values `C` Closed, `D` Document closed, `N` Never opened, `O` Open, `P` Permanently closed (from application code). | accepted values `C` Closed, `D` Document closed, `N` Never opened, `O` Open, `P` Permanently closed: not run |
+| CON-4924 | `ADEMPIERE__C_PERIODCONTROL`.`C_PERIOD_ID` references ADEMPIERE__C_PERIOD."C_PERIOD_ID". | relationships → ADEMPIERE__C_PERIOD."C_PERIOD_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_periodcontrol-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

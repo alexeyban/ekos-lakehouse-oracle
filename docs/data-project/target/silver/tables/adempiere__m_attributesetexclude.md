@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.648df3
+version: 2.bc7807
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_ATTRIBUTESETEXCLUDE
 
+The silver table `silver_ADEMPIERE.M_ATTRIBUTESETEXCLUDE` holds the source table `ADEMPIERE.M_ATTRIBUTESETEXCLUDE` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE](../../../source/tables/adempiere.m_attributesetexclude.md) |
+| Source | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE](../../../source/data-model/m/m_attributesetexclude.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_ATTRIBUTESETEXCLUDE` |
 | Relation | `silver_ADEMPIERE.M_ATTRIBUTESETEXCLUDE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_ATTRIBUTESETEXCLUDE.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_ATTRIBUTESETEXCLUDE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.M_ATTRIBUTESETEXCLUDE_ID](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."m_attributesetexclude_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.AD_CLIENT_ID](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.AD_ORG_ID](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.ISACTIVE](../../../source/tables/adempiere.m_attributesetexclude.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.CREATED](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.CREATEDBY](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.UPDATED](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.UPDATEDBY](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."updatedby"` |
-| `M_ATTRIBUTESET_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID" | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.M_ATTRIBUTESET_ID](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."m_attributeset_id"` |
-| `AD_TABLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.AD_TABLE_ID](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."ad_table_id"` |
-| `ISSOTRX` | `boolean` |  | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.ISSOTRX](../../../source/tables/adempiere.m_attributesetexclude.md) | `CASE latest."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_ATTRIBUTESETEXCLUDE_UU` | `varchar` |  |  | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.M_ATTRIBUTESETEXCLUDE_UU](../../../source/tables/adempiere.m_attributesetexclude.md) | `latest."m_attributesetexclude_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_ATTRIBUTESETEXCLUDE_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.M_ATTRIBUTESETEXCLUDE_ID](../../../source/data-model/m/m_attributesetexclude.md) | `latest."m_attributesetexclude_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.AD_CLIENT_ID](../../../source/data-model/m/m_attributesetexclude.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.AD_ORG_ID](../../../source/data-model/m/m_attributesetexclude.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.ISACTIVE](../../../source/data-model/m/m_attributesetexclude.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.CREATED](../../../source/data-model/m/m_attributesetexclude.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.CREATEDBY](../../../source/data-model/m/m_attributesetexclude.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.UPDATED](../../../source/data-model/m/m_attributesetexclude.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.UPDATEDBY](../../../source/data-model/m/m_attributesetexclude.md) | `latest."updatedby"` |
+| `M_ATTRIBUTESET_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID" | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.M_ATTRIBUTESET_ID](../../../source/data-model/m/m_attributesetexclude.md) | `latest."m_attributeset_id"` |
+| `AD_TABLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.AD_TABLE_ID](../../../source/data-model/m/m_attributesetexclude.md) | `latest."ad_table_id"` |
+| `ISSOTRX` | `boolean` | not_null | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.ISSOTRX](../../../source/data-model/m/m_attributesetexclude.md) | `CASE latest."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_ATTRIBUTESETEXCLUDE_UU` | `varchar` |  | [ADEMPIERE.M_ATTRIBUTESETEXCLUDE.M_ATTRIBUTESETEXCLUDE_UU](../../../source/data-model/m/m_attributesetexclude.md) | `latest."m_attributesetexclude_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_ATTRIBUTESETEXCLUDE_ID` | unique | primary-key | the source's primary key | — |
-| `M_ATTRIBUTESETEXCLUDE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `M_ATTRIBUTESET_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_ATTRIBUTESET_ID` | relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID" | foreign-key | foreign key MATTRIBUTESET_MASEXCLUDE | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_MATTRIBUTESETEXCLUDE | — |
-| `ISSOTRX` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_ATTRIBUTESETEXCLUDE_ID` | unique | primary-key | the source's primary key |
+| `M_ATTRIBUTESETEXCLUDE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `M_ATTRIBUTESET_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_ATTRIBUTESET_ID` | relationships → ADEMPIERE__M_ATTRIBUTESET."M_ATTRIBUTESET_ID" | foreign-key | foreign key MATTRIBUTESET_MASEXCLUDE |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_MATTRIBUTESETEXCLUDE |
+| `ISSOTRX` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,20 +6,22 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d179fe
+version: 2.fb9342
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_TREEBAR
+
+The silver table `silver_ADEMPIERE.AD_TREEBAR` holds the source table `ADEMPIERE.AD_TREEBAR` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
 
 User Shortcuts
 
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_TREEBAR](../../../source/tables/adempiere.ad_treebar.md) |
+| Source | [ADEMPIERE.AD_TREEBAR](../../../source/data-model/ad/ad_treebar.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_TREEBAR` |
 | Relation | `silver_ADEMPIERE.AD_TREEBAR` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_TREEBAR.sql` |
@@ -28,40 +30,40 @@ User Shortcuts
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_TREE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TREE."AD_TREE_ID" | [ADEMPIERE.AD_TREEBAR.AD_TREE_ID](../../../source/tables/adempiere.ad_treebar.md) | `latest."ad_tree_id"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TREEBAR.AD_USER_ID](../../../source/tables/adempiere.ad_treebar.md) | `latest."ad_user_id"` |
-| `NODE_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_TREEBAR.NODE_ID](../../../source/tables/adempiere.ad_treebar.md) | `latest."node_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_TREEBAR.AD_CLIENT_ID](../../../source/tables/adempiere.ad_treebar.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_TREEBAR.AD_ORG_ID](../../../source/tables/adempiere.ad_treebar.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_TREEBAR.ISACTIVE](../../../source/tables/adempiere.ad_treebar.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_TREEBAR.CREATED](../../../source/tables/adempiere.ad_treebar.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_TREEBAR.CREATEDBY](../../../source/tables/adempiere.ad_treebar.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_TREEBAR.UPDATED](../../../source/tables/adempiere.ad_treebar.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_TREEBAR.UPDATEDBY](../../../source/tables/adempiere.ad_treebar.md) | `latest."updatedby"` |
-| `AD_TREEBAR_UU` | `varchar` |  |  | [ADEMPIERE.AD_TREEBAR.AD_TREEBAR_UU](../../../source/tables/adempiere.ad_treebar.md) | `latest."ad_treebar_uu"` |
-| `ISFAVOURITE` | `boolean` |  | not_null | [ADEMPIERE.AD_TREEBAR.ISFAVOURITE](../../../source/tables/adempiere.ad_treebar.md) | `CASE latest."isfavourite" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `LOGINOPENSEQNO` | `bigint` |  |  | [ADEMPIERE.AD_TREEBAR.LOGINOPENSEQNO](../../../source/tables/adempiere.ad_treebar.md) | `latest."loginopenseqno"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_TREE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TREE."AD_TREE_ID" | [ADEMPIERE.AD_TREEBAR.AD_TREE_ID](../../../source/data-model/ad/ad_treebar.md) | `latest."ad_tree_id"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TREEBAR.AD_USER_ID](../../../source/data-model/ad/ad_treebar.md) | `latest."ad_user_id"` |
+| `NODE_ID` | `bigint` | not_null | [ADEMPIERE.AD_TREEBAR.NODE_ID](../../../source/data-model/ad/ad_treebar.md) | `latest."node_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_TREEBAR.AD_CLIENT_ID](../../../source/data-model/ad/ad_treebar.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_TREEBAR.AD_ORG_ID](../../../source/data-model/ad/ad_treebar.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_TREEBAR.ISACTIVE](../../../source/data-model/ad/ad_treebar.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_TREEBAR.CREATED](../../../source/data-model/ad/ad_treebar.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_TREEBAR.CREATEDBY](../../../source/data-model/ad/ad_treebar.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_TREEBAR.UPDATED](../../../source/data-model/ad/ad_treebar.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_TREEBAR.UPDATEDBY](../../../source/data-model/ad/ad_treebar.md) | `latest."updatedby"` |
+| `AD_TREEBAR_UU` | `varchar` |  | [ADEMPIERE.AD_TREEBAR.AD_TREEBAR_UU](../../../source/data-model/ad/ad_treebar.md) | `latest."ad_treebar_uu"` |
+| `ISFAVOURITE` | `boolean` | not_null | [ADEMPIERE.AD_TREEBAR.ISFAVOURITE](../../../source/data-model/ad/ad_treebar.md) | `CASE latest."isfavourite" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `LOGINOPENSEQNO` | `bigint` |  | [ADEMPIERE.AD_TREEBAR.LOGINOPENSEQNO](../../../source/data-model/ad/ad_treebar.md) | `latest."loginopenseqno"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_TREE_ID, AD_USER_ID, NODE_ID) | primary-key | the source's primary key | — |
-| `AD_TREE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TREE_ID` | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID" | foreign-key | foreign key ADTREE_ADTREEBAR | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADTREEBAR | — |
-| `NODE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISFAVOURITE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_TREE_ID, AD_USER_ID, NODE_ID) | primary-key | the source's primary key |
+| `AD_TREE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TREE_ID` | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID" | foreign-key | foreign key ADTREE_ADTREEBAR |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADTREEBAR |
+| `NODE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISFAVOURITE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

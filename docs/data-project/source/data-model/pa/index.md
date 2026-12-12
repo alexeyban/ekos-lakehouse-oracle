@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.39e231
+version: 2.23cabc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Area PA
@@ -52,35 +52,37 @@ erDiagram
   PA_SLA_GOAL ||--o{ PA_SLA_MEASURE : ""
 ```
 
-| table | class | scope | rows | description |
-|---|---|---|---|---|
-| [PA_ACHIEVEMENT](../../../source/data-model/pa/pa_achievement.md) | business | in |  |  |
-| [PA_BENCHMARK](../../../source/data-model/pa/pa_benchmark.md) | business | in |  |  |
-| [PA_BENCHMARKDATA](../../../source/data-model/pa/pa_benchmarkdata.md) | business | in |  |  |
-| [PA_COLORSCHEMA](../../../source/data-model/pa/pa_colorschema.md) | business | in |  |  |
-| [PA_DASHBOARDCONTENT](../../../source/data-model/pa/pa_dashboardcontent.md) | business | in |  |  |
-| [PA_DASHBOARDCONTENT_ACCESS](../../../source/data-model/pa/pa_dashboardcontent_access.md) | business | in |  |  |
-| [PA_DASHBOARDCONTENT_TRL](../../../source/data-model/pa/pa_dashboardcontent_trl.md) | translation | in |  |  |
-| [PA_DASHBOARDPREFERENCE](../../../source/data-model/pa/pa_dashboardpreference.md) | business | in |  |  |
-| [PA_DOCUMENTSTATUS](../../../source/data-model/pa/pa_documentstatus.md) | business | in |  |  |
-| [PA_DOCUMENTSTATUSACCESS](../../../source/data-model/pa/pa_documentstatusaccess.md) | business | in |  |  |
-| [PA_DOCUMENTSTATUS_TRL](../../../source/data-model/pa/pa_documentstatus_trl.md) | translation | in |  |  |
-| [PA_GOAL](../../../source/data-model/pa/pa_goal.md) | business | in |  |  |
-| [PA_GOALRESTRICTION](../../../source/data-model/pa/pa_goalrestriction.md) | business | in |  |  |
-| [PA_HIERARCHY](../../../source/data-model/pa/pa_hierarchy.md) | business | in |  |  |
-| [PA_MEASURE](../../../source/data-model/pa/pa_measure.md) | business | in |  |  |
-| [PA_MEASURECALC](../../../source/data-model/pa/pa_measurecalc.md) | business | in |  |  |
-| [PA_RATIO](../../../source/data-model/pa/pa_ratio.md) | business | in |  |  |
-| [PA_RATIOELEMENT](../../../source/data-model/pa/pa_ratioelement.md) | business | in |  |  |
-| [PA_REPORT](../../../source/data-model/pa/pa_report.md) | business | in |  |  |
-| [PA_REPORTCOLUMN](../../../source/data-model/pa/pa_reportcolumn.md) | business | in |  |  |
-| [PA_REPORTCOLUMNSET](../../../source/data-model/pa/pa_reportcolumnset.md) | business | in |  |  |
-| [PA_REPORTCOLUMN_TRL](../../../source/data-model/pa/pa_reportcolumn_trl.md) | translation | in |  |  |
-| [PA_REPORTCUBE](../../../source/data-model/pa/pa_reportcube.md) | business | in |  |  |
-| [PA_REPORTLINE](../../../source/data-model/pa/pa_reportline.md) | business | in |  |  |
-| [PA_REPORTLINESET](../../../source/data-model/pa/pa_reportlineset.md) | business | in |  |  |
-| [PA_REPORTLINE_TRL](../../../source/data-model/pa/pa_reportline_trl.md) | translation | in |  |  |
-| [PA_REPORTSOURCE](../../../source/data-model/pa/pa_reportsource.md) | business | in |  |  |
-| [PA_SLA_CRITERIA](../../../source/data-model/pa/pa_sla_criteria.md) | business | in |  |  |
-| [PA_SLA_GOAL](../../../source/data-model/pa/pa_sla_goal.md) | business | in |  |  |
-| [PA_SLA_MEASURE](../../../source/data-model/pa/pa_sla_measure.md) | business | in |  |  |
+scope: in (all 30 rows).
+
+| table | class |
+|---|---|
+| [PA_ACHIEVEMENT](../../../source/data-model/pa/pa_achievement.md) | business |
+| [PA_BENCHMARK](../../../source/data-model/pa/pa_benchmark.md) | business |
+| [PA_BENCHMARKDATA](../../../source/data-model/pa/pa_benchmarkdata.md) | business |
+| [PA_COLORSCHEMA](../../../source/data-model/pa/pa_colorschema.md) | business |
+| [PA_DASHBOARDCONTENT](../../../source/data-model/pa/pa_dashboardcontent.md) | business |
+| [PA_DASHBOARDCONTENT_ACCESS](../../../source/data-model/pa/pa_dashboardcontent_access.md) | business |
+| [PA_DASHBOARDCONTENT_TRL](../../../source/data-model/pa/pa_dashboardcontent_trl.md) | translation |
+| [PA_DASHBOARDPREFERENCE](../../../source/data-model/pa/pa_dashboardpreference.md) | business |
+| [PA_DOCUMENTSTATUS](../../../source/data-model/pa/pa_documentstatus.md) | business |
+| [PA_DOCUMENTSTATUSACCESS](../../../source/data-model/pa/pa_documentstatusaccess.md) | business |
+| [PA_DOCUMENTSTATUS_TRL](../../../source/data-model/pa/pa_documentstatus_trl.md) | translation |
+| [PA_GOAL](../../../source/data-model/pa/pa_goal.md) | business |
+| [PA_GOALRESTRICTION](../../../source/data-model/pa/pa_goalrestriction.md) | business |
+| [PA_HIERARCHY](../../../source/data-model/pa/pa_hierarchy.md) | business |
+| [PA_MEASURE](../../../source/data-model/pa/pa_measure.md) | business |
+| [PA_MEASURECALC](../../../source/data-model/pa/pa_measurecalc.md) | business |
+| [PA_RATIO](../../../source/data-model/pa/pa_ratio.md) | business |
+| [PA_RATIOELEMENT](../../../source/data-model/pa/pa_ratioelement.md) | business |
+| [PA_REPORT](../../../source/data-model/pa/pa_report.md) | business |
+| [PA_REPORTCOLUMN](../../../source/data-model/pa/pa_reportcolumn.md) | business |
+| [PA_REPORTCOLUMNSET](../../../source/data-model/pa/pa_reportcolumnset.md) | business |
+| [PA_REPORTCOLUMN_TRL](../../../source/data-model/pa/pa_reportcolumn_trl.md) | translation |
+| [PA_REPORTCUBE](../../../source/data-model/pa/pa_reportcube.md) | business |
+| [PA_REPORTLINE](../../../source/data-model/pa/pa_reportline.md) | business |
+| [PA_REPORTLINESET](../../../source/data-model/pa/pa_reportlineset.md) | business |
+| [PA_REPORTLINE_TRL](../../../source/data-model/pa/pa_reportline_trl.md) | translation |
+| [PA_REPORTSOURCE](../../../source/data-model/pa/pa_reportsource.md) | business |
+| [PA_SLA_CRITERIA](../../../source/data-model/pa/pa_sla_criteria.md) | business |
+| [PA_SLA_GOAL](../../../source/data-model/pa/pa_sla_goal.md) | business |
+| [PA_SLA_MEASURE](../../../source/data-model/pa/pa_sla_measure.md) | business |

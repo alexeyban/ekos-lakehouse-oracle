@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.b41cf0
+version: 2.b2b434
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__HR_CONTRACT
 
+The silver table `silver_ADEMPIERE.HR_CONTRACT` holds the source table `ADEMPIERE.HR_CONTRACT` cleaned and typed for use: 18 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.HR_CONTRACT](../../../source/tables/adempiere.hr_contract.md) |
+| Source | [ADEMPIERE.HR_CONTRACT](../../../source/data-model/hr/hr_contract.md) |
 | Bronze | `bronze_idem_ADEMPIERE.HR_CONTRACT` |
 | Relation | `silver_ADEMPIERE.HR_CONTRACT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__HR_CONTRACT.sql` |
@@ -26,44 +28,44 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.HR_CONTRACT.NAME](../../../source/tables/adempiere.hr_contract.md) | `latest."name"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_CONTRACT.AD_ORG_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."ad_org_id"` |
-| `C_BPARTNER_ID` | `bigint` |  | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.HR_CONTRACT.C_BPARTNER_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."c_bpartner_id"` |
-| `C_CAMPAIGN_ID` | `bigint` |  | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | [ADEMPIERE.HR_CONTRACT.C_CAMPAIGN_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."c_campaign_id"` |
-| `C_PROJECT_ID` | `bigint` |  | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | [ADEMPIERE.HR_CONTRACT.C_PROJECT_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."c_project_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_CONTRACT.CREATED](../../../source/tables/adempiere.hr_contract.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_CONTRACT.CREATEDBY](../../../source/tables/adempiere.hr_contract.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.HR_CONTRACT.DESCRIPTION](../../../source/tables/adempiere.hr_contract.md) | `latest."description"` |
-| `HR_CONTRACT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.HR_CONTRACT.HR_CONTRACT_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."hr_contract_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.HR_CONTRACT.ISACTIVE](../../../source/tables/adempiere.hr_contract.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NETDAYS` | `bigint` |  |  | [ADEMPIERE.HR_CONTRACT.NETDAYS](../../../source/tables/adempiere.hr_contract.md) | `latest."netdays"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_CONTRACT.UPDATED](../../../source/tables/adempiere.hr_contract.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_CONTRACT.UPDATEDBY](../../../source/tables/adempiere.hr_contract.md) | `latest."updatedby"` |
-| `VALIDFROM` | `timestamp(6)` |  |  | [ADEMPIERE.HR_CONTRACT.VALIDFROM](../../../source/tables/adempiere.hr_contract.md) | `latest."validfrom"` |
-| `VALIDTO` | `timestamp(6)` |  |  | [ADEMPIERE.HR_CONTRACT.VALIDTO](../../../source/tables/adempiere.hr_contract.md) | `latest."validto"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_CONTRACT.AD_CLIENT_ID](../../../source/tables/adempiere.hr_contract.md) | `latest."ad_client_id"` |
-| `VALUE` | `varchar` |  |  | [ADEMPIERE.HR_CONTRACT.VALUE](../../../source/tables/adempiere.hr_contract.md) | `latest."value"` |
-| `HR_CONTRACT_UU` | `varchar` |  |  | [ADEMPIERE.HR_CONTRACT.HR_CONTRACT_UU](../../../source/tables/adempiere.hr_contract.md) | `latest."hr_contract_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `NAME` | `varchar` | not_null | [ADEMPIERE.HR_CONTRACT.NAME](../../../source/data-model/hr/hr_contract.md) | `latest."name"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.HR_CONTRACT.AD_ORG_ID](../../../source/data-model/hr/hr_contract.md) | `latest."ad_org_id"` |
+| `C_BPARTNER_ID` | `bigint` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.HR_CONTRACT.C_BPARTNER_ID](../../../source/data-model/hr/hr_contract.md) | `latest."c_bpartner_id"` |
+| `C_CAMPAIGN_ID` | `bigint` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | [ADEMPIERE.HR_CONTRACT.C_CAMPAIGN_ID](../../../source/data-model/hr/hr_contract.md) | `latest."c_campaign_id"` |
+| `C_PROJECT_ID` | `bigint` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | [ADEMPIERE.HR_CONTRACT.C_PROJECT_ID](../../../source/data-model/hr/hr_contract.md) | `latest."c_project_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_CONTRACT.CREATED](../../../source/data-model/hr/hr_contract.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_CONTRACT.CREATEDBY](../../../source/data-model/hr/hr_contract.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.HR_CONTRACT.DESCRIPTION](../../../source/data-model/hr/hr_contract.md) | `latest."description"` |
+| `HR_CONTRACT_ID` | `bigint` | unique, not_null | [ADEMPIERE.HR_CONTRACT.HR_CONTRACT_ID](../../../source/data-model/hr/hr_contract.md) | `latest."hr_contract_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.HR_CONTRACT.ISACTIVE](../../../source/data-model/hr/hr_contract.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NETDAYS` | `bigint` |  | [ADEMPIERE.HR_CONTRACT.NETDAYS](../../../source/data-model/hr/hr_contract.md) | `latest."netdays"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_CONTRACT.UPDATED](../../../source/data-model/hr/hr_contract.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_CONTRACT.UPDATEDBY](../../../source/data-model/hr/hr_contract.md) | `latest."updatedby"` |
+| `VALIDFROM` | `timestamp(6)` |  | [ADEMPIERE.HR_CONTRACT.VALIDFROM](../../../source/data-model/hr/hr_contract.md) | `latest."validfrom"` |
+| `VALIDTO` | `timestamp(6)` |  | [ADEMPIERE.HR_CONTRACT.VALIDTO](../../../source/data-model/hr/hr_contract.md) | `latest."validto"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.HR_CONTRACT.AD_CLIENT_ID](../../../source/data-model/hr/hr_contract.md) | `latest."ad_client_id"` |
+| `VALUE` | `varchar` |  | [ADEMPIERE.HR_CONTRACT.VALUE](../../../source/data-model/hr/hr_contract.md) | `latest."value"` |
+| `HR_CONTRACT_UU` | `varchar` |  | [ADEMPIERE.HR_CONTRACT.HR_CONTRACT_UU](../../../source/data-model/hr/hr_contract.md) | `latest."hr_contract_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_HRCONTRACT | — |
-| `C_CAMPAIGN_ID` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | foreign-key | foreign key CCAMPAIGN_HRCONTRACT | — |
-| `C_PROJECT_ID` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | foreign-key | foreign key CPROJECT_HRCONTRACT | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `HR_CONTRACT_ID` | unique | primary-key | the source's primary key | — |
-| `HR_CONTRACT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_HRCONTRACT |
+| `C_CAMPAIGN_ID` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | foreign-key | foreign key CCAMPAIGN_HRCONTRACT |
+| `C_PROJECT_ID` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | foreign-key | foreign key CPROJECT_HRCONTRACT |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `HR_CONTRACT_ID` | unique | primary-key | the source's primary key |
+| `HR_CONTRACT_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

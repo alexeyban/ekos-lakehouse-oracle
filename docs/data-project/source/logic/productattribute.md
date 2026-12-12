@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.cae005
+version: 2.ad4239
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ProductAttribute()
 
+A plpgsql function of the source database: it reads 4 table(s) and writes none, returns `VARCHAR`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration-historic/352a-353a/postgresql/316_replace_pljava_for352.sql`
-- language: plpgsql · fidelity: statements · statements recovered: 14 · unrecovered: 0
+- language: plpgsql · fidelity: statements · statements recovered: 14
 - arguments: `p_M_AttributeSetInstance_ID     NUMERIC`
 - returns: `VARCHAR`
 - also defined in `migration/i8.1z/oracle/202011120940_IDEMPIERE-3862.sql` (plsql)
@@ -34,20 +36,20 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 385 | `if` | `(p_M_AttributeSetInstance_ID > 0)` |  |  |
-| 386 | · `sql` |  | m_attributeset, m_attributesetinstance |  |
-| 395 | · `if` | `(v_SerNo IS NOT NULL)` |  |  |
-| 396 | · · `assign` |  |  |  |
-| 398 | · `if` | `(v_Lot IS NOT NULL)` |  |  |
-| 399 | · · `assign` |  |  |  |
-| 401 | · `if` | `(v_GuaranteeDate IS NOT NULL)` |  |  |
-| 402 | · · `assign` |  |  |  |
-| 406 | · `loop` |  | m_attribute, m_attributeinstance |  |
-| 412 | · · `assign` |  |  |  |
-| 415 | · `if` | `(LENGTH(v_NameAdd) > 0)` |  |  |
-| 416 | · · `assign` |  |  |  |
-| 418 | · · `assign` |  |  |  |
-| 421 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 385 | `if` | `(p_M_AttributeSetInstance_ID > 0)` |  |
+| 386 | · `sql` |  | m_attributeset, m_attributesetinstance |
+| 395 | · `if` | `(v_SerNo IS NOT NULL)` |  |
+| 396 | · · `assign` |  |  |
+| 398 | · `if` | `(v_Lot IS NOT NULL)` |  |
+| 399 | · · `assign` |  |  |
+| 401 | · `if` | `(v_GuaranteeDate IS NOT NULL)` |  |
+| 402 | · · `assign` |  |  |
+| 406 | · `loop` |  | m_attribute, m_attributeinstance |
+| 412 | · · `assign` |  |  |
+| 415 | · `if` | `(LENGTH(v_NameAdd) > 0)` |  |
+| 416 | · · `assign` |  |  |
+| 418 | · · `assign` |  |  |
+| 421 | `return` |  |  |
 

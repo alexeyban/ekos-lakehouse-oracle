@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c68a23
+version: 2.43d077
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__PA_DOCUMENTSTATUSACCESS
 
+The silver table `silver_ADEMPIERE.PA_DOCUMENTSTATUSACCESS` holds the source table `ADEMPIERE.PA_DOCUMENTSTATUSACCESS` cleaned and typed for use: 12 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS](../../../source/tables/adempiere.pa_documentstatusaccess.md) |
+| Source | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS](../../../source/data-model/pa/pa_documentstatusaccess.md) |
 | Bronze | `bronze_idem_ADEMPIERE.PA_DOCUMENTSTATUSACCESS` |
 | Relation | `silver_ADEMPIERE.PA_DOCUMENTSTATUSACCESS` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PA_DOCUMENTSTATUSACCESS.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `PA_DOCUMENTSTATUSACCESS_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.PA_DOCUMENTSTATUSACCESS_ID](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."pa_documentstatusaccess_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.AD_CLIENT_ID](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.AD_ORG_ID](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.CREATED](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.CREATEDBY](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.ISACTIVE](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.UPDATED](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.UPDATEDBY](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."updatedby"` |
-| `PA_DOCUMENTSTATUSACCESS_UU` | `varchar` |  |  | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.PA_DOCUMENTSTATUSACCESS_UU](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."pa_documentstatusaccess_uu"` |
-| `AD_ROLE_ID` | `bigint` |  | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.AD_ROLE_ID](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."ad_role_id"` |
-| `AD_USER_ID` | `bigint` |  | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.AD_USER_ID](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."ad_user_id"` |
-| `PA_DOCUMENTSTATUS_ID` | `bigint` |  | relationships → ADEMPIERE__PA_DOCUMENTSTATUS."PA_DOCUMENTSTATUS_ID" | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.PA_DOCUMENTSTATUS_ID](../../../source/tables/adempiere.pa_documentstatusaccess.md) | `latest."pa_documentstatus_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `PA_DOCUMENTSTATUSACCESS_ID` | `bigint` | unique, not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.PA_DOCUMENTSTATUSACCESS_ID](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."pa_documentstatusaccess_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.AD_CLIENT_ID](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.AD_ORG_ID](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.CREATED](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.CREATEDBY](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.ISACTIVE](../../../source/data-model/pa/pa_documentstatusaccess.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.UPDATED](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.UPDATEDBY](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."updatedby"` |
+| `PA_DOCUMENTSTATUSACCESS_UU` | `varchar` |  | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.PA_DOCUMENTSTATUSACCESS_UU](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."pa_documentstatusaccess_uu"` |
+| `AD_ROLE_ID` | `bigint` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.AD_ROLE_ID](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."ad_role_id"` |
+| `AD_USER_ID` | `bigint` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.AD_USER_ID](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."ad_user_id"` |
+| `PA_DOCUMENTSTATUS_ID` | `bigint` | relationships → ADEMPIERE__PA_DOCUMENTSTATUS."PA_DOCUMENTSTATUS_ID" | [ADEMPIERE.PA_DOCUMENTSTATUSACCESS.PA_DOCUMENTSTATUS_ID](../../../source/data-model/pa/pa_documentstatusaccess.md) | `latest."pa_documentstatus_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `PA_DOCUMENTSTATUSACCESS_ID` | unique | primary-key | the source's primary key | — |
-| `PA_DOCUMENTSTATUSACCESS_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_PADOCUMENTSTATUSACCESS | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_PADOCUMENTSTATUSACCESS | — |
-| `PA_DOCUMENTSTATUS_ID` | relationships → ADEMPIERE__PA_DOCUMENTSTATUS."PA_DOCUMENTSTATUS_ID" | foreign-key | foreign key PADOCUMENTSTATUS_PADOCSTATACCS | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `PA_DOCUMENTSTATUSACCESS_ID` | unique | primary-key | the source's primary key |
+| `PA_DOCUMENTSTATUSACCESS_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_PADOCUMENTSTATUSACCESS |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_PADOCUMENTSTATUSACCESS |
+| `PA_DOCUMENTSTATUS_ID` | relationships → ADEMPIERE__PA_DOCUMENTSTATUS."PA_DOCUMENTSTATUS_ID" | foreign-key | foreign key PADOCUMENTSTATUS_PADOCSTATACCS |
 
 ## SQL
 

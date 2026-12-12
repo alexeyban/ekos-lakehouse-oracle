@@ -294,7 +294,8 @@ columns:
   - Storage
   rules:
   - id: DQ-990
-    expression: AD_AUTHORIZATIONSCOPES IN ('Calendar', 'Document', 'EMail', 'Profile', 'Storage')
+    expression: AD_AUTHORIZATIONSCOPES is one of Calendar Calendar, Document Document, EMail EMail, Profile Profile, Storage
+      Storage
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_AUTHORIZATIONACCOUNT.AD_AUTHORIZATIONSCOPES

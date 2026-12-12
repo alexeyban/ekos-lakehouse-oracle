@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.21eaaa
+version: 2.e78220
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-272 ADEMPIERE__A_ASSET_INFO_TAX
 
+How `silver_ADEMPIERE.A_ASSET_INFO_TAX` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-272 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_INFO_TAX` (from [ADEMPIERE.A_ASSET_INFO_TAX](../../source/tables/adempiere.a_asset_info_tax.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_INFO_TAX` (from [ADEMPIERE.A_ASSET_INFO_TAX](../../source/data-model/a/a_asset_info_tax.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_INFO_TAX` — [model page](../../target/silver/tables/adempiere__a_asset_info_tax.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-191 | `ADEMPIERE__A_ASSET_INFO_TAX`.`A_FINANCE_METH`: accepted_values ['CL', 'NL', 'OW', 'RE'] (from application code). | accepted_values ['CL', 'NL', 'OW', 'RE']: not run |
-| CON-1125 | `silver_ADEMPIERE.A_ASSET_INFO_TAX`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_ID`, `A_ASSET_INFO_TAX_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-1970 | `silver_ADEMPIERE.A_ASSET_INFO_TAX` has one row per `A_ASSET_INFO_TAX_ID`. | unique: not run |
+| CON-1666 | `silver_ADEMPIERE.A_ASSET_INFO_TAX`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_ID`, `A_ASSET_INFO_TAX_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-191 | `ADEMPIERE__A_ASSET_INFO_TAX`.`A_FINANCE_METH`: accepted values `CL` Capitalized Lease, `NL` Non-Capitalized Lease, `OW` Owned, `RE` Rented (from application code). | accepted values `CL` Capitalized Lease, `NL` Non-Capitalized Lease, `OW` Owned, `RE` Rented: not run |
+| CON-2511 | `silver_ADEMPIERE.A_ASSET_INFO_TAX` has one row per `A_ASSET_INFO_TAX_ID`. | unique: not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_info_tax-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

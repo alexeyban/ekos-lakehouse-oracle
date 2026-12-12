@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.3899b5
+version: 2.22bcc6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_PRODUCTION
@@ -22,51 +22,51 @@ Application model: `org.compiere.model.X_M_Production`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_production_id` | numeric(10,0) | PK | yes | Production |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  |  | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `movementdate` | timestamp without time zone |  | yes | Movement Date |  |  |  |
-| `iscreated` | character(1) |  | yes | Records created |  |  |  |
-| `posted` | character(1) |  | yes | Posted |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `processedon` | numeric |  |  | Processed On |  |  |  |
-| `m_production_uu` | character varying(36) |  |  | M_Production_UU |  |  |  |
-| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `m_locator_id` | numeric(10,0) |  |  | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `productionqty` | numeric |  | yes | Production Quantity |  |  |  |
-| `datepromised` | timestamp without time zone |  |  | Date Promised |  |  |  |
-| `iscomplete` | character(1) |  |  | Complete |  |  |  |
-| `c_orderline_id` | numeric(10,0) |  |  | Sales Order Line | [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  |
-| `createfrom` | character(1) |  |  | Create lines from |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `isuseproductionplan` | character(1) |  | yes | Use Production Plan |  |  |  |
-| `docaction` | character(2) |  | yes | Document Action |  |  |  |
-| `docstatus` | character varying(2) |  | yes | Document Status |  |  |  |
-| `reversal_id` | numeric(10,0) |  |  | Reversal ID | [M_PRODUCTION](../../../source/data-model/m/m_production.md) |  |  |
-| `c_projectphase_id` | numeric(10,0) |  |  | Project Phase | [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  |
-| `c_projecttask_id` | numeric(10,0) |  |  | Project Task | [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  |
-| `pp_product_bom_id` | numeric(10,0) |  |  | BOM &amp; Formula | [PP_PRODUCT_BOM](../../../source/data-model/pp/pp_product_bom.md) |  |  |
-| `m_inoutline_id` | numeric(10,0) |  |  | Shipment/Receipt Line | [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  |
-| `c_doctype_id` | numeric(10,0) |  | yes | Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
+41 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_production_id` | Production | numeric(10,0) | PK | yes |  | Plan for producing a product |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  |  |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `movementdate` | Movement Date | timestamp without time zone |  | yes |  | Date a product was moved in or out of inventory |
+| `iscreated` | Records created | character(1) |  | yes | `N` No, `Y` Yes | Records created; default `'N'::bpchar` |
+| `posted` | Posted | character(1) |  | yes | `Y` yes, `N` no | Posting status; default `'N'::bpchar` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | User defined list element #1 |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #2 |
+| `processedon` | Processed On | numeric |  |  |  | The date+time (expressed in decimal format) when the document has been processed |
+| `m_production_uu` | M_Production_UU | character varying(36) |  |  |  | M_Production_UU; default `NULL::character varying` |
+| `documentno` | Document No | character varying(30) |  | yes |  | Document sequence number of the document |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  | Warehouse Locator |
+| `productionqty` | Production Quantity | numeric |  | yes |  | Quantity of products to produce; default `0` |
+| `datepromised` | Date Promised | timestamp without time zone |  |  |  | Date Order was promised |
+| `iscomplete` | Complete | character(1) |  |  | `Y` yes, `N` no | It is complete; default `NULL::bpchar` |
+| `c_orderline_id` | Sales Order Line | numeric(10,0) | → [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  | Sales Order Line; default `NULL::numeric` |
+| `createfrom` | Create lines from | character(1) |  |  |  | Process which will generate a new document lines based on an existing document; default `'N'::bpchar` |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner; default `NULL::numeric` |
+| `isuseproductionplan` | Use Production Plan | character(1) |  | yes | `Y` yes, `N` no | Use Production Plan; default `'N'::bpchar` |
+| `docaction` | Document Action | character(2) |  | yes | `--` &lt;None&gt;, `AP` Approve, `CL` Close, [11 more](#codes) | The targeted status of the document; default `'CO'::bpchar` |
+| `docstatus` | Document Status | character varying(2) |  | yes | `??` Unknown, `AP` Approved, `CL` Closed, [9 more](#codes) | The current status of the document; default `'DR'::character varying` |
+| `reversal_id` | Reversal ID | numeric(10,0) | → [M_PRODUCTION](../../../source/data-model/m/m_production.md) |  |  | ID of document reversal; default `NULL::numeric` |
+| `c_projectphase_id` | Project Phase | numeric(10,0) | → [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  | Phase of a Project; default `NULL::numeric` |
+| `c_projecttask_id` | Project Task | numeric(10,0) | → [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  | Actual Project Task in a Phase; default `NULL::numeric` |
+| `pp_product_bom_id` | BOM &amp; Formula | numeric(10,0) | → [PP_PRODUCT_BOM](../../../source/data-model/pp/pp_product_bom.md) |  |  | BOM &amp; Formula; default `NULL::numeric` |
+| `m_inoutline_id` | Shipment/Receipt Line | numeric(10,0) | → [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  | Line on Shipment or Receipt document; default `NULL::numeric` |
+| `c_doctype_id` | Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | yes |  | Document type or rules; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -81,23 +81,25 @@ Application model: `org.compiere.model.X_M_Production`, access level 1 - Org.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | m_production.ad_org_id → ad_org.ad_org_id | NO ACTION |
-| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | m_production.c_activity_id → c_activity.c_activity_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | m_production.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | m_production.c_campaign_id → c_campaign.c_campaign_id | NO ACTION |
-| [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | m_production.c_doctype_id → c_doctype.c_doctype_id | NO ACTION |
-| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | m_production.user1_id → c_elementvalue.c_elementvalue_id | NO ACTION |
-| [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) | m_production.c_orderline_id → c_orderline.c_orderline_id | NO ACTION |
-| [C_PROJECT](../../../source/data-model/c/c_project.md) | m_production.c_project_id → c_project.c_project_id | NO ACTION |
-| [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) | m_production.c_projectphase_id → c_projectphase.c_projectphase_id | NO ACTION |
-| [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) | m_production.c_projecttask_id → c_projecttask.c_projecttask_id | NO ACTION |
-| [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | m_production.m_inoutline_id → m_inoutline.m_inoutline_id | NO ACTION |
-| [M_LOCATOR](../../../source/data-model/m/m_locator.md) | m_production.m_locator_id → m_locator.m_locator_id | NO ACTION |
-| [M_PRODUCT](../../../source/data-model/m/m_product.md) | m_production.m_product_id → m_product.m_product_id | NO ACTION |
-| [M_PRODUCTION](../../../source/data-model/m/m_production.md) | m_production.reversal_id → m_production.m_production_id | NO ACTION |
-| [PP_PRODUCT_BOM](../../../source/data-model/pp/pp_product_bom.md) | m_production.pp_product_bom_id → pp_product_bom.pp_product_bom_id | NO ACTION |
+on delete: NO ACTION (all 15 rows).
+
+| table | columns |
+|---|---|
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | m_production.ad_org_id → ad_org.ad_org_id |
+| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | m_production.c_activity_id → c_activity.c_activity_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | m_production.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | m_production.c_campaign_id → c_campaign.c_campaign_id |
+| [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | m_production.c_doctype_id → c_doctype.c_doctype_id |
+| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | m_production.user1_id → c_elementvalue.c_elementvalue_id |
+| [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) | m_production.c_orderline_id → c_orderline.c_orderline_id |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | m_production.c_project_id → c_project.c_project_id |
+| [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) | m_production.c_projectphase_id → c_projectphase.c_projectphase_id |
+| [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) | m_production.c_projecttask_id → c_projecttask.c_projecttask_id |
+| [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | m_production.m_inoutline_id → m_inoutline.m_inoutline_id |
+| [M_LOCATOR](../../../source/data-model/m/m_locator.md) | m_production.m_locator_id → m_locator.m_locator_id |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | m_production.m_product_id → m_product.m_product_id |
+| [M_PRODUCTION](../../../source/data-model/m/m_production.md) | m_production.reversal_id → m_production.m_production_id |
+| [PP_PRODUCT_BOM](../../../source/data-model/pp/pp_product_bom.md) | m_production.pp_product_bom_id → pp_product_bom.pp_product_bom_id |
 
 **Declared — referenced by**
 
@@ -129,6 +131,41 @@ erDiagram
   M_PRODUCTION ||--o{ M_PRODUCTIONPLAN : ""
   PP_PRODUCT_BOM ||--o{ M_PRODUCTION : ""
 ```
+
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DOCACTION` | `--` | &lt;None&gt; |
+| `DOCACTION` | `AP` | Approve |
+| `DOCACTION` | `CL` | Close |
+| `DOCACTION` | `CO` | Complete |
+| `DOCACTION` | `IN` | Invalidate |
+| `DOCACTION` | `PO` | Post |
+| `DOCACTION` | `PR` | Prepare |
+| `DOCACTION` | `RA` | Reverse - Accrual |
+| `DOCACTION` | `RC` | Reverse - Correct |
+| `DOCACTION` | `RE` | Re-activate |
+| `DOCACTION` | `RJ` | Reject |
+| `DOCACTION` | `VO` | Void |
+| `DOCACTION` | `WC` | Wait Complete |
+| `DOCACTION` | `XL` | Unlock |
+| `DOCSTATUS` | `??` | Unknown |
+| `DOCSTATUS` | `AP` | Approved |
+| `DOCSTATUS` | `CL` | Closed |
+| `DOCSTATUS` | `CO` | Completed |
+| `DOCSTATUS` | `DR` | Drafted |
+| `DOCSTATUS` | `IN` | Invalid |
+| `DOCSTATUS` | `IP` | In Progress |
+| `DOCSTATUS` | `NA` | Not Approved |
+| `DOCSTATUS` | `RE` | Reversed |
+| `DOCSTATUS` | `VO` | Voided |
+| `DOCSTATUS` | `WC` | Waiting Confirmation |
+| `DOCSTATUS` | `WP` | Waiting Payment |
+| `ISCREATED` | `N` | No |
+| `ISCREATED` | `Y` | Yes |
 
 ## How it changes
 
@@ -176,8 +213,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.C_CostCenter_ID` | unexplained |
 | `model_column_missing` | `columns.C_Department_ID` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_production.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

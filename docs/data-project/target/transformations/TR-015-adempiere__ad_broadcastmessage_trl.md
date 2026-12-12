@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.d82ede
+version: 2.426ec4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-015 ADEMPIERE__AD_BROADCASTMESSAGE_TRL
 
+How `silver_ADEMPIERE.AD_BROADCASTMESSAGE_TRL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-015 |
-| Input | `bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE_TRL` (from [ADEMPIERE.AD_BROADCASTMESSAGE_TRL](../../source/tables/adempiere.ad_broadcastmessage_trl.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_BROADCASTMESSAGE_TRL` (from [ADEMPIERE.AD_BROADCASTMESSAGE_TRL](../../source/data-model/ad/ad_broadcastmessage_trl.md)) |
 | Output | `silver_ADEMPIERE.AD_BROADCASTMESSAGE_TRL` — [model page](../../target/silver/tables/adempiere__ad_broadcastmessage_trl.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,14 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1714 | `silver_ADEMPIERE.AD_BROADCASTMESSAGE_TRL` has one row per `AD_BROADCASTMESSAGE_ID`, `AD_LANGUAGE`. | unique combination (AD_BROADCASTMESSAGE_ID, AD_LANGUAGE): not run |
-| CON-2571 | `ADEMPIERE__AD_BROADCASTMESSAGE_TRL`.`AD_BROADCASTMESSAGE_ID` references ADEMPIERE__AD_BROADCASTMESSAGE."AD_BROADCASTMESSAGE_ID". | relationships → ADEMPIERE__AD_BROADCASTMESSAGE."AD_BROADCASTMESSAGE_ID": not run |
-| CON-2572 | `ADEMPIERE__AD_BROADCASTMESSAGE_TRL`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2573 | `ADEMPIERE__AD_BROADCASTMESSAGE_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-2574 | `ADEMPIERE__AD_BROADCASTMESSAGE_TRL`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2575 | `ADEMPIERE__AD_BROADCASTMESSAGE_TRL`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-2576 | `ADEMPIERE__AD_BROADCASTMESSAGE_TRL`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-868 | `silver_ADEMPIERE.AD_BROADCASTMESSAGE_TRL`: `AD_BROADCASTMESSAGE_ID`, `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-1409 | `silver_ADEMPIERE.AD_BROADCASTMESSAGE_TRL`: `AD_BROADCASTMESSAGE_ID`, `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2255 | `silver_ADEMPIERE.AD_BROADCASTMESSAGE_TRL` has one row per `AD_BROADCASTMESSAGE_ID`, `AD_LANGUAGE`. | unique combination (AD_BROADCASTMESSAGE_ID, AD_LANGUAGE): not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__AD_BROADCASTMESSAGE_TRL`.`AD_BROADCASTMESSAGE_ID` references ADEMPIERE__AD_BROADCASTMESSAGE."AD_BROADCASTMESSAGE_ID" on `AD_BROADCASTMESSAGE_ID`, `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATEDBY`, `UPDATEDBY` (CON-3112 to CON-3117; tests: not run 6).
 
 ## Error handling
 
@@ -64,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_broadcastmessage_trl-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

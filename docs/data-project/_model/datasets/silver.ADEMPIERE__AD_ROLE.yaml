@@ -182,7 +182,7 @@ columns:
   - 'S  '
   rules:
   - id: DQ-3268
-    expression: USERLEVEL IN ('  O', ' C ', ' CO', 'S  ')
+    expression: USERLEVEL is one of   O Organization,  C  Client,  CO Client+Organization, S   System
     dimension: Validity
   - id: DQ-3269
     expression: USERLEVEL IS NOT NULL
@@ -396,7 +396,7 @@ columns:
   - U
   rules:
   - id: DQ-3262
-    expression: PREFERENCETYPE IN ('C', 'N', 'O', 'U')
+    expression: PREFERENCETYPE is one of C Client, N None, O Organization, U User
     dimension: Validity
   - id: DQ-3263
     expression: PREFERENCETYPE IS NOT NULL
@@ -826,7 +826,8 @@ columns:
   - ZK
   rules:
   - id: DQ-3264
-    expression: ROLETYPE IN ('E1', 'E2', 'E3', 'E4', 'E5', 'MO', 'SS', 'SW', 'WS', 'ZK')
+    expression: ROLETYPE is one of E1 External App 1, E2 External App 2, E3 External App 3, E4 External App 4, E5 External
+      App 5, MO Mobile, SS System Support, SW Swing, WS WebService, ZK WebUI
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_ROLE.ROLETYPE

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c2caba
+version: 2.f1817e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_CONVERSIONTYPE
 
+The silver table `silver_ADEMPIERE.C_CONVERSIONTYPE` holds the source table `ADEMPIERE.C_CONVERSIONTYPE` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_CONVERSIONTYPE](../../../source/tables/adempiere.c_conversiontype.md) |
+| Source | [ADEMPIERE.C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_CONVERSIONTYPE` |
 | Relation | `silver_ADEMPIERE.C_CONVERSIONTYPE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_CONVERSIONTYPE.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_CONVERSIONTYPE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_CONVERSIONTYPE.C_CONVERSIONTYPE_ID](../../../source/tables/adempiere.c_conversiontype.md) | `latest."c_conversiontype_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.AD_CLIENT_ID](../../../source/tables/adempiere.c_conversiontype.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.AD_ORG_ID](../../../source/tables/adempiere.c_conversiontype.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.ISACTIVE](../../../source/tables/adempiere.c_conversiontype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.CREATED](../../../source/tables/adempiere.c_conversiontype.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.CREATEDBY](../../../source/tables/adempiere.c_conversiontype.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.UPDATED](../../../source/tables/adempiere.c_conversiontype.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.UPDATEDBY](../../../source/tables/adempiere.c_conversiontype.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.VALUE](../../../source/tables/adempiere.c_conversiontype.md) | `latest."value"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.NAME](../../../source/tables/adempiere.c_conversiontype.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_CONVERSIONTYPE.DESCRIPTION](../../../source/tables/adempiere.c_conversiontype.md) | `latest."description"` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.C_CONVERSIONTYPE.ISDEFAULT](../../../source/tables/adempiere.c_conversiontype.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_CONVERSIONTYPE_UU` | `varchar` |  |  | [ADEMPIERE.C_CONVERSIONTYPE.C_CONVERSIONTYPE_UU](../../../source/tables/adempiere.c_conversiontype.md) | `latest."c_conversiontype_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_CONVERSIONTYPE_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_CONVERSIONTYPE.C_CONVERSIONTYPE_ID](../../../source/data-model/c/c_conversiontype.md) | `latest."c_conversiontype_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.AD_CLIENT_ID](../../../source/data-model/c/c_conversiontype.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.AD_ORG_ID](../../../source/data-model/c/c_conversiontype.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.ISACTIVE](../../../source/data-model/c/c_conversiontype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.CREATED](../../../source/data-model/c/c_conversiontype.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.CREATEDBY](../../../source/data-model/c/c_conversiontype.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.UPDATED](../../../source/data-model/c/c_conversiontype.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.UPDATEDBY](../../../source/data-model/c/c_conversiontype.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.VALUE](../../../source/data-model/c/c_conversiontype.md) | `latest."value"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.NAME](../../../source/data-model/c/c_conversiontype.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_CONVERSIONTYPE.DESCRIPTION](../../../source/data-model/c/c_conversiontype.md) | `latest."description"` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.C_CONVERSIONTYPE.ISDEFAULT](../../../source/data-model/c/c_conversiontype.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_CONVERSIONTYPE_UU` | `varchar` |  | [ADEMPIERE.C_CONVERSIONTYPE.C_CONVERSIONTYPE_UU](../../../source/data-model/c/c_conversiontype.md) | `latest."c_conversiontype_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_CONVERSIONTYPE_ID` | unique | primary-key | the source's primary key | — |
-| `C_CONVERSIONTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_CONVERSIONTYPE_ID` | unique | primary-key | the source's primary key |
+| `C_CONVERSIONTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.914c91
+version: 2.4169a3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-482 ADEMPIERE__C_PROJECTISSUEMA
 
+How `silver_ADEMPIERE.C_PROJECTISSUEMA` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-482 |
-| Input | `bronze_idem_ADEMPIERE.C_PROJECTISSUEMA` (from [ADEMPIERE.C_PROJECTISSUEMA](../../source/tables/adempiere.c_projectissuema.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_PROJECTISSUEMA` (from [ADEMPIERE.C_PROJECTISSUEMA](../../source/data-model/c/c_projectissuema.md)) |
 | Output | `silver_ADEMPIERE.C_PROJECTISSUEMA` — [model page](../../target/silver/tables/adempiere__c_projectissuema.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1334 | `silver_ADEMPIERE.C_PROJECTISSUEMA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PROJECTISSUE_ID`, `ISACTIVE`, `MOVEMENTQTY`, `M_ATTRIBUTESETINSTANCE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2178 | `silver_ADEMPIERE.C_PROJECTISSUEMA` has one row per `C_PROJECTISSUE_ID`, `M_ATTRIBUTESETINSTANCE_ID`. | unique combination (C_PROJECTISSUE_ID, M_ATTRIBUTESETINSTANCE_ID): not run |
-| CON-4430 | `ADEMPIERE__C_PROJECTISSUEMA`.`C_PROJECTISSUE_ID` references ADEMPIERE__C_PROJECTISSUE."C_PROJECTISSUE_ID". | relationships → ADEMPIERE__C_PROJECTISSUE."C_PROJECTISSUE_ID": not run |
-| CON-4431 | `ADEMPIERE__C_PROJECTISSUEMA`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
+| CON-1875 | `silver_ADEMPIERE.C_PROJECTISSUEMA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PROJECTISSUE_ID`, `ISACTIVE`, `MOVEMENTQTY`, `M_ATTRIBUTESETINSTANCE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2719 | `silver_ADEMPIERE.C_PROJECTISSUEMA` has one row per `C_PROJECTISSUE_ID`, `M_ATTRIBUTESETINSTANCE_ID`. | unique combination (C_PROJECTISSUE_ID, M_ATTRIBUTESETINSTANCE_ID): not run |
+| CON-4971 | `ADEMPIERE__C_PROJECTISSUEMA`.`C_PROJECTISSUE_ID` references ADEMPIERE__C_PROJECTISSUE."C_PROJECTISSUE_ID". | relationships → ADEMPIERE__C_PROJECTISSUE."C_PROJECTISSUE_ID": not run |
+| CON-4972 | `ADEMPIERE__C_PROJECTISSUEMA`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_projectissuema-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

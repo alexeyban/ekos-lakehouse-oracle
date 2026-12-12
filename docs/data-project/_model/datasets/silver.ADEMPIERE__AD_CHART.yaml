@@ -82,7 +82,9 @@ columns:
   - WC
   rules:
   - id: DQ-1087
-    expression: CHARTTYPE IN ('AC', 'AS', 'B3', 'B4', 'BC', 'BS', 'L3', 'LC', 'P3', 'PC', 'RC', 'WC')
+    expression: CHARTTYPE is one of AC Area Chart, AS Stacked Area Chart, B3 3D Bar Chart, B4 3D Stacked Bar Chart, BC Bar
+      Chart, BS Stacked Bar Chart, L3 3D Line Chart, LC Line Chart, P3 3D Pie Chart, PC Pie Chart, RC Ring Chart, WC Waterfall
+      Chart
     dimension: Validity
   - id: DQ-1088
     expression: CHARTTYPE IS NOT NULL
@@ -228,7 +230,7 @@ columns:
   - V
   rules:
   - id: DQ-1085
-    expression: CHARTORIENTATION IN ('H', 'V')
+    expression: CHARTORIENTATION is one of H Horizontal, V Vertical
     dimension: Validity
   - id: DQ-1086
     expression: CHARTORIENTATION IS NOT NULL
@@ -266,7 +268,7 @@ columns:
   - Y
   rules:
   - id: DQ-1096
-    expression: TIMEUNIT IN ('D', 'M', 'Q', 'W', 'Y')
+    expression: TIMEUNIT is one of D Day, M Month, Q Quarter, W Week, Y Year
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_CHART.TIMEUNIT

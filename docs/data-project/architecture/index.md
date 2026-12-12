@@ -6,11 +6,11 @@ doc_id: SA-C4-3
 purpose: "The components of the platform and the application code, and their responsibilities."
 owner: "Solution Architect"
 status: generated
-version: 1.dbebec
+version: 2.3285a8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Architecture description
@@ -99,12 +99,6 @@ sequenceDiagram
 
 Detected at the start of every run by comparing the live catalog with the deployed plan. Safe classes (new table, new nullable column, safe widening) are committed automatically; breaking classes (rename, drop, narrowing, new NOT NULL, key change) become a branch `ekos/change/<table>/<id>` with impact attached. See [Schema changes](../operations/schema-changes.md).
 
-## Environments
-
-<!-- ekos:manual id="architecture-environments" -->
-_Dev / test / prod: where each runs, how code is promoted, who can deploy._
-<!-- /ekos:manual -->
-
 ## Solution architecture
 
 | Page | Covers |
@@ -121,8 +115,11 @@ _Dev / test / prod: where each runs, how code is promoted, who can deploy._
 | [Technology stack](../architecture/technology-stack.md) | versions and where they come from |
 | [Non-functional requirements](../architecture/nfr.md) | targets and measured values |
 | [Capacity](../architecture/capacity.md) | rows and growth per table |
-## Notes
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
+<!-- ekos:manual id="architecture-environments" -->
+<!-- Dev / test / prod: where each runs, how code is promoted, who can deploy. -->
+<!-- /ekos:manual -->
 <!-- ekos:manual id="architecture-notes" -->
-_Integration points, network zones, capacity, cost and anything a new engineer must know._
+<!-- Integration points, network zones, capacity, cost and anything a new engineer must know. -->
 <!-- /ekos:manual -->

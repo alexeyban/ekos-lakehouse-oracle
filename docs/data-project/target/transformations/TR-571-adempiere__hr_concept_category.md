@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e44d02
+version: 2.92cadc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-571 ADEMPIERE__HR_CONCEPT_CATEGORY
 
+How `silver_ADEMPIERE.HR_CONCEPT_CATEGORY` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-571 |
-| Input | `bronze_idem_ADEMPIERE.HR_CONCEPT_CATEGORY` (from [ADEMPIERE.HR_CONCEPT_CATEGORY](../../source/tables/adempiere.hr_concept_category.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_CONCEPT_CATEGORY` (from [ADEMPIERE.HR_CONCEPT_CATEGORY](../../source/data-model/hr/hr_concept_category.md)) |
 | Output | `silver_ADEMPIERE.HR_CONCEPT_CATEGORY` — [model page](../../target/silver/tables/adempiere__hr_concept_category.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1422 | `silver_ADEMPIERE.HR_CONCEPT_CATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_CONCEPT_CATEGORY_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2265 | `silver_ADEMPIERE.HR_CONCEPT_CATEGORY` has one row per `HR_CONCEPT_CATEGORY_ID`. | unique: not run |
-| CON-4831 | `ADEMPIERE__HR_CONCEPT_CATEGORY`.`HR_CONCEPT_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
+| CON-1963 | `silver_ADEMPIERE.HR_CONCEPT_CATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_CONCEPT_CATEGORY_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2806 | `silver_ADEMPIERE.HR_CONCEPT_CATEGORY` has one row per `HR_CONCEPT_CATEGORY_ID`. | unique: not run |
+| CON-5372 | `ADEMPIERE__HR_CONCEPT_CATEGORY`.`HR_CONCEPT_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_concept_category-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

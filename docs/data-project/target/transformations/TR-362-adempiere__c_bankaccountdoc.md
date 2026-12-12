@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c3c0fc
+version: 2.63dc20
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-362 ADEMPIERE__C_BANKACCOUNTDOC
 
+How `silver_ADEMPIERE.C_BANKACCOUNTDOC` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-362 |
-| Input | `bronze_idem_ADEMPIERE.C_BANKACCOUNTDOC` (from [ADEMPIERE.C_BANKACCOUNTDOC](../../source/tables/adempiere.c_bankaccountdoc.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_BANKACCOUNTDOC` (from [ADEMPIERE.C_BANKACCOUNTDOC](../../source/data-model/c/c_bankaccountdoc.md)) |
 | Output | `silver_ADEMPIERE.C_BANKACCOUNTDOC` — [model page](../../target/silver/tables/adempiere__c_bankaccountdoc.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -38,11 +40,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-239 | `ADEMPIERE__C_BANKACCOUNTDOC`.`PAYMENTRULE`: accepted_values ['B', 'D', 'K', 'M', 'P', 'S', 'T'] (from application code). | accepted_values ['B', 'D', 'K', 'M', 'P', 'S', 'T']: not run |
-| CON-1214 | `silver_ADEMPIERE.C_BANKACCOUNTDOC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `CURRENTNEXT`, `C_BANKACCOUNTDOC_ID`, `C_BANKACCOUNT_ID`, `ISACTIVE`, `NAME`, `PAYMENTRULE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2058 | `silver_ADEMPIERE.C_BANKACCOUNTDOC` has one row per `C_BANKACCOUNTDOC_ID`. | unique: not run |
-| CON-3830 | `ADEMPIERE__C_BANKACCOUNTDOC`.`CHECK_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-3831 | `ADEMPIERE__C_BANKACCOUNTDOC`.`C_BANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
+| CON-1755 | `silver_ADEMPIERE.C_BANKACCOUNTDOC`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `CURRENTNEXT`, `C_BANKACCOUNTDOC_ID`, `C_BANKACCOUNT_ID`, `ISACTIVE`, `NAME`, `PAYMENTRULE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-239 | `ADEMPIERE__C_BANKACCOUNTDOC`.`PAYMENTRULE`: accepted values `B` Cash, `D` Direct Debit, `K` Credit Card, `M` Mixed POS Payment, `P` On Credit, `S` Check, `T` Direct Deposit (from application code). | accepted values `B` Cash, `D` Direct Debit, `K` Credit Card, `M` Mixed POS Payment, `P` On Credit, `S` Check, `T` Direct Deposit: not run |
+| CON-2599 | `silver_ADEMPIERE.C_BANKACCOUNTDOC` has one row per `C_BANKACCOUNTDOC_ID`. | unique: not run |
+| CON-4371 | `ADEMPIERE__C_BANKACCOUNTDOC`.`CHECK_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
+| CON-4372 | `ADEMPIERE__C_BANKACCOUNTDOC`.`C_BANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
 
 ## Error handling
 
@@ -56,8 +58,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_bankaccountdoc-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

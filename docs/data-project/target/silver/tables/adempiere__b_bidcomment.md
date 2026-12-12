@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.0dc35b
+version: 2.2c4370
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__B_BIDCOMMENT
 
+The silver table `silver_ADEMPIERE.B_BIDCOMMENT` holds the source table `ADEMPIERE.B_BIDCOMMENT` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.B_BIDCOMMENT](../../../source/tables/adempiere.b_bidcomment.md) |
+| Source | [ADEMPIERE.B_BIDCOMMENT](../../../source/data-model/b/b_bidcomment.md) |
 | Bronze | `bronze_idem_ADEMPIERE.B_BIDCOMMENT` |
 | Relation | `silver_ADEMPIERE.B_BIDCOMMENT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__B_BIDCOMMENT.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `B_TOPIC_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__B_TOPIC."B_TOPIC_ID" | [ADEMPIERE.B_BIDCOMMENT.B_TOPIC_ID](../../../source/tables/adempiere.b_bidcomment.md) | `latest."b_topic_id"` |
-| `B_BIDCOMMENT_ID` | `bigint` |  | not_null | [ADEMPIERE.B_BIDCOMMENT.B_BIDCOMMENT_ID](../../../source/tables/adempiere.b_bidcomment.md) | `latest."b_bidcomment_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.B_BIDCOMMENT.AD_CLIENT_ID](../../../source/tables/adempiere.b_bidcomment.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.B_BIDCOMMENT.AD_ORG_ID](../../../source/tables/adempiere.b_bidcomment.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.B_BIDCOMMENT.ISACTIVE](../../../source/tables/adempiere.b_bidcomment.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.B_BIDCOMMENT.CREATED](../../../source/tables/adempiere.b_bidcomment.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.B_BIDCOMMENT.CREATEDBY](../../../source/tables/adempiere.b_bidcomment.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.B_BIDCOMMENT.UPDATED](../../../source/tables/adempiere.b_bidcomment.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.B_BIDCOMMENT.UPDATEDBY](../../../source/tables/adempiere.b_bidcomment.md) | `latest."updatedby"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.B_BIDCOMMENT.AD_USER_ID](../../../source/tables/adempiere.b_bidcomment.md) | `latest."ad_user_id"` |
-| `TEXTMSG` | `varchar` |  | not_null | [ADEMPIERE.B_BIDCOMMENT.TEXTMSG](../../../source/tables/adempiere.b_bidcomment.md) | `latest."textmsg"` |
-| `B_BIDCOMMENT_UU` | `varchar` |  |  | [ADEMPIERE.B_BIDCOMMENT.B_BIDCOMMENT_UU](../../../source/tables/adempiere.b_bidcomment.md) | `latest."b_bidcomment_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `B_TOPIC_ID` | `bigint` | not_null, relationships → ADEMPIERE__B_TOPIC."B_TOPIC_ID" | [ADEMPIERE.B_BIDCOMMENT.B_TOPIC_ID](../../../source/data-model/b/b_bidcomment.md) | `latest."b_topic_id"` |
+| `B_BIDCOMMENT_ID` | `bigint` | not_null | [ADEMPIERE.B_BIDCOMMENT.B_BIDCOMMENT_ID](../../../source/data-model/b/b_bidcomment.md) | `latest."b_bidcomment_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.B_BIDCOMMENT.AD_CLIENT_ID](../../../source/data-model/b/b_bidcomment.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.B_BIDCOMMENT.AD_ORG_ID](../../../source/data-model/b/b_bidcomment.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.B_BIDCOMMENT.ISACTIVE](../../../source/data-model/b/b_bidcomment.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.B_BIDCOMMENT.CREATED](../../../source/data-model/b/b_bidcomment.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.B_BIDCOMMENT.CREATEDBY](../../../source/data-model/b/b_bidcomment.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.B_BIDCOMMENT.UPDATED](../../../source/data-model/b/b_bidcomment.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.B_BIDCOMMENT.UPDATEDBY](../../../source/data-model/b/b_bidcomment.md) | `latest."updatedby"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.B_BIDCOMMENT.AD_USER_ID](../../../source/data-model/b/b_bidcomment.md) | `latest."ad_user_id"` |
+| `TEXTMSG` | `varchar` | not_null | [ADEMPIERE.B_BIDCOMMENT.TEXTMSG](../../../source/data-model/b/b_bidcomment.md) | `latest."textmsg"` |
+| `B_BIDCOMMENT_UU` | `varchar` |  | [ADEMPIERE.B_BIDCOMMENT.B_BIDCOMMENT_UU](../../../source/data-model/b/b_bidcomment.md) | `latest."b_bidcomment_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (B_TOPIC_ID, B_BIDCOMMENT_ID) | primary-key | the source's primary key | — |
-| `B_TOPIC_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `B_TOPIC_ID` | relationships → ADEMPIERE__B_TOPIC."B_TOPIC_ID" | foreign-key | foreign key BTOPIC_BBIDCOMMENT | — |
-| `B_BIDCOMMENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_BIDCOMMENT | — |
-| `TEXTMSG` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (B_TOPIC_ID, B_BIDCOMMENT_ID) | primary-key | the source's primary key |
+| `B_TOPIC_ID` | not_null | not-null | the source column is NOT NULL |
+| `B_TOPIC_ID` | relationships → ADEMPIERE__B_TOPIC."B_TOPIC_ID" | foreign-key | foreign key BTOPIC_BBIDCOMMENT |
+| `B_BIDCOMMENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_BIDCOMMENT |
+| `TEXTMSG` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

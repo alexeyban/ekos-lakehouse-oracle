@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.48c369
+version: 2.de80cd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-402 ADEMPIERE__C_COMMISSIONLINE
 
+How `silver_ADEMPIERE.C_COMMISSIONLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-402 |
-| Input | `bronze_idem_ADEMPIERE.C_COMMISSIONLINE` (from [ADEMPIERE.C_COMMISSIONLINE](../../source/tables/adempiere.c_commissionline.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_COMMISSIONLINE` (from [ADEMPIERE.C_COMMISSIONLINE](../../source/data-model/c/c_commissionline.md)) |
 | Output | `silver_ADEMPIERE.C_COMMISSIONLINE` — [model page](../../target/silver/tables/adempiere__c_commissionline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,16 +47,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-266 | `ADEMPIERE__C_COMMISSIONLINE`.`PAYMENTRULE`: accepted_values ['B', 'D', 'K', 'M', 'P', 'S', 'T'] (from application code). | accepted_values ['B', 'D', 'K', 'M', 'P', 'S', 'T']: not run |
-| CON-1254 | `silver_ADEMPIERE.C_COMMISSIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMTMULTIPLIER`, `AMTSUBTRACT`, `COMMISSIONORDERS`, `CREATED`, `CREATEDBY`, `C_COMMISSIONLINE_ID`, `C_COMMISSION_ID`, `ISACTIVE`, `ISPOSITIVEONLY`, `LINE`, `QTYMULTIPLIER`, `QTYSUBTRACT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (16 columns): not run 16 |
-| CON-2098 | `silver_ADEMPIERE.C_COMMISSIONLINE` has one row per `C_COMMISSIONLINE_ID`. | unique: not run |
-| CON-4024 | `ADEMPIERE__C_COMMISSIONLINE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4025 | `ADEMPIERE__C_COMMISSIONLINE`.`C_BP_GROUP_ID` references ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID". | relationships → ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID": not run |
-| CON-4026 | `ADEMPIERE__C_COMMISSIONLINE`.`C_COMMISSION_ID` references ADEMPIERE__C_COMMISSION."C_COMMISSION_ID". | relationships → ADEMPIERE__C_COMMISSION."C_COMMISSION_ID": not run |
-| CON-4027 | `ADEMPIERE__C_COMMISSIONLINE`.`C_SALESREGION_ID` references ADEMPIERE__C_SALESREGION."C_SALESREGION_ID". | relationships → ADEMPIERE__C_SALESREGION."C_SALESREGION_ID": not run |
-| CON-4028 | `ADEMPIERE__C_COMMISSIONLINE`.`M_PRODUCT_CATEGORY_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
-| CON-4029 | `ADEMPIERE__C_COMMISSIONLINE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-4030 | `ADEMPIERE__C_COMMISSIONLINE`.`ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-1795 | `silver_ADEMPIERE.C_COMMISSIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMTMULTIPLIER`, `AMTSUBTRACT`, `COMMISSIONORDERS`, `CREATED`, `CREATEDBY`, `C_COMMISSIONLINE_ID`, `C_COMMISSION_ID`, `ISACTIVE`, `ISPOSITIVEONLY`, `LINE`, `QTYMULTIPLIER`, `QTYSUBTRACT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (16 columns): not run 16 |
+| CON-2639 | `silver_ADEMPIERE.C_COMMISSIONLINE` has one row per `C_COMMISSIONLINE_ID`. | unique: not run |
+| CON-266 | `ADEMPIERE__C_COMMISSIONLINE`.`PAYMENTRULE`: accepted values `B` Cash, `D` Direct Debit, `K` Credit Card, `M` Mixed POS Payment, `P` On Credit, `S` Check, `T` Direct Deposit (from application code). | accepted values `B` Cash, `D` Direct Debit, `K` Credit Card, `M` Mixed POS Payment, `P` On Credit, `S` Check, `T` Direct Deposit: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__C_COMMISSIONLINE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" on `C_BPARTNER_ID`, `C_BP_GROUP_ID`, `C_COMMISSION_ID`, `C_SALESREGION_ID`, `M_PRODUCT_CATEGORY_ID`, `M_PRODUCT_ID`, `ORG_ID` (CON-4565 to CON-4571; tests: not run 7).
 
 ## Error handling
 
@@ -68,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_commissionline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

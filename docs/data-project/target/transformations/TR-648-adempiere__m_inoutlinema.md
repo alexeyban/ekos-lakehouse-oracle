@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0c9880
+version: 2.23df39
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-648 ADEMPIERE__M_INOUTLINEMA
 
+How `silver_ADEMPIERE.M_INOUTLINEMA` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-648 |
-| Input | `bronze_idem_ADEMPIERE.M_INOUTLINEMA` (from [ADEMPIERE.M_INOUTLINEMA](../../source/tables/adempiere.m_inoutlinema.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_INOUTLINEMA` (from [ADEMPIERE.M_INOUTLINEMA](../../source/data-model/m/m_inoutlinema.md)) |
 | Output | `silver_ADEMPIERE.M_INOUTLINEMA` — [model page](../../target/silver/tables/adempiere__m_inoutlinema.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1498 | `silver_ADEMPIERE.M_INOUTLINEMA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `DATEMATERIALPOLICY`, `ISACTIVE`, `MOVEMENTQTY`, `M_ATTRIBUTESETINSTANCE_ID`, `M_INOUTLINE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2341 | `silver_ADEMPIERE.M_INOUTLINEMA` has one row per `M_INOUTLINE_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `DATEMATERIALPOLICY`. | unique combination (M_INOUTLINE_ID, M_ATTRIBUTESETINSTANCE_ID, DATEMATERIALPOLICY): not run |
-| CON-5089 | `ADEMPIERE__M_INOUTLINEMA`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-5090 | `ADEMPIERE__M_INOUTLINEMA`.`M_INOUTLINE_ID` references ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID". | relationships → ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID": not run |
+| CON-2039 | `silver_ADEMPIERE.M_INOUTLINEMA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `DATEMATERIALPOLICY`, `ISACTIVE`, `MOVEMENTQTY`, `M_ATTRIBUTESETINSTANCE_ID`, `M_INOUTLINE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2882 | `silver_ADEMPIERE.M_INOUTLINEMA` has one row per `M_INOUTLINE_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `DATEMATERIALPOLICY`. | unique combination (M_INOUTLINE_ID, M_ATTRIBUTESETINSTANCE_ID, DATEMATERIALPOLICY): not run |
+| CON-5630 | `ADEMPIERE__M_INOUTLINEMA`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
+| CON-5631 | `ADEMPIERE__M_INOUTLINEMA`.`M_INOUTLINE_ID` references ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID". | relationships → ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_inoutlinema-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

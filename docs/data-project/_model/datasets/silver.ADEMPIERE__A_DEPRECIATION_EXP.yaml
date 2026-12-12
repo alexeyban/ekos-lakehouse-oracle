@@ -76,7 +76,7 @@ columns:
   - TRN
   rules:
   - id: DQ-5815
-    expression: A_ENTRY_TYPE IN ('DEP', 'DIS', 'FOR', 'NEW', 'SPL', 'TRN')
+    expression: A_ENTRY_TYPE is one of DEP Depreciation, DIS Disposals, FOR Forecasts, NEW New, SPL Splits, TRN Transfers
     dimension: Validity
   - id: DQ-5816
     expression: A_ENTRY_TYPE IS NOT NULL
@@ -201,7 +201,7 @@ columns:
   - S
   rules:
   - id: DQ-5828
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_DEPRECIATION_EXP.POSTINGTYPE

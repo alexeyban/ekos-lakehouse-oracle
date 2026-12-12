@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b53970
+version: 2.9f79c4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-372 ADEMPIERE__C_BPARTNER_PRODUCT
 
+How `silver_ADEMPIERE.C_BPARTNER_PRODUCT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-372 |
-| Input | `bronze_idem_ADEMPIERE.C_BPARTNER_PRODUCT` (from [ADEMPIERE.C_BPARTNER_PRODUCT](../../source/tables/adempiere.c_bpartner_product.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_BPARTNER_PRODUCT` (from [ADEMPIERE.C_BPARTNER_PRODUCT](../../source/data-model/c/c_bpartner_product.md)) |
 | Output | `silver_ADEMPIERE.C_BPARTNER_PRODUCT` — [model page](../../target/silver/tables/adempiere__c_bpartner_product.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -39,10 +41,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1224 | `silver_ADEMPIERE.C_BPARTNER_PRODUCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `ISACTIVE`, `ISMANUFACTURER`, `M_PRODUCT_ID`, `SHELFLIFEMINDAYS`, `SHELFLIFEMINPCT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2068 | `silver_ADEMPIERE.C_BPARTNER_PRODUCT` has one row per `C_BPARTNER_ID`, `M_PRODUCT_ID`. | unique combination (C_BPARTNER_ID, M_PRODUCT_ID): not run |
-| CON-3895 | `ADEMPIERE__C_BPARTNER_PRODUCT`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3896 | `ADEMPIERE__C_BPARTNER_PRODUCT`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-1765 | `silver_ADEMPIERE.C_BPARTNER_PRODUCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `ISACTIVE`, `ISMANUFACTURER`, `M_PRODUCT_ID`, `SHELFLIFEMINDAYS`, `SHELFLIFEMINPCT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2609 | `silver_ADEMPIERE.C_BPARTNER_PRODUCT` has one row per `C_BPARTNER_ID`, `M_PRODUCT_ID`. | unique combination (C_BPARTNER_ID, M_PRODUCT_ID): not run |
+| CON-4436 | `ADEMPIERE__C_BPARTNER_PRODUCT`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-4437 | `ADEMPIERE__C_BPARTNER_PRODUCT`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
 
 ## Error handling
 
@@ -55,8 +57,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_bpartner_product-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -184,7 +184,8 @@ columns:
   - '7'
   rules:
   - id: DQ-4853
-    expression: ACCESSLEVEL IN ('1', '2', '3', '4', '6', '7')
+    expression: ACCESSLEVEL is one of 1 Organization, 2 Client only, 3 Client+Organization, 4 System only, 6 System+Client,
+      7 All
     dimension: Validity
   - id: DQ-4854
     expression: ACCESSLEVEL IS NOT NULL
@@ -241,7 +242,7 @@ columns:
   - s
   rules:
   - id: DQ-4871
-    expression: DURATIONUNIT IN ('D', 'M', 'Y', 'h', 'm', 's')
+    expression: DURATIONUNIT is one of D Day, M Month, Y Year, h hour, m minute, s second
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOW.DURATIONUNIT
@@ -413,7 +414,7 @@ columns:
   - V
   rules:
   - id: DQ-4880
-    expression: PUBLISHSTATUS IN ('R', 'T', 'U', 'V')
+    expression: PUBLISHSTATUS is one of R Released, T Test, U Under Revision, V Void
     dimension: Validity
   - id: DQ-4881
     expression: PUBLISHSTATUS IS NOT NULL
@@ -509,7 +510,7 @@ columns:
   - W
   rules:
   - id: DQ-4888
-    expression: WORKFLOWTYPE IN ('G', 'M', 'P', 'Q', 'V', 'W')
+    expression: WORKFLOWTYPE is one of G General, M Manufacturing, P Document Process, Q Quality, V Document Value, W Wizard
     dimension: Validity
   - id: DQ-4889
     expression: WORKFLOWTYPE IS NOT NULL
@@ -599,7 +600,8 @@ columns:
   - PL
   rules:
   - id: DQ-4879
-    expression: PROCESSTYPE IN ('BF', 'CF', 'DR', 'JS', 'MR', 'PL')
+    expression: PROCESSTYPE is one of BF Batch Flow, CF Continuous Flow, DR Dedicate Repetititive Flow, JS Job Shop, MR Mixed
+      Repetitive Flow, PL Plant
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_WORKFLOW.PROCESSTYPE

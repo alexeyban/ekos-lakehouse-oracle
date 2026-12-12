@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.9f6f33
+version: 2.58b9a9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-045 ADEMPIERE__AD_FIND
 
+How `silver_ADEMPIERE.AD_FIND` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-045 |
-| Input | `bronze_idem_ADEMPIERE.AD_FIND` (from [ADEMPIERE.AD_FIND](../../source/tables/adempiere.ad_find.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_FIND` (from [ADEMPIERE.AD_FIND](../../source/data-model/ad/ad_find.md)) |
 | Output | `silver_ADEMPIERE.AD_FIND` — [model page](../../target/silver/tables/adempiere__ad_find.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-032 | `ADEMPIERE__AD_FIND`.`ANDOR`: accepted_values ['A', 'O'] (from application code). | accepted_values ['A', 'O']: not run |
-| BR-033 | `ADEMPIERE__AD_FIND`.`OPERATION`: accepted_values ['!=', '<<', '<=', '==', '>=', '>>', 'AB', 'SQ', '~~'] (from application code). | accepted_values ['!=', '<<', '<=', '==', '>=', '>>', 'AB', 'SQ', '~~']: not run |
-| CON-1744 | `silver_ADEMPIERE.AD_FIND` has one row per `AD_FIND_ID`. | unique: not run |
-| CON-2689 | `ADEMPIERE__AD_FIND`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-898 | `silver_ADEMPIERE.AD_FIND`: `AD_CLIENT_ID`, `AD_COLUMN_ID`, `AD_FIND_ID`, `AD_ORG_ID`, `ANDOR`, `CREATED`, `CREATEDBY`, `FIND_ID`, `ISACTIVE`, `OPERATION`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (13 columns): not run 13 |
+| CON-032 | `ADEMPIERE__AD_FIND`.`ANDOR`: accepted values `A` And, `O` Or (from application code). | accepted values `A` And, `O` Or: not run |
+| CON-033 | `ADEMPIERE__AD_FIND`.`OPERATION`: accepted values `!=` !=, `<<` &lt;, `<=` &lt;=, `==` =, `>=` &gt;=, `>>` &gt;, `AB` |&lt;x&gt;|, `SQ` sql, `~~` ~ (from application code). | accepted values `!=` !=, `<<` &lt;, `<=` &lt;=, `==` =, `>=` &gt;=, `>>` &gt;, `AB` \|&lt;x&gt;\|, `SQ` sql, `~~` ~: not run |
+| CON-1439 | `silver_ADEMPIERE.AD_FIND`: `AD_CLIENT_ID`, `AD_COLUMN_ID`, `AD_FIND_ID`, `AD_ORG_ID`, `ANDOR`, `CREATED`, `CREATEDBY`, `FIND_ID`, `ISACTIVE`, `OPERATION`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (13 columns): not run 13 |
+| CON-2285 | `silver_ADEMPIERE.AD_FIND` has one row per `AD_FIND_ID`. | unique: not run |
+| CON-3230 | `ADEMPIERE__AD_FIND`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_find-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

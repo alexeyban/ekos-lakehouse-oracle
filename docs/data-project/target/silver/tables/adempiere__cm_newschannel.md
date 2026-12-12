@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.1888c1
+version: 2.adbf7b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_NEWSCHANNEL
 
+The silver table `silver_ADEMPIERE.CM_NEWSCHANNEL` holds the source table `ADEMPIERE.CM_NEWSCHANNEL` cleaned and typed for use: 15 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_NEWSCHANNEL](../../../source/tables/adempiere.cm_newschannel.md) |
+| Source | [ADEMPIERE.CM_NEWSCHANNEL](../../../source/data-model/cm/cm_newschannel.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_NEWSCHANNEL` |
 | Relation | `silver_ADEMPIERE.CM_NEWSCHANNEL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_NEWSCHANNEL.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_NEWSCHANNEL_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.CM_NEWSCHANNEL.CM_NEWSCHANNEL_ID](../../../source/tables/adempiere.cm_newschannel.md) | `latest."cm_newschannel_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_NEWSCHANNEL.AD_CLIENT_ID](../../../source/tables/adempiere.cm_newschannel.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_NEWSCHANNEL.AD_ORG_ID](../../../source/tables/adempiere.cm_newschannel.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_NEWSCHANNEL.ISACTIVE](../../../source/tables/adempiere.cm_newschannel.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_NEWSCHANNEL.CREATED](../../../source/tables/adempiere.cm_newschannel.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_NEWSCHANNEL.CREATEDBY](../../../source/tables/adempiere.cm_newschannel.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_NEWSCHANNEL.UPDATED](../../../source/tables/adempiere.cm_newschannel.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_NEWSCHANNEL.UPDATEDBY](../../../source/tables/adempiere.cm_newschannel.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.CM_NEWSCHANNEL.NAME](../../../source/tables/adempiere.cm_newschannel.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  | not_null | [ADEMPIERE.CM_NEWSCHANNEL.DESCRIPTION](../../../source/tables/adempiere.cm_newschannel.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.CM_NEWSCHANNEL.HELP](../../../source/tables/adempiere.cm_newschannel.md) | `latest."help"` |
-| `AD_LANGUAGE` | `varchar` |  | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.CM_NEWSCHANNEL.AD_LANGUAGE](../../../source/tables/adempiere.cm_newschannel.md) | `latest."ad_language"` |
-| `CM_WEBPROJECT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | [ADEMPIERE.CM_NEWSCHANNEL.CM_WEBPROJECT_ID](../../../source/tables/adempiere.cm_newschannel.md) | `latest."cm_webproject_id"` |
-| `LINK` | `varchar` |  |  | [ADEMPIERE.CM_NEWSCHANNEL.LINK](../../../source/tables/adempiere.cm_newschannel.md) | `latest."link"` |
-| `CM_NEWSCHANNEL_UU` | `varchar` |  |  | [ADEMPIERE.CM_NEWSCHANNEL.CM_NEWSCHANNEL_UU](../../../source/tables/adempiere.cm_newschannel.md) | `latest."cm_newschannel_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_NEWSCHANNEL_ID` | `bigint` | unique, not_null | [ADEMPIERE.CM_NEWSCHANNEL.CM_NEWSCHANNEL_ID](../../../source/data-model/cm/cm_newschannel.md) | `latest."cm_newschannel_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_NEWSCHANNEL.AD_CLIENT_ID](../../../source/data-model/cm/cm_newschannel.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_NEWSCHANNEL.AD_ORG_ID](../../../source/data-model/cm/cm_newschannel.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_NEWSCHANNEL.ISACTIVE](../../../source/data-model/cm/cm_newschannel.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_NEWSCHANNEL.CREATED](../../../source/data-model/cm/cm_newschannel.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_NEWSCHANNEL.CREATEDBY](../../../source/data-model/cm/cm_newschannel.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_NEWSCHANNEL.UPDATED](../../../source/data-model/cm/cm_newschannel.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_NEWSCHANNEL.UPDATEDBY](../../../source/data-model/cm/cm_newschannel.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.CM_NEWSCHANNEL.NAME](../../../source/data-model/cm/cm_newschannel.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` | not_null | [ADEMPIERE.CM_NEWSCHANNEL.DESCRIPTION](../../../source/data-model/cm/cm_newschannel.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.CM_NEWSCHANNEL.HELP](../../../source/data-model/cm/cm_newschannel.md) | `latest."help"` |
+| `AD_LANGUAGE` | `varchar` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.CM_NEWSCHANNEL.AD_LANGUAGE](../../../source/data-model/cm/cm_newschannel.md) | `latest."ad_language"` |
+| `CM_WEBPROJECT_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | [ADEMPIERE.CM_NEWSCHANNEL.CM_WEBPROJECT_ID](../../../source/data-model/cm/cm_newschannel.md) | `latest."cm_webproject_id"` |
+| `LINK` | `varchar` |  | [ADEMPIERE.CM_NEWSCHANNEL.LINK](../../../source/data-model/cm/cm_newschannel.md) | `latest."link"` |
+| `CM_NEWSCHANNEL_UU` | `varchar` |  | [ADEMPIERE.CM_NEWSCHANNEL.CM_NEWSCHANNEL_UU](../../../source/data-model/cm/cm_newschannel.md) | `latest."cm_newschannel_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `CM_NEWSCHANNEL_ID` | unique | primary-key | the source's primary key | — |
-| `CM_NEWSCHANNEL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `DESCRIPTION` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGU_CMNEWSCHANNEL | — |
-| `CM_WEBPROJECT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_WEBPROJECT_ID` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | foreign-key | foreign key CMWEBPROJECT_CMNEWSCHANNEL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `CM_NEWSCHANNEL_ID` | unique | primary-key | the source's primary key |
+| `CM_NEWSCHANNEL_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `DESCRIPTION` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGU_CMNEWSCHANNEL |
+| `CM_WEBPROJECT_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_WEBPROJECT_ID` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | foreign-key | foreign key CMWEBPROJECT_CMNEWSCHANNEL |
 
 ## SQL
 

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.6e2711
+version: 2.59059d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-222 ADEMPIERE__AD_WF_EVENTAUDIT
 
+How `silver_ADEMPIERE.AD_WF_EVENTAUDIT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-222 |
-| Input | `bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT` (from [ADEMPIERE.AD_WF_EVENTAUDIT](../../source/tables/adempiere.ad_wf_eventaudit.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_WF_EVENTAUDIT` (from [ADEMPIERE.AD_WF_EVENTAUDIT](../../source/data-model/ad/ad_wf_eventaudit.md)) |
 | Output | `silver_ADEMPIERE.AD_WF_EVENTAUDIT` — [model page](../../target/silver/tables/adempiere__ad_wf_eventaudit.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,15 +45,15 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-133 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`EVENTTYPE`: accepted_values ['PC', 'PX', 'SC'] (from application code). | accepted_values ['PC', 'PX', 'SC']: not run |
-| BR-134 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`WFSTATE`: accepted_values ['CA', 'CC', 'CT', 'ON', 'OR', 'OS'] (from application code). | accepted_values ['CA', 'CC', 'CT', 'ON', 'OR', 'OS']: not run |
-| CON-1075 | `silver_ADEMPIERE.AD_WF_EVENTAUDIT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `AD_WF_EVENTAUDIT_ID`, `AD_WF_NODE_ID`, `AD_WF_PROCESS_ID`, `AD_WF_RESPONSIBLE_ID`, `CREATED`, `CREATEDBY`, `ELAPSEDTIMEMS`, `EVENTTYPE`, `ISACTIVE`, `RECORD_ID`, `UPDATED`, `UPDATEDBY`, `WFSTATE` never NULL. | not_null (16 columns): not run 16 |
-| CON-1920 | `silver_ADEMPIERE.AD_WF_EVENTAUDIT` has one row per `AD_WF_EVENTAUDIT_ID`. | unique: not run |
-| CON-3297 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3298 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3299 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_WF_NODE_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
-| CON-3300 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_WF_PROCESS_ID` references ADEMPIERE__AD_WF_PROCESS."AD_WF_PROCESS_ID". | relationships → ADEMPIERE__AD_WF_PROCESS."AD_WF_PROCESS_ID": not run |
-| CON-3301 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_WF_RESPONSIBLE_ID` references ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID". | relationships → ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID": not run |
+| CON-133 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`EVENTTYPE`: accepted values `PC` Process Created, `PX` Process Completed, `SC` State Changed (from application code). | accepted values `PC` Process Created, `PX` Process Completed, `SC` State Changed: not run |
+| CON-134 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`WFSTATE`: accepted values `CA` Aborted, `CC` Completed, `CT` Terminated, `ON` Not Started, `OR` Running, `OS` Suspended (from application code). | accepted values `CA` Aborted, `CC` Completed, `CT` Terminated, `ON` Not Started, `OR` Running, `OS` Suspended: not run |
+| CON-1616 | `silver_ADEMPIERE.AD_WF_EVENTAUDIT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `AD_WF_EVENTAUDIT_ID`, `AD_WF_NODE_ID`, `AD_WF_PROCESS_ID`, `AD_WF_RESPONSIBLE_ID`, `CREATED`, `CREATEDBY`, `ELAPSEDTIMEMS`, `EVENTTYPE`, `ISACTIVE`, `RECORD_ID`, `UPDATED`, `UPDATEDBY`, `WFSTATE` never NULL. | not_null (16 columns): not run 16 |
+| CON-2461 | `silver_ADEMPIERE.AD_WF_EVENTAUDIT` has one row per `AD_WF_EVENTAUDIT_ID`. | unique: not run |
+| CON-3838 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-3839 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-3840 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_WF_NODE_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
+| CON-3841 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_WF_PROCESS_ID` references ADEMPIERE__AD_WF_PROCESS."AD_WF_PROCESS_ID". | relationships → ADEMPIERE__AD_WF_PROCESS."AD_WF_PROCESS_ID": not run |
+| CON-3842 | `ADEMPIERE__AD_WF_EVENTAUDIT`.`AD_WF_RESPONSIBLE_ID` references ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID". | relationships → ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_wf_eventaudit-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

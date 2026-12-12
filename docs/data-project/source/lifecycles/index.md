@@ -7,11 +7,11 @@ doc_id: SRC-LIFE
 purpose: "The document types with a lifecycle and the actions their classes implement."
 owner: "Business Analyst"
 status: generated
-version: 1.540ef2
+version: 2.540ef2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Document lifecycles

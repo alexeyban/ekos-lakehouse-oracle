@@ -238,7 +238,8 @@ columns:
   - WP
   rules:
   - id: DQ-14749
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_MRP.DOCSTATUS
@@ -482,7 +483,8 @@ columns:
   - STK
   rules:
   - id: DQ-14758
-    expression: ORDERTYPE IN ('DOO', 'FCT', 'MOP', 'POO', 'POR', 'SOO', 'STK')
+    expression: ORDERTYPE is one of DOO Distribution Order, FCT Forecast, MOP Manufacturing Order, POO Purchase Order, POR
+      Material Requisition, SOO Sales Order, STK Safety Stock
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_MRP.ORDERTYPE
@@ -499,7 +501,7 @@ columns:
   - S
   rules:
   - id: DQ-14765
-    expression: TYPEMRP IN ('D', 'S')
+    expression: TYPEMRP is one of D Demand, S Supply
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_MRP.TYPEMRP

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.6e3719
+version: 2.d2cdc3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PRINTFONT
@@ -22,22 +22,24 @@ Application model: `org.compiere.model.X_AD_PrintFont`, access level 6 - System 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_printfont_id` | numeric(10,0) | PK | yes | Print Font |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `code` | character varying(2000) |  | yes | Validation code |  |  |  |
-| `ad_printfont_uu` | character varying(36) |  |  | AD_PrintFont_UU |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_printfont_id` | Print Font | numeric(10,0) | yes |  | Maintain Print Font |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `isdefault` | Default | character(1) | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `code` | Validation code | character varying(2000) | yes |  | Validation Code |
+| `ad_printfont_uu` | AD_PrintFont_UU | character varying(36) |  |  | AD_PrintFont_UU; default `NULL::character varying` |
+
+key is given for 1 of 12 rows only: `ad_printfont_id` (PK).
 
 ## Check constraints
 
@@ -53,14 +55,16 @@ _None._
 
 **Declared — referenced by**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) | ad_printformat.ad_printfont_id → ad_printfont.ad_printfont_id | NO ACTION |
-| [AD_PRINTFORMATITEM](../../../source/data-model/ad/ad_printformatitem.md) | ad_printformatitem.ad_printfont_id → ad_printfont.ad_printfont_id | NO ACTION |
-| [AD_PRINTTABLEFORMAT](../../../source/data-model/ad/ad_printtableformat.md) | ad_printtableformat.funct_printfont_id → ad_printfont.ad_printfont_id | NO ACTION |
-| [C_POSKEY](../../../source/data-model/c/c_poskey.md) | c_poskey.ad_printfont_id → ad_printfont.ad_printfont_id | NO ACTION |
-| [C_POSKEYLAYOUT](../../../source/data-model/c/c_poskeylayout.md) | c_poskeylayout.ad_printfont_id → ad_printfont.ad_printfont_id | NO ACTION |
-| [PA_DOCUMENTSTATUS](../../../source/data-model/pa/pa_documentstatus.md) | pa_documentstatus.name_printfont_id → ad_printfont.ad_printfont_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) | ad_printformat.ad_printfont_id → ad_printfont.ad_printfont_id |
+| [AD_PRINTFORMATITEM](../../../source/data-model/ad/ad_printformatitem.md) | ad_printformatitem.ad_printfont_id → ad_printfont.ad_printfont_id |
+| [AD_PRINTTABLEFORMAT](../../../source/data-model/ad/ad_printtableformat.md) | ad_printtableformat.funct_printfont_id → ad_printfont.ad_printfont_id |
+| [C_POSKEY](../../../source/data-model/c/c_poskey.md) | c_poskey.ad_printfont_id → ad_printfont.ad_printfont_id |
+| [C_POSKEYLAYOUT](../../../source/data-model/c/c_poskeylayout.md) | c_poskeylayout.ad_printfont_id → ad_printfont.ad_printfont_id |
+| [PA_DOCUMENTSTATUS](../../../source/data-model/pa/pa_documentstatus.md) | pa_documentstatus.name_printfont_id → ad_printfont.ad_printfont_id |
 
 ```mermaid
 erDiagram
@@ -110,8 +114,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_printfont.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

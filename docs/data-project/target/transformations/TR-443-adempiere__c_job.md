@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f87392
+version: 2.d63530
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-443 ADEMPIERE__C_JOB
 
+How `silver_ADEMPIERE.C_JOB` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-443 |
-| Input | `bronze_idem_ADEMPIERE.C_JOB` (from [ADEMPIERE.C_JOB](../../source/tables/adempiere.c_job.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_JOB` (from [ADEMPIERE.C_JOB](../../source/data-model/c/c_job.md)) |
 | Output | `silver_ADEMPIERE.C_JOB` — [model page](../../target/silver/tables/adempiere__c_job.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1295 | `silver_ADEMPIERE.C_JOB`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_JOBCATEGORY_ID`, `C_JOB_ID`, `ISACTIVE`, `ISEMPLOYEE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2139 | `silver_ADEMPIERE.C_JOB` has one row per `C_JOB_ID`. | unique: not run |
-| CON-4207 | `ADEMPIERE__C_JOB`.`C_JOBCATEGORY_ID` references ADEMPIERE__C_JOBCATEGORY."C_JOBCATEGORY_ID". | relationships → ADEMPIERE__C_JOBCATEGORY."C_JOBCATEGORY_ID": not run |
+| CON-1836 | `silver_ADEMPIERE.C_JOB`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_JOBCATEGORY_ID`, `C_JOB_ID`, `ISACTIVE`, `ISEMPLOYEE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2680 | `silver_ADEMPIERE.C_JOB` has one row per `C_JOB_ID`. | unique: not run |
+| CON-4748 | `ADEMPIERE__C_JOB`.`C_JOBCATEGORY_ID` references ADEMPIERE__C_JOBCATEGORY."C_JOBCATEGORY_ID". | relationships → ADEMPIERE__C_JOBCATEGORY."C_JOBCATEGORY_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_job-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

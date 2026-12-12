@@ -6,14 +6,16 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.dee113
+version: 2.eaca07
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-851 gold__invoices_by_month
+
+How `gold.invoices_by_month` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
 
 |  |  |
 |---|---|
@@ -39,12 +41,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-548 | `invoices_by_month` counts only rows where `c_invoice.docstatus = 'CO'`. | — |
-| BR-549 | `invoices_by_month` counts only rows where `c_invoice.issotrx is true`. | — |
-| BR-550 | `invoices_by_month.invoiced` is sum of c_invoice.grandtotal. | — |
-| BR-551 | `invoices_by_month.invoices` is count of c_invoice. | — |
-| BR-552 | `invoices_by_month.month` is month of c_invoice.dateinvoiced. | — |
-| CON-002 | `gold.invoices_by_month` has one row per `month`. | unique combination (month): not run |
+| BR-007 | `invoices_by_month` counts only rows where `c_invoice.docstatus = 'CO'`. | — |
+| BR-008 | `invoices_by_month` counts only rows where `c_invoice.issotrx is true`. | — |
+| BR-009 | `invoices_by_month.invoiced` is sum of c_invoice.grandtotal. | — |
+| BR-010 | `invoices_by_month.invoices` is count of c_invoice. | — |
+| BR-011 | `invoices_by_month.month` is month of c_invoice.dateinvoiced. | — |
+| CON-543 | `gold.invoices_by_month` has one row per `month`. | unique combination (month): not run |
 
 ## Error handling
 
@@ -57,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-gold__invoices_by_month-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

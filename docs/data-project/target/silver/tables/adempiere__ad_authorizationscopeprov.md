@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.e7a45c
+version: 2.a24b45
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_AUTHORIZATIONSCOPEPROV
 
+The silver table `silver_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` holds the source table `ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` cleaned and typed for use: 12 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV](../../../source/tables/adempiere.ad_authorizationscopeprov.md) |
+| Source | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV](../../../source/data-model/ad/ad_authorizationscopeprov.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` |
 | Relation | `silver_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_AUTHORIZATIONSCOPEPROV.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_AUTHORIZATIONSCOPEPROV_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_AUTHORIZATIONSCOPEPROV_ID](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."ad_authorizationscopeprov_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_CLIENT_ID](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_ORG_ID](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.CREATED](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.CREATEDBY](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.ISACTIVE](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_AUTHORIZATIONSCOPEPROV_UU` | `varchar` |  |  | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_AUTHORIZATIONSCOPEPROV_UU](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."ad_authorizationscopeprov_uu"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.UPDATED](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.UPDATEDBY](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."updatedby"` |
-| `AD_AUTHORIZATIONPROVIDER_ID` | `bigint` |  | relationships → ADEMPIERE__AD_AUTHORIZATIONPROVIDER."AD_AUTHORIZATIONPROVIDER_ID" | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_AUTHORIZATIONPROVIDER_ID](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."ad_authorizationprovider_id"` |
-| `AD_AUTHORIZATIONSCOPE` | `varchar` |  | not_null, accepted_values ['Calendar', 'Document', 'EMail', 'Profile', 'Storage'] | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_AUTHORIZATIONSCOPE](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."ad_authorizationscope"` |
-| `SCOPEURL` | `varchar` |  | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.SCOPEURL](../../../source/tables/adempiere.ad_authorizationscopeprov.md) | `latest."scopeurl"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_AUTHORIZATIONSCOPEPROV_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_AUTHORIZATIONSCOPEPROV_ID](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."ad_authorizationscopeprov_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_CLIENT_ID](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_ORG_ID](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.CREATED](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.CREATEDBY](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.ISACTIVE](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_AUTHORIZATIONSCOPEPROV_UU` | `varchar` |  | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_AUTHORIZATIONSCOPEPROV_UU](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."ad_authorizationscopeprov_uu"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.UPDATED](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.UPDATEDBY](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."updatedby"` |
+| `AD_AUTHORIZATIONPROVIDER_ID` | `bigint` | relationships → ADEMPIERE__AD_AUTHORIZATIONPROVIDER."AD_AUTHORIZATIONPROVIDER_ID" | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_AUTHORIZATIONPROVIDER_ID](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."ad_authorizationprovider_id"` |
+| `AD_AUTHORIZATIONSCOPE` | `varchar` | not_null, accepted values `Calendar` Calendar, `Document` Document, `EMail` EMail, `Profile` Profile, `Storage` Storage | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.AD_AUTHORIZATIONSCOPE](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."ad_authorizationscope"` |
+| `SCOPEURL` | `varchar` | not_null | [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV.SCOPEURL](../../../source/data-model/ad/ad_authorizationscopeprov.md) | `latest."scopeurl"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_AUTHORIZATIONSCOPEPROV_ID` | unique | primary-key | the source's primary key | — |
-| `AD_AUTHORIZATIONSCOPEPROV_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_AUTHORIZATIONPROVIDER_ID` | relationships → ADEMPIERE__AD_AUTHORIZATIONPROVIDER."AD_AUTHORIZATIONPROVIDER_ID" | foreign-key | foreign key ADAUTHORIZATIONPROVAUTHSCOPEPR | — |
-| `AD_AUTHORIZATIONSCOPE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_AUTHORIZATIONSCOPE` | accepted_values ['Calendar', 'Document', 'EMail', 'Profile', 'Storage'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `SCOPEURL` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_AUTHORIZATIONSCOPEPROV_ID` | unique | primary-key | the source's primary key |
+| `AD_AUTHORIZATIONSCOPEPROV_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_AUTHORIZATIONPROVIDER_ID` | relationships → ADEMPIERE__AD_AUTHORIZATIONPROVIDER."AD_AUTHORIZATIONPROVIDER_ID" | foreign-key | foreign key ADAUTHORIZATIONPROVAUTHSCOPEPR |
+| `AD_AUTHORIZATIONSCOPE` | not_null | not-null | the source column is NOT NULL |
+| `AD_AUTHORIZATIONSCOPE` | accepted values `Calendar` Calendar, `Document` Document, `EMail` EMail, `Profile` Profile, `Storage` Storage | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `SCOPEURL` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

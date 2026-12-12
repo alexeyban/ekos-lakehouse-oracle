@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.be6311
+version: 2.287e04
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__U_BLACKLISTCHEQUE
 
+The silver table `silver_ADEMPIERE.U_BLACKLISTCHEQUE` holds the source table `ADEMPIERE.U_BLACKLISTCHEQUE` cleaned and typed for use: 11 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.U_BLACKLISTCHEQUE](../../../source/tables/adempiere.u_blacklistcheque.md) |
+| Source | [ADEMPIERE.U_BLACKLISTCHEQUE](../../../source/data-model/u/u_blacklistcheque.md) |
 | Bronze | `bronze_idem_ADEMPIERE.U_BLACKLISTCHEQUE` |
 | Relation | `silver_ADEMPIERE.U_BLACKLISTCHEQUE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__U_BLACKLISTCHEQUE.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `U_BLACKLISTCHEQUE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.U_BLACKLISTCHEQUE_ID](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."u_blacklistcheque_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.AD_CLIENT_ID](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.AD_ORG_ID](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.ISACTIVE](../../../source/tables/adempiere.u_blacklistcheque.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.CREATED](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.CREATEDBY](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.UPDATED](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.UPDATEDBY](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."updatedby"` |
-| `BANKNAME` | `varchar` |  | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.BANKNAME](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."bankname"` |
-| `CHEQUENO` | `varchar` |  | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.CHEQUENO](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."chequeno"` |
-| `U_BLACKLISTCHEQUE_UU` | `varchar` |  |  | [ADEMPIERE.U_BLACKLISTCHEQUE.U_BLACKLISTCHEQUE_UU](../../../source/tables/adempiere.u_blacklistcheque.md) | `latest."u_blacklistcheque_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `U_BLACKLISTCHEQUE_ID` | `bigint` | unique, not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.U_BLACKLISTCHEQUE_ID](../../../source/data-model/u/u_blacklistcheque.md) | `latest."u_blacklistcheque_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.AD_CLIENT_ID](../../../source/data-model/u/u_blacklistcheque.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.AD_ORG_ID](../../../source/data-model/u/u_blacklistcheque.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.ISACTIVE](../../../source/data-model/u/u_blacklistcheque.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.CREATED](../../../source/data-model/u/u_blacklistcheque.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.CREATEDBY](../../../source/data-model/u/u_blacklistcheque.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.UPDATED](../../../source/data-model/u/u_blacklistcheque.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.UPDATEDBY](../../../source/data-model/u/u_blacklistcheque.md) | `latest."updatedby"` |
+| `BANKNAME` | `varchar` | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.BANKNAME](../../../source/data-model/u/u_blacklistcheque.md) | `latest."bankname"` |
+| `CHEQUENO` | `varchar` | not_null | [ADEMPIERE.U_BLACKLISTCHEQUE.CHEQUENO](../../../source/data-model/u/u_blacklistcheque.md) | `latest."chequeno"` |
+| `U_BLACKLISTCHEQUE_UU` | `varchar` |  | [ADEMPIERE.U_BLACKLISTCHEQUE.U_BLACKLISTCHEQUE_UU](../../../source/data-model/u/u_blacklistcheque.md) | `latest."u_blacklistcheque_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `U_BLACKLISTCHEQUE_ID` | unique | primary-key | the source's primary key | — |
-| `U_BLACKLISTCHEQUE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `BANKNAME` | not_null | not-null | the source column is NOT NULL | — |
-| `CHEQUENO` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `U_BLACKLISTCHEQUE_ID` | unique | primary-key | the source's primary key |
+| `U_BLACKLISTCHEQUE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `BANKNAME` | not_null | not-null | the source column is NOT NULL |
+| `CHEQUENO` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

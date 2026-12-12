@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.9e337a
+version: 2.63022c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # BOMQTYONHANDFORRESERVATION()
 
+A plsql function of the source database: it reads 5 table(s) and writes none, returns `NUMBER`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration/iD13/oracle/202602181112_IDEMPIERE-6849.sql`
-- language: plsql · fidelity: statements · statements recovered: 29 · unrecovered: 0
+- language: plsql · fidelity: statements · statements recovered: 29
 - arguments: `Product_ID IN NUMBER, Warehouse_ID IN NUMBER, Locator_ID IN NUMBER`
 - returns: `NUMBER`
 - also defined in `db/postgresql/functions/BOM_Qty_OnHandForReservation.sql` (plpgsql)
@@ -34,35 +36,35 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 161 | `assign` |  |  |  |
-| 162 | `if` | `(myWarehouse_ID IS NULL)` |  |  |
-| 163 | · `if` | `(Locator_ID IS NULL)` |  |  |
-| 164 | · · `return` |  |  |  |
-| 166 | · · `sql` |  | m_locator |  |
-| 171 | `if` | `(myWarehouse_ID IS NULL)` |  |  |
-| 172 | · `return` |  |  |  |
-| 177 | `block` |  |  |  |
-| 178 | · `sql` |  | m_product |  |
-| 185 | · `return` |  |  |  |
-| 188 | `if` | `(IsBOM='N' AND (ProductType<>'I' OR IsStocked='N')) / (IsStocked='Y')` |  |  |
-| 189 | · `return` |  |  |  |
-| 193 | · `sql` |  | m_locator, m_locatortype, m_storageonhand |  |
-| 202 | · `return` |  |  |  |
-| 207 | `loop` |  |  |  |
-| 209 | · `if` | `(bom.ProductType = 'I' AND bom.IsStocked = 'Y') / (bom.IsBOM = 'Y' AND bom.IsVerified = 'Y')` |  |  |
-| 211 | · · `sql` |  | m_locator, m_locatortype, m_storageonhand |  |
-| 219 | · · `if` | `bom.BOMQty = 0` |  |  |
-| 220 | · · · `return` |  |  |  |
-| 223 | · · `assign` |  |  |  |
-| 225 | · · `if` | `(ProductQty < Quantity)` |  |  |
-| 226 | · · · `assign` |  |  |  |
-| 230 | · · `assign` |  |  |  |
-| 232 | · · `if` | `(ProductQty < Quantity)` |  |  |
-| 233 | · · · `assign` |  |  |  |
-| 238 | `if` | `(Quantity > 0)` |  |  |
-| 240 | · `sql` |  | c_uom, m_product |  |
-| 245 | · `return` |  |  |  |
-| 247 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 161 | `assign` |  |  |
+| 162 | `if` | `(myWarehouse_ID IS NULL)` |  |
+| 163 | · `if` | `(Locator_ID IS NULL)` |  |
+| 164 | · · `return` |  |  |
+| 166 | · · `sql` |  | m_locator |
+| 171 | `if` | `(myWarehouse_ID IS NULL)` |  |
+| 172 | · `return` |  |  |
+| 177 | `block` |  |  |
+| 178 | · `sql` |  | m_product |
+| 185 | · `return` |  |  |
+| 188 | `if` | `(IsBOM='N' AND (ProductType<>'I' OR IsStocked='N')) / (IsStocked='Y')` |  |
+| 189 | · `return` |  |  |
+| 193 | · `sql` |  | m_locator, m_locatortype, m_storageonhand |
+| 202 | · `return` |  |  |
+| 207 | `loop` |  |  |
+| 209 | · `if` | `(bom.ProductType = 'I' AND bom.IsStocked = 'Y') / (bom.IsBOM = 'Y' AND bom.IsVerified = 'Y')` |  |
+| 211 | · · `sql` |  | m_locator, m_locatortype, m_storageonhand |
+| 219 | · · `if` | `bom.BOMQty = 0` |  |
+| 220 | · · · `return` |  |  |
+| 223 | · · `assign` |  |  |
+| 225 | · · `if` | `(ProductQty < Quantity)` |  |
+| 226 | · · · `assign` |  |  |
+| 230 | · · `assign` |  |  |
+| 232 | · · `if` | `(ProductQty < Quantity)` |  |
+| 233 | · · · `assign` |  |  |
+| 238 | `if` | `(Quantity > 0)` |  |
+| 240 | · `sql` |  | c_uom, m_product |
+| 245 | · `return` |  |  |
+| 247 | `return` |  |  |
 

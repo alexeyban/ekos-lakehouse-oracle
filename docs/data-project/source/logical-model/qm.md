@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.2562b3
+version: 2.c56bd1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — QM
@@ -37,11 +37,13 @@ erDiagram
     identifier m_attribute_id FK "Attribute"
     text validfrom "Valid from"
     timestamp validto "Valid to"
-    text andor "And/Or"
+    code andor "And/Or"
     text value "Search Key"
-    text operation "Operation"
+    code operation "Operation"
     identifier qm_specification_id FK "Quality Specification"
     text qm_specificationline_uu "QM_SpecificationLine_UU"
   }
   QM_SPECIFICATION |o--o{ QM_SPECIFICATIONLINE : "Quality Specification"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [QM_SPECIFICATIONLINE.andor](../../source/data-model/qm/qm_specificationline.md#codes), [QM_SPECIFICATIONLINE.operation](../../source/data-model/qm/qm_specificationline.md#codes).

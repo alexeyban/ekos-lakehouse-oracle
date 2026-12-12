@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.3c6d56
+version: 2.98b4cf
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_BOM
 
+The silver table `silver_ADEMPIERE.M_BOM` holds the source table `ADEMPIERE.M_BOM` cleaned and typed for use: 17 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_BOM](../../../source/tables/adempiere.m_bom.md) |
+| Source | [ADEMPIERE.M_BOM](../../../source/data-model/m/m_bom.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_BOM` |
 | Relation | `silver_ADEMPIERE.M_BOM` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_BOM.sql` |
@@ -26,45 +28,45 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_BOM_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_BOM.M_BOM_ID](../../../source/tables/adempiere.m_bom.md) | `latest."m_bom_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_BOM.AD_CLIENT_ID](../../../source/tables/adempiere.m_bom.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_BOM.AD_ORG_ID](../../../source/tables/adempiere.m_bom.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_BOM.ISACTIVE](../../../source/tables/adempiere.m_bom.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_BOM.CREATED](../../../source/tables/adempiere.m_bom.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_BOM.CREATEDBY](../../../source/tables/adempiere.m_bom.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_BOM.UPDATED](../../../source/tables/adempiere.m_bom.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_BOM.UPDATEDBY](../../../source/tables/adempiere.m_bom.md) | `latest."updatedby"` |
-| `M_PRODUCT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_BOM.M_PRODUCT_ID](../../../source/tables/adempiere.m_bom.md) | `latest."m_product_id"` |
-| `M_CHANGENOTICE_ID` | `bigint` |  | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID" | [ADEMPIERE.M_BOM.M_CHANGENOTICE_ID](../../../source/tables/adempiere.m_bom.md) | `latest."m_changenotice_id"` |
-| `BOMTYPE` | `varchar` |  | not_null | [ADEMPIERE.M_BOM.BOMTYPE](../../../source/tables/adempiere.m_bom.md) | `latest."bomtype"` |
-| `BOMUSE` | `varchar` |  | not_null | [ADEMPIERE.M_BOM.BOMUSE](../../../source/tables/adempiere.m_bom.md) | `latest."bomuse"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_BOM.NAME](../../../source/tables/adempiere.m_bom.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_BOM.DESCRIPTION](../../../source/tables/adempiere.m_bom.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.M_BOM.HELP](../../../source/tables/adempiere.m_bom.md) | `latest."help"` |
-| `PROCESSING` | `varchar` |  |  | [ADEMPIERE.M_BOM.PROCESSING](../../../source/tables/adempiere.m_bom.md) | `latest."processing"` |
-| `M_BOM_UU` | `varchar` |  |  | [ADEMPIERE.M_BOM.M_BOM_UU](../../../source/tables/adempiere.m_bom.md) | `latest."m_bom_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_BOM_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_BOM.M_BOM_ID](../../../source/data-model/m/m_bom.md) | `latest."m_bom_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_BOM.AD_CLIENT_ID](../../../source/data-model/m/m_bom.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_BOM.AD_ORG_ID](../../../source/data-model/m/m_bom.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_BOM.ISACTIVE](../../../source/data-model/m/m_bom.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_BOM.CREATED](../../../source/data-model/m/m_bom.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_BOM.CREATEDBY](../../../source/data-model/m/m_bom.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_BOM.UPDATED](../../../source/data-model/m/m_bom.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_BOM.UPDATEDBY](../../../source/data-model/m/m_bom.md) | `latest."updatedby"` |
+| `M_PRODUCT_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_BOM.M_PRODUCT_ID](../../../source/data-model/m/m_bom.md) | `latest."m_product_id"` |
+| `M_CHANGENOTICE_ID` | `bigint` | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID" | [ADEMPIERE.M_BOM.M_CHANGENOTICE_ID](../../../source/data-model/m/m_bom.md) | `latest."m_changenotice_id"` |
+| `BOMTYPE` | `varchar` | not_null | [ADEMPIERE.M_BOM.BOMTYPE](../../../source/data-model/m/m_bom.md) | `latest."bomtype"` |
+| `BOMUSE` | `varchar` | not_null | [ADEMPIERE.M_BOM.BOMUSE](../../../source/data-model/m/m_bom.md) | `latest."bomuse"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_BOM.NAME](../../../source/data-model/m/m_bom.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_BOM.DESCRIPTION](../../../source/data-model/m/m_bom.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.M_BOM.HELP](../../../source/data-model/m/m_bom.md) | `latest."help"` |
+| `PROCESSING` | `varchar` |  | [ADEMPIERE.M_BOM.PROCESSING](../../../source/data-model/m/m_bom.md) | `latest."processing"` |
+| `M_BOM_UU` | `varchar` |  | [ADEMPIERE.M_BOM.M_BOM_UU](../../../source/data-model/m/m_bom.md) | `latest."m_bom_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_BOM_ID` | unique | primary-key | the source's primary key | — |
-| `M_BOM_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MBOM | — |
-| `M_CHANGENOTICE_ID` | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID" | foreign-key | foreign key MCN_MBOM | — |
-| `BOMTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `BOMUSE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_BOM_ID` | unique | primary-key | the source's primary key |
+| `M_BOM_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MBOM |
+| `M_CHANGENOTICE_ID` | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID" | foreign-key | foreign key MCN_MBOM |
+| `BOMTYPE` | not_null | not-null | the source column is NOT NULL |
+| `BOMUSE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

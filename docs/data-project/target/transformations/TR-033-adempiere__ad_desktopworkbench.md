@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.173f36
+version: 2.31c601
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-033 ADEMPIERE__AD_DESKTOPWORKBENCH
 
+How `silver_ADEMPIERE.AD_DESKTOPWORKBENCH` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-033 |
-| Input | `bronze_idem_ADEMPIERE.AD_DESKTOPWORKBENCH` (from [ADEMPIERE.AD_DESKTOPWORKBENCH](../../source/tables/adempiere.ad_desktopworkbench.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_DESKTOPWORKBENCH` (from [ADEMPIERE.AD_DESKTOPWORKBENCH](../../source/data-model/ad/ad_desktopworkbench.md)) |
 | Output | `silver_ADEMPIERE.AD_DESKTOPWORKBENCH` — [model page](../../target/silver/tables/adempiere__ad_desktopworkbench.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1732 | `silver_ADEMPIERE.AD_DESKTOPWORKBENCH` has one row per `AD_DESKTOPWORKBENCH_ID`. | unique: not run |
-| CON-2655 | `ADEMPIERE__AD_DESKTOPWORKBENCH`.`AD_DESKTOP_ID` references ADEMPIERE__AD_DESKTOP."AD_DESKTOP_ID". | relationships → ADEMPIERE__AD_DESKTOP."AD_DESKTOP_ID": not run |
-| CON-2656 | `ADEMPIERE__AD_DESKTOPWORKBENCH`.`AD_WORKBENCH_ID` references ADEMPIERE__AD_WORKBENCH."AD_WORKBENCH_ID". | relationships → ADEMPIERE__AD_WORKBENCH."AD_WORKBENCH_ID": not run |
-| CON-886 | `silver_ADEMPIERE.AD_DESKTOPWORKBENCH`: `AD_CLIENT_ID`, `AD_DESKTOPWORKBENCH_ID`, `AD_DESKTOP_ID`, `AD_ORG_ID`, `AD_WORKBENCH_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-1427 | `silver_ADEMPIERE.AD_DESKTOPWORKBENCH`: `AD_CLIENT_ID`, `AD_DESKTOPWORKBENCH_ID`, `AD_DESKTOP_ID`, `AD_ORG_ID`, `AD_WORKBENCH_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2273 | `silver_ADEMPIERE.AD_DESKTOPWORKBENCH` has one row per `AD_DESKTOPWORKBENCH_ID`. | unique: not run |
+| CON-3196 | `ADEMPIERE__AD_DESKTOPWORKBENCH`.`AD_DESKTOP_ID` references ADEMPIERE__AD_DESKTOP."AD_DESKTOP_ID". | relationships → ADEMPIERE__AD_DESKTOP."AD_DESKTOP_ID": not run |
+| CON-3197 | `ADEMPIERE__AD_DESKTOPWORKBENCH`.`AD_WORKBENCH_ID` references ADEMPIERE__AD_WORKBENCH."AD_WORKBENCH_ID". | relationships → ADEMPIERE__AD_WORKBENCH."AD_WORKBENCH_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_desktopworkbench-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

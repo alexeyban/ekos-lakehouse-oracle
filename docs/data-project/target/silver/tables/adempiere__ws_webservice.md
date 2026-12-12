@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.e28f3c
+version: 2.0e1fdd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__WS_WEBSERVICE
 
+The silver table `silver_ADEMPIERE.WS_WEBSERVICE` holds the source table `ADEMPIERE.WS_WEBSERVICE` cleaned and typed for use: 13 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.WS_WEBSERVICE](../../../source/tables/adempiere.ws_webservice.md) |
+| Source | [ADEMPIERE.WS_WEBSERVICE](../../../source/data-model/ws/ws_webservice.md) |
 | Bronze | `bronze_idem_ADEMPIERE.WS_WEBSERVICE` |
 | Relation | `silver_ADEMPIERE.WS_WEBSERVICE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__WS_WEBSERVICE.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICE.AD_CLIENT_ID](../../../source/tables/adempiere.ws_webservice.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICE.AD_ORG_ID](../../../source/tables/adempiere.ws_webservice.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICE.CREATED](../../../source/tables/adempiere.ws_webservice.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICE.CREATEDBY](../../../source/tables/adempiere.ws_webservice.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICE.DESCRIPTION](../../../source/tables/adempiere.ws_webservice.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICE.HELP](../../../source/tables/adempiere.ws_webservice.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.WS_WEBSERVICE.ISACTIVE](../../../source/tables/adempiere.ws_webservice.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.WS_WEBSERVICE.NAME](../../../source/tables/adempiere.ws_webservice.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICE.UPDATED](../../../source/tables/adempiere.ws_webservice.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICE.UPDATEDBY](../../../source/tables/adempiere.ws_webservice.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.WS_WEBSERVICE.VALUE](../../../source/tables/adempiere.ws_webservice.md) | `latest."value"` |
-| `WS_WEBSERVICE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.WS_WEBSERVICE.WS_WEBSERVICE_ID](../../../source/tables/adempiere.ws_webservice.md) | `latest."ws_webservice_id"` |
-| `WS_WEBSERVICE_UU` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICE.WS_WEBSERVICE_UU](../../../source/tables/adempiere.ws_webservice.md) | `latest."ws_webservice_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICE.AD_CLIENT_ID](../../../source/data-model/ws/ws_webservice.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICE.AD_ORG_ID](../../../source/data-model/ws/ws_webservice.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICE.CREATED](../../../source/data-model/ws/ws_webservice.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICE.CREATEDBY](../../../source/data-model/ws/ws_webservice.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICE.DESCRIPTION](../../../source/data-model/ws/ws_webservice.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICE.HELP](../../../source/data-model/ws/ws_webservice.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.WS_WEBSERVICE.ISACTIVE](../../../source/data-model/ws/ws_webservice.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.WS_WEBSERVICE.NAME](../../../source/data-model/ws/ws_webservice.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICE.UPDATED](../../../source/data-model/ws/ws_webservice.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICE.UPDATEDBY](../../../source/data-model/ws/ws_webservice.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.WS_WEBSERVICE.VALUE](../../../source/data-model/ws/ws_webservice.md) | `latest."value"` |
+| `WS_WEBSERVICE_ID` | `bigint` | unique, not_null | [ADEMPIERE.WS_WEBSERVICE.WS_WEBSERVICE_ID](../../../source/data-model/ws/ws_webservice.md) | `latest."ws_webservice_id"` |
+| `WS_WEBSERVICE_UU` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICE.WS_WEBSERVICE_UU](../../../source/data-model/ws/ws_webservice.md) | `latest."ws_webservice_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICE_ID` | unique | primary-key | the source's primary key | — |
-| `WS_WEBSERVICE_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICE_ID` | unique | primary-key | the source's primary key |
+| `WS_WEBSERVICE_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

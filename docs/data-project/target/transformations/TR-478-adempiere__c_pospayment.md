@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.114f16
+version: 2.ac7f8c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-478 ADEMPIERE__C_POSPAYMENT
 
+How `silver_ADEMPIERE.C_POSPAYMENT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-478 |
-| Input | `bronze_idem_ADEMPIERE.C_POSPAYMENT` (from [ADEMPIERE.C_POSPAYMENT](../../source/tables/adempiere.c_pospayment.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_POSPAYMENT` (from [ADEMPIERE.C_POSPAYMENT](../../source/data-model/c/c_pospayment.md)) |
 | Output | `silver_ADEMPIERE.C_POSPAYMENT` — [model page](../../target/silver/tables/adempiere__c_pospayment.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,14 +47,14 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-321 | `ADEMPIERE__C_POSPAYMENT`.`CHECKSTATUS`: accepted_values ['C', 'D', 'P', 'R', 'T'] (from application code). | accepted_values ['C', 'D', 'P', 'R', 'T']: not run |
-| BR-322 | `ADEMPIERE__C_POSPAYMENT`.`CREDITCARDTYPE`: accepted_values ['A', 'C', 'D', 'M', 'N', 'P', 'V'] (from application code). | accepted_values ['A', 'C', 'D', 'M', 'N', 'P', 'V']: not run |
-| BR-323 | `ADEMPIERE__C_POSPAYMENT`.`TENDERTYPE`: accepted_values ['A', 'C', 'D', 'K', 'T', 'X'] (from application code). | accepted_values ['A', 'C', 'D', 'K', 'T', 'X']: not run |
-| CON-1330 | `silver_ADEMPIERE.C_POSPAYMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ORDER_ID`, `C_POSPAYMENT_ID`, `C_POSTENDERTYPE_ID`, `ISACTIVE`, `ISPOSTDATED`, `PAYAMT`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2174 | `silver_ADEMPIERE.C_POSPAYMENT` has one row per `C_POSPAYMENT_ID`. | unique: not run |
-| CON-4404 | `ADEMPIERE__C_POSPAYMENT`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
-| CON-4405 | `ADEMPIERE__C_POSPAYMENT`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
-| CON-4406 | `ADEMPIERE__C_POSPAYMENT`.`C_POSTENDERTYPE_ID` references ADEMPIERE__C_POSTENDERTYPE."C_POSTENDERTYPE_ID". | relationships → ADEMPIERE__C_POSTENDERTYPE."C_POSTENDERTYPE_ID": not run |
+| CON-1871 | `silver_ADEMPIERE.C_POSPAYMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ORDER_ID`, `C_POSPAYMENT_ID`, `C_POSTENDERTYPE_ID`, `ISACTIVE`, `ISPOSTDATED`, `PAYAMT`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2715 | `silver_ADEMPIERE.C_POSPAYMENT` has one row per `C_POSPAYMENT_ID`. | unique: not run |
+| CON-321 | `ADEMPIERE__C_POSPAYMENT`.`CHECKSTATUS`: accepted values `C` Charged, `D` Delayed, `P` Replaced, `R` Received, `T` Returned (from application code). | accepted values `C` Charged, `D` Delayed, `P` Replaced, `R` Received, `T` Returned: not run |
+| CON-322 | `ADEMPIERE__C_POSPAYMENT`.`CREDITCARDTYPE`: accepted values `A` Amex, `C` ATM, `D` Diners, `M` MasterCard, `N` Discover, `P` Purchase Card, `V` Visa (from application code). | accepted values `A` Amex, `C` ATM, `D` Diners, `M` MasterCard, `N` Discover, `P` Purchase Card, `V` Visa: not run |
+| CON-323 | `ADEMPIERE__C_POSPAYMENT`.`TENDERTYPE`: accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash (from application code). | accepted values `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, `T` Account, `X` Cash: not run |
+| CON-4945 | `ADEMPIERE__C_POSPAYMENT`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
+| CON-4946 | `ADEMPIERE__C_POSPAYMENT`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
+| CON-4947 | `ADEMPIERE__C_POSPAYMENT`.`C_POSTENDERTYPE_ID` references ADEMPIERE__C_POSTENDERTYPE."C_POSTENDERTYPE_ID". | relationships → ADEMPIERE__C_POSTENDERTYPE."C_POSTENDERTYPE_ID": not run |
 
 ## Error handling
 
@@ -66,8 +68,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_pospayment-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

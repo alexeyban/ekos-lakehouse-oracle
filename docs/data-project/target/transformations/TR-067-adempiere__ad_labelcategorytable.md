@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.47f75c
+version: 2.6ffb54
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-067 ADEMPIERE__AD_LABELCATEGORYTABLE
 
+How `silver_ADEMPIERE.AD_LABELCATEGORYTABLE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-067 |
-| Input | `bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE` (from [ADEMPIERE.AD_LABELCATEGORYTABLE](../../source/tables/adempiere.ad_labelcategorytable.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE` (from [ADEMPIERE.AD_LABELCATEGORYTABLE](../../source/data-model/ad/ad_labelcategorytable.md)) |
 | Output | `silver_ADEMPIERE.AD_LABELCATEGORYTABLE` — [model page](../../target/silver/tables/adempiere__ad_labelcategorytable.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1766 | `silver_ADEMPIERE.AD_LABELCATEGORYTABLE` has one row per `AD_LABELCATEGORYTABLE_ID`. | unique: not run |
-| CON-2763 | `ADEMPIERE__AD_LABELCATEGORYTABLE`.`AD_LABELCATEGORY_ID` references ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID". | relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID": not run |
-| CON-2764 | `ADEMPIERE__AD_LABELCATEGORYTABLE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-920 | `silver_ADEMPIERE.AD_LABELCATEGORYTABLE`: `AD_LABELCATEGORYTABLE_ID`, `AD_LABELCATEGORY_ID`, `AD_TABLE_ID` never NULL. | not_null (3 columns): not run 3 |
+| CON-1461 | `silver_ADEMPIERE.AD_LABELCATEGORYTABLE`: `AD_LABELCATEGORYTABLE_ID`, `AD_LABELCATEGORY_ID`, `AD_TABLE_ID` never NULL. | not_null (3 columns): not run 3 |
+| CON-2307 | `silver_ADEMPIERE.AD_LABELCATEGORYTABLE` has one row per `AD_LABELCATEGORYTABLE_ID`. | unique: not run |
+| CON-3304 | `ADEMPIERE__AD_LABELCATEGORYTABLE`.`AD_LABELCATEGORY_ID` references ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID". | relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID": not run |
+| CON-3305 | `ADEMPIERE__AD_LABELCATEGORYTABLE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_labelcategorytable-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

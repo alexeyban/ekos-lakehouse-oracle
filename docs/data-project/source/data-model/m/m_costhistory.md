@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.8c057a
+version: 2.db47c3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_COSTHISTORY
@@ -22,32 +22,34 @@ Application model: `org.compiere.model.X_M_CostHistory`, access level 3 - Client
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  | yes | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `m_costdetail_id` | numeric(10,0) |  | yes | Cost Detail | [M_COSTDETAIL](../../../source/data-model/m/m_costdetail.md) |  |  |
-| `m_costelement_id` | numeric(10,0) |  | yes | Cost Element | [M_COSTELEMENT](../../../source/data-model/m/m_costelement.md) |  |  |
-| `m_costhistory_id` | numeric(10,0) | PK | yes | Cost History |  |  |  |
-| `m_costhistory_uu` | character varying(36) |  | yes | Cost History UUID |  |  |  |
-| `m_costtype_id` | numeric(10,0) |  | yes | Cost Type | [M_COSTTYPE](../../../source/data-model/m/m_costtype.md) |  |  |
-| `newcamt` | numeric |  |  | New Accumulated Amt |  |  |  |
-| `newcostprice` | numeric |  | yes | New Cost Price |  |  |  |
-| `newcqty` | numeric |  |  | New Accumulated Qty |  |  |  |
-| `newqty` | numeric |  | yes | New Current Quantity |  |  |  |
-| `oldcamt` | numeric |  |  | Old Accumulated Amt |  |  |  |
-| `oldcostprice` | numeric |  | yes | Old Current Cost Price |  |  |  |
-| `oldcqty` | numeric |  |  | Old Accumulated Qty |  |  |  |
-| `oldqty` | numeric |  | yes | Old Current Quantity |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
+22 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | yes | Product Attribute Set Instance |
+| `m_costdetail_id` | Cost Detail | numeric(10,0) | → [M_COSTDETAIL](../../../source/data-model/m/m_costdetail.md) | yes | Cost Detail Information |
+| `m_costelement_id` | Cost Element | numeric(10,0) | → [M_COSTELEMENT](../../../source/data-model/m/m_costelement.md) | yes | Product Cost Element |
+| `m_costhistory_id` | Cost History | numeric(10,0) | PK | yes | Movement history for M_Cost |
+| `m_costhistory_uu` | Cost History UUID | character varying(36) |  | yes | Cost History UUID |
+| `m_costtype_id` | Cost Type | numeric(10,0) | → [M_COSTTYPE](../../../source/data-model/m/m_costtype.md) | yes | Type of Cost (e.g. Current, Plan, Future) |
+| `newcamt` | New Accumulated Amt | numeric |  |  | Accumulated Amt after processing of M_CostDetail |
+| `newcostprice` | New Cost Price | numeric |  | yes | New current cost price after processing of M_CostDetail |
+| `newcqty` | New Accumulated Qty | numeric |  |  | New Accumulated Qty after processing of M_CostDetail |
+| `newqty` | New Current Quantity | numeric |  | yes | New current quantity after processing of M_CostDetail |
+| `oldcamt` | Old Accumulated Amt | numeric |  |  | Old accumulated amt before the processing of M_CostDetail |
+| `oldcostprice` | Old Current Cost Price | numeric |  | yes | Old current cost price before the processing of M_CostDetail |
+| `oldcqty` | Old Accumulated Qty | numeric |  |  | Old accumulated qty before the processing of M_CostDetail |
+| `oldqty` | Old Current Quantity | numeric |  | yes | Old current quantity before the processing of M_CostDetail |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  | Product, Service, Item; default `NULL::numeric` |
+
+values is given for 1 of 22 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -127,8 +129,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.DateAcct` | unexplained |
 | `model_column_missing` | `columns.IsBackDate` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_costhistory.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

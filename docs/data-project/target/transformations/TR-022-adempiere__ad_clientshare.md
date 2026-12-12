@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8030c6
+version: 2.c75683
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-022 ADEMPIERE__AD_CLIENTSHARE
 
+How `silver_ADEMPIERE.AD_CLIENTSHARE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-022 |
-| Input | `bronze_idem_ADEMPIERE.AD_CLIENTSHARE` (from [ADEMPIERE.AD_CLIENTSHARE](../../source/tables/adempiere.ad_clientshare.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_CLIENTSHARE` (from [ADEMPIERE.AD_CLIENTSHARE](../../source/data-model/ad/ad_clientshare.md)) |
 | Output | `silver_ADEMPIERE.AD_CLIENTSHARE` — [model page](../../target/silver/tables/adempiere__ad_clientshare.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,12 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-015 | `ADEMPIERE__AD_CLIENTSHARE`.`SHARETYPE`: accepted_values ['C', 'O', 'x'] (from application code). | accepted_values ['C', 'O', 'x']: not run |
-| CON-1721 | `silver_ADEMPIERE.AD_CLIENTSHARE` has one row per `AD_CLIENTSHARE_ID`. | unique: not run |
-| CON-2616 | `ADEMPIERE__AD_CLIENTSHARE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2617 | `ADEMPIERE__AD_CLIENTSHARE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2618 | `ADEMPIERE__AD_CLIENTSHARE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-875 | `silver_ADEMPIERE.AD_CLIENTSHARE`: `AD_CLIENTSHARE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `SHARETYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-015 | `ADEMPIERE__AD_CLIENTSHARE`.`SHARETYPE`: accepted values `C` Client (all shared), `O` Org (not shared), `x` Client or Org (from application code). | accepted values `C` Client (all shared), `O` Org (not shared), `x` Client or Org: not run |
+| CON-1416 | `silver_ADEMPIERE.AD_CLIENTSHARE`: `AD_CLIENTSHARE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `SHARETYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2262 | `silver_ADEMPIERE.AD_CLIENTSHARE` has one row per `AD_CLIENTSHARE_ID`. | unique: not run |
+| CON-3157 | `ADEMPIERE__AD_CLIENTSHARE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-3158 | `ADEMPIERE__AD_CLIENTSHARE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-3159 | `ADEMPIERE__AD_CLIENTSHARE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_clientshare-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

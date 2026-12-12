@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.7f23f2
+version: 2.871132
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PACKAGE_IMP_PROC
@@ -22,27 +22,29 @@ Application model: `org.compiere.model.X_AD_Package_Imp_Proc`, access level 6 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_package_imp_proc_id` | numeric(10,0) | PK | yes | Package Imp. Proc |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_override_dict` | character(1) |  |  | Update System Maintained Application Dictionary |  |  |  |
-| `ad_package_dir` | character varying(255) |  |  | Package Directory |  |  |  |
-| `ad_package_source` | character varying(255) |  |  | Package Source |  |  |  |
-| `ad_package_source_type` | character varying(10) |  | yes | Package Source Type |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `ad_package_imp_proc_uu` | character varying(36) |  |  | AD_Package_Imp_Proc_UU |  |  |  |
-| `dateprocessed` | timestamp without time zone |  |  | Date Processed |  |  |  |
-| `p_msg` | character varying(2000) |  |  | Process Message |  |  |  |
-| `name` | character varying(500) |  | yes | Name |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_package_imp_proc_id` | Package Imp. Proc | numeric(10,0) | yes |  | Package Imp. Proc. |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `ad_override_dict` | Update System Maintained Application Dictionary | character(1) |  | `Y` yes, `N` no | Update System Maintained Application Dictionary |
+| `ad_package_dir` | Package Directory | character varying(255) |  |  | Package directory, default to AdempiereHome/packages |
+| `ad_package_source` | Package Source | character varying(255) |  |  | Fully qualified package source file name |
+| `ad_package_source_type` | Package Source Type | character varying(10) | yes | `File` File, `WS` WebService | Type of package source - file, ftp, webservice etc |
+| `processing` | Process Now | character(1) |  | `Y` yes, `N` no | Process Now |
+| `ad_package_imp_proc_uu` | AD_Package_Imp_Proc_UU | character varying(36) |  |  | AD_Package_Imp_Proc_UU; default `NULL::character varying` |
+| `dateprocessed` | Date Processed | timestamp without time zone |  |  | Date Processed |
+| `p_msg` | Process Message | character varying(2000) |  |  | Process Message; default `NULL::character varying` |
+| `name` | Name | character varying(500) | yes |  | Alphanumeric identifier of the entity |
+
+key is given for 1 of 17 rows only: `ad_package_imp_proc_id` (PK).
 
 ## Keys and references
 
@@ -60,6 +62,15 @@ _None._
 erDiagram
   AD_PACKAGE_IMP_PROC ||--o{ AD_PACKAGE_IMP : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `AD_PACKAGE_SOURCE_TYPE` | `File` | File |
+| `AD_PACKAGE_SOURCE_TYPE` | `WS` | WebService |
 
 ## How it changes
 
@@ -91,8 +102,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | AD_PACKAGE_IMP_PROC_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_package_imp_proc.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

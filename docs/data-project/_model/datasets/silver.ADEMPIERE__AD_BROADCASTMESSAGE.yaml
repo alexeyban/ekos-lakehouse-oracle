@@ -131,7 +131,7 @@ columns:
   - O
   rules:
   - id: DQ-1051
-    expression: BROADCASTFREQUENCY IN ('A', 'E', 'J', 'O')
+    expression: BROADCASTFREQUENCY is one of A Until Acknowledge, E Until Expiration, J Just Once, O Until Expiration or Acknowledge
     dimension: Validity
   - id: DQ-1052
     expression: BROADCASTFREQUENCY IS NOT NULL
@@ -152,7 +152,7 @@ columns:
   - L
   rules:
   - id: DQ-1053
-    expression: BROADCASTTYPE IN ('I', 'IL', 'L')
+    expression: BROADCASTTYPE is one of I Immediate, IL Immediate + Login, L Login
     dimension: Validity
   - id: DQ-1054
     expression: BROADCASTTYPE IS NOT NULL
@@ -201,7 +201,7 @@ columns:
   - U
   rules:
   - id: DQ-1060
-    expression: TARGET IN ('C', 'E', 'R', 'U')
+    expression: TARGET is one of C Client, E Everybody, R Role, U User
     dimension: Validity
   - id: DQ-1061
     expression: TARGET IS NOT NULL

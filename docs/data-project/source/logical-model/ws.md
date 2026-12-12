@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.3d4105
+version: 2.d20e62
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — WS
@@ -70,7 +70,7 @@ erDiagram
   WS_WEBSERVICE_PARA {
     text constantvalue "Constant Value"
     text parametername "Parameter Name"
-    text parametertype "Parameter Type"
+    code parametertype "Parameter Type"
     identifier ws_webservice_para_id PK "Web Service Parameters"
     identifier ws_webservicetype_id FK "Web Service Type"
     text ws_webservice_para_uu "WS_WebService_Para_UU"
@@ -83,3 +83,5 @@ erDiagram
   WS_WEBSERVICETYPE ||--o{ WS_WEBSERVICETYPEACCESS : "Web Service Type"
   WS_WEBSERVICETYPE ||--o{ WS_WEBSERVICE_PARA : "Web Service Type"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [WS_WEBSERVICE_PARA.parametertype](../../source/data-model/ws/ws_webservice_para.md#codes).

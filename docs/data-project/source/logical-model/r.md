@@ -7,11 +7,11 @@ doc_id: DM-SRC-LOG
 purpose: "Entities, attributes, relationships and cardinality of the source, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.c6ed38
+version: 2.fa6250
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Logical model — R
@@ -80,7 +80,7 @@ erDiagram
     identifier c_project_id FK "Project"
     text statisticsinfo "Statistics"
     text profileinfo "Profile"
-    text systemstatus "System Status"
+    code systemstatus "System Status"
     text r_issueproject_uu "R_IssueProject_UU"
   }
   R_ISSUERECOMMENDATION {
@@ -105,7 +105,7 @@ erDiagram
     text dbaddress "DB Address"
     text statisticsinfo "Statistics"
     text profileinfo "Profile"
-    text systemstatus "System Status"
+    code systemstatus "System Status"
     identifier a_asset_id FK "Asset"
     text r_issuesystem_uu "R_IssueSystem_UU"
   }
@@ -143,11 +143,11 @@ erDiagram
     identifier r_status_id FK "Status"
     identifier r_resolution_id FK "Resolution"
     identifier r_requestrelated_id FK "Related Request"
-    text priority "Priority"
-    text priorityuser "User Importance"
-    text duetype "Due type"
+    code priority "Priority"
+    code priorityuser "User Importance"
+    code duetype "Due type"
     text summary "Summary"
-    text confidentialtype "Confidentiality"
+    code confidentialtype "Confidentiality"
     flag isescalated "Escalated"
     flag isselfservice "Self-Service"
     identifier salesrep_id "Sales Representative"
@@ -173,9 +173,9 @@ erDiagram
     amount requestamt "Request Amount"
     identifier r_mailtext_id FK "Mail Template"
     text result "Result"
-    text confidentialtypeentry "Entry Confidentiality"
+    code confidentialtypeentry "Entry Confidentiality"
     identifier r_standardresponse_id FK "Standard Response"
-    text nextaction "Next action"
+    code nextaction "Next action"
     timestamp datenextaction "Date Next Action"
     timestamp starttime "Start Time"
     timestamp endtime "End Time"
@@ -187,7 +187,7 @@ erDiagram
     timestamp closedate "Close Date"
     identifier c_invoicerequest_id FK "Request Invoice"
     identifier m_changerequest_id FK "Change Request"
-    text taskstatus "Task Status"
+    code taskstatus "Task Status"
     quantity qtyplan "Quantity Plan"
     timestamp datecompleteplan "Complete Plan"
     timestamp datestartplan "Start Plan"
@@ -204,12 +204,12 @@ erDiagram
     identifier r_resolution_id FK "Resolution"
     identifier salesrep_id "Sales Representative"
     identifier ad_role_id FK "Role"
-    text isescalated "Escalated"
+    code isescalated "Escalated"
     flag isinvoiced "Invoiced"
-    text confidentialtype "Confidentiality"
-    text isselfservice "Self-Service"
-    text priority "Priority"
-    text priorityuser "User Importance"
+    code confidentialtype "Confidentiality"
+    code isselfservice "Self-Service"
+    code priority "Priority"
+    code priorityuser "User Importance"
     identifier c_bpartner_id FK "Business Partner"
     identifier ad_user_id FK "User/Contact"
     identifier c_order_id FK "Order"
@@ -225,7 +225,7 @@ erDiagram
     identifier m_inout_id FK "Shipment/Receipt"
     identifier m_rma_id FK "RMA"
     text nullcolumns "Null Columns"
-    text taskstatus "Task Status"
+    code taskstatus "Task Status"
     timestamp datecompleteplan "Complete Plan"
     quantity qtyplan "Quantity Plan"
     quantity qtyspent "Quantity Used"
@@ -271,7 +271,7 @@ erDiagram
     flag isemailwhendue "EMail when Due"
     flag isinvoiced "Invoiced"
     number autoduedatedays "Auto Due Date Days"
-    text confidentialtype "Confidentiality"
+    code confidentialtype "Confidentiality"
     flag isautochangerequest "Create Change Request"
     flag isconfidentialinfo "Confidential Info"
     identifier r_statuscategory_id FK "Status Category"
@@ -289,7 +289,7 @@ erDiagram
   R_REQUESTUPDATE {
     identifier r_requestupdate_id PK "Request Update"
     identifier r_request_id FK "Request"
-    text confidentialtypeentry "Entry Confidentiality"
+    code confidentialtypeentry "Entry Confidentiality"
     timestamp starttime "Start Time"
     timestamp endtime "End Time"
     quantity qtyspent "Quantity Used"
@@ -370,3 +370,5 @@ erDiagram
   R_STATUS |o--o{ R_STATUS : "Next Status"
   R_STATUSCATEGORY ||--o{ R_STATUS : "Status Category"
 ```
+
+**Coded columns** (their values and meanings are on the table page): [R_ISSUEPROJECT.systemstatus](../../source/data-model/r/r_issueproject.md#codes), [R_ISSUESYSTEM.systemstatus](../../source/data-model/r/r_issuesystem.md#codes), [R_REQUEST.priority](../../source/data-model/r/r_request.md#codes), [R_REQUEST.priorityuser](../../source/data-model/r/r_request.md#codes), [R_REQUEST.duetype](../../source/data-model/r/r_request.md#codes), [R_REQUEST.confidentialtype](../../source/data-model/r/r_request.md#codes), [R_REQUEST.confidentialtypeentry](../../source/data-model/r/r_request.md#codes), [R_REQUEST.nextaction](../../source/data-model/r/r_request.md#codes), [R_REQUEST.taskstatus](../../source/data-model/r/r_request.md#codes), [R_REQUESTACTION.isescalated](../../source/data-model/r/r_requestaction.md#codes), [R_REQUESTACTION.confidentialtype](../../source/data-model/r/r_requestaction.md#codes), [R_REQUESTACTION.isselfservice](../../source/data-model/r/r_requestaction.md#codes), [R_REQUESTACTION.priority](../../source/data-model/r/r_requestaction.md#codes), [R_REQUESTACTION.priorityuser](../../source/data-model/r/r_requestaction.md#codes), [R_REQUESTACTION.taskstatus](../../source/data-model/r/r_requestaction.md#codes), [R_REQUESTTYPE.confidentialtype](../../source/data-model/r/r_requesttype.md#codes), [R_REQUESTUPDATE.confidentialtypeentry](../../source/data-model/r/r_requestupdate.md#codes).

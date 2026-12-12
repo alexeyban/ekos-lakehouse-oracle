@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.bbdf59
+version: 2.83881d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_RECENTITEM
 
+The silver table `silver_ADEMPIERE.AD_RECENTITEM` holds the source table `ADEMPIERE.AD_RECENTITEM` cleaned and typed for use: 16 column(s) checked by 16 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_RECENTITEM](../../../source/tables/adempiere.ad_recentitem.md) |
+| Source | [ADEMPIERE.AD_RECENTITEM](../../../source/data-model/ad/ad_recentitem.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_RECENTITEM` |
 | Relation | `silver_ADEMPIERE.AD_RECENTITEM` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_RECENTITEM.sql` |
@@ -26,45 +28,45 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_RECENTITEM.AD_CLIENT_ID](../../../source/tables/adempiere.ad_recentitem.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_RECENTITEM.AD_ORG_ID](../../../source/tables/adempiere.ad_recentitem.md) | `latest."ad_org_id"` |
-| `AD_RECENTITEM_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_RECENTITEM.AD_RECENTITEM_ID](../../../source/tables/adempiere.ad_recentitem.md) | `latest."ad_recentitem_id"` |
-| `AD_ROLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_RECENTITEM.AD_ROLE_ID](../../../source/tables/adempiere.ad_recentitem.md) | `latest."ad_role_id"` |
-| `AD_TAB_ID` | `bigint` |  | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID" | [ADEMPIERE.AD_RECENTITEM.AD_TAB_ID](../../../source/tables/adempiere.ad_recentitem.md) | `latest."ad_tab_id"` |
-| `AD_TABLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_RECENTITEM.AD_TABLE_ID](../../../source/tables/adempiere.ad_recentitem.md) | `latest."ad_table_id"` |
-| `AD_USER_ID` | `bigint` |  | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_RECENTITEM.AD_USER_ID](../../../source/tables/adempiere.ad_recentitem.md) | `latest."ad_user_id"` |
-| `AD_WINDOW_ID` | `bigint` |  | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID" | [ADEMPIERE.AD_RECENTITEM.AD_WINDOW_ID](../../../source/tables/adempiere.ad_recentitem.md) | `latest."ad_window_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_RECENTITEM.CREATED](../../../source/tables/adempiere.ad_recentitem.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_RECENTITEM.CREATEDBY](../../../source/tables/adempiere.ad_recentitem.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_RECENTITEM.ISACTIVE](../../../source/tables/adempiere.ad_recentitem.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `RECORD_ID` | `bigint` |  |  | [ADEMPIERE.AD_RECENTITEM.RECORD_ID](../../../source/tables/adempiere.ad_recentitem.md) | `latest."record_id"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_RECENTITEM.UPDATED](../../../source/tables/adempiere.ad_recentitem.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_RECENTITEM.UPDATEDBY](../../../source/tables/adempiere.ad_recentitem.md) | `latest."updatedby"` |
-| `AD_RECENTITEM_UU` | `varchar` |  |  | [ADEMPIERE.AD_RECENTITEM.AD_RECENTITEM_UU](../../../source/tables/adempiere.ad_recentitem.md) | `latest."ad_recentitem_uu"` |
-| `RECORD_UU` | `varchar` |  |  | [ADEMPIERE.AD_RECENTITEM.RECORD_UU](../../../source/tables/adempiere.ad_recentitem.md) | `latest."record_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_RECENTITEM.AD_CLIENT_ID](../../../source/data-model/ad/ad_recentitem.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_RECENTITEM.AD_ORG_ID](../../../source/data-model/ad/ad_recentitem.md) | `latest."ad_org_id"` |
+| `AD_RECENTITEM_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_RECENTITEM.AD_RECENTITEM_ID](../../../source/data-model/ad/ad_recentitem.md) | `latest."ad_recentitem_id"` |
+| `AD_ROLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_RECENTITEM.AD_ROLE_ID](../../../source/data-model/ad/ad_recentitem.md) | `latest."ad_role_id"` |
+| `AD_TAB_ID` | `bigint` | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID" | [ADEMPIERE.AD_RECENTITEM.AD_TAB_ID](../../../source/data-model/ad/ad_recentitem.md) | `latest."ad_tab_id"` |
+| `AD_TABLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_RECENTITEM.AD_TABLE_ID](../../../source/data-model/ad/ad_recentitem.md) | `latest."ad_table_id"` |
+| `AD_USER_ID` | `bigint` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_RECENTITEM.AD_USER_ID](../../../source/data-model/ad/ad_recentitem.md) | `latest."ad_user_id"` |
+| `AD_WINDOW_ID` | `bigint` | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID" | [ADEMPIERE.AD_RECENTITEM.AD_WINDOW_ID](../../../source/data-model/ad/ad_recentitem.md) | `latest."ad_window_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_RECENTITEM.CREATED](../../../source/data-model/ad/ad_recentitem.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_RECENTITEM.CREATEDBY](../../../source/data-model/ad/ad_recentitem.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_RECENTITEM.ISACTIVE](../../../source/data-model/ad/ad_recentitem.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `RECORD_ID` | `bigint` |  | [ADEMPIERE.AD_RECENTITEM.RECORD_ID](../../../source/data-model/ad/ad_recentitem.md) | `latest."record_id"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_RECENTITEM.UPDATED](../../../source/data-model/ad/ad_recentitem.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_RECENTITEM.UPDATEDBY](../../../source/data-model/ad/ad_recentitem.md) | `latest."updatedby"` |
+| `AD_RECENTITEM_UU` | `varchar` |  | [ADEMPIERE.AD_RECENTITEM.AD_RECENTITEM_UU](../../../source/data-model/ad/ad_recentitem.md) | `latest."ad_recentitem_uu"` |
+| `RECORD_UU` | `varchar` |  | [ADEMPIERE.AD_RECENTITEM.RECORD_UU](../../../source/data-model/ad/ad_recentitem.md) | `latest."record_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_RECENTITEM_ID` | unique | primary-key | the source's primary key | — |
-| `AD_RECENTITEM_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADRECENTITEM | — |
-| `AD_TAB_ID` | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID" | foreign-key | foreign key ADTAB_ADRECENTITEM | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADRECENTITEM | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADRECENTITEM | — |
-| `AD_WINDOW_ID` | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID" | foreign-key | foreign key ADWINDOW_ADRECENTITEM | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_RECENTITEM_ID` | unique | primary-key | the source's primary key |
+| `AD_RECENTITEM_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADRECENTITEM |
+| `AD_TAB_ID` | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID" | foreign-key | foreign key ADTAB_ADRECENTITEM |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADRECENTITEM |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADRECENTITEM |
+| `AD_WINDOW_ID` | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID" | foreign-key | foreign key ADWINDOW_ADRECENTITEM |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

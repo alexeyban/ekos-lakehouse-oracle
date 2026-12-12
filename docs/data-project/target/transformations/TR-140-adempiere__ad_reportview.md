@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.979224
+version: 2.7d1b2a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-140 ADEMPIERE__AD_REPORTVIEW
 
+How `silver_ADEMPIERE.AD_REPORTVIEW` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-140 |
-| Input | `bronze_idem_ADEMPIERE.AD_REPORTVIEW` (from [ADEMPIERE.AD_REPORTVIEW](../../source/tables/adempiere.ad_reportview.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_REPORTVIEW` (from [ADEMPIERE.AD_REPORTVIEW](../../source/data-model/ad/ad_reportview.md)) |
 | Output | `silver_ADEMPIERE.AD_REPORTVIEW` — [model page](../../target/silver/tables/adempiere__ad_reportview.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1839 | `silver_ADEMPIERE.AD_REPORTVIEW` has one row per `AD_REPORTVIEW_ID`. | unique: not run |
-| CON-3025 | `ADEMPIERE__AD_REPORTVIEW`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3026 | `ADEMPIERE__AD_REPORTVIEW`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-993 | `silver_ADEMPIERE.AD_REPORTVIEW`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REPORTVIEW_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-1534 | `silver_ADEMPIERE.AD_REPORTVIEW`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_REPORTVIEW_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2380 | `silver_ADEMPIERE.AD_REPORTVIEW` has one row per `AD_REPORTVIEW_ID`. | unique: not run |
+| CON-3566 | `ADEMPIERE__AD_REPORTVIEW`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-3567 | `ADEMPIERE__AD_REPORTVIEW`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_reportview-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

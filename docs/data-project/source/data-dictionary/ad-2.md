@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.cff343
+version: 2.c010d4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — AD (2 of 5)
@@ -34,7 +34,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_IMPFORMAT_ROW](../../source/data-model/ad/ad_impformat_row.md) | `ad_column_id` | numeric(10,0) | no | identifier | Column | Column in the table | → [AD_COLUMN](../../source/data-model/ad/ad_column.md) |
 | [AD_IMPFORMAT_ROW](../../source/data-model/ad/ad_impformat_row.md) | `startno` | numeric(10,0) | yes | number | Start No | Starting number/position |  |
 | [AD_IMPFORMAT_ROW](../../source/data-model/ad/ad_impformat_row.md) | `endno` | numeric(10,0) | yes | number | End No | End No |  |
-| [AD_IMPFORMAT_ROW](../../source/data-model/ad/ad_impformat_row.md) | `datatype` | character(1) | no | text | Data Type | Type of data |  |
+| [AD_IMPFORMAT_ROW](../../source/data-model/ad/ad_impformat_row.md) | `datatype` | character(1) | no | code | Data Type | Type of data | `C` = Constant; `D` = Date; `N` = Number; `S` = String |
 | [AD_IMPFORMAT_ROW](../../source/data-model/ad/ad_impformat_row.md) | `dataformat` | character varying(20) | yes | text | Data Format | Format String in Java Notation, e.g. ddMMyy |  |
 | [AD_IMPFORMAT_ROW](../../source/data-model/ad/ad_impformat_row.md) | `decimalpoint` | character(1) | no | text | Decimal Point | Decimal Point in the data file - if any |  |
 | [AD_IMPFORMAT_ROW](../../source/data-model/ad/ad_impformat_row.md) | `divideby100` | character(1) | no | flag | Divide by 100 | Divide number by 100 to get correct amount | `Y`, `N`<br>check `divideby100 = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -61,7 +61,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_IMPORTTEMPLATE](../../source/data-model/ad/ad_importtemplate.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [AD_IMPORTTEMPLATE](../../source/data-model/ad/ad_importtemplate.md) | `separatorchar` | character varying(1) | no | text | Separator Character | Separator Character |  |
 | [AD_IMPORTTEMPLATE](../../source/data-model/ad/ad_importtemplate.md) | `quotechar` | character varying(1) | no | text | Quote Char | Quote Char |  |
-| [AD_IMPORTTEMPLATE](../../source/data-model/ad/ad_importtemplate.md) | `importtemplatetype` | character varying(4) | no | text | Import Template Type | Import Template Type |  |
+| [AD_IMPORTTEMPLATE](../../source/data-model/ad/ad_importtemplate.md) | `importtemplatetype` | character varying(4) | no | code | Import Template Type | Import Template Type | `CSV` = Comma-separated values (CSV); `XLS` = XLS; `XLSX` = Excel (XLS/XLSX) |
 | [AD_IMPORTTEMPLATEACCESS](../../source/data-model/ad/ad_importtemplateaccess.md) | `ad_client_id` | numeric(10,0) | yes | identifier | Tenant | Tenant for this installation. | → [AD_CLIENT](../../source/data-model/ad/ad_client.md) |
 | [AD_IMPORTTEMPLATEACCESS](../../source/data-model/ad/ad_importtemplateaccess.md) | `ad_importtemplateaccess_id` | numeric(10,0) | no | identifier | Import Template Access | Import Template Access |  |
 | [AD_IMPORTTEMPLATEACCESS](../../source/data-model/ad/ad_importtemplateaccess.md) | `ad_importtemplateaccess_uu` | character varying(36) | yes | text | AD_ImportTemplateAccess_UU | AD_ImportTemplateAccess_UU |  |
@@ -115,7 +115,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_INFOCOLUMN](../../source/data-model/ad/ad_infocolumn.md) | `iscentrallymaintained` | character(1) | no | flag | Centrally maintained | Information maintained in System Element table | `Y`, `N`<br>check `iscentrallymaintained = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_INFOCOLUMN](../../source/data-model/ad/ad_infocolumn.md) | `displaylogic` | character varying(2000) | yes | text | Display Logic | If the Field is displayed, the result determines if the field is actually displayed |  |
 | [AD_INFOCOLUMN](../../source/data-model/ad/ad_infocolumn.md) | `columnname` | character varying(63) | no | text | DB Column Name | Name of the column in the database |  |
-| [AD_INFOCOLUMN](../../source/data-model/ad/ad_infocolumn.md) | `queryoperator` | character varying(10) | yes | text | Query Operator | Operator for database query |  |
+| [AD_INFOCOLUMN](../../source/data-model/ad/ad_infocolumn.md) | `queryoperator` | character varying(10) | yes | code | Query Operator | Operator for database query | `!=` = !=; `<` = &lt;; `<=` = &lt;=; `=` = =; `>` = &gt;; `>=` = &gt;=; `LIKE` = Full Like; `Like` = Like |
 | [AD_INFOCOLUMN](../../source/data-model/ad/ad_infocolumn.md) | `queryfunction` | character varying(255) | yes | text | Query Function | Database function for query |  |
 | [AD_INFOCOLUMN](../../source/data-model/ad/ad_infocolumn.md) | `isidentifier` | character(1) | no | flag | Identifier | This column is part of the record identifier | `Y`, `N`<br>check `isidentifier = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_INFOCOLUMN](../../source/data-model/ad/ad_infocolumn.md) | `seqnoselection` | numeric(10,0) | yes | number | Selection Column Sequence | Selection Column Sequence |  |
@@ -160,7 +160,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_INFOPROCESS](../../source/data-model/ad/ad_infoprocess.md) | `seqno` | numeric(10,0) | no | number | Sequence | Method of ordering records; lowest number comes first |  |
 | [AD_INFOPROCESS](../../source/data-model/ad/ad_infoprocess.md) | `ad_process_id` | numeric(10,0) | no | identifier | Process | Process or Report | → [AD_PROCESS](../../source/data-model/ad/ad_process.md) |
 | [AD_INFOPROCESS](../../source/data-model/ad/ad_infoprocess.md) | `ad_infowindow_id` | numeric(10,0) | yes | identifier | Info Window | Info and search/select Window | → [AD_INFOWINDOW](../../source/data-model/ad/ad_infowindow.md) |
-| [AD_INFOPROCESS](../../source/data-model/ad/ad_infoprocess.md) | `layouttype` | character varying(10) | no | text | Layout Type | Layout type of info process |  |
+| [AD_INFOPROCESS](../../source/data-model/ad/ad_infoprocess.md) | `layouttype` | character varying(10) | no | code | Layout Type | Layout type of info process | `B` = Button; `L` = List; `M` = Menu |
 | [AD_INFOPROCESS](../../source/data-model/ad/ad_infoprocess.md) | `displaylogic` | character varying(2000) | yes | text | Display Logic | If the Field is displayed, the result determines if the field is actually displayed |  |
 | [AD_INFOPROCESS](../../source/data-model/ad/ad_infoprocess.md) | `ad_infocolumn_id` | numeric(10,0) | yes | identifier | Info Column | Info Window Column | → [AD_INFOCOLUMN](../../source/data-model/ad/ad_infocolumn.md) |
 | [AD_INFOPROCESS](../../source/data-model/ad/ad_infoprocess.md) | `entitytype` | character varying(40) | no | identifier | Entity Type | Dictionary Entity Type; Determines ownership and synchronization | → [AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md) |
@@ -275,16 +275,16 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `responsetext` | character varying(2000) | yes | text | Response Text | Request Response Text |  |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `processing` | character(1) | yes | flag | Process Now | Process Now | `Y`, `N` |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `processed` | character(1) | no | flag | Processed | The document has been processed | `Y`, `N`<br>check `processed = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `isvanillasystem` | character(1) | yes | text | Vanilla System | The system was NOT compiled from Source - i.e. standard distribution | check `isvanillasystem = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `isreproducible` | character(1) | yes | text | Reproducible | Problem can re reproduced in Gardenworld | check `isreproducible = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `isvanillasystem` | character(1) | yes | code | Vanilla System | The system was NOT compiled from Source - i.e. standard distribution | `N` = No; `Y` = Yes<br>check `isvanillasystem = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
+| [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `isreproducible` | character(1) | yes | code | Reproducible | Problem can re reproduced in Gardenworld | `N` = No; `Y` = Yes<br>check `isreproducible = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `r_issueknown_id` | numeric(10,0) | yes | identifier | Known Issue | Known Issue | → [R_ISSUEKNOWN](../../source/data-model/r/r_issueknown.md) |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `statisticsinfo` | character varying(255) | yes | text | Statistics | Information to help profiling the system for solving support issues |  |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `profileinfo` | character varying(4000) | yes | text | Profile | Information to help profiling the system for solving support issues |  |
-| [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `systemstatus` | character(1) | no | text | System Status | Status of the system - Support priority depends on system status |  |
+| [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `systemstatus` | character(1) | no | code | System Status | Status of the system - Support priority depends on system status | `E` = Evaluation; `I` = Implementation; `P` = Production |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `r_issueproject_id` | numeric(10,0) | yes | identifier | Issue Project | Implementation Projects | → [R_ISSUEPROJECT](../../source/data-model/r/r_issueproject.md) |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `r_issueuser_id` | numeric(10,0) | yes | identifier | Issue User | User who reported issues | → [R_ISSUEUSER](../../source/data-model/r/r_issueuser.md) |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `r_issuesystem_id` | numeric(10,0) | yes | identifier | Issue System | System creating the issue | → [R_ISSUESYSTEM](../../source/data-model/r/r_issuesystem.md) |
-| [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `issuesource` | character(1) | yes | text | Source | Issue Source |  |
+| [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `issuesource` | character(1) | yes | code | Source | Issue Source | `B` = Workbench; `D` = Detail; `F` = WorkFlow; `I` = Info; `P` = Process; `R` = Report; `T` = Task; `W` = Window; [and 1 more](../../source/data-model/ad/ad_issue.md#codes) |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `ad_window_id` | numeric(10,0) | yes | identifier | Window | Data entry or display window | → [AD_WINDOW](../../source/data-model/ad/ad_window.md) |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `ad_process_id` | numeric(10,0) | yes | identifier | Process | Process or Report | → [AD_PROCESS](../../source/data-model/ad/ad_process.md) |
 | [AD_ISSUE](../../source/data-model/ad/ad_issue.md) | `ad_form_id` | numeric(10,0) | yes | identifier | Special Form | Special Form | → [AD_FORM](../../source/data-model/ad/ad_form.md) |
@@ -461,7 +461,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_MENU](../../source/data-model/ad/ad_menu.md) | `issummary` | character(1) | no | flag | Summary Level | This is a summary entity | `Y`, `N` |
 | [AD_MENU](../../source/data-model/ad/ad_menu.md) | `issotrx` | character(1) | no | flag | Sales Transaction | This is a Sales Transaction | `Y`, `N`<br>check `issotrx = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_MENU](../../source/data-model/ad/ad_menu.md) | `isreadonly` | character(1) | no | flag | Read Only | Field is read only | `Y`, `N`<br>check `isreadonly = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [AD_MENU](../../source/data-model/ad/ad_menu.md) | `action` | character(1) | yes | text | Action | Indicates the Action to be performed |  |
+| [AD_MENU](../../source/data-model/ad/ad_menu.md) | `action` | character(1) | yes | code | Action | Indicates the Action to be performed | `B` = Workbench; `D` = Detail; `F` = WorkFlow; `I` = Info; `P` = Process; `R` = Report; `T` = Task; `W` = Window; [and 1 more](../../source/data-model/ad/ad_menu.md#codes) |
 | [AD_MENU](../../source/data-model/ad/ad_menu.md) | `ad_window_id` | numeric(10,0) | yes | identifier | Window | Data entry or display window | → [AD_WINDOW](../../source/data-model/ad/ad_window.md) |
 | [AD_MENU](../../source/data-model/ad/ad_menu.md) | `ad_workflow_id` | numeric(10,0) | yes | identifier | Workflow | Workflow or combination of tasks | → [AD_WORKFLOW](../../source/data-model/ad/ad_workflow.md) |
 | [AD_MENU](../../source/data-model/ad/ad_menu.md) | `ad_task_id` | numeric(10,0) | yes | identifier | OS Task | Operation System Task | → [AD_TASK](../../source/data-model/ad/ad_task.md) |
@@ -497,7 +497,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_MESSAGE](../../source/data-model/ad/ad_message.md) | `value` | character varying(255) | no | text | Search Key | Search key for the record in the format required - must be unique |  |
 | [AD_MESSAGE](../../source/data-model/ad/ad_message.md) | `msgtext` | character varying(2000) | no | text | Message Text | Textual Informational, Menu or Error Message |  |
 | [AD_MESSAGE](../../source/data-model/ad/ad_message.md) | `msgtip` | character varying(2000) | yes | text | Message Tip | Additional tip or help for this message |  |
-| [AD_MESSAGE](../../source/data-model/ad/ad_message.md) | `msgtype` | character(1) | no | text | Message Type | Type of message (Informational, Menu or Error) |  |
+| [AD_MESSAGE](../../source/data-model/ad/ad_message.md) | `msgtype` | character(1) | no | code | Message Type | Type of message (Informational, Menu or Error) | `E` = Error; `I` = Information; `M` = Menu |
 | [AD_MESSAGE](../../source/data-model/ad/ad_message.md) | `entitytype` | character varying(40) | no | identifier | Entity Type | Dictionary Entity Type; Determines ownership and synchronization | → [AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md) |
 | [AD_MESSAGE](../../source/data-model/ad/ad_message.md) | `ad_message_uu` | character varying(36) | yes | text | AD_Message_UU | AD_Message_UU |  |
 | [AD_MESSAGE_TRL](../../source/data-model/ad/ad_message_trl.md) | `ad_message_id` | numeric(10,0) | no | identifier |  |  | → [AD_MESSAGE](../../source/data-model/ad/ad_message.md) |
@@ -526,7 +526,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_MIGRATIONSCRIPT](../../source/data-model/ad/ad_migrationscript.md) | `reference` | character varying(2000) | yes | text | Reference | Reference for this record |  |
 | [AD_MIGRATIONSCRIPT](../../source/data-model/ad/ad_migrationscript.md) | `releaseno` | character varying(10) | no | text | Release No | Internal Release Number |  |
 | [AD_MIGRATIONSCRIPT](../../source/data-model/ad/ad_migrationscript.md) | `scriptroll` | character(1) | yes | text | Roll the Script | Roll the Script |  |
-| [AD_MIGRATIONSCRIPT](../../source/data-model/ad/ad_migrationscript.md) | `status` | character(2) | no | text | Status | Status of the currently running check |  |
+| [AD_MIGRATIONSCRIPT](../../source/data-model/ad/ad_migrationscript.md) | `status` | character(2) | no | code | Status | Status of the currently running check | `CO` = Completed; `ER` = Error; `IP` = In Progress |
 | [AD_MIGRATIONSCRIPT](../../source/data-model/ad/ad_migrationscript.md) | `url` | character varying(2000) | yes | text | URL | Full URL address - e.g. http://www.idempiere.org |  |
 | [AD_MIGRATIONSCRIPT](../../source/data-model/ad/ad_migrationscript.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [AD_MIGRATIONSCRIPT](../../source/data-model/ad/ad_migrationscript.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
@@ -659,12 +659,12 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
-| [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `ad_package_type` | character varying(1) | yes | text | Package Type | Package Type |  |
+| [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `ad_package_type` | character varying(1) | yes | code | Package Type | Package Type | `L` = Local Transfer; `R` = Remote Transfer; `X` = XML File |
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `email` | character varying(30) | yes | text | EMail Address | Electronic Mail Address |  |
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `instructions` | character varying(1000) | yes | text | Instructions | Instructions |  |
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `processed` | character(1) | yes | flag | Processed | The document has been processed | `Y`, `N` |
-| [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `releaseno` | character varying(20) | yes | text | Release No | Internal Release Number |  |
+| [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `releaseno` | character varying(20) | yes | code | Release No | Internal Release Number | `Release 2.5.2a` = Release 2.5.2a; `Release 2.5.2b` = Release 2.5.2b; `Release 2.5.2c` = Release 2.5.2c; `Release 2.5.2d` = Release 2.5.2d; `Release 2.5.2e` = Release 2.5.2e; `Release 2.5.3a` = Release 2.5.3a; `Release 2.5.3b` = Release 2.5.3b; `Release 3.1.0` = Release 3.1.0; [and 3 more](../../source/data-model/ad/ad_package_exp.md#codes) |
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `version` | character varying(20) | yes | text | Version | Version of the table definition |  |
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `username` | character varying(30) | yes | text | User Name | User Name |  |
 | [AD_PACKAGE_EXP](../../source/data-model/ad/ad_package_exp.md) | `processing` | character(1) | no | flag | Process Now | Process Now | `Y`, `N` |
@@ -726,11 +726,11 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `destination_filename` | character varying(255) | yes | text | Destination_FileName | Destination_FileName |  |
 | [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `destination_directory` | character varying(255) | yes | text | Destination_Directory | Destination_Directory |  |
 | [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `description` | character varying(1000) | yes | text | Description | Optional short description of the record |  |
-| [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `dbtype` | character varying(22) | yes | text | DB Type | DB Type |  |
-| [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `type` | character varying(10) | no | text | Type | Type of Validation (SQL, Java Script, Java Language) |  |
+| [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `dbtype` | character varying(22) | yes | code | DB Type | DB Type | `ALL` = All Database Types; `DB2` = DB2; `Firebird` = Firebird; `MySQL` = MySQL; `Oracle` = Oracle; `Postgres` = Postgres; `SQL` = SQL Server; `Sybase` = Sybase |
+| [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `type` | character varying(10) | no | code | Type | Type of Validation (SQL, Java Script, Java Language) | `B` = Workbench; `C` = File - Code or other; `D` = Data; `DS` = Data Single; `ET` = Entity Type; `F` = Workflow; `IMP` = Import Format; `IW` = Info Window; [and 17 more](../../source/data-model/ad/ad_package_exp_detail.md#codes) |
 | [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `target_directory` | character varying(255) | yes | text | Target_Directory | Target_Directory |  |
 | [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `sqlstatement` | character varying(4000) | yes | text | SQL Expression/Statement | SQL Expression/Statement |  |
-| [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `releaseno` | character varying(20) | yes | text | Release No | Internal Release Number |  |
+| [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `releaseno` | character varying(20) | yes | code | Release No | Internal Release Number | `Release 2.5.2a` = Release 2.5.2a; `Release 2.5.2b` = Release 2.5.2b; `Release 2.5.2c` = Release 2.5.2c; `Release 2.5.2d` = Release 2.5.2d; `Release 2.5.2e` = Release 2.5.2e; `Release 2.5.3a` = Release 2.5.3a; `Release 2.5.3b` = Release 2.5.3b; `Release 3.1.0` = Release 3.1.0; [and 3 more](../../source/data-model/ad/ad_package_exp_detail.md#codes) |
 | [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `processing` | character(1) | no | flag | Process Now | Process Now | `Y`, `N` |
 | [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `processed` | character(1) | yes | flag | Processed | The document has been processed | `Y`, `N` |
 | [AD_PACKAGE_EXP_DETAIL](../../source/data-model/ad/ad_package_exp_detail.md) | `name2` | character varying(60) | yes | text | Name 2 | Additional Name |  |
@@ -848,7 +848,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PACKAGE_IMP_PROC](../../source/data-model/ad/ad_package_imp_proc.md) | `ad_override_dict` | character(1) | yes | flag | Update System Maintained Application Dictionary | Update System Maintained Application Dictionary | `Y`, `N` |
 | [AD_PACKAGE_IMP_PROC](../../source/data-model/ad/ad_package_imp_proc.md) | `ad_package_dir` | character varying(255) | yes | text | Package Directory | Package directory, default to AdempiereHome/packages |  |
 | [AD_PACKAGE_IMP_PROC](../../source/data-model/ad/ad_package_imp_proc.md) | `ad_package_source` | character varying(255) | yes | text | Package Source | Fully qualified package source file name |  |
-| [AD_PACKAGE_IMP_PROC](../../source/data-model/ad/ad_package_imp_proc.md) | `ad_package_source_type` | character varying(10) | no | text | Package Source Type | Type of package source - file, ftp, webservice etc |  |
+| [AD_PACKAGE_IMP_PROC](../../source/data-model/ad/ad_package_imp_proc.md) | `ad_package_source_type` | character varying(10) | no | code | Package Source Type | Type of package source - file, ftp, webservice etc | `File` = File; `WS` = WebService |
 | [AD_PACKAGE_IMP_PROC](../../source/data-model/ad/ad_package_imp_proc.md) | `processing` | character(1) | yes | flag | Process Now | Process Now | `Y`, `N` |
 | [AD_PACKAGE_IMP_PROC](../../source/data-model/ad/ad_package_imp_proc.md) | `ad_package_imp_proc_uu` | character varying(36) | yes | text | AD_Package_Imp_Proc_UU | AD_Package_Imp_Proc_UU |  |
 | [AD_PACKAGE_IMP_PROC](../../source/data-model/ad/ad_package_imp_proc.md) | `dateprocessed` | timestamp without time zone | yes | timestamp | Date Processed | Date Processed |  |
@@ -877,7 +877,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PASSWORDRESETTOKEN](../../source/data-model/ad/ad_passwordresettoken.md) | `EMail` | VARCHAR(60) | no | text | EMail Address | Electronic Mail Address |  |
 | [AD_PASSWORDRESETTOKEN](../../source/data-model/ad/ad_passwordresettoken.md) | `Expiration` | TIMESTAMP | no | timestamp | Expire On | Expire On |  |
 | [AD_PASSWORDRESETTOKEN](../../source/data-model/ad/ad_passwordresettoken.md) | `IsActive` | CHAR(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `IsActive IN ('Y', 'N')` |
-| [AD_PASSWORDRESETTOKEN](../../source/data-model/ad/ad_passwordresettoken.md) | `TokenStatus` | CHAR(1) | no | text | Token Status | Token Status |  |
+| [AD_PASSWORDRESETTOKEN](../../source/data-model/ad/ad_passwordresettoken.md) | `TokenStatus` | CHAR(1) | no | code | Token Status | Token Status | `C` = Completed; `N` = Cancelled; `P` = Pending; `V` = Verified; `X` = Expired |
 | [AD_PASSWORDRESETTOKEN](../../source/data-model/ad/ad_passwordresettoken.md) | `Updated` | TIMESTAMP | no | timestamp | Updated | Date this record was updated |  |
 | [AD_PASSWORDRESETTOKEN](../../source/data-model/ad/ad_passwordresettoken.md) | `UpdatedBy` | NUMERIC(10) | no | number | Updated By | User who updated this records |  |
 | [AD_PASSWORDRESETTOKEN](../../source/data-model/ad/ad_passwordresettoken.md) | `VerifiedTokenExpires` | TIMESTAMP | yes | timestamp | Verified Token Expires | Deadline to submit the new password after verifying |  |
@@ -938,7 +938,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PINSTANCE](../../source/data-model/ad/ad_pinstance.md) | `isactive` | character(1) | yes | flag | Active | The record is active in the system | `Y`, `N` |
 | [AD_PINSTANCE](../../source/data-model/ad/ad_pinstance.md) | `ad_pinstance_uu` | character varying(36) | yes | text | AD_PInstance_UU | AD_PInstance_UU |  |
 | [AD_PINSTANCE](../../source/data-model/ad/ad_pinstance.md) | `isrunasjob` | character(1) | yes | flag | Run as Job | Run as Job | `Y`, `N` |
-| [AD_PINSTANCE](../../source/data-model/ad/ad_pinstance.md) | `notificationtype` | character varying(2) | yes | text | Notification Type | Type of Notifications |  |
+| [AD_PINSTANCE](../../source/data-model/ad/ad_pinstance.md) | `notificationtype` | character varying(2) | yes | code | Notification Type | Type of Notifications | `B` = EMail+Notice; `E` = EMail; `N` = Notice; `X` = None |
 | [AD_PINSTANCE](../../source/data-model/ad/ad_pinstance.md) | `name` | character varying(60) | yes | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_PINSTANCE](../../source/data-model/ad/ad_pinstance.md) | `reporttype` | character varying(5) | yes | text | Report Type | Report Type |  |
 | [AD_PINSTANCE](../../source/data-model/ad/ad_pinstance.md) | `ad_printformat_id` | numeric(10,0) | yes | identifier | Print Format | Data Print Format | → [AD_PRINTFORMAT](../../source/data-model/ad/ad_printformat.md) |
@@ -995,7 +995,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PREFERENCE](../../source/data-model/ad/ad_preference.md) | `value` | character varying(60) | no | text | Search Key | Search key for the record in the format required - must be unique |  |
 | [AD_PREFERENCE](../../source/data-model/ad/ad_preference.md) | `ad_preference_uu` | character varying(36) | yes | text | AD_Preference_UU | AD_Preference_UU |  |
 | [AD_PREFERENCE](../../source/data-model/ad/ad_preference.md) | `ad_process_id` | numeric(10,0) | yes | identifier | Process | Process or Report | → [AD_PROCESS](../../source/data-model/ad/ad_process.md) |
-| [AD_PREFERENCE](../../source/data-model/ad/ad_preference.md) | `preferencefor` | character(1) | no | text | Preference For | Type of preference, it can window, info window or parameter process |  |
+| [AD_PREFERENCE](../../source/data-model/ad/ad_preference.md) | `preferencefor` | character(1) | no | code | Preference For | Type of preference, it can window, info window or parameter process | `I` = Info Window; `P` = Process; `W` = Window; `X` = Form |
 | [AD_PREFERENCE](../../source/data-model/ad/ad_preference.md) | `ad_infowindow_id` | numeric(10,0) | yes | identifier | Info Window | Info and search/select Window | → [AD_INFOWINDOW](../../source/data-model/ad/ad_infowindow.md) |
 | [AD_PREFERENCE](../../source/data-model/ad/ad_preference.md) | `ad_form_id` | numeric(10,0) | yes | identifier | Special Form | Special Form | → [AD_FORM](../../source/data-model/ad/ad_form.md) |
 | [AD_PRINTCOLOR](../../source/data-model/ad/ad_printcolor.md) | `ad_printcolor_id` | numeric(10,0) | no | identifier | Print Color | Color used for printing and display |  |

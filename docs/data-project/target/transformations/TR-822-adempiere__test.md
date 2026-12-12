@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8ed7a4
+version: 2.f9c8c2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-822 ADEMPIERE__TEST
 
+How `silver_ADEMPIERE.TEST` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-822 |
-| Input | `bronze_idem_ADEMPIERE.TEST` (from [ADEMPIERE.TEST](../../source/tables/adempiere.test.md)) |
+| Input | `bronze_idem_ADEMPIERE.TEST` (from [ADEMPIERE.TEST](../../source/data-model/other/test.md)) |
 | Output | `silver_ADEMPIERE.TEST` — [model page](../../target/silver/tables/adempiere__test.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -40,17 +42,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-531 | `ADEMPIERE__TEST`.`C_BPARTNER_ID`: relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" (from application code). | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| BR-532 | `ADEMPIERE__TEST`.`C_CURRENCY_ID`: relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" (from application code). | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| BR-533 | `ADEMPIERE__TEST`.`C_LOCATION_ID`: relationships → ADEMPIERE__C_LOCATION."C_LOCATION_ID" (from application code). | relationships → ADEMPIERE__C_LOCATION."C_LOCATION_ID": not run |
-| BR-534 | `ADEMPIERE__TEST`.`C_PAYMENT_ID`: relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID" (from application code). | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
-| BR-535 | `ADEMPIERE__TEST`.`C_UOM_ID`: relationships → ADEMPIERE__C_UOM."C_UOM_ID" (from application code). | relationships → ADEMPIERE__C_UOM."C_UOM_ID": not run |
-| BR-536 | `ADEMPIERE__TEST`.`M_LOCATOR_ID`: relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID" (from application code). | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID": not run |
-| BR-537 | `ADEMPIERE__TEST`.`M_PRODUCT_ID`: relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" (from application code). | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-1672 | `silver_ADEMPIERE.TEST`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `TEST_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2515 | `silver_ADEMPIERE.TEST` has one row per `TEST_ID`. | unique: not run |
-| CON-5864 | `ADEMPIERE__TEST`.`ACCOUNT_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-5865 | `ADEMPIERE__TEST`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-2213 | `silver_ADEMPIERE.TEST`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `TEST_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-3056 | `silver_ADEMPIERE.TEST` has one row per `TEST_ID`. | unique: not run |
+| CON-6405 | `ADEMPIERE__TEST`.`ACCOUNT_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
+| CON-6406 | `ADEMPIERE__TEST`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+
+- **7 code assumption rules** of one kind, like `ADEMPIERE__TEST`.`C_BPARTNER_ID`: relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" (from application code) on `C_BPARTNER_ID`, `C_CURRENCY_ID`, `C_LOCATION_ID`, `C_PAYMENT_ID`, `C_UOM_ID`, `M_LOCATOR_ID`, `M_PRODUCT_ID` (CON-531 to CON-537; tests: not run 7).
 
 ## Error handling
 
@@ -64,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__test-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

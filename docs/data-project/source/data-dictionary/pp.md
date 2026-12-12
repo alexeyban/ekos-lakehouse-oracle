@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.54ffbc
+version: 2.0f1a03
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — PP
@@ -34,8 +34,8 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `dateacct` | timestamp without time zone | no | timestamp | Account Date | Accounting Date |  |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
-| [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `docaction` | character(2) | yes | text | Document Action | The targeted status of the document |  |
-| [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `docstatus` | character(2) | yes | text | Document Status | The current status of the document |  |
+| [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `docaction` | character(2) | yes | code | Document Action | The targeted status of the document | `--` = &lt;None&gt;; `AP` = Approve; `CL` = Close; `CO` = Complete; `IN` = Invalidate; `PO` = Post; `PR` = Prepare; `RA` = Reverse - Accrual; [and 6 more](../../source/data-model/pp/pp_cost_collector.md#codes) |
+| [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `docstatus` | character(2) | yes | code | Document Status | The current status of the document | `??` = Unknown; `AP` = Approved; `CL` = Closed; `CO` = Completed; `DR` = Drafted; `IN` = Invalid; `IP` = In Progress; `NA` = Not Approved; [and 4 more](../../source/data-model/pp/pp_cost_collector.md#codes) |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `durationreal` | numeric | yes | number | Duration Real | Duration Real |  |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `isbatchtime` | character(1) | yes | flag | Is Batch Time | Is Batch Time | `Y`, `N`<br>check `isbatchtime = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -62,7 +62,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `user2_id` | numeric(10,0) | yes | identifier | User Element List 2 | User defined list element #2 | → [AD_USER](../../source/data-model/ad/ad_user.md) |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `reversal_id` | numeric(10,0) | yes | identifier | Reversal ID | ID of document reversal | → [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) |
-| [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `costcollectortype` | character varying(3) | no | text | Cost Collector Type | Transaction Type for Manufacturing Management |  |
+| [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `costcollectortype` | character varying(3) | no | code | Cost Collector Type | Transaction Type for Manufacturing Management | `100` = Material Receipt; `110` = Component Issue; `120` = Usage Variance; `130` = Method Change Variance; `140` = Rate Variance; `150` = Mix Variance; `160` = Activity Control |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `issubcontracting` | character(1) | yes | flag | Is Subcontracting | Is Subcontracting | `Y`, `N`<br>check `issubcontracting = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `documentno` | character varying(30) | no | text | Document No | Document sequence number of the document |  |
 | [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) | `processedon` | numeric | yes | number | Processed On | The date+time (expressed in decimal format) when the document has been processed |  |
@@ -94,7 +94,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `datestart` | timestamp without time zone | yes | timestamp | Date Start | Date Start for this Order |  |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `datestartschedule` | timestamp without time zone | yes | timestamp | Date Start Schedule | Scheduled start date for this Order |  |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `description` | character varying(1020) | yes | text | Description | Optional short description of the record |  |
-| [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `docstatus` | character varying(2) | yes | text | Document Status | The current status of the document |  |
+| [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `docstatus` | character varying(2) | yes | code | Document Status | The current status of the document | `??` = Unknown; `AP` = Approved; `CL` = Closed; `CO` = Completed; `DR` = Drafted; `IN` = Invalid; `IP` = In Progress; `NA` = Not Approved; [and 4 more](../../source/data-model/pp/pp_mrp.md#codes) |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `isavailable` | character(1) | yes | flag | Available | Resource is available | `Y`, `N`<br>check `isavailable = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `m_forecastline_id` | numeric(10,0) | yes | identifier | Forecast Line | Forecast Line | → [M_FORECASTLINE](../../source/data-model/m/m_forecastline.md) |
@@ -110,8 +110,8 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `priority` | character varying(10) | yes | text | Priority | Indicates if this request is of a high, medium or low priority. |  |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `qty` | numeric | yes | quantity | Quantity | Quantity |  |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `s_resource_id` | numeric(10,0) | yes | identifier | Resource | Resource | → [S_RESOURCE](../../source/data-model/s/s_resource.md) |
-| [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `ordertype` | character varying(3) | yes | text | Order Type | Type of Order: MRP records grouped by source (Sales Order, Purchase Order, Distribution Order, Requisition) |  |
-| [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `typemrp` | character(1) | yes | text | MRP Type | MRP Type determines whether a record is demand or supply |  |
+| [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `ordertype` | character varying(3) | yes | code | Order Type | Type of Order: MRP records grouped by source (Sales Order, Purchase Order, Distribution Order, Requisition) | `DOO` = Distribution Order; `FCT` = Forecast; `MOP` = Manufacturing Order; `POO` = Purchase Order; `POR` = Material Requisition; `SOO` = Sales Order; `STK` = Safety Stock |
+| [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `typemrp` | character(1) | yes | code | MRP Type | MRP Type determines whether a record is demand or supply | `D` = Demand; `S` = Supply |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [PP_MRP](../../source/data-model/pp/pp_mrp.md) | `value` | character varying(80) | no | text | Search Key | Search key for the record in the format required - must be unique |  |
@@ -144,8 +144,8 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `datestart` | timestamp without time zone | yes | timestamp | Date Start | Date Start for this Order |  |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `datestartschedule` | timestamp without time zone | no | timestamp | Date Start Schedule | Scheduled start date for this Order |  |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `description` | character varying(510) | yes | text | Description | Optional short description of the record |  |
-| [PP_ORDER](../../source/data-model/pp/pp_order.md) | `docaction` | character(2) | no | text | Document Action | The targeted status of the document |  |
-| [PP_ORDER](../../source/data-model/pp/pp_order.md) | `docstatus` | character(2) | no | text | Document Status | The current status of the document |  |
+| [PP_ORDER](../../source/data-model/pp/pp_order.md) | `docaction` | character(2) | no | code | Document Action | The targeted status of the document | `--` = &lt;None&gt;; `AP` = Approve; `CL` = Close; `CO` = Complete; `IN` = Invalidate; `PO` = Post; `PR` = Prepare; `RA` = Reverse - Accrual; [and 6 more](../../source/data-model/pp/pp_order.md#codes) |
+| [PP_ORDER](../../source/data-model/pp/pp_order.md) | `docstatus` | character(2) | no | code | Document Status | The current status of the document | `??` = Unknown; `AP` = Approved; `CL` = Closed; `CO` = Completed; `DR` = Drafted; `IN` = Invalid; `IP` = In Progress; `NA` = Not Approved; [and 4 more](../../source/data-model/pp/pp_order.md#codes) |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `floatafter` | numeric | yes | number | Float After | Float After |  |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `floatbefored` | numeric | yes | number | Float Before | Float Before |  |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -162,7 +162,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `pp_product_bom_id` | numeric(10,0) | no | identifier | BOM &amp; Formula | BOM &amp; Formula | → [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `planner_id` | numeric(10,0) | yes | identifier | Planner | Planner | → [AD_USER](../../source/data-model/ad/ad_user.md) |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `posted` | character(1) | yes | flag | Posted | Posting status | `Y`, `N` |
-| [PP_ORDER](../../source/data-model/pp/pp_order.md) | `priorityrule` | character(1) | no | text | Priority | Priority of a document |  |
+| [PP_ORDER](../../source/data-model/pp/pp_order.md) | `priorityrule` | character(1) | no | code | Priority | Priority of a document | `1` = Urgent; `3` = High; `5` = Medium; `7` = Low; `9` = Minor |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `processed` | character(1) | no | flag | Processed | The document has been processed | `Y`, `N`<br>check `processed = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `processing` | character(1) | yes | flag | Process Now | Process Now | `Y`, `N` |
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `qtybatchsize` | numeric | yes | quantity | Qty Batch Size | Qty Batch Size |  |
@@ -188,8 +188,8 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER](../../source/data-model/pp/pp_order.md) | `pp_order_uu` | character varying(36) | yes | text | PP_Order_UU | PP_Order_UU |  |
 | [PP_ORDER_BOM](../../source/data-model/pp/pp_order_bom.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [PP_ORDER_BOM](../../source/data-model/pp/pp_order_bom.md) | `ad_org_id` | numeric(10,0) | no | identifier | Organization | Organizational entity within tenant |  |
-| [PP_ORDER_BOM](../../source/data-model/pp/pp_order_bom.md) | `bomtype` | character(1) | yes | text | BOM Type | Type of BOM |  |
-| [PP_ORDER_BOM](../../source/data-model/pp/pp_order_bom.md) | `bomuse` | character(1) | yes | text | BOM Use | The use of the Bill of Material |  |
+| [PP_ORDER_BOM](../../source/data-model/pp/pp_order_bom.md) | `bomtype` | character(1) | yes | code | BOM Type | Type of BOM | `A` = Current Active; `C` = Product Configure; `F` = Future; `K` = Make-To-Kit; `M` = Maintenance; `O` = Make-To-Order; `P` = Previous; `R` = Repair; [and 1 more](../../source/data-model/pp/pp_order_bom.md#codes) |
+| [PP_ORDER_BOM](../../source/data-model/pp/pp_order_bom.md) | `bomuse` | character(1) | yes | code | BOM Use | The use of the Bill of Material | `A` = Master; `E` = Engineering; `M` = Manufacturing; `P` = Planning; `Q` = Quality |
 | [PP_ORDER_BOM](../../source/data-model/pp/pp_order_bom.md) | `c_uom_id` | numeric(10,0) | no | identifier | UOM | Unit of Measure | → [C_UOM](../../source/data-model/c/c_uom.md) |
 | [PP_ORDER_BOM](../../source/data-model/pp/pp_order_bom.md) | `copyfrom` | character(1) | yes | text | Copy From | Copy From Record |  |
 | [PP_ORDER_BOM](../../source/data-model/pp/pp_order_bom.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
@@ -217,7 +217,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `m_product_id` | numeric(10,0) | no | identifier | Product | Product, Service, Item | → [M_PRODUCT](../../source/data-model/m/m_product.md) |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `backflushgroup` | character varying(30) | yes | text | Backflush Group | The Grouping Components to the Backflush |  |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `c_uom_id` | numeric(10,0) | no | identifier | UOM | Unit of Measure | → [C_UOM](../../source/data-model/c/c_uom.md) |
-| [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `componenttype` | character(2) | yes | text | Component Type | Component Type for a Bill of Material or Formula |  |
+| [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `componenttype` | character(2) | yes | code | Component Type | Component Type for a Bill of Material or Formula | `BY` = By-Product; `CO` = Component; `CP` = Co-Product; `OP` = Option; `PH` = Phantom; `PK` = Packing; `PL` = Planning; `TL` = Tools; [and 1 more](../../source/data-model/pp/pp_order_bomline.md#codes) |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `datedelivered` | timestamp without time zone | yes | timestamp | Date Delivered | Date when the product was delivered |  |
@@ -226,7 +226,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `iscritical` | character(1) | no | flag | Is Critical Component | Indicate that a Manufacturing Order can not begin without have this component | `Y`, `N`<br>check `iscritical = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `isqtypercentage` | character(1) | yes | flag | Is Qty Percentage | Indicate that this component is based in % Quantity | `Y`, `N`<br>check `isqtypercentage = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `issuemethod` | character(1) | yes | text | Issue Method | There are two methods for issue the components to Manufacturing Order |  |
+| [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `issuemethod` | character(1) | yes | code | Issue Method | There are two methods for issue the components to Manufacturing Order | `0` = Issue; `1` = Backflush; `2` = Floor Stock |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `leadtimeoffset` | numeric(10,0) | yes | number | Lead Time Offset | Optional Lead Time offset before starting production |  |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `line` | numeric(10,0) | no | number | Line No | Unique line for this document |  |
 | [PP_ORDER_BOMLINE](../../source/data-model/pp/pp_order_bomline.md) | `m_attributesetinstance_id` | numeric(10,0) | yes | identifier | Attribute Set Instance | Product Attribute Set Instance | → [M_ATTRIBUTESETINSTANCE](../../source/data-model/m/m_attributesetinstance.md) |
@@ -288,7 +288,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER_COST](../../source/data-model/pp/pp_order_cost.md) | `ad_org_id` | numeric(10,0) | no | identifier | Organization | Organizational entity within tenant |  |
 | [PP_ORDER_COST](../../source/data-model/pp/pp_order_cost.md) | `ad_workflow_id` | numeric(10,0) | yes | identifier | Workflow | Workflow or combination of tasks | → [AD_WORKFLOW](../../source/data-model/ad/ad_workflow.md) |
 | [PP_ORDER_COST](../../source/data-model/pp/pp_order_cost.md) | `c_acctschema_id` | numeric(10,0) | no | identifier | Accounting Schema | Rules for accounting | → [C_ACCTSCHEMA](../../source/data-model/c/c_acctschema.md) |
-| [PP_ORDER_COST](../../source/data-model/pp/pp_order_cost.md) | `costingmethod` | character(1) | yes | text | Costing Method | Indicates how Costs will be calculated |  |
+| [PP_ORDER_COST](../../source/data-model/pp/pp_order_cost.md) | `costingmethod` | character(1) | yes | code | Costing Method | Indicates how Costs will be calculated | `A` = Average PO; `F` = Fifo; `I` = Average Invoice; `L` = Lifo; `S` = Standard Costing; `U` = User Defined; `i` = Last Invoice; `p` = Last PO Price; [and 1 more](../../source/data-model/pp/pp_order_cost.md#codes) |
 | [PP_ORDER_COST](../../source/data-model/pp/pp_order_cost.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [PP_ORDER_COST](../../source/data-model/pp/pp_order_cost.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [PP_ORDER_COST](../../source/data-model/pp/pp_order_cost.md) | `cumulatedamt` | numeric | yes | amount | Accumulated Amt | Total Amount |  |
@@ -320,7 +320,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `ad_wf_responsible_id` | numeric(10,0) | yes | identifier | Workflow Responsible | Responsible for Workflow Execution | → [AD_WF_RESPONSIBLE](../../source/data-model/ad/ad_wf_responsible.md) |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `ad_window_id` | numeric(10,0) | yes | identifier | Window | Data entry or display window | → [AD_WINDOW](../../source/data-model/ad/ad_window.md) |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `ad_workflow_id` | numeric(10,0) | no | identifier | Workflow | Workflow or combination of tasks | → [AD_WORKFLOW](../../source/data-model/ad/ad_workflow.md) |
-| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `action` | character(1) | no | text | Action | Indicates the Action to be performed |  |
+| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `action` | character(1) | no | code | Action | Indicates the Action to be performed | `B` = User Workbench; `C` = User Choice; `D` = Document Action; `F` = Sub Workflow; `I` = User Info; `M` = EMail; `P` = Apps Process; `R` = Apps Report; [and 5 more](../../source/data-model/pp/pp_order_node.md#codes) |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `attributename` | character varying(60) | yes | text | Attribute Name | Name of the Attribute |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `attributevalue` | character varying(60) | yes | text | Attribute Value | Value of the Attribute |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `c_bpartner_id` | numeric(10,0) | yes | identifier | Business Partner | Identifies a Business Partner | → [C_BPARTNER](../../source/data-model/c/c_bpartner.md) |
@@ -332,19 +332,19 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `datestart` | timestamp without time zone | yes | timestamp | Date Start | Date Start for this Order |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `datestartschedule` | timestamp without time zone | yes | timestamp | Date Start Schedule | Scheduled start date for this Order |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
-| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `docaction` | character(2) | yes | text | Document Action | The targeted status of the document |  |
-| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `docstatus` | character(2) | yes | text | Document Status | The current status of the document |  |
+| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `docaction` | character(2) | yes | code | Document Action | The targeted status of the document | `--` = &lt;None&gt;; `AP` = Approve; `CL` = Close; `CO` = Complete; `IN` = Invalidate; `PO` = Post; `PR` = Prepare; `RA` = Reverse - Accrual; [and 6 more](../../source/data-model/pp/pp_order_node.md#codes) |
+| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `docstatus` | character(2) | yes | code | Document Status | The current status of the document | `??` = Unknown; `AP` = Approved; `CL` = Closed; `CO` = Completed; `DR` = Drafted; `IN` = Invalid; `IP` = In Progress; `NA` = Not Approved; [and 4 more](../../source/data-model/pp/pp_order_node.md#codes) |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `duration` | numeric(10,0) | yes | number | Duration | Normal Duration in Duration Unit |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `durationreal` | numeric(10,0) | yes | number | Duration Real | Duration Real |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `durationrequiered` | numeric(10,0) | yes | number | Duration Required | Duration Required |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `entitytype` | character varying(40) | no | identifier | Entity Type | Dictionary Entity Type; Determines ownership and synchronization | → [AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md) |
-| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `finishmode` | character(1) | yes | text | Finish Mode | Workflow Activity Finish Mode |  |
+| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `finishmode` | character(1) | yes | code | Finish Mode | Workflow Activity Finish Mode | `A` = Automatic; `M` = Manual |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `help` | character varying(2000) | yes | text | Comment/Help | Comment or Hint |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `iscentrallymaintained` | character(1) | no | flag | Centrally maintained | Information maintained in System Element table | `Y`, `N`<br>check `iscentrallymaintained = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `ismilestone` | character(1) | yes | flag | Is Milestone | Is Milestone | `Y`, `N`<br>check `ismilestone = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `issubcontracting` | character(1) | yes | flag | Is Subcontracting | Is Subcontracting | `Y`, `N`<br>check `issubcontracting = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `joinelement` | character(1) | no | text | Join Element | Semantics for multiple incoming Transitions |  |
+| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `joinelement` | character(1) | no | code | Join Element | Semantics for multiple incoming Transitions | `A` = AND; `X` = XOR |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `limit` | numeric(10,0) | no | number | Duration Limit | Maximum Duration in Duration Unit |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `movingtime` | numeric(10,0) | yes | number | Moving Time | Moving Time |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `overlapunits` | numeric(10,0) | yes | number | Overlap Units | Overlap Units are number of units that must be completed before they are moved the next activity |  |
@@ -361,9 +361,9 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `setuptime` | numeric(10,0) | yes | number | Setup Time | Setup time before starting Production |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `setuptimereal` | numeric(10,0) | yes | number | Setup Time Real | Setup Time Real |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `setuptimerequiered` | numeric(10,0) | yes | number | Setup Time Required | Setup Time Required |  |
-| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `splitelement` | character(1) | no | text | Split Element | Semantics for multiple outgoing Transitions |  |
-| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `startmode` | character(1) | yes | text | Start Mode | Workflow Activity Start Mode |  |
-| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `subflowexecution` | character(1) | yes | text | Subflow Execution | Mode how the sub-workflow is executed |  |
+| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `splitelement` | character(1) | no | code | Split Element | Semantics for multiple outgoing Transitions | `A` = AND; `X` = XOR |
+| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `startmode` | character(1) | yes | code | Start Mode | Workflow Activity Start Mode | `A` = Automatic; `M` = Manual |
+| [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `subflowexecution` | character(1) | yes | code | Subflow Execution | Mode how the sub-workflow is executed | `A` = Asynchronously; `S` = Synchronously |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `unitscycles` | numeric(10,0) | yes | number | Units by Cycles | The Units by Cycles are defined for process type  Flow Repetitive Dedicated and  indicated the product to be manufactured on a production line for duration unit. |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
@@ -441,14 +441,14 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER_NODE_TRL](../../source/data-model/pp/pp_order_node_trl.md) | `updated` | timestamp without time zone | no | timestamp |  |  |  |
 | [PP_ORDER_NODE_TRL](../../source/data-model/pp/pp_order_node_trl.md) | `updatedby` | numeric(10,0) | no | number |  |  |  |
 | [PP_ORDER_NODE_TRL](../../source/data-model/pp/pp_order_node_trl.md) | `pp_order_node_trl_uu` | character varying(36) | yes | text |  |  |  |
-| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `workflowtype` | character(1) | yes | text | Workflow Type | Type of Workflow |  |
+| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `workflowtype` | character(1) | yes | code | Workflow Type | Type of Workflow | `M` = Maintain; `Q` = Query Only; `S` = Single Record; `T` = Transaction |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `ad_table_id` | numeric(10,0) | yes | identifier | Table | Database Table information | → [AD_TABLE](../../source/data-model/ad/ad_table.md) |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `ad_wf_node_id` | numeric(10,0) | yes | identifier | Node | Workflow Node (activity), step or process | → [AD_WF_NODE](../../source/data-model/ad/ad_wf_node.md) |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `ad_wf_responsible_id` | numeric(10,0) | yes | identifier | Workflow Responsible | Responsible for Workflow Execution | → [AD_WF_RESPONSIBLE](../../source/data-model/ad/ad_wf_responsible.md) |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `ad_workflowprocessor_id` | numeric(10,0) | yes | identifier | Workflow Processor | Workflow Processor Server | → [AD_WORKFLOWPROCESSOR](../../source/data-model/ad/ad_workflowprocessor.md) |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `ad_workflow_id` | numeric(10,0) | no | identifier | Workflow | Workflow or combination of tasks | → [AD_WORKFLOW](../../source/data-model/ad/ad_workflow.md) |
-| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `accesslevel` | character(1) | no | text | Data Access Level | Access Level required |  |
+| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `accesslevel` | character(1) | no | code | Data Access Level | Access Level required | `1` = Organization; `2` = Client only; `3` = Client+Organization; `4` = System only; `6` = System+Client; `7` = All |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `author` | character varying(20) | no | text | Author | Author/Creator of the Entity |  |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `cost` | numeric | yes | amount | Cost | Cost information |  |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
@@ -456,7 +456,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `documentno` | character varying(32) | yes | text | Document No | Document sequence number of the document |  |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `duration` | numeric(10,0) | no | number | Duration | Normal Duration in Duration Unit |  |
-| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `durationunit` | character(1) | no | text | Duration Unit | Unit of Duration |  |
+| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `durationunit` | character(1) | no | code | Duration Unit | Unit of Duration | `D` = Day; `M` = Month; `Y` = Year; `h` = hour; `m` = minute; `s` = second |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `entitytype` | character varying(40) | no | identifier | Entity Type | Dictionary Entity Type; Determines ownership and synchronization | → [AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md) |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `help` | character varying(2000) | yes | text | Comment/Help | Comment or Hint |  |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -467,8 +467,8 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `pp_order_node_id` | numeric(10,0) | yes | identifier | Manufacturing Order Activity | Workflow Node (activity), step or process | → [PP_ORDER_NODE](../../source/data-model/pp/pp_order_node.md) |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `pp_order_workflow_id` | numeric(10,0) | no | identifier | Manufacturing Order Workflow | Manufacturing Order Workflow |  |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `priority` | numeric(10,0) | no | number | Priority | Indicates if this request is of a high, medium or low priority. |  |
-| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `processtype` | character(2) | yes | text | Process Type | Process Type |  |
-| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `publishstatus` | character(1) | no | text | Publication Status | Status of Publication |  |
+| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `processtype` | character(2) | yes | code | Process Type | Process Type | `BF` = Batch Flow; `CF` = Continuous Flow; `DR` = Dedicate Repetititive Flow; `JS` = Job Shop; `MR` = Mixed Repetitive Flow; `PL` = Plant |
+| [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `publishstatus` | character(1) | no | code | Publication Status | Status of Publication | `R` = Released; `T` = Test; `U` = Under Revision; `V` = Void |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `qtybatchsize` | numeric | yes | quantity | Qty Batch Size | Qty Batch Size |  |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `queuingtime` | numeric(10,0) | yes | number | Queuing Time | Queue time is the time a job waits at a work center before begin handled. |  |
 | [PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md) | `s_resource_id` | numeric(10,0) | yes | identifier | Resource | Resource | → [S_RESOURCE](../../source/data-model/s/s_resource.md) |
@@ -523,8 +523,8 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) | `validto` | timestamp without time zone | yes | timestamp | Valid to | Valid to including this date (last day) |  |
 | [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) | `m_attributesetinstance_id` | numeric(10,0) | yes | identifier | Attribute Set Instance | Product Attribute Set Instance | → [M_ATTRIBUTESETINSTANCE](../../source/data-model/m/m_attributesetinstance.md) |
 | [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) | `ad_org_id` | numeric(10,0) | no | identifier | Organization | Organizational entity within tenant |  |
-| [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) | `bomtype` | character(1) | yes | text | BOM Type | Type of BOM |  |
-| [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) | `bomuse` | character(1) | yes | text | BOM Use | The use of the Bill of Material |  |
+| [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) | `bomtype` | character(1) | yes | code | BOM Type | Type of BOM | `A` = Current Active; `C` = Product Configure; `F` = Future; `K` = Make-To-Kit; `M` = Maintenance; `O` = Make-To-Order; `P` = Previous; `R` = Repair; [and 1 more](../../source/data-model/pp/pp_product_bom.md#codes) |
+| [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) | `bomuse` | character(1) | yes | code | BOM Use | The use of the Bill of Material | `A` = Master; `E` = Engineering; `M` = Manufacturing; `P` = Planning; `Q` = Quality |
 | [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) | `c_uom_id` | numeric(10,0) | yes | identifier | UOM | Unit of Measure | → [C_UOM](../../source/data-model/c/c_uom.md) |
 | [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) | `pp_product_bom_uu` | character varying(36) | yes | text | PP_Product_BOM_UU | PP_Product_BOM_UU |  |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `feature` | character varying(30) | yes | text | Feature | Indicated the Feature for Product Configure |  |
@@ -532,7 +532,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `assay` | numeric | yes | number | Quantity Assay | Indicated the Quantity Assay to use into Quality Order |  |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `backflushgroup` | character varying(20) | yes | text | Backflush Group | The Grouping Components to the Backflush |  |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `c_uom_id` | numeric(10,0) | yes | identifier | UOM | Unit of Measure | → [C_UOM](../../source/data-model/c/c_uom.md) |
-| [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `componenttype` | character(2) | yes | text | Component Type | Component Type for a Bill of Material or Formula |  |
+| [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `componenttype` | character(2) | yes | code | Component Type | Component Type for a Bill of Material or Formula | `BY` = By-Product; `CO` = Component; `CP` = Co-Product; `OP` = Option; `PH` = Phantom; `PK` = Packing; `PL` = Planning; `TL` = Tools; [and 1 more](../../source/data-model/pp/pp_product_bomline.md#codes) |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
@@ -541,7 +541,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `iscritical` | character(1) | yes | flag | Is Critical Component | Indicate that a Manufacturing Order can not begin without have this component | `Y`, `N`<br>check `iscritical = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `isqtypercentage` | character(1) | yes | flag | Is Qty Percentage | Indicate that this component is based in % Quantity | `Y`, `N`<br>check `isqtypercentage = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `issuemethod` | character(1) | yes | text | Issue Method | There are two methods for issue the components to Manufacturing Order |  |
+| [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `issuemethod` | character(1) | yes | code | Issue Method | There are two methods for issue the components to Manufacturing Order | `0` = Issue; `1` = Backflush; `2` = Floor Stock |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `leadtimeoffset` | numeric(10,0) | yes | number | Lead Time Offset | Optional Lead Time offset before starting production |  |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `line` | numeric(10,0) | no | number | Line No | Unique line for this document |  |
 | [PP_PRODUCT_BOMLINE](../../source/data-model/pp/pp_product_bomline.md) | `m_attributesetinstance_id` | numeric(10,0) | yes | identifier | Attribute Set Instance | Product Attribute Set Instance | → [M_ATTRIBUTESETINSTANCE](../../source/data-model/m/m_attributesetinstance.md) |
@@ -604,7 +604,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_PRODUCT_PLANNING](../../source/data-model/pp/pp_product_planning.md) | `order_min` | numeric | yes | number | Minimum Order Qty | Minimum order quantity in UOM |  |
 | [PP_PRODUCT_PLANNING](../../source/data-model/pp/pp_product_planning.md) | `order_pack` | numeric | yes | number | Order Pack Qty | Package order size in UOM (e.g. order set of 5 units) |  |
 | [PP_PRODUCT_PLANNING](../../source/data-model/pp/pp_product_planning.md) | `order_period` | numeric | yes | number | Order Period | Order Period |  |
-| [PP_PRODUCT_PLANNING](../../source/data-model/pp/pp_product_planning.md) | `order_policy` | character varying(3) | yes | text | Order Policy | Order Policy |  |
+| [PP_PRODUCT_PLANNING](../../source/data-model/pp/pp_product_planning.md) | `order_policy` | character varying(3) | yes | code | Order Policy | Order Policy | `FOQ` = Fixed Order Quantity; `LFL` = Lot-for-Lot; `POQ` = Period Order Quantity |
 | [PP_PRODUCT_PLANNING](../../source/data-model/pp/pp_product_planning.md) | `order_qty` | numeric | yes | quantity | Order Qty | Order Qty |  |
 | [PP_PRODUCT_PLANNING](../../source/data-model/pp/pp_product_planning.md) | `pp_product_bom_id` | numeric(10,0) | yes | identifier | BOM &amp; Formula | BOM &amp; Formula | → [PP_PRODUCT_BOM](../../source/data-model/pp/pp_product_bom.md) |
 | [PP_PRODUCT_PLANNING](../../source/data-model/pp/pp_product_planning.md) | `pp_product_planning_id` | numeric(10,0) | no | identifier | Product Planning | Product Planning |  |
@@ -633,7 +633,7 @@ Every column of area **PP**. Allowed values come from code lists, the applicatio
 | [PP_WF_NODE_ASSET](../../source/data-model/pp/pp_wf_node_asset.md) | `seqno` | numeric(10,0) | no | number | Sequence | Method of ordering records; lowest number comes first |  |
 | [PP_WF_NODE_ASSET](../../source/data-model/pp/pp_wf_node_asset.md) | `pp_wf_node_asset_uu` | character varying(36) | yes | text | PP_WF_Node_Asset_UU | PP_WF_Node_Asset_UU |  |
 | [PP_WF_NODE_PRODUCT](../../source/data-model/pp/pp_wf_node_product.md) | `entitytype` | character varying(40) | no | identifier | Entity Type | Dictionary Entity Type; Determines ownership and synchronization | → [AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md) |
-| [PP_WF_NODE_PRODUCT](../../source/data-model/pp/pp_wf_node_product.md) | `configurationlevel` | character(1) | yes | text | Configuration Level | Configuration Level for this parameter |  |
+| [PP_WF_NODE_PRODUCT](../../source/data-model/pp/pp_wf_node_product.md) | `configurationlevel` | character(1) | yes | code | Configuration Level | Configuration Level for this parameter | `C` = Client; `O` = Organization; `S` = System |
 | [PP_WF_NODE_PRODUCT](../../source/data-model/pp/pp_wf_node_product.md) | `ad_wf_node_id` | numeric(10,0) | no | identifier | Node | Workflow Node (activity), step or process | → [AD_WF_NODE](../../source/data-model/ad/ad_wf_node.md) |
 | [PP_WF_NODE_PRODUCT](../../source/data-model/pp/pp_wf_node_product.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [PP_WF_NODE_PRODUCT](../../source/data-model/pp/pp_wf_node_product.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |

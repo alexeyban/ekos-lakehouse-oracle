@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.746a8d
+version: 2.53f394
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-833 ADEMPIERE__WS_WEBSERVICEFIELDINPUT
 
+How `silver_ADEMPIERE.WS_WEBSERVICEFIELDINPUT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-833 |
-| Input | `bronze_idem_ADEMPIERE.WS_WEBSERVICEFIELDINPUT` (from [ADEMPIERE.WS_WEBSERVICEFIELDINPUT](../../source/tables/adempiere.ws_webservicefieldinput.md)) |
+| Input | `bronze_idem_ADEMPIERE.WS_WEBSERVICEFIELDINPUT` (from [ADEMPIERE.WS_WEBSERVICEFIELDINPUT](../../source/data-model/ws/ws_webservicefieldinput.md)) |
 | Output | `silver_ADEMPIERE.WS_WEBSERVICEFIELDINPUT` — [model page](../../target/silver/tables/adempiere__ws_webservicefieldinput.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,12 +47,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1683 | `silver_ADEMPIERE.WS_WEBSERVICEFIELDINPUT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `ISACTIVE`, `UPDATED`, `WS_WEBSERVICEFIELDINPUT_ID`, `WS_WEBSERVICETYPE_ID` never NULL. | not_null (7 columns): not run 7 |
-| CON-2526 | `silver_ADEMPIERE.WS_WEBSERVICEFIELDINPUT` has one row per `WS_WEBSERVICEFIELDINPUT_ID`. | unique: not run |
-| CON-5902 | `ADEMPIERE__WS_WEBSERVICEFIELDINPUT`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-5903 | `ADEMPIERE__WS_WEBSERVICEFIELDINPUT`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-5904 | `ADEMPIERE__WS_WEBSERVICEFIELDINPUT`.`AD_REFERENCE_VALUE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-5905 | `ADEMPIERE__WS_WEBSERVICEFIELDINPUT`.`WS_WEBSERVICETYPE_ID` references ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID". | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID": not run |
+| CON-2224 | `silver_ADEMPIERE.WS_WEBSERVICEFIELDINPUT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `ISACTIVE`, `UPDATED`, `WS_WEBSERVICEFIELDINPUT_ID`, `WS_WEBSERVICETYPE_ID` never NULL. | not_null (7 columns): not run 7 |
+| CON-3067 | `silver_ADEMPIERE.WS_WEBSERVICEFIELDINPUT` has one row per `WS_WEBSERVICEFIELDINPUT_ID`. | unique: not run |
+| CON-6443 | `ADEMPIERE__WS_WEBSERVICEFIELDINPUT`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
+| CON-6444 | `ADEMPIERE__WS_WEBSERVICEFIELDINPUT`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
+| CON-6445 | `ADEMPIERE__WS_WEBSERVICEFIELDINPUT`.`AD_REFERENCE_VALUE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
+| CON-6446 | `ADEMPIERE__WS_WEBSERVICEFIELDINPUT`.`WS_WEBSERVICETYPE_ID` references ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID". | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ws_webservicefieldinput-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

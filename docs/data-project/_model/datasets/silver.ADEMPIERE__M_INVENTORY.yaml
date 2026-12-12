@@ -403,7 +403,8 @@ columns:
   - WP
   rules:
   - id: DQ-12582
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   - id: DQ-12583
     expression: DOCSTATUS IS NOT NULL
@@ -435,7 +436,8 @@ columns:
   - XL
   rules:
   - id: DQ-12580
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   - id: DQ-12581
     expression: DOCACTION IS NOT NULL
@@ -531,7 +533,8 @@ columns:
   - x
   rules:
   - id: DQ-12570
-    expression: COSTINGMETHOD IN ('A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x')
+    expression: COSTINGMETHOD is one of A Average PO, F Fifo, I Average Invoice, L Lifo, S Standard Costing, U User Defined,
+      i Last Invoice, p Last PO Price, x _
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_INVENTORY.COSTINGMETHOD

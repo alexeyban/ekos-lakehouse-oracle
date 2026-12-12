@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.07936b
+version: 2.a4fddc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_LOT
 
+The silver table `silver_ADEMPIERE.M_LOT` holds the source table `ADEMPIERE.M_LOT` cleaned and typed for use: 16 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_LOT](../../../source/tables/adempiere.m_lot.md) |
+| Source | [ADEMPIERE.M_LOT](../../../source/data-model/m/m_lot.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_LOT` |
 | Relation | `silver_ADEMPIERE.M_LOT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_LOT.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_LOT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_LOT.M_LOT_ID](../../../source/tables/adempiere.m_lot.md) | `latest."m_lot_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_LOT.AD_CLIENT_ID](../../../source/tables/adempiere.m_lot.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_LOT.AD_ORG_ID](../../../source/tables/adempiere.m_lot.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_LOT.ISACTIVE](../../../source/tables/adempiere.m_lot.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_LOT.CREATED](../../../source/tables/adempiere.m_lot.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_LOT.CREATEDBY](../../../source/tables/adempiere.m_lot.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_LOT.UPDATED](../../../source/tables/adempiere.m_lot.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_LOT.UPDATEDBY](../../../source/tables/adempiere.m_lot.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_LOT.NAME](../../../source/tables/adempiere.m_lot.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_LOT.DESCRIPTION](../../../source/tables/adempiere.m_lot.md) | `latest."description"` |
-| `M_PRODUCT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_LOT.M_PRODUCT_ID](../../../source/tables/adempiere.m_lot.md) | `latest."m_product_id"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.M_LOT.HELP](../../../source/tables/adempiere.m_lot.md) | `latest."help"` |
-| `DATEFROM` | `timestamp(6)` |  |  | [ADEMPIERE.M_LOT.DATEFROM](../../../source/tables/adempiere.m_lot.md) | `latest."datefrom"` |
-| `DATETO` | `timestamp(6)` |  |  | [ADEMPIERE.M_LOT.DATETO](../../../source/tables/adempiere.m_lot.md) | `latest."dateto"` |
-| `M_LOTCTL_ID` | `bigint` |  | relationships → ADEMPIERE__M_LOTCTL."M_LOTCTL_ID" | [ADEMPIERE.M_LOT.M_LOTCTL_ID](../../../source/tables/adempiere.m_lot.md) | `latest."m_lotctl_id"` |
-| `M_LOT_UU` | `varchar` |  |  | [ADEMPIERE.M_LOT.M_LOT_UU](../../../source/tables/adempiere.m_lot.md) | `latest."m_lot_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_LOT_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_LOT.M_LOT_ID](../../../source/data-model/m/m_lot.md) | `latest."m_lot_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_LOT.AD_CLIENT_ID](../../../source/data-model/m/m_lot.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_LOT.AD_ORG_ID](../../../source/data-model/m/m_lot.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_LOT.ISACTIVE](../../../source/data-model/m/m_lot.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_LOT.CREATED](../../../source/data-model/m/m_lot.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_LOT.CREATEDBY](../../../source/data-model/m/m_lot.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_LOT.UPDATED](../../../source/data-model/m/m_lot.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_LOT.UPDATEDBY](../../../source/data-model/m/m_lot.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_LOT.NAME](../../../source/data-model/m/m_lot.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_LOT.DESCRIPTION](../../../source/data-model/m/m_lot.md) | `latest."description"` |
+| `M_PRODUCT_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_LOT.M_PRODUCT_ID](../../../source/data-model/m/m_lot.md) | `latest."m_product_id"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.M_LOT.HELP](../../../source/data-model/m/m_lot.md) | `latest."help"` |
+| `DATEFROM` | `timestamp(6)` |  | [ADEMPIERE.M_LOT.DATEFROM](../../../source/data-model/m/m_lot.md) | `latest."datefrom"` |
+| `DATETO` | `timestamp(6)` |  | [ADEMPIERE.M_LOT.DATETO](../../../source/data-model/m/m_lot.md) | `latest."dateto"` |
+| `M_LOTCTL_ID` | `bigint` | relationships → ADEMPIERE__M_LOTCTL."M_LOTCTL_ID" | [ADEMPIERE.M_LOT.M_LOTCTL_ID](../../../source/data-model/m/m_lot.md) | `latest."m_lotctl_id"` |
+| `M_LOT_UU` | `varchar` |  | [ADEMPIERE.M_LOT.M_LOT_UU](../../../source/data-model/m/m_lot.md) | `latest."m_lot_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_LOT_ID` | unique | primary-key | the source's primary key | — |
-| `M_LOT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MLOT | — |
-| `M_LOTCTL_ID` | relationships → ADEMPIERE__M_LOTCTL."M_LOTCTL_ID" | foreign-key | foreign key MLOTCTL_MLOT | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_LOT_ID` | unique | primary-key | the source's primary key |
+| `M_LOT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MLOT |
+| `M_LOTCTL_ID` | relationships → ADEMPIERE__M_LOTCTL."M_LOTCTL_ID" | foreign-key | foreign key MLOTCTL_MLOT |
 
 ## SQL
 

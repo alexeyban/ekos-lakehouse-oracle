@@ -221,7 +221,8 @@ columns:
   - Z
   rules:
   - id: DQ-14929
-    expression: ACTION IN ('B', 'C', 'D', 'F', 'I', 'M', 'P', 'R', 'T', 'V', 'W', 'X', 'Z')
+    expression: ACTION is one of B User Workbench, C User Choice, D Document Action, F Sub Workflow, I User Info, M EMail,
+      P Apps Process, R Apps Report, T Apps Task, V Set Variable, W User Window, X User Form, Z Wait (Sleep)
     dimension: Validity
   - id: DQ-14930
     expression: ACTION IS NOT NULL
@@ -397,7 +398,8 @@ columns:
   - XL
   rules:
   - id: DQ-14949
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODE.DOCACTION
@@ -424,7 +426,8 @@ columns:
   - WP
   rules:
   - id: DQ-14950
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODE.DOCSTATUS
@@ -495,7 +498,7 @@ columns:
   - M
   rules:
   - id: DQ-14953
-    expression: FINISHMODE IN ('A', 'M')
+    expression: FINISHMODE is one of A Automatic, M Manual
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODE.FINISHMODE
@@ -578,7 +581,7 @@ columns:
   - X
   rules:
   - id: DQ-14956
-    expression: JOINELEMENT IN ('A', 'X')
+    expression: JOINELEMENT is one of A AND, X XOR
     dimension: Validity
   - id: DQ-14957
     expression: JOINELEMENT IS NOT NULL
@@ -817,7 +820,7 @@ columns:
   - X
   rules:
   - id: DQ-14967
-    expression: SPLITELEMENT IN ('A', 'X')
+    expression: SPLITELEMENT is one of A AND, X XOR
     dimension: Validity
   - id: DQ-14968
     expression: SPLITELEMENT IS NOT NULL
@@ -837,7 +840,7 @@ columns:
   - M
   rules:
   - id: DQ-14969
-    expression: STARTMODE IN ('A', 'M')
+    expression: STARTMODE is one of A Automatic, M Manual
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODE.STARTMODE
@@ -854,7 +857,7 @@ columns:
   - S
   rules:
   - id: DQ-14970
-    expression: SUBFLOWEXECUTION IN ('A', 'S')
+    expression: SUBFLOWEXECUTION is one of A Asynchronously, S Synchronously
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_ORDER_NODE.SUBFLOWEXECUTION

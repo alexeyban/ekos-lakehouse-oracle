@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a6ddf0
+version: 2.22bc30
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-770 ADEMPIERE__PP_ORDER_NODE_ASSET
 
+How `silver_ADEMPIERE.PP_ORDER_NODE_ASSET` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-770 |
-| Input | `bronze_idem_ADEMPIERE.PP_ORDER_NODE_ASSET` (from [ADEMPIERE.PP_ORDER_NODE_ASSET](../../source/tables/adempiere.pp_order_node_asset.md)) |
+| Input | `bronze_idem_ADEMPIERE.PP_ORDER_NODE_ASSET` (from [ADEMPIERE.PP_ORDER_NODE_ASSET](../../source/data-model/pp/pp_order_node_asset.md)) |
 | Output | `silver_ADEMPIERE.PP_ORDER_NODE_ASSET` — [model page](../../target/silver/tables/adempiere__pp_order_node_asset.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,12 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1620 | `silver_ADEMPIERE.PP_ORDER_NODE_ASSET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `PP_ORDER_ID`, `PP_ORDER_NODE_ASSET_ID`, `PP_ORDER_NODE_ID`, `PP_ORDER_WORKFLOW_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2463 | `silver_ADEMPIERE.PP_ORDER_NODE_ASSET` has one row per `PP_ORDER_NODE_ASSET_ID`. | unique: not run |
-| CON-5694 | `ADEMPIERE__PP_ORDER_NODE_ASSET`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
-| CON-5695 | `ADEMPIERE__PP_ORDER_NODE_ASSET`.`PP_ORDER_ID` references ADEMPIERE__PP_ORDER."PP_ORDER_ID". | relationships → ADEMPIERE__PP_ORDER."PP_ORDER_ID": not run |
-| CON-5696 | `ADEMPIERE__PP_ORDER_NODE_ASSET`.`PP_ORDER_NODE_ID` references ADEMPIERE__PP_ORDER_NODE."PP_ORDER_NODE_ID". | relationships → ADEMPIERE__PP_ORDER_NODE."PP_ORDER_NODE_ID": not run |
-| CON-5697 | `ADEMPIERE__PP_ORDER_NODE_ASSET`.`PP_ORDER_WORKFLOW_ID` references ADEMPIERE__PP_ORDER_WORKFLOW."PP_ORDER_WORKFLOW_ID". | relationships → ADEMPIERE__PP_ORDER_WORKFLOW."PP_ORDER_WORKFLOW_ID": not run |
+| CON-2161 | `silver_ADEMPIERE.PP_ORDER_NODE_ASSET`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `PP_ORDER_ID`, `PP_ORDER_NODE_ASSET_ID`, `PP_ORDER_NODE_ID`, `PP_ORDER_WORKFLOW_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-3004 | `silver_ADEMPIERE.PP_ORDER_NODE_ASSET` has one row per `PP_ORDER_NODE_ASSET_ID`. | unique: not run |
+| CON-6235 | `ADEMPIERE__PP_ORDER_NODE_ASSET`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
+| CON-6236 | `ADEMPIERE__PP_ORDER_NODE_ASSET`.`PP_ORDER_ID` references ADEMPIERE__PP_ORDER."PP_ORDER_ID". | relationships → ADEMPIERE__PP_ORDER."PP_ORDER_ID": not run |
+| CON-6237 | `ADEMPIERE__PP_ORDER_NODE_ASSET`.`PP_ORDER_NODE_ID` references ADEMPIERE__PP_ORDER_NODE."PP_ORDER_NODE_ID". | relationships → ADEMPIERE__PP_ORDER_NODE."PP_ORDER_NODE_ID": not run |
+| CON-6238 | `ADEMPIERE__PP_ORDER_NODE_ASSET`.`PP_ORDER_WORKFLOW_ID` references ADEMPIERE__PP_ORDER_WORKFLOW."PP_ORDER_WORKFLOW_ID". | relationships → ADEMPIERE__PP_ORDER_WORKFLOW."PP_ORDER_WORKFLOW_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pp_order_node_asset-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e00f3f
+version: 2.5306c7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-414 ADEMPIERE__C_CYCLE
 
+How `silver_ADEMPIERE.C_CYCLE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-414 |
-| Input | `bronze_idem_ADEMPIERE.C_CYCLE` (from [ADEMPIERE.C_CYCLE](../../source/tables/adempiere.c_cycle.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_CYCLE` (from [ADEMPIERE.C_CYCLE](../../source/data-model/c/c_cycle.md)) |
 | Output | `silver_ADEMPIERE.C_CYCLE` — [model page](../../target/silver/tables/adempiere__c_cycle.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1266 | `silver_ADEMPIERE.C_CYCLE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_CURRENCY_ID`, `C_CYCLE_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2110 | `silver_ADEMPIERE.C_CYCLE` has one row per `C_CYCLE_ID`. | unique: not run |
-| CON-4069 | `ADEMPIERE__C_CYCLE`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
+| CON-1807 | `silver_ADEMPIERE.C_CYCLE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_CURRENCY_ID`, `C_CYCLE_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2651 | `silver_ADEMPIERE.C_CYCLE` has one row per `C_CYCLE_ID`. | unique: not run |
+| CON-4610 | `ADEMPIERE__C_CYCLE`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_cycle-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

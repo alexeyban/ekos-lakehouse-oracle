@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.54408a
+version: 2.a88d81
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_TYPE
@@ -22,25 +22,27 @@ Application model: `org.compiere.model.X_A_Asset_Type`, access level 3 - Client 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_type_id` | numeric(10,0) | PK | yes | Asset Type |  |  |  |
-| `name` | character varying(120) |  | yes | Name |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isowned` | character varying(2) |  | yes | Owned |  |  |  |
-| `isinposession` | character varying(2) |  | yes | In Possession |  |  |  |
-| `isdepreciable` | character varying(2) |  | yes | Is Depreciable |  |  |  |
-| `a_asset_type_uu` | character varying(36) |  |  | A_Asset_Type_UU |  |  |  |
+15 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `a_asset_type_id` | Asset Type | numeric(10,0) | yes |  | Asset Type |
+| `name` | Name | character varying(120) | yes |  | Alphanumeric identifier of the entity |
+| `value` | Search Key | character varying(40) | yes |  | Search key for the record in the format required - must be unique |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `isowned` | Owned | character varying(2) | yes | `NX` No, `XN` - / Default No, `XX` -, [2 more](#codes) | The asset is owned by the organization; default `'XX'::character varying` |
+| `isinposession` | In Possession | character varying(2) | yes | `NX` No, `XN` - / Default No, `XX` -, [2 more](#codes) | The asset is in the possession of the organization; default `'XX'::character varying` |
+| `isdepreciable` | Is Depreciable | character varying(2) | yes | `NX` No, `XN` - / Default No, `XX` -, [2 more](#codes) | This asset CAN be depreciated; default `'XX'::character varying` |
+| `a_asset_type_uu` | A_Asset_Type_UU | character varying(36) |  |  | A_Asset_Type_UU; default `NULL::character varying` |
+
+key is given for 1 of 15 rows only: `a_asset_type_id` (PK).
 
 ## Check constraints
 
@@ -68,6 +70,28 @@ erDiagram
   A_ASSET_TYPE ||--o{ A_ASSET_GROUP : ""
   A_ASSET_TYPE ||--o{ I_FIXEDASSET : ""
 ```
+
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ISDEPRECIABLE` | `NX` | No |
+| `ISDEPRECIABLE` | `XN` | - / Default No |
+| `ISDEPRECIABLE` | `XX` | - |
+| `ISDEPRECIABLE` | `XY` | - / Default Yes |
+| `ISDEPRECIABLE` | `YX` | Yes |
+| `ISINPOSESSION` | `NX` | No |
+| `ISINPOSESSION` | `XN` | - / Default No |
+| `ISINPOSESSION` | `XX` | - |
+| `ISINPOSESSION` | `XY` | - / Default Yes |
+| `ISINPOSESSION` | `YX` | Yes |
+| `ISOWNED` | `NX` | No |
+| `ISOWNED` | `XN` | - / Default No |
+| `ISOWNED` | `XX` | - |
+| `ISOWNED` | `XY` | - / Default Yes |
+| `ISOWNED` | `YX` | Yes |
 
 ## How it changes
 
@@ -99,8 +123,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | ISDEPRECIABLE | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | VALUE | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_type.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

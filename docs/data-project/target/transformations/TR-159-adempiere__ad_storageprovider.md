@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.6ef11d
+version: 2.034891
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-159 ADEMPIERE__AD_STORAGEPROVIDER
 
+How `silver_ADEMPIERE.AD_STORAGEPROVIDER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-159 |
-| Input | `bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER` (from [ADEMPIERE.AD_STORAGEPROVIDER](../../source/tables/adempiere.ad_storageprovider.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_STORAGEPROVIDER` (from [ADEMPIERE.AD_STORAGEPROVIDER](../../source/data-model/ad/ad_storageprovider.md)) |
 | Output | `silver_ADEMPIERE.AD_STORAGEPROVIDER` — [model page](../../target/silver/tables/adempiere__ad_storageprovider.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-088 | `ADEMPIERE__AD_STORAGEPROVIDER`.`METHOD`: accepted_values ['DB', 'DB_LOB', 'FileSystem'] (from application code). | accepted_values ['DB', 'DB_LOB', 'FileSystem']: not run |
-| CON-1012 | `silver_ADEMPIERE.AD_STORAGEPROVIDER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_STORAGEPROVIDER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-1858 | `silver_ADEMPIERE.AD_STORAGEPROVIDER` has one row per `AD_STORAGEPROVIDER_ID`. | unique: not run |
+| CON-088 | `ADEMPIERE__AD_STORAGEPROVIDER`.`METHOD`: accepted values `DB` Database, `DB_LOB` Database with Large Object Support, `FileSystem` File System (from application code). | accepted values `DB` Database, `DB_LOB` Database with Large Object Support, `FileSystem` File System: not run |
+| CON-1553 | `silver_ADEMPIERE.AD_STORAGEPROVIDER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_STORAGEPROVIDER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2399 | `silver_ADEMPIERE.AD_STORAGEPROVIDER` has one row per `AD_STORAGEPROVIDER_ID`. | unique: not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_storageprovider-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

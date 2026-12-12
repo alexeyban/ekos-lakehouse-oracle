@@ -277,7 +277,7 @@ columns:
   - Y
   rules:
   - id: DQ-11832
-    expression: MANDATORYTYPE IN ('N', 'S', 'Y')
+    expression: MANDATORYTYPE is one of N Not Mandatory, S When Shipping, Y Always Mandatory
     dimension: Validity
   - id: DQ-11833
     expression: MANDATORYTYPE IS NOT NULL
@@ -426,7 +426,7 @@ columns:
   - TA
   rules:
   - id: DQ-11836
-    expression: M_ATTRIBUTESET_TYPE IN ('MMS', 'TA')
+    expression: M_ATTRIBUTESET_TYPE is one of MMS Material Management System, TA Table Attribute
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_ATTRIBUTESET.M_ATTRIBUTESET_TYPE

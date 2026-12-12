@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.2d3ebd
+version: 2.8473b9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_CITY
@@ -22,26 +22,28 @@ Application model: `org.compiere.model.X_C_City`, access level 6 - System - Clie
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_city_id` | numeric(10,0) | PK | yes | City |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `locode` | character varying(10) |  |  | Locode |  |  |  |
-| `coordinates` | character varying(15) |  |  | Coordinates |  |  |  |
-| `postal` | character varying(10) |  |  | ZIP |  |  |  |
-| `areacode` | character varying(10) |  |  | Area Code |  |  |  |
-| `c_country_id` | numeric(10,0) |  |  | Country | [C_COUNTRY](../../../source/data-model/c/c_country.md) |  |  |
-| `c_region_id` | numeric(10,0) |  |  | Region | [C_REGION](../../../source/data-model/c/c_region.md) |  |  |
-| `c_city_uu` | character varying(36) |  |  | C_City_UU |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `c_city_id` | City | numeric(10,0) | PK | yes | City |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `locode` | Locode | character varying(10) |  |  | Location code - UN/LOCODE |
+| `coordinates` | Coordinates | character varying(15) |  |  | Location coordinate |
+| `postal` | ZIP | character varying(10) |  |  | Postal code |
+| `areacode` | Area Code | character varying(10) |  |  | Phone Area Code |
+| `c_country_id` | Country | numeric(10,0) | → [C_COUNTRY](../../../source/data-model/c/c_country.md) |  | Country |
+| `c_region_id` | Region | numeric(10,0) | → [C_REGION](../../../source/data-model/c/c_region.md) |  | Identifies a geographical Region |
+| `c_city_uu` | C_City_UU | character varying(36) |  |  | C_City_UU; default `NULL::character varying` |
+
+values is given for 1 of 16 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -116,8 +118,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | C_CITY_UU | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_city.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

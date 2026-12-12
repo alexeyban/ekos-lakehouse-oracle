@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.412b51
+version: 2.59bbeb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_REPLICATION
@@ -22,34 +22,34 @@ Application model: `org.compiere.model.X_AD_Replication`, access level 6 - Syste
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_replication_id` | numeric(10,0) | PK | yes | Replication |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `hostaddress` | character varying(60) |  | yes | Host Address |  |  |  |
-| `hostport` | numeric(10,0) |  | yes | Host port |  |  |  |
-| `ad_replicationstrategy_id` | numeric(10,0) |  | yes | Replication Strategy | [AD_REPLICATIONSTRATEGY](../../../source/data-model/ad/ad_replicationstrategy.md) |  |  |
-| `isrmioverhttp` | character(1) |  | yes | Tunnel via HTTP |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `idrangestart` | numeric |  |  | ID Range Start |  |  |  |
-| `idrangeend` | numeric |  |  | ID Range End |  |  |  |
-| `remote_client_id` | numeric(10,0) |  |  | Remote Tenant |  |  |  |
-| `remote_org_id` | numeric(10,0) |  |  | Remote Organization |  |  |  |
-| `prefix` | character varying(10) |  |  | Prefix |  |  |  |
-| `suffix` | character varying(10) |  |  | Suffix |  |  |  |
-| `datelastrun` | timestamp without time zone |  |  | Date Last Run |  |  |  |
-| `ad_replication_uu` | character varying(36) |  |  | AD_Replication_UU |  |  |  |
+24 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_replication_id` | Replication | numeric(10,0) | PK | yes |  | Data Replication Target |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `hostaddress` | Host Address | character varying(60) |  | yes |  | Host Address URL or DNS; ⚠️ may hold personal data (postal address) |
+| `hostport` | Host port | numeric(10,0) |  | yes |  | Host Communication Port |
+| `ad_replicationstrategy_id` | Replication Strategy | numeric(10,0) | → [AD_REPLICATIONSTRATEGY](../../../source/data-model/ad/ad_replicationstrategy.md) | yes |  | Data Replication Strategy |
+| `isrmioverhttp` | Tunnel via HTTP | character(1) |  | yes | `Y` yes, `N` no | Connect to Server via HTTP Tunnel; default `'Y'::bpchar` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `idrangestart` | ID Range Start | numeric |  |  |  | Start of the ID Range used |
+| `idrangeend` | ID Range End | numeric |  |  |  | End if the ID Range used |
+| `remote_client_id` | Remote Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) |  |  | Remote Tenant to be used to replicate / synchronize data with. |
+| `remote_org_id` | Remote Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) |  |  | Remote Organization to be used to replicate / synchronize data with. |
+| `prefix` | Prefix | character varying(10) |  |  |  | Prefix before the sequence number |
+| `suffix` | Suffix | character varying(10) |  |  |  | Suffix after the number |
+| `datelastrun` | Date Last Run | timestamp without time zone |  |  |  | Date the process was last run. |
+| `ad_replication_uu` | AD_Replication_UU | character varying(36) |  |  |  | AD_Replication_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -126,8 +126,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.Remote_Client_ID.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.Remote_Org_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_replication.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b9ffbe
+version: 2.f90f74
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-422 ADEMPIERE__C_DOCTYPECOUNTER
 
+How `silver_ADEMPIERE.C_DOCTYPECOUNTER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-422 |
-| Input | `bronze_idem_ADEMPIERE.C_DOCTYPECOUNTER` (from [ADEMPIERE.C_DOCTYPECOUNTER](../../source/tables/adempiere.c_doctypecounter.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_DOCTYPECOUNTER` (from [ADEMPIERE.C_DOCTYPECOUNTER](../../source/data-model/c/c_doctypecounter.md)) |
 | Output | `silver_ADEMPIERE.C_DOCTYPECOUNTER` — [model page](../../target/silver/tables/adempiere__c_doctypecounter.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,11 +48,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-274 | `ADEMPIERE__C_DOCTYPECOUNTER`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| CON-1274 | `silver_ADEMPIERE.C_DOCTYPECOUNTER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_DOCTYPECOUNTER_ID`, `C_DOCTYPE_ID`, `ISACTIVE`, `ISCREATECOUNTER`, `ISVALID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2118 | `silver_ADEMPIERE.C_DOCTYPECOUNTER` has one row per `C_DOCTYPECOUNTER_ID`. | unique: not run |
-| CON-4095 | `ADEMPIERE__C_DOCTYPECOUNTER`.`COUNTER_C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-4096 | `ADEMPIERE__C_DOCTYPECOUNTER`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
+| CON-1815 | `silver_ADEMPIERE.C_DOCTYPECOUNTER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_DOCTYPECOUNTER_ID`, `C_DOCTYPE_ID`, `ISACTIVE`, `ISCREATECOUNTER`, `ISVALID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2659 | `silver_ADEMPIERE.C_DOCTYPECOUNTER` has one row per `C_DOCTYPECOUNTER_ID`. | unique: not run |
+| CON-274 | `ADEMPIERE__C_DOCTYPECOUNTER`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-4636 | `ADEMPIERE__C_DOCTYPECOUNTER`.`COUNTER_C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
+| CON-4637 | `ADEMPIERE__C_DOCTYPECOUNTER`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
 
 ## Error handling
 
@@ -64,8 +66,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_doctypecounter-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

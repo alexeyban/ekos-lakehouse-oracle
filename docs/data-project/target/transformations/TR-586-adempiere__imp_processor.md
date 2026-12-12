@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.97e396
+version: 2.be0f6a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-586 ADEMPIERE__IMP_PROCESSOR
 
+How `silver_ADEMPIERE.IMP_PROCESSOR` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-586 |
-| Input | `bronze_idem_ADEMPIERE.IMP_PROCESSOR` (from [ADEMPIERE.IMP_PROCESSOR](../../source/tables/adempiere.imp_processor.md)) |
+| Input | `bronze_idem_ADEMPIERE.IMP_PROCESSOR` (from [ADEMPIERE.IMP_PROCESSOR](../../source/data-model/imp/imp_processor.md)) |
 | Output | `silver_ADEMPIERE.IMP_PROCESSOR` — [model page](../../target/silver/tables/adempiere__imp_processor.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-373 | `ADEMPIERE__IMP_PROCESSOR`.`FREQUENCYTYPE`: accepted_values ['D', 'H', 'M'] (from application code). | accepted_values ['D', 'H', 'M']: not run |
-| CON-1437 | `silver_ADEMPIERE.IMP_PROCESSOR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `FREQUENCY`, `FREQUENCYTYPE`, `IMP_PROCESSOR_ID`, `IMP_PROCESSOR_TYPE_ID`, `ISACTIVE`, `KEEPLOGDAYS`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (14 columns): not run 14 |
-| CON-2280 | `silver_ADEMPIERE.IMP_PROCESSOR` has one row per `IMP_PROCESSOR_ID`. | unique: not run |
-| CON-4894 | `ADEMPIERE__IMP_PROCESSOR`.`IMP_PROCESSOR_TYPE_ID` references ADEMPIERE__IMP_PROCESSOR_TYPE."IMP_PROCESSOR_TYPE_ID". | relationships → ADEMPIERE__IMP_PROCESSOR_TYPE."IMP_PROCESSOR_TYPE_ID": not run |
+| CON-1978 | `silver_ADEMPIERE.IMP_PROCESSOR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `FREQUENCY`, `FREQUENCYTYPE`, `IMP_PROCESSOR_ID`, `IMP_PROCESSOR_TYPE_ID`, `ISACTIVE`, `KEEPLOGDAYS`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (14 columns): not run 14 |
+| CON-2821 | `silver_ADEMPIERE.IMP_PROCESSOR` has one row per `IMP_PROCESSOR_ID`. | unique: not run |
+| CON-373 | `ADEMPIERE__IMP_PROCESSOR`.`FREQUENCYTYPE`: accepted values `D` Day, `H` Hour, `M` Minute (from application code). | accepted values `D` Day, `H` Hour, `M` Minute: not run |
+| CON-5435 | `ADEMPIERE__IMP_PROCESSOR`.`IMP_PROCESSOR_TYPE_ID` references ADEMPIERE__IMP_PROCESSOR_TYPE."IMP_PROCESSOR_TYPE_ID". | relationships → ADEMPIERE__IMP_PROCESSOR_TYPE."IMP_PROCESSOR_TYPE_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__imp_processor-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

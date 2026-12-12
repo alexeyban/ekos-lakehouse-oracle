@@ -197,7 +197,7 @@ columns:
   - S
   rules:
   - id: DQ-7370
-    expression: BANKACCOUNTTYPE IN ('B', 'C', 'D', 'S')
+    expression: BANKACCOUNTTYPE is one of B Cash, C Checking, D Card, S Savings
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.BANKACCOUNTTYPE
@@ -243,7 +243,7 @@ columns:
   - V
   rules:
   - id: DQ-7374
-    expression: CREDITCARDTYPE IN ('A', 'C', 'D', 'M', 'N', 'P', 'V')
+    expression: CREDITCARDTYPE is one of A Amex, C ATM, D Diners, M MasterCard, N Discover, P Purchase Card, V Visa
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.CREDITCARDTYPE
@@ -405,7 +405,7 @@ columns:
   - Y
   rules:
   - id: DQ-7383
-    expression: R_AVSADDR IN ('N', 'X', 'Y')
+    expression: R_AVSADDR is one of N No Match, X Unavailable, Y Match
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.R_AVSADDR
@@ -423,7 +423,7 @@ columns:
   - Y
   rules:
   - id: DQ-7384
-    expression: R_AVSZIP IN ('N', 'X', 'Y')
+    expression: R_AVSZIP is one of N No Match, X Unavailable, Y Match
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.R_AVSZIP
@@ -469,7 +469,7 @@ columns:
   - T
   rules:
   - id: DQ-7371
-    expression: BPBANKACCTUSE IN ('B', 'D', 'N', 'T')
+    expression: BPBANKACCTUSE is one of B Both, D Direct Debit, N None, T Direct Deposit
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_BP_BANKACCOUNT.BPBANKACCTUSE

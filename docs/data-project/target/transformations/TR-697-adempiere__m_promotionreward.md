@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.154933
+version: 2.722ec1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-697 ADEMPIERE__M_PROMOTIONREWARD
 
+How `silver_ADEMPIERE.M_PROMOTIONREWARD` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-697 |
-| Input | `bronze_idem_ADEMPIERE.M_PROMOTIONREWARD` (from [ADEMPIERE.M_PROMOTIONREWARD](../../source/tables/adempiere.m_promotionreward.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_PROMOTIONREWARD` (from [ADEMPIERE.M_PROMOTIONREWARD](../../source/data-model/m/m_promotionreward.md)) |
 | Output | `silver_ADEMPIERE.M_PROMOTIONREWARD` — [model page](../../target/silver/tables/adempiere__m_promotionreward.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,12 +47,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1547 | `silver_ADEMPIERE.M_PROMOTIONREWARD`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISFORALLDISTRIBUTION`, `ISSAMEDISTRIBUTION`, `M_PROMOTIONREWARD_ID`, `M_PROMOTION_ID`, `REWARDTYPE`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2390 | `silver_ADEMPIERE.M_PROMOTIONREWARD` has one row per `M_PROMOTIONREWARD_ID`. | unique: not run |
-| CON-5346 | `ADEMPIERE__M_PROMOTIONREWARD`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-5347 | `ADEMPIERE__M_PROMOTIONREWARD`.`M_PROMOTIONDISTRIBUTION_ID` references ADEMPIERE__M_PROMOTIONDISTRIBUTION."M_PROMOTIONDISTRIBUTION_ID". | relationships → ADEMPIERE__M_PROMOTIONDISTRIBUTION."M_PROMOTIONDISTRIBUTION_ID": not run |
-| CON-5348 | `ADEMPIERE__M_PROMOTIONREWARD`.`M_PROMOTION_ID` references ADEMPIERE__M_PROMOTION."M_PROMOTION_ID". | relationships → ADEMPIERE__M_PROMOTION."M_PROMOTION_ID": not run |
-| CON-5349 | `ADEMPIERE__M_PROMOTIONREWARD`.`M_TARGETDISTRIBUTION_ID` references ADEMPIERE__M_PROMOTIONDISTRIBUTION."M_PROMOTIONDISTRIBUTION_ID". | relationships → ADEMPIERE__M_PROMOTIONDISTRIBUTION."M_PROMOTIONDISTRIBUTION_ID": not run |
+| CON-2088 | `silver_ADEMPIERE.M_PROMOTIONREWARD`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISFORALLDISTRIBUTION`, `ISSAMEDISTRIBUTION`, `M_PROMOTIONREWARD_ID`, `M_PROMOTION_ID`, `REWARDTYPE`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2931 | `silver_ADEMPIERE.M_PROMOTIONREWARD` has one row per `M_PROMOTIONREWARD_ID`. | unique: not run |
+| CON-5887 | `ADEMPIERE__M_PROMOTIONREWARD`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
+| CON-5888 | `ADEMPIERE__M_PROMOTIONREWARD`.`M_PROMOTIONDISTRIBUTION_ID` references ADEMPIERE__M_PROMOTIONDISTRIBUTION."M_PROMOTIONDISTRIBUTION_ID". | relationships → ADEMPIERE__M_PROMOTIONDISTRIBUTION."M_PROMOTIONDISTRIBUTION_ID": not run |
+| CON-5889 | `ADEMPIERE__M_PROMOTIONREWARD`.`M_PROMOTION_ID` references ADEMPIERE__M_PROMOTION."M_PROMOTION_ID". | relationships → ADEMPIERE__M_PROMOTION."M_PROMOTION_ID": not run |
+| CON-5890 | `ADEMPIERE__M_PROMOTIONREWARD`.`M_TARGETDISTRIBUTION_ID` references ADEMPIERE__M_PROMOTIONDISTRIBUTION."M_PROMOTIONDISTRIBUTION_ID". | relationships → ADEMPIERE__M_PROMOTIONDISTRIBUTION."M_PROMOTIONDISTRIBUTION_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_promotionreward-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

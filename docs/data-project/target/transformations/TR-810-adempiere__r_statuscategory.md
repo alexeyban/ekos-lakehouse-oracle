@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b08c71
+version: 2.0d39d5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-810 ADEMPIERE__R_STATUSCATEGORY
 
+How `silver_ADEMPIERE.R_STATUSCATEGORY` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-810 |
-| Input | `bronze_idem_ADEMPIERE.R_STATUSCATEGORY` (from [ADEMPIERE.R_STATUSCATEGORY](../../source/tables/adempiere.r_statuscategory.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_STATUSCATEGORY` (from [ADEMPIERE.R_STATUSCATEGORY](../../source/data-model/r/r_statuscategory.md)) |
 | Output | `silver_ADEMPIERE.R_STATUSCATEGORY` — [model page](../../target/silver/tables/adempiere__r_statuscategory.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,8 +46,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1660 | `silver_ADEMPIERE.R_STATUSCATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `NAME`, `R_STATUSCATEGORY_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2503 | `silver_ADEMPIERE.R_STATUSCATEGORY` has one row per `R_STATUSCATEGORY_ID`. | unique: not run |
+| CON-2201 | `silver_ADEMPIERE.R_STATUSCATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `NAME`, `R_STATUSCATEGORY_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-3044 | `silver_ADEMPIERE.R_STATUSCATEGORY` has one row per `R_STATUSCATEGORY_ID`. | unique: not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_statuscategory-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

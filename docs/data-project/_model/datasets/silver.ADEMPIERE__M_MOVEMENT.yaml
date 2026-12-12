@@ -348,7 +348,8 @@ columns:
   - XL
   rules:
   - id: DQ-12771
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   - id: DQ-12772
     expression: DOCACTION IS NOT NULL
@@ -378,7 +379,8 @@ columns:
   - WP
   rules:
   - id: DQ-12773
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   - id: DQ-12774
     expression: DOCSTATUS IS NOT NULL
@@ -461,7 +463,7 @@ columns:
   - U
   rules:
   - id: DQ-12776
-    expression: FREIGHTCOSTRULE IN ('C', 'F', 'I', 'L', 'U')
+    expression: FREIGHTCOSTRULE is one of C Calculated, F Fix price, I Freight included, L Line, U Customer Account
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_MOVEMENT.FREIGHTCOSTRULE
@@ -496,7 +498,7 @@ columns:
   - '9'
   rules:
   - id: DQ-12787
-    expression: PRIORITYRULE IN ('1', '3', '5', '7', '9')
+    expression: PRIORITYRULE is one of 1 Urgent, 3 High, 5 Medium, 7 Low, 9 Minor
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_MOVEMENT.PRIORITYRULE
@@ -631,7 +633,7 @@ columns:
   - R
   rules:
   - id: DQ-12769
-    expression: DELIVERYRULE IN ('A', 'F', 'L', 'M', 'O', 'R')
+    expression: DELIVERYRULE is one of A Availability, F Force, L Complete Line, M Manual, O Complete Order, R After Payment
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_MOVEMENT.DELIVERYRULE
@@ -649,7 +651,7 @@ columns:
   - S
   rules:
   - id: DQ-12770
-    expression: DELIVERYVIARULE IN ('D', 'P', 'S')
+    expression: DELIVERYVIARULE is one of D Delivery, P Pickup, S Shipper
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_MOVEMENT.DELIVERYVIARULE

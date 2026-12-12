@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8b6006
+version: 2.8d74a7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-071 ADEMPIERE__AD_LABEL_TRL
 
+How `silver_ADEMPIERE.AD_LABEL_TRL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-071 |
-| Input | `bronze_idem_ADEMPIERE.AD_LABEL_TRL` (from [ADEMPIERE.AD_LABEL_TRL](../../source/tables/adempiere.ad_label_trl.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_LABEL_TRL` (from [ADEMPIERE.AD_LABEL_TRL](../../source/data-model/ad/ad_label_trl.md)) |
 | Output | `silver_ADEMPIERE.AD_LABEL_TRL` — [model page](../../target/silver/tables/adempiere__ad_label_trl.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,14 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1770 | `silver_ADEMPIERE.AD_LABEL_TRL` has one row per `AD_LANGUAGE`, `AD_LABEL_ID`. | unique combination (AD_LANGUAGE, AD_LABEL_ID): not run |
-| CON-2772 | `ADEMPIERE__AD_LABEL_TRL`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2773 | `ADEMPIERE__AD_LABEL_TRL`.`AD_LABEL_ID` references ADEMPIERE__AD_LABEL."AD_LABEL_ID". | relationships → ADEMPIERE__AD_LABEL."AD_LABEL_ID": not run |
-| CON-2774 | `ADEMPIERE__AD_LABEL_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-2775 | `ADEMPIERE__AD_LABEL_TRL`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2776 | `ADEMPIERE__AD_LABEL_TRL`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-2777 | `ADEMPIERE__AD_LABEL_TRL`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-924 | `silver_ADEMPIERE.AD_LABEL_TRL`: `AD_CLIENT_ID`, `AD_LABEL_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-1465 | `silver_ADEMPIERE.AD_LABEL_TRL`: `AD_CLIENT_ID`, `AD_LABEL_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2311 | `silver_ADEMPIERE.AD_LABEL_TRL` has one row per `AD_LANGUAGE`, `AD_LABEL_ID`. | unique combination (AD_LANGUAGE, AD_LABEL_ID): not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__AD_LABEL_TRL`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_LABEL_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATEDBY`, `UPDATEDBY` (CON-3313 to CON-3318; tests: not run 6).
 
 ## Error handling
 
@@ -64,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_label_trl-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

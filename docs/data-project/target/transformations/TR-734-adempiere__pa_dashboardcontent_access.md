@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.3c28ab
+version: 2.2162dd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-734 ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS
 
+How `silver_ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-734 |
-| Input | `bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS` (from [ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS](../../source/tables/adempiere.pa_dashboardcontent_access.md)) |
+| Input | `bronze_idem_ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS` (from [ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS](../../source/data-model/pa/pa_dashboardcontent_access.md)) |
 | Output | `silver_ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS` — [model page](../../target/silver/tables/adempiere__pa_dashboardcontent_access.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,15 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1584 | `silver_ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS`: `CREATED`, `PA_DASHBOARDCONTENT_ACCESS_ID`, `UPDATED` never NULL. | not_null (3 columns): not run 3 |
-| CON-2427 | `silver_ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS` has one row per `PA_DASHBOARDCONTENT_ACCESS_ID`. | unique: not run |
-| CON-5484 | `ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-5485 | `ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-5486 | `ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-5487 | `ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5488 | `ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5489 | `ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS`.`PA_DASHBOARDCONTENT_ID` references ADEMPIERE__PA_DASHBOARDCONTENT."PA_DASHBOARDCONTENT_ID". | relationships → ADEMPIERE__PA_DASHBOARDCONTENT."PA_DASHBOARDCONTENT_ID": not run |
-| CON-5490 | `ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-2125 | `silver_ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS`: `CREATED`, `PA_DASHBOARDCONTENT_ACCESS_ID`, `UPDATED` never NULL. | not_null (3 columns): not run 3 |
+| CON-2968 | `silver_ADEMPIERE.PA_DASHBOARDCONTENT_ACCESS` has one row per `PA_DASHBOARDCONTENT_ACCESS_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__PA_DASHBOARDCONTENT_ACCESS`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_ROLE_ID`, `AD_USER_ID`, `CREATEDBY`, `PA_DASHBOARDCONTENT_ID`, `UPDATEDBY` (CON-6025 to CON-6031; tests: not run 7).
 
 ## Error handling
 
@@ -64,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pa_dashboardcontent_access-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

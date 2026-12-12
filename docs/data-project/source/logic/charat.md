@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.e9c795
+version: 2.731a94
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # charAt()
 
+A plpgsql function of the source database: it touches no table, returns `VARCHAR`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `db/postgresql/functions/charAt.sql`
-- language: plpgsql · fidelity: statements · statements recovered: 1 · unrecovered: 0
+- language: plpgsql · fidelity: statements · statements recovered: 1
 - arguments: `IN VARCHAR, -- $1 the string<br> IN INTEGER -- $2 the position`
 - returns: `VARCHAR`
 - also defined in `db/oracle/functions/charAt.sql` (plsql)

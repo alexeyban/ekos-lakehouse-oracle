@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.35494e
+version: 2.7568be
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_INFOWINDOW_TRL
 
+The silver table `silver_ADEMPIERE.AD_INFOWINDOW_TRL` holds the source table `ADEMPIERE.AD_INFOWINDOW_TRL` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_INFOWINDOW_TRL](../../../source/tables/adempiere.ad_infowindow_trl.md) |
+| Source | [ADEMPIERE.AD_INFOWINDOW_TRL](../../../source/data-model/ad/ad_infowindow_trl.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_INFOWINDOW_TRL` |
 | Relation | `silver_ADEMPIERE.AD_INFOWINDOW_TRL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_INFOWINDOW_TRL.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_INFOWINDOW_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID" | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_INFOWINDOW_ID](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."ad_infowindow_id"` |
-| `AD_LANGUAGE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_LANGUAGE](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."ad_language"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_CLIENT_ID](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_ORG_ID](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.ISACTIVE](../../../source/tables/adempiere.ad_infowindow_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.CREATED](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.CREATEDBY](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.UPDATED](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.UPDATEDBY](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."updatedby"` |
-| `ISTRANSLATED` | `boolean` |  | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.ISTRANSLATED](../../../source/tables/adempiere.ad_infowindow_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.NAME](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_INFOWINDOW_TRL.DESCRIPTION](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.AD_INFOWINDOW_TRL.HELP](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."help"` |
-| `AD_INFOWINDOW_TRL_UU` | `varchar` |  |  | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_INFOWINDOW_TRL_UU](../../../source/tables/adempiere.ad_infowindow_trl.md) | `latest."ad_infowindow_trl_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_INFOWINDOW_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID" | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_INFOWINDOW_ID](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."ad_infowindow_id"` |
+| `AD_LANGUAGE` | `varchar` | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_LANGUAGE](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."ad_language"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_CLIENT_ID](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_ORG_ID](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.ISACTIVE](../../../source/data-model/ad/ad_infowindow_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.CREATED](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.CREATEDBY](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.UPDATED](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.UPDATEDBY](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."updatedby"` |
+| `ISTRANSLATED` | `boolean` | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.ISTRANSLATED](../../../source/data-model/ad/ad_infowindow_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_INFOWINDOW_TRL.NAME](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_INFOWINDOW_TRL.DESCRIPTION](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.AD_INFOWINDOW_TRL.HELP](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."help"` |
+| `AD_INFOWINDOW_TRL_UU` | `varchar` |  | [ADEMPIERE.AD_INFOWINDOW_TRL.AD_INFOWINDOW_TRL_UU](../../../source/data-model/ad/ad_infowindow_trl.md) | `latest."ad_infowindow_trl_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_INFOWINDOW_ID, AD_LANGUAGE) | primary-key | the source's primary key | — |
-| `AD_INFOWINDOW_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_INFOWINDOW_ID` | relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID" | foreign-key | foreign key ADINFOWINDOW_ADINFOWINDOWTRL | — |
-| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_ADINFOWINDOWTRL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_INFOWINDOW_ID, AD_LANGUAGE) | primary-key | the source's primary key |
+| `AD_INFOWINDOW_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_INFOWINDOW_ID` | relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID" | foreign-key | foreign key ADINFOWINDOW_ADINFOWINDOWTRL |
+| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_ADINFOWINDOWTRL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.444454
+version: 2.f2bf30
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-584 ADEMPIERE__HR_PROCESS
 
+How `silver_ADEMPIERE.HR_PROCESS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-584 |
-| Input | `bronze_idem_ADEMPIERE.HR_PROCESS` (from [ADEMPIERE.HR_PROCESS](../../source/tables/adempiere.hr_process.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_PROCESS` (from [ADEMPIERE.HR_PROCESS](../../source/data-model/hr/hr_process.md)) |
 | Output | `silver_ADEMPIERE.HR_PROCESS` — [model page](../../target/silver/tables/adempiere__hr_process.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,23 +48,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-371 | `ADEMPIERE__HR_PROCESS`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-372 | `ADEMPIERE__HR_PROCESS`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| CON-1435 | `silver_ADEMPIERE.HR_PROCESS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_DOCTYPETARGET_ID`, `DATEACCT`, `DOCACTION`, `DOCSTATUS`, `HR_PAYROLL_ID`, `HR_PROCESS_ID`, `ISACTIVE`, `NAME`, `POSTED`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (16 columns): not run 16 |
-| CON-2278 | `silver_ADEMPIERE.HR_PROCESS` has one row per `HR_PROCESS_ID`. | unique: not run |
-| CON-4879 | `ADEMPIERE__HR_PROCESS`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-4880 | `ADEMPIERE__HR_PROCESS`.`AD_WORKFLOW_ID` references ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID". | relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID": not run |
-| CON-4881 | `ADEMPIERE__HR_PROCESS`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4882 | `ADEMPIERE__HR_PROCESS`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-4883 | `ADEMPIERE__HR_PROCESS`.`C_DOCTYPETARGET_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-4884 | `ADEMPIERE__HR_PROCESS`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-4885 | `ADEMPIERE__HR_PROCESS`.`C_PAYSELECTION_ID` references ADEMPIERE__C_PAYSELECTION."C_PAYSELECTION_ID". | relationships → ADEMPIERE__C_PAYSELECTION."C_PAYSELECTION_ID": not run |
-| CON-4886 | `ADEMPIERE__HR_PROCESS`.`HR_DEPARTMENT_ID` references ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID". | relationships → ADEMPIERE__HR_DEPARTMENT."HR_DEPARTMENT_ID": not run |
-| CON-4887 | `ADEMPIERE__HR_PROCESS`.`HR_EMPLOYEE_ID` references ADEMPIERE__HR_EMPLOYEE."HR_EMPLOYEE_ID". | relationships → ADEMPIERE__HR_EMPLOYEE."HR_EMPLOYEE_ID": not run |
-| CON-4888 | `ADEMPIERE__HR_PROCESS`.`HR_JOB_ID` references ADEMPIERE__HR_JOB."HR_JOB_ID". | relationships → ADEMPIERE__HR_JOB."HR_JOB_ID": not run |
-| CON-4889 | `ADEMPIERE__HR_PROCESS`.`HR_PAYROLL_ID` references ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID". | relationships → ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID": not run |
-| CON-4890 | `ADEMPIERE__HR_PROCESS`.`HR_PERIOD_ID` references ADEMPIERE__HR_PERIOD."HR_PERIOD_ID". | relationships → ADEMPIERE__HR_PERIOD."HR_PERIOD_ID": not run |
-| CON-4891 | `ADEMPIERE__HR_PROCESS`.`REVERSAL_ID` references ADEMPIERE__HR_PROCESS."HR_PROCESS_ID". | relationships → ADEMPIERE__HR_PROCESS."HR_PROCESS_ID": not run |
+| CON-1976 | `silver_ADEMPIERE.HR_PROCESS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_DOCTYPETARGET_ID`, `DATEACCT`, `DOCACTION`, `DOCSTATUS`, `HR_PAYROLL_ID`, `HR_PROCESS_ID`, `ISACTIVE`, `NAME`, `POSTED`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (16 columns): not run 16 |
+| CON-2819 | `silver_ADEMPIERE.HR_PROCESS` has one row per `HR_PROCESS_ID`. | unique: not run |
+| CON-371 | `ADEMPIERE__HR_PROCESS`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-372 | `ADEMPIERE__HR_PROCESS`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+
+- **13 foreign key rules** of one kind, like `ADEMPIERE__HR_PROCESS`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID" on `AD_PRINTFORMAT_ID`, `AD_WORKFLOW_ID`, `C_BPARTNER_ID`, `C_CHARGE_ID`, `C_DOCTYPETARGET_ID`, `C_DOCTYPE_ID`, `C_PAYSELECTION_ID`, `HR_DEPARTMENT_ID`, `HR_EMPLOYEE_ID`, `HR_JOB_ID`, `HR_PAYROLL_ID`, `HR_PERIOD_ID`, `REVERSAL_ID` (CON-5420 to CON-5432; tests: not run 13).
 
 ## Error handling
 
@@ -76,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_process-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

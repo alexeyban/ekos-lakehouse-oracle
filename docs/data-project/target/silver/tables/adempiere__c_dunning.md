@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.ba8abf
+version: 2.a11d96
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_DUNNING
 
+The silver table `silver_ADEMPIERE.C_DUNNING` holds the source table `ADEMPIERE.C_DUNNING` cleaned and typed for use: 14 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_DUNNING](../../../source/tables/adempiere.c_dunning.md) |
+| Source | [ADEMPIERE.C_DUNNING](../../../source/data-model/c/c_dunning.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_DUNNING` |
 | Relation | `silver_ADEMPIERE.C_DUNNING` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_DUNNING.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_DUNNING_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_DUNNING.C_DUNNING_ID](../../../source/tables/adempiere.c_dunning.md) | `latest."c_dunning_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_DUNNING.AD_CLIENT_ID](../../../source/tables/adempiere.c_dunning.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_DUNNING.AD_ORG_ID](../../../source/tables/adempiere.c_dunning.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_DUNNING.ISACTIVE](../../../source/tables/adempiere.c_dunning.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_DUNNING.CREATED](../../../source/tables/adempiere.c_dunning.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_DUNNING.CREATEDBY](../../../source/tables/adempiere.c_dunning.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_DUNNING.UPDATED](../../../source/tables/adempiere.c_dunning.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_DUNNING.UPDATEDBY](../../../source/tables/adempiere.c_dunning.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_DUNNING.NAME](../../../source/tables/adempiere.c_dunning.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_DUNNING.DESCRIPTION](../../../source/tables/adempiere.c_dunning.md) | `latest."description"` |
-| `SENDDUNNINGLETTER` | `boolean` |  | not_null | [ADEMPIERE.C_DUNNING.SENDDUNNINGLETTER](../../../source/tables/adempiere.c_dunning.md) | `CASE latest."senddunningletter" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.C_DUNNING.ISDEFAULT](../../../source/tables/adempiere.c_dunning.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATELEVELSSEQUENTIALLY` | `boolean` |  | not_null | [ADEMPIERE.C_DUNNING.CREATELEVELSSEQUENTIALLY](../../../source/tables/adempiere.c_dunning.md) | `CASE latest."createlevelssequentially" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_DUNNING_UU` | `varchar` |  |  | [ADEMPIERE.C_DUNNING.C_DUNNING_UU](../../../source/tables/adempiere.c_dunning.md) | `latest."c_dunning_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_DUNNING_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_DUNNING.C_DUNNING_ID](../../../source/data-model/c/c_dunning.md) | `latest."c_dunning_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_DUNNING.AD_CLIENT_ID](../../../source/data-model/c/c_dunning.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_DUNNING.AD_ORG_ID](../../../source/data-model/c/c_dunning.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_DUNNING.ISACTIVE](../../../source/data-model/c/c_dunning.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_DUNNING.CREATED](../../../source/data-model/c/c_dunning.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_DUNNING.CREATEDBY](../../../source/data-model/c/c_dunning.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_DUNNING.UPDATED](../../../source/data-model/c/c_dunning.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_DUNNING.UPDATEDBY](../../../source/data-model/c/c_dunning.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_DUNNING.NAME](../../../source/data-model/c/c_dunning.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_DUNNING.DESCRIPTION](../../../source/data-model/c/c_dunning.md) | `latest."description"` |
+| `SENDDUNNINGLETTER` | `boolean` | not_null | [ADEMPIERE.C_DUNNING.SENDDUNNINGLETTER](../../../source/data-model/c/c_dunning.md) | `CASE latest."senddunningletter" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.C_DUNNING.ISDEFAULT](../../../source/data-model/c/c_dunning.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATELEVELSSEQUENTIALLY` | `boolean` | not_null | [ADEMPIERE.C_DUNNING.CREATELEVELSSEQUENTIALLY](../../../source/data-model/c/c_dunning.md) | `CASE latest."createlevelssequentially" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_DUNNING_UU` | `varchar` |  | [ADEMPIERE.C_DUNNING.C_DUNNING_UU](../../../source/data-model/c/c_dunning.md) | `latest."c_dunning_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_DUNNING_ID` | unique | primary-key | the source's primary key | — |
-| `C_DUNNING_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `SENDDUNNINGLETTER` | not_null | not-null | the source column is NOT NULL | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATELEVELSSEQUENTIALLY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_DUNNING_ID` | unique | primary-key | the source's primary key |
+| `C_DUNNING_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `SENDDUNNINGLETTER` | not_null | not-null | the source column is NOT NULL |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
+| `CREATELEVELSSEQUENTIALLY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

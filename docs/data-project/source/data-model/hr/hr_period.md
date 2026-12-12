@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.fea2d4
+version: 2.98740c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # HR_PERIOD
@@ -22,33 +22,33 @@ Application model: `org.eevolution.model.X_HR_Period`, access level 3 - Client -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `name` | character varying(40) |  | yes | Name |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `c_period_id` | numeric(10,0) |  | yes | Period | [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  |
-| `c_year_id` | numeric(10,0) |  | yes | Year | [C_YEAR](../../../source/data-model/c/c_year.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `dateacct` | timestamp without time zone |  | yes | Account Date |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `enddate` | timestamp without time zone |  |  | End Date |  |  |  |
-| `hr_payroll_id` | numeric(10,0) |  | yes | Payroll | [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) |  |  |
-| `hr_period_id` | numeric(10,0) | PK | yes | Payroll Period |  |  |  |
-| `hr_year_id` | numeric(10,0) |  |  | Payroll Year | [HR_YEAR](../../../source/data-model/hr/hr_year.md) |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `periodaction` | character varying(1) |  |  | Period Action |  |  |  |
-| `periodno` | numeric(10,0) |  | yes | Period No |  |  |  |
-| `periodstatus` | character varying(1) |  |  | Period Status |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
-| `processing` | character varying(1) |  |  | Process Now |  |  |  |
-| `startdate` | timestamp without time zone |  | yes | Start Date |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `hr_period_uu` | character varying(36) |  |  | HR_Period_UU |  |  |  |
+23 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `name` | Name | character varying(40) |  | yes |  | Alphanumeric identifier of the entity |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `c_period_id` | Period | numeric(10,0) | → [C_PERIOD](../../../source/data-model/c/c_period.md) | yes |  | Period of the Calendar |
+| `c_year_id` | Year | numeric(10,0) | → [C_YEAR](../../../source/data-model/c/c_year.md) | yes |  | Calendar Year |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `dateacct` | Account Date | timestamp without time zone |  | yes |  | Accounting Date |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `enddate` | End Date | timestamp without time zone |  |  |  | Last effective date (inclusive) |
+| `hr_payroll_id` | Payroll | numeric(10,0) | → [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) | yes |  | Payroll |
+| `hr_period_id` | Payroll Period | numeric(10,0) | PK | yes |  | Payroll Period |
+| `hr_year_id` | Payroll Year | numeric(10,0) | → [HR_YEAR](../../../source/data-model/hr/hr_year.md) |  |  | Payroll Year |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `periodaction` | Period Action | character varying(1) |  |  |  | Action taken for this period |
+| `periodno` | Period No | numeric(10,0) |  | yes |  | Unique Period Number |
+| `periodstatus` | Period Status | character varying(1) |  |  |  | Current state of this period |
+| `processed` | Processed | character(1) |  |  | `Y` yes, `N` no | The document has been processed |
+| `processing` | Process Now | character varying(1) |  |  | `Y` yes, `N` no | Process Now |
+| `startdate` | Start Date | timestamp without time zone |  | yes |  | First effective day (inclusive) |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `hr_period_uu` | HR_Period_UU | character varying(36) |  |  |  | HR_Period_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -113,8 +113,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | PROCESSING | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.hr_period.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

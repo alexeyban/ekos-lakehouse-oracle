@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.5d7b51
+version: 2.9c85bb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__EXP_FORMAT
 
+The silver table `silver_ADEMPIERE.EXP_FORMAT` holds the source table `ADEMPIERE.EXP_FORMAT` cleaned and typed for use: 19 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.EXP_FORMAT](../../../source/tables/adempiere.exp_format.md) |
+| Source | [ADEMPIERE.EXP_FORMAT](../../../source/data-model/exp/exp_format.md) |
 | Bronze | `bronze_idem_ADEMPIERE.EXP_FORMAT` |
 | Relation | `silver_ADEMPIERE.EXP_FORMAT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__EXP_FORMAT.sql` |
@@ -26,46 +28,46 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `EXP_FORMAT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.EXP_FORMAT.EXP_FORMAT_ID](../../../source/tables/adempiere.exp_format.md) | `latest."exp_format_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.EXP_FORMAT.AD_CLIENT_ID](../../../source/tables/adempiere.exp_format.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.EXP_FORMAT.AD_ORG_ID](../../../source/tables/adempiere.exp_format.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.EXP_FORMAT.ISACTIVE](../../../source/tables/adempiere.exp_format.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.EXP_FORMAT.CREATED](../../../source/tables/adempiere.exp_format.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.EXP_FORMAT.CREATEDBY](../../../source/tables/adempiere.exp_format.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.EXP_FORMAT.UPDATED](../../../source/tables/adempiere.exp_format.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.EXP_FORMAT.UPDATEDBY](../../../source/tables/adempiere.exp_format.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.EXP_FORMAT.VALUE](../../../source/tables/adempiere.exp_format.md) | `latest."value"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.EXP_FORMAT.NAME](../../../source/tables/adempiere.exp_format.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.EXP_FORMAT.DESCRIPTION](../../../source/tables/adempiere.exp_format.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.EXP_FORMAT.HELP](../../../source/tables/adempiere.exp_format.md) | `latest."help"` |
-| `AD_TABLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.EXP_FORMAT.AD_TABLE_ID](../../../source/tables/adempiere.exp_format.md) | `latest."ad_table_id"` |
-| `WHERECLAUSE` | `varchar` |  |  | [ADEMPIERE.EXP_FORMAT.WHERECLAUSE](../../../source/tables/adempiere.exp_format.md) | `latest."whereclause"` |
-| `TESTIMPORTMODEL` | `varchar` |  |  | [ADEMPIERE.EXP_FORMAT.TESTIMPORTMODEL](../../../source/tables/adempiere.exp_format.md) | `latest."testimportmodel"` |
-| `VERSION` | `varchar` |  | not_null | [ADEMPIERE.EXP_FORMAT.VERSION](../../../source/tables/adempiere.exp_format.md) | `latest."version"` |
-| `PROCESSING` | `boolean` |  |  | [ADEMPIERE.EXP_FORMAT.PROCESSING](../../../source/tables/adempiere.exp_format.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `TESTEXPORTMODEL` | `varchar` |  |  | [ADEMPIERE.EXP_FORMAT.TESTEXPORTMODEL](../../../source/tables/adempiere.exp_format.md) | `latest."testexportmodel"` |
-| `EXP_FORMAT_UU` | `varchar` |  |  | [ADEMPIERE.EXP_FORMAT.EXP_FORMAT_UU](../../../source/tables/adempiere.exp_format.md) | `latest."exp_format_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `EXP_FORMAT_ID` | `bigint` | unique, not_null | [ADEMPIERE.EXP_FORMAT.EXP_FORMAT_ID](../../../source/data-model/exp/exp_format.md) | `latest."exp_format_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.EXP_FORMAT.AD_CLIENT_ID](../../../source/data-model/exp/exp_format.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.EXP_FORMAT.AD_ORG_ID](../../../source/data-model/exp/exp_format.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.EXP_FORMAT.ISACTIVE](../../../source/data-model/exp/exp_format.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.EXP_FORMAT.CREATED](../../../source/data-model/exp/exp_format.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.EXP_FORMAT.CREATEDBY](../../../source/data-model/exp/exp_format.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.EXP_FORMAT.UPDATED](../../../source/data-model/exp/exp_format.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.EXP_FORMAT.UPDATEDBY](../../../source/data-model/exp/exp_format.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.EXP_FORMAT.VALUE](../../../source/data-model/exp/exp_format.md) | `latest."value"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.EXP_FORMAT.NAME](../../../source/data-model/exp/exp_format.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.EXP_FORMAT.DESCRIPTION](../../../source/data-model/exp/exp_format.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.EXP_FORMAT.HELP](../../../source/data-model/exp/exp_format.md) | `latest."help"` |
+| `AD_TABLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.EXP_FORMAT.AD_TABLE_ID](../../../source/data-model/exp/exp_format.md) | `latest."ad_table_id"` |
+| `WHERECLAUSE` | `varchar` |  | [ADEMPIERE.EXP_FORMAT.WHERECLAUSE](../../../source/data-model/exp/exp_format.md) | `latest."whereclause"` |
+| `TESTIMPORTMODEL` | `varchar` |  | [ADEMPIERE.EXP_FORMAT.TESTIMPORTMODEL](../../../source/data-model/exp/exp_format.md) | `latest."testimportmodel"` |
+| `VERSION` | `varchar` | not_null | [ADEMPIERE.EXP_FORMAT.VERSION](../../../source/data-model/exp/exp_format.md) | `latest."version"` |
+| `PROCESSING` | `boolean` |  | [ADEMPIERE.EXP_FORMAT.PROCESSING](../../../source/data-model/exp/exp_format.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `TESTEXPORTMODEL` | `varchar` |  | [ADEMPIERE.EXP_FORMAT.TESTEXPORTMODEL](../../../source/data-model/exp/exp_format.md) | `latest."testexportmodel"` |
+| `EXP_FORMAT_UU` | `varchar` |  | [ADEMPIERE.EXP_FORMAT.EXP_FORMAT_UU](../../../source/data-model/exp/exp_format.md) | `latest."exp_format_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `EXP_FORMAT_ID` | unique | primary-key | the source's primary key | — |
-| `EXP_FORMAT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_EXPFORMAT | — |
-| `VERSION` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `EXP_FORMAT_ID` | unique | primary-key | the source's primary key |
+| `EXP_FORMAT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_EXPFORMAT |
+| `VERSION` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

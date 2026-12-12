@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0a2fc3
+version: 2.85ba53
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-386 ADEMPIERE__C_CASH
 
+How `silver_ADEMPIERE.C_CASH` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-386 |
-| Input | `bronze_idem_ADEMPIERE.C_CASH` (from [ADEMPIERE.C_CASH](../../source/tables/adempiere.c_cash.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_CASH` (from [ADEMPIERE.C_CASH](../../source/data-model/c/c_cash.md)) |
 | Output | `silver_ADEMPIERE.C_CASH` — [model page](../../target/silver/tables/adempiere__c_cash.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -42,18 +44,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-260 | `ADEMPIERE__C_CASH`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-261 | `ADEMPIERE__C_CASH`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| CON-1238 | `silver_ADEMPIERE.C_CASH`: `AD_CLIENT_ID`, `AD_ORG_ID`, `BEGINNINGBALANCE`, `CREATED`, `CREATEDBY`, `C_CASHBOOK_ID`, `C_CASH_ID`, `DATEACCT`, `DOCACTION`, `DOCSTATUS`, `ENDINGBALANCE`, `ISACTIVE`, `ISAPPROVED`, `NAME`, `POSTED`, `PROCESSED`, `STATEMENTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
-| CON-2082 | `silver_ADEMPIERE.C_CASH` has one row per `C_CASH_ID`. | unique: not run |
-| CON-3957 | `ADEMPIERE__C_CASH`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3958 | `ADEMPIERE__C_CASH`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3959 | `ADEMPIERE__C_CASH`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
-| CON-3960 | `ADEMPIERE__C_CASH`.`C_CAMPAIGN_ID` references ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID". | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID": not run |
-| CON-3961 | `ADEMPIERE__C_CASH`.`C_CASHBOOK_ID` references ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID". | relationships → ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID": not run |
-| CON-3962 | `ADEMPIERE__C_CASH`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-3963 | `ADEMPIERE__C_CASH`.`USER1_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
-| CON-3964 | `ADEMPIERE__C_CASH`.`USER2_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
+| CON-1779 | `silver_ADEMPIERE.C_CASH`: `AD_CLIENT_ID`, `AD_ORG_ID`, `BEGINNINGBALANCE`, `CREATED`, `CREATEDBY`, `C_CASHBOOK_ID`, `C_CASH_ID`, `DATEACCT`, `DOCACTION`, `DOCSTATUS`, `ENDINGBALANCE`, `ISACTIVE`, `ISAPPROVED`, `NAME`, `POSTED`, `PROCESSED`, `STATEMENTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (19 columns): not run 19 |
+| CON-260 | `ADEMPIERE__C_CASH`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-261 | `ADEMPIERE__C_CASH`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+| CON-2623 | `silver_ADEMPIERE.C_CASH` has one row per `C_CASH_ID`. | unique: not run |
+
+- **8 foreign key rules** of one kind, like `ADEMPIERE__C_CASH`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID" on `AD_ORGTRX_ID`, `AD_ORG_ID`, `C_ACTIVITY_ID`, `C_CAMPAIGN_ID`, `C_CASHBOOK_ID`, `C_PROJECT_ID`, `USER1_ID`, `USER2_ID` (CON-4498 to CON-4505; tests: not run 8).
 
 ## Error handling
 
@@ -67,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_cash-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.10c25e
+version: 2.f17b72
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_USERPREFERENCE
 
+The silver table `silver_ADEMPIERE.AD_USERPREFERENCE` holds the source table `ADEMPIERE.AD_USERPREFERENCE` cleaned and typed for use: 21 column(s) checked by 19 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_USERPREFERENCE](../../../source/tables/adempiere.ad_userpreference.md) |
+| Source | [ADEMPIERE.AD_USERPREFERENCE](../../../source/data-model/ad/ad_userpreference.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_USERPREFERENCE` |
 | Relation | `silver_ADEMPIERE.AD_USERPREFERENCE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_USERPREFERENCE.sql` |
@@ -26,53 +28,53 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_USERPREFERENCE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_userpreference.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_USERPREFERENCE.AD_ORG_ID](../../../source/tables/adempiere.ad_userpreference.md) | `latest."ad_org_id"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USERPREFERENCE.AD_USER_ID](../../../source/tables/adempiere.ad_userpreference.md) | `latest."ad_user_id"` |
-| `AD_USERPREFERENCE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_USERPREFERENCE.AD_USERPREFERENCE_ID](../../../source/tables/adempiere.ad_userpreference.md) | `latest."ad_userpreference_id"` |
-| `AD_USERPREFERENCE_UU` | `varchar` |  |  | [ADEMPIERE.AD_USERPREFERENCE.AD_USERPREFERENCE_UU](../../../source/tables/adempiere.ad_userpreference.md) | `latest."ad_userpreference_uu"` |
-| `AUTOCOMMIT` | `boolean` |  |  | [ADEMPIERE.AD_USERPREFERENCE.AUTOCOMMIT](../../../source/tables/adempiere.ad_userpreference.md) | `CASE latest."autocommit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AUTONEW` | `boolean` |  |  | [ADEMPIERE.AD_USERPREFERENCE.AUTONEW](../../../source/tables/adempiere.ad_userpreference.md) | `CASE latest."autonew" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_USERPREFERENCE.CREATED](../../../source/tables/adempiere.ad_userpreference.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USERPREFERENCE.CREATEDBY](../../../source/tables/adempiere.ad_userpreference.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_USERPREFERENCE.ISACTIVE](../../../source/tables/adempiere.ad_userpreference.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_USERPREFERENCE.UPDATED](../../../source/tables/adempiere.ad_userpreference.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USERPREFERENCE.UPDATEDBY](../../../source/tables/adempiere.ad_userpreference.md) | `latest."updatedby"` |
-| `AUTOMATICDECIMALPLACESFORAMOUN` | `bigint` |  |  | [ADEMPIERE.AD_USERPREFERENCE.AUTOMATICDECIMALPLACESFORAMOUN](../../../source/tables/adempiere.ad_userpreference.md) | `latest."automaticdecimalplacesforamoun"` |
-| `TOGGLEONDOUBLECLICK` | `boolean` |  |  | [ADEMPIERE.AD_USERPREFERENCE.TOGGLEONDOUBLECLICK](../../../source/tables/adempiere.ad_userpreference.md) | `CASE latest."toggleondoubleclick" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISDETAILEDZOOMACROSS` | `boolean` |  |  | [ADEMPIERE.AD_USERPREFERENCE.ISDETAILEDZOOMACROSS](../../../source/tables/adempiere.ad_userpreference.md) | `CASE latest."isdetailedzoomacross" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISUSESIMILARTO` | `boolean` |  |  | [ADEMPIERE.AD_USERPREFERENCE.ISUSESIMILARTO](../../../source/tables/adempiere.ad_userpreference.md) | `CASE latest."isusesimilarto" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `VIEWFINDRESULT` | `varchar` |  | not_null, accepted_values ['0', '1', '2'] | [ADEMPIERE.AD_USERPREFERENCE.VIEWFINDRESULT](../../../source/tables/adempiere.ad_userpreference.md) | `latest."viewfindresult"` |
-| `GRIDAFTERFINDTHRESHOLD` | `bigint` |  |  | [ADEMPIERE.AD_USERPREFERENCE.GRIDAFTERFINDTHRESHOLD](../../../source/tables/adempiere.ad_userpreference.md) | `latest."gridafterfindthreshold"` |
-| `MIGRATIONSCRIPTCOMMENT` | `varchar` |  |  | [ADEMPIERE.AD_USERPREFERENCE.MIGRATIONSCRIPTCOMMENT](../../../source/tables/adempiere.ad_userpreference.md) | `latest."migrationscriptcomment"` |
-| `ISREADONLYSESSION` | `boolean` |  | not_null | [ADEMPIERE.AD_USERPREFERENCE.ISREADONLYSESSION](../../../source/tables/adempiere.ad_userpreference.md) | `CASE latest."isreadonlysession" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISSHOWTECHNICALINFONHELP` | `boolean` |  | not_null | [ADEMPIERE.AD_USERPREFERENCE.ISSHOWTECHNICALINFONHELP](../../../source/tables/adempiere.ad_userpreference.md) | `CASE latest."isshowtechnicalinfonhelp" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_USERPREFERENCE.AD_CLIENT_ID](../../../source/data-model/ad/ad_userpreference.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_USERPREFERENCE.AD_ORG_ID](../../../source/data-model/ad/ad_userpreference.md) | `latest."ad_org_id"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USERPREFERENCE.AD_USER_ID](../../../source/data-model/ad/ad_userpreference.md) | `latest."ad_user_id"` |
+| `AD_USERPREFERENCE_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_USERPREFERENCE.AD_USERPREFERENCE_ID](../../../source/data-model/ad/ad_userpreference.md) | `latest."ad_userpreference_id"` |
+| `AD_USERPREFERENCE_UU` | `varchar` |  | [ADEMPIERE.AD_USERPREFERENCE.AD_USERPREFERENCE_UU](../../../source/data-model/ad/ad_userpreference.md) | `latest."ad_userpreference_uu"` |
+| `AUTOCOMMIT` | `boolean` |  | [ADEMPIERE.AD_USERPREFERENCE.AUTOCOMMIT](../../../source/data-model/ad/ad_userpreference.md) | `CASE latest."autocommit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AUTONEW` | `boolean` |  | [ADEMPIERE.AD_USERPREFERENCE.AUTONEW](../../../source/data-model/ad/ad_userpreference.md) | `CASE latest."autonew" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_USERPREFERENCE.CREATED](../../../source/data-model/ad/ad_userpreference.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USERPREFERENCE.CREATEDBY](../../../source/data-model/ad/ad_userpreference.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_USERPREFERENCE.ISACTIVE](../../../source/data-model/ad/ad_userpreference.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_USERPREFERENCE.UPDATED](../../../source/data-model/ad/ad_userpreference.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USERPREFERENCE.UPDATEDBY](../../../source/data-model/ad/ad_userpreference.md) | `latest."updatedby"` |
+| `AUTOMATICDECIMALPLACESFORAMOUN` | `bigint` |  | [ADEMPIERE.AD_USERPREFERENCE.AUTOMATICDECIMALPLACESFORAMOUN](../../../source/data-model/ad/ad_userpreference.md) | `latest."automaticdecimalplacesforamoun"` |
+| `TOGGLEONDOUBLECLICK` | `boolean` |  | [ADEMPIERE.AD_USERPREFERENCE.TOGGLEONDOUBLECLICK](../../../source/data-model/ad/ad_userpreference.md) | `CASE latest."toggleondoubleclick" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISDETAILEDZOOMACROSS` | `boolean` |  | [ADEMPIERE.AD_USERPREFERENCE.ISDETAILEDZOOMACROSS](../../../source/data-model/ad/ad_userpreference.md) | `CASE latest."isdetailedzoomacross" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISUSESIMILARTO` | `boolean` |  | [ADEMPIERE.AD_USERPREFERENCE.ISUSESIMILARTO](../../../source/data-model/ad/ad_userpreference.md) | `CASE latest."isusesimilarto" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `VIEWFINDRESULT` | `varchar` | not_null, accepted values `0` Default, `1` Always in Grid View, `2` According to threshold | [ADEMPIERE.AD_USERPREFERENCE.VIEWFINDRESULT](../../../source/data-model/ad/ad_userpreference.md) | `latest."viewfindresult"` |
+| `GRIDAFTERFINDTHRESHOLD` | `bigint` |  | [ADEMPIERE.AD_USERPREFERENCE.GRIDAFTERFINDTHRESHOLD](../../../source/data-model/ad/ad_userpreference.md) | `latest."gridafterfindthreshold"` |
+| `MIGRATIONSCRIPTCOMMENT` | `varchar` |  | [ADEMPIERE.AD_USERPREFERENCE.MIGRATIONSCRIPTCOMMENT](../../../source/data-model/ad/ad_userpreference.md) | `latest."migrationscriptcomment"` |
+| `ISREADONLYSESSION` | `boolean` | not_null | [ADEMPIERE.AD_USERPREFERENCE.ISREADONLYSESSION](../../../source/data-model/ad/ad_userpreference.md) | `CASE latest."isreadonlysession" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISSHOWTECHNICALINFONHELP` | `boolean` | not_null | [ADEMPIERE.AD_USERPREFERENCE.ISSHOWTECHNICALINFONHELP](../../../source/data-model/ad/ad_userpreference.md) | `CASE latest."isshowtechnicalinfonhelp" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADUSERPREFERENCE | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADUSERPREFERENCE | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADUSERPREFERENCE | — |
-| `AD_USERPREFERENCE_ID` | unique | primary-key | the source's primary key | — |
-| `AD_USERPREFERENCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADUSERPREFERENCE | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADUSERPREFERENCE | — |
-| `VIEWFINDRESULT` | not_null | not-null | the source column is NOT NULL | — |
-| `VIEWFINDRESULT` | accepted_values ['0', '1', '2'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `ISREADONLYSESSION` | not_null | not-null | the source column is NOT NULL | — |
-| `ISSHOWTECHNICALINFONHELP` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADUSERPREFERENCE |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADUSERPREFERENCE |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADUSERPREFERENCE |
+| `AD_USERPREFERENCE_ID` | unique | primary-key | the source's primary key |
+| `AD_USERPREFERENCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADUSERPREFERENCE |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADUSERPREFERENCE |
+| `VIEWFINDRESULT` | not_null | not-null | the source column is NOT NULL |
+| `VIEWFINDRESULT` | accepted values `0` Default, `1` Always in Grid View, `2` According to threshold | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `ISREADONLYSESSION` | not_null | not-null | the source column is NOT NULL |
+| `ISSHOWTECHNICALINFONHELP` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

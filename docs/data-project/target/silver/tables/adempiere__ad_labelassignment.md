@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.48ac95
+version: 2.665824
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_LABELASSIGNMENT
 
+The silver table `silver_ADEMPIERE.AD_LABELASSIGNMENT` holds the source table `ADEMPIERE.AD_LABELASSIGNMENT` cleaned and typed for use: 14 column(s) checked by 6 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_LABELASSIGNMENT](../../../source/tables/adempiere.ad_labelassignment.md) |
+| Source | [ADEMPIERE.AD_LABELASSIGNMENT](../../../source/data-model/ad/ad_labelassignment.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_LABELASSIGNMENT` |
 | Relation | `silver_ADEMPIERE.AD_LABELASSIGNMENT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_LABELASSIGNMENT.sql` |
@@ -26,33 +28,33 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_LABELASSIGNMENT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_LABELASSIGNMENT.AD_LABELASSIGNMENT_ID](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."ad_labelassignment_id"` |
-| `AD_LABELASSIGNMENT_UU` | `varchar` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.AD_LABELASSIGNMENT_UU](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."ad_labelassignment_uu"` |
-| `AD_CLIENT_ID` | `bigint` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.AD_CLIENT_ID](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.AD_ORG_ID](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.CREATED](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.CREATEDBY](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.UPDATED](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.UPDATEDBY](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."updatedby"` |
-| `ISACTIVE` | `boolean` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.ISACTIVE](../../../source/tables/adempiere.ad_labelassignment.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.DESCRIPTION](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."description"` |
-| `AD_LABEL_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_LABEL."AD_LABEL_ID" | [ADEMPIERE.AD_LABELASSIGNMENT.AD_LABEL_ID](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."ad_label_id"` |
-| `AD_TABLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_LABELASSIGNMENT.AD_TABLE_ID](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."ad_table_id"` |
-| `RECORD_ID` | `bigint` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.RECORD_ID](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."record_id"` |
-| `RECORD_UU` | `varchar` |  |  | [ADEMPIERE.AD_LABELASSIGNMENT.RECORD_UU](../../../source/tables/adempiere.ad_labelassignment.md) | `latest."record_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_LABELASSIGNMENT_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_LABELASSIGNMENT.AD_LABELASSIGNMENT_ID](../../../source/data-model/ad/ad_labelassignment.md) | `latest."ad_labelassignment_id"` |
+| `AD_LABELASSIGNMENT_UU` | `varchar` |  | [ADEMPIERE.AD_LABELASSIGNMENT.AD_LABELASSIGNMENT_UU](../../../source/data-model/ad/ad_labelassignment.md) | `latest."ad_labelassignment_uu"` |
+| `AD_CLIENT_ID` | `bigint` |  | [ADEMPIERE.AD_LABELASSIGNMENT.AD_CLIENT_ID](../../../source/data-model/ad/ad_labelassignment.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  | [ADEMPIERE.AD_LABELASSIGNMENT.AD_ORG_ID](../../../source/data-model/ad/ad_labelassignment.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` |  | [ADEMPIERE.AD_LABELASSIGNMENT.CREATED](../../../source/data-model/ad/ad_labelassignment.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | [ADEMPIERE.AD_LABELASSIGNMENT.CREATEDBY](../../../source/data-model/ad/ad_labelassignment.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | [ADEMPIERE.AD_LABELASSIGNMENT.UPDATED](../../../source/data-model/ad/ad_labelassignment.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | [ADEMPIERE.AD_LABELASSIGNMENT.UPDATEDBY](../../../source/data-model/ad/ad_labelassignment.md) | `latest."updatedby"` |
+| `ISACTIVE` | `boolean` |  | [ADEMPIERE.AD_LABELASSIGNMENT.ISACTIVE](../../../source/data-model/ad/ad_labelassignment.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_LABELASSIGNMENT.DESCRIPTION](../../../source/data-model/ad/ad_labelassignment.md) | `latest."description"` |
+| `AD_LABEL_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_LABEL."AD_LABEL_ID" | [ADEMPIERE.AD_LABELASSIGNMENT.AD_LABEL_ID](../../../source/data-model/ad/ad_labelassignment.md) | `latest."ad_label_id"` |
+| `AD_TABLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_LABELASSIGNMENT.AD_TABLE_ID](../../../source/data-model/ad/ad_labelassignment.md) | `latest."ad_table_id"` |
+| `RECORD_ID` | `bigint` |  | [ADEMPIERE.AD_LABELASSIGNMENT.RECORD_ID](../../../source/data-model/ad/ad_labelassignment.md) | `latest."record_id"` |
+| `RECORD_UU` | `varchar` |  | [ADEMPIERE.AD_LABELASSIGNMENT.RECORD_UU](../../../source/data-model/ad/ad_labelassignment.md) | `latest."record_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_LABELASSIGNMENT_ID` | unique | primary-key | the source's primary key | — |
-| `AD_LABELASSIGNMENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LABEL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LABEL_ID` | relationships → ADEMPIERE__AD_LABEL."AD_LABEL_ID" | foreign-key | foreign key ADLABEL_ADLABELASSIGNMENT | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADLABELASSIGNMENT | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_LABELASSIGNMENT_ID` | unique | primary-key | the source's primary key |
+| `AD_LABELASSIGNMENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_LABEL_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_LABEL_ID` | relationships → ADEMPIERE__AD_LABEL."AD_LABEL_ID" | foreign-key | foreign key ADLABEL_ADLABELASSIGNMENT |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADLABELASSIGNMENT |
 
 ## SQL
 

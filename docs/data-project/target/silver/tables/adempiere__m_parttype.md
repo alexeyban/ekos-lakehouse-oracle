@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.9ee9b8
+version: 2.105b1c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_PARTTYPE
 
+The silver table `silver_ADEMPIERE.M_PARTTYPE` holds the source table `ADEMPIERE.M_PARTTYPE` cleaned and typed for use: 11 column(s) checked by 10 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_PARTTYPE](../../../source/tables/adempiere.m_parttype.md) |
+| Source | [ADEMPIERE.M_PARTTYPE](../../../source/data-model/m/m_parttype.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_PARTTYPE` |
 | Relation | `silver_ADEMPIERE.M_PARTTYPE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_PARTTYPE.sql` |
@@ -26,34 +28,34 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_PARTTYPE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_PARTTYPE.M_PARTTYPE_ID](../../../source/tables/adempiere.m_parttype.md) | `latest."m_parttype_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PARTTYPE.AD_CLIENT_ID](../../../source/tables/adempiere.m_parttype.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PARTTYPE.AD_ORG_ID](../../../source/tables/adempiere.m_parttype.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PARTTYPE.CREATED](../../../source/tables/adempiere.m_parttype.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PARTTYPE.CREATEDBY](../../../source/tables/adempiere.m_parttype.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_PARTTYPE.ISACTIVE](../../../source/tables/adempiere.m_parttype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PARTTYPE.UPDATED](../../../source/tables/adempiere.m_parttype.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PARTTYPE.UPDATEDBY](../../../source/tables/adempiere.m_parttype.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_PARTTYPE.NAME](../../../source/tables/adempiere.m_parttype.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_PARTTYPE.DESCRIPTION](../../../source/tables/adempiere.m_parttype.md) | `latest."description"` |
-| `M_PARTTYPE_UU` | `varchar` |  |  | [ADEMPIERE.M_PARTTYPE.M_PARTTYPE_UU](../../../source/tables/adempiere.m_parttype.md) | `latest."m_parttype_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_PARTTYPE_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_PARTTYPE.M_PARTTYPE_ID](../../../source/data-model/m/m_parttype.md) | `latest."m_parttype_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_PARTTYPE.AD_CLIENT_ID](../../../source/data-model/m/m_parttype.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_PARTTYPE.AD_ORG_ID](../../../source/data-model/m/m_parttype.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PARTTYPE.CREATED](../../../source/data-model/m/m_parttype.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PARTTYPE.CREATEDBY](../../../source/data-model/m/m_parttype.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_PARTTYPE.ISACTIVE](../../../source/data-model/m/m_parttype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PARTTYPE.UPDATED](../../../source/data-model/m/m_parttype.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PARTTYPE.UPDATEDBY](../../../source/data-model/m/m_parttype.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_PARTTYPE.NAME](../../../source/data-model/m/m_parttype.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_PARTTYPE.DESCRIPTION](../../../source/data-model/m/m_parttype.md) | `latest."description"` |
+| `M_PARTTYPE_UU` | `varchar` |  | [ADEMPIERE.M_PARTTYPE.M_PARTTYPE_UU](../../../source/data-model/m/m_parttype.md) | `latest."m_parttype_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_PARTTYPE_ID` | unique | primary-key | the source's primary key | — |
-| `M_PARTTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_PARTTYPE_ID` | unique | primary-key | the source's primary key |
+| `M_PARTTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

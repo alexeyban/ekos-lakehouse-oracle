@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.56b350
+version: 2.b7be41
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_CURRENCY_TRL
@@ -20,23 +20,23 @@ Area [C](../../../source/data-model/c/index.md) · class **translation** (propos
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_currency_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_language` | character varying(6) | PK | yes |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `istranslated` | character(1) |  | yes |  |  |  |  |
-| `cursymbol` | character varying(10) |  |  |  |  |  |  |
-| `description` | character varying(255) |  | yes |  |  |  |  |
-| `c_currency_trl_uu` | character varying(36) |  |  |  |  |  |  |
+13 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `c_currency_id` | numeric(10,0) | PK → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes |  |
+| `ad_language` | character varying(6) | PK → [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) | yes |  |
+| `ad_client_id` | numeric(10,0) |  | yes |  |
+| `ad_org_id` | numeric(10,0) |  | yes |  |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `created` | timestamp without time zone |  | yes | default `now()` |
+| `createdby` | numeric(10,0) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes | default `now()` |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `istranslated` | character(1) |  | yes | default `'N'::bpchar` |
+| `cursymbol` | character varying(10) |  |  |  |
+| `description` | character varying(255) |  | yes |  |
+| `c_currency_trl_uu` | character varying(36) |  |  | default `NULL::character varying` |
 
 ## Check constraints
 
@@ -109,8 +109,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_currency_trl.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

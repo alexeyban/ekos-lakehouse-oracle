@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.ca9f9b
+version: 2.522d46
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_MODELVALIDATOR
 
+The silver table `silver_ADEMPIERE.AD_MODELVALIDATOR` holds the source table `ADEMPIERE.AD_MODELVALIDATOR` cleaned and typed for use: 15 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_MODELVALIDATOR](../../../source/tables/adempiere.ad_modelvalidator.md) |
+| Source | [ADEMPIERE.AD_MODELVALIDATOR](../../../source/data-model/ad/ad_modelvalidator.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_MODELVALIDATOR` |
 | Relation | `silver_ADEMPIERE.AD_MODELVALIDATOR` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_MODELVALIDATOR.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_MODELVALIDATOR.AD_CLIENT_ID](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."ad_client_id"` |
-| `AD_MODELVALIDATOR_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_MODELVALIDATOR.AD_MODELVALIDATOR_ID](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."ad_modelvalidator_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_MODELVALIDATOR.AD_ORG_ID](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_MODELVALIDATOR.CREATED](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_MODELVALIDATOR.CREATEDBY](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_MODELVALIDATOR.UPDATED](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_MODELVALIDATOR.UPDATEDBY](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."updatedby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_MODELVALIDATOR.ISACTIVE](../../../source/tables/adempiere.ad_modelvalidator.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_MODELVALIDATOR.NAME](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_MODELVALIDATOR.DESCRIPTION](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.AD_MODELVALIDATOR.HELP](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."help"` |
-| `ENTITYTYPE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_MODELVALIDATOR.ENTITYTYPE](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."entitytype"` |
-| `MODELVALIDATIONCLASS` | `varchar` |  | not_null | [ADEMPIERE.AD_MODELVALIDATOR.MODELVALIDATIONCLASS](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."modelvalidationclass"` |
-| `SEQNO` | `bigint` |  |  | [ADEMPIERE.AD_MODELVALIDATOR.SEQNO](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."seqno"` |
-| `AD_MODELVALIDATOR_UU` | `varchar` |  |  | [ADEMPIERE.AD_MODELVALIDATOR.AD_MODELVALIDATOR_UU](../../../source/tables/adempiere.ad_modelvalidator.md) | `latest."ad_modelvalidator_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_MODELVALIDATOR.AD_CLIENT_ID](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."ad_client_id"` |
+| `AD_MODELVALIDATOR_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_MODELVALIDATOR.AD_MODELVALIDATOR_ID](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."ad_modelvalidator_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_MODELVALIDATOR.AD_ORG_ID](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_MODELVALIDATOR.CREATED](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_MODELVALIDATOR.CREATEDBY](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_MODELVALIDATOR.UPDATED](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_MODELVALIDATOR.UPDATEDBY](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."updatedby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_MODELVALIDATOR.ISACTIVE](../../../source/data-model/ad/ad_modelvalidator.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_MODELVALIDATOR.NAME](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_MODELVALIDATOR.DESCRIPTION](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.AD_MODELVALIDATOR.HELP](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."help"` |
+| `ENTITYTYPE` | `varchar` | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_MODELVALIDATOR.ENTITYTYPE](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."entitytype"` |
+| `MODELVALIDATIONCLASS` | `varchar` | not_null | [ADEMPIERE.AD_MODELVALIDATOR.MODELVALIDATIONCLASS](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."modelvalidationclass"` |
+| `SEQNO` | `bigint` |  | [ADEMPIERE.AD_MODELVALIDATOR.SEQNO](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."seqno"` |
+| `AD_MODELVALIDATOR_UU` | `varchar` |  | [ADEMPIERE.AD_MODELVALIDATOR.AD_MODELVALIDATOR_UU](../../../source/data-model/ad/ad_modelvalidator.md) | `latest."ad_modelvalidator_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_MODELVALIDATOR_ID` | unique | primary-key | the source's primary key | — |
-| `AD_MODELVALIDATOR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADMODELVALIDATOR | — |
-| `MODELVALIDATIONCLASS` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_MODELVALIDATOR_ID` | unique | primary-key | the source's primary key |
+| `AD_MODELVALIDATOR_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADMODELVALIDATOR |
+| `MODELVALIDATIONCLASS` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

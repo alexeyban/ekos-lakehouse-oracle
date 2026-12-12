@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f0a4ff
+version: 2.cc864e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-740 ADEMPIERE__PA_GOAL
 
+How `silver_ADEMPIERE.PA_GOAL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-740 |
-| Input | `bronze_idem_ADEMPIERE.PA_GOAL` (from [ADEMPIERE.PA_GOAL](../../source/tables/adempiere.pa_goal.md)) |
+| Input | `bronze_idem_ADEMPIERE.PA_GOAL` (from [ADEMPIERE.PA_GOAL](../../source/data-model/pa/pa_goal.md)) |
 | Output | `silver_ADEMPIERE.PA_GOAL` — [model page](../../target/silver/tables/adempiere__pa_goal.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,16 +46,16 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-449 | `ADEMPIERE__PA_GOAL`.`CHARTTYPE`: accepted_values ['AC', 'BC', 'LC', 'PC', 'RC', 'WC'] (from application code). | accepted_values ['AC', 'BC', 'LC', 'PC', 'RC', 'WC']: not run |
-| BR-450 | `ADEMPIERE__PA_GOAL`.`MEASUREDISPLAY`: accepted_values ['0', '1', '3', '5', '7', '8'] (from application code). | accepted_values ['0', '1', '3', '5', '7', '8']: not run |
-| BR-451 | `ADEMPIERE__PA_GOAL`.`MEASURESCOPE`: accepted_values ['0', '1', '3', '5', '7', '8'] (from application code). | accepted_values ['0', '1', '3', '5', '7', '8']: not run |
-| CON-1590 | `silver_ADEMPIERE.PA_GOAL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CHARTTYPE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSUMMARY`, `MEASURESCOPE`, `MEASURETARGET`, `NAME`, `PA_COLORSCHEMA_ID`, `PA_GOAL_ID`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
-| CON-2433 | `silver_ADEMPIERE.PA_GOAL` has one row per `PA_GOAL_ID`. | unique: not run |
-| CON-5512 | `ADEMPIERE__PA_GOAL`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-5513 | `ADEMPIERE__PA_GOAL`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5514 | `ADEMPIERE__PA_GOAL`.`PA_COLORSCHEMA_ID` references ADEMPIERE__PA_COLORSCHEMA."PA_COLORSCHEMA_ID". | relationships → ADEMPIERE__PA_COLORSCHEMA."PA_COLORSCHEMA_ID": not run |
-| CON-5515 | `ADEMPIERE__PA_GOAL`.`PA_GOALPARENT_ID` references ADEMPIERE__PA_GOAL."PA_GOAL_ID". | relationships → ADEMPIERE__PA_GOAL."PA_GOAL_ID": not run |
-| CON-5516 | `ADEMPIERE__PA_GOAL`.`PA_MEASURE_ID` references ADEMPIERE__PA_MEASURE."PA_MEASURE_ID". | relationships → ADEMPIERE__PA_MEASURE."PA_MEASURE_ID": not run |
+| CON-2131 | `silver_ADEMPIERE.PA_GOAL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CHARTTYPE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSUMMARY`, `MEASURESCOPE`, `MEASURETARGET`, `NAME`, `PA_COLORSCHEMA_ID`, `PA_GOAL_ID`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
+| CON-2974 | `silver_ADEMPIERE.PA_GOAL` has one row per `PA_GOAL_ID`. | unique: not run |
+| CON-449 | `ADEMPIERE__PA_GOAL`.`CHARTTYPE`: accepted values `AC` Area Chart, `BC` Bar Chart, `LC` Line Chart, `PC` Pie Chart, `RC` Ring Chart, `WC` Waterfall Chart (from application code). | accepted values `AC` Area Chart, `BC` Bar Chart, `LC` Line Chart, `PC` Pie Chart, `RC` Ring Chart, `WC` Waterfall Chart: not run |
+| CON-450 | `ADEMPIERE__PA_GOAL`.`MEASUREDISPLAY`: accepted values `0` Total, `1` Year, `3` Quarter, `5` Month, `7` Week, `8` Day (from application code). | accepted values `0` Total, `1` Year, `3` Quarter, `5` Month, `7` Week, `8` Day: not run |
+| CON-451 | `ADEMPIERE__PA_GOAL`.`MEASURESCOPE`: accepted values `0` Total, `1` Year, `3` Quarter, `5` Month, `7` Week, `8` Day (from application code). | accepted values `0` Total, `1` Year, `3` Quarter, `5` Month, `7` Week, `8` Day: not run |
+| CON-6053 | `ADEMPIERE__PA_GOAL`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
+| CON-6054 | `ADEMPIERE__PA_GOAL`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-6055 | `ADEMPIERE__PA_GOAL`.`PA_COLORSCHEMA_ID` references ADEMPIERE__PA_COLORSCHEMA."PA_COLORSCHEMA_ID". | relationships → ADEMPIERE__PA_COLORSCHEMA."PA_COLORSCHEMA_ID": not run |
+| CON-6056 | `ADEMPIERE__PA_GOAL`.`PA_GOALPARENT_ID` references ADEMPIERE__PA_GOAL."PA_GOAL_ID". | relationships → ADEMPIERE__PA_GOAL."PA_GOAL_ID": not run |
+| CON-6057 | `ADEMPIERE__PA_GOAL`.`PA_MEASURE_ID` references ADEMPIERE__PA_MEASURE."PA_MEASURE_ID". | relationships → ADEMPIERE__PA_MEASURE."PA_MEASURE_ID": not run |
 
 ## Error handling
 
@@ -67,8 +69,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pa_goal-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

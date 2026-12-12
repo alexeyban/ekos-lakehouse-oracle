@@ -728,7 +728,8 @@ columns:
   - T
   rules:
   - id: DQ-1288
-    expression: FKCONSTRAINTTYPE IN ('C', 'D', 'M', 'N', 'O', 'S', 'T')
+    expression: FKCONSTRAINTTYPE is one of C Cascade, D Do Not Create - Ignore, M Model Cascade, N No Action - Forbid Deletion,
+      O Model No Action - Forbid Deletion, S Set Null, T Model Set Null
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_COLUMN.FKCONSTRAINTTYPE
@@ -746,7 +747,7 @@ columns:
   - Y
   rules:
   - id: DQ-1301
-    expression: ISTOOLBARBUTTON IN ('B', 'N', 'Y')
+    expression: ISTOOLBARBUTTON is one of B Both, N Window, Y Toolbar
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_COLUMN.ISTOOLBARBUTTON
@@ -871,7 +872,7 @@ columns:
   - R
   rules:
   - id: DQ-1305
-    expression: PARTITIONINGMETHOD IN ('L', 'R')
+    expression: PARTITIONINGMETHOD is one of L List, R Range
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_COLUMN.PARTITIONINGMETHOD

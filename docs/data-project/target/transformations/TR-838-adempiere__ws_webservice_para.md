@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e95a1b
+version: 2.e95b0c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-838 ADEMPIERE__WS_WEBSERVICE_PARA
 
+How `silver_ADEMPIERE.WS_WEBSERVICE_PARA` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-838 |
-| Input | `bronze_idem_ADEMPIERE.WS_WEBSERVICE_PARA` (from [ADEMPIERE.WS_WEBSERVICE_PARA](../../source/tables/adempiere.ws_webservice_para.md)) |
+| Input | `bronze_idem_ADEMPIERE.WS_WEBSERVICE_PARA` (from [ADEMPIERE.WS_WEBSERVICE_PARA](../../source/data-model/ws/ws_webservice_para.md)) |
 | Output | `silver_ADEMPIERE.WS_WEBSERVICE_PARA` — [model page](../../target/silver/tables/adempiere__ws_webservice_para.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-541 | `ADEMPIERE__WS_WEBSERVICE_PARA`.`PARAMETERTYPE`: accepted_values ['C', 'F'] (from application code). | accepted_values ['C', 'F']: not run |
-| CON-1688 | `silver_ADEMPIERE.WS_WEBSERVICE_PARA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `ISACTIVE`, `PARAMETERTYPE`, `UPDATED`, `WS_WEBSERVICETYPE_ID`, `WS_WEBSERVICE_PARA_ID` never NULL. | not_null (8 columns): not run 8 |
-| CON-2531 | `silver_ADEMPIERE.WS_WEBSERVICE_PARA` has one row per `WS_WEBSERVICE_PARA_ID`. | unique: not run |
-| CON-5914 | `ADEMPIERE__WS_WEBSERVICE_PARA`.`WS_WEBSERVICETYPE_ID` references ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID". | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID": not run |
+| CON-2229 | `silver_ADEMPIERE.WS_WEBSERVICE_PARA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `ISACTIVE`, `PARAMETERTYPE`, `UPDATED`, `WS_WEBSERVICETYPE_ID`, `WS_WEBSERVICE_PARA_ID` never NULL. | not_null (8 columns): not run 8 |
+| CON-3072 | `silver_ADEMPIERE.WS_WEBSERVICE_PARA` has one row per `WS_WEBSERVICE_PARA_ID`. | unique: not run |
+| CON-541 | `ADEMPIERE__WS_WEBSERVICE_PARA`.`PARAMETERTYPE`: accepted values `C` Constant, `F` Free (from application code). | accepted values `C` Constant, `F` Free: not run |
+| CON-6455 | `ADEMPIERE__WS_WEBSERVICE_PARA`.`WS_WEBSERVICETYPE_ID` references ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID". | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ws_webservice_para-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

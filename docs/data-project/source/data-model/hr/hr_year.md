@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.206715
+version: 2.ef4598
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # HR_YEAR
@@ -22,26 +22,26 @@ Application model: `org.eevolution.model.X_HR_Year`, access level 3 - Client - O
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `c_year_id` | numeric(10,0) |  | yes | Year | [C_YEAR](../../../source/data-model/c/c_year.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `hr_payroll_id` | numeric(10,0) |  | yes | Payroll | [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) |  |  |
-| `hr_year_id` | numeric(10,0) | PK | yes | Payroll Year |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `netdays` | numeric(10,0) |  | yes | Net Days |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `qty` | numeric(10,0) |  | yes | Quantity |  |  |  |
-| `startdate` | timestamp without time zone |  | yes | Start Date |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `hr_year_uu` | character varying(36) |  |  | HR_Year_UU |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `c_year_id` | Year | numeric(10,0) | → [C_YEAR](../../../source/data-model/c/c_year.md) | yes |  | Calendar Year |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `hr_payroll_id` | Payroll | numeric(10,0) | → [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) | yes |  | Payroll |
+| `hr_year_id` | Payroll Year | numeric(10,0) | PK | yes |  | Payroll Year |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `netdays` | Net Days | numeric(10,0) |  | yes |  | Net Days in which payment is due |
+| `processed` | Processed | character(1) |  |  | `Y` yes, `N` no | The document has been processed |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `qty` | Quantity | numeric(10,0) |  | yes |  | Quantity |
+| `startdate` | Start Date | timestamp without time zone |  | yes |  | First effective day (inclusive) |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `hr_year_uu` | HR_Year_UU | character varying(36) |  |  |  | HR_Year_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -102,8 +102,7 @@ erDiagram
 | 2014-04-17T15:00 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 | 2014-04-17T15:00 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.hr_year.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

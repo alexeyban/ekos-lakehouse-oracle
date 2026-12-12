@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.8613d7
+version: 2.505547
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_ELEMENT
@@ -22,26 +22,26 @@ Application model: `org.compiere.model.X_C_Element`, access level 2 - Client.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_element_id` | numeric(10,0) | PK | yes | Element |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `vformat` | character varying(40) |  |  | Value Format |  |  |  |
-| `elementtype` | character(1) |  | yes | Type |  |  |  |
-| `isbalancing` | character(1) |  | yes | Balancing |  |  |  |
-| `isnaturalaccount` | character(1) |  | yes | Natural Account |  |  |  |
-| `ad_tree_id` | numeric(10,0) |  |  | Tree | [AD_TREE](../../../source/data-model/ad/ad_tree.md) |  |  |
-| `c_element_uu` | character varying(36) |  |  | C_Element_UU |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_element_id` | Element | numeric(10,0) | PK | yes |  | Accounting Element |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `vformat` | Value Format | character varying(40) |  |  |  | Format of the value; Can contain fixed format elements, Variables: &quot;_lLoOaAcCa09&quot;, or ~regex |
+| `elementtype` | Type | character(1) |  | yes | `A` Account, `U` User defined | Element Type (account or user defined) |
+| `isbalancing` | Balancing | character(1) |  | yes | `Y` yes, `N` no | All transactions within an element value must balance (e.g. cost centers); default `'N'::bpchar` |
+| `isnaturalaccount` | Natural Account | character(1) |  | yes | `Y` yes, `N` no | The primary natural account; default `'Y'::bpchar` |
+| `ad_tree_id` | Tree | numeric(10,0) | → [AD_TREE](../../../source/data-model/ad/ad_tree.md) |  |  | Identifies a Tree |
+| `c_element_uu` | C_Element_UU | character varying(36) |  |  |  | C_Element_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -78,6 +78,15 @@ erDiagram
   C_ELEMENT ||--o{ C_ELEMENTVALUE : ""
   C_ELEMENT ||--o{ I_ELEMENTVALUE : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ELEMENTTYPE` | `A` | Account |
+| `ELEMENTTYPE` | `U` | User defined |
 
 ## How it changes
 
@@ -123,8 +132,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.AD_Tree_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_element.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

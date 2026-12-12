@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.694059
+version: 2.5b2f3a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # get_Sysconfig()
 
+A plpgsql function of the source database: it reads 1 table(s) and writes none, returns `ad_sysconfig.value%TYPE`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration-historic/i2.0z/postgresql/201405301149_IDEMPIERE-1953.sql`
-- language: plpgsql · fidelity: statements · statements recovered: 4 · unrecovered: 0
+- language: plpgsql · fidelity: statements · statements recovered: 4
 - arguments: `sysconfig_name ad_sysconfig.name%TYPE, defaultvalue ad_sysconfig.value%TYPE, client_id ad_sysconfig.ad_client_id%TYPE, org_id ad_sysconfig.ad_org_id%TYPE`
 - returns: `ad_sysconfig.value%TYPE`
 - also defined in `migration-historic/354a-360lts/postgresql/718_get_Sysconfig.sql` (plpgsql)
@@ -29,10 +31,10 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 1852 | `block` |  |  |  |
-| 1853 | · `sql` |  | ad_sysconfig |  |
-| 1860 | · `assign` |  |  |  |
-| 1862 | `return` |  |  |  |
+| line | statement | reads |
+|---|---|---|
+| 1852 | `block` |  |
+| 1853 | · `sql` | ad_sysconfig |
+| 1860 | · `assign` |  |
+| 1862 | `return` |  |
 

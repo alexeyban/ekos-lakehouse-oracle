@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.97451c
+version: 2.96e104
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-759 ADEMPIERE__PP_COST_COLLECTOR
 
+How `silver_ADEMPIERE.PP_COST_COLLECTOR` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-759 |
-| Input | `bronze_idem_ADEMPIERE.PP_COST_COLLECTOR` (from [ADEMPIERE.PP_COST_COLLECTOR](../../source/tables/adempiere.pp_cost_collector.md)) |
+| Input | `bronze_idem_ADEMPIERE.PP_COST_COLLECTOR` (from [ADEMPIERE.PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md)) |
 | Output | `silver_ADEMPIERE.PP_COST_COLLECTOR` — [model page](../../target/silver/tables/adempiere__pp_cost_collector.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,44 +37,21 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `PP_COST_COLLECTOR_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISBATCHTIME` = computed as `CASE "ISBATCHTIME" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `POSTED` = computed as `CASE "POSTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `PROCESSED` = computed as `CASE "PROCESSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISSUBCONTRACTING` = computed as `CASE "ISSUBCONTRACTING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-16. (result) Pass through `M_PRODUCT_ID`, `AD_ORGTRX_ID`, `AD_ORG_ID`, `AD_USER_ID`, `C_ACTIVITY_ID`, `C_CAMPAIGN_ID`, `C_DOCTYPETARGET_ID`, `C_DOCTYPE_ID`, `C_PROJECT_ID`, `C_UOM_ID`, `CREATED`, `CREATEDBY` and 29 more.
+9. 6 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISBATCHTIME`, `POSTED`, `PROCESSED`, `PROCESSING`, `ISSUBCONTRACTING`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `M_PRODUCT_ID`, `AD_ORGTRX_ID`, `AD_ORG_ID`, `AD_USER_ID`, `C_ACTIVITY_ID`, `C_CAMPAIGN_ID`, `C_DOCTYPETARGET_ID`, `C_DOCTYPE_ID`, `C_PROJECT_ID`, `C_UOM_ID`, `CREATED`, `CREATEDBY` and 29 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-475 | `ADEMPIERE__PP_COST_COLLECTOR`.`COSTCOLLECTORTYPE`: accepted_values ['100', '110', '120', '130', '140', '150', '160'] (from application code). | accepted_values ['100', '110', '120', '130', '140', '150', '160']: not run |
-| BR-476 | `ADEMPIERE__PP_COST_COLLECTOR`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-477 | `ADEMPIERE__PP_COST_COLLECTOR`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| CON-1609 | `silver_ADEMPIERE.PP_COST_COLLECTOR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COSTCOLLECTORTYPE`, `CREATED`, `CREATEDBY`, `C_DOCTYPETARGET_ID`, `C_DOCTYPE_ID`, `DATEACCT`, `DOCUMENTNO`, `ISACTIVE`, `MOVEMENTDATE`, `MOVEMENTQTY`, `M_LOCATOR_ID`, `M_PRODUCT_ID`, `M_WAREHOUSE_ID`, `POSTED`, `PP_COST_COLLECTOR_ID`, `PP_ORDER_ID`, `PROCESSED`, `S_RESOURCE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (22 columns): not run 22 |
-| CON-2452 | `silver_ADEMPIERE.PP_COST_COLLECTOR` has one row per `PP_COST_COLLECTOR_ID`. | unique: not run |
-| CON-5593 | `ADEMPIERE__PP_COST_COLLECTOR`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-5594 | `ADEMPIERE__PP_COST_COLLECTOR`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5595 | `ADEMPIERE__PP_COST_COLLECTOR`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
-| CON-5596 | `ADEMPIERE__PP_COST_COLLECTOR`.`C_CAMPAIGN_ID` references ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID". | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID": not run |
-| CON-5597 | `ADEMPIERE__PP_COST_COLLECTOR`.`C_DOCTYPETARGET_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-5598 | `ADEMPIERE__PP_COST_COLLECTOR`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-5599 | `ADEMPIERE__PP_COST_COLLECTOR`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-5600 | `ADEMPIERE__PP_COST_COLLECTOR`.`C_UOM_ID` references ADEMPIERE__C_UOM."C_UOM_ID". | relationships → ADEMPIERE__C_UOM."C_UOM_ID": not run |
-| CON-5601 | `ADEMPIERE__PP_COST_COLLECTOR`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-5602 | `ADEMPIERE__PP_COST_COLLECTOR`.`M_LOCATOR_ID` references ADEMPIERE__M_LOCATOR."M_LOCATOR_ID". | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID": not run |
-| CON-5603 | `ADEMPIERE__PP_COST_COLLECTOR`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-5604 | `ADEMPIERE__PP_COST_COLLECTOR`.`M_WAREHOUSE_ID` references ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID". | relationships → ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID": not run |
-| CON-5605 | `ADEMPIERE__PP_COST_COLLECTOR`.`PP_ORDER_BOMLINE_ID` references ADEMPIERE__PP_ORDER_BOMLINE."PP_ORDER_BOMLINE_ID". | relationships → ADEMPIERE__PP_ORDER_BOMLINE."PP_ORDER_BOMLINE_ID": not run |
-| CON-5606 | `ADEMPIERE__PP_COST_COLLECTOR`.`PP_ORDER_ID` references ADEMPIERE__PP_ORDER."PP_ORDER_ID". | relationships → ADEMPIERE__PP_ORDER."PP_ORDER_ID": not run |
-| CON-5607 | `ADEMPIERE__PP_COST_COLLECTOR`.`PP_ORDER_NODE_ID` references ADEMPIERE__PP_ORDER_NODE."PP_ORDER_NODE_ID". | relationships → ADEMPIERE__PP_ORDER_NODE."PP_ORDER_NODE_ID": not run |
-| CON-5608 | `ADEMPIERE__PP_COST_COLLECTOR`.`PP_ORDER_WORKFLOW_ID` references ADEMPIERE__PP_ORDER_WORKFLOW."PP_ORDER_WORKFLOW_ID". | relationships → ADEMPIERE__PP_ORDER_WORKFLOW."PP_ORDER_WORKFLOW_ID": not run |
-| CON-5609 | `ADEMPIERE__PP_COST_COLLECTOR`.`REVERSAL_ID` references ADEMPIERE__PP_COST_COLLECTOR."PP_COST_COLLECTOR_ID". | relationships → ADEMPIERE__PP_COST_COLLECTOR."PP_COST_COLLECTOR_ID": not run |
-| CON-5610 | `ADEMPIERE__PP_COST_COLLECTOR`.`S_RESOURCE_ID` references ADEMPIERE__S_RESOURCE."S_RESOURCE_ID". | relationships → ADEMPIERE__S_RESOURCE."S_RESOURCE_ID": not run |
-| CON-5611 | `ADEMPIERE__PP_COST_COLLECTOR`.`USER1_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5612 | `ADEMPIERE__PP_COST_COLLECTOR`.`USER2_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-2150 | `silver_ADEMPIERE.PP_COST_COLLECTOR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COSTCOLLECTORTYPE`, `CREATED`, `CREATEDBY`, `C_DOCTYPETARGET_ID`, `C_DOCTYPE_ID`, `DATEACCT`, `DOCUMENTNO`, `ISACTIVE`, `MOVEMENTDATE`, `MOVEMENTQTY`, `M_LOCATOR_ID`, `M_PRODUCT_ID`, `M_WAREHOUSE_ID`, `POSTED`, `PP_COST_COLLECTOR_ID`, `PP_ORDER_ID`, `PROCESSED`, `S_RESOURCE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (22 columns): not run 22 |
+| CON-2993 | `silver_ADEMPIERE.PP_COST_COLLECTOR` has one row per `PP_COST_COLLECTOR_ID`. | unique: not run |
+| CON-475 | `ADEMPIERE__PP_COST_COLLECTOR`.`COSTCOLLECTORTYPE`: accepted values `100` Material Receipt, `110` Component Issue, `120` Usage Variance, `130` Method Change Variance, `140` Rate Variance, `150` Mix Variance, `160` Activity Control (from application code). | accepted values `100` Material Receipt, `110` Component Issue, `120` Usage Variance, `130` Method Change Variance, `140` Rate Variance, `150` Mix Variance, `160` Activity Control: not run |
+| CON-476 | `ADEMPIERE__PP_COST_COLLECTOR`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-477 | `ADEMPIERE__PP_COST_COLLECTOR`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+
+- **20 foreign key rules** of one kind, like `ADEMPIERE__PP_COST_COLLECTOR`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID" on `AD_ORGTRX_ID`, `AD_USER_ID`, `C_ACTIVITY_ID`, `C_CAMPAIGN_ID`, `C_DOCTYPETARGET_ID`, `C_DOCTYPE_ID`, `C_PROJECT_ID`, `C_UOM_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `M_LOCATOR_ID`, `M_PRODUCT_ID`, `M_WAREHOUSE_ID`, `PP_ORDER_BOMLINE_ID`, `PP_ORDER_ID`, `PP_ORDER_NODE_ID`, `PP_ORDER_WORKFLOW_ID`, `REVERSAL_ID`, `S_RESOURCE_ID`, `USER1_ID`, `USER2_ID` (CON-6134 to CON-6153; tests: not run 20).
 
 ## Error handling
 
@@ -86,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pp_cost_collector-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

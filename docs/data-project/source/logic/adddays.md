@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.0cd8d8
+version: 2.3bb829
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # addDays()
 
+A plsql function of the source database: it touches no table, returns `DATE`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `db/oracle/functions/addDays.sql`
-- language: plsql · fidelity: statements · statements recovered: 1 · unrecovered: 0
+- language: plsql · fidelity: statements · statements recovered: 1
 - arguments: `p_date DATE, p_days NUMBER`
 - returns: `DATE`
 - also defined in `db/postgresql/functions/addDays.sql` (plpgsql)

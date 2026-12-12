@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.15eefa
+version: 2.0127e7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_DISPOSED
@@ -22,49 +22,49 @@ Application model: `org.compiere.model.X_A_Asset_Disposed`, access level 3 - Cli
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_disposed_id` | numeric(10,0) | PK | yes | Asset Disposed |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `a_asset_id` | numeric(10,0) |  | yes | Asset | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `a_disposed_date` | timestamp without time zone |  | yes | Disposed Date |  |  |  |
-| `a_disposed_reason` | character varying(10) |  |  | Disposed Reason |  |  |  |
-| `c_period_id` | numeric(10,0) |  |  | Period | [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `datedoc` | timestamp without time zone |  | yes | Document Date |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `processing` | character(1) |  | yes | Process Now |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `dateacct` | timestamp without time zone |  | yes | Account Date |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `a_proceeds` | numeric |  |  | Asset Proceeds |  |  |  |
-| `a_disposed_method` | character varying(2) |  | yes | Disposed Method |  |  |  |
-| `a_asset_trade_id` | numeric(10,0) |  |  | Asset Trade | [A_ASSET](../../../source/data-model/a/a_asset.md) |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `a_asset_disposed_uu` | character varying(36) |  |  | A_Asset_Disposed_UU |  |  |  |
-| `docaction` | character(2) |  |  | Document Action |  |  |  |
-| `docstatus` | character varying(2) |  |  | Document Status |  |  |  |
-| `isapproved` | character(1) |  | yes | Approved |  |  |  |
-| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
-| `a_activation_method` | character varying(2) |  | yes | Activation Method |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isdisposed` | character(1) |  |  | Disposed |  |  |  |
-| `a_asset_status` | character varying(2) |  |  | Asset Status |  |  |  |
-| `a_disposal_amt` | numeric |  | yes | Disposal Amount |  |  |  |
-| `expense` | numeric |  | yes | Expense |  |  |  |
-| `a_accumulated_depr` | numeric |  | yes | Accumulated Depreciation |  |  |  |
-| `postingtype` | character(1) |  | yes | Posting Type |  |  |  |
-| `posted` | character(1) |  | yes | Posted |  |  |  |
-| `a_accumulated_depr_delta` | numeric |  | yes | Accumulated Depreciation (delta) |  |  |  |
-| `a_asset_cost` | numeric |  |  | Asset Cost |  |  |  |
-| `processedon` | numeric |  |  | Processed On |  |  |  |
-| `c_invoice_id` | numeric(10,0) |  |  | Invoice | [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  |
-| `c_invoiceline_id` | numeric(10,0) |  |  | Invoice Line | [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  |  |
-| `c_doctype_id` | numeric(10,0) |  |  | Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
+39 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `a_asset_disposed_id` | Asset Disposed | numeric(10,0) | PK | yes |  | Asset Disposed |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `a_asset_id` | Asset | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) | yes |  | Asset used internally or by customers |
+| `a_disposed_date` | Disposed Date | timestamp without time zone |  | yes |  | Disposed Date |
+| `a_disposed_reason` | Disposed Reason | character varying(10) |  |  | `C` Charity, `D` Destroyed, `S` Scraped, [3 more](#codes) | Disposed Reason |
+| `c_period_id` | Period | numeric(10,0) | → [C_PERIOD](../../../source/data-model/c/c_period.md) |  |  | Period of the Calendar |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `datedoc` | Document Date | timestamp without time zone |  | yes |  | Date of the Document |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `processing` | Process Now | character(1) |  | yes | `Y` yes, `N` no | Process Now |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `dateacct` | Account Date | timestamp without time zone |  | yes |  | Accounting Date |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `a_proceeds` | Asset Proceeds | numeric |  |  |  | Asset Proceeds |
+| `a_disposed_method` | Disposed Method | character varying(2) |  | yes | `C` Cash, `C_` Cash_, `PD` Partial Retirement, [5 more](#codes) | Disposed Method |
+| `a_asset_trade_id` | Asset Trade | numeric(10,0) | → [A_ASSET](../../../source/data-model/a/a_asset.md) (code) |  |  | Asset Trade |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `a_asset_disposed_uu` | A_Asset_Disposed_UU | character varying(36) |  |  |  | A_Asset_Disposed_UU; default `NULL::character varying` |
+| `docaction` | Document Action | character(2) |  |  | `--` &lt;None&gt;, `AP` Approve, `CL` Close, [11 more](#codes) | The targeted status of the document; default `'CO'::bpchar` |
+| `docstatus` | Document Status | character varying(2) |  |  | `??` Unknown, `AP` Approved, `CL` Closed, [9 more](#codes) | The current status of the document; default `'DR'::character varying` |
+| `isapproved` | Approved | character(1) |  | yes | `Y` yes, `N` no | Indicates if this document requires approval; default `'N'::bpchar` |
+| `documentno` | Document No | character varying(30) |  | yes |  | Document sequence number of the document |
+| `a_activation_method` | Activation Method | character varying(2) |  | yes | `AA` Activation | Activation Method; default `'AA'::character varying` |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `isdisposed` | Disposed | character(1) |  |  | `Y` yes, `N` no | The asset is disposed; default `NULL::bpchar` |
+| `a_asset_status` | Asset Status | character varying(2) |  |  | `AC` Activated, `DI` Disposed, `DP` Depreciated, [4 more](#codes) | Asset Status; default `NULL::character varying` |
+| `a_disposal_amt` | Disposal Amount | numeric |  | yes |  | Disposal Amount; default `(0)::numeric` |
+| `expense` | Expense | numeric |  | yes |  | Expense; default `(0)::numeric` |
+| `a_accumulated_depr` | Accumulated Depreciation | numeric |  | yes |  | Accumulated Depreciation; default `(0)::numeric` |
+| `postingtype` | Posting Type | character(1) |  | yes | `A` Actual, `B` Budget, `E` Commitment, [2 more](#codes) | The type of posted amount for the transaction; default `'A'::bpchar` |
+| `posted` | Posted | character(1) |  | yes | `Y` yes, `N` no | Posting status; default `'N'::bpchar` |
+| `a_accumulated_depr_delta` | Accumulated Depreciation (delta) | numeric |  | yes |  | Accumulated Depreciation (delta); default `(0)::numeric` |
+| `a_asset_cost` | Asset Cost | numeric |  |  |  | Asset Cost |
+| `processedon` | Processed On | numeric |  |  |  | The date+time (expressed in decimal format) when the document has been processed |
+| `c_invoice_id` | Invoice | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  | Invoice Identifier; default `NULL::numeric` |
+| `c_invoiceline_id` | Invoice Line | numeric(10,0) | → [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  |  | Invoice Detail Line; default `NULL::numeric` |
+| `c_doctype_id` | Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  | Document type or rules; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -103,6 +103,66 @@ erDiagram
   C_PERIOD ||--o{ A_ASSET_DISPOSED : ""
 ```
 
+## Codes
+
+The values the application's code names for 7 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_ACTIVATION_METHOD` | `AA` | Activation |
+| `A_ASSET_STATUS` | `AC` | Activated |
+| `A_ASSET_STATUS` | `DI` | Disposed |
+| `A_ASSET_STATUS` | `DP` | Depreciated |
+| `A_ASSET_STATUS` | `NW` | New |
+| `A_ASSET_STATUS` | `PR` | Preservation |
+| `A_ASSET_STATUS` | `RE` | Retired |
+| `A_ASSET_STATUS` | `SO` | Sold |
+| `A_DISPOSED_METHOD` | `C` | Cash |
+| `A_DISPOSED_METHOD` | `C_` | Cash_ |
+| `A_DISPOSED_METHOD` | `PD` | Partial Retirement |
+| `A_DISPOSED_METHOD` | `PR` | Preservation |
+| `A_DISPOSED_METHOD` | `S` | Simple |
+| `A_DISPOSED_METHOD` | `S_` | Simple_ |
+| `A_DISPOSED_METHOD` | `T1` | Trade |
+| `A_DISPOSED_METHOD` | `T2` | Trade w/cash |
+| `A_DISPOSED_REASON` | `C` | Charity |
+| `A_DISPOSED_REASON` | `D` | Destroyed |
+| `A_DISPOSED_REASON` | `S` | Scraped |
+| `A_DISPOSED_REASON` | `S1` | Sold |
+| `A_DISPOSED_REASON` | `S2` | Sold w/Trade |
+| `A_DISPOSED_REASON` | `T` | Theft |
+| `DOCACTION` | `--` | &lt;None&gt; |
+| `DOCACTION` | `AP` | Approve |
+| `DOCACTION` | `CL` | Close |
+| `DOCACTION` | `CO` | Complete |
+| `DOCACTION` | `IN` | Invalidate |
+| `DOCACTION` | `PO` | Post |
+| `DOCACTION` | `PR` | Prepare |
+| `DOCACTION` | `RA` | Reverse - Accrual |
+| `DOCACTION` | `RC` | Reverse - Correct |
+| `DOCACTION` | `RE` | Re-activate |
+| `DOCACTION` | `RJ` | Reject |
+| `DOCACTION` | `VO` | Void |
+| `DOCACTION` | `WC` | Wait Complete |
+| `DOCACTION` | `XL` | Unlock |
+| `DOCSTATUS` | `??` | Unknown |
+| `DOCSTATUS` | `AP` | Approved |
+| `DOCSTATUS` | `CL` | Closed |
+| `DOCSTATUS` | `CO` | Completed |
+| `DOCSTATUS` | `DR` | Drafted |
+| `DOCSTATUS` | `IN` | Invalid |
+| `DOCSTATUS` | `IP` | In Progress |
+| `DOCSTATUS` | `NA` | Not Approved |
+| `DOCSTATUS` | `RE` | Reversed |
+| `DOCSTATUS` | `VO` | Voided |
+| `DOCSTATUS` | `WC` | Waiting Confirmation |
+| `DOCSTATUS` | `WP` | Waiting Payment |
+| `POSTINGTYPE` | `A` | Actual |
+| `POSTINGTYPE` | `B` | Budget |
+| `POSTINGTYPE` | `E` | Commitment |
+| `POSTINGTYPE` | `R` | Reservation |
+| `POSTINGTYPE` | `S` | Statistical |
+
 ## How it changes
 
 - updates: **po_only**
@@ -140,8 +200,7 @@ erDiagram
 | `model_column_missing` | `columns.C_CostCenter_ID` | unexplained |
 | `model_column_missing` | `columns.C_Department_ID` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_disposed.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

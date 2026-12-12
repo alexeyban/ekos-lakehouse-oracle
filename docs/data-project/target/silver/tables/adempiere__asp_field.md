@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.a6e8e5
+version: 2.458314
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__ASP_FIELD
 
+The silver table `silver_ADEMPIERE.ASP_FIELD` holds the source table `ADEMPIERE.ASP_FIELD` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.ASP_FIELD](../../../source/tables/adempiere.asp_field.md) |
+| Source | [ADEMPIERE.ASP_FIELD](../../../source/data-model/asp/asp_field.md) |
 | Bronze | `bronze_idem_ADEMPIERE.ASP_FIELD` |
 | Relation | `silver_ADEMPIERE.ASP_FIELD` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__ASP_FIELD.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.ASP_FIELD.AD_CLIENT_ID](../../../source/tables/adempiere.asp_field.md) | `latest."ad_client_id"` |
-| `AD_FIELD_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_FIELD."AD_FIELD_ID" | [ADEMPIERE.ASP_FIELD.AD_FIELD_ID](../../../source/tables/adempiere.asp_field.md) | `latest."ad_field_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.ASP_FIELD.AD_ORG_ID](../../../source/tables/adempiere.asp_field.md) | `latest."ad_org_id"` |
-| `ASP_STATUS` | `varchar` |  | not_null, accepted_values ['H', 'S', 'U'] | [ADEMPIERE.ASP_FIELD.ASP_STATUS](../../../source/tables/adempiere.asp_field.md) | `latest."asp_status"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.ASP_FIELD.CREATED](../../../source/tables/adempiere.asp_field.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.ASP_FIELD.CREATEDBY](../../../source/tables/adempiere.asp_field.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.ASP_FIELD.ISACTIVE](../../../source/tables/adempiere.asp_field.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.ASP_FIELD.UPDATED](../../../source/tables/adempiere.asp_field.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.ASP_FIELD.UPDATEDBY](../../../source/tables/adempiere.asp_field.md) | `latest."updatedby"` |
-| `ASP_FIELD_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.ASP_FIELD.ASP_FIELD_ID](../../../source/tables/adempiere.asp_field.md) | `latest."asp_field_id"` |
-| `ASP_TAB_ID` | `bigint` |  | relationships → ADEMPIERE__ASP_TAB."ASP_TAB_ID" | [ADEMPIERE.ASP_FIELD.ASP_TAB_ID](../../../source/tables/adempiere.asp_field.md) | `latest."asp_tab_id"` |
-| `ASP_FIELD_UU` | `varchar` |  |  | [ADEMPIERE.ASP_FIELD.ASP_FIELD_UU](../../../source/tables/adempiere.asp_field.md) | `latest."asp_field_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.ASP_FIELD.AD_CLIENT_ID](../../../source/data-model/asp/asp_field.md) | `latest."ad_client_id"` |
+| `AD_FIELD_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_FIELD."AD_FIELD_ID" | [ADEMPIERE.ASP_FIELD.AD_FIELD_ID](../../../source/data-model/asp/asp_field.md) | `latest."ad_field_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.ASP_FIELD.AD_ORG_ID](../../../source/data-model/asp/asp_field.md) | `latest."ad_org_id"` |
+| `ASP_STATUS` | `varchar` | not_null, accepted values `H` Hide, `S` Show, `U` Undefined | [ADEMPIERE.ASP_FIELD.ASP_STATUS](../../../source/data-model/asp/asp_field.md) | `latest."asp_status"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.ASP_FIELD.CREATED](../../../source/data-model/asp/asp_field.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.ASP_FIELD.CREATEDBY](../../../source/data-model/asp/asp_field.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.ASP_FIELD.ISACTIVE](../../../source/data-model/asp/asp_field.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.ASP_FIELD.UPDATED](../../../source/data-model/asp/asp_field.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.ASP_FIELD.UPDATEDBY](../../../source/data-model/asp/asp_field.md) | `latest."updatedby"` |
+| `ASP_FIELD_ID` | `bigint` | unique, not_null | [ADEMPIERE.ASP_FIELD.ASP_FIELD_ID](../../../source/data-model/asp/asp_field.md) | `latest."asp_field_id"` |
+| `ASP_TAB_ID` | `bigint` | relationships → ADEMPIERE__ASP_TAB."ASP_TAB_ID" | [ADEMPIERE.ASP_FIELD.ASP_TAB_ID](../../../source/data-model/asp/asp_field.md) | `latest."asp_tab_id"` |
+| `ASP_FIELD_UU` | `varchar` |  | [ADEMPIERE.ASP_FIELD.ASP_FIELD_UU](../../../source/data-model/asp/asp_field.md) | `latest."asp_field_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_FIELD_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_FIELD_ID` | relationships → ADEMPIERE__AD_FIELD."AD_FIELD_ID" | foreign-key | foreign key ADFIELD_ASPFIELD | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_STATUS` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_STATUS` | accepted_values ['H', 'S', 'U'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_FIELD_ID` | unique | primary-key | the source's primary key | — |
-| `ASP_FIELD_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_TAB_ID` | relationships → ADEMPIERE__ASP_TAB."ASP_TAB_ID" | foreign-key | foreign key ASPTAB_ASPFIELD | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_FIELD_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_FIELD_ID` | relationships → ADEMPIERE__AD_FIELD."AD_FIELD_ID" | foreign-key | foreign key ADFIELD_ASPFIELD |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ASP_STATUS` | not_null | not-null | the source column is NOT NULL |
+| `ASP_STATUS` | accepted values `H` Hide, `S` Show, `U` Undefined | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ASP_FIELD_ID` | unique | primary-key | the source's primary key |
+| `ASP_FIELD_ID` | not_null | not-null | the source column is NOT NULL |
+| `ASP_TAB_ID` | relationships → ADEMPIERE__ASP_TAB."ASP_TAB_ID" | foreign-key | foreign key ASPTAB_ASPFIELD |
 
 ## SQL
 

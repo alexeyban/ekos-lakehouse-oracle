@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a85559
+version: 2.e2694b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-113 ADEMPIERE__AD_PRINTLABELLINE
 
+How `silver_ADEMPIERE.AD_PRINTLABELLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-113 |
-| Input | `bronze_idem_ADEMPIERE.AD_PRINTLABELLINE` (from [ADEMPIERE.AD_PRINTLABELLINE](../../source/tables/adempiere.ad_printlabelline.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PRINTLABELLINE` (from [ADEMPIERE.AD_PRINTLABELLINE](../../source/data-model/ad/ad_printlabelline.md)) |
 | Output | `silver_ADEMPIERE.AD_PRINTLABELLINE` — [model page](../../target/silver/tables/adempiere__ad_printlabelline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,12 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-060 | `ADEMPIERE__AD_PRINTLABELLINE`.`LABELFORMATTYPE`: accepted_values ['F', 'T'] (from application code). | accepted_values ['F', 'T']: not run |
-| CON-1812 | `silver_ADEMPIERE.AD_PRINTLABELLINE` has one row per `AD_PRINTLABELLINE_ID`. | unique: not run |
-| CON-2935 | `ADEMPIERE__AD_PRINTLABELLINE`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-2936 | `ADEMPIERE__AD_PRINTLABELLINE`.`AD_LABELPRINTERFUNCTION_ID` references ADEMPIERE__AD_LABELPRINTERFUNCTION."AD_LABELPRINTERFUNCTION_ID". | relationships → ADEMPIERE__AD_LABELPRINTERFUNCTION."AD_LABELPRINTERFUNCTION_ID": not run |
-| CON-2937 | `ADEMPIERE__AD_PRINTLABELLINE`.`AD_PRINTLABEL_ID` references ADEMPIERE__AD_PRINTLABEL."AD_PRINTLABEL_ID". | relationships → ADEMPIERE__AD_PRINTLABEL."AD_PRINTLABEL_ID": not run |
-| CON-966 | `silver_ADEMPIERE.AD_PRINTLABELLINE`: `AD_CLIENT_ID`, `AD_LABELPRINTERFUNCTION_ID`, `AD_ORG_ID`, `AD_PRINTLABELLINE_ID`, `AD_PRINTLABEL_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `LABELFORMATTYPE`, `NAME`, `SEQNO`, `UPDATED`, `UPDATEDBY`, `XPOSITION`, `YPOSITION` never NULL. | not_null (15 columns): not run 15 |
+| CON-060 | `ADEMPIERE__AD_PRINTLABELLINE`.`LABELFORMATTYPE`: accepted values `F` Field, `T` Text (from application code). | accepted values `F` Field, `T` Text: not run |
+| CON-1507 | `silver_ADEMPIERE.AD_PRINTLABELLINE`: `AD_CLIENT_ID`, `AD_LABELPRINTERFUNCTION_ID`, `AD_ORG_ID`, `AD_PRINTLABELLINE_ID`, `AD_PRINTLABEL_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `LABELFORMATTYPE`, `NAME`, `SEQNO`, `UPDATED`, `UPDATEDBY`, `XPOSITION`, `YPOSITION` never NULL. | not_null (15 columns): not run 15 |
+| CON-2353 | `silver_ADEMPIERE.AD_PRINTLABELLINE` has one row per `AD_PRINTLABELLINE_ID`. | unique: not run |
+| CON-3476 | `ADEMPIERE__AD_PRINTLABELLINE`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
+| CON-3477 | `ADEMPIERE__AD_PRINTLABELLINE`.`AD_LABELPRINTERFUNCTION_ID` references ADEMPIERE__AD_LABELPRINTERFUNCTION."AD_LABELPRINTERFUNCTION_ID". | relationships → ADEMPIERE__AD_LABELPRINTERFUNCTION."AD_LABELPRINTERFUNCTION_ID": not run |
+| CON-3478 | `ADEMPIERE__AD_PRINTLABELLINE`.`AD_PRINTLABEL_ID` references ADEMPIERE__AD_PRINTLABEL."AD_PRINTLABEL_ID". | relationships → ADEMPIERE__AD_PRINTLABEL."AD_PRINTLABEL_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_printlabelline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

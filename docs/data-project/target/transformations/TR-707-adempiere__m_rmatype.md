@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.77f345
+version: 2.f21b3b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-707 ADEMPIERE__M_RMATYPE
 
+How `silver_ADEMPIERE.M_RMATYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-707 |
-| Input | `bronze_idem_ADEMPIERE.M_RMATYPE` (from [ADEMPIERE.M_RMATYPE](../../source/tables/adempiere.m_rmatype.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_RMATYPE` (from [ADEMPIERE.M_RMATYPE](../../source/data-model/m/m_rmatype.md)) |
 | Output | `silver_ADEMPIERE.M_RMATYPE` — [model page](../../target/silver/tables/adempiere__m_rmatype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,8 +45,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1557 | `silver_ADEMPIERE.M_RMATYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_RMATYPE_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2400 | `silver_ADEMPIERE.M_RMATYPE` has one row per `M_RMATYPE_ID`. | unique: not run |
+| CON-2098 | `silver_ADEMPIERE.M_RMATYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_RMATYPE_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2941 | `silver_ADEMPIERE.M_RMATYPE` has one row per `M_RMATYPE_ID`. | unique: not run |
 
 ## Error handling
 
@@ -57,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_rmatype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

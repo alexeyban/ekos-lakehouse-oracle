@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.396c32
+version: 2.d07ed2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-012 ADEMPIERE__AD_AUTHORIZATIONPROVIDER
 
+How `silver_ADEMPIERE.AD_AUTHORIZATIONPROVIDER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-012 |
-| Input | `bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER` (from [ADEMPIERE.AD_AUTHORIZATIONPROVIDER](../../source/tables/adempiere.ad_authorizationprovider.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_AUTHORIZATIONPROVIDER` (from [ADEMPIERE.AD_AUTHORIZATIONPROVIDER](../../source/data-model/ad/ad_authorizationprovider.md)) |
 | Output | `silver_ADEMPIERE.AD_AUTHORIZATIONPROVIDER` — [model page](../../target/silver/tables/adempiere__ad_authorizationprovider.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-004 | `ADEMPIERE__AD_AUTHORIZATIONPROVIDER`.`AD_AUTHORIZATIONTYPE`: accepted_values ['OAuth2', 'SAML'] (from application code). | accepted_values ['OAuth2', 'SAML']: not run |
-| CON-1711 | `silver_ADEMPIERE.AD_AUTHORIZATIONPROVIDER` has one row per `AD_AUTHORIZATIONPROVIDER_ID`. | unique: not run |
-| CON-865 | `silver_ADEMPIERE.AD_AUTHORIZATIONPROVIDER`: `AD_AUTHORIZATIONPROVIDER_ID`, `AD_AUTHORIZATIONTYPE`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AUTHORIZATIONENDPOINT`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `TOKENENDPOINT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-004 | `ADEMPIERE__AD_AUTHORIZATIONPROVIDER`.`AD_AUTHORIZATIONTYPE`: accepted values `OAuth2` OAuth2, `SAML` SAML (not implemented yet) (from application code). | accepted values `OAuth2` OAuth2, `SAML` SAML (not implemented yet): not run |
+| CON-1406 | `silver_ADEMPIERE.AD_AUTHORIZATIONPROVIDER`: `AD_AUTHORIZATIONPROVIDER_ID`, `AD_AUTHORIZATIONTYPE`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AUTHORIZATIONENDPOINT`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `TOKENENDPOINT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2252 | `silver_ADEMPIERE.AD_AUTHORIZATIONPROVIDER` has one row per `AD_AUTHORIZATIONPROVIDER_ID`. | unique: not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_authorizationprovider-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

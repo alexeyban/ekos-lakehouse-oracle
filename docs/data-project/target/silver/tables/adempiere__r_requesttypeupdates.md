@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.218bec
+version: 2.13dc42
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__R_REQUESTTYPEUPDATES
 
+The silver table `silver_ADEMPIERE.R_REQUESTTYPEUPDATES` holds the source table `ADEMPIERE.R_REQUESTTYPEUPDATES` cleaned and typed for use: 11 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.R_REQUESTTYPEUPDATES](../../../source/tables/adempiere.r_requesttypeupdates.md) |
+| Source | [ADEMPIERE.R_REQUESTTYPEUPDATES](../../../source/data-model/r/r_requesttypeupdates.md) |
 | Bronze | `bronze_idem_ADEMPIERE.R_REQUESTTYPEUPDATES` |
 | Relation | `silver_ADEMPIERE.R_REQUESTTYPEUPDATES` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__R_REQUESTTYPEUPDATES.sql` |
@@ -26,37 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.R_REQUESTTYPEUPDATES.AD_USER_ID](../../../source/tables/adempiere.r_requesttypeupdates.md) | `latest."ad_user_id"` |
-| `R_REQUESTTYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID" | [ADEMPIERE.R_REQUESTTYPEUPDATES.R_REQUESTTYPE_ID](../../../source/tables/adempiere.r_requesttypeupdates.md) | `latest."r_requesttype_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.AD_CLIENT_ID](../../../source/tables/adempiere.r_requesttypeupdates.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.AD_ORG_ID](../../../source/tables/adempiere.r_requesttypeupdates.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.ISACTIVE](../../../source/tables/adempiere.r_requesttypeupdates.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.CREATED](../../../source/tables/adempiere.r_requesttypeupdates.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.CREATEDBY](../../../source/tables/adempiere.r_requesttypeupdates.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.UPDATED](../../../source/tables/adempiere.r_requesttypeupdates.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.UPDATEDBY](../../../source/tables/adempiere.r_requesttypeupdates.md) | `latest."updatedby"` |
-| `ISSELFSERVICE` | `boolean` | Was entered and/or can be edited by user via Self Service | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.ISSELFSERVICE](../../../source/tables/adempiere.r_requesttypeupdates.md) | `CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `R_REQUESTTYPEUPDATES_UU` | `varchar` |  |  | [ADEMPIERE.R_REQUESTTYPEUPDATES.R_REQUESTTYPEUPDATES_UU](../../../source/tables/adempiere.r_requesttypeupdates.md) | `latest."r_requesttypeupdates_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.R_REQUESTTYPEUPDATES.AD_USER_ID](../../../source/data-model/r/r_requesttypeupdates.md) | `latest."ad_user_id"` |
+| `R_REQUESTTYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID" | [ADEMPIERE.R_REQUESTTYPEUPDATES.R_REQUESTTYPE_ID](../../../source/data-model/r/r_requesttypeupdates.md) | `latest."r_requesttype_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.AD_CLIENT_ID](../../../source/data-model/r/r_requesttypeupdates.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.AD_ORG_ID](../../../source/data-model/r/r_requesttypeupdates.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.ISACTIVE](../../../source/data-model/r/r_requesttypeupdates.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.CREATED](../../../source/data-model/r/r_requesttypeupdates.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.CREATEDBY](../../../source/data-model/r/r_requesttypeupdates.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.UPDATED](../../../source/data-model/r/r_requesttypeupdates.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.UPDATEDBY](../../../source/data-model/r/r_requesttypeupdates.md) | `latest."updatedby"` |
+| `ISSELFSERVICE` | `boolean` | not_null | [ADEMPIERE.R_REQUESTTYPEUPDATES.ISSELFSERVICE](../../../source/data-model/r/r_requesttypeupdates.md) | `CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `R_REQUESTTYPEUPDATES_UU` | `varchar` |  | [ADEMPIERE.R_REQUESTTYPEUPDATES.R_REQUESTTYPEUPDATES_UU](../../../source/data-model/r/r_requesttypeupdates.md) | `latest."r_requesttypeupdates_uu"` |
+
+Description is given for 1 of 11 rows only: `ISSELFSERVICE` (Was entered and/or can be edited by user via Self Service).
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_USER_ID, R_REQUESTTYPE_ID) | primary-key | the source's primary key | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_RREQUESTTYPEUPDATES | — |
-| `R_REQUESTTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `R_REQUESTTYPE_ID` | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID" | foreign-key | foreign key RREQUESTTYPE_RRTUPDATES | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISSELFSERVICE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_USER_ID, R_REQUESTTYPE_ID) | primary-key | the source's primary key |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_RREQUESTTYPEUPDATES |
+| `R_REQUESTTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `R_REQUESTTYPE_ID` | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID" | foreign-key | foreign key RREQUESTTYPE_RRTUPDATES |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISSELFSERVICE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

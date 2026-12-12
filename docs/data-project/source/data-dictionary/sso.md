@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.ab583a
+version: 2.6e1ea9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — SSO
@@ -36,7 +36,7 @@ Every column of area **SSO**. Allowed values come from code lists, the applicati
 | [SSO_PRINCIPALCONFIG](../../source/data-model/sso/sso_principalconfig.md) | `updated` | timestamp without time zone | yes | timestamp | Updated | Date this record was updated |  |
 | [SSO_PRINCIPALCONFIG](../../source/data-model/sso/sso_principalconfig.md) | `updatedby` | numeric(10,0) | yes | number | Updated By | User who updated this records |  |
 | [SSO_PRINCIPALCONFIG](../../source/data-model/sso/sso_principalconfig.md) | `isdefault` | character(1) | yes | flag | Default | Default value | `Y`, `N`<br>check `isdefault = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [SSO_PRINCIPALCONFIG](../../source/data-model/sso/sso_principalconfig.md) | `sso_provider` | character varying(22) | no | text | SSO Provider | Single Sign-On (SSO) Providers ( Microsoft Azure , Google, Jump Cloud etc..) |  |
+| [SSO_PRINCIPALCONFIG](../../source/data-model/sso/sso_principalconfig.md) | `sso_provider` | character varying(22) | no | code | SSO Provider | Single Sign-On (SSO) Providers ( Microsoft Azure , Google, Jump Cloud etc..) | `OIDC` = OpenID Connect |
 | [SSO_PRINCIPALCONFIG](../../source/data-model/sso/sso_principalconfig.md) | `sso_applicationdiscoveryuri` | character varying(4000) | yes | text | Application Discovery URI | SSO Application Discovery URI |  |
 | [SSO_PRINCIPALCONFIG](../../source/data-model/sso/sso_principalconfig.md) | `sso_idempmonitorredirecturis` | character varying(1000) | yes | text | iDempiere Monitor Redirect URIs | iDempiere Monitor Redirect URIs |  |
 | [SSO_PRINCIPALCONFIG](../../source/data-model/sso/sso_principalconfig.md) | `sso_osgiredirecturis` | character varying(1000) | yes | text | Felix Web Console Redirect URIs | Apache Felix Web Console Bundles Redirect URIs |  |

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.51565a
+version: 2.492b90
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_CALENDAR
 
+The silver table `silver_ADEMPIERE.C_CALENDAR` holds the source table `ADEMPIERE.C_CALENDAR` cleaned and typed for use: 11 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_CALENDAR](../../../source/tables/adempiere.c_calendar.md) |
+| Source | [ADEMPIERE.C_CALENDAR](../../../source/data-model/c/c_calendar.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_CALENDAR` |
 | Relation | `silver_ADEMPIERE.C_CALENDAR` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_CALENDAR.sql` |
@@ -26,36 +28,36 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_CALENDAR_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_CALENDAR.C_CALENDAR_ID](../../../source/tables/adempiere.c_calendar.md) | `latest."c_calendar_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_CALENDAR.AD_CLIENT_ID](../../../source/tables/adempiere.c_calendar.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_CALENDAR.AD_ORG_ID](../../../source/tables/adempiere.c_calendar.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CALENDAR.ISACTIVE](../../../source/tables/adempiere.c_calendar.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CALENDAR.CREATED](../../../source/tables/adempiere.c_calendar.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CALENDAR.CREATEDBY](../../../source/tables/adempiere.c_calendar.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CALENDAR.UPDATED](../../../source/tables/adempiere.c_calendar.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CALENDAR.UPDATEDBY](../../../source/tables/adempiere.c_calendar.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_CALENDAR.NAME](../../../source/tables/adempiere.c_calendar.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_CALENDAR.DESCRIPTION](../../../source/tables/adempiere.c_calendar.md) | `latest."description"` |
-| `C_CALENDAR_UU` | `varchar` |  |  | [ADEMPIERE.C_CALENDAR.C_CALENDAR_UU](../../../source/tables/adempiere.c_calendar.md) | `latest."c_calendar_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_CALENDAR_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_CALENDAR.C_CALENDAR_ID](../../../source/data-model/c/c_calendar.md) | `latest."c_calendar_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_CALENDAR.AD_CLIENT_ID](../../../source/data-model/c/c_calendar.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_CALENDAR.AD_ORG_ID](../../../source/data-model/c/c_calendar.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_CALENDAR.ISACTIVE](../../../source/data-model/c/c_calendar.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CALENDAR.CREATED](../../../source/data-model/c/c_calendar.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CALENDAR.CREATEDBY](../../../source/data-model/c/c_calendar.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CALENDAR.UPDATED](../../../source/data-model/c/c_calendar.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CALENDAR.UPDATEDBY](../../../source/data-model/c/c_calendar.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_CALENDAR.NAME](../../../source/data-model/c/c_calendar.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_CALENDAR.DESCRIPTION](../../../source/data-model/c/c_calendar.md) | `latest."description"` |
+| `C_CALENDAR_UU` | `varchar` |  | [ADEMPIERE.C_CALENDAR.C_CALENDAR_UU](../../../source/data-model/c/c_calendar.md) | `latest."c_calendar_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_CALENDAR_ID` | unique | primary-key | the source's primary key | — |
-| `C_CALENDAR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_CALENDARCLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_CALENDARORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_CALENDAR_ID` | unique | primary-key | the source's primary key |
+| `C_CALENDAR_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_CALENDARCLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_CALENDARORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

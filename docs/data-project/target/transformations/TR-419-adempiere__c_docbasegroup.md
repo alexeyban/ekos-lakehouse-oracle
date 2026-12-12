@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.bb3b12
+version: 2.6d5955
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-419 ADEMPIERE__C_DOCBASEGROUP
 
+How `silver_ADEMPIERE.C_DOCBASEGROUP` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-419 |
-| Input | `bronze_idem_ADEMPIERE.C_DOCBASEGROUP` (from [ADEMPIERE.C_DOCBASEGROUP](../../source/tables/adempiere.c_docbasegroup.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_DOCBASEGROUP` (from [ADEMPIERE.C_DOCBASEGROUP](../../source/data-model/c/c_docbasegroup.md)) |
 | Output | `silver_ADEMPIERE.C_DOCBASEGROUP` — [model page](../../target/silver/tables/adempiere__c_docbasegroup.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,12 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1271 | `silver_ADEMPIERE.C_DOCBASEGROUP`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_DOCBASEGROUP_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2115 | `silver_ADEMPIERE.C_DOCBASEGROUP` has one row per `C_DOCBASEGROUP_ID`. | unique: not run |
-| CON-4078 | `ADEMPIERE__C_DOCBASEGROUP`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-4079 | `ADEMPIERE__C_DOCBASEGROUP`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-4080 | `ADEMPIERE__C_DOCBASEGROUP`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-4081 | `ADEMPIERE__C_DOCBASEGROUP`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1812 | `silver_ADEMPIERE.C_DOCBASEGROUP`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_DOCBASEGROUP_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2656 | `silver_ADEMPIERE.C_DOCBASEGROUP` has one row per `C_DOCBASEGROUP_ID`. | unique: not run |
+| CON-4619 | `ADEMPIERE__C_DOCBASEGROUP`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-4620 | `ADEMPIERE__C_DOCBASEGROUP`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-4621 | `ADEMPIERE__C_DOCBASEGROUP`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-4622 | `ADEMPIERE__C_DOCBASEGROUP`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_docbasegroup-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

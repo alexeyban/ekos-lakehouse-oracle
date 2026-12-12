@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c1d217
+version: 2.9cc982
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__WS_WEBSERVICETYPEACCESS
 
+The silver table `silver_ADEMPIERE.WS_WEBSERVICETYPEACCESS` holds the source table `ADEMPIERE.WS_WEBSERVICETYPEACCESS` cleaned and typed for use: 11 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.WS_WEBSERVICETYPEACCESS](../../../source/tables/adempiere.ws_webservicetypeaccess.md) |
+| Source | [ADEMPIERE.WS_WEBSERVICETYPEACCESS](../../../source/data-model/ws/ws_webservicetypeaccess.md) |
 | Bronze | `bronze_idem_ADEMPIERE.WS_WEBSERVICETYPEACCESS` |
 | Relation | `silver_ADEMPIERE.WS_WEBSERVICETYPEACCESS` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__WS_WEBSERVICETYPEACCESS.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.AD_CLIENT_ID](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.AD_ORG_ID](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `latest."ad_org_id"` |
-| `AD_ROLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.AD_ROLE_ID](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `latest."ad_role_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.CREATED](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.CREATEDBY](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.ISACTIVE](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISREADWRITE` | `boolean` |  | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.ISREADWRITE](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `CASE latest."isreadwrite" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.UPDATED](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.UPDATEDBY](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `latest."updatedby"` |
-| `WS_WEBSERVICETYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.WS_WEBSERVICETYPE_ID](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `latest."ws_webservicetype_id"` |
-| `WS_WEBSERVICETYPEACCESS_UU` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.WS_WEBSERVICETYPEACCESS_UU](../../../source/tables/adempiere.ws_webservicetypeaccess.md) | `latest."ws_webservicetypeaccess_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.AD_CLIENT_ID](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.AD_ORG_ID](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `latest."ad_org_id"` |
+| `AD_ROLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.AD_ROLE_ID](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `latest."ad_role_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.CREATED](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.CREATEDBY](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.ISACTIVE](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISREADWRITE` | `boolean` | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.ISREADWRITE](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `CASE latest."isreadwrite" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.UPDATED](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.UPDATEDBY](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `latest."updatedby"` |
+| `WS_WEBSERVICETYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.WS_WEBSERVICETYPE_ID](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `latest."ws_webservicetype_id"` |
+| `WS_WEBSERVICETYPEACCESS_UU` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICETYPEACCESS.WS_WEBSERVICETYPEACCESS_UU](../../../source/data-model/ws/ws_webservicetypeaccess.md) | `latest."ws_webservicetypeaccess_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_ROLE_ID, WS_WEBSERVICETYPE_ID) | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_WSWEBSERVICETYPEACCESS | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISREADWRITE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICETYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICETYPE_ID` | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | foreign-key | foreign key WSWEBSERVICETYPE_WSWEBSERVICET | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_ROLE_ID, WS_WEBSERVICETYPE_ID) | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_WSWEBSERVICETYPEACCESS |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISREADWRITE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICETYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICETYPE_ID` | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | foreign-key | foreign key WSWEBSERVICETYPE_WSWEBSERVICET |
 
 ## SQL
 

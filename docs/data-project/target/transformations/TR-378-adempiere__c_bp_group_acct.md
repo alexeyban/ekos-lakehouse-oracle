@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.bc8736
+version: 2.ac9ad8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-378 ADEMPIERE__C_BP_GROUP_ACCT
 
+How `silver_ADEMPIERE.C_BP_GROUP_ACCT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-378 |
-| Input | `bronze_idem_ADEMPIERE.C_BP_GROUP_ACCT` (from [ADEMPIERE.C_BP_GROUP_ACCT](../../source/tables/adempiere.c_bp_group_acct.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_BP_GROUP_ACCT` (from [ADEMPIERE.C_BP_GROUP_ACCT](../../source/data-model/c/c_bp_group_acct.md)) |
 | Output | `silver_ADEMPIERE.C_BP_GROUP_ACCT` — [model page](../../target/silver/tables/adempiere__c_bp_group_acct.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -39,23 +41,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1230 | `silver_ADEMPIERE.C_BP_GROUP_ACCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `C_BP_GROUP_ID`, `C_PREPAYMENT_ACCT`, `C_RECEIVABLE_ACCT`, `ISACTIVE`, `NOTINVOICEDRECEIPTS_ACCT`, `PAYDISCOUNT_EXP_ACCT`, `PAYDISCOUNT_REV_ACCT`, `UPDATED`, `UPDATEDBY`, `V_LIABILITY_ACCT`, `V_PREPAYMENT_ACCT`, `WRITEOFF_ACCT` never NULL. | not_null (17 columns): not run 17 |
-| CON-2074 | `silver_ADEMPIERE.C_BP_GROUP_ACCT` has one row per `C_ACCTSCHEMA_ID`, `C_BP_GROUP_ID`. | unique combination (C_ACCTSCHEMA_ID, C_BP_GROUP_ID): not run |
-| CON-3919 | `ADEMPIERE__C_BP_GROUP_ACCT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
-| CON-3920 | `ADEMPIERE__C_BP_GROUP_ACCT`.`C_BP_GROUP_ID` references ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID". | relationships → ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID": not run |
-| CON-3921 | `ADEMPIERE__C_BP_GROUP_ACCT`.`C_PREPAYMENT_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3922 | `ADEMPIERE__C_BP_GROUP_ACCT`.`C_RECEIVABLE_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3923 | `ADEMPIERE__C_BP_GROUP_ACCT`.`C_RECEIVABLE_SERVICES_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3924 | `ADEMPIERE__C_BP_GROUP_ACCT`.`NOTINVOICEDRECEIPTS_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3925 | `ADEMPIERE__C_BP_GROUP_ACCT`.`NOTINVOICEDRECEIVABLES_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3926 | `ADEMPIERE__C_BP_GROUP_ACCT`.`NOTINVOICEDREVENUE_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3927 | `ADEMPIERE__C_BP_GROUP_ACCT`.`PAYDISCOUNT_EXP_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3928 | `ADEMPIERE__C_BP_GROUP_ACCT`.`PAYDISCOUNT_REV_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3929 | `ADEMPIERE__C_BP_GROUP_ACCT`.`UNEARNEDREVENUE_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3930 | `ADEMPIERE__C_BP_GROUP_ACCT`.`V_LIABILITY_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3931 | `ADEMPIERE__C_BP_GROUP_ACCT`.`V_LIABILITY_SERVICES_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3932 | `ADEMPIERE__C_BP_GROUP_ACCT`.`V_PREPAYMENT_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-3933 | `ADEMPIERE__C_BP_GROUP_ACCT`.`WRITEOFF_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
+| CON-1771 | `silver_ADEMPIERE.C_BP_GROUP_ACCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `C_BP_GROUP_ID`, `C_PREPAYMENT_ACCT`, `C_RECEIVABLE_ACCT`, `ISACTIVE`, `NOTINVOICEDRECEIPTS_ACCT`, `PAYDISCOUNT_EXP_ACCT`, `PAYDISCOUNT_REV_ACCT`, `UPDATED`, `UPDATEDBY`, `V_LIABILITY_ACCT`, `V_PREPAYMENT_ACCT`, `WRITEOFF_ACCT` never NULL. | not_null (17 columns): not run 17 |
+| CON-2615 | `silver_ADEMPIERE.C_BP_GROUP_ACCT` has one row per `C_ACCTSCHEMA_ID`, `C_BP_GROUP_ID`. | unique combination (C_ACCTSCHEMA_ID, C_BP_GROUP_ID): not run |
+
+- **15 foreign key rules** of one kind, like `ADEMPIERE__C_BP_GROUP_ACCT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" on `C_ACCTSCHEMA_ID`, `C_BP_GROUP_ID`, `C_PREPAYMENT_ACCT`, `C_RECEIVABLE_ACCT`, `C_RECEIVABLE_SERVICES_ACCT`, `NOTINVOICEDRECEIPTS_ACCT`, `NOTINVOICEDRECEIVABLES_ACCT`, `NOTINVOICEDREVENUE_ACCT`, `PAYDISCOUNT_EXP_ACCT`, `PAYDISCOUNT_REV_ACCT`, `UNEARNEDREVENUE_ACCT`, `V_LIABILITY_ACCT`, `V_LIABILITY_SERVICES_ACCT`, `V_PREPAYMENT_ACCT`, `WRITEOFF_ACCT` (CON-4460 to CON-4474; tests: not run 15).
 
 ## Error handling
 
@@ -68,8 +57,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_bp_group_acct-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

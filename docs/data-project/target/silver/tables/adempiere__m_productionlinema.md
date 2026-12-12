@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.2e025d
+version: 2.782df1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_PRODUCTIONLINEMA
 
+The silver table `silver_ADEMPIERE.M_PRODUCTIONLINEMA` holds the source table `ADEMPIERE.M_PRODUCTIONLINEMA` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_PRODUCTIONLINEMA](../../../source/tables/adempiere.m_productionlinema.md) |
+| Source | [ADEMPIERE.M_PRODUCTIONLINEMA](../../../source/data-model/m/m_productionlinema.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_PRODUCTIONLINEMA` |
 | Relation | `silver_ADEMPIERE.M_PRODUCTIONLINEMA` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_PRODUCTIONLINEMA.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_PRODUCTIONLINE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCTIONLINE."M_PRODUCTIONLINE_ID" | [ADEMPIERE.M_PRODUCTIONLINEMA.M_PRODUCTIONLINE_ID](../../../source/tables/adempiere.m_productionlinema.md) | `latest."m_productionline_id"` |
-| `M_ATTRIBUTESETINSTANCE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | [ADEMPIERE.M_PRODUCTIONLINEMA.M_ATTRIBUTESETINSTANCE_ID](../../../source/tables/adempiere.m_productionlinema.md) | `latest."m_attributesetinstance_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.AD_CLIENT_ID](../../../source/tables/adempiere.m_productionlinema.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.AD_ORG_ID](../../../source/tables/adempiere.m_productionlinema.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.ISACTIVE](../../../source/tables/adempiere.m_productionlinema.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.CREATED](../../../source/tables/adempiere.m_productionlinema.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.CREATEDBY](../../../source/tables/adempiere.m_productionlinema.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.UPDATED](../../../source/tables/adempiere.m_productionlinema.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.UPDATEDBY](../../../source/tables/adempiere.m_productionlinema.md) | `latest."updatedby"` |
-| `MOVEMENTQTY` | `decimal(38,10)` |  | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.MOVEMENTQTY](../../../source/tables/adempiere.m_productionlinema.md) | `latest."movementqty"` |
-| `M_PRODUCTIONLINEMA_UU` | `varchar` |  |  | [ADEMPIERE.M_PRODUCTIONLINEMA.M_PRODUCTIONLINEMA_UU](../../../source/tables/adempiere.m_productionlinema.md) | `latest."m_productionlinema_uu"` |
-| `DATEMATERIALPOLICY` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.DATEMATERIALPOLICY](../../../source/tables/adempiere.m_productionlinema.md) | `latest."datematerialpolicy"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_PRODUCTIONLINE_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCTIONLINE."M_PRODUCTIONLINE_ID" | [ADEMPIERE.M_PRODUCTIONLINEMA.M_PRODUCTIONLINE_ID](../../../source/data-model/m/m_productionlinema.md) | `latest."m_productionline_id"` |
+| `M_ATTRIBUTESETINSTANCE_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | [ADEMPIERE.M_PRODUCTIONLINEMA.M_ATTRIBUTESETINSTANCE_ID](../../../source/data-model/m/m_productionlinema.md) | `latest."m_attributesetinstance_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.AD_CLIENT_ID](../../../source/data-model/m/m_productionlinema.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.AD_ORG_ID](../../../source/data-model/m/m_productionlinema.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.ISACTIVE](../../../source/data-model/m/m_productionlinema.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.CREATED](../../../source/data-model/m/m_productionlinema.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.CREATEDBY](../../../source/data-model/m/m_productionlinema.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.UPDATED](../../../source/data-model/m/m_productionlinema.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.UPDATEDBY](../../../source/data-model/m/m_productionlinema.md) | `latest."updatedby"` |
+| `MOVEMENTQTY` | `decimal(38,10)` | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.MOVEMENTQTY](../../../source/data-model/m/m_productionlinema.md) | `latest."movementqty"` |
+| `M_PRODUCTIONLINEMA_UU` | `varchar` |  | [ADEMPIERE.M_PRODUCTIONLINEMA.M_PRODUCTIONLINEMA_UU](../../../source/data-model/m/m_productionlinema.md) | `latest."m_productionlinema_uu"` |
+| `DATEMATERIALPOLICY` | `timestamp(6)` | not_null | [ADEMPIERE.M_PRODUCTIONLINEMA.DATEMATERIALPOLICY](../../../source/data-model/m/m_productionlinema.md) | `latest."datematerialpolicy"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (M_PRODUCTIONLINE_ID, M_ATTRIBUTESETINSTANCE_ID, DATEMATERIALPOLICY) | primary-key | the source's primary key | — |
-| `M_PRODUCTIONLINE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCTIONLINE_ID` | relationships → ADEMPIERE__M_PRODUCTIONLINE."M_PRODUCTIONLINE_ID" | foreign-key | foreign key MPRODUCTIONLINE_MPLINEMA | — |
-| `M_ATTRIBUTESETINSTANCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_ATTRIBUTESETINSTANCE_ID` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | foreign-key | foreign key MASI_MPRODUCTIONLINEMA | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `MOVEMENTQTY` | not_null | not-null | the source column is NOT NULL | — |
-| `DATEMATERIALPOLICY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (M_PRODUCTIONLINE_ID, M_ATTRIBUTESETINSTANCE_ID, DATEMATERIALPOLICY) | primary-key | the source's primary key |
+| `M_PRODUCTIONLINE_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCTIONLINE_ID` | relationships → ADEMPIERE__M_PRODUCTIONLINE."M_PRODUCTIONLINE_ID" | foreign-key | foreign key MPRODUCTIONLINE_MPLINEMA |
+| `M_ATTRIBUTESETINSTANCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_ATTRIBUTESETINSTANCE_ID` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | foreign-key | foreign key MASI_MPRODUCTIONLINEMA |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `MOVEMENTQTY` | not_null | not-null | the source column is NOT NULL |
+| `DATEMATERIALPOLICY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

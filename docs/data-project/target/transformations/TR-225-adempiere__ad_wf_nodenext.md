@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.4d4500
+version: 2.6ceb44
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-225 ADEMPIERE__AD_WF_NODENEXT
 
+How `silver_ADEMPIERE.AD_WF_NODENEXT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-225 |
-| Input | `bronze_idem_ADEMPIERE.AD_WF_NODENEXT` (from [ADEMPIERE.AD_WF_NODENEXT](../../source/tables/adempiere.ad_wf_nodenext.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_WF_NODENEXT` (from [ADEMPIERE.AD_WF_NODENEXT](../../source/data-model/ad/ad_wf_nodenext.md)) |
 | Output | `silver_ADEMPIERE.AD_WF_NODENEXT` — [model page](../../target/silver/tables/adempiere__ad_wf_nodenext.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -39,13 +41,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1078 | `silver_ADEMPIERE.AD_WF_NODENEXT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WF_NEXT_ID`, `AD_WF_NODENEXT_ID`, `AD_WF_NODE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `ISSTDUSERWORKFLOW`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-1923 | `silver_ADEMPIERE.AD_WF_NODENEXT` has one row per `AD_WF_NODENEXT_ID`. | unique: not run |
-| CON-3323 | `ADEMPIERE__AD_WF_NODENEXT`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-3324 | `ADEMPIERE__AD_WF_NODENEXT`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3325 | `ADEMPIERE__AD_WF_NODENEXT`.`AD_WF_NEXT_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
-| CON-3326 | `ADEMPIERE__AD_WF_NODENEXT`.`AD_WF_NODE_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
-| CON-3327 | `ADEMPIERE__AD_WF_NODENEXT`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
+| CON-1619 | `silver_ADEMPIERE.AD_WF_NODENEXT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WF_NEXT_ID`, `AD_WF_NODENEXT_ID`, `AD_WF_NODE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `ISSTDUSERWORKFLOW`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2464 | `silver_ADEMPIERE.AD_WF_NODENEXT` has one row per `AD_WF_NODENEXT_ID`. | unique: not run |
+| CON-3864 | `ADEMPIERE__AD_WF_NODENEXT`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-3865 | `ADEMPIERE__AD_WF_NODENEXT`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-3866 | `ADEMPIERE__AD_WF_NODENEXT`.`AD_WF_NEXT_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
+| CON-3867 | `ADEMPIERE__AD_WF_NODENEXT`.`AD_WF_NODE_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
+| CON-3868 | `ADEMPIERE__AD_WF_NODENEXT`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_wf_nodenext-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.e3e7d5
+version: 2.d38160
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_INOUTLINE
@@ -22,50 +22,50 @@ Application model: `org.compiere.model.X_M_InOutLine`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_inoutline_id` | numeric(10,0) | PK | yes | Shipment/Receipt Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `m_inout_id` | numeric(10,0) |  | yes | Shipment/Receipt | [M_INOUT](../../../source/data-model/m/m_inout.md) |  |  |
-| `c_orderline_id` | numeric(10,0) |  |  | Sales Order Line | [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  |
-| `m_locator_id` | numeric(10,0) |  |  | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `c_uom_id` | numeric(10,0) |  | yes | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `movementqty` | numeric |  | yes | Movement Quantity |  |  |  |
-| `isinvoiced` | character(1) |  | yes | Invoiced |  |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `isdescription` | character(1) |  | yes | Description Only |  |  |  |
-| `confirmedqty` | numeric |  |  | Confirmed Quantity |  |  |  |
-| `pickedqty` | numeric |  |  | Picked Quantity |  |  |  |
-| `scrappedqty` | numeric |  |  | Scrapped Quantity |  |  |  |
-| `targetqty` | numeric |  |  | Target Quantity |  |  |  |
-| `ref_inoutline_id` | numeric(10,0) |  |  | Referenced Shipment Line |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `qtyentered` | numeric |  | yes | Quantity |  |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_projectphase_id` | numeric(10,0) |  |  | Project Phase | [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  |
-| `c_projecttask_id` | numeric(10,0) |  |  | Project Task | [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `m_rmaline_id` | numeric(10,0) |  |  | RMA Line | [M_RMALINE](../../../source/data-model/m/m_rmaline.md) |  |  |
-| `reversalline_id` | numeric(10,0) |  |  | Reversal Line | [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  |
-| `m_inoutline_uu` | character varying(36) |  |  | M_InOutLine_UU |  |  |  |
-| `qtyoverreceipt` | numeric |  |  |  |  |  |  |
-| `isautoproduce` | character(1) |  |  | Auto Produce |  |  |  |
+40 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_inoutline_id` | Shipment/Receipt Line | numeric(10,0) | PK | yes |  | Line on Shipment or Receipt document |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `line` | Line No | numeric(10,0) |  | yes |  | Unique line for this document |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `m_inout_id` | Shipment/Receipt | numeric(10,0) | → [M_INOUT](../../../source/data-model/m/m_inout.md) | yes |  | Material Shipment Document |
+| `c_orderline_id` | Sales Order Line | numeric(10,0) | → [C_ORDERLINE](../../../source/data-model/c/c_orderline.md) |  |  | Sales Order Line |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  | Warehouse Locator |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) | yes |  | Unit of Measure |
+| `movementqty` | Movement Quantity | numeric |  | yes |  | Quantity of a product moved.; default `0` |
+| `isinvoiced` | Invoiced | character(1) |  | yes | `Y` yes, `N` no | Is this invoiced?; default `'N'::bpchar` |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  | Product Attribute Set Instance; default `0` |
+| `isdescription` | Description Only | character(1) |  | yes | `Y` yes, `N` no | if true, the line is just description and no transaction; default `'N'::bpchar` |
+| `confirmedqty` | Confirmed Quantity | numeric |  |  |  | Confirmation of a received quantity; default `0` |
+| `pickedqty` | Picked Quantity | numeric |  |  |  | Picked Quantity; default `0` |
+| `scrappedqty` | Scrapped Quantity | numeric |  |  |  | The Quantity scrapped due to QA issues; default `0` |
+| `targetqty` | Target Quantity | numeric |  |  |  | Target Movement Quantity; default `0` |
+| `ref_inoutline_id` | Referenced Shipment Line | numeric(10,0) | → [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  | Referenced Shipment Line |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `qtyentered` | Quantity | numeric |  | yes |  | The Quantity Entered is based on the selected UoM |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  | Additional document charges |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `c_projectphase_id` | Project Phase | numeric(10,0) | → [C_PROJECTPHASE](../../../source/data-model/c/c_projectphase.md) |  |  | Phase of a Project |
+| `c_projecttask_id` | Project Task | numeric(10,0) | → [C_PROJECTTASK](../../../source/data-model/c/c_projecttask.md) |  |  | Actual Project Task in a Phase |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | User defined list element #1 |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #2 |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `m_rmaline_id` | RMA Line | numeric(10,0) | → [M_RMALINE](../../../source/data-model/m/m_rmaline.md) |  |  | Return Material Authorization Line |
+| `reversalline_id` | Reversal Line | numeric(10,0) | → [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) (code) |  |  | Use to keep the reversal line ID for reversing costing purpose |
+| `m_inoutline_uu` | M_InOutLine_UU | character varying(36) |  |  |  | M_InOutLine_UU; default `NULL::character varying` |
+| `qtyoverreceipt` |  | numeric |  |  |  | default `0` |
+| `isautoproduce` | Auto Produce | character(1) |  |  | `Y` yes, `N` no | Auto create production to fulfill shipment; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -171,32 +171,32 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | `M_INOUT_CANDIDATE_V` | read |  |  |
-| routine | `c_invoice_candidate_v` | read |  |  |
-| routine | `c_invoice_createfrom_v` | read |  |  |
-| routine | `m_inout_candidate_v` | read |  |  |
-| routine | `m_inout_createfrom_v` | read |  |  |
-| routine | `m_inout_line_v` | read |  |  |
-| routine | `m_inout_line_vt` | read |  |  |
-| routine | `m_inout_lineconfirm_v` | read |  |  |
-| routine | `m_inout_lineconfirm_vt` | read |  |  |
-| routine | `m_inoutlinema_returned` | read |  |  |
-| routine | `m_inoutlinema_v` | read |  |  |
-| routine | `m_inoutlinema_vt` | read |  |  |
-| routine | `m_packagelines_avail_v` | read |  |  |
-| routine | `m_rma_createfrom_v` | read |  |  |
-| routine | `m_transaction_v` | read |  |  |
-| routine | `rv_inoutdetails` | read |  |  |
-| routine | `rv_inoutlineconfirm` | read |  |  |
-| routine | `rv_transaction` | read |  |  |
-| routine | `x_packagelineweight` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.callout` | read |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui` | read |
+| component | `org.adempiere.ui.zk` | read |
+| routine | `M_INOUT_CANDIDATE_V` | read |
+| routine | `c_invoice_candidate_v` | read |
+| routine | `c_invoice_createfrom_v` | read |
+| routine | `m_inout_candidate_v` | read |
+| routine | `m_inout_createfrom_v` | read |
+| routine | `m_inout_line_v` | read |
+| routine | `m_inout_line_vt` | read |
+| routine | `m_inout_lineconfirm_v` | read |
+| routine | `m_inout_lineconfirm_vt` | read |
+| routine | `m_inoutlinema_returned` | read |
+| routine | `m_inoutlinema_v` | read |
+| routine | `m_inoutlinema_vt` | read |
+| routine | `m_packagelines_avail_v` | read |
+| routine | `m_rma_createfrom_v` | read |
+| routine | `m_transaction_v` | read |
+| routine | `rv_inoutdetails` | read |
+| routine | `rv_inoutlineconfirm` | read |
+| routine | `rv_transaction` | read |
+| routine | `x_packagelineweight` | read |
 
 ## Schema history
 
@@ -228,8 +228,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.C_Department_ID` | unexplained |
 | `mandatory_but_nullable` | `columns.M_AttributeSetInstance_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_inoutline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

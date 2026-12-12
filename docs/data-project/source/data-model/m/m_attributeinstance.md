@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.821a2e
+version: 2.6e51b7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_ATTRIBUTEINSTANCE
@@ -22,25 +22,27 @@ Application model: `org.compiere.model.X_M_AttributeInstance`, access level 3 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_attributesetinstance_id` | numeric(10,0) | PK | yes | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `m_attribute_id` | numeric(10,0) | PK | yes | Attribute | [M_ATTRIBUTE](../../../source/data-model/m/m_attribute.md) |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_attributevalue_id` | numeric(10,0) |  |  | Attribute Value | [M_ATTRIBUTEVALUE](../../../source/data-model/m/m_attributevalue.md) |  |  |
-| `value` | character varying(255) |  |  | Search Key |  |  |  |
-| `valuenumber` | numeric |  |  | Value |  |  |  |
-| `m_attributeinstance_uu` | character varying(36) |  |  | M_AttributeInstance_UU |  |  |  |
-| `valuedate` | timestamp without time zone |  |  | Value Date |  |  |  |
-| `valuemultipleselection` | character varying(255) |  |  | Value Multiple Selection |  |  |  |
+15 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | PK → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | yes | Product Attribute Set Instance; default `0` |
+| `m_attribute_id` | Attribute | numeric(10,0) | PK → [M_ATTRIBUTE](../../../source/data-model/m/m_attribute.md) | yes | Product Attribute |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `m_attributevalue_id` | Attribute Value | numeric(10,0) | → [M_ATTRIBUTEVALUE](../../../source/data-model/m/m_attributevalue.md) |  | Product Attribute Value |
+| `value` | Search Key | character varying(255) |  |  | Search key for the record in the format required - must be unique |
+| `valuenumber` | Value | numeric |  |  | Numeric Value |
+| `m_attributeinstance_uu` | M_AttributeInstance_UU | character varying(36) |  |  | M_AttributeInstance_UU; default `NULL::character varying` |
+| `valuedate` | Value Date | timestamp without time zone |  |  | Value Date |
+| `valuemultipleselection` | Value Multiple Selection | character varying(255) |  |  | Comma separated values.; default `NULL::character varying` |
+
+values is given for 1 of 15 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -84,11 +86,11 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [ProductAttribute](../../../source/logic/productattribute.md) | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.ui.zk` | read |
+| routine | [ProductAttribute](../../../source/logic/productattribute.md) | read |
 
 ## Schema history
 
@@ -112,8 +114,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | M_ATTRIBUTEINSTANCE_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_attributeinstance.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

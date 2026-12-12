@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.51d482
+version: 2.4ea4c7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_ATTACHMENTNOTE
 
+The silver table `silver_ADEMPIERE.AD_ATTACHMENTNOTE` holds the source table `ADEMPIERE.AD_ATTACHMENTNOTE` cleaned and typed for use: 13 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_ATTACHMENTNOTE](../../../source/tables/adempiere.ad_attachmentnote.md) |
+| Source | [ADEMPIERE.AD_ATTACHMENTNOTE](../../../source/data-model/ad/ad_attachmentnote.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_ATTACHMENTNOTE` |
 | Relation | `silver_ADEMPIERE.AD_ATTACHMENTNOTE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_ATTACHMENTNOTE.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_ATTACHMENTNOTE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_ATTACHMENTNOTE_ID](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."ad_attachmentnote_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_ORG_ID](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.ISACTIVE](../../../source/tables/adempiere.ad_attachmentnote.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.CREATED](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.CREATEDBY](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.UPDATED](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.UPDATEDBY](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."updatedby"` |
-| `AD_ATTACHMENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ATTACHMENT."AD_ATTACHMENT_ID" | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_ATTACHMENT_ID](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."ad_attachment_id"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_USER_ID](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."ad_user_id"` |
-| `TITLE` | `varchar` |  | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.TITLE](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."title"` |
-| `TEXTMSG` | `varchar` |  | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.TEXTMSG](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."textmsg"` |
-| `AD_ATTACHMENTNOTE_UU` | `varchar` |  |  | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_ATTACHMENTNOTE_UU](../../../source/tables/adempiere.ad_attachmentnote.md) | `latest."ad_attachmentnote_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_ATTACHMENTNOTE_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_ATTACHMENTNOTE_ID](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."ad_attachmentnote_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_CLIENT_ID](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_ORG_ID](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.ISACTIVE](../../../source/data-model/ad/ad_attachmentnote.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.CREATED](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.CREATEDBY](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.UPDATED](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.UPDATEDBY](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."updatedby"` |
+| `AD_ATTACHMENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ATTACHMENT."AD_ATTACHMENT_ID" | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_ATTACHMENT_ID](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."ad_attachment_id"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_USER_ID](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."ad_user_id"` |
+| `TITLE` | `varchar` | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.TITLE](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."title"` |
+| `TEXTMSG` | `varchar` | not_null | [ADEMPIERE.AD_ATTACHMENTNOTE.TEXTMSG](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."textmsg"` |
+| `AD_ATTACHMENTNOTE_UU` | `varchar` |  | [ADEMPIERE.AD_ATTACHMENTNOTE.AD_ATTACHMENTNOTE_UU](../../../source/data-model/ad/ad_attachmentnote.md) | `latest."ad_attachmentnote_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_ATTACHMENTNOTE_ID` | unique | primary-key | the source's primary key | — |
-| `AD_ATTACHMENTNOTE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ATTACHMENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ATTACHMENT_ID` | relationships → ADEMPIERE__AD_ATTACHMENT."AD_ATTACHMENT_ID" | foreign-key | foreign key ADATTACHMENT_NOTE | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADATTACHMENTNOTE | — |
-| `TITLE` | not_null | not-null | the source column is NOT NULL | — |
-| `TEXTMSG` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_ATTACHMENTNOTE_ID` | unique | primary-key | the source's primary key |
+| `AD_ATTACHMENTNOTE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_ATTACHMENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ATTACHMENT_ID` | relationships → ADEMPIERE__AD_ATTACHMENT."AD_ATTACHMENT_ID" | foreign-key | foreign key ADATTACHMENT_NOTE |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADATTACHMENTNOTE |
+| `TITLE` | not_null | not-null | the source column is NOT NULL |
+| `TEXTMSG` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f2d8bc
+version: 2.7465a9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-639 ADEMPIERE__M_EDI_INFO
 
+How `silver_ADEMPIERE.M_EDI_INFO` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-639 |
-| Input | `bronze_idem_ADEMPIERE.M_EDI_INFO` (from [ADEMPIERE.M_EDI_INFO](../../source/tables/adempiere.m_edi_info.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_EDI_INFO` (from [ADEMPIERE.M_EDI_INFO](../../source/data-model/m/m_edi_info.md)) |
 | Output | `silver_ADEMPIERE.M_EDI_INFO` — [model page](../../target/silver/tables/adempiere__m_edi_info.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1489 | `silver_ADEMPIERE.M_EDI_INFO`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `INFO`, `ISACTIVE`, `M_EDI_ID`, `M_EDI_INFO_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2332 | `silver_ADEMPIERE.M_EDI_INFO` has one row per `M_EDI_INFO_ID`. | unique: not run |
-| CON-5021 | `ADEMPIERE__M_EDI_INFO`.`M_EDI_ID` references ADEMPIERE__M_EDI."M_EDI_ID". | relationships → ADEMPIERE__M_EDI."M_EDI_ID": not run |
+| CON-2030 | `silver_ADEMPIERE.M_EDI_INFO`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `INFO`, `ISACTIVE`, `M_EDI_ID`, `M_EDI_INFO_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2873 | `silver_ADEMPIERE.M_EDI_INFO` has one row per `M_EDI_INFO_ID`. | unique: not run |
+| CON-5562 | `ADEMPIERE__M_EDI_INFO`.`M_EDI_ID` references ADEMPIERE__M_EDI."M_EDI_ID". | relationships → ADEMPIERE__M_EDI."M_EDI_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_edi_info-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

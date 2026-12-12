@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b8fb38
+version: 2.a9cb66
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-477 ADEMPIERE__C_POSKEYLAYOUT
 
+How `silver_ADEMPIERE.C_POSKEYLAYOUT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-477 |
-| Input | `bronze_idem_ADEMPIERE.C_POSKEYLAYOUT` (from [ADEMPIERE.C_POSKEYLAYOUT](../../source/tables/adempiere.c_poskeylayout.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_POSKEYLAYOUT` (from [ADEMPIERE.C_POSKEYLAYOUT](../../source/data-model/c/c_poskeylayout.md)) |
 | Output | `silver_ADEMPIERE.C_POSKEYLAYOUT` — [model page](../../target/silver/tables/adempiere__c_poskeylayout.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-320 | `ADEMPIERE__C_POSKEYLAYOUT`.`POSKEYLAYOUTTYPE`: accepted_values ['K', 'N', 'P'] (from application code). | accepted_values ['K', 'N', 'P']: not run |
-| CON-1329 | `silver_ADEMPIERE.C_POSKEYLAYOUT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_POSKEYLAYOUT_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2173 | `silver_ADEMPIERE.C_POSKEYLAYOUT` has one row per `C_POSKEYLAYOUT_ID`. | unique: not run |
-| CON-4402 | `ADEMPIERE__C_POSKEYLAYOUT`.`AD_PRINTCOLOR_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
-| CON-4403 | `ADEMPIERE__C_POSKEYLAYOUT`.`AD_PRINTFONT_ID` references ADEMPIERE__AD_PRINTFONT."AD_PRINTFONT_ID". | relationships → ADEMPIERE__AD_PRINTFONT."AD_PRINTFONT_ID": not run |
+| CON-1870 | `silver_ADEMPIERE.C_POSKEYLAYOUT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_POSKEYLAYOUT_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2714 | `silver_ADEMPIERE.C_POSKEYLAYOUT` has one row per `C_POSKEYLAYOUT_ID`. | unique: not run |
+| CON-320 | `ADEMPIERE__C_POSKEYLAYOUT`.`POSKEYLAYOUTTYPE`: accepted values `K` Keyboard, `N` Numberpad, `P` Product (from application code). | accepted values `K` Keyboard, `N` Numberpad, `P` Product: not run |
+| CON-4943 | `ADEMPIERE__C_POSKEYLAYOUT`.`AD_PRINTCOLOR_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
+| CON-4944 | `ADEMPIERE__C_POSKEYLAYOUT`.`AD_PRINTFONT_ID` references ADEMPIERE__AD_PRINTFONT."AD_PRINTFONT_ID". | relationships → ADEMPIERE__AD_PRINTFONT."AD_PRINTFONT_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_poskeylayout-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

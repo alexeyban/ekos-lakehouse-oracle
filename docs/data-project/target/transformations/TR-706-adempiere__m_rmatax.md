@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a4f2bd
+version: 2.9c0913
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-706 ADEMPIERE__M_RMATAX
 
+How `silver_ADEMPIERE.M_RMATAX` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-706 |
-| Input | `bronze_idem_ADEMPIERE.M_RMATAX` (from [ADEMPIERE.M_RMATAX](../../source/tables/adempiere.m_rmatax.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_RMATAX` (from [ADEMPIERE.M_RMATAX](../../source/data-model/m/m_rmatax.md)) |
 | Output | `silver_ADEMPIERE.M_RMATAX` — [model page](../../target/silver/tables/adempiere__m_rmatax.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,11 +47,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1556 | `silver_ADEMPIERE.M_RMATAX`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_TAX_ID`, `ISACTIVE`, `ISTAXINCLUDED`, `M_RMA_ID`, `PROCESSED`, `TAXAMT`, `TAXBASEAMT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2399 | `silver_ADEMPIERE.M_RMATAX` has one row per `C_TAX_ID`, `M_RMA_ID`. | unique combination (C_TAX_ID, M_RMA_ID): not run |
-| CON-5383 | `ADEMPIERE__M_RMATAX`.`C_TAXPROVIDER_ID` references ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID". | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID": not run |
-| CON-5384 | `ADEMPIERE__M_RMATAX`.`C_TAX_ID` references ADEMPIERE__C_TAX."C_TAX_ID". | relationships → ADEMPIERE__C_TAX."C_TAX_ID": not run |
-| CON-5385 | `ADEMPIERE__M_RMATAX`.`M_RMA_ID` references ADEMPIERE__M_RMA."M_RMA_ID". | relationships → ADEMPIERE__M_RMA."M_RMA_ID": not run |
+| CON-2097 | `silver_ADEMPIERE.M_RMATAX`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_TAX_ID`, `ISACTIVE`, `ISTAXINCLUDED`, `M_RMA_ID`, `PROCESSED`, `TAXAMT`, `TAXBASEAMT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2940 | `silver_ADEMPIERE.M_RMATAX` has one row per `C_TAX_ID`, `M_RMA_ID`. | unique combination (C_TAX_ID, M_RMA_ID): not run |
+| CON-5924 | `ADEMPIERE__M_RMATAX`.`C_TAXPROVIDER_ID` references ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID". | relationships → ADEMPIERE__C_TAXPROVIDER."C_TAXPROVIDER_ID": not run |
+| CON-5925 | `ADEMPIERE__M_RMATAX`.`C_TAX_ID` references ADEMPIERE__C_TAX."C_TAX_ID". | relationships → ADEMPIERE__C_TAX."C_TAX_ID": not run |
+| CON-5926 | `ADEMPIERE__M_RMATAX`.`M_RMA_ID` references ADEMPIERE__M_RMA."M_RMA_ID". | relationships → ADEMPIERE__M_RMA."M_RMA_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_rmatax-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

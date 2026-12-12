@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c15188
+version: 2.a1d68e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-644 ADEMPIERE__M_INOUT
 
+How `silver_ADEMPIERE.M_INOUT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-644 |
-| Input | `bronze_idem_ADEMPIERE.M_INOUT` (from [ADEMPIERE.M_INOUT](../../source/tables/adempiere.m_inout.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_INOUT` (from [ADEMPIERE.M_INOUT](../../source/data-model/m/m_inout.md)) |
 | Output | `silver_ADEMPIERE.M_INOUT` — [model page](../../target/silver/tables/adempiere__m_inout.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,65 +37,28 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `M_INOUT_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISSOTRX` = computed as `CASE "ISSOTRX" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `POSTED` = computed as `CASE "POSTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `PROCESSED` = computed as `CASE "PROCESSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISPRINTED` = computed as `CASE "ISPRINTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) `CREATEFROM` = computed as `CASE "CREATEFROM" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-16. (result) `GENERATETO` = computed as `CASE "GENERATETO" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-17. (result) `SENDEMAIL` = computed as `CASE "SENDEMAIL" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-18. (result) `ISINTRANSIT` = computed as `CASE "ISINTRANSIT" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-19. (result) `ISAPPROVED` = computed as `CASE "ISAPPROVED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-20. (result) `ISINDISPUTE` = computed as `CASE "ISINDISPUTE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-21. (result) `ISDROPSHIP` = computed as `CASE "ISDROPSHIP" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-22. (result) `ISALTERNATERETURNADDRESS` = computed as `CASE "ISALTERNATERETURNADDRESS" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-23. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-24. (result) Pass through `M_INOUT_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `DOCUMENTNO`, `DOCACTION`, `DOCSTATUS`, `C_DOCTYPE_ID`, `DESCRIPTION` and 52 more.
+9. 14 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISSOTRX`, `POSTED`, `PROCESSING`, `PROCESSED`, `ISPRINTED`, `CREATEFROM`, `GENERATETO`, `SENDEMAIL`, `ISINTRANSIT`, `ISAPPROVED`, `ISINDISPUTE`, `ISDROPSHIP`, `ISALTERNATERETURNADDRESS`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `M_INOUT_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `DOCUMENTNO`, `DOCACTION`, `DOCSTATUS`, `C_DOCTYPE_ID`, `DESCRIPTION` and 52 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-391 | `ADEMPIERE__M_INOUT`.`DELIVERYRULE`: accepted_values ['A', 'F', 'L', 'M', 'O', 'R'] (from application code). | accepted_values ['A', 'F', 'L', 'M', 'O', 'R']: not run |
-| BR-392 | `ADEMPIERE__M_INOUT`.`DELIVERYVIARULE`: accepted_values ['D', 'P', 'S'] (from application code). | accepted_values ['D', 'P', 'S']: not run |
-| BR-393 | `ADEMPIERE__M_INOUT`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-394 | `ADEMPIERE__M_INOUT`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| BR-395 | `ADEMPIERE__M_INOUT`.`FOB`: accepted_values ['A_DFOBO', 'B_EXW', 'CFR', 'CIF', 'CIP', 'CPT', 'DAF', 'DDP', 'DDU', 'DEQ', 'DES', 'DFOBD', 'EXW', 'FAS', 'FCA', 'FOB'] (from application code). | accepted_values ['A_DFOBO', 'B_EXW', 'CFR', 'CIF', 'CIP', 'CPT', 'DAF', 'DDP', 'DDU', 'DEQ', 'DES', 'DFOBD', 'EXW', 'FAS', 'FCA', 'FOB']: not run |
-| BR-396 | `ADEMPIERE__M_INOUT`.`FREIGHTCHARGES`: accepted_values ['A_Col', 'B_3P', 'C_Con', 'D_PP', 'E_PPB'] (from application code). | accepted_values ['A_Col', 'B_3P', 'C_Con', 'D_PP', 'E_PPB']: not run |
-| BR-397 | `ADEMPIERE__M_INOUT`.`FREIGHTCOSTRULE`: accepted_values ['C', 'F', 'I', 'L', 'U'] (from application code). | accepted_values ['C', 'F', 'I', 'L', 'U']: not run |
-| BR-398 | `ADEMPIERE__M_INOUT`.`INSURANCE`: accepted_values ['1', '2'] (from application code). | accepted_values ['1', '2']: not run |
-| BR-399 | `ADEMPIERE__M_INOUT`.`MOVEMENTTYPE`: accepted_values ['C+', 'C-', 'I+', 'I-', 'M+', 'M-', 'P+', 'P-', 'V+', 'V-', 'W+', 'W-'] (from application code). | accepted_values ['C+', 'C-', 'I+', 'I-', 'M+', 'M-', 'P+', 'P-', 'V+', 'V-', 'W+', 'W-']: not run |
-| BR-400 | `ADEMPIERE__M_INOUT`.`PRIORITYRULE`: accepted_values ['1', '3', '5', '7', '9'] (from application code). | accepted_values ['1', '3', '5', '7', '9']: not run |
-| CON-1494 | `silver_ADEMPIERE.M_INOUT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_DOCTYPE_ID`, `DATEACCT`, `DELIVERYRULE`, `DELIVERYVIARULE`, `DOCACTION`, `DOCSTATUS`, `DOCUMENTNO`, `FREIGHTCOSTRULE`, `ISACTIVE`, `ISALTERNATERETURNADDRESS`, `ISAPPROVED`, `ISINDISPUTE`, `ISINTRANSIT`, `ISPRINTED`, `ISSOTRX`, `MOVEMENTDATE`, `MOVEMENTTYPE`, `M_INOUT_ID`, `M_WAREHOUSE_ID`, `POSTED`, `PRIORITYRULE`, `PROCESSED`, `SENDEMAIL`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (31 columns): not run 31 |
-| CON-2337 | `silver_ADEMPIERE.M_INOUT` has one row per `M_INOUT_ID`. | unique: not run |
-| CON-5037 | `ADEMPIERE__M_INOUT`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-5038 | `ADEMPIERE__M_INOUT`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-5039 | `ADEMPIERE__M_INOUT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5040 | `ADEMPIERE__M_INOUT`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
-| CON-5041 | `ADEMPIERE__M_INOUT`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-5042 | `ADEMPIERE__M_INOUT`.`C_BPARTNER_LOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
-| CON-5043 | `ADEMPIERE__M_INOUT`.`C_CAMPAIGN_ID` references ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID". | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID": not run |
-| CON-5044 | `ADEMPIERE__M_INOUT`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-5045 | `ADEMPIERE__M_INOUT`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-5046 | `ADEMPIERE__M_INOUT`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
-| CON-5047 | `ADEMPIERE__M_INOUT`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
-| CON-5048 | `ADEMPIERE__M_INOUT`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-5049 | `ADEMPIERE__M_INOUT`.`DROPSHIP_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-5050 | `ADEMPIERE__M_INOUT`.`DROPSHIP_LOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
-| CON-5051 | `ADEMPIERE__M_INOUT`.`DROPSHIP_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5052 | `ADEMPIERE__M_INOUT`.`M_RMA_ID` references ADEMPIERE__M_RMA."M_RMA_ID". | relationships → ADEMPIERE__M_RMA."M_RMA_ID": not run |
-| CON-5053 | `ADEMPIERE__M_INOUT`.`M_SHIPPER_ID` references ADEMPIERE__M_SHIPPER."M_SHIPPER_ID". | relationships → ADEMPIERE__M_SHIPPER."M_SHIPPER_ID": not run |
-| CON-5054 | `ADEMPIERE__M_INOUT`.`M_WAREHOUSE_ID` references ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID". | relationships → ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID": not run |
-| CON-5055 | `ADEMPIERE__M_INOUT`.`REF_INOUT_ID` references ADEMPIERE__M_INOUT."M_INOUT_ID". | relationships → ADEMPIERE__M_INOUT."M_INOUT_ID": not run |
-| CON-5056 | `ADEMPIERE__M_INOUT`.`RETURNBPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-5057 | `ADEMPIERE__M_INOUT`.`RETURNLOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
-| CON-5058 | `ADEMPIERE__M_INOUT`.`RETURNUSER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5059 | `ADEMPIERE__M_INOUT`.`REVERSAL_ID` references ADEMPIERE__M_INOUT."M_INOUT_ID". | relationships → ADEMPIERE__M_INOUT."M_INOUT_ID": not run |
-| CON-5060 | `ADEMPIERE__M_INOUT`.`SALESREP_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5061 | `ADEMPIERE__M_INOUT`.`USER1_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
-| CON-5062 | `ADEMPIERE__M_INOUT`.`USER2_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
+| CON-2035 | `silver_ADEMPIERE.M_INOUT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_DOCTYPE_ID`, `DATEACCT`, `DELIVERYRULE`, `DELIVERYVIARULE`, `DOCACTION`, `DOCSTATUS`, `DOCUMENTNO`, `FREIGHTCOSTRULE`, `ISACTIVE`, `ISALTERNATERETURNADDRESS`, `ISAPPROVED`, `ISINDISPUTE`, `ISINTRANSIT`, `ISPRINTED`, `ISSOTRX`, `MOVEMENTDATE`, `MOVEMENTTYPE`, `M_INOUT_ID`, `M_WAREHOUSE_ID`, `POSTED`, `PRIORITYRULE`, `PROCESSED`, `SENDEMAIL`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (31 columns): not run 31 |
+| CON-2878 | `silver_ADEMPIERE.M_INOUT` has one row per `M_INOUT_ID`. | unique: not run |
+| CON-391 | `ADEMPIERE__M_INOUT`.`DELIVERYRULE`: accepted values `A` Availability, `F` Force, `L` Complete Line, `M` Manual, `O` Complete Order, `R` After Payment (from application code). | accepted values `A` Availability, `F` Force, `L` Complete Line, `M` Manual, `O` Complete Order, `R` After Payment: not run |
+| CON-392 | `ADEMPIERE__M_INOUT`.`DELIVERYVIARULE`: accepted values `D` Delivery, `P` Pickup, `S` Shipper (from application code). | accepted values `D` Delivery, `P` Pickup, `S` Shipper: not run |
+| CON-393 | `ADEMPIERE__M_INOUT`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-394 | `ADEMPIERE__M_INOUT`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+| CON-395 | `ADEMPIERE__M_INOUT`.`FOB`: accepted values `A_DFOBO` FOB Origin, `B_EXW` Ex Works, `CFR` CFR - Cost and Freight, `CIF` CIF - Cost, Insurance, and Freight (FedEx), `CIP` CIP - Carriage and Insurance Paid To (FedEx), `CPT` CPT - Carriage Paid To, `DAF` DAF - Delivered at Frontier, `DDP` DDP - Delivered Duty Paid (FedEx), `DDU` DDU - Delivered Duty Unpaid (FedEx), `DEQ` DEQ - Delivered Ex Quay, `DES` DES - Delivered Ex Ship, `DFOBD` Domestic FOB Destination, `EXW` EXW - Ex Works (FedEx), `FAS` FAS - Free Alongside Ship, `FCA` FCA - Free Carrier (FedEx), `FOB` FOB - Free on Board (FedEx) (from application code). | accepted values `A_DFOBO` FOB Origin, `B_EXW` Ex Works, `CFR` CFR - Cost and Freight, `CIF` CIF - Cost, Insurance, and Freight (FedEx), `CIP` CIP - Carriage and Insurance Paid To (FedEx), `CPT` CPT - Carriage Paid To, `DAF` DAF - Delivered at Frontier, `DDP` DDP - Delivered Duty Paid (FedEx), `DDU` DDU - Delivered Duty Unpaid (FedEx), `DEQ` DEQ - Delivered Ex Quay, `DES` DES - Delivered Ex Ship, `DFOBD` Domestic FOB Destination, `EXW` EXW - Ex Works (FedEx), `FAS` FAS - Free Alongside Ship, `FCA` FCA - Free Carrier (FedEx), `FOB` FOB - Free on Board (FedEx): not run |
+| CON-396 | `ADEMPIERE__M_INOUT`.`FREIGHTCHARGES`: accepted values `A_Col` Collect, `B_3P` 3rd Party, `C_Con` Consignee, `D_PP` Prepaid, `E_PPB` Prepaid and Bill (from application code). | accepted values `A_Col` Collect, `B_3P` 3rd Party, `C_Con` Consignee, `D_PP` Prepaid, `E_PPB` Prepaid and Bill: not run |
+| CON-397 | `ADEMPIERE__M_INOUT`.`FREIGHTCOSTRULE`: accepted values `C` Calculated, `F` Fix price, `I` Freight included, `L` Line, `U` Customer Account (from application code). | accepted values `C` Calculated, `F` Fix price, `I` Freight included, `L` Line, `U` Customer Account: not run |
+| CON-398 | `ADEMPIERE__M_INOUT`.`INSURANCE`: accepted values `1` Insure, `2` Do Not Insure (from application code). | accepted values `1` Insure, `2` Do Not Insure: not run |
+| CON-399 | `ADEMPIERE__M_INOUT`.`MOVEMENTTYPE`: accepted values `C+` Customer Returns, `C-` Customer Shipment, `I+` Inventory In, `I-` Inventory Out, `M+` Movement To, `M-` Movement From, `P+` Production +, `P-` Production -, `V+` Vendor Receipts, `V-` Vendor Returns, `W+` Work Order +, `W-` Work Order - (from application code). | accepted values `C+` Customer Returns, `C-` Customer Shipment, `I+` Inventory In, `I-` Inventory Out, `M+` Movement To, `M-` Movement From, `P+` Production +, `P-` Production -, `V+` Vendor Receipts, `V-` Vendor Returns, `W+` Work Order +, `W-` Work Order -: not run |
+| CON-400 | `ADEMPIERE__M_INOUT`.`PRIORITYRULE`: accepted values `1` Urgent, `3` High, `5` Medium, `7` Low, `9` Minor (from application code). | accepted values `1` Urgent, `3` High, `5` Medium, `7` Low, `9` Minor: not run |
+
+- **26 foreign key rules** of one kind, like `ADEMPIERE__M_INOUT`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID" on `AD_ORGTRX_ID`, `AD_ORG_ID`, `AD_USER_ID`, `C_ACTIVITY_ID`, `C_BPARTNER_ID`, `C_BPARTNER_LOCATION_ID`, `C_CAMPAIGN_ID`, `C_CHARGE_ID`, `C_DOCTYPE_ID`, `C_INVOICE_ID`, `C_ORDER_ID`, `C_PROJECT_ID`, `DROPSHIP_BPARTNER_ID`, `DROPSHIP_LOCATION_ID`, `DROPSHIP_USER_ID`, `M_RMA_ID`, `M_SHIPPER_ID`, `M_WAREHOUSE_ID`, `REF_INOUT_ID`, `RETURNBPARTNER_ID`, `RETURNLOCATION_ID`, `RETURNUSER_ID`, `REVERSAL_ID`, `SALESREP_ID`, `USER1_ID`, `USER2_ID` (CON-5578 to CON-5603; tests: not run 26).
 
 ## Error handling
 
@@ -107,8 +72,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_inout-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.1fb484
+version: 2.756103
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-560 ADEMPIERE__GL_FUND
 
+How `silver_ADEMPIERE.GL_FUND` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-560 |
-| Input | `bronze_idem_ADEMPIERE.GL_FUND` (from [ADEMPIERE.GL_FUND](../../source/tables/adempiere.gl_fund.md)) |
+| Input | `bronze_idem_ADEMPIERE.GL_FUND` (from [ADEMPIERE.GL_FUND](../../source/data-model/gl/gl_fund.md)) |
 | Output | `silver_ADEMPIERE.GL_FUND` — [model page](../../target/silver/tables/adempiere__gl_fund.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1411 | `silver_ADEMPIERE.GL_FUND`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMT`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `GL_FUND_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2254 | `silver_ADEMPIERE.GL_FUND` has one row per `GL_FUND_ID`. | unique: not run |
-| CON-4759 | `ADEMPIERE__GL_FUND`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
+| CON-1952 | `silver_ADEMPIERE.GL_FUND`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AMT`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `GL_FUND_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2795 | `silver_ADEMPIERE.GL_FUND` has one row per `GL_FUND_ID`. | unique: not run |
+| CON-5300 | `ADEMPIERE__GL_FUND`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__gl_fund-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

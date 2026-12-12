@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.87eb9a
+version: 2.1288cf
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_ELEMENTVALUE
@@ -22,40 +22,40 @@ Application model: `org.compiere.model.X_C_ElementValue`, access level 2 - Clien
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_elementvalue_id` | numeric(10,0) | PK | yes | Account Element |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `name` | character varying(120) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `accounttype` | character(1) |  | yes | Account Type |  |  |  |
-| `accountsign` | character(1) |  | yes | Account Sign |  |  |  |
-| `isdoccontrolled` | character(1) |  |  | Document Controlled |  |  |  |
-| `c_element_id` | numeric(10,0) |  | yes | Element | [C_ELEMENT](../../../source/data-model/c/c_element.md) |  |  |
-| `issummary` | character(1) |  | yes | Summary Level |  |  |  |
-| `validfrom` | timestamp without time zone |  |  | Valid from |  |  |  |
-| `validto` | timestamp without time zone |  |  | Valid to |  |  |  |
-| `postactual` | character(1) |  | yes | Post Actual |  |  |  |
-| `postbudget` | character(1) |  | yes | Post Budget |  |  |  |
-| `postencumbrance` | character(1) |  | yes | Post Encumbrance |  |  |  |
-| `poststatistical` | character(1) |  | yes | Post Statistical |  |  |  |
-| `isbankaccount` | character(1) |  |  | Bank Account |  |  |  |
-| `c_bankaccount_id` | numeric(10,0) |  |  | Bank Account | [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  |
-| `isforeigncurrency` | character(1) |  |  | Foreign Currency Account |  |  |  |
-| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `c_elementvalue_uu` | character varying(36) |  |  | C_ElementValue_UU |  |  |  |
-| `isdetailbpartner` | character(1) |  | yes | Manage Business Partners |  |  |  |
-| `isdetailproduct` | character(1) |  | yes | Manage Products |  |  |  |
-| `bpartnertype` | character(1) |  |  | Business Partner Type |  |  |  |
+30 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_elementvalue_id` | Account Element | numeric(10,0) | PK | yes |  | Account Element |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique |
+| `name` | Name | character varying(120) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `accounttype` | Account Type | character(1) |  | yes | `A` Asset, `E` Expense, `L` Liability, [3 more](#codes) | Indicates the type of account |
+| `accountsign` | Account Sign | character(1) |  | yes | `C` Credit, `D` Debit, `N` Natural | Indicates the Natural Sign of the Account as a Debit or Credit |
+| `isdoccontrolled` | Document Controlled | character(1) |  |  | `Y` yes, `N` no | Control account - If an account is controlled by a document, you cannot post manually to it; default `'N'::bpchar` |
+| `c_element_id` | Element | numeric(10,0) | → [C_ELEMENT](../../../source/data-model/c/c_element.md) | yes |  | Accounting Element |
+| `issummary` | Summary Level | character(1) |  | yes | `Y` yes, `N` no | This is a summary entity; default `'N'::bpchar` |
+| `validfrom` | Valid from | timestamp without time zone |  |  |  | Valid from including this date (first day) |
+| `validto` | Valid to | timestamp without time zone |  |  |  | Valid to including this date (last day) |
+| `postactual` | Post Actual | character(1) |  | yes | `Y` yes, `N` no | Actual Values can be posted; default `'Y'::bpchar` |
+| `postbudget` | Post Budget | character(1) |  | yes | `Y` yes, `N` no | Budget values can be posted; default `'Y'::bpchar` |
+| `postencumbrance` | Post Encumbrance | character(1) |  | yes | `Y` yes, `N` no | Post commitments to this account; default `'Y'::bpchar` |
+| `poststatistical` | Post Statistical | character(1) |  | yes | `Y` yes, `N` no | Post statistical quantities to this account?; default `'Y'::bpchar` |
+| `isbankaccount` | Bank Account | character(1) |  |  | `Y` yes, `N` no | Indicates if this is the Bank Account; default `'N'::bpchar` |
+| `c_bankaccount_id` | Bank Account | numeric(10,0) | → [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  | Account at the Bank |
+| `isforeigncurrency` | Foreign Currency Account | character(1) |  |  | `Y` yes, `N` no | Balances in foreign currency accounts are held in the nominated currency; default `'N'::bpchar` |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  | The Currency for this record |
+| `c_elementvalue_uu` | C_ElementValue_UU | character varying(36) |  |  |  | C_ElementValue_UU; default `NULL::character varying` |
+| `isdetailbpartner` | Manage Business Partners | character(1) |  | yes | `Y` yes, `N` no | Manage Business Partners; default `'N'::bpchar` |
+| `isdetailproduct` | Manage Products | character(1) |  | yes | `Y` yes, `N` no | Manage Products; default `'N'::bpchar` |
+| `bpartnertype` | Business Partner Type | character(1) |  |  | `C` Customer, `E` Employee, `V` Vendor | Business Partner Type; default `NULL::bpchar` |
 
 ## Check constraints
 
@@ -164,6 +164,25 @@ erDiagram
 
 16 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ACCOUNTSIGN` | `C` | Credit |
+| `ACCOUNTSIGN` | `D` | Debit |
+| `ACCOUNTSIGN` | `N` | Natural |
+| `ACCOUNTTYPE` | `A` | Asset |
+| `ACCOUNTTYPE` | `E` | Expense |
+| `ACCOUNTTYPE` | `L` | Liability |
+| `ACCOUNTTYPE` | `M` | Memo |
+| `ACCOUNTTYPE` | `O` | Owner&#039;s Equity |
+| `ACCOUNTTYPE` | `R` | Revenue |
+| `BPARTNERTYPE` | `C` | Customer |
+| `BPARTNERTYPE` | `E` | Employee |
+| `BPARTNERTYPE` | `V` | Vendor |
+
 ## How it changes
 
 - updates: **po_only**
@@ -176,14 +195,16 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| routine | [acctBalance](../../../source/logic/acctbalance.md) | read |  |  |
-| routine | `rv_fact_acct` | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
+declared: read (all 6 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.ui` |
+| routine | [acctBalance](../../../source/logic/acctbalance.md) |
+| routine | `rv_fact_acct` |
+| routine | `rv_fact_adaxa` |
 
 ## Schema history
 
@@ -207,8 +228,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_elementvalue.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

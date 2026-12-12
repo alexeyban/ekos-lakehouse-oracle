@@ -6,11 +6,11 @@ doc_id: DM-TGT-DIM
 purpose: "Gold models classified as facts and dimensions, with the rule that classified them."
 owner: "Data Architect"
 status: generated
-version: 1.d61300
+version: 2.d61300
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Dimensional model

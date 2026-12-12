@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.33003f
+version: 2.6df70c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__WS_WEBSERVICE_PARA
 
+The silver table `silver_ADEMPIERE.WS_WEBSERVICE_PARA` holds the source table `ADEMPIERE.WS_WEBSERVICE_PARA` cleaned and typed for use: 13 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.WS_WEBSERVICE_PARA](../../../source/tables/adempiere.ws_webservice_para.md) |
+| Source | [ADEMPIERE.WS_WEBSERVICE_PARA](../../../source/data-model/ws/ws_webservice_para.md) |
 | Bronze | `bronze_idem_ADEMPIERE.WS_WEBSERVICE_PARA` |
 | Relation | `silver_ADEMPIERE.WS_WEBSERVICE_PARA` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__WS_WEBSERVICE_PARA.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.AD_CLIENT_ID](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.AD_ORG_ID](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."ad_org_id"` |
-| `CONSTANTVALUE` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICE_PARA.CONSTANTVALUE](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."constantvalue"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.CREATED](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  |  | [ADEMPIERE.WS_WEBSERVICE_PARA.CREATEDBY](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.ISACTIVE](../../../source/tables/adempiere.ws_webservice_para.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `PARAMETERNAME` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICE_PARA.PARAMETERNAME](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."parametername"` |
-| `PARAMETERTYPE` | `varchar` |  | not_null, accepted_values ['C', 'F'] | [ADEMPIERE.WS_WEBSERVICE_PARA.PARAMETERTYPE](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."parametertype"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.UPDATED](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  |  | [ADEMPIERE.WS_WEBSERVICE_PARA.UPDATEDBY](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."updatedby"` |
-| `WS_WEBSERVICE_PARA_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.WS_WEBSERVICE_PARA_ID](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."ws_webservice_para_id"` |
-| `WS_WEBSERVICETYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | [ADEMPIERE.WS_WEBSERVICE_PARA.WS_WEBSERVICETYPE_ID](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."ws_webservicetype_id"` |
-| `WS_WEBSERVICE_PARA_UU` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICE_PARA.WS_WEBSERVICE_PARA_UU](../../../source/tables/adempiere.ws_webservice_para.md) | `latest."ws_webservice_para_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.AD_CLIENT_ID](../../../source/data-model/ws/ws_webservice_para.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.AD_ORG_ID](../../../source/data-model/ws/ws_webservice_para.md) | `latest."ad_org_id"` |
+| `CONSTANTVALUE` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICE_PARA.CONSTANTVALUE](../../../source/data-model/ws/ws_webservice_para.md) | `latest."constantvalue"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.CREATED](../../../source/data-model/ws/ws_webservice_para.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | [ADEMPIERE.WS_WEBSERVICE_PARA.CREATEDBY](../../../source/data-model/ws/ws_webservice_para.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.ISACTIVE](../../../source/data-model/ws/ws_webservice_para.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `PARAMETERNAME` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICE_PARA.PARAMETERNAME](../../../source/data-model/ws/ws_webservice_para.md) | `latest."parametername"` |
+| `PARAMETERTYPE` | `varchar` | not_null, accepted values `C` Constant, `F` Free | [ADEMPIERE.WS_WEBSERVICE_PARA.PARAMETERTYPE](../../../source/data-model/ws/ws_webservice_para.md) | `latest."parametertype"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.UPDATED](../../../source/data-model/ws/ws_webservice_para.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | [ADEMPIERE.WS_WEBSERVICE_PARA.UPDATEDBY](../../../source/data-model/ws/ws_webservice_para.md) | `latest."updatedby"` |
+| `WS_WEBSERVICE_PARA_ID` | `bigint` | unique, not_null | [ADEMPIERE.WS_WEBSERVICE_PARA.WS_WEBSERVICE_PARA_ID](../../../source/data-model/ws/ws_webservice_para.md) | `latest."ws_webservice_para_id"` |
+| `WS_WEBSERVICETYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | [ADEMPIERE.WS_WEBSERVICE_PARA.WS_WEBSERVICETYPE_ID](../../../source/data-model/ws/ws_webservice_para.md) | `latest."ws_webservicetype_id"` |
+| `WS_WEBSERVICE_PARA_UU` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICE_PARA.WS_WEBSERVICE_PARA_UU](../../../source/data-model/ws/ws_webservice_para.md) | `latest."ws_webservice_para_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `PARAMETERTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `PARAMETERTYPE` | accepted_values ['C', 'F'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICE_PARA_ID` | unique | primary-key | the source's primary key | — |
-| `WS_WEBSERVICE_PARA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICETYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICETYPE_ID` | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | foreign-key | foreign key WSWEBSERVICETYPE_WSWEBSERVICEP | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `PARAMETERTYPE` | not_null | not-null | the source column is NOT NULL |
+| `PARAMETERTYPE` | accepted values `C` Constant, `F` Free | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICE_PARA_ID` | unique | primary-key | the source's primary key |
+| `WS_WEBSERVICE_PARA_ID` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICETYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICETYPE_ID` | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | foreign-key | foreign key WSWEBSERVICETYPE_WSWEBSERVICEP |
 
 ## SQL
 

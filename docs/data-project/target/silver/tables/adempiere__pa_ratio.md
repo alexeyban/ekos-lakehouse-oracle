@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.60e492
+version: 2.abef2e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__PA_RATIO
 
+The silver table `silver_ADEMPIERE.PA_RATIO` holds the source table `ADEMPIERE.PA_RATIO` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.PA_RATIO](../../../source/tables/adempiere.pa_ratio.md) |
+| Source | [ADEMPIERE.PA_RATIO](../../../source/data-model/pa/pa_ratio.md) |
 | Bronze | `bronze_idem_ADEMPIERE.PA_RATIO` |
 | Relation | `silver_ADEMPIERE.PA_RATIO` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PA_RATIO.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `PA_RATIO_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.PA_RATIO.PA_RATIO_ID](../../../source/tables/adempiere.pa_ratio.md) | `latest."pa_ratio_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_RATIO.AD_CLIENT_ID](../../../source/tables/adempiere.pa_ratio.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_RATIO.AD_ORG_ID](../../../source/tables/adempiere.pa_ratio.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PA_RATIO.ISACTIVE](../../../source/tables/adempiere.pa_ratio.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_RATIO.CREATED](../../../source/tables/adempiere.pa_ratio.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_RATIO.CREATEDBY](../../../source/tables/adempiere.pa_ratio.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_RATIO.UPDATED](../../../source/tables/adempiere.pa_ratio.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_RATIO.UPDATEDBY](../../../source/tables/adempiere.pa_ratio.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.PA_RATIO.NAME](../../../source/tables/adempiere.pa_ratio.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.PA_RATIO.DESCRIPTION](../../../source/tables/adempiere.pa_ratio.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.PA_RATIO.HELP](../../../source/tables/adempiere.pa_ratio.md) | `latest."help"` |
-| `C_ACCTSCHEMA_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.PA_RATIO.C_ACCTSCHEMA_ID](../../../source/tables/adempiere.pa_ratio.md) | `latest."c_acctschema_id"` |
-| `PA_RATIO_UU` | `varchar` |  |  | [ADEMPIERE.PA_RATIO.PA_RATIO_UU](../../../source/tables/adempiere.pa_ratio.md) | `latest."pa_ratio_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `PA_RATIO_ID` | `bigint` | unique, not_null | [ADEMPIERE.PA_RATIO.PA_RATIO_ID](../../../source/data-model/pa/pa_ratio.md) | `latest."pa_ratio_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.PA_RATIO.AD_CLIENT_ID](../../../source/data-model/pa/pa_ratio.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.PA_RATIO.AD_ORG_ID](../../../source/data-model/pa/pa_ratio.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.PA_RATIO.ISACTIVE](../../../source/data-model/pa/pa_ratio.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_RATIO.CREATED](../../../source/data-model/pa/pa_ratio.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_RATIO.CREATEDBY](../../../source/data-model/pa/pa_ratio.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_RATIO.UPDATED](../../../source/data-model/pa/pa_ratio.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_RATIO.UPDATEDBY](../../../source/data-model/pa/pa_ratio.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.PA_RATIO.NAME](../../../source/data-model/pa/pa_ratio.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.PA_RATIO.DESCRIPTION](../../../source/data-model/pa/pa_ratio.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.PA_RATIO.HELP](../../../source/data-model/pa/pa_ratio.md) | `latest."help"` |
+| `C_ACCTSCHEMA_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.PA_RATIO.C_ACCTSCHEMA_ID](../../../source/data-model/pa/pa_ratio.md) | `latest."c_acctschema_id"` |
+| `PA_RATIO_UU` | `varchar` |  | [ADEMPIERE.PA_RATIO.PA_RATIO_UU](../../../source/data-model/pa/pa_ratio.md) | `latest."pa_ratio_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `PA_RATIO_ID` | unique | primary-key | the source's primary key | — |
-| `PA_RATIO_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_PARATIO | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `PA_RATIO_ID` | unique | primary-key | the source's primary key |
+| `PA_RATIO_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_PARATIO |
 
 ## SQL
 

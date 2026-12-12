@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.288fb5
+version: 2.a975f6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_SEQUENCE_AUDIT
 
+The silver table `silver_ADEMPIERE.AD_SEQUENCE_AUDIT` holds the source table `ADEMPIERE.AD_SEQUENCE_AUDIT` cleaned and typed for use: 12 column(s) checked by 16 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_SEQUENCE_AUDIT](../../../source/tables/adempiere.ad_sequence_audit.md) |
+| Source | [ADEMPIERE.AD_SEQUENCE_AUDIT](../../../source/data-model/ad/ad_sequence_audit.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_SEQUENCE_AUDIT` |
 | Relation | `silver_ADEMPIERE.AD_SEQUENCE_AUDIT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_SEQUENCE_AUDIT.sql` |
@@ -28,39 +30,39 @@ ekos_docs_profile: data-project@1
 
 | Column | Type | Description | Tests | From source | Transform |
 |---|---|---|---|---|---|
-| `AD_SEQUENCE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_SEQUENCE."AD_SEQUENCE_ID" | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_SEQUENCE_ID](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."ad_sequence_id"` |
-| `DOCUMENTNO` | `varchar` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.DOCUMENTNO](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."documentno"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_CLIENT_ID](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_ORG_ID](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.ISACTIVE](../../../source/tables/adempiere.ad_sequence_audit.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.CREATED](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.CREATEDBY](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.UPDATED](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.UPDATEDBY](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."updatedby"` |
-| `AD_TABLE_ID` | `bigint` | AD_Table_ID Definition | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_TABLE_ID](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."ad_table_id"` |
-| `RECORD_ID` | `bigint` | Reference to the ID of the object | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.RECORD_ID](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."record_id"` |
-| `AD_SEQUENCE_AUDIT_UU` | `varchar` |  |  | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_SEQUENCE_AUDIT_UU](../../../source/tables/adempiere.ad_sequence_audit.md) | `latest."ad_sequence_audit_uu"` |
+| `AD_SEQUENCE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_SEQUENCE."AD_SEQUENCE_ID" | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_SEQUENCE_ID](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."ad_sequence_id"` |
+| `DOCUMENTNO` | `varchar` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.DOCUMENTNO](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."documentno"` |
+| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_CLIENT_ID](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_ORG_ID](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.ISACTIVE](../../../source/data-model/ad/ad_sequence_audit.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.CREATED](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.CREATEDBY](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.UPDATED](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.UPDATEDBY](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."updatedby"` |
+| `AD_TABLE_ID` | `bigint` | AD_Table_ID Definition | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_TABLE_ID](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."ad_table_id"` |
+| `RECORD_ID` | `bigint` | Reference to the ID of the object | not_null | [ADEMPIERE.AD_SEQUENCE_AUDIT.RECORD_ID](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."record_id"` |
+| `AD_SEQUENCE_AUDIT_UU` | `varchar` |  |  | [ADEMPIERE.AD_SEQUENCE_AUDIT.AD_SEQUENCE_AUDIT_UU](../../../source/data-model/ad/ad_sequence_audit.md) | `latest."ad_sequence_audit_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_SEQUENCE_ID, DOCUMENTNO) | primary-key | the source's primary key | — |
-| `AD_SEQUENCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_SEQUENCE_ID` | relationships → ADEMPIERE__AD_SEQUENCE."AD_SEQUENCE_ID" | foreign-key | foreign key AD_SEQUENCE_SEQUENCEAUDIT | — |
-| `DOCUMENTNO` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key SEQUENCE_AUDITCLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key SEQUENCE_AUDITORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADSEQUENCEAUDIT | — |
-| `RECORD_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_SEQUENCE_ID, DOCUMENTNO) | primary-key | the source's primary key |
+| `AD_SEQUENCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_SEQUENCE_ID` | relationships → ADEMPIERE__AD_SEQUENCE."AD_SEQUENCE_ID" | foreign-key | foreign key AD_SEQUENCE_SEQUENCEAUDIT |
+| `DOCUMENTNO` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key SEQUENCE_AUDITCLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key SEQUENCE_AUDITORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADSEQUENCEAUDIT |
+| `RECORD_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

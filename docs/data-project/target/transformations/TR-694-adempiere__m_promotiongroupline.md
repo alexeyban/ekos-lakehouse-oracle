@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.631aa9
+version: 2.019530
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-694 ADEMPIERE__M_PROMOTIONGROUPLINE
 
+How `silver_ADEMPIERE.M_PROMOTIONGROUPLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-694 |
-| Input | `bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE` (from [ADEMPIERE.M_PROMOTIONGROUPLINE](../../source/tables/adempiere.m_promotiongroupline.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_PROMOTIONGROUPLINE` (from [ADEMPIERE.M_PROMOTIONGROUPLINE](../../source/data-model/m/m_promotiongroupline.md)) |
 | Output | `silver_ADEMPIERE.M_PROMOTIONGROUPLINE` — [model page](../../target/silver/tables/adempiere__m_promotiongroupline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1544 | `silver_ADEMPIERE.M_PROMOTIONGROUPLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_PRODUCT_ID`, `M_PROMOTIONGROUPLINE_ID`, `M_PROMOTIONGROUP_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2387 | `silver_ADEMPIERE.M_PROMOTIONGROUPLINE` has one row per `M_PROMOTIONGROUPLINE_ID`. | unique: not run |
-| CON-5336 | `ADEMPIERE__M_PROMOTIONGROUPLINE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-5337 | `ADEMPIERE__M_PROMOTIONGROUPLINE`.`M_PROMOTIONGROUP_ID` references ADEMPIERE__M_PROMOTIONGROUP."M_PROMOTIONGROUP_ID". | relationships → ADEMPIERE__M_PROMOTIONGROUP."M_PROMOTIONGROUP_ID": not run |
+| CON-2085 | `silver_ADEMPIERE.M_PROMOTIONGROUPLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_PRODUCT_ID`, `M_PROMOTIONGROUPLINE_ID`, `M_PROMOTIONGROUP_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2928 | `silver_ADEMPIERE.M_PROMOTIONGROUPLINE` has one row per `M_PROMOTIONGROUPLINE_ID`. | unique: not run |
+| CON-5877 | `ADEMPIERE__M_PROMOTIONGROUPLINE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-5878 | `ADEMPIERE__M_PROMOTIONGROUPLINE`.`M_PROMOTIONGROUP_ID` references ADEMPIERE__M_PROMOTIONGROUP."M_PROMOTIONGROUP_ID". | relationships → ADEMPIERE__M_PROMOTIONGROUP."M_PROMOTIONGROUP_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_promotiongroupline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

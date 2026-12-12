@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.a64089
+version: 2.3962dd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # X_ONLINETRXHISTORY
@@ -20,23 +20,25 @@ Area [X](../../../source/data-model/x/index.md) · class **unclassified** (propo
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `AD_Client_ID` | NUMERIC(10) |  | yes |  |  |  |  |
-| `AD_Org_ID` | NUMERIC(10) |  | yes |  |  |  |  |
-| `AD_Table_ID` | NUMERIC(10) |  | yes |  |  |  |  |
-| `Created` | TIMESTAMP |  | yes |  |  |  |  |
-| `CreatedBy` | NUMERIC(10) |  | yes |  |  |  |  |
-| `IsActive` | CHAR(1) |  | yes |  |  |  |  |
-| `IsError` | CHAR(1) |  | yes |  |  |  |  |
-| `Record_ID` | NUMERIC(10) |  | yes |  |  |  |  |
-| `TextMsg` | VARCHAR(2000) |  |  |  |  |  |  |
-| `Updated` | TIMESTAMP |  | yes |  |  |  |  |
-| `UpdatedBy` | NUMERIC(10) |  | yes |  |  |  |  |
-| `X_OnlineTrxHistory_ID` | NUMERIC(10) | PK | yes |  |  |  |  |
-| `X_OnlineTrxHistory_UU` | VARCHAR(36) |  |  |  |  |  |  |
+13 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | required |
+|---|---|---|
+| `AD_Client_ID` | NUMERIC(10) | yes |
+| `AD_Org_ID` | NUMERIC(10) | yes |
+| `AD_Table_ID` | NUMERIC(10) | yes |
+| `Created` | TIMESTAMP | yes |
+| `CreatedBy` | NUMERIC(10) | yes |
+| `IsActive` | CHAR(1) | yes |
+| `IsError` | CHAR(1) | yes |
+| `Record_ID` | NUMERIC(10) | yes |
+| `TextMsg` | VARCHAR(2000) |  |
+| `Updated` | TIMESTAMP | yes |
+| `UpdatedBy` | NUMERIC(10) | yes |
+| `X_OnlineTrxHistory_ID` | NUMERIC(10) | yes |
+| `X_OnlineTrxHistory_UU` | VARCHAR(36) |  |
+
+key is given for 1 of 13 rows only: `X_OnlineTrxHistory_ID` (PK).
 
 ## Check constraints
 
@@ -59,17 +61,18 @@ _None._
 
 6 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2013-03-18T15:43 | i1.0a-i1.0b | `rename_table` |  | IDEMPIERE-764 |
-| 2013-03-18T15:43 | i1.0a-i1.0b | `rename_table` |  | IDEMPIERE-764 |
-| 2012-11-01T20:11 | i1.0a-i1.0b | `create_table` |  | IDEMPIERE-462 |
-| 2012-11-01T20:11 | i1.0a-i1.0b | `create_table` |  | IDEMPIERE-462 |
-| 2012-11-01T20:11 | i1.0a-i1.0b | `add_column` | Processed | IDEMPIERE-462 |
-| 2012-11-01T20:11 | i1.0a-i1.0b | `add_column` | Processed | IDEMPIERE-462 |
+release: i1.0a-i1.0b (all 6 rows).
 
-## Notes
+| applied | operation | column | tickets |
+|---|---|---|---|
+| 2013-03-18T15:43 | `rename_table` |  | IDEMPIERE-764 |
+| 2013-03-18T15:43 | `rename_table` |  | IDEMPIERE-764 |
+| 2012-11-01T20:11 | `create_table` |  | IDEMPIERE-462 |
+| 2012-11-01T20:11 | `create_table` |  | IDEMPIERE-462 |
+| 2012-11-01T20:11 | `add_column` | Processed | IDEMPIERE-462 |
+| 2012-11-01T20:11 | `add_column` | Processed | IDEMPIERE-462 |
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.x_onlinetrxhistory.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

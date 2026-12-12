@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.04da7e
+version: 2.5a5bb3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_CONTAINER_ELEMENT
 
+The silver table `silver_ADEMPIERE.CM_CONTAINER_ELEMENT` holds the source table `ADEMPIERE.CM_CONTAINER_ELEMENT` cleaned and typed for use: 15 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_CONTAINER_ELEMENT](../../../source/tables/adempiere.cm_container_element.md) |
+| Source | [ADEMPIERE.CM_CONTAINER_ELEMENT](../../../source/data-model/cm/cm_container_element.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_CONTAINER_ELEMENT` |
 | Relation | `silver_ADEMPIERE.CM_CONTAINER_ELEMENT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_CONTAINER_ELEMENT.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_CONTAINER_ELEMENT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.CM_CONTAINER_ELEMENT_ID](../../../source/tables/adempiere.cm_container_element.md) | `latest."cm_container_element_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.AD_CLIENT_ID](../../../source/tables/adempiere.cm_container_element.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.AD_ORG_ID](../../../source/tables/adempiere.cm_container_element.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.ISACTIVE](../../../source/tables/adempiere.cm_container_element.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.CREATED](../../../source/tables/adempiere.cm_container_element.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.CREATEDBY](../../../source/tables/adempiere.cm_container_element.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.UPDATED](../../../source/tables/adempiere.cm_container_element.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.UPDATEDBY](../../../source/tables/adempiere.cm_container_element.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.NAME](../../../source/tables/adempiere.cm_container_element.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.CM_CONTAINER_ELEMENT.DESCRIPTION](../../../source/tables/adempiere.cm_container_element.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.CM_CONTAINER_ELEMENT.HELP](../../../source/tables/adempiere.cm_container_element.md) | `latest."help"` |
-| `CM_CONTAINER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_CONTAINER."CM_CONTAINER_ID" | [ADEMPIERE.CM_CONTAINER_ELEMENT.CM_CONTAINER_ID](../../../source/tables/adempiere.cm_container_element.md) | `latest."cm_container_id"` |
-| `CONTENTHTML` | `varchar` |  |  | [ADEMPIERE.CM_CONTAINER_ELEMENT.CONTENTHTML](../../../source/tables/adempiere.cm_container_element.md) | `latest."contenthtml"` |
-| `ISVALID` | `varchar` |  | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.ISVALID](../../../source/tables/adempiere.cm_container_element.md) | `latest."isvalid"` |
-| `CM_CONTAINER_ELEMENT_UU` | `varchar` |  |  | [ADEMPIERE.CM_CONTAINER_ELEMENT.CM_CONTAINER_ELEMENT_UU](../../../source/tables/adempiere.cm_container_element.md) | `latest."cm_container_element_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_CONTAINER_ELEMENT_ID` | `bigint` | unique, not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.CM_CONTAINER_ELEMENT_ID](../../../source/data-model/cm/cm_container_element.md) | `latest."cm_container_element_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.AD_CLIENT_ID](../../../source/data-model/cm/cm_container_element.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.AD_ORG_ID](../../../source/data-model/cm/cm_container_element.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.ISACTIVE](../../../source/data-model/cm/cm_container_element.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.CREATED](../../../source/data-model/cm/cm_container_element.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.CREATEDBY](../../../source/data-model/cm/cm_container_element.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.UPDATED](../../../source/data-model/cm/cm_container_element.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.UPDATEDBY](../../../source/data-model/cm/cm_container_element.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.NAME](../../../source/data-model/cm/cm_container_element.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.CM_CONTAINER_ELEMENT.DESCRIPTION](../../../source/data-model/cm/cm_container_element.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.CM_CONTAINER_ELEMENT.HELP](../../../source/data-model/cm/cm_container_element.md) | `latest."help"` |
+| `CM_CONTAINER_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_CONTAINER."CM_CONTAINER_ID" | [ADEMPIERE.CM_CONTAINER_ELEMENT.CM_CONTAINER_ID](../../../source/data-model/cm/cm_container_element.md) | `latest."cm_container_id"` |
+| `CONTENTHTML` | `varchar` |  | [ADEMPIERE.CM_CONTAINER_ELEMENT.CONTENTHTML](../../../source/data-model/cm/cm_container_element.md) | `latest."contenthtml"` |
+| `ISVALID` | `varchar` | not_null | [ADEMPIERE.CM_CONTAINER_ELEMENT.ISVALID](../../../source/data-model/cm/cm_container_element.md) | `latest."isvalid"` |
+| `CM_CONTAINER_ELEMENT_UU` | `varchar` |  | [ADEMPIERE.CM_CONTAINER_ELEMENT.CM_CONTAINER_ELEMENT_UU](../../../source/data-model/cm/cm_container_element.md) | `latest."cm_container_element_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `CM_CONTAINER_ELEMENT_ID` | unique | primary-key | the source's primary key | — |
-| `CM_CONTAINER_ELEMENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_CONTAINER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_CONTAINER_ID` | relationships → ADEMPIERE__CM_CONTAINER."CM_CONTAINER_ID" | foreign-key | foreign key CMCONTAINER_CMCONTAINERELEMENT | — |
-| `ISVALID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `CM_CONTAINER_ELEMENT_ID` | unique | primary-key | the source's primary key |
+| `CM_CONTAINER_ELEMENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `CM_CONTAINER_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_CONTAINER_ID` | relationships → ADEMPIERE__CM_CONTAINER."CM_CONTAINER_ID" | foreign-key | foreign key CMCONTAINER_CMCONTAINERELEMENT |
+| `ISVALID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

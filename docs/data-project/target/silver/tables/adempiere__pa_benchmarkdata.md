@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.a33d5e
+version: 2.8a9b1c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__PA_BENCHMARKDATA
 
+The silver table `silver_ADEMPIERE.PA_BENCHMARKDATA` holds the source table `ADEMPIERE.PA_BENCHMARKDATA` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.PA_BENCHMARKDATA](../../../source/tables/adempiere.pa_benchmarkdata.md) |
+| Source | [ADEMPIERE.PA_BENCHMARKDATA](../../../source/data-model/pa/pa_benchmarkdata.md) |
 | Bronze | `bronze_idem_ADEMPIERE.PA_BENCHMARKDATA` |
 | Relation | `silver_ADEMPIERE.PA_BENCHMARKDATA` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PA_BENCHMARKDATA.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `PA_BENCHMARKDATA_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.PA_BENCHMARKDATA.PA_BENCHMARKDATA_ID](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."pa_benchmarkdata_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.AD_CLIENT_ID](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.AD_ORG_ID](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.ISACTIVE](../../../source/tables/adempiere.pa_benchmarkdata.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.CREATED](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.CREATEDBY](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.UPDATED](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.UPDATEDBY](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.NAME](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.PA_BENCHMARKDATA.DESCRIPTION](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."description"` |
-| `PA_BENCHMARK_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__PA_BENCHMARK."PA_BENCHMARK_ID" | [ADEMPIERE.PA_BENCHMARKDATA.PA_BENCHMARK_ID](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."pa_benchmark_id"` |
-| `BENCHMARKDATE` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.BENCHMARKDATE](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."benchmarkdate"` |
-| `BENCHMARKVALUE` | `decimal(38,10)` |  | not_null | [ADEMPIERE.PA_BENCHMARKDATA.BENCHMARKVALUE](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."benchmarkvalue"` |
-| `PA_BENCHMARKDATA_UU` | `varchar` |  |  | [ADEMPIERE.PA_BENCHMARKDATA.PA_BENCHMARKDATA_UU](../../../source/tables/adempiere.pa_benchmarkdata.md) | `latest."pa_benchmarkdata_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `PA_BENCHMARKDATA_ID` | `bigint` | unique, not_null | [ADEMPIERE.PA_BENCHMARKDATA.PA_BENCHMARKDATA_ID](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."pa_benchmarkdata_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.AD_CLIENT_ID](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.AD_ORG_ID](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.ISACTIVE](../../../source/data-model/pa/pa_benchmarkdata.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.CREATED](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.CREATEDBY](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.UPDATED](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.UPDATEDBY](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.NAME](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.PA_BENCHMARKDATA.DESCRIPTION](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."description"` |
+| `PA_BENCHMARK_ID` | `bigint` | not_null, relationships → ADEMPIERE__PA_BENCHMARK."PA_BENCHMARK_ID" | [ADEMPIERE.PA_BENCHMARKDATA.PA_BENCHMARK_ID](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."pa_benchmark_id"` |
+| `BENCHMARKDATE` | `timestamp(6)` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.BENCHMARKDATE](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."benchmarkdate"` |
+| `BENCHMARKVALUE` | `decimal(38,10)` | not_null | [ADEMPIERE.PA_BENCHMARKDATA.BENCHMARKVALUE](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."benchmarkvalue"` |
+| `PA_BENCHMARKDATA_UU` | `varchar` |  | [ADEMPIERE.PA_BENCHMARKDATA.PA_BENCHMARKDATA_UU](../../../source/data-model/pa/pa_benchmarkdata.md) | `latest."pa_benchmarkdata_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `PA_BENCHMARKDATA_ID` | unique | primary-key | the source's primary key | — |
-| `PA_BENCHMARKDATA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `PA_BENCHMARK_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `PA_BENCHMARK_ID` | relationships → ADEMPIERE__PA_BENCHMARK."PA_BENCHMARK_ID" | foreign-key | foreign key PABENCHMARK_PABENCHMARKDATA | — |
-| `BENCHMARKDATE` | not_null | not-null | the source column is NOT NULL | — |
-| `BENCHMARKVALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `PA_BENCHMARKDATA_ID` | unique | primary-key | the source's primary key |
+| `PA_BENCHMARKDATA_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `PA_BENCHMARK_ID` | not_null | not-null | the source column is NOT NULL |
+| `PA_BENCHMARK_ID` | relationships → ADEMPIERE__PA_BENCHMARK."PA_BENCHMARK_ID" | foreign-key | foreign key PABENCHMARK_PABENCHMARKDATA |
+| `BENCHMARKDATE` | not_null | not-null | the source column is NOT NULL |
+| `BENCHMARKVALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

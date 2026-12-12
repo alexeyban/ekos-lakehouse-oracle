@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c690f1
+version: 2.9427ad
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_COLOR
@@ -22,36 +22,38 @@ Application model: `org.compiere.model.X_AD_Color`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_color_id` | numeric(10,0) | PK | yes | System Color |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `colortype` | character(1) |  | yes | Color Type |  |  |  |
-| `red` | numeric(10,0) |  | yes | Red |  |  |  |
-| `green` | numeric(10,0) |  | yes | Green |  |  |  |
-| `blue` | numeric(10,0) |  | yes | Blue |  |  |  |
-| `alpha` | numeric(10,0) |  | yes | Alpha |  |  |  |
-| `ad_image_id` | numeric(10,0) |  |  | Image | [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  |  |
-| `imagealpha` | numeric |  | yes | Image Alpha |  |  |  |
-| `red_1` | numeric(10,0) |  |  | 2nd Red |  |  |  |
-| `green_1` | numeric(10,0) |  |  | 2nd Green |  |  |  |
-| `blue_1` | numeric(10,0) |  |  | 2nd Blue |  |  |  |
-| `alpha_1` | numeric(10,0) |  |  | 2nd Alpha |  |  |  |
-| `linewidth` | numeric(10,0) |  |  | Line Width |  |  |  |
-| `linedistance` | numeric(10,0) |  |  | Line Distance |  |  |  |
-| `startpoint` | numeric(10,0) |  |  | Start Point |  |  |  |
-| `repeatdistance` | numeric(10,0) |  |  | Repeat Distance |  |  |  |
-| `ad_color_uu` | character varying(36) |  |  | AD_Color_UU |  |  |  |
+26 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_color_id` | System Color | numeric(10,0) | yes |  | Color for backgrounds or indicators |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `isdefault` | Default | character(1) | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `colortype` | Color Type | character(1) | yes | `F` Normal (Flat), `G` Gradient, `L` Line, [1 more](#codes) | Color presentation for this color |
+| `red` | Red | numeric(10,0) | yes |  | RGB value |
+| `green` | Green | numeric(10,0) | yes |  | RGB value |
+| `blue` | Blue | numeric(10,0) | yes |  | Color RGB blue value |
+| `alpha` | Alpha | numeric(10,0) | yes |  | Color Alpha value 0-255 |
+| `ad_image_id` | Image | numeric(10,0) |  |  | Image or Icon |
+| `imagealpha` | Image Alpha | numeric | yes |  | Image Texture Composite Alpha |
+| `red_1` | 2nd Red | numeric(10,0) |  |  | RGB value for second color |
+| `green_1` | 2nd Green | numeric(10,0) |  |  | RGB value for second color |
+| `blue_1` | 2nd Blue | numeric(10,0) |  |  | RGB value for second color |
+| `alpha_1` | 2nd Alpha | numeric(10,0) |  |  | Alpha value for second color |
+| `linewidth` | Line Width | numeric(10,0) |  |  | Width of the lines |
+| `linedistance` | Line Distance | numeric(10,0) |  |  | Distance between lines |
+| `startpoint` | Start Point | numeric(10,0) |  | `1` North, `2` North East, `3` East, [5 more](#codes) | Start point of the gradient colors |
+| `repeatdistance` | Repeat Distance | numeric(10,0) |  |  | Distance in points to repeat gradient color - or zero |
+| `ad_color_uu` | AD_Color_UU | character varying(36) |  |  | AD_Color_UU; default `NULL::character varying` |
+
+key is given for 2 of 26 rows only: `ad_color_id` (PK); `ad_image_id` (→ [AD_IMAGE](../../../source/data-model/ad/ad_image.md)).
 
 ## Check constraints
 
@@ -85,6 +87,25 @@ erDiagram
   AD_IMAGE ||--o{ AD_COLOR : ""
 ```
 
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `COLORTYPE` | `F` | Normal (Flat) |
+| `COLORTYPE` | `G` | Gradient |
+| `COLORTYPE` | `L` | Line |
+| `COLORTYPE` | `T` | Texture (Picture) |
+| `STARTPOINT` | `1` | North |
+| `STARTPOINT` | `2` | North East |
+| `STARTPOINT` | `3` | East |
+| `STARTPOINT` | `4` | South East |
+| `STARTPOINT` | `5` | South |
+| `STARTPOINT` | `6` | South West |
+| `STARTPOINT` | `7` | West |
+| `STARTPOINT` | `8` | North West |
+
 ## How it changes
 
 - updates: **po_only**
@@ -112,8 +133,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_color.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

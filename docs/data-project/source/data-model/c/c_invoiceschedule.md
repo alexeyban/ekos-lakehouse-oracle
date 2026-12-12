@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.6e42bf
+version: 2.832e1c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_INVOICESCHEDULE
@@ -22,30 +22,32 @@ Application model: `org.compiere.model.X_C_InvoiceSchedule`, access level 3 - Cl
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_invoiceschedule_id` | numeric(10,0) | PK | yes | Invoice Schedule |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isamount` | character(1) |  | yes | Amount Limit |  |  |  |
-| `amt` | numeric |  |  | Amount |  |  |  |
-| `invoicefrequency` | character(1) |  | yes | Invoice Frequency |  |  |  |
-| `invoiceweekday` | character(1) |  |  | Invoice Week Day |  |  |  |
-| `invoiceweekdaycutoff` | character(1) |  |  | Invoice weekday cutoff |  |  |  |
-| `eveninvoiceweek` | character(1) |  |  | Invoice on even weeks |  |  |  |
-| `invoiceday` | numeric(10,0) |  |  | Invoice Day |  |  |  |
-| `invoicedaycutoff` | numeric(10,0) |  |  | Invoice day cut-off |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `c_invoiceschedule_uu` | character varying(36) |  |  | C_InvoiceSchedule_UU |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `c_invoiceschedule_id` | Invoice Schedule | numeric(10,0) | yes |  | Schedule for generating Invoices |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `isamount` | Amount Limit | character(1) | yes | `Y` yes, `N` no | Send invoices only if the amount exceeds the limit; default `'N'::bpchar` |
+| `amt` | Amount | numeric |  |  | Amount; default `0` |
+| `invoicefrequency` | Invoice Frequency | character(1) | yes | `D` Daily, `M` Monthly, `T` Twice Monthly, [1 more](#codes) | How often invoices will be generated |
+| `invoiceweekday` | Invoice Week Day | character(1) |  | `1` Monday, `2` Tuesday, `3` Wednesday, [4 more](#codes) | Day to generate invoices |
+| `invoiceweekdaycutoff` | Invoice weekday cutoff | character(1) |  | `1` Monday, `2` Tuesday, `3` Wednesday, [4 more](#codes) | Last day in the week for shipments to be included |
+| `eveninvoiceweek` | Invoice on even weeks | character(1) |  | `Y` yes, `N` no | Send invoices on even weeks; default `'Y'::bpchar` |
+| `invoiceday` | Invoice Day | numeric(10,0) |  |  | Day of Invoice Generation |
+| `invoicedaycutoff` | Invoice day cut-off | numeric(10,0) |  |  | Last day for including shipments |
+| `isdefault` | Default | character(1) | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `c_invoiceschedule_uu` | C_InvoiceSchedule_UU | character varying(36) |  |  | C_InvoiceSchedule_UU; default `NULL::character varying` |
+
+key is given for 1 of 20 rows only: `c_invoiceschedule_id` (PK).
 
 ## Check constraints
 
@@ -71,6 +73,31 @@ _None._
 erDiagram
   C_INVOICESCHEDULE ||--o{ C_BPARTNER : ""
 ```
+
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `INVOICEFREQUENCY` | `D` | Daily |
+| `INVOICEFREQUENCY` | `M` | Monthly |
+| `INVOICEFREQUENCY` | `T` | Twice Monthly |
+| `INVOICEFREQUENCY` | `W` | Weekly |
+| `INVOICEWEEKDAY` | `1` | Monday |
+| `INVOICEWEEKDAY` | `2` | Tuesday |
+| `INVOICEWEEKDAY` | `3` | Wednesday |
+| `INVOICEWEEKDAY` | `4` | Thursday |
+| `INVOICEWEEKDAY` | `5` | Friday |
+| `INVOICEWEEKDAY` | `6` | Saturday |
+| `INVOICEWEEKDAY` | `7` | Sunday |
+| `INVOICEWEEKDAYCUTOFF` | `1` | Monday |
+| `INVOICEWEEKDAYCUTOFF` | `2` | Tuesday |
+| `INVOICEWEEKDAYCUTOFF` | `3` | Wednesday |
+| `INVOICEWEEKDAYCUTOFF` | `4` | Thursday |
+| `INVOICEWEEKDAYCUTOFF` | `5` | Friday |
+| `INVOICEWEEKDAYCUTOFF` | `6` | Saturday |
+| `INVOICEWEEKDAYCUTOFF` | `7` | Sunday |
 
 ## How it changes
 
@@ -116,8 +143,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.InvoiceDay.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.InvoiceWeekDay.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_invoiceschedule.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

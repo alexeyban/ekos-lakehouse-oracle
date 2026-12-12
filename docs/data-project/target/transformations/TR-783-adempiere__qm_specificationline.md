@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.43bc72
+version: 2.384c03
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-783 ADEMPIERE__QM_SPECIFICATIONLINE
 
+How `silver_ADEMPIERE.QM_SPECIFICATIONLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-783 |
-| Input | `bronze_idem_ADEMPIERE.QM_SPECIFICATIONLINE` (from [ADEMPIERE.QM_SPECIFICATIONLINE](../../source/tables/adempiere.qm_specificationline.md)) |
+| Input | `bronze_idem_ADEMPIERE.QM_SPECIFICATIONLINE` (from [ADEMPIERE.QM_SPECIFICATIONLINE](../../source/data-model/qm/qm_specificationline.md)) |
 | Output | `silver_ADEMPIERE.QM_SPECIFICATIONLINE` — [model page](../../target/silver/tables/adempiere__qm_specificationline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,12 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-508 | `ADEMPIERE__QM_SPECIFICATIONLINE`.`ANDOR`: accepted_values ['A', 'O'] (from application code). | accepted_values ['A', 'O']: not run |
-| BR-509 | `ADEMPIERE__QM_SPECIFICATIONLINE`.`OPERATION`: accepted_values ['!=', '<<', '<=', '==', '>=', '>>', 'AB', 'SQ', '~~'] (from application code). | accepted_values ['!=', '<<', '<=', '==', '>=', '>>', 'AB', 'SQ', '~~']: not run |
-| CON-1633 | `silver_ADEMPIERE.QM_SPECIFICATIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ANDOR`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_ATTRIBUTE_ID`, `OPERATION`, `QM_SPECIFICATIONLINE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2476 | `silver_ADEMPIERE.QM_SPECIFICATIONLINE` has one row per `QM_SPECIFICATIONLINE_ID`. | unique: not run |
-| CON-5744 | `ADEMPIERE__QM_SPECIFICATIONLINE`.`M_ATTRIBUTE_ID` references ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID". | relationships → ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID": not run |
-| CON-5745 | `ADEMPIERE__QM_SPECIFICATIONLINE`.`QM_SPECIFICATION_ID` references ADEMPIERE__QM_SPECIFICATION."QM_SPECIFICATION_ID". | relationships → ADEMPIERE__QM_SPECIFICATION."QM_SPECIFICATION_ID": not run |
+| CON-2174 | `silver_ADEMPIERE.QM_SPECIFICATIONLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ANDOR`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_ATTRIBUTE_ID`, `OPERATION`, `QM_SPECIFICATIONLINE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-3017 | `silver_ADEMPIERE.QM_SPECIFICATIONLINE` has one row per `QM_SPECIFICATIONLINE_ID`. | unique: not run |
+| CON-508 | `ADEMPIERE__QM_SPECIFICATIONLINE`.`ANDOR`: accepted values `A` And, `O` Or (from application code). | accepted values `A` And, `O` Or: not run |
+| CON-509 | `ADEMPIERE__QM_SPECIFICATIONLINE`.`OPERATION`: accepted values `!=` !=, `<<` &lt;, `<=` &lt;=, `==` =, `>=` &gt;=, `>>` &gt;, `AB` |&lt;x&gt;|, `SQ` sql, `~~` ~ (from application code). | accepted values `!=` !=, `<<` &lt;, `<=` &lt;=, `==` =, `>=` &gt;=, `>>` &gt;, `AB` \|&lt;x&gt;\|, `SQ` sql, `~~` ~: not run |
+| CON-6285 | `ADEMPIERE__QM_SPECIFICATIONLINE`.`M_ATTRIBUTE_ID` references ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID". | relationships → ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID": not run |
+| CON-6286 | `ADEMPIERE__QM_SPECIFICATIONLINE`.`QM_SPECIFICATION_ID` references ADEMPIERE__QM_SPECIFICATION."QM_SPECIFICATION_ID". | relationships → ADEMPIERE__QM_SPECIFICATION."QM_SPECIFICATION_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__qm_specificationline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

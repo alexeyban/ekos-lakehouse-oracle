@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.208928
+version: 2.c1ec60
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_INOUTLINECONFIRM
@@ -22,30 +22,32 @@ Application model: `org.compiere.model.X_M_InOutLineConfirm`, access level 1 - O
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_inoutlineconfirm_id` | numeric(10,0) | PK | yes | Ship/Receipt Confirmation Line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_inoutconfirm_id` | numeric(10,0) |  | yes | Ship/Receipt Confirmation | [M_INOUTCONFIRM](../../../source/data-model/m/m_inoutconfirm.md) |  |  |
-| `m_inoutline_id` | numeric(10,0) |  | yes | Shipment/Receipt Line | [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  |
-| `targetqty` | numeric |  | yes | Target Quantity |  |  |  |
-| `confirmedqty` | numeric |  | yes | Confirmed Quantity |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `differenceqty` | numeric |  |  | Difference |  |  |  |
-| `scrappedqty` | numeric |  |  | Scrapped Quantity |  |  |  |
-| `m_inventoryline_id` | numeric(10,0) |  |  | Phys.Inventory Line | [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) |  |  |
-| `c_invoiceline_id` | numeric(10,0) |  |  | Invoice Line | [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  |  |
-| `confirmationno` | character varying(20) |  |  | Confirmation No |  |  |  |
-| `m_inoutlineconfirm_uu` | character varying(36) |  |  | M_InOutLineConfirm_UU |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `m_inoutlineconfirm_id` | Ship/Receipt Confirmation Line | numeric(10,0) | PK | yes | Material Shipment or Receipt Confirmation Line |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `m_inoutconfirm_id` | Ship/Receipt Confirmation | numeric(10,0) | → [M_INOUTCONFIRM](../../../source/data-model/m/m_inoutconfirm.md) | yes | Material Shipment or Receipt Confirmation |
+| `m_inoutline_id` | Shipment/Receipt Line | numeric(10,0) | → [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) | yes | Line on Shipment or Receipt document |
+| `targetqty` | Target Quantity | numeric |  | yes | Target Movement Quantity; default `0` |
+| `confirmedqty` | Confirmed Quantity | numeric |  | yes | Confirmation of a received quantity; default `0` |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `processed` | Processed | character(1) |  | yes | The document has been processed; default `'N'::bpchar` |
+| `differenceqty` | Difference | numeric |  |  | Difference Quantity |
+| `scrappedqty` | Scrapped Quantity | numeric |  |  | The Quantity scrapped due to QA issues |
+| `m_inventoryline_id` | Phys.Inventory Line | numeric(10,0) | → [M_INVENTORYLINE](../../../source/data-model/m/m_inventoryline.md) |  | Unique line in an Inventory document |
+| `c_invoiceline_id` | Invoice Line | numeric(10,0) | → [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  | Invoice Detail Line |
+| `confirmationno` | Confirmation No | character varying(20) |  |  | Confirmation Number |
+| `m_inoutlineconfirm_uu` | M_InOutLineConfirm_UU | character varying(36) |  |  | M_InOutLineConfirm_UU; default `NULL::character varying` |
+
+values is given for 2 of 20 rows only: `isactive` (`Y` yes, `N` no); `processed` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -92,14 +94,16 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | `m_inout_lineconfirm_v` | read |  |  |
-| routine | `m_inout_lineconfirm_vt` | read |  |  |
-| routine | `rv_inoutlineconfirm` | read |  |  |
+declared: read (all 6 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.ui.zk` |
+| routine | `m_inout_lineconfirm_v` |
+| routine | `m_inout_lineconfirm_vt` |
+| routine | `rv_inoutlineconfirm` |
 
 ## Schema history
 
@@ -123,8 +127,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | M_INOUTLINECONFIRM_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_inoutlineconfirm.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.ef9295
+version: 2.026337
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_CHATTYPEUPDATE
 
+The silver table `silver_ADEMPIERE.CM_CHATTYPEUPDATE` holds the source table `ADEMPIERE.CM_CHATTYPEUPDATE` cleaned and typed for use: 11 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_CHATTYPEUPDATE](../../../source/tables/adempiere.cm_chattypeupdate.md) |
+| Source | [ADEMPIERE.CM_CHATTYPEUPDATE](../../../source/data-model/cm/cm_chattypeupdate.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_CHATTYPEUPDATE` |
 | Relation | `silver_ADEMPIERE.CM_CHATTYPEUPDATE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_CHATTYPEUPDATE.sql` |
@@ -26,37 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_CHATTYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_CHATTYPE."CM_CHATTYPE_ID" | [ADEMPIERE.CM_CHATTYPEUPDATE.CM_CHATTYPE_ID](../../../source/tables/adempiere.cm_chattypeupdate.md) | `latest."cm_chattype_id"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.CM_CHATTYPEUPDATE.AD_USER_ID](../../../source/tables/adempiere.cm_chattypeupdate.md) | `latest."ad_user_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.AD_CLIENT_ID](../../../source/tables/adempiere.cm_chattypeupdate.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.AD_ORG_ID](../../../source/tables/adempiere.cm_chattypeupdate.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.ISACTIVE](../../../source/tables/adempiere.cm_chattypeupdate.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.CREATED](../../../source/tables/adempiere.cm_chattypeupdate.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.CREATEDBY](../../../source/tables/adempiere.cm_chattypeupdate.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.UPDATED](../../../source/tables/adempiere.cm_chattypeupdate.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.UPDATEDBY](../../../source/tables/adempiere.cm_chattypeupdate.md) | `latest."updatedby"` |
-| `ISSELFSERVICE` | `boolean` | Was entered and/or can be edited by user via Self Service | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.ISSELFSERVICE](../../../source/tables/adempiere.cm_chattypeupdate.md) | `CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CM_CHATTYPEUPDATE_UU` | `varchar` |  |  | [ADEMPIERE.CM_CHATTYPEUPDATE.CM_CHATTYPEUPDATE_UU](../../../source/tables/adempiere.cm_chattypeupdate.md) | `latest."cm_chattypeupdate_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_CHATTYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_CHATTYPE."CM_CHATTYPE_ID" | [ADEMPIERE.CM_CHATTYPEUPDATE.CM_CHATTYPE_ID](../../../source/data-model/cm/cm_chattypeupdate.md) | `latest."cm_chattype_id"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.CM_CHATTYPEUPDATE.AD_USER_ID](../../../source/data-model/cm/cm_chattypeupdate.md) | `latest."ad_user_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.AD_CLIENT_ID](../../../source/data-model/cm/cm_chattypeupdate.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.AD_ORG_ID](../../../source/data-model/cm/cm_chattypeupdate.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.ISACTIVE](../../../source/data-model/cm/cm_chattypeupdate.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.CREATED](../../../source/data-model/cm/cm_chattypeupdate.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.CREATEDBY](../../../source/data-model/cm/cm_chattypeupdate.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.UPDATED](../../../source/data-model/cm/cm_chattypeupdate.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.UPDATEDBY](../../../source/data-model/cm/cm_chattypeupdate.md) | `latest."updatedby"` |
+| `ISSELFSERVICE` | `boolean` | not_null | [ADEMPIERE.CM_CHATTYPEUPDATE.ISSELFSERVICE](../../../source/data-model/cm/cm_chattypeupdate.md) | `CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CM_CHATTYPEUPDATE_UU` | `varchar` |  | [ADEMPIERE.CM_CHATTYPEUPDATE.CM_CHATTYPEUPDATE_UU](../../../source/data-model/cm/cm_chattypeupdate.md) | `latest."cm_chattypeupdate_uu"` |
+
+Description is given for 1 of 11 rows only: `ISSELFSERVICE` (Was entered and/or can be edited by user via Self Service).
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (CM_CHATTYPE_ID, AD_USER_ID) | primary-key | the source's primary key | — |
-| `CM_CHATTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_CHATTYPE_ID` | relationships → ADEMPIERE__CM_CHATTYPE."CM_CHATTYPE_ID" | foreign-key | foreign key CMCHATTYPE_CMCHATTYPEUPDATE | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_CMCHATTYPEUPDATE | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISSELFSERVICE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (CM_CHATTYPE_ID, AD_USER_ID) | primary-key | the source's primary key |
+| `CM_CHATTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_CHATTYPE_ID` | relationships → ADEMPIERE__CM_CHATTYPE."CM_CHATTYPE_ID" | foreign-key | foreign key CMCHATTYPE_CMCHATTYPEUPDATE |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_CMCHATTYPEUPDATE |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISSELFSERVICE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

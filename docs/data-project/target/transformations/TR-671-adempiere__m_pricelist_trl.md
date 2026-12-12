@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.058dbd
+version: 2.a10f42
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-671 ADEMPIERE__M_PRICELIST_TRL
 
+How `silver_ADEMPIERE.M_PRICELIST_TRL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-671 |
-| Input | `bronze_idem_ADEMPIERE.M_PRICELIST_TRL` (from [ADEMPIERE.M_PRICELIST_TRL](../../source/tables/adempiere.m_pricelist_trl.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_PRICELIST_TRL` (from [ADEMPIERE.M_PRICELIST_TRL](../../source/data-model/m/m_pricelist_trl.md)) |
 | Output | `silver_ADEMPIERE.M_PRICELIST_TRL` — [model page](../../target/silver/tables/adempiere__m_pricelist_trl.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,14 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1521 | `silver_ADEMPIERE.M_PRICELIST_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `M_PRICELIST_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2364 | `silver_ADEMPIERE.M_PRICELIST_TRL` has one row per `AD_LANGUAGE`, `M_PRICELIST_ID`. | unique combination (AD_LANGUAGE, M_PRICELIST_ID): not run |
-| CON-5195 | `ADEMPIERE__M_PRICELIST_TRL`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-5196 | `ADEMPIERE__M_PRICELIST_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-5197 | `ADEMPIERE__M_PRICELIST_TRL`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-5198 | `ADEMPIERE__M_PRICELIST_TRL`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5199 | `ADEMPIERE__M_PRICELIST_TRL`.`M_PRICELIST_ID` references ADEMPIERE__M_PRICELIST."M_PRICELIST_ID". | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID": not run |
-| CON-5200 | `ADEMPIERE__M_PRICELIST_TRL`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-2062 | `silver_ADEMPIERE.M_PRICELIST_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `M_PRICELIST_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2905 | `silver_ADEMPIERE.M_PRICELIST_TRL` has one row per `AD_LANGUAGE`, `M_PRICELIST_ID`. | unique combination (AD_LANGUAGE, M_PRICELIST_ID): not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__M_PRICELIST_TRL`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATEDBY`, `M_PRICELIST_ID`, `UPDATEDBY` (CON-5736 to CON-5741; tests: not run 6).
 
 ## Error handling
 
@@ -64,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_pricelist_trl-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.6050a1
+version: 2.1b9244
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_MESSAGE
 
+The silver table `silver_ADEMPIERE.AD_MESSAGE` holds the source table `ADEMPIERE.AD_MESSAGE` cleaned and typed for use: 14 column(s) checked by 17 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_MESSAGE](../../../source/tables/adempiere.ad_message.md) |
+| Source | [ADEMPIERE.AD_MESSAGE](../../../source/data-model/ad/ad_message.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_MESSAGE` |
 | Relation | `silver_ADEMPIERE.AD_MESSAGE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_MESSAGE.sql` |
@@ -26,44 +28,44 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_MESSAGE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_MESSAGE.AD_MESSAGE_ID](../../../source/tables/adempiere.ad_message.md) | `bronze."ad_message_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_MESSAGE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_message.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_MESSAGE.AD_ORG_ID](../../../source/tables/adempiere.ad_message.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_MESSAGE.ISACTIVE](../../../source/tables/adempiere.ad_message.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_MESSAGE.CREATED](../../../source/tables/adempiere.ad_message.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_MESSAGE.CREATEDBY](../../../source/tables/adempiere.ad_message.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_MESSAGE.UPDATED](../../../source/tables/adempiere.ad_message.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_MESSAGE.UPDATEDBY](../../../source/tables/adempiere.ad_message.md) | `bronze."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.AD_MESSAGE.VALUE](../../../source/tables/adempiere.ad_message.md) | `bronze."value"` |
-| `MSGTEXT` | `varchar` |  | not_null | [ADEMPIERE.AD_MESSAGE.MSGTEXT](../../../source/tables/adempiere.ad_message.md) | `bronze."msgtext"` |
-| `MSGTIP` | `varchar` |  |  | [ADEMPIERE.AD_MESSAGE.MSGTIP](../../../source/tables/adempiere.ad_message.md) | `bronze."msgtip"` |
-| `MSGTYPE` | `varchar` |  | not_null, accepted_values ['E', 'I', 'M'] | [ADEMPIERE.AD_MESSAGE.MSGTYPE](../../../source/tables/adempiere.ad_message.md) | `bronze."msgtype"` |
-| `ENTITYTYPE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_MESSAGE.ENTITYTYPE](../../../source/tables/adempiere.ad_message.md) | `bronze."entitytype"` |
-| `AD_MESSAGE_UU` | `varchar` |  |  | [ADEMPIERE.AD_MESSAGE.AD_MESSAGE_UU](../../../source/tables/adempiere.ad_message.md) | `bronze."ad_message_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_MESSAGE_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_MESSAGE.AD_MESSAGE_ID](../../../source/data-model/ad/ad_message.md) | `bronze."ad_message_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_MESSAGE.AD_CLIENT_ID](../../../source/data-model/ad/ad_message.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_MESSAGE.AD_ORG_ID](../../../source/data-model/ad/ad_message.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_MESSAGE.ISACTIVE](../../../source/data-model/ad/ad_message.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_MESSAGE.CREATED](../../../source/data-model/ad/ad_message.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_MESSAGE.CREATEDBY](../../../source/data-model/ad/ad_message.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_MESSAGE.UPDATED](../../../source/data-model/ad/ad_message.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_MESSAGE.UPDATEDBY](../../../source/data-model/ad/ad_message.md) | `bronze."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.AD_MESSAGE.VALUE](../../../source/data-model/ad/ad_message.md) | `bronze."value"` |
+| `MSGTEXT` | `varchar` | not_null | [ADEMPIERE.AD_MESSAGE.MSGTEXT](../../../source/data-model/ad/ad_message.md) | `bronze."msgtext"` |
+| `MSGTIP` | `varchar` |  | [ADEMPIERE.AD_MESSAGE.MSGTIP](../../../source/data-model/ad/ad_message.md) | `bronze."msgtip"` |
+| `MSGTYPE` | `varchar` | not_null, accepted values `E` Error, `I` Information, `M` Menu | [ADEMPIERE.AD_MESSAGE.MSGTYPE](../../../source/data-model/ad/ad_message.md) | `bronze."msgtype"` |
+| `ENTITYTYPE` | `varchar` | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_MESSAGE.ENTITYTYPE](../../../source/data-model/ad/ad_message.md) | `bronze."entitytype"` |
+| `AD_MESSAGE_UU` | `varchar` |  | [ADEMPIERE.AD_MESSAGE.AD_MESSAGE_UU](../../../source/data-model/ad/ad_message.md) | `bronze."ad_message_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_MESSAGE_ID` | unique | primary-key | the source's primary key | — |
-| `AD_MESSAGE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key MESSAGECLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key MESSAGEORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `MSGTEXT` | not_null | not-null | the source column is NOT NULL | — |
-| `MSGTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `MSGTYPE` | accepted_values ['E', 'I', 'M'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADMESSAGE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_MESSAGE_ID` | unique | primary-key | the source's primary key |
+| `AD_MESSAGE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key MESSAGECLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key MESSAGEORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `MSGTEXT` | not_null | not-null | the source column is NOT NULL |
+| `MSGTYPE` | not_null | not-null | the source column is NOT NULL |
+| `MSGTYPE` | accepted values `E` Error, `I` Information, `M` Menu | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADMESSAGE |
 
 ## SQL
 

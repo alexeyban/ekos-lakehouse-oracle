@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.4b55da
+version: 2.540e2d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # R_REQUESTTYPE
@@ -22,35 +22,37 @@ Application model: `org.compiere.model.X_R_RequestType`, access level 6 - System
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `r_requesttype_id` | numeric(10,0) | PK | yes | Request Type |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `isselfservice` | character(1) |  | yes | Self-Service |  |  |  |
-| `duedatetolerance` | numeric(10,0) |  | yes | Due Date Tolerance |  |  |  |
-| `isemailwhenoverdue` | character(1) |  | yes | EMail when Overdue |  |  |  |
-| `isemailwhendue` | character(1) |  | yes | EMail when Due |  |  |  |
-| `isinvoiced` | character(1) |  |  | Invoiced |  |  |  |
-| `autoduedatedays` | numeric(10,0) |  |  | Auto Due Date Days |  |  |  |
-| `confidentialtype` | character(1) |  | yes | Confidentiality |  |  |  |
-| `isautochangerequest` | character(1) |  | yes | Create Change Request |  |  |  |
-| `isconfidentialinfo` | character(1) |  | yes | Confidential Info |  |  |  |
-| `r_statuscategory_id` | numeric(10,0) |  | yes | Status Category | [R_STATUSCATEGORY](../../../source/data-model/r/r_statuscategory.md) |  |  |
-| `isindexed` | character(1) |  | yes | Indexed |  |  |  |
-| `r_requesttype_uu` | character varying(36) |  |  | R_RequestType_UU |  |  |  |
-| `headercolor` | character varying(7) |  |  | Header Color |  |  |  |
-| `contentcolor` | character varying(7) |  |  | Content Color |  |  |  |
+25 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `r_requesttype_id` | Request Type | numeric(10,0) | yes |  | Type of request (e.g. Inquiry, Complaint, ..) |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `isdefault` | Default | character(1) | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `isselfservice` | Self-Service | character(1) | yes | `Y` yes, `N` no | This is a Self-Service entry or this entry can be changed via Self-Service; default `'Y'::bpchar` |
+| `duedatetolerance` | Due Date Tolerance | numeric(10,0) | yes |  | Tolerance in days between the Date Next Action and the date the request is regarded as overdue; default `7` |
+| `isemailwhenoverdue` | EMail when Overdue | character(1) | yes | `Y` yes, `N` no | Send EMail when Request becomes overdue; named like personal data (email) but a yes/no flag; default `'N'::bpchar` |
+| `isemailwhendue` | EMail when Due | character(1) | yes | `Y` yes, `N` no | Send EMail when Request becomes due; named like personal data (email) but a yes/no flag; default `'N'::bpchar` |
+| `isinvoiced` | Invoiced | character(1) |  | `Y` yes, `N` no | Is this invoiced? |
+| `autoduedatedays` | Auto Due Date Days | numeric(10,0) |  |  | Automatic Due Date Days |
+| `confidentialtype` | Confidentiality | character(1) | yes | `A` Public Information, `C` Partner Confidential, `I` Internal, [1 more](#codes) | Type of Confidentiality; default `'C'::bpchar` |
+| `isautochangerequest` | Create Change Request | character(1) | yes | `Y` yes, `N` no | Automatically create BOM (Engineering) Change Request; default `'N'::bpchar` |
+| `isconfidentialinfo` | Confidential Info | character(1) | yes | `Y` yes, `N` no | Can enter confidential information; default `'N'::bpchar` |
+| `r_statuscategory_id` | Status Category | numeric(10,0) | yes |  | Request Status Category |
+| `isindexed` | Indexed | character(1) | yes | `Y` yes, `N` no | Index the document for the internal search engine; default `'Y'::bpchar` |
+| `r_requesttype_uu` | R_RequestType_UU | character varying(36) |  |  | R_RequestType_UU; default `NULL::character varying` |
+| `headercolor` | Header Color | character varying(7) |  |  | Header color of calendar dashlet; default `NULL::character varying` |
+| `contentcolor` | Content Color | character varying(7) |  |  | Content color of calendar dashlet; default `NULL::character varying` |
+
+key is given for 2 of 25 rows only: `r_requesttype_id` (PK); `r_statuscategory_id` (→ [R_STATUSCATEGORY](../../../source/data-model/r/r_statuscategory.md)).
 
 ## Check constraints
 
@@ -94,6 +96,17 @@ erDiagram
   R_STATUSCATEGORY ||--o{ R_REQUESTTYPE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `CONFIDENTIALTYPE` | `A` | Public Information |
+| `CONFIDENTIALTYPE` | `C` | Partner Confidential |
+| `CONFIDENTIALTYPE` | `I` | Internal |
+| `CONFIDENTIALTYPE` | `P` | Private Information |
+
 ## How it changes
 
 - updates: **po_only**
@@ -106,11 +119,11 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.server` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.server` | read |
+| component | `org.adempiere.ui.zk` | read |
 
 ## Schema history
 
@@ -134,8 +147,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | CONTENTCOLOR | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.r_requesttype.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

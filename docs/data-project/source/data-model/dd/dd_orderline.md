@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.5dd682
+version: 2.eff75f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # DD_ORDERLINE
@@ -22,53 +22,55 @@ Application model: `org.eevolution.model.X_DD_OrderLine`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `qtyintransit` | numeric |  |  | Qty In Transit |  |  |  |
-| `qtyordered` | numeric |  | yes | Ordered Quantity |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `dd_order_id` | numeric(10,0) |  | yes | Distribution Order | [DD_ORDER](../../../source/data-model/dd/dd_order.md) |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_uom_id` | numeric(10,0) |  | yes | UOM | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `confirmedqty` | numeric |  |  | Confirmed Quantity |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `dd_orderline_id` | numeric(10,0) | PK | yes | Distribution Order Line |  |  |  |
-| `datedelivered` | timestamp without time zone |  |  | Date Delivered |  |  |  |
-| `dateordered` | timestamp without time zone |  |  | Date Ordered |  |  |  |
-| `datepromised` | timestamp without time zone |  |  | Date Promised |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `freightamt` | numeric |  |  | Freight Amount |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `isdescription` | character(1) |  | yes | Description Only |  |  |  |
-| `isinvoiced` | character(1) |  | yes | Invoiced |  |  |  |
-| `linenetamt` | numeric |  |  | Line Amount |  |  |  |
-| `m_attributesetinstanceto_id` | numeric(10,0) |  |  | Attribute Set Instance To | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `m_attributesetinstance_id` | numeric(10,0) |  |  | Attribute Set Instance | [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  |  |
-| `m_locatorto_id` | numeric(10,0) |  | yes | Locator To | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `m_locator_id` | numeric(10,0) |  | yes | Locator | [M_LOCATOR](../../../source/data-model/m/m_locator.md) |  |  |
-| `pickedqty` | numeric |  |  | Picked Quantity |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `qtydelivered` | numeric |  |  | Delivered Quantity |  |  |  |
-| `qtyentered` | numeric |  | yes | Quantity |  |  |  |
-| `qtyreserved` | numeric |  |  | Reserved Quantity |  |  |  |
-| `scrappedqty` | numeric |  |  | Scrapped Quantity |  |  |  |
-| `targetqty` | numeric |  |  | Target Quantity |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `m_shipper_id` | numeric(10,0) |  |  | Shipper | [M_SHIPPER](../../../source/data-model/m/m_shipper.md) |  |  |
-| `dd_orderline_uu` | character varying(36) |  |  | DD_OrderLine_UU |  |  |  |
+43 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `line` | Line No | numeric(10,0) |  | yes | Unique line for this document |
+| `qtyintransit` | Qty In Transit | numeric |  |  | Qty In Transit |
+| `qtyordered` | Ordered Quantity | numeric |  | yes | Ordered Quantity |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  | Product, Service, Item |
+| `dd_order_id` | Distribution Order | numeric(10,0) | → [DD_ORDER](../../../source/data-model/dd/dd_order.md) | yes | Distribution Order |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  | Additional document charges |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  | Financial Project |
+| `c_uom_id` | UOM | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) | yes | Unit of Measure |
+| `confirmedqty` | Confirmed Quantity | numeric |  |  | Confirmation of a received quantity |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `dd_orderline_id` | Distribution Order Line | numeric(10,0) | PK | yes | Distribution Order Line |
+| `datedelivered` | Date Delivered | timestamp without time zone |  |  | Date when the product was delivered |
+| `dateordered` | Date Ordered | timestamp without time zone |  |  | Date of Order |
+| `datepromised` | Date Promised | timestamp without time zone |  |  | Date Order was promised |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `freightamt` | Freight Amount | numeric |  |  | Freight Amount |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `isdescription` | Description Only | character(1) |  | yes | if true, the line is just description and no transaction; default `'N'::bpchar` |
+| `isinvoiced` | Invoiced | character(1) |  | yes | Is this invoiced? |
+| `linenetamt` | Line Amount | numeric |  |  | Line Extended Amount (Quantity * Actual Price) without Freight and Charges |
+| `m_attributesetinstanceto_id` | Attribute Set Instance To | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) (code) |  | Target Product Attribute Set Instance |
+| `m_attributesetinstance_id` | Attribute Set Instance | numeric(10,0) | → [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) |  | Product Attribute Set Instance |
+| `m_locatorto_id` | Locator To | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) (code) | yes | Location inventory is moved to |
+| `m_locator_id` | Locator | numeric(10,0) | → [M_LOCATOR](../../../source/data-model/m/m_locator.md) | yes | Warehouse Locator |
+| `pickedqty` | Picked Quantity | numeric |  |  | Picked Quantity |
+| `processed` | Processed | character(1) |  | yes | The document has been processed |
+| `qtydelivered` | Delivered Quantity | numeric |  |  | Delivered Quantity |
+| `qtyentered` | Quantity | numeric |  | yes | The Quantity Entered is based on the selected UoM |
+| `qtyreserved` | Reserved Quantity | numeric |  |  | Reserved Quantity |
+| `scrappedqty` | Scrapped Quantity | numeric |  |  | The Quantity scrapped due to QA issues; default `(0)::numeric` |
+| `targetqty` | Target Quantity | numeric |  |  | Target Movement Quantity |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  | User defined list element #1 |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  | User defined list element #2 |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) |  | Performing or initiating organization |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  | Business Activity |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  | Marketing Campaign |
+| `m_shipper_id` | Shipper | numeric(10,0) | → [M_SHIPPER](../../../source/data-model/m/m_shipper.md) |  | Method or manner of product delivery; default `NULL::numeric` |
+| `dd_orderline_uu` | DD_OrderLine_UU | character varying(36) |  |  | DD_OrderLine_UU; default `NULL::character varying` |
+
+values is given for 4 of 43 rows only: `isactive` (`Y` yes, `N` no); `isdescription` (`Y` yes, `N` no); `isinvoiced` (`Y` yes, `N` no); `processed` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -83,20 +85,22 @@ Application model: `org.eevolution.model.X_DD_OrderLine`, access level 1 - Org.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | dd_orderline.ad_orgtrx_id → ad_org.ad_org_id | NO ACTION |
-| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | dd_orderline.c_activity_id → c_activity.c_activity_id | NO ACTION |
-| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | dd_orderline.c_campaign_id → c_campaign.c_campaign_id | NO ACTION |
-| [C_CHARGE](../../../source/data-model/c/c_charge.md) | dd_orderline.c_charge_id → c_charge.c_charge_id | NO ACTION |
-| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | dd_orderline.user1_id → c_elementvalue.c_elementvalue_id | NO ACTION |
-| [C_PROJECT](../../../source/data-model/c/c_project.md) | dd_orderline.c_project_id → c_project.c_project_id | NO ACTION |
-| [C_UOM](../../../source/data-model/c/c_uom.md) | dd_orderline.c_uom_id → c_uom.c_uom_id | NO ACTION |
-| [DD_ORDER](../../../source/data-model/dd/dd_order.md) | dd_orderline.dd_order_id → dd_order.dd_order_id | NO ACTION |
-| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | dd_orderline.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id | NO ACTION |
-| [M_LOCATOR](../../../source/data-model/m/m_locator.md) | dd_orderline.m_locator_id → m_locator.m_locator_id | NO ACTION |
-| [M_PRODUCT](../../../source/data-model/m/m_product.md) | dd_orderline.m_product_id → m_product.m_product_id | NO ACTION |
-| [M_SHIPPER](../../../source/data-model/m/m_shipper.md) | dd_orderline.m_shipper_id → m_shipper.m_shipper_id | NO ACTION |
+on delete: NO ACTION (all 12 rows).
+
+| table | columns |
+|---|---|
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | dd_orderline.ad_orgtrx_id → ad_org.ad_org_id |
+| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | dd_orderline.c_activity_id → c_activity.c_activity_id |
+| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | dd_orderline.c_campaign_id → c_campaign.c_campaign_id |
+| [C_CHARGE](../../../source/data-model/c/c_charge.md) | dd_orderline.c_charge_id → c_charge.c_charge_id |
+| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | dd_orderline.user1_id → c_elementvalue.c_elementvalue_id |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | dd_orderline.c_project_id → c_project.c_project_id |
+| [C_UOM](../../../source/data-model/c/c_uom.md) | dd_orderline.c_uom_id → c_uom.c_uom_id |
+| [DD_ORDER](../../../source/data-model/dd/dd_order.md) | dd_orderline.dd_order_id → dd_order.dd_order_id |
+| [M_ATTRIBUTESETINSTANCE](../../../source/data-model/m/m_attributesetinstance.md) | dd_orderline.m_attributesetinstance_id → m_attributesetinstance.m_attributesetinstance_id |
+| [M_LOCATOR](../../../source/data-model/m/m_locator.md) | dd_orderline.m_locator_id → m_locator.m_locator_id |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | dd_orderline.m_product_id → m_product.m_product_id |
+| [M_SHIPPER](../../../source/data-model/m/m_shipper.md) | dd_orderline.m_shipper_id → m_shipper.m_shipper_id |
 
 **Declared — referenced by**
 
@@ -135,37 +139,36 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| routine | `m_movement_candidate_v` | read |  |  |
-| routine | `rv_dd_orderdetail` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read |
+| routine | `m_movement_candidate_v` | read |
+| routine | `rv_dd_orderdetail` | read |
 
 ## Schema history
 
 46 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.dd_orderline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

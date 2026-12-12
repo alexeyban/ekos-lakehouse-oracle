@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.5c17df
+version: 2.cf17b3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_COUNTRY
 
+The silver table `silver_ADEMPIERE.C_COUNTRY` holds the source table `ADEMPIERE.C_COUNTRY` cleaned and typed for use: 43 column(s) checked by 22 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_COUNTRY](../../../source/tables/adempiere.c_country.md) |
+| Source | [ADEMPIERE.C_COUNTRY](../../../source/data-model/c/c_country.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_COUNTRY` |
 | Relation | `silver_ADEMPIERE.C_COUNTRY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_COUNTRY.sql` |
@@ -26,78 +28,80 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_COUNTRY_ID` | `bigint` |  | unique, not_null, relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | [ADEMPIERE.C_COUNTRY.C_COUNTRY_ID](../../../source/tables/adempiere.c_country.md) | `latest."c_country_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_COUNTRY.AD_CLIENT_ID](../../../source/tables/adempiere.c_country.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_COUNTRY.AD_ORG_ID](../../../source/tables/adempiere.c_country.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_COUNTRY.ISACTIVE](../../../source/tables/adempiere.c_country.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_COUNTRY.CREATED](../../../source/tables/adempiere.c_country.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_COUNTRY.CREATEDBY](../../../source/tables/adempiere.c_country.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_COUNTRY.UPDATED](../../../source/tables/adempiere.c_country.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_COUNTRY.UPDATEDBY](../../../source/tables/adempiere.c_country.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_COUNTRY.NAME](../../../source/tables/adempiere.c_country.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.DESCRIPTION](../../../source/tables/adempiere.c_country.md) | `latest."description"` |
-| `COUNTRYCODE` | `varchar` | ISO 3166 2Character code | not_null | [ADEMPIERE.C_COUNTRY.COUNTRYCODE](../../../source/tables/adempiere.c_country.md) | `latest."countrycode"` |
-| `HASREGION` | `boolean` |  | not_null | [ADEMPIERE.C_COUNTRY.HASREGION](../../../source/tables/adempiere.c_country.md) | `CASE latest."hasregion" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `REGIONNAME` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.REGIONNAME](../../../source/tables/adempiere.c_country.md) | `latest."regionname"` |
-| `EXPRESSIONPHONE` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONPHONE](../../../source/tables/adempiere.c_country.md) | `latest."expressionphone"` |
-| `DISPLAYSEQUENCE` | `varchar` |  | not_null | [ADEMPIERE.C_COUNTRY.DISPLAYSEQUENCE](../../../source/tables/adempiere.c_country.md) | `latest."displaysequence"` |
-| `EXPRESSIONPOSTAL` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONPOSTAL](../../../source/tables/adempiere.c_country.md) | `latest."expressionpostal"` |
-| `HASPOSTAL_ADD` | `boolean` |  | not_null | [ADEMPIERE.C_COUNTRY.HASPOSTAL_ADD](../../../source/tables/adempiere.c_country.md) | `CASE latest."haspostal_add" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `EXPRESSIONPOSTAL_ADD` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONPOSTAL_ADD](../../../source/tables/adempiere.c_country.md) | `latest."expressionpostal_add"` |
-| `AD_LANGUAGE` | `varchar` |  | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.C_COUNTRY.AD_LANGUAGE](../../../source/tables/adempiere.c_country.md) | `latest."ad_language"` |
-| `C_CURRENCY_ID` | `bigint` |  | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | [ADEMPIERE.C_COUNTRY.C_CURRENCY_ID](../../../source/tables/adempiere.c_country.md) | `latest."c_currency_id"` |
-| `DISPLAYSEQUENCELOCAL` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.DISPLAYSEQUENCELOCAL](../../../source/tables/adempiere.c_country.md) | `latest."displaysequencelocal"` |
-| `ISADDRESSLINESREVERSE` | `boolean` |  | not_null | [ADEMPIERE.C_COUNTRY.ISADDRESSLINESREVERSE](../../../source/tables/adempiere.c_country.md) | `CASE latest."isaddresslinesreverse" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISADDRESSLINESLOCALREVERSE` | `boolean` |  | not_null | [ADEMPIERE.C_COUNTRY.ISADDRESSLINESLOCALREVERSE](../../../source/tables/adempiere.c_country.md) | `CASE latest."isaddresslineslocalreverse" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `EXPRESSIONBANKROUTINGNO` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONBANKROUTINGNO](../../../source/tables/adempiere.c_country.md) | `latest."expressionbankroutingno"` |
-| `EXPRESSIONBANKACCOUNTNO` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONBANKACCOUNTNO](../../../source/tables/adempiere.c_country.md) | `latest."expressionbankaccountno"` |
-| `MEDIASIZE` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.MEDIASIZE](../../../source/tables/adempiere.c_country.md) | `latest."mediasize"` |
-| `ISPOSTCODELOOKUP` | `boolean` |  | not_null | [ADEMPIERE.C_COUNTRY.ISPOSTCODELOOKUP](../../../source/tables/adempiere.c_country.md) | `CASE latest."ispostcodelookup" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `LOOKUPCLASSNAME` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.LOOKUPCLASSNAME](../../../source/tables/adempiere.c_country.md) | `latest."lookupclassname"` |
-| `LOOKUPCLIENTID` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.LOOKUPCLIENTID](../../../source/tables/adempiere.c_country.md) | `latest."lookupclientid"` |
-| `LOOKUPPASSWORD` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.LOOKUPPASSWORD](../../../source/tables/adempiere.c_country.md) | `latest."lookuppassword"` |
-| `LOOKUPURL` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.LOOKUPURL](../../../source/tables/adempiere.c_country.md) | `latest."lookupurl"` |
-| `ALLOWCITIESOUTOFLIST` | `boolean` |  |  | [ADEMPIERE.C_COUNTRY.ALLOWCITIESOUTOFLIST](../../../source/tables/adempiere.c_country.md) | `CASE latest."allowcitiesoutoflist" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CAPTURESEQUENCE` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.CAPTURESEQUENCE](../../../source/tables/adempiere.c_country.md) | `latest."capturesequence"` |
-| `C_COUNTRY_UU` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.C_COUNTRY_UU](../../../source/tables/adempiere.c_country.md) | `latest."c_country_uu"` |
-| `PLACEHOLDERADDRESS1` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS1](../../../source/tables/adempiere.c_country.md) | `latest."placeholderaddress1"` |
-| `PLACEHOLDERADDRESS2` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS2](../../../source/tables/adempiere.c_country.md) | `latest."placeholderaddress2"` |
-| `PLACEHOLDERADDRESS3` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS3](../../../source/tables/adempiere.c_country.md) | `latest."placeholderaddress3"` |
-| `PLACEHOLDERADDRESS4` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS4](../../../source/tables/adempiere.c_country.md) | `latest."placeholderaddress4"` |
-| `PLACEHOLDERADDRESS5` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS5](../../../source/tables/adempiere.c_country.md) | `latest."placeholderaddress5"` |
-| `PLACEHOLDERCITY` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERCITY](../../../source/tables/adempiere.c_country.md) | `latest."placeholdercity"` |
-| `PLACEHOLDERCOMMENTS` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERCOMMENTS](../../../source/tables/adempiere.c_country.md) | `latest."placeholdercomments"` |
-| `PLACEHOLDERPOSTAL` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERPOSTAL](../../../source/tables/adempiere.c_country.md) | `latest."placeholderpostal"` |
-| `PLACEHOLDERPOSTAL_ADD` | `varchar` |  |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERPOSTAL_ADD](../../../source/tables/adempiere.c_country.md) | `latest."placeholderpostal_add"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_COUNTRY_ID` | `bigint` | unique, not_null, relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | [ADEMPIERE.C_COUNTRY.C_COUNTRY_ID](../../../source/data-model/c/c_country.md) | `latest."c_country_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_COUNTRY.AD_CLIENT_ID](../../../source/data-model/c/c_country.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_COUNTRY.AD_ORG_ID](../../../source/data-model/c/c_country.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_COUNTRY.ISACTIVE](../../../source/data-model/c/c_country.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_COUNTRY.CREATED](../../../source/data-model/c/c_country.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_COUNTRY.CREATEDBY](../../../source/data-model/c/c_country.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_COUNTRY.UPDATED](../../../source/data-model/c/c_country.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_COUNTRY.UPDATEDBY](../../../source/data-model/c/c_country.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_COUNTRY.NAME](../../../source/data-model/c/c_country.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_COUNTRY.DESCRIPTION](../../../source/data-model/c/c_country.md) | `latest."description"` |
+| `COUNTRYCODE` | `varchar` | not_null | [ADEMPIERE.C_COUNTRY.COUNTRYCODE](../../../source/data-model/c/c_country.md) | `latest."countrycode"` |
+| `HASREGION` | `boolean` | not_null | [ADEMPIERE.C_COUNTRY.HASREGION](../../../source/data-model/c/c_country.md) | `CASE latest."hasregion" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `REGIONNAME` | `varchar` |  | [ADEMPIERE.C_COUNTRY.REGIONNAME](../../../source/data-model/c/c_country.md) | `latest."regionname"` |
+| `EXPRESSIONPHONE` | `varchar` |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONPHONE](../../../source/data-model/c/c_country.md) | `latest."expressionphone"` |
+| `DISPLAYSEQUENCE` | `varchar` | not_null | [ADEMPIERE.C_COUNTRY.DISPLAYSEQUENCE](../../../source/data-model/c/c_country.md) | `latest."displaysequence"` |
+| `EXPRESSIONPOSTAL` | `varchar` |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONPOSTAL](../../../source/data-model/c/c_country.md) | `latest."expressionpostal"` |
+| `HASPOSTAL_ADD` | `boolean` | not_null | [ADEMPIERE.C_COUNTRY.HASPOSTAL_ADD](../../../source/data-model/c/c_country.md) | `CASE latest."haspostal_add" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `EXPRESSIONPOSTAL_ADD` | `varchar` |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONPOSTAL_ADD](../../../source/data-model/c/c_country.md) | `latest."expressionpostal_add"` |
+| `AD_LANGUAGE` | `varchar` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.C_COUNTRY.AD_LANGUAGE](../../../source/data-model/c/c_country.md) | `latest."ad_language"` |
+| `C_CURRENCY_ID` | `bigint` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | [ADEMPIERE.C_COUNTRY.C_CURRENCY_ID](../../../source/data-model/c/c_country.md) | `latest."c_currency_id"` |
+| `DISPLAYSEQUENCELOCAL` | `varchar` |  | [ADEMPIERE.C_COUNTRY.DISPLAYSEQUENCELOCAL](../../../source/data-model/c/c_country.md) | `latest."displaysequencelocal"` |
+| `ISADDRESSLINESREVERSE` | `boolean` | not_null | [ADEMPIERE.C_COUNTRY.ISADDRESSLINESREVERSE](../../../source/data-model/c/c_country.md) | `CASE latest."isaddresslinesreverse" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISADDRESSLINESLOCALREVERSE` | `boolean` | not_null | [ADEMPIERE.C_COUNTRY.ISADDRESSLINESLOCALREVERSE](../../../source/data-model/c/c_country.md) | `CASE latest."isaddresslineslocalreverse" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `EXPRESSIONBANKROUTINGNO` | `varchar` |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONBANKROUTINGNO](../../../source/data-model/c/c_country.md) | `latest."expressionbankroutingno"` |
+| `EXPRESSIONBANKACCOUNTNO` | `varchar` |  | [ADEMPIERE.C_COUNTRY.EXPRESSIONBANKACCOUNTNO](../../../source/data-model/c/c_country.md) | `latest."expressionbankaccountno"` |
+| `MEDIASIZE` | `varchar` |  | [ADEMPIERE.C_COUNTRY.MEDIASIZE](../../../source/data-model/c/c_country.md) | `latest."mediasize"` |
+| `ISPOSTCODELOOKUP` | `boolean` | not_null | [ADEMPIERE.C_COUNTRY.ISPOSTCODELOOKUP](../../../source/data-model/c/c_country.md) | `CASE latest."ispostcodelookup" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `LOOKUPCLASSNAME` | `varchar` |  | [ADEMPIERE.C_COUNTRY.LOOKUPCLASSNAME](../../../source/data-model/c/c_country.md) | `latest."lookupclassname"` |
+| `LOOKUPCLIENTID` | `varchar` |  | [ADEMPIERE.C_COUNTRY.LOOKUPCLIENTID](../../../source/data-model/c/c_country.md) | `latest."lookupclientid"` |
+| `LOOKUPPASSWORD` | `varchar` |  | [ADEMPIERE.C_COUNTRY.LOOKUPPASSWORD](../../../source/data-model/c/c_country.md) | `latest."lookuppassword"` |
+| `LOOKUPURL` | `varchar` |  | [ADEMPIERE.C_COUNTRY.LOOKUPURL](../../../source/data-model/c/c_country.md) | `latest."lookupurl"` |
+| `ALLOWCITIESOUTOFLIST` | `boolean` |  | [ADEMPIERE.C_COUNTRY.ALLOWCITIESOUTOFLIST](../../../source/data-model/c/c_country.md) | `CASE latest."allowcitiesoutoflist" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CAPTURESEQUENCE` | `varchar` |  | [ADEMPIERE.C_COUNTRY.CAPTURESEQUENCE](../../../source/data-model/c/c_country.md) | `latest."capturesequence"` |
+| `C_COUNTRY_UU` | `varchar` |  | [ADEMPIERE.C_COUNTRY.C_COUNTRY_UU](../../../source/data-model/c/c_country.md) | `latest."c_country_uu"` |
+| `PLACEHOLDERADDRESS1` | `varchar` |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS1](../../../source/data-model/c/c_country.md) | `latest."placeholderaddress1"` |
+| `PLACEHOLDERADDRESS2` | `varchar` |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS2](../../../source/data-model/c/c_country.md) | `latest."placeholderaddress2"` |
+| `PLACEHOLDERADDRESS3` | `varchar` |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS3](../../../source/data-model/c/c_country.md) | `latest."placeholderaddress3"` |
+| `PLACEHOLDERADDRESS4` | `varchar` |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS4](../../../source/data-model/c/c_country.md) | `latest."placeholderaddress4"` |
+| `PLACEHOLDERADDRESS5` | `varchar` |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERADDRESS5](../../../source/data-model/c/c_country.md) | `latest."placeholderaddress5"` |
+| `PLACEHOLDERCITY` | `varchar` |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERCITY](../../../source/data-model/c/c_country.md) | `latest."placeholdercity"` |
+| `PLACEHOLDERCOMMENTS` | `varchar` |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERCOMMENTS](../../../source/data-model/c/c_country.md) | `latest."placeholdercomments"` |
+| `PLACEHOLDERPOSTAL` | `varchar` |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERPOSTAL](../../../source/data-model/c/c_country.md) | `latest."placeholderpostal"` |
+| `PLACEHOLDERPOSTAL_ADD` | `varchar` |  | [ADEMPIERE.C_COUNTRY.PLACEHOLDERPOSTAL_ADD](../../../source/data-model/c/c_country.md) | `latest."placeholderpostal_add"` |
+
+Description is given for 1 of 43 rows only: `COUNTRYCODE` (ISO 3166 2Character code).
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_COUNTRY_ID` | unique | primary-key | the source's primary key | — |
-| `C_COUNTRY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_COUNTRY_ID` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | foreign-key | foreign key CCOUNTRY_CCOUNTRY | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_COUNTRYCLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_COUNTRYORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `COUNTRYCODE` | not_null | not-null | the source column is NOT NULL | — |
-| `HASREGION` | not_null | not-null | the source column is NOT NULL | — |
-| `DISPLAYSEQUENCE` | not_null | not-null | the source column is NOT NULL | — |
-| `HASPOSTAL_ADD` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_CCOUNTRY | — |
-| `C_CURRENCY_ID` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | foreign-key | foreign key CCURRENCY_CCOUNTRY | — |
-| `ISADDRESSLINESREVERSE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISADDRESSLINESLOCALREVERSE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISPOSTCODELOOKUP` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_COUNTRY_ID` | unique | primary-key | the source's primary key |
+| `C_COUNTRY_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_COUNTRY_ID` | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID" | foreign-key | foreign key CCOUNTRY_CCOUNTRY |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_COUNTRYCLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_COUNTRYORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `COUNTRYCODE` | not_null | not-null | the source column is NOT NULL |
+| `HASREGION` | not_null | not-null | the source column is NOT NULL |
+| `DISPLAYSEQUENCE` | not_null | not-null | the source column is NOT NULL |
+| `HASPOSTAL_ADD` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_CCOUNTRY |
+| `C_CURRENCY_ID` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | foreign-key | foreign key CCURRENCY_CCOUNTRY |
+| `ISADDRESSLINESREVERSE` | not_null | not-null | the source column is NOT NULL |
+| `ISADDRESSLINESLOCALREVERSE` | not_null | not-null | the source column is NOT NULL |
+| `ISPOSTCODELOOKUP` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

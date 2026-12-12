@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.237b27
+version: 2.7baf36
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_TREEBAR
@@ -22,23 +22,23 @@ Application model: `?`, access level 7 - System - Client - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_tree_id` | numeric(10,0) | PK | yes | Tree | [AD_TREE](../../../source/data-model/ad/ad_tree.md) |  |  |
-| `ad_user_id` | numeric(10,0) | PK | yes | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `node_id` | numeric(10,0) | PK | yes | Node |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Client |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_treebar_uu` | character varying(36) |  |  | AD_TreeBar_UU |  |  |  |
-| `isfavourite` | character(1) |  | yes | Favourite |  |  |  |
-| `loginopenseqno` | numeric(10,0) |  |  | Login automatic open sequence |  |  |  |
+13 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_tree_id` | Tree | numeric(10,0) | PK → [AD_TREE](../../../source/data-model/ad/ad_tree.md) | yes |  | Identifies a Tree |
+| `ad_user_id` | User/Contact | numeric(10,0) | PK → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  | User within the system - Internal or Business Partner Contact |
+| `node_id` | Node | numeric(10,0) | PK | yes |  |  |
+| `ad_client_id` | Client | numeric(10,0) |  | yes |  | Client/Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within client |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `ad_treebar_uu` | AD_TreeBar_UU | character varying(36) |  |  |  | default `NULL::character varying` |
+| `isfavourite` | Favourite | character(1) |  | yes | `Y` yes, `N` no | This record is a favourite; default `'Y'::bpchar` |
+| `loginopenseqno` | Login automatic open sequence | numeric(10,0) |  |  |  | Determine the order items will be automatically opened when user logs in; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -102,8 +102,7 @@ erDiagram
 |---|---|---|
 | `model_column_missing` | `columns.AD_Menu_ID` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_treebar.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

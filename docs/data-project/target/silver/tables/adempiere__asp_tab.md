@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c58359
+version: 2.3b205e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__ASP_TAB
 
+The silver table `silver_ADEMPIERE.ASP_TAB` holds the source table `ADEMPIERE.ASP_TAB` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.ASP_TAB](../../../source/tables/adempiere.asp_tab.md) |
+| Source | [ADEMPIERE.ASP_TAB](../../../source/data-model/asp/asp_tab.md) |
 | Bronze | `bronze_idem_ADEMPIERE.ASP_TAB` |
 | Relation | `silver_ADEMPIERE.ASP_TAB` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__ASP_TAB.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.ASP_TAB.AD_CLIENT_ID](../../../source/tables/adempiere.asp_tab.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.ASP_TAB.AD_ORG_ID](../../../source/tables/adempiere.asp_tab.md) | `latest."ad_org_id"` |
-| `AD_TAB_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TAB."AD_TAB_ID" | [ADEMPIERE.ASP_TAB.AD_TAB_ID](../../../source/tables/adempiere.asp_tab.md) | `latest."ad_tab_id"` |
-| `ASP_STATUS` | `varchar` |  | not_null, accepted_values ['H', 'S', 'U'] | [ADEMPIERE.ASP_TAB.ASP_STATUS](../../../source/tables/adempiere.asp_tab.md) | `latest."asp_status"` |
-| `ALLFIELDS` | `boolean` |  |  | [ADEMPIERE.ASP_TAB.ALLFIELDS](../../../source/tables/adempiere.asp_tab.md) | `CASE latest."allfields" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.ASP_TAB.CREATED](../../../source/tables/adempiere.asp_tab.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.ASP_TAB.CREATEDBY](../../../source/tables/adempiere.asp_tab.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.ASP_TAB.ISACTIVE](../../../source/tables/adempiere.asp_tab.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `PROCESSING` | `boolean` |  |  | [ADEMPIERE.ASP_TAB.PROCESSING](../../../source/tables/adempiere.asp_tab.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.ASP_TAB.UPDATED](../../../source/tables/adempiere.asp_tab.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.ASP_TAB.UPDATEDBY](../../../source/tables/adempiere.asp_tab.md) | `latest."updatedby"` |
-| `ASP_TAB_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.ASP_TAB.ASP_TAB_ID](../../../source/tables/adempiere.asp_tab.md) | `latest."asp_tab_id"` |
-| `ASP_WINDOW_ID` | `bigint` |  | relationships → ADEMPIERE__ASP_WINDOW."ASP_WINDOW_ID" | [ADEMPIERE.ASP_TAB.ASP_WINDOW_ID](../../../source/tables/adempiere.asp_tab.md) | `latest."asp_window_id"` |
-| `ASP_TAB_UU` | `varchar` |  |  | [ADEMPIERE.ASP_TAB.ASP_TAB_UU](../../../source/tables/adempiere.asp_tab.md) | `latest."asp_tab_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.ASP_TAB.AD_CLIENT_ID](../../../source/data-model/asp/asp_tab.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.ASP_TAB.AD_ORG_ID](../../../source/data-model/asp/asp_tab.md) | `latest."ad_org_id"` |
+| `AD_TAB_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TAB."AD_TAB_ID" | [ADEMPIERE.ASP_TAB.AD_TAB_ID](../../../source/data-model/asp/asp_tab.md) | `latest."ad_tab_id"` |
+| `ASP_STATUS` | `varchar` | not_null, accepted values `H` Hide, `S` Show, `U` Undefined | [ADEMPIERE.ASP_TAB.ASP_STATUS](../../../source/data-model/asp/asp_tab.md) | `latest."asp_status"` |
+| `ALLFIELDS` | `boolean` |  | [ADEMPIERE.ASP_TAB.ALLFIELDS](../../../source/data-model/asp/asp_tab.md) | `CASE latest."allfields" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.ASP_TAB.CREATED](../../../source/data-model/asp/asp_tab.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.ASP_TAB.CREATEDBY](../../../source/data-model/asp/asp_tab.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.ASP_TAB.ISACTIVE](../../../source/data-model/asp/asp_tab.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `PROCESSING` | `boolean` |  | [ADEMPIERE.ASP_TAB.PROCESSING](../../../source/data-model/asp/asp_tab.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.ASP_TAB.UPDATED](../../../source/data-model/asp/asp_tab.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.ASP_TAB.UPDATEDBY](../../../source/data-model/asp/asp_tab.md) | `latest."updatedby"` |
+| `ASP_TAB_ID` | `bigint` | unique, not_null | [ADEMPIERE.ASP_TAB.ASP_TAB_ID](../../../source/data-model/asp/asp_tab.md) | `latest."asp_tab_id"` |
+| `ASP_WINDOW_ID` | `bigint` | relationships → ADEMPIERE__ASP_WINDOW."ASP_WINDOW_ID" | [ADEMPIERE.ASP_TAB.ASP_WINDOW_ID](../../../source/data-model/asp/asp_tab.md) | `latest."asp_window_id"` |
+| `ASP_TAB_UU` | `varchar` |  | [ADEMPIERE.ASP_TAB.ASP_TAB_UU](../../../source/data-model/asp/asp_tab.md) | `latest."asp_tab_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TAB_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TAB_ID` | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID" | foreign-key | foreign key ADTAB_ASPTAB | — |
-| `ASP_STATUS` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_STATUS` | accepted_values ['H', 'S', 'U'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_TAB_ID` | unique | primary-key | the source's primary key | — |
-| `ASP_TAB_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_WINDOW_ID` | relationships → ADEMPIERE__ASP_WINDOW."ASP_WINDOW_ID" | foreign-key | foreign key ASPWINDOW_ASPTAB | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TAB_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TAB_ID` | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID" | foreign-key | foreign key ADTAB_ASPTAB |
+| `ASP_STATUS` | not_null | not-null | the source column is NOT NULL |
+| `ASP_STATUS` | accepted values `H` Hide, `S` Show, `U` Undefined | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ASP_TAB_ID` | unique | primary-key | the source's primary key |
+| `ASP_TAB_ID` | not_null | not-null | the source column is NOT NULL |
+| `ASP_WINDOW_ID` | relationships → ADEMPIERE__ASP_WINDOW."ASP_WINDOW_ID" | foreign-key | foreign key ASPWINDOW_ASPTAB |
 
 ## SQL
 

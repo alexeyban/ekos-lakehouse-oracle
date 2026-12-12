@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e188ea
+version: 2.78054f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-800 ADEMPIERE__R_REQUESTACTION
 
+How `silver_ADEMPIERE.R_REQUESTACTION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-800 |
-| Input | `bronze_idem_ADEMPIERE.R_REQUESTACTION` (from [ADEMPIERE.R_REQUESTACTION](../../source/tables/adempiere.r_requestaction.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_REQUESTACTION` (from [ADEMPIERE.R_REQUESTACTION](../../source/data-model/r/r_requestaction.md)) |
 | Output | `silver_ADEMPIERE.R_REQUESTACTION` — [model page](../../target/silver/tables/adempiere__r_requestaction.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,34 +46,16 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-519 | `ADEMPIERE__R_REQUESTACTION`.`CONFIDENTIALTYPE`: accepted_values ['A', 'C', 'I', 'P'] (from application code). | accepted_values ['A', 'C', 'I', 'P']: not run |
-| BR-520 | `ADEMPIERE__R_REQUESTACTION`.`ISESCALATED`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-521 | `ADEMPIERE__R_REQUESTACTION`.`ISSELFSERVICE`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-522 | `ADEMPIERE__R_REQUESTACTION`.`PRIORITY`: accepted_values ['1', '3', '5', '7', '9'] (from application code). | accepted_values ['1', '3', '5', '7', '9']: not run |
-| BR-523 | `ADEMPIERE__R_REQUESTACTION`.`PRIORITYUSER`: accepted_values ['1', '3', '5', '7', '9'] (from application code). | accepted_values ['1', '3', '5', '7', '9']: not run |
-| BR-524 | `ADEMPIERE__R_REQUESTACTION`.`TASKSTATUS`: accepted_values ['0', '2', '4', '6', '8', '9', 'A', 'C', 'D'] (from application code). | accepted_values ['0', '2', '4', '6', '8', '9', 'A', 'C', 'D']: not run |
-| CON-1650 | `silver_ADEMPIERE.R_REQUESTACTION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `R_REQUESTACTION_ID`, `R_REQUEST_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2493 | `silver_ADEMPIERE.R_REQUESTACTION` has one row per `R_REQUESTACTION_ID`. | unique: not run |
-| CON-5795 | `ADEMPIERE__R_REQUESTACTION`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-5796 | `ADEMPIERE__R_REQUESTACTION`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5797 | `ADEMPIERE__R_REQUESTACTION`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
-| CON-5798 | `ADEMPIERE__R_REQUESTACTION`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
-| CON-5799 | `ADEMPIERE__R_REQUESTACTION`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-5800 | `ADEMPIERE__R_REQUESTACTION`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
-| CON-5801 | `ADEMPIERE__R_REQUESTACTION`.`C_ORDER_ID` references ADEMPIERE__C_ORDER."C_ORDER_ID". | relationships → ADEMPIERE__C_ORDER."C_ORDER_ID": not run |
-| CON-5802 | `ADEMPIERE__R_REQUESTACTION`.`C_PAYMENT_ID` references ADEMPIERE__C_PAYMENT."C_PAYMENT_ID". | relationships → ADEMPIERE__C_PAYMENT."C_PAYMENT_ID": not run |
-| CON-5803 | `ADEMPIERE__R_REQUESTACTION`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-5804 | `ADEMPIERE__R_REQUESTACTION`.`M_INOUT_ID` references ADEMPIERE__M_INOUT."M_INOUT_ID". | relationships → ADEMPIERE__M_INOUT."M_INOUT_ID": not run |
-| CON-5805 | `ADEMPIERE__R_REQUESTACTION`.`M_PRODUCTSPENT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-5806 | `ADEMPIERE__R_REQUESTACTION`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-5807 | `ADEMPIERE__R_REQUESTACTION`.`M_RMA_ID` references ADEMPIERE__M_RMA."M_RMA_ID". | relationships → ADEMPIERE__M_RMA."M_RMA_ID": not run |
-| CON-5808 | `ADEMPIERE__R_REQUESTACTION`.`R_CATEGORY_ID` references ADEMPIERE__R_CATEGORY."R_CATEGORY_ID". | relationships → ADEMPIERE__R_CATEGORY."R_CATEGORY_ID": not run |
-| CON-5809 | `ADEMPIERE__R_REQUESTACTION`.`R_GROUP_ID` references ADEMPIERE__R_GROUP."R_GROUP_ID". | relationships → ADEMPIERE__R_GROUP."R_GROUP_ID": not run |
-| CON-5810 | `ADEMPIERE__R_REQUESTACTION`.`R_REQUESTTYPE_ID` references ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID". | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID": not run |
-| CON-5811 | `ADEMPIERE__R_REQUESTACTION`.`R_REQUEST_ID` references ADEMPIERE__R_REQUEST."R_REQUEST_ID". | relationships → ADEMPIERE__R_REQUEST."R_REQUEST_ID": not run |
-| CON-5812 | `ADEMPIERE__R_REQUESTACTION`.`R_RESOLUTION_ID` references ADEMPIERE__R_RESOLUTION."R_RESOLUTION_ID". | relationships → ADEMPIERE__R_RESOLUTION."R_RESOLUTION_ID": not run |
-| CON-5813 | `ADEMPIERE__R_REQUESTACTION`.`R_STATUS_ID` references ADEMPIERE__R_STATUS."R_STATUS_ID". | relationships → ADEMPIERE__R_STATUS."R_STATUS_ID": not run |
-| CON-5814 | `ADEMPIERE__R_REQUESTACTION`.`SALESREP_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-2191 | `silver_ADEMPIERE.R_REQUESTACTION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `R_REQUESTACTION_ID`, `R_REQUEST_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-3034 | `silver_ADEMPIERE.R_REQUESTACTION` has one row per `R_REQUESTACTION_ID`. | unique: not run |
+| CON-519 | `ADEMPIERE__R_REQUESTACTION`.`CONFIDENTIALTYPE`: accepted values `A` Public Information, `C` Partner Confidential, `I` Internal, `P` Private Information (from application code). | accepted values `A` Public Information, `C` Partner Confidential, `I` Internal, `P` Private Information: not run |
+| CON-520 | `ADEMPIERE__R_REQUESTACTION`.`ISESCALATED`: accepted values `N` No, `Y` Yes (from application code). | accepted values `N` No, `Y` Yes: not run |
+| CON-521 | `ADEMPIERE__R_REQUESTACTION`.`ISSELFSERVICE`: accepted values `N` No, `Y` Yes (from application code). | accepted values `N` No, `Y` Yes: not run |
+| CON-522 | `ADEMPIERE__R_REQUESTACTION`.`PRIORITY`: accepted values `1` Urgent, `3` High, `5` Medium, `7` Low, `9` Minor (from application code). | accepted values `1` Urgent, `3` High, `5` Medium, `7` Low, `9` Minor: not run |
+| CON-523 | `ADEMPIERE__R_REQUESTACTION`.`PRIORITYUSER`: accepted values `1` Urgent, `3` High, `5` Medium, `7` Low, `9` Minor (from application code). | accepted values `1` Urgent, `3` High, `5` Medium, `7` Low, `9` Minor: not run |
+| CON-524 | `ADEMPIERE__R_REQUESTACTION`.`TASKSTATUS`: accepted values `0` 0% Not Started, `2` 20% Started, `4` 40% Busy, `6` 60% Good Progress, `8` 80% Nearly Done, `9` 90% Finishing, `A` 95% Almost Done, `C` 99% Cleaning up, `D` 100% Complete (from application code). | accepted values `0` 0% Not Started, `2` 20% Started, `4` 40% Busy, `6` 60% Good Progress, `8` 80% Nearly Done, `9` 90% Finishing, `A` 95% Almost Done, `C` 99% Cleaning up, `D` 100% Complete: not run |
+
+- **20 foreign key rules** of one kind, like `ADEMPIERE__R_REQUESTACTION`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID" on `AD_ROLE_ID`, `AD_USER_ID`, `A_ASSET_ID`, `C_ACTIVITY_ID`, `C_BPARTNER_ID`, `C_INVOICE_ID`, `C_ORDER_ID`, `C_PAYMENT_ID`, `C_PROJECT_ID`, `M_INOUT_ID`, `M_PRODUCTSPENT_ID`, `M_PRODUCT_ID`, `M_RMA_ID`, `R_CATEGORY_ID`, `R_GROUP_ID`, `R_REQUESTTYPE_ID`, `R_REQUEST_ID`, `R_RESOLUTION_ID`, `R_STATUS_ID`, `SALESREP_ID` (CON-6336 to CON-6355; tests: not run 20).
 
 ## Error handling
 
@@ -85,8 +69,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_requestaction-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b28cd2
+version: 2.4acc6a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-773 ADEMPIERE__PP_ORDER_WORKFLOW
 
+How `silver_ADEMPIERE.PP_ORDER_WORKFLOW` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-773 |
-| Input | `bronze_idem_ADEMPIERE.PP_ORDER_WORKFLOW` (from [ADEMPIERE.PP_ORDER_WORKFLOW](../../source/tables/adempiere.pp_order_workflow.md)) |
+| Input | `bronze_idem_ADEMPIERE.PP_ORDER_WORKFLOW` (from [ADEMPIERE.PP_ORDER_WORKFLOW](../../source/data-model/pp/pp_order_workflow.md)) |
 | Output | `silver_ADEMPIERE.PP_ORDER_WORKFLOW` — [model page](../../target/silver/tables/adempiere__pp_order_workflow.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,22 +46,15 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-497 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`ACCESSLEVEL`: accepted_values ['1', '2', '3', '4', '6', '7'] (from application code). | accepted_values ['1', '2', '3', '4', '6', '7']: not run |
-| BR-498 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`DURATIONUNIT`: accepted_values ['D', 'M', 'Y', 'h', 'm', 's'] (from application code). | accepted_values ['D', 'M', 'Y', 'h', 'm', 's']: not run |
-| BR-499 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`PROCESSTYPE`: accepted_values ['BF', 'CF', 'DR', 'JS', 'MR', 'PL'] (from application code). | accepted_values ['BF', 'CF', 'DR', 'JS', 'MR', 'PL']: not run |
-| BR-500 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`PUBLISHSTATUS`: accepted_values ['R', 'T', 'U', 'V'] (from application code). | accepted_values ['R', 'T', 'U', 'V']: not run |
-| BR-501 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`WORKFLOWTYPE`: accepted_values ['M', 'Q', 'S', 'T'] (from application code). | accepted_values ['M', 'Q', 'S', 'T']: not run |
-| CON-1623 | `silver_ADEMPIERE.PP_ORDER_WORKFLOW`: `ACCESSLEVEL`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WORKFLOW_ID`, `AUTHOR`, `CREATED`, `CREATEDBY`, `DURATION`, `DURATIONUNIT`, `ENTITYTYPE`, `ISACTIVE`, `LIMIT`, `NAME`, `PP_ORDER_ID`, `PP_ORDER_WORKFLOW_ID`, `PRIORITY`, `PUBLISHSTATUS`, `UPDATED`, `UPDATEDBY`, `VERSION`, `WAITINGTIME` never NULL. | not_null (21 columns): not run 21 |
-| CON-2466 | `silver_ADEMPIERE.PP_ORDER_WORKFLOW` has one row per `PP_ORDER_WORKFLOW_ID`. | unique: not run |
-| CON-5704 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-5705 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`AD_WF_NODE_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
-| CON-5706 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`AD_WF_RESPONSIBLE_ID` references ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID". | relationships → ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID": not run |
-| CON-5707 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`AD_WORKFLOWPROCESSOR_ID` references ADEMPIERE__AD_WORKFLOWPROCESSOR."AD_WORKFLOWPROCESSOR_ID". | relationships → ADEMPIERE__AD_WORKFLOWPROCESSOR."AD_WORKFLOWPROCESSOR_ID": not run |
-| CON-5708 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`AD_WORKFLOW_ID` references ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID". | relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID": not run |
-| CON-5709 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-5710 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`PP_ORDER_ID` references ADEMPIERE__PP_ORDER."PP_ORDER_ID". | relationships → ADEMPIERE__PP_ORDER."PP_ORDER_ID": not run |
-| CON-5711 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`PP_ORDER_NODE_ID` references ADEMPIERE__PP_ORDER_NODE."PP_ORDER_NODE_ID". | relationships → ADEMPIERE__PP_ORDER_NODE."PP_ORDER_NODE_ID": not run |
-| CON-5712 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`S_RESOURCE_ID` references ADEMPIERE__S_RESOURCE."S_RESOURCE_ID". | relationships → ADEMPIERE__S_RESOURCE."S_RESOURCE_ID": not run |
+| CON-2164 | `silver_ADEMPIERE.PP_ORDER_WORKFLOW`: `ACCESSLEVEL`, `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WORKFLOW_ID`, `AUTHOR`, `CREATED`, `CREATEDBY`, `DURATION`, `DURATIONUNIT`, `ENTITYTYPE`, `ISACTIVE`, `LIMIT`, `NAME`, `PP_ORDER_ID`, `PP_ORDER_WORKFLOW_ID`, `PRIORITY`, `PUBLISHSTATUS`, `UPDATED`, `UPDATEDBY`, `VERSION`, `WAITINGTIME` never NULL. | not_null (21 columns): not run 21 |
+| CON-3007 | `silver_ADEMPIERE.PP_ORDER_WORKFLOW` has one row per `PP_ORDER_WORKFLOW_ID`. | unique: not run |
+| CON-497 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`ACCESSLEVEL`: accepted values `1` Organization, `2` Client only, `3` Client+Organization, `4` System only, `6` System+Client, `7` All (from application code). | accepted values `1` Organization, `2` Client only, `3` Client+Organization, `4` System only, `6` System+Client, `7` All: not run |
+| CON-498 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`DURATIONUNIT`: accepted values `D` Day, `M` Month, `Y` Year, `h` hour, `m` minute, `s` second (from application code). | accepted values `D` Day, `M` Month, `Y` Year, `h` hour, `m` minute, `s` second: not run |
+| CON-499 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`PROCESSTYPE`: accepted values `BF` Batch Flow, `CF` Continuous Flow, `DR` Dedicate Repetititive Flow, `JS` Job Shop, `MR` Mixed Repetitive Flow, `PL` Plant (from application code). | accepted values `BF` Batch Flow, `CF` Continuous Flow, `DR` Dedicate Repetititive Flow, `JS` Job Shop, `MR` Mixed Repetitive Flow, `PL` Plant: not run |
+| CON-500 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`PUBLISHSTATUS`: accepted values `R` Released, `T` Test, `U` Under Revision, `V` Void (from application code). | accepted values `R` Released, `T` Test, `U` Under Revision, `V` Void: not run |
+| CON-501 | `ADEMPIERE__PP_ORDER_WORKFLOW`.`WORKFLOWTYPE`: accepted values `M` Maintain, `Q` Query Only, `S` Single Record, `T` Transaction (from application code). | accepted values `M` Maintain, `Q` Query Only, `S` Single Record, `T` Transaction: not run |
+
+- **9 foreign key rules** of one kind, like `ADEMPIERE__PP_ORDER_WORKFLOW`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID" on `AD_TABLE_ID`, `AD_WF_NODE_ID`, `AD_WF_RESPONSIBLE_ID`, `AD_WORKFLOWPROCESSOR_ID`, `AD_WORKFLOW_ID`, `ENTITYTYPE`, `PP_ORDER_ID`, `PP_ORDER_NODE_ID`, `S_RESOURCE_ID` (CON-6245 to CON-6253; tests: not run 9).
 
 ## Error handling
 
@@ -73,8 +68,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pp_order_workflow-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

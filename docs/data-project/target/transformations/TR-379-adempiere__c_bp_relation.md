@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.712ae7
+version: 2.c276aa
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-379 ADEMPIERE__C_BP_RELATION
 
+How `silver_ADEMPIERE.C_BP_RELATION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-379 |
-| Input | `bronze_idem_ADEMPIERE.C_BP_RELATION` (from [ADEMPIERE.C_BP_RELATION](../../source/tables/adempiere.c_bp_relation.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_BP_RELATION` (from [ADEMPIERE.C_BP_RELATION](../../source/data-model/c/c_bp_relation.md)) |
 | Output | `silver_ADEMPIERE.C_BP_RELATION` — [model page](../../target/silver/tables/adempiere__c_bp_relation.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -47,12 +49,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1231 | `silver_ADEMPIERE.C_BP_RELATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNERRELATION_ID`, `C_BPARTNERRELATION_LOCATION_ID`, `C_BPARTNER_ID`, `C_BP_RELATION_ID`, `ISACTIVE`, `ISBILLTO`, `ISPAYFROM`, `ISREMITTO`, `ISSHIPTO`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (16 columns): not run 16 |
-| CON-2075 | `silver_ADEMPIERE.C_BP_RELATION` has one row per `C_BP_RELATION_ID`. | unique: not run |
-| CON-3934 | `ADEMPIERE__C_BP_RELATION`.`C_BPARTNERRELATION_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3935 | `ADEMPIERE__C_BP_RELATION`.`C_BPARTNERRELATION_LOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
-| CON-3936 | `ADEMPIERE__C_BP_RELATION`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-3937 | `ADEMPIERE__C_BP_RELATION`.`C_BPARTNER_LOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
+| CON-1772 | `silver_ADEMPIERE.C_BP_RELATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_BPARTNERRELATION_ID`, `C_BPARTNERRELATION_LOCATION_ID`, `C_BPARTNER_ID`, `C_BP_RELATION_ID`, `ISACTIVE`, `ISBILLTO`, `ISPAYFROM`, `ISREMITTO`, `ISSHIPTO`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (16 columns): not run 16 |
+| CON-2616 | `silver_ADEMPIERE.C_BP_RELATION` has one row per `C_BP_RELATION_ID`. | unique: not run |
+| CON-4475 | `ADEMPIERE__C_BP_RELATION`.`C_BPARTNERRELATION_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-4476 | `ADEMPIERE__C_BP_RELATION`.`C_BPARTNERRELATION_LOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
+| CON-4477 | `ADEMPIERE__C_BP_RELATION`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-4478 | `ADEMPIERE__C_BP_RELATION`.`C_BPARTNER_LOCATION_ID` references ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID". | relationships → ADEMPIERE__C_BPARTNER_LOCATION."C_BPARTNER_LOCATION_ID": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_bp_relation-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

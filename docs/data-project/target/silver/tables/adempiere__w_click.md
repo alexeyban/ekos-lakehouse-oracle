@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.494c74
+version: 2.462ce4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__W_CLICK
 
+The silver table `silver_ADEMPIERE.W_CLICK` holds the source table `ADEMPIERE.W_CLICK` cleaned and typed for use: 19 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.W_CLICK](../../../source/tables/adempiere.w_click.md) |
+| Source | [ADEMPIERE.W_CLICK](../../../source/data-model/w/w_click.md) |
 | Bronze | `bronze_idem_ADEMPIERE.W_CLICK` |
 | Relation | `silver_ADEMPIERE.W_CLICK` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__W_CLICK.sql` |
@@ -26,44 +28,44 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `W_CLICK_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.W_CLICK.W_CLICK_ID](../../../source/tables/adempiere.w_click.md) | `latest."w_click_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.W_CLICK.AD_CLIENT_ID](../../../source/tables/adempiere.w_click.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.W_CLICK.AD_ORG_ID](../../../source/tables/adempiere.w_click.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.W_CLICK.ISACTIVE](../../../source/tables/adempiere.w_click.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_CLICK.CREATED](../../../source/tables/adempiere.w_click.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_CLICK.CREATEDBY](../../../source/tables/adempiere.w_click.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_CLICK.UPDATED](../../../source/tables/adempiere.w_click.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_CLICK.UPDATEDBY](../../../source/tables/adempiere.w_click.md) | `latest."updatedby"` |
-| `TARGETURL` | `varchar` |  |  | [ADEMPIERE.W_CLICK.TARGETURL](../../../source/tables/adempiere.w_click.md) | `latest."targeturl"` |
-| `REFERRER` | `varchar` |  |  | [ADEMPIERE.W_CLICK.REFERRER](../../../source/tables/adempiere.w_click.md) | `latest."referrer"` |
-| `REMOTE_HOST` | `varchar` |  |  | [ADEMPIERE.W_CLICK.REMOTE_HOST](../../../source/tables/adempiere.w_click.md) | `latest."remote_host"` |
-| `REMOTE_ADDR` | `varchar` |  |  | [ADEMPIERE.W_CLICK.REMOTE_ADDR](../../../source/tables/adempiere.w_click.md) | `latest."remote_addr"` |
-| `USERAGENT` | `varchar` |  |  | [ADEMPIERE.W_CLICK.USERAGENT](../../../source/tables/adempiere.w_click.md) | `latest."useragent"` |
-| `ACCEPTLANGUAGE` | `varchar` |  |  | [ADEMPIERE.W_CLICK.ACCEPTLANGUAGE](../../../source/tables/adempiere.w_click.md) | `latest."acceptlanguage"` |
-| `PROCESSED` | `boolean` |  | not_null | [ADEMPIERE.W_CLICK.PROCESSED](../../../source/tables/adempiere.w_click.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `W_CLICKCOUNT_ID` | `bigint` |  | relationships → ADEMPIERE__W_CLICKCOUNT."W_CLICKCOUNT_ID" | [ADEMPIERE.W_CLICK.W_CLICKCOUNT_ID](../../../source/tables/adempiere.w_click.md) | `latest."w_clickcount_id"` |
-| `AD_USER_ID` | `bigint` |  | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.W_CLICK.AD_USER_ID](../../../source/tables/adempiere.w_click.md) | `latest."ad_user_id"` |
-| `EMAIL` | `varchar` |  |  | [ADEMPIERE.W_CLICK.EMAIL](../../../source/tables/adempiere.w_click.md) | `latest."email"` |
-| `W_CLICK_UU` | `varchar` |  |  | [ADEMPIERE.W_CLICK.W_CLICK_UU](../../../source/tables/adempiere.w_click.md) | `latest."w_click_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `W_CLICK_ID` | `bigint` | unique, not_null | [ADEMPIERE.W_CLICK.W_CLICK_ID](../../../source/data-model/w/w_click.md) | `latest."w_click_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.W_CLICK.AD_CLIENT_ID](../../../source/data-model/w/w_click.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.W_CLICK.AD_ORG_ID](../../../source/data-model/w/w_click.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.W_CLICK.ISACTIVE](../../../source/data-model/w/w_click.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_CLICK.CREATED](../../../source/data-model/w/w_click.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.W_CLICK.CREATEDBY](../../../source/data-model/w/w_click.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_CLICK.UPDATED](../../../source/data-model/w/w_click.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.W_CLICK.UPDATEDBY](../../../source/data-model/w/w_click.md) | `latest."updatedby"` |
+| `TARGETURL` | `varchar` |  | [ADEMPIERE.W_CLICK.TARGETURL](../../../source/data-model/w/w_click.md) | `latest."targeturl"` |
+| `REFERRER` | `varchar` |  | [ADEMPIERE.W_CLICK.REFERRER](../../../source/data-model/w/w_click.md) | `latest."referrer"` |
+| `REMOTE_HOST` | `varchar` |  | [ADEMPIERE.W_CLICK.REMOTE_HOST](../../../source/data-model/w/w_click.md) | `latest."remote_host"` |
+| `REMOTE_ADDR` | `varchar` |  | [ADEMPIERE.W_CLICK.REMOTE_ADDR](../../../source/data-model/w/w_click.md) | `latest."remote_addr"` |
+| `USERAGENT` | `varchar` |  | [ADEMPIERE.W_CLICK.USERAGENT](../../../source/data-model/w/w_click.md) | `latest."useragent"` |
+| `ACCEPTLANGUAGE` | `varchar` |  | [ADEMPIERE.W_CLICK.ACCEPTLANGUAGE](../../../source/data-model/w/w_click.md) | `latest."acceptlanguage"` |
+| `PROCESSED` | `boolean` | not_null | [ADEMPIERE.W_CLICK.PROCESSED](../../../source/data-model/w/w_click.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `W_CLICKCOUNT_ID` | `bigint` | relationships → ADEMPIERE__W_CLICKCOUNT."W_CLICKCOUNT_ID" | [ADEMPIERE.W_CLICK.W_CLICKCOUNT_ID](../../../source/data-model/w/w_click.md) | `latest."w_clickcount_id"` |
+| `AD_USER_ID` | `bigint` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.W_CLICK.AD_USER_ID](../../../source/data-model/w/w_click.md) | `latest."ad_user_id"` |
+| `EMAIL` | `varchar` |  | [ADEMPIERE.W_CLICK.EMAIL](../../../source/data-model/w/w_click.md) | `latest."email"` |
+| `W_CLICK_UU` | `varchar` |  | [ADEMPIERE.W_CLICK.W_CLICK_UU](../../../source/data-model/w/w_click.md) | `latest."w_click_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `W_CLICK_ID` | unique | primary-key | the source's primary key | — |
-| `W_CLICK_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `PROCESSED` | not_null | not-null | the source column is NOT NULL | — |
-| `W_CLICKCOUNT_ID` | relationships → ADEMPIERE__W_CLICKCOUNT."W_CLICKCOUNT_ID" | foreign-key | foreign key WCLICKCOUNT_WCLICK | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_WCLICK | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `W_CLICK_ID` | unique | primary-key | the source's primary key |
+| `W_CLICK_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `PROCESSED` | not_null | not-null | the source column is NOT NULL |
+| `W_CLICKCOUNT_ID` | relationships → ADEMPIERE__W_CLICKCOUNT."W_CLICKCOUNT_ID" | foreign-key | foreign key WCLICKCOUNT_WCLICK |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_WCLICK |
 
 ## SQL
 

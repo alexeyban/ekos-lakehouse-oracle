@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.7880e4
+version: 2.226b8b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-255 ADEMPIERE__ASP_WINDOW
 
+How `silver_ADEMPIERE.ASP_WINDOW` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-255 |
-| Input | `bronze_idem_ADEMPIERE.ASP_WINDOW` (from [ADEMPIERE.ASP_WINDOW](../../source/tables/adempiere.asp_window.md)) |
+| Input | `bronze_idem_ADEMPIERE.ASP_WINDOW` (from [ADEMPIERE.ASP_WINDOW](../../source/data-model/asp/asp_window.md)) |
 | Output | `silver_ADEMPIERE.ASP_WINDOW` — [model page](../../target/silver/tables/adempiere__asp_window.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-163 | `ADEMPIERE__ASP_WINDOW`.`ASP_STATUS`: accepted_values ['H', 'S', 'U'] (from application code). | accepted_values ['H', 'S', 'U']: not run |
-| CON-1108 | `silver_ADEMPIERE.ASP_WINDOW`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WINDOW_ID`, `ASP_LEVEL_ID`, `ASP_STATUS`, `ASP_WINDOW_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-1953 | `silver_ADEMPIERE.ASP_WINDOW` has one row per `ASP_WINDOW_ID`. | unique: not run |
-| CON-3419 | `ADEMPIERE__ASP_WINDOW`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
-| CON-3420 | `ADEMPIERE__ASP_WINDOW`.`ASP_LEVEL_ID` references ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID". | relationships → ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID": not run |
+| CON-163 | `ADEMPIERE__ASP_WINDOW`.`ASP_STATUS`: accepted values `H` Hide, `S` Show, `U` Undefined (from application code). | accepted values `H` Hide, `S` Show, `U` Undefined: not run |
+| CON-1649 | `silver_ADEMPIERE.ASP_WINDOW`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WINDOW_ID`, `ASP_LEVEL_ID`, `ASP_STATUS`, `ASP_WINDOW_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2494 | `silver_ADEMPIERE.ASP_WINDOW` has one row per `ASP_WINDOW_ID`. | unique: not run |
+| CON-3960 | `ADEMPIERE__ASP_WINDOW`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
+| CON-3961 | `ADEMPIERE__ASP_WINDOW`.`ASP_LEVEL_ID` references ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID". | relationships → ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__asp_window-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

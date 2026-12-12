@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.de4909
+version: 2.602d12
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_ROLE_INCLUDED
 
+The silver table `silver_ADEMPIERE.AD_ROLE_INCLUDED` holds the source table `ADEMPIERE.AD_ROLE_INCLUDED` cleaned and typed for use: 11 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_ROLE_INCLUDED](../../../source/tables/adempiere.ad_role_included.md) |
+| Source | [ADEMPIERE.AD_ROLE_INCLUDED](../../../source/data-model/ad/ad_role_included.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_ROLE_INCLUDED` |
 | Relation | `silver_ADEMPIERE.AD_ROLE_INCLUDED` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_ROLE_INCLUDED.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.AD_CLIENT_ID](../../../source/tables/adempiere.ad_role_included.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.AD_ORG_ID](../../../source/tables/adempiere.ad_role_included.md) | `latest."ad_org_id"` |
-| `AD_ROLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_ROLE_INCLUDED.AD_ROLE_ID](../../../source/tables/adempiere.ad_role_included.md) | `latest."ad_role_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.CREATED](../../../source/tables/adempiere.ad_role_included.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.CREATEDBY](../../../source/tables/adempiere.ad_role_included.md) | `latest."createdby"` |
-| `INCLUDED_ROLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_ROLE_INCLUDED.INCLUDED_ROLE_ID](../../../source/tables/adempiere.ad_role_included.md) | `latest."included_role_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.ISACTIVE](../../../source/tables/adempiere.ad_role_included.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `SEQNO` | `bigint` |  | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.SEQNO](../../../source/tables/adempiere.ad_role_included.md) | `latest."seqno"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.UPDATED](../../../source/tables/adempiere.ad_role_included.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.UPDATEDBY](../../../source/tables/adempiere.ad_role_included.md) | `latest."updatedby"` |
-| `AD_ROLE_INCLUDED_UU` | `varchar` |  |  | [ADEMPIERE.AD_ROLE_INCLUDED.AD_ROLE_INCLUDED_UU](../../../source/tables/adempiere.ad_role_included.md) | `latest."ad_role_included_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.AD_CLIENT_ID](../../../source/data-model/ad/ad_role_included.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.AD_ORG_ID](../../../source/data-model/ad/ad_role_included.md) | `latest."ad_org_id"` |
+| `AD_ROLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_ROLE_INCLUDED.AD_ROLE_ID](../../../source/data-model/ad/ad_role_included.md) | `latest."ad_role_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.CREATED](../../../source/data-model/ad/ad_role_included.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.CREATEDBY](../../../source/data-model/ad/ad_role_included.md) | `latest."createdby"` |
+| `INCLUDED_ROLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_ROLE_INCLUDED.INCLUDED_ROLE_ID](../../../source/data-model/ad/ad_role_included.md) | `latest."included_role_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.ISACTIVE](../../../source/data-model/ad/ad_role_included.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `SEQNO` | `bigint` | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.SEQNO](../../../source/data-model/ad/ad_role_included.md) | `latest."seqno"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.UPDATED](../../../source/data-model/ad/ad_role_included.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_ROLE_INCLUDED.UPDATEDBY](../../../source/data-model/ad/ad_role_included.md) | `latest."updatedby"` |
+| `AD_ROLE_INCLUDED_UU` | `varchar` |  | [ADEMPIERE.AD_ROLE_INCLUDED.AD_ROLE_INCLUDED_UU](../../../source/data-model/ad/ad_role_included.md) | `latest."ad_role_included_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_ROLE_ID, INCLUDED_ROLE_ID) | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key AD_ROLE_INCLUDED_PARENT | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `INCLUDED_ROLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `INCLUDED_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key AD_ROLE_INCLUDED_ROLE | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `SEQNO` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_ROLE_ID, INCLUDED_ROLE_ID) | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key AD_ROLE_INCLUDED_PARENT |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `INCLUDED_ROLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `INCLUDED_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key AD_ROLE_INCLUDED_ROLE |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `SEQNO` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

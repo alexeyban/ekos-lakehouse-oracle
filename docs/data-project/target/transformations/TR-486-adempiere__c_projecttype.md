@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.84300f
+version: 2.2118f2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-486 ADEMPIERE__C_PROJECTTYPE
 
+How `silver_ADEMPIERE.C_PROJECTTYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-486 |
-| Input | `bronze_idem_ADEMPIERE.C_PROJECTTYPE` (from [ADEMPIERE.C_PROJECTTYPE](../../source/tables/adempiere.c_projecttype.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_PROJECTTYPE` (from [ADEMPIERE.C_PROJECTTYPE](../../source/data-model/c/c_projecttype.md)) |
 | Output | `silver_ADEMPIERE.C_PROJECTTYPE` — [model page](../../target/silver/tables/adempiere__c_projecttype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-332 | `ADEMPIERE__C_PROJECTTYPE`.`PROJECTCATEGORY`: accepted_values ['A', 'N', 'S', 'W'] (from application code). | accepted_values ['A', 'N', 'S', 'W']: not run |
-| CON-1338 | `silver_ADEMPIERE.C_PROJECTTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PROJECTTYPE_ID`, `ISACTIVE`, `NAME`, `PROJECTCATEGORY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2182 | `silver_ADEMPIERE.C_PROJECTTYPE` has one row per `C_PROJECTTYPE_ID`. | unique: not run |
+| CON-1879 | `silver_ADEMPIERE.C_PROJECTTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PROJECTTYPE_ID`, `ISACTIVE`, `NAME`, `PROJECTCATEGORY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2723 | `silver_ADEMPIERE.C_PROJECTTYPE` has one row per `C_PROJECTTYPE_ID`. | unique: not run |
+| CON-332 | `ADEMPIERE__C_PROJECTTYPE`.`PROJECTCATEGORY`: accepted values `A` Asset Project, `N` General, `S` Service (Charge) Project, `W` Work Order (Job) (from application code). | accepted values `A` Asset Project, `N` General, `S` Service (Charge) Project, `W` Work Order (Job): not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_projecttype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.c9f83f
+version: 2.051ea5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_ADDRESSVALIDATIONCFG
@@ -22,29 +22,31 @@ Application model: `org.compiere.model.X_C_AddressValidationCfg`, access level 6
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `addressvalidationclass` | character varying(100) |  |  | Address Validation Class |  |  |  |
-| `c_addressvalidationcfg_id` | numeric(10,0) | PK | yes | Address Validation Configuration |  |  |  |
-| `c_addressvalidationcfg_uu` | character varying(36) |  |  | C_AddressValidationCfg_UU |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `hostaddress` | character varying(60) |  | yes | Host Address |  |  |  |
-| `hostport` | numeric(10,0) |  | yes | Host port |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `proxyaddress` | character varying(60) |  |  | Proxy address |  |  |  |
-| `proxylogon` | character varying(60) |  |  | Proxy logon |  |  |  |
-| `proxypassword` | character varying(60) |  |  | Proxy password |  |  |  |
-| `proxyport` | numeric(10,0) |  |  | Proxy port |  |  |  |
-| `servicepath` | character varying(60) |  |  | Service Path |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
+19 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `addressvalidationclass` | Address Validation Class | character varying(100) |  |  | Address Validation Class; ⚠️ may hold personal data (postal address) |
+| `c_addressvalidationcfg_id` | Address Validation Configuration | numeric(10,0) | PK | yes | Address Validation Configuration; ⚠️ may hold personal data (postal address) |
+| `c_addressvalidationcfg_uu` | C_AddressValidationCfg_UU | character varying(36) |  |  | C_AddressValidationCfg_UU; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes | User who created this records |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `hostaddress` | Host Address | character varying(60) |  | yes | Host Address URL or DNS; ⚠️ may hold personal data (postal address) |
+| `hostport` | Host port | numeric(10,0) |  | yes | Host Communication Port |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `proxyaddress` | Proxy address | character varying(60) |  |  | Address of your proxy server; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `proxylogon` | Proxy logon | character varying(60) |  |  | Logon of your proxy server; default `NULL::character varying` |
+| `proxypassword` | Proxy password | character varying(60) |  |  | Password of your proxy server; ⚠️ may hold personal data (credential); default `NULL::character varying` |
+| `proxyport` | Proxy port | numeric(10,0) |  |  | Port of your proxy server; default `NULL::numeric` |
+| `servicepath` | Service Path | character varying(60) |  |  | Service Path; default `NULL::character varying` |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+
+values is given for 1 of 19 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -97,26 +99,29 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 67 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2020-08-04T01:00 | i7.1z | `modify_column` | HOSTADDRESS | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_9_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | HOSTADDRESS | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | C_ADDRESSVALIDATIONCFG_UU | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_6_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | PROXYPASSWORD | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | SERVICEPATH | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | PROXYADDRESS | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
+release: i7.1z (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-3862 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2020-08-04T01:00 | `modify_column` | HOSTADDRESS |
+| 2020-08-04T01:00 | `add_column` | tmp_col_2_tmp |
+| 2020-08-04T01:00 | `modify_column` | NAME |
+| 2020-08-04T01:00 | `add_column` | tmp_col_4_tmp |
+| 2020-08-04T01:00 | `add_column` | tmp_col_9_tmp |
+| 2020-08-04T01:00 | `modify_column` | HOSTADDRESS |
+| 2020-08-04T01:00 | `modify_column` | NAME |
+| 2020-08-04T01:00 | `modify_column` | C_ADDRESSVALIDATIONCFG_UU |
+| 2020-08-04T01:00 | `add_column` | tmp_col_6_tmp |
+| 2020-08-04T01:00 | `add_column` | tmp_col_3_tmp |
+| 2020-08-04T01:00 | `modify_column` | NAME |
+| 2020-08-04T01:00 | `modify_column` | PROXYPASSWORD |
+| 2020-08-04T01:00 | `modify_column` | SERVICEPATH |
+| 2020-08-04T01:00 | `modify_column` | PROXYADDRESS |
+| 2020-08-04T01:00 | `add_column` | tmp_col_1_tmp |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_addressvalidationcfg.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

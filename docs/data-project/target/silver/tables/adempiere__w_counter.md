@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.ffc40d
+version: 2.dbd776
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__W_COUNTER
 
+The silver table `silver_ADEMPIERE.W_COUNTER` holds the source table `ADEMPIERE.W_COUNTER` cleaned and typed for use: 19 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.W_COUNTER](../../../source/tables/adempiere.w_counter.md) |
+| Source | [ADEMPIERE.W_COUNTER](../../../source/data-model/w/w_counter.md) |
 | Bronze | `bronze_idem_ADEMPIERE.W_COUNTER` |
 | Relation | `silver_ADEMPIERE.W_COUNTER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__W_COUNTER.sql` |
@@ -26,45 +28,45 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `W_COUNTER_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.W_COUNTER.W_COUNTER_ID](../../../source/tables/adempiere.w_counter.md) | `latest."w_counter_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.W_COUNTER.AD_CLIENT_ID](../../../source/tables/adempiere.w_counter.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.W_COUNTER.AD_ORG_ID](../../../source/tables/adempiere.w_counter.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.W_COUNTER.ISACTIVE](../../../source/tables/adempiere.w_counter.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_COUNTER.CREATED](../../../source/tables/adempiere.w_counter.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_COUNTER.CREATEDBY](../../../source/tables/adempiere.w_counter.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_COUNTER.UPDATED](../../../source/tables/adempiere.w_counter.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_COUNTER.UPDATEDBY](../../../source/tables/adempiere.w_counter.md) | `latest."updatedby"` |
-| `PAGEURL` | `varchar` |  | not_null | [ADEMPIERE.W_COUNTER.PAGEURL](../../../source/tables/adempiere.w_counter.md) | `latest."pageurl"` |
-| `REFERRER` | `varchar` |  |  | [ADEMPIERE.W_COUNTER.REFERRER](../../../source/tables/adempiere.w_counter.md) | `latest."referrer"` |
-| `REMOTE_HOST` | `varchar` |  |  | [ADEMPIERE.W_COUNTER.REMOTE_HOST](../../../source/tables/adempiere.w_counter.md) | `latest."remote_host"` |
-| `REMOTE_ADDR` | `varchar` |  |  | [ADEMPIERE.W_COUNTER.REMOTE_ADDR](../../../source/tables/adempiere.w_counter.md) | `latest."remote_addr"` |
-| `USERAGENT` | `varchar` |  |  | [ADEMPIERE.W_COUNTER.USERAGENT](../../../source/tables/adempiere.w_counter.md) | `latest."useragent"` |
-| `ACCEPTLANGUAGE` | `varchar` |  |  | [ADEMPIERE.W_COUNTER.ACCEPTLANGUAGE](../../../source/tables/adempiere.w_counter.md) | `latest."acceptlanguage"` |
-| `PROCESSED` | `boolean` |  | not_null | [ADEMPIERE.W_COUNTER.PROCESSED](../../../source/tables/adempiere.w_counter.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `W_COUNTERCOUNT_ID` | `bigint` |  | relationships → ADEMPIERE__W_COUNTERCOUNT."W_COUNTERCOUNT_ID" | [ADEMPIERE.W_COUNTER.W_COUNTERCOUNT_ID](../../../source/tables/adempiere.w_counter.md) | `latest."w_countercount_id"` |
-| `AD_USER_ID` | `bigint` |  | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.W_COUNTER.AD_USER_ID](../../../source/tables/adempiere.w_counter.md) | `latest."ad_user_id"` |
-| `EMAIL` | `varchar` |  |  | [ADEMPIERE.W_COUNTER.EMAIL](../../../source/tables/adempiere.w_counter.md) | `latest."email"` |
-| `W_COUNTER_UU` | `varchar` |  |  | [ADEMPIERE.W_COUNTER.W_COUNTER_UU](../../../source/tables/adempiere.w_counter.md) | `latest."w_counter_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `W_COUNTER_ID` | `bigint` | unique, not_null | [ADEMPIERE.W_COUNTER.W_COUNTER_ID](../../../source/data-model/w/w_counter.md) | `latest."w_counter_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.W_COUNTER.AD_CLIENT_ID](../../../source/data-model/w/w_counter.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.W_COUNTER.AD_ORG_ID](../../../source/data-model/w/w_counter.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.W_COUNTER.ISACTIVE](../../../source/data-model/w/w_counter.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_COUNTER.CREATED](../../../source/data-model/w/w_counter.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.W_COUNTER.CREATEDBY](../../../source/data-model/w/w_counter.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_COUNTER.UPDATED](../../../source/data-model/w/w_counter.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.W_COUNTER.UPDATEDBY](../../../source/data-model/w/w_counter.md) | `latest."updatedby"` |
+| `PAGEURL` | `varchar` | not_null | [ADEMPIERE.W_COUNTER.PAGEURL](../../../source/data-model/w/w_counter.md) | `latest."pageurl"` |
+| `REFERRER` | `varchar` |  | [ADEMPIERE.W_COUNTER.REFERRER](../../../source/data-model/w/w_counter.md) | `latest."referrer"` |
+| `REMOTE_HOST` | `varchar` |  | [ADEMPIERE.W_COUNTER.REMOTE_HOST](../../../source/data-model/w/w_counter.md) | `latest."remote_host"` |
+| `REMOTE_ADDR` | `varchar` |  | [ADEMPIERE.W_COUNTER.REMOTE_ADDR](../../../source/data-model/w/w_counter.md) | `latest."remote_addr"` |
+| `USERAGENT` | `varchar` |  | [ADEMPIERE.W_COUNTER.USERAGENT](../../../source/data-model/w/w_counter.md) | `latest."useragent"` |
+| `ACCEPTLANGUAGE` | `varchar` |  | [ADEMPIERE.W_COUNTER.ACCEPTLANGUAGE](../../../source/data-model/w/w_counter.md) | `latest."acceptlanguage"` |
+| `PROCESSED` | `boolean` | not_null | [ADEMPIERE.W_COUNTER.PROCESSED](../../../source/data-model/w/w_counter.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `W_COUNTERCOUNT_ID` | `bigint` | relationships → ADEMPIERE__W_COUNTERCOUNT."W_COUNTERCOUNT_ID" | [ADEMPIERE.W_COUNTER.W_COUNTERCOUNT_ID](../../../source/data-model/w/w_counter.md) | `latest."w_countercount_id"` |
+| `AD_USER_ID` | `bigint` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.W_COUNTER.AD_USER_ID](../../../source/data-model/w/w_counter.md) | `latest."ad_user_id"` |
+| `EMAIL` | `varchar` |  | [ADEMPIERE.W_COUNTER.EMAIL](../../../source/data-model/w/w_counter.md) | `latest."email"` |
+| `W_COUNTER_UU` | `varchar` |  | [ADEMPIERE.W_COUNTER.W_COUNTER_UU](../../../source/data-model/w/w_counter.md) | `latest."w_counter_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `W_COUNTER_ID` | unique | primary-key | the source's primary key | — |
-| `W_COUNTER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `PAGEURL` | not_null | not-null | the source column is NOT NULL | — |
-| `PROCESSED` | not_null | not-null | the source column is NOT NULL | — |
-| `W_COUNTERCOUNT_ID` | relationships → ADEMPIERE__W_COUNTERCOUNT."W_COUNTERCOUNT_ID" | foreign-key | foreign key WCOUNTERCOUNT_WCOUNTER | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_WCOUNTER | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `W_COUNTER_ID` | unique | primary-key | the source's primary key |
+| `W_COUNTER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `PAGEURL` | not_null | not-null | the source column is NOT NULL |
+| `PROCESSED` | not_null | not-null | the source column is NOT NULL |
+| `W_COUNTERCOUNT_ID` | relationships → ADEMPIERE__W_COUNTERCOUNT."W_COUNTERCOUNT_ID" | foreign-key | foreign key WCOUNTERCOUNT_WCOUNTER |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_WCOUNTER |
 
 ## SQL
 

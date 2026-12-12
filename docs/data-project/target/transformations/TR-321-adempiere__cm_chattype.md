@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.9f0a8b
+version: 2.810f6d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-321 ADEMPIERE__CM_CHATTYPE
 
+How `silver_ADEMPIERE.CM_CHATTYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-321 |
-| Input | `bronze_idem_ADEMPIERE.CM_CHATTYPE` (from [ADEMPIERE.CM_CHATTYPE](../../source/tables/adempiere.cm_chattype.md)) |
+| Input | `bronze_idem_ADEMPIERE.CM_CHATTYPE` (from [ADEMPIERE.CM_CHATTYPE](../../source/data-model/cm/cm_chattype.md)) |
 | Output | `silver_ADEMPIERE.CM_CHATTYPE` — [model page](../../target/silver/tables/adempiere__cm_chattype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-229 | `ADEMPIERE__CM_CHATTYPE`.`MODERATIONTYPE`: accepted_values ['A', 'B', 'N'] (from application code). | accepted_values ['A', 'B', 'N']: not run |
-| CON-1174 | `silver_ADEMPIERE.CM_CHATTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CM_CHATTYPE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2018 | `silver_ADEMPIERE.CM_CHATTYPE` has one row per `CM_CHATTYPE_ID`. | unique: not run |
-| CON-3639 | `ADEMPIERE__CM_CHATTYPE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-1715 | `silver_ADEMPIERE.CM_CHATTYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CM_CHATTYPE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-229 | `ADEMPIERE__CM_CHATTYPE`.`MODERATIONTYPE`: accepted values `A` After Publishing, `B` Before Publishing, `N` Not moderated (from application code). | accepted values `A` After Publishing, `B` Before Publishing, `N` Not moderated: not run |
+| CON-2559 | `silver_ADEMPIERE.CM_CHATTYPE` has one row per `CM_CHATTYPE_ID`. | unique: not run |
+| CON-4180 | `ADEMPIERE__CM_CHATTYPE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__cm_chattype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.addad0
+version: 2.f83119
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # QM_SPECIFICATIONLINE
@@ -22,27 +22,27 @@ Application model: `org.eevolution.model.X_QM_SpecificationLine`, access level 3
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `qm_specificationline_id` | numeric(10,0) | PK | yes | QM Specification Line |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `seqno` | numeric(10,0) |  |  | Sequence |  |  |  |
-| `m_attribute_id` | numeric(10,0) |  | yes | Attribute | [M_ATTRIBUTE](../../../source/data-model/m/m_attribute.md) |  |  |
-| `validfrom` | character varying(22) |  |  | Valid from |  |  |  |
-| `validto` | timestamp without time zone |  |  | Valid to |  |  |  |
-| `andor` | character(1) |  | yes | And/Or |  |  |  |
-| `value` | character varying(40) |  |  | Search Key |  |  |  |
-| `operation` | character(2) |  | yes | Operation |  |  |  |
-| `qm_specification_id` | numeric(10,0) |  |  | Quality Specification | [QM_SPECIFICATION](../../../source/data-model/qm/qm_specification.md) |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `qm_specificationline_uu` | character varying(36) |  |  | QM_SpecificationLine_UU |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `qm_specificationline_id` | QM Specification Line | numeric(10,0) | PK | yes |  | QM Specification Line |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `seqno` | Sequence | numeric(10,0) |  |  |  | Method of ordering records; lowest number comes first |
+| `m_attribute_id` | Attribute | numeric(10,0) | → [M_ATTRIBUTE](../../../source/data-model/m/m_attribute.md) | yes |  | Product Attribute |
+| `validfrom` | Valid from | character varying(22) |  |  |  | Valid from including this date (first day) |
+| `validto` | Valid to | timestamp without time zone |  |  |  | Valid to including this date (last day) |
+| `andor` | And/Or | character(1) |  | yes | `A` And, `O` Or | Logical operation: AND or OR |
+| `value` | Search Key | character varying(40) |  |  |  | Search key for the record in the format required - must be unique |
+| `operation` | Operation | character(2) |  | yes | `!=` !=, `<<` &lt;, `<=` &lt;=, [6 more](#codes) | Compare Operation |
+| `qm_specification_id` | Quality Specification | numeric(10,0) | → [QM_SPECIFICATION](../../../source/data-model/qm/qm_specification.md) |  |  | Quality Specification |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `qm_specificationline_uu` | QM_SpecificationLine_UU | character varying(36) |  |  |  | QM_SpecificationLine_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -68,6 +68,24 @@ erDiagram
   M_ATTRIBUTE ||--o{ QM_SPECIFICATIONLINE : ""
   QM_SPECIFICATION ||--o{ QM_SPECIFICATIONLINE : ""
 ```
+
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ANDOR` | `A` | And |
+| `ANDOR` | `O` | Or |
+| `OPERATION` | `!=` | != |
+| `OPERATION` | `<<` | &lt; |
+| `OPERATION` | `<=` | &lt;= |
+| `OPERATION` | `==` | = |
+| `OPERATION` | `>=` | &gt;= |
+| `OPERATION` | `>>` | &gt; |
+| `OPERATION` | `AB` | \|&lt;x&gt;\| |
+| `OPERATION` | `SQ` | sql |
+| `OPERATION` | `~~` | ~ |
 
 ## How it changes
 
@@ -99,8 +117,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.qm_specificationline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

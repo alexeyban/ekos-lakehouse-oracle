@@ -6,20 +6,22 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.93e291
+version: 2.c672f8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_FIND
+
+The silver table `silver_ADEMPIERE.AD_FIND` holds the source table `ADEMPIERE.AD_FIND` cleaned and typed for use: 15 column(s) checked by 17 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
 
 Search Window
 
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_FIND](../../../source/tables/adempiere.ad_find.md) |
+| Source | [ADEMPIERE.AD_FIND](../../../source/data-model/ad/ad_find.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_FIND` |
 | Relation | `silver_ADEMPIERE.AD_FIND` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_FIND.sql` |
@@ -28,45 +30,45 @@ Search Window
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_FIND_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_FIND.AD_FIND_ID](../../../source/tables/adempiere.ad_find.md) | `latest."ad_find_id"` |
-| `FIND_ID` | `decimal(38,10)` |  | not_null | [ADEMPIERE.AD_FIND.FIND_ID](../../../source/tables/adempiere.ad_find.md) | `latest."find_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_FIND.AD_CLIENT_ID](../../../source/tables/adempiere.ad_find.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_FIND.AD_ORG_ID](../../../source/tables/adempiere.ad_find.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_FIND.ISACTIVE](../../../source/tables/adempiere.ad_find.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_FIND.CREATED](../../../source/tables/adempiere.ad_find.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_FIND.CREATEDBY](../../../source/tables/adempiere.ad_find.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_FIND.UPDATED](../../../source/tables/adempiere.ad_find.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_FIND.UPDATEDBY](../../../source/tables/adempiere.ad_find.md) | `latest."updatedby"` |
-| `ANDOR` | `varchar` |  | not_null, accepted_values ['A', 'O'] | [ADEMPIERE.AD_FIND.ANDOR](../../../source/tables/adempiere.ad_find.md) | `latest."andor"` |
-| `AD_COLUMN_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.AD_FIND.AD_COLUMN_ID](../../../source/tables/adempiere.ad_find.md) | `latest."ad_column_id"` |
-| `OPERATION` | `varchar` |  | not_null, accepted_values ['!=', '<<', '<=', '==', '>=', '>>', 'AB', 'SQ', '~~'] | [ADEMPIERE.AD_FIND.OPERATION](../../../source/tables/adempiere.ad_find.md) | `latest."operation"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.AD_FIND.VALUE](../../../source/tables/adempiere.ad_find.md) | `latest."value"` |
-| `VALUE2` | `varchar` |  |  | [ADEMPIERE.AD_FIND.VALUE2](../../../source/tables/adempiere.ad_find.md) | `latest."value2"` |
-| `AD_FIND_UU` | `varchar` |  |  | [ADEMPIERE.AD_FIND.AD_FIND_UU](../../../source/tables/adempiere.ad_find.md) | `latest."ad_find_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_FIND_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_FIND.AD_FIND_ID](../../../source/data-model/ad/ad_find.md) | `latest."ad_find_id"` |
+| `FIND_ID` | `decimal(38,10)` | not_null | [ADEMPIERE.AD_FIND.FIND_ID](../../../source/data-model/ad/ad_find.md) | `latest."find_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_FIND.AD_CLIENT_ID](../../../source/data-model/ad/ad_find.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_FIND.AD_ORG_ID](../../../source/data-model/ad/ad_find.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_FIND.ISACTIVE](../../../source/data-model/ad/ad_find.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_FIND.CREATED](../../../source/data-model/ad/ad_find.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_FIND.CREATEDBY](../../../source/data-model/ad/ad_find.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_FIND.UPDATED](../../../source/data-model/ad/ad_find.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_FIND.UPDATEDBY](../../../source/data-model/ad/ad_find.md) | `latest."updatedby"` |
+| `ANDOR` | `varchar` | not_null, accepted values `A` And, `O` Or | [ADEMPIERE.AD_FIND.ANDOR](../../../source/data-model/ad/ad_find.md) | `latest."andor"` |
+| `AD_COLUMN_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.AD_FIND.AD_COLUMN_ID](../../../source/data-model/ad/ad_find.md) | `latest."ad_column_id"` |
+| `OPERATION` | `varchar` | not_null, accepted values `!=` !=, `<<` &lt;, `<=` &lt;=, `==` =, `>=` &gt;=, `>>` &gt;, `AB` \|&lt;x&gt;\|, `SQ` sql, `~~` ~ | [ADEMPIERE.AD_FIND.OPERATION](../../../source/data-model/ad/ad_find.md) | `latest."operation"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.AD_FIND.VALUE](../../../source/data-model/ad/ad_find.md) | `latest."value"` |
+| `VALUE2` | `varchar` |  | [ADEMPIERE.AD_FIND.VALUE2](../../../source/data-model/ad/ad_find.md) | `latest."value2"` |
+| `AD_FIND_UU` | `varchar` |  | [ADEMPIERE.AD_FIND.AD_FIND_UU](../../../source/data-model/ad/ad_find.md) | `latest."ad_find_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_FIND_ID` | unique | primary-key | the source's primary key | — |
-| `AD_FIND_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `FIND_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ANDOR` | not_null | not-null | the source column is NOT NULL | — |
-| `ANDOR` | accepted_values ['A', 'O'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `AD_COLUMN_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_ADFIND | — |
-| `OPERATION` | not_null | not-null | the source column is NOT NULL | — |
-| `OPERATION` | accepted_values ['!=', '<<', '<=', '==', '>=', '>>', 'AB', 'SQ', '~~'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_FIND_ID` | unique | primary-key | the source's primary key |
+| `AD_FIND_ID` | not_null | not-null | the source column is NOT NULL |
+| `FIND_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ANDOR` | not_null | not-null | the source column is NOT NULL |
+| `ANDOR` | accepted values `A` And, `O` Or | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `AD_COLUMN_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_ADFIND |
+| `OPERATION` | not_null | not-null | the source column is NOT NULL |
+| `OPERATION` | accepted values `!=` !=, `<<` &lt;, `<=` &lt;=, `==` =, `>=` &gt;=, `>>` &gt;, `AB` \|&lt;x&gt;\|, `SQ` sql, `~~` ~ | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

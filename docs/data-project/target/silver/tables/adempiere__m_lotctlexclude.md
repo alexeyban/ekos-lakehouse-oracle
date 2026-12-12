@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d0132b
+version: 2.169567
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_LOTCTLEXCLUDE
 
+The silver table `silver_ADEMPIERE.M_LOTCTLEXCLUDE` holds the source table `ADEMPIERE.M_LOTCTLEXCLUDE` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_LOTCTLEXCLUDE](../../../source/tables/adempiere.m_lotctlexclude.md) |
+| Source | [ADEMPIERE.M_LOTCTLEXCLUDE](../../../source/data-model/m/m_lotctlexclude.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_LOTCTLEXCLUDE` |
 | Relation | `silver_ADEMPIERE.M_LOTCTLEXCLUDE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_LOTCTLEXCLUDE.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_LOTCTLEXCLUDE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.M_LOTCTLEXCLUDE_ID](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."m_lotctlexclude_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.AD_CLIENT_ID](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.AD_ORG_ID](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.ISACTIVE](../../../source/tables/adempiere.m_lotctlexclude.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.CREATED](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.CREATEDBY](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.UPDATED](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.UPDATEDBY](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."updatedby"` |
-| `M_LOTCTL_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_LOTCTL."M_LOTCTL_ID" | [ADEMPIERE.M_LOTCTLEXCLUDE.M_LOTCTL_ID](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."m_lotctl_id"` |
-| `AD_TABLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.M_LOTCTLEXCLUDE.AD_TABLE_ID](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."ad_table_id"` |
-| `ISSOTRX` | `boolean` |  | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.ISSOTRX](../../../source/tables/adempiere.m_lotctlexclude.md) | `CASE latest."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_LOTCTLEXCLUDE_UU` | `varchar` |  |  | [ADEMPIERE.M_LOTCTLEXCLUDE.M_LOTCTLEXCLUDE_UU](../../../source/tables/adempiere.m_lotctlexclude.md) | `latest."m_lotctlexclude_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_LOTCTLEXCLUDE_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.M_LOTCTLEXCLUDE_ID](../../../source/data-model/m/m_lotctlexclude.md) | `latest."m_lotctlexclude_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.AD_CLIENT_ID](../../../source/data-model/m/m_lotctlexclude.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.AD_ORG_ID](../../../source/data-model/m/m_lotctlexclude.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.ISACTIVE](../../../source/data-model/m/m_lotctlexclude.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.CREATED](../../../source/data-model/m/m_lotctlexclude.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.CREATEDBY](../../../source/data-model/m/m_lotctlexclude.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.UPDATED](../../../source/data-model/m/m_lotctlexclude.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.UPDATEDBY](../../../source/data-model/m/m_lotctlexclude.md) | `latest."updatedby"` |
+| `M_LOTCTL_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_LOTCTL."M_LOTCTL_ID" | [ADEMPIERE.M_LOTCTLEXCLUDE.M_LOTCTL_ID](../../../source/data-model/m/m_lotctlexclude.md) | `latest."m_lotctl_id"` |
+| `AD_TABLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.M_LOTCTLEXCLUDE.AD_TABLE_ID](../../../source/data-model/m/m_lotctlexclude.md) | `latest."ad_table_id"` |
+| `ISSOTRX` | `boolean` | not_null | [ADEMPIERE.M_LOTCTLEXCLUDE.ISSOTRX](../../../source/data-model/m/m_lotctlexclude.md) | `CASE latest."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_LOTCTLEXCLUDE_UU` | `varchar` |  | [ADEMPIERE.M_LOTCTLEXCLUDE.M_LOTCTLEXCLUDE_UU](../../../source/data-model/m/m_lotctlexclude.md) | `latest."m_lotctlexclude_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_LOTCTLEXCLUDE_ID` | unique | primary-key | the source's primary key | — |
-| `M_LOTCTLEXCLUDE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `M_LOTCTL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_LOTCTL_ID` | relationships → ADEMPIERE__M_LOTCTL."M_LOTCTL_ID" | foreign-key | foreign key MLOTCTL_MLOTCTLEXCLUDE | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_MLOTCTLEXCLUDE | — |
-| `ISSOTRX` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_LOTCTLEXCLUDE_ID` | unique | primary-key | the source's primary key |
+| `M_LOTCTLEXCLUDE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `M_LOTCTL_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_LOTCTL_ID` | relationships → ADEMPIERE__M_LOTCTL."M_LOTCTL_ID" | foreign-key | foreign key MLOTCTL_MLOTCTLEXCLUDE |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_MLOTCTLEXCLUDE |
+| `ISSOTRX` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

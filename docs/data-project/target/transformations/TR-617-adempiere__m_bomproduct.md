@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a45acb
+version: 2.ee89f1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-617 ADEMPIERE__M_BOMPRODUCT
 
+How `silver_ADEMPIERE.M_BOMPRODUCT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-617 |
-| Input | `bronze_idem_ADEMPIERE.M_BOMPRODUCT` (from [ADEMPIERE.M_BOMPRODUCT](../../source/tables/adempiere.m_bomproduct.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_BOMPRODUCT` (from [ADEMPIERE.M_BOMPRODUCT](../../source/data-model/m/m_bomproduct.md)) |
 | Output | `silver_ADEMPIERE.M_BOMPRODUCT` — [model page](../../target/silver/tables/adempiere__m_bomproduct.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,14 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1467 | `silver_ADEMPIERE.M_BOMPRODUCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `BOMPRODUCTTYPE`, `BOMQTY`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISPHANTOM`, `LEADTIMEOFFSET`, `LINE`, `M_BOMPRODUCT_ID`, `M_BOM_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2310 | `silver_ADEMPIERE.M_BOMPRODUCT` has one row per `M_BOMPRODUCT_ID`. | unique: not run |
-| CON-4947 | `ADEMPIERE__M_BOMPRODUCT`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-4948 | `ADEMPIERE__M_BOMPRODUCT`.`M_BOMALTERNATIVE_ID` references ADEMPIERE__M_BOMALTERNATIVE."M_BOMALTERNATIVE_ID". | relationships → ADEMPIERE__M_BOMALTERNATIVE."M_BOMALTERNATIVE_ID": not run |
-| CON-4949 | `ADEMPIERE__M_BOMPRODUCT`.`M_BOM_ID` references ADEMPIERE__M_BOM."M_BOM_ID". | relationships → ADEMPIERE__M_BOM."M_BOM_ID": not run |
-| CON-4950 | `ADEMPIERE__M_BOMPRODUCT`.`M_CHANGENOTICE_ID` references ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID". | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID": not run |
-| CON-4951 | `ADEMPIERE__M_BOMPRODUCT`.`M_PRODUCTBOM_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-4952 | `ADEMPIERE__M_BOMPRODUCT`.`M_PRODUCTOPERATION_ID` references ADEMPIERE__M_PRODUCTOPERATION."M_PRODUCTOPERATION_ID". | relationships → ADEMPIERE__M_PRODUCTOPERATION."M_PRODUCTOPERATION_ID": not run |
+| CON-2008 | `silver_ADEMPIERE.M_BOMPRODUCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `BOMPRODUCTTYPE`, `BOMQTY`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISPHANTOM`, `LEADTIMEOFFSET`, `LINE`, `M_BOMPRODUCT_ID`, `M_BOM_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2851 | `silver_ADEMPIERE.M_BOMPRODUCT` has one row per `M_BOMPRODUCT_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__M_BOMPRODUCT`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" on `M_ATTRIBUTESETINSTANCE_ID`, `M_BOMALTERNATIVE_ID`, `M_BOM_ID`, `M_CHANGENOTICE_ID`, `M_PRODUCTBOM_ID`, `M_PRODUCTOPERATION_ID` (CON-5488 to CON-5493; tests: not run 6).
 
 ## Error handling
 
@@ -64,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_bomproduct-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,23 +6,23 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.500c6e
+version: 2.27cceb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Gold
 
 Marts built from written business descriptions (RFC 0195): every term resolves to a silver column or is asked back, nothing is invented, and each mart is approved by merge.
 
-| Mart | Question | Grain | Reads | Health |
-|---|---|---|---|---|
-| [category_region_sales](../../target/gold/marts/category_region_sales.md) | monthly sales by product category and region for completed orders, last two years | month, product_category, region | ADEMPIERE__C_BPARTNER_LOCATION, ADEMPIERE__C_LOCATION, ADEMPIERE__C_ORDER, ADEMPIERE__C_ORDERLINE, ADEMPIERE__C_REGION, ADEMPIERE__M_PRODUCT, ADEMPIERE__M_PRODUCT_CATEGORY | — |
-| [invoices_by_month](../../target/gold/marts/invoices_by_month.md) | Completed customer invoices per month. | month | ADEMPIERE__C_INVOICE | — |
-| [orders_per_customer](../../target/gold/marts/orders_per_customer.md) | number of completed sales orders per customer and month | month, customer | ADEMPIERE__C_BPARTNER, ADEMPIERE__C_ORDER | — |
-| [sales_by_month](../../target/gold/marts/sales_by_month.md) | Completed sales orders per month and customer. | month, customer | ADEMPIERE__C_BPARTNER, ADEMPIERE__C_ORDER | — |
+| Mart | Question | Grain | Reads |
+|---|---|---|---|
+| [category_region_sales](../../target/gold/marts/category_region_sales.md) | monthly sales by product category and region for completed orders, last two years | month, product_category, region | ADEMPIERE__C_BPARTNER_LOCATION, ADEMPIERE__C_LOCATION, ADEMPIERE__C_ORDER, ADEMPIERE__C_ORDERLINE, ADEMPIERE__C_REGION, ADEMPIERE__M_PRODUCT, ADEMPIERE__M_PRODUCT_CATEGORY |
+| [invoices_by_month](../../target/gold/marts/invoices_by_month.md) | Completed customer invoices per month. | month | ADEMPIERE__C_INVOICE |
+| [orders_per_customer](../../target/gold/marts/orders_per_customer.md) | number of completed sales orders per customer and month | month, customer | ADEMPIERE__C_BPARTNER, ADEMPIERE__C_ORDER |
+| [sales_by_month](../../target/gold/marts/sales_by_month.md) | Completed sales orders per month and customer. | month, customer | ADEMPIERE__C_BPARTNER, ADEMPIERE__C_ORDER |
 
 ## Marts and the silver models they read
 

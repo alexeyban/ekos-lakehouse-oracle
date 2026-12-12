@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.e44ae3
+version: 2.065441
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Source data dictionary
@@ -22,7 +22,7 @@ Every in-scope column of the source with its business name, meaning and allowed 
 |---|---|
 | columns | 17176 |
 | with a business name or description | 14607 |
-| with a code list | 0 |
+| with a code list | 550 |
 
 ## Areas
 

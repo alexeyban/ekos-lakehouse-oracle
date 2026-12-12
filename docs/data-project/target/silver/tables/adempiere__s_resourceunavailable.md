@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.e84ca4
+version: 2.796a52
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__S_RESOURCEUNAVAILABLE
 
+The silver table `silver_ADEMPIERE.S_RESOURCEUNAVAILABLE` holds the source table `ADEMPIERE.S_RESOURCEUNAVAILABLE` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.S_RESOURCEUNAVAILABLE](../../../source/tables/adempiere.s_resourceunavailable.md) |
+| Source | [ADEMPIERE.S_RESOURCEUNAVAILABLE](../../../source/data-model/s/s_resourceunavailable.md) |
 | Bronze | `bronze_idem_ADEMPIERE.S_RESOURCEUNAVAILABLE` |
 | Relation | `silver_ADEMPIERE.S_RESOURCEUNAVAILABLE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__S_RESOURCEUNAVAILABLE.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `S_RESOURCEUNAVAILABLE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.S_RESOURCEUNAVAILABLE_ID](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."s_resourceunavailable_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.AD_CLIENT_ID](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.AD_ORG_ID](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.ISACTIVE](../../../source/tables/adempiere.s_resourceunavailable.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.CREATED](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.CREATEDBY](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.UPDATED](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.UPDATEDBY](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."updatedby"` |
-| `S_RESOURCE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__S_RESOURCE."S_RESOURCE_ID" | [ADEMPIERE.S_RESOURCEUNAVAILABLE.S_RESOURCE_ID](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."s_resource_id"` |
-| `DATEFROM` | `timestamp(6)` |  | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.DATEFROM](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."datefrom"` |
-| `DATETO` | `timestamp(6)` |  |  | [ADEMPIERE.S_RESOURCEUNAVAILABLE.DATETO](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."dateto"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.S_RESOURCEUNAVAILABLE.DESCRIPTION](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."description"` |
-| `S_RESOURCEUNAVAILABLE_UU` | `varchar` |  |  | [ADEMPIERE.S_RESOURCEUNAVAILABLE.S_RESOURCEUNAVAILABLE_UU](../../../source/tables/adempiere.s_resourceunavailable.md) | `latest."s_resourceunavailable_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `S_RESOURCEUNAVAILABLE_ID` | `bigint` | unique, not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.S_RESOURCEUNAVAILABLE_ID](../../../source/data-model/s/s_resourceunavailable.md) | `latest."s_resourceunavailable_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.AD_CLIENT_ID](../../../source/data-model/s/s_resourceunavailable.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.AD_ORG_ID](../../../source/data-model/s/s_resourceunavailable.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.ISACTIVE](../../../source/data-model/s/s_resourceunavailable.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.CREATED](../../../source/data-model/s/s_resourceunavailable.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.CREATEDBY](../../../source/data-model/s/s_resourceunavailable.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.UPDATED](../../../source/data-model/s/s_resourceunavailable.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.UPDATEDBY](../../../source/data-model/s/s_resourceunavailable.md) | `latest."updatedby"` |
+| `S_RESOURCE_ID` | `bigint` | not_null, relationships → ADEMPIERE__S_RESOURCE."S_RESOURCE_ID" | [ADEMPIERE.S_RESOURCEUNAVAILABLE.S_RESOURCE_ID](../../../source/data-model/s/s_resourceunavailable.md) | `latest."s_resource_id"` |
+| `DATEFROM` | `timestamp(6)` | not_null | [ADEMPIERE.S_RESOURCEUNAVAILABLE.DATEFROM](../../../source/data-model/s/s_resourceunavailable.md) | `latest."datefrom"` |
+| `DATETO` | `timestamp(6)` |  | [ADEMPIERE.S_RESOURCEUNAVAILABLE.DATETO](../../../source/data-model/s/s_resourceunavailable.md) | `latest."dateto"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.S_RESOURCEUNAVAILABLE.DESCRIPTION](../../../source/data-model/s/s_resourceunavailable.md) | `latest."description"` |
+| `S_RESOURCEUNAVAILABLE_UU` | `varchar` |  | [ADEMPIERE.S_RESOURCEUNAVAILABLE.S_RESOURCEUNAVAILABLE_UU](../../../source/data-model/s/s_resourceunavailable.md) | `latest."s_resourceunavailable_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `S_RESOURCEUNAVAILABLE_ID` | unique | primary-key | the source's primary key | — |
-| `S_RESOURCEUNAVAILABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `S_RESOURCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `S_RESOURCE_ID` | relationships → ADEMPIERE__S_RESOURCE."S_RESOURCE_ID" | foreign-key | foreign key SRESOURCE_SRESUNAVAILABLE | — |
-| `DATEFROM` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `S_RESOURCEUNAVAILABLE_ID` | unique | primary-key | the source's primary key |
+| `S_RESOURCEUNAVAILABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `S_RESOURCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `S_RESOURCE_ID` | relationships → ADEMPIERE__S_RESOURCE."S_RESOURCE_ID" | foreign-key | foreign key SRESOURCE_SRESUNAVAILABLE |
+| `DATEFROM` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

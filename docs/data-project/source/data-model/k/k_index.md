@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.02f6a6
+version: 2.e319aa
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # K_INDEX
@@ -20,27 +20,27 @@ Area [K](../../../source/data-model/k/index.md) · class **business** (proposed)
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `k_index_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `keyword` | character varying(255) |  | yes |  |  |  |  |
-| `excerpt` | character varying(2000) |  |  |  |  |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `record_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `sourceupdated` | timestamp without time zone |  | yes |  |  |  |  |
-| `cm_webproject_id` | numeric(10,0) |  |  |  |  |  |  |
-| `r_requesttype_id` | numeric(10,0) |  |  |  |  |  |  |
-| `c_doctype_id` | numeric(10,0) |  |  |  |  |  |  |
-| `k_index_uu` | character varying(36) |  |  |  |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `k_index_id` | numeric(10,0) | PK | yes |  |
+| `ad_client_id` | numeric(10,0) |  | yes |  |
+| `ad_org_id` | numeric(10,0) |  | yes |  |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `created` | timestamp without time zone |  | yes | default `now()` |
+| `createdby` | numeric(10,0) |  | yes |  |
+| `updated` | timestamp without time zone |  | yes | default `now()` |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `keyword` | character varying(255) |  | yes |  |
+| `excerpt` | character varying(2000) |  |  |  |
+| `ad_table_id` | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes |  |
+| `record_id` | numeric(10,0) |  | yes |  |
+| `sourceupdated` | timestamp without time zone |  | yes | default `now()` |
+| `cm_webproject_id` | numeric(10,0) | → [CM_WEBPROJECT](../../../source/data-model/cm/cm_webproject.md) |  |  |
+| `r_requesttype_id` | numeric(10,0) | → [R_REQUESTTYPE](../../../source/data-model/r/r_requesttype.md) |  |  |
+| `c_doctype_id` | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
+| `k_index_uu` | character varying(36) |  |  | default `NULL::character varying` |
 
 ## Check constraints
 
@@ -107,8 +107,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.k_index.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

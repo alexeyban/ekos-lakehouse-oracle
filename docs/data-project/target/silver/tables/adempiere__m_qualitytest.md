@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8936c9
+version: 2.a69227
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_QUALITYTEST
 
+The silver table `silver_ADEMPIERE.M_QUALITYTEST` holds the source table `ADEMPIERE.M_QUALITYTEST` cleaned and typed for use: 12 column(s) checked by 10 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_QUALITYTEST](../../../source/tables/adempiere.m_qualitytest.md) |
+| Source | [ADEMPIERE.M_QUALITYTEST](../../../source/data-model/m/m_qualitytest.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_QUALITYTEST` |
 | Relation | `silver_ADEMPIERE.M_QUALITYTEST` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_QUALITYTEST.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_QUALITYTEST_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_QUALITYTEST.M_QUALITYTEST_ID](../../../source/tables/adempiere.m_qualitytest.md) | `latest."m_qualitytest_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_QUALITYTEST.AD_CLIENT_ID](../../../source/tables/adempiere.m_qualitytest.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_QUALITYTEST.AD_ORG_ID](../../../source/tables/adempiere.m_qualitytest.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_QUALITYTEST.CREATED](../../../source/tables/adempiere.m_qualitytest.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_QUALITYTEST.CREATEDBY](../../../source/tables/adempiere.m_qualitytest.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_QUALITYTEST.DESCRIPTION](../../../source/tables/adempiere.m_qualitytest.md) | `latest."description"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_QUALITYTEST.ISACTIVE](../../../source/tables/adempiere.m_qualitytest.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_QUALITYTEST.NAME](../../../source/tables/adempiere.m_qualitytest.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_QUALITYTEST.UPDATED](../../../source/tables/adempiere.m_qualitytest.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_QUALITYTEST.UPDATEDBY](../../../source/tables/adempiere.m_qualitytest.md) | `latest."updatedby"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.M_QUALITYTEST.HELP](../../../source/tables/adempiere.m_qualitytest.md) | `latest."help"` |
-| `M_QUALITYTEST_UU` | `varchar` |  |  | [ADEMPIERE.M_QUALITYTEST.M_QUALITYTEST_UU](../../../source/tables/adempiere.m_qualitytest.md) | `latest."m_qualitytest_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_QUALITYTEST_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_QUALITYTEST.M_QUALITYTEST_ID](../../../source/data-model/m/m_qualitytest.md) | `latest."m_qualitytest_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_QUALITYTEST.AD_CLIENT_ID](../../../source/data-model/m/m_qualitytest.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_QUALITYTEST.AD_ORG_ID](../../../source/data-model/m/m_qualitytest.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_QUALITYTEST.CREATED](../../../source/data-model/m/m_qualitytest.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_QUALITYTEST.CREATEDBY](../../../source/data-model/m/m_qualitytest.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_QUALITYTEST.DESCRIPTION](../../../source/data-model/m/m_qualitytest.md) | `latest."description"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_QUALITYTEST.ISACTIVE](../../../source/data-model/m/m_qualitytest.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_QUALITYTEST.NAME](../../../source/data-model/m/m_qualitytest.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_QUALITYTEST.UPDATED](../../../source/data-model/m/m_qualitytest.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_QUALITYTEST.UPDATEDBY](../../../source/data-model/m/m_qualitytest.md) | `latest."updatedby"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.M_QUALITYTEST.HELP](../../../source/data-model/m/m_qualitytest.md) | `latest."help"` |
+| `M_QUALITYTEST_UU` | `varchar` |  | [ADEMPIERE.M_QUALITYTEST.M_QUALITYTEST_UU](../../../source/data-model/m/m_qualitytest.md) | `latest."m_qualitytest_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_QUALITYTEST_ID` | unique | primary-key | the source's primary key | — |
-| `M_QUALITYTEST_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_QUALITYTEST_ID` | unique | primary-key | the source's primary key |
+| `M_QUALITYTEST_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

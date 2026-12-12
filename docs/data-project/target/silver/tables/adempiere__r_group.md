@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.cc964d
+version: 2.088144
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__R_GROUP
 
+The silver table `silver_ADEMPIERE.R_GROUP` holds the source table `ADEMPIERE.R_GROUP` cleaned and typed for use: 15 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.R_GROUP](../../../source/tables/adempiere.r_group.md) |
+| Source | [ADEMPIERE.R_GROUP](../../../source/data-model/r/r_group.md) |
 | Bronze | `bronze_idem_ADEMPIERE.R_GROUP` |
 | Relation | `silver_ADEMPIERE.R_GROUP` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__R_GROUP.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `R_GROUP_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.R_GROUP.R_GROUP_ID](../../../source/tables/adempiere.r_group.md) | `latest."r_group_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.R_GROUP.AD_CLIENT_ID](../../../source/tables/adempiere.r_group.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.R_GROUP.AD_ORG_ID](../../../source/tables/adempiere.r_group.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.R_GROUP.ISACTIVE](../../../source/tables/adempiere.r_group.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_GROUP.CREATED](../../../source/tables/adempiere.r_group.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_GROUP.CREATEDBY](../../../source/tables/adempiere.r_group.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_GROUP.UPDATED](../../../source/tables/adempiere.r_group.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_GROUP.UPDATEDBY](../../../source/tables/adempiere.r_group.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.R_GROUP.NAME](../../../source/tables/adempiere.r_group.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.R_GROUP.DESCRIPTION](../../../source/tables/adempiere.r_group.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.R_GROUP.HELP](../../../source/tables/adempiere.r_group.md) | `latest."help"` |
-| `M_BOM_ID` | `bigint` |  | relationships → ADEMPIERE__M_BOM."M_BOM_ID" | [ADEMPIERE.R_GROUP.M_BOM_ID](../../../source/tables/adempiere.r_group.md) | `latest."m_bom_id"` |
-| `M_CHANGENOTICE_ID` | `bigint` |  | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID" | [ADEMPIERE.R_GROUP.M_CHANGENOTICE_ID](../../../source/tables/adempiere.r_group.md) | `latest."m_changenotice_id"` |
-| `PP_PRODUCT_BOM_ID` | `bigint` |  | relationships → ADEMPIERE__PP_PRODUCT_BOM."PP_PRODUCT_BOM_ID" | [ADEMPIERE.R_GROUP.PP_PRODUCT_BOM_ID](../../../source/tables/adempiere.r_group.md) | `latest."pp_product_bom_id"` |
-| `R_GROUP_UU` | `varchar` |  |  | [ADEMPIERE.R_GROUP.R_GROUP_UU](../../../source/tables/adempiere.r_group.md) | `latest."r_group_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `R_GROUP_ID` | `bigint` | unique, not_null | [ADEMPIERE.R_GROUP.R_GROUP_ID](../../../source/data-model/r/r_group.md) | `latest."r_group_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.R_GROUP.AD_CLIENT_ID](../../../source/data-model/r/r_group.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.R_GROUP.AD_ORG_ID](../../../source/data-model/r/r_group.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.R_GROUP.ISACTIVE](../../../source/data-model/r/r_group.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_GROUP.CREATED](../../../source/data-model/r/r_group.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.R_GROUP.CREATEDBY](../../../source/data-model/r/r_group.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_GROUP.UPDATED](../../../source/data-model/r/r_group.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.R_GROUP.UPDATEDBY](../../../source/data-model/r/r_group.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.R_GROUP.NAME](../../../source/data-model/r/r_group.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.R_GROUP.DESCRIPTION](../../../source/data-model/r/r_group.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.R_GROUP.HELP](../../../source/data-model/r/r_group.md) | `latest."help"` |
+| `M_BOM_ID` | `bigint` | relationships → ADEMPIERE__M_BOM."M_BOM_ID" | [ADEMPIERE.R_GROUP.M_BOM_ID](../../../source/data-model/r/r_group.md) | `latest."m_bom_id"` |
+| `M_CHANGENOTICE_ID` | `bigint` | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID" | [ADEMPIERE.R_GROUP.M_CHANGENOTICE_ID](../../../source/data-model/r/r_group.md) | `latest."m_changenotice_id"` |
+| `PP_PRODUCT_BOM_ID` | `bigint` | relationships → ADEMPIERE__PP_PRODUCT_BOM."PP_PRODUCT_BOM_ID" | [ADEMPIERE.R_GROUP.PP_PRODUCT_BOM_ID](../../../source/data-model/r/r_group.md) | `latest."pp_product_bom_id"` |
+| `R_GROUP_UU` | `varchar` |  | [ADEMPIERE.R_GROUP.R_GROUP_UU](../../../source/data-model/r/r_group.md) | `latest."r_group_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `R_GROUP_ID` | unique | primary-key | the source's primary key | — |
-| `R_GROUP_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `M_BOM_ID` | relationships → ADEMPIERE__M_BOM."M_BOM_ID" | foreign-key | foreign key MBOM_RGROUP | — |
-| `M_CHANGENOTICE_ID` | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID" | foreign-key | foreign key MCHANGENOTICE_RGROUP | — |
-| `PP_PRODUCT_BOM_ID` | relationships → ADEMPIERE__PP_PRODUCT_BOM."PP_PRODUCT_BOM_ID" | foreign-key | foreign key PPPRODUCTBOM_RGROUP | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `R_GROUP_ID` | unique | primary-key | the source's primary key |
+| `R_GROUP_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `M_BOM_ID` | relationships → ADEMPIERE__M_BOM."M_BOM_ID" | foreign-key | foreign key MBOM_RGROUP |
+| `M_CHANGENOTICE_ID` | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID" | foreign-key | foreign key MCHANGENOTICE_RGROUP |
+| `PP_PRODUCT_BOM_ID` | relationships → ADEMPIERE__PP_PRODUCT_BOM."PP_PRODUCT_BOM_ID" | foreign-key | foreign key PPPRODUCTBOM_RGROUP |
 
 ## SQL
 

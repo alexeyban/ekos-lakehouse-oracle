@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d39795
+version: 2.fc6a09
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_BP_EMPLOYEE_ACCT
 
+The silver table `silver_ADEMPIERE.C_BP_EMPLOYEE_ACCT` holds the source table `ADEMPIERE.C_BP_EMPLOYEE_ACCT` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_BP_EMPLOYEE_ACCT](../../../source/tables/adempiere.c_bp_employee_acct.md) |
+| Source | [ADEMPIERE.C_BP_EMPLOYEE_ACCT](../../../source/data-model/c/c_bp_employee_acct.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_BP_EMPLOYEE_ACCT` |
 | Relation | `silver_ADEMPIERE.C_BP_EMPLOYEE_ACCT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_BP_EMPLOYEE_ACCT.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_BPARTNER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.C_BPARTNER_ID](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."c_bpartner_id"` |
-| `C_ACCTSCHEMA_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.C_ACCTSCHEMA_ID](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."c_acctschema_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.AD_CLIENT_ID](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.AD_ORG_ID](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.ISACTIVE](../../../source/tables/adempiere.c_bp_employee_acct.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.CREATED](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.CREATEDBY](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.UPDATED](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.UPDATEDBY](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."updatedby"` |
-| `E_EXPENSE_ACCT` | `bigint` |  | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.E_EXPENSE_ACCT](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."e_expense_acct"` |
-| `E_PREPAYMENT_ACCT` | `bigint` |  | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.E_PREPAYMENT_ACCT](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."e_prepayment_acct"` |
-| `C_BP_EMPLOYEE_ACCT_UU` | `varchar` |  |  | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.C_BP_EMPLOYEE_ACCT_UU](../../../source/tables/adempiere.c_bp_employee_acct.md) | `latest."c_bp_employee_acct_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_BPARTNER_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.C_BPARTNER_ID](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."c_bpartner_id"` |
+| `C_ACCTSCHEMA_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.C_ACCTSCHEMA_ID](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."c_acctschema_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.AD_CLIENT_ID](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.AD_ORG_ID](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.ISACTIVE](../../../source/data-model/c/c_bp_employee_acct.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.CREATED](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.CREATEDBY](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.UPDATED](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.UPDATEDBY](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."updatedby"` |
+| `E_EXPENSE_ACCT` | `bigint` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.E_EXPENSE_ACCT](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."e_expense_acct"` |
+| `E_PREPAYMENT_ACCT` | `bigint` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.E_PREPAYMENT_ACCT](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."e_prepayment_acct"` |
+| `C_BP_EMPLOYEE_ACCT_UU` | `varchar` |  | [ADEMPIERE.C_BP_EMPLOYEE_ACCT.C_BP_EMPLOYEE_ACCT_UU](../../../source/data-model/c/c_bp_employee_acct.md) | `latest."c_bp_employee_acct_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (C_BPARTNER_ID, C_ACCTSCHEMA_ID) | primary-key | the source's primary key | — |
-| `C_BPARTNER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBUSPARTNER_C_BPEMPLOYEEACCT | — |
-| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_CBPEMPLOYEEACCT | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `E_EXPENSE_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key VC_EEXPENSE_CBPEMPLOYEE | — |
-| `E_PREPAYMENT_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key VC_EPREPAYMENT_CBPEMPLOYEE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (C_BPARTNER_ID, C_ACCTSCHEMA_ID) | primary-key | the source's primary key |
+| `C_BPARTNER_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBUSPARTNER_C_BPEMPLOYEEACCT |
+| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_CBPEMPLOYEEACCT |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `E_EXPENSE_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key VC_EEXPENSE_CBPEMPLOYEE |
+| `E_PREPAYMENT_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key VC_EPREPAYMENT_CBPEMPLOYEE |
 
 ## SQL
 

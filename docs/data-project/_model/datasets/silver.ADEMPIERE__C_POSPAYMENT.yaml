@@ -93,7 +93,7 @@ columns:
   - T
   rules:
   - id: DQ-9503
-    expression: CHECKSTATUS IN ('C', 'D', 'P', 'R', 'T')
+    expression: CHECKSTATUS is one of C Charged, D Delayed, P Replaced, R Received, T Returned
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_POSPAYMENT.CHECKSTATUS
@@ -238,7 +238,7 @@ columns:
   - V
   rules:
   - id: DQ-9506
-    expression: CREDITCARDTYPE IN ('A', 'C', 'D', 'M', 'N', 'P', 'V')
+    expression: CREDITCARDTYPE is one of A Amex, C ATM, D Diners, M MasterCard, N Discover, P Purchase Card, V Visa
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_POSPAYMENT.CREDITCARDTYPE
@@ -379,7 +379,7 @@ columns:
   - X
   rules:
   - id: DQ-9518
-    expression: TENDERTYPE IN ('A', 'C', 'D', 'K', 'T', 'X')
+    expression: TENDERTYPE is one of A Direct Deposit, C Credit Card, D Direct Debit, K Check, T Account, X Cash
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_POSPAYMENT.TENDERTYPE

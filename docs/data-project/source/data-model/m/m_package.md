@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.2416af
+version: 2.5599f8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_PACKAGE
@@ -22,82 +22,82 @@ Application model: `org.compiere.model.X_M_Package`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_package_id` | numeric(10,0) | PK | yes | Package |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
-| `m_inout_id` | numeric(10,0) |  | yes | Shipment/Receipt | [M_INOUT](../../../source/data-model/m/m_inout.md) |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `m_shipper_id` | numeric(10,0) |  | yes | Shipper | [M_SHIPPER](../../../source/data-model/m/m_shipper.md) |  |  |
-| `trackinginfo` | character varying(255) |  |  | Tracking Info |  |  |  |
-| `datereceived` | timestamp without time zone |  |  | Date Received |  |  |  |
-| `receivedinfo` | character varying(255) |  |  | Info Received |  |  |  |
-| `shipdate` | timestamp without time zone |  |  | Ship Date |  |  |  |
-| `m_package_uu` | character varying(36) |  |  | M_Package_UU |  |  |  |
-| `boxcount` | numeric(10,0) |  |  | Box Count |  |  |  |
-| `cashondelivery` | character(1) |  | yes | COD |  |  |  |
-| `c_bpartner_location_id` | numeric(10,0) |  |  | Partner Location | [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  |
-| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `c_uom_length_id` | numeric(10,0) |  |  | UOM for Length | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `c_uom_weight_id` | numeric(10,0) |  |  | UOM for Weight | [C_UOM](../../../source/data-model/c/c_uom.md) |  |  |
-| `deliveryconfirmation` | character(1) |  | yes | Delivery Confirmation |  |  |  |
-| `dothazardclassordivision` | character varying(30) |  |  | Dot Hazard Class or Division |  |  |  |
-| `handlingcharge` | numeric |  |  | Handling Charge |  |  |  |
-| `height` | numeric |  |  | Height |  |  |  |
-| `homedeliverypremiumdate` | timestamp without time zone |  |  | Date |  |  |  |
-| `homedeliverypremiumtype` | character varying(30) |  |  | Home Delivery Premium Type |  |  |  |
-| `insuredamount` | numeric |  |  | Insured Amount |  |  |  |
-| `isaccessible` | character(1) |  | yes | Accessible |  |  |  |
-| `iscargoaircraftonly` | character(1) |  | yes | Cargo Aircraft Only |  |  |  |
-| `isdryice` | character(1) |  | yes | Dry Ice |  |  |  |
-| `isdutiable` | character(1) |  | yes | Dutiable |  |  |  |
-| `isfuturedayshipment` | character(1) |  | yes | Future Day Shipment |  |  |  |
-| `ishazmat` | character(1) |  | yes | Hazardous Materials |  |  |  |
-| `isholdatlocation` | character(1) |  | yes | Hold At Location |  |  |  |
-| `isignorezipnotfound` | character(1) |  | yes | Ignore Zip Not Found |  |  |  |
-| `isignorezipstatenotmatch` | character(1) |  | yes | Ignore Zip State Not Match |  |  |  |
-| `isresidential` | character(1) |  | yes | Residential |  |  |  |
-| `labelprint` | character(1) |  |  | Label Print |  |  |  |
-| `latestpickuptime` | timestamp without time zone |  |  | Latest Pickup Time |  |  |  |
-| `length` | numeric |  |  | Length |  |  |  |
-| `notificationtype` | character varying(2) |  |  | Notification Type |  |  |  |
-| `oprocessing` | character(1) |  |  | Online Processing |  |  |  |
-| `price` | numeric |  |  | Price |  |  |  |
-| `priceactual` | numeric |  |  | Unit Price |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `rateinquirymessage` | character varying(2000) |  |  | Rate Inquiry Message |  |  |  |
-| `issaturdaydelivery` | character(1) |  | yes | Saturday Delivery |  |  |  |
-| `issaturdaypickup` | character(1) |  | yes | Saturday Pickup |  |  |  |
-| `shippingrateinquiry` | character(1) |  |  | Rate Inquiry |  |  |  |
-| `shippingrespmessage` | character varying(2000) |  |  | Response Message |  |  |  |
-| `surcharges` | numeric |  |  | Surcharges |  |  |  |
-| `trackingno` | character varying(255) |  |  | Tracking No |  |  |  |
-| `voidit` | character(1) |  |  | Void It |  |  |  |
-| `weight` | numeric |  |  | Weight |  |  |  |
-| `width` | numeric |  |  | Width |  |  |  |
-| `c_bp_shippingacct_id` | numeric(10,0) |  |  | Business Partner Shipping Account | [C_BP_SHIPPINGACCT](../../../source/data-model/c/c_bp_shippingacct.md) |  |  |
-| `dutiesshipperaccount` | character varying(40) |  |  | Duties Shipper Account |  |  |  |
-| `m_shipperlabels_id` | numeric(10,0) |  |  | Shipper Labels | [M_SHIPPERLABELS](../../../source/data-model/m/m_shipperlabels.md) |  |  |
-| `m_shipperpackaging_id` | numeric(10,0) |  |  | Shipper Packaging | [M_SHIPPERPACKAGING](../../../source/data-model/m/m_shipperpackaging.md) |  |  |
-| `m_shipperpickuptypes_id` | numeric(10,0) |  |  | Shipper Pickup Types | [M_SHIPPERPICKUPTYPES](../../../source/data-model/m/m_shipperpickuptypes.md) |  |  |
-| `shipperaccount` | character varying(40) |  |  | Shipper Account Number |  |  |  |
-| `homedeliverypremiumphone` | character varying(30) |  |  | Phone Number |  |  |  |
-| `dryiceweight` | numeric |  |  | Dry Ice Weight |  |  |  |
-| `notificationmessage` | character varying(255) |  |  | Notification Message |  |  |  |
-| `isverbalconfirmation` | character(1) |  | yes | Verbal Confirmation |  |  |  |
-| `isaddedhandling` | character(1) |  | yes | Added Handling |  |  |  |
-| `paymentrule` | character(1) |  |  | Payment Rule |  |  |  |
-| `deliveryconfirmationtype` | character varying(30) |  |  | Delivery Confirmation Type |  |  |  |
-| `holdaddress_id` | numeric(10,0) |  |  | Hold Address | [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  |
+72 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_package_id` | Package | numeric(10,0) | PK | yes |  | Shipment Package |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `documentno` | Document No | character varying(30) |  | yes |  | Document sequence number of the document |
+| `m_inout_id` | Shipment/Receipt | numeric(10,0) | → [M_INOUT](../../../source/data-model/m/m_inout.md) | yes |  | Material Shipment Document |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `m_shipper_id` | Shipper | numeric(10,0) | → [M_SHIPPER](../../../source/data-model/m/m_shipper.md) | yes |  | Method or manner of product delivery |
+| `trackinginfo` | Tracking Info | character varying(255) |  |  |  | Tracking Info |
+| `datereceived` | Date Received | timestamp without time zone |  |  |  | Date a product was received |
+| `receivedinfo` | Info Received | character varying(255) |  |  |  | Information of the receipt of the package (acknowledgement) |
+| `shipdate` | Ship Date | timestamp without time zone |  |  |  | Shipment Date/Time |
+| `m_package_uu` | M_Package_UU | character varying(36) |  |  |  | M_Package_UU; default `NULL::character varying` |
+| `boxcount` | Box Count | numeric(10,0) |  |  |  | Box Count; default `(1)::numeric` |
+| `cashondelivery` | COD | character(1) |  | yes | `Y` yes, `N` no | COD; default `'N'::bpchar` |
+| `c_bpartner_location_id` | Partner Location | numeric(10,0) | → [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) |  |  | Identifies the (ship to) address for this Business Partner; default `NULL::numeric` |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  | The Currency for this record; default `NULL::numeric` |
+| `c_uom_length_id` | UOM for Length | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) |  |  | Standard Unit of Measure for Length; default `NULL::numeric` |
+| `c_uom_weight_id` | UOM for Weight | numeric(10,0) | → [C_UOM](../../../source/data-model/c/c_uom.md) (code) |  |  | Standard Unit of Measure for Weight; default `NULL::numeric` |
+| `deliveryconfirmation` | Delivery Confirmation | character(1) |  | yes | `Y` yes, `N` no | EMail Delivery confirmation; default `'N'::bpchar` |
+| `dothazardclassordivision` | Dot Hazard Class or Division | character varying(30) |  |  | `1` Class 1 - Explosives, `2` Class 2 - Gases, `2.1` 2.1 - Flammable Gas, [15 more](#codes) | Dot Hazard Class or Division; default `NULL::character varying` |
+| `handlingcharge` | Handling Charge | numeric |  |  |  | Handling Charge |
+| `height` | Height | numeric |  |  |  | Height |
+| `homedeliverypremiumdate` | Date | timestamp without time zone |  |  |  | Date |
+| `homedeliverypremiumtype` | Home Delivery Premium Type | character varying(30) |  |  | `APPOINTMENT` Appointment, `DATE_CERTAIN` Date Certain, `EVENING` Evening | Home Delivery Premium Type; default `NULL::character varying` |
+| `insuredamount` | Insured Amount | numeric |  |  |  | Insured Amount |
+| `isaccessible` | Accessible | character(1) |  | yes | `Y` yes, `N` no | Accessible; default `'N'::bpchar` |
+| `iscargoaircraftonly` | Cargo Aircraft Only | character(1) |  | yes | `Y` yes, `N` no | Cargo Aircraft Only; default `'N'::bpchar` |
+| `isdryice` | Dry Ice | character(1) |  | yes | `Y` yes, `N` no | Dry Ice; default `'N'::bpchar` |
+| `isdutiable` | Dutiable | character(1) |  | yes | `Y` yes, `N` no | Dutiable; default `'N'::bpchar` |
+| `isfuturedayshipment` | Future Day Shipment | character(1) |  | yes | `Y` yes, `N` no | Future Day Shipment; default `'N'::bpchar` |
+| `ishazmat` | Hazardous Materials | character(1) |  | yes | `Y` yes, `N` no | Hazardous Materials; default `'N'::bpchar` |
+| `isholdatlocation` | Hold At Location | character(1) |  | yes | `Y` yes, `N` no | Hold At Location; default `'N'::bpchar` |
+| `isignorezipnotfound` | Ignore Zip Not Found | character(1) |  | yes | `Y` yes, `N` no | Ignore Zip Not Found; default `'N'::bpchar` |
+| `isignorezipstatenotmatch` | Ignore Zip State Not Match | character(1) |  | yes | `Y` yes, `N` no | Ignore Zip State Not Match; default `'N'::bpchar` |
+| `isresidential` | Residential | character(1) |  | yes | `Y` yes, `N` no | Residential; default `'Y'::bpchar` |
+| `labelprint` | Label Print | character(1) |  |  |  | Label Print; default `NULL::bpchar` |
+| `latestpickuptime` | Latest Pickup Time | timestamp without time zone |  |  |  | Latest Pickup Time |
+| `length` | Length | numeric |  |  |  | Length |
+| `notificationtype` | Notification Type | character varying(2) |  |  | `RE` Recipient, `RS` Recipient / Sender, `SE` Sender | Type of Notifications; default `NULL::character varying` |
+| `oprocessing` | Online Processing | character(1) |  |  |  | This payment can be processed online; default `NULL::bpchar` |
+| `price` | Price | numeric |  |  |  | Price |
+| `priceactual` | Unit Price | numeric |  |  |  | Actual Price |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `rateinquirymessage` | Rate Inquiry Message | character varying(2000) |  |  |  | Rate Inquiry Message; default `NULL::character varying` |
+| `issaturdaydelivery` | Saturday Delivery | character(1) |  | yes | `Y` yes, `N` no | Saturday Delivery; default `'N'::bpchar` |
+| `issaturdaypickup` | Saturday Pickup | character(1) |  | yes | `Y` yes, `N` no | Saturday Pickup; default `'N'::bpchar` |
+| `shippingrateinquiry` | Rate Inquiry | character(1) |  |  |  | Rate Inquiry; default `NULL::bpchar` |
+| `shippingrespmessage` | Response Message | character varying(2000) |  |  |  | Response Message; default `NULL::character varying` |
+| `surcharges` | Surcharges | numeric |  |  |  | Surcharges |
+| `trackingno` | Tracking No | character varying(255) |  |  |  | Number to track the shipment; default `NULL::character varying` |
+| `voidit` | Void It | character(1) |  |  |  | Void It; default `NULL::bpchar` |
+| `weight` | Weight | numeric |  |  |  | Weight of a product |
+| `width` | Width | numeric |  |  |  | Width |
+| `c_bp_shippingacct_id` | Business Partner Shipping Account | numeric(10,0) | → [C_BP_SHIPPINGACCT](../../../source/data-model/c/c_bp_shippingacct.md) |  |  | Business Partner Shipping Account; default `NULL::numeric` |
+| `dutiesshipperaccount` | Duties Shipper Account | character varying(40) |  |  |  | Duties Shipper Account; default `NULL::character varying` |
+| `m_shipperlabels_id` | Shipper Labels | numeric(10,0) | → [M_SHIPPERLABELS](../../../source/data-model/m/m_shipperlabels.md) |  |  | Shipper Labels; default `NULL::numeric` |
+| `m_shipperpackaging_id` | Shipper Packaging | numeric(10,0) | → [M_SHIPPERPACKAGING](../../../source/data-model/m/m_shipperpackaging.md) |  |  | Shipper Packaging; default `NULL::numeric` |
+| `m_shipperpickuptypes_id` | Shipper Pickup Types | numeric(10,0) | → [M_SHIPPERPICKUPTYPES](../../../source/data-model/m/m_shipperpickuptypes.md) |  |  | Shipper Pickup Types; default `NULL::numeric` |
+| `shipperaccount` | Shipper Account Number | character varying(40) |  |  |  | Shipper Account Number; default `NULL::character varying` |
+| `homedeliverypremiumphone` | Phone Number | character varying(30) |  |  |  | Phone Number; ⚠️ may hold personal data (phone); default `NULL::character varying` |
+| `dryiceweight` | Dry Ice Weight | numeric |  |  |  | Dry Ice Weight |
+| `notificationmessage` | Notification Message | character varying(255) |  |  |  | Notification Message; default `NULL::character varying` |
+| `isverbalconfirmation` | Verbal Confirmation | character(1) |  | yes | `Y` yes, `N` no | Verbal Confirmation; default `'N'::bpchar` |
+| `isaddedhandling` | Added Handling | character(1) |  | yes | `Y` yes, `N` no | Added Handling; default `'N'::bpchar` |
+| `paymentrule` | Payment Rule | character(1) |  |  | `B` Cash, `D` Direct Debit, `K` Credit Card, [4 more](#codes) | How you pay the invoice; default `NULL::bpchar` |
+| `deliveryconfirmationtype` | Delivery Confirmation Type | character varying(30) |  |  | `ADULT` Adult, `DIRECT` Direct, `INDIRECT` Indirect, [1 more](#codes) | Delivery Confirmation Type; default `NULL::character varying` |
+| `holdaddress_id` | Hold Address | numeric(10,0) | → [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) (code) |  |  | Hold Address; ⚠️ may hold personal data (postal address); default `NULL::numeric` |
 
 ## Check constraints
 
@@ -125,17 +125,19 @@ Application model: `org.compiere.model.X_M_Package`, access level 1 - Org.
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) | m_package.c_bpartner_location_id → c_bpartner_location.c_bpartner_location_id | NO ACTION |
-| [C_BP_SHIPPINGACCT](../../../source/data-model/c/c_bp_shippingacct.md) | m_package.c_bp_shippingacct_id → c_bp_shippingacct.c_bp_shippingacct_id | NO ACTION |
-| [C_CURRENCY](../../../source/data-model/c/c_currency.md) | m_package.c_currency_id → c_currency.c_currency_id | NO ACTION |
-| [C_UOM](../../../source/data-model/c/c_uom.md) | m_package.c_uom_length_id → c_uom.c_uom_id | NO ACTION |
-| [M_INOUT](../../../source/data-model/m/m_inout.md) | m_package.m_inout_id → m_inout.m_inout_id | NO ACTION |
-| [M_SHIPPER](../../../source/data-model/m/m_shipper.md) | m_package.m_shipper_id → m_shipper.m_shipper_id | NO ACTION |
-| [M_SHIPPERLABELS](../../../source/data-model/m/m_shipperlabels.md) | m_package.m_shipperlabels_id → m_shipperlabels.m_shipperlabels_id | NO ACTION |
-| [M_SHIPPERPACKAGING](../../../source/data-model/m/m_shipperpackaging.md) | m_package.m_shipperpackaging_id → m_shipperpackaging.m_shipperpackaging_id | NO ACTION |
-| [M_SHIPPERPICKUPTYPES](../../../source/data-model/m/m_shipperpickuptypes.md) | m_package.m_shipperpickuptypes_id → m_shipperpickuptypes.m_shipperpickuptypes_id | NO ACTION |
+on delete: NO ACTION (all 9 rows).
+
+| table | columns |
+|---|---|
+| [C_BPARTNER_LOCATION](../../../source/data-model/c/c_bpartner_location.md) | m_package.c_bpartner_location_id → c_bpartner_location.c_bpartner_location_id |
+| [C_BP_SHIPPINGACCT](../../../source/data-model/c/c_bp_shippingacct.md) | m_package.c_bp_shippingacct_id → c_bp_shippingacct.c_bp_shippingacct_id |
+| [C_CURRENCY](../../../source/data-model/c/c_currency.md) | m_package.c_currency_id → c_currency.c_currency_id |
+| [C_UOM](../../../source/data-model/c/c_uom.md) | m_package.c_uom_length_id → c_uom.c_uom_id |
+| [M_INOUT](../../../source/data-model/m/m_inout.md) | m_package.m_inout_id → m_inout.m_inout_id |
+| [M_SHIPPER](../../../source/data-model/m/m_shipper.md) | m_package.m_shipper_id → m_shipper.m_shipper_id |
+| [M_SHIPPERLABELS](../../../source/data-model/m/m_shipperlabels.md) | m_package.m_shipperlabels_id → m_shipperlabels.m_shipperlabels_id |
+| [M_SHIPPERPACKAGING](../../../source/data-model/m/m_shipperpackaging.md) | m_package.m_shipperpackaging_id → m_shipperpackaging.m_shipperpackaging_id |
+| [M_SHIPPERPICKUPTYPES](../../../source/data-model/m/m_shipperpickuptypes.md) | m_package.m_shipperpickuptypes_id → m_shipperpickuptypes.m_shipperpickuptypes_id |
 
 **Declared — referenced by**
 
@@ -160,6 +162,71 @@ erDiagram
   M_SHIPPERPACKAGING ||--o{ M_PACKAGE : ""
   M_SHIPPERPICKUPTYPES ||--o{ M_PACKAGE : ""
 ```
+
+## Codes
+
+The values the application's code names for 8 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DELIVERYCONFIRMATIONTYPE` | `ADULT` | Adult |
+| `DELIVERYCONFIRMATIONTYPE` | `DIRECT` | Direct |
+| `DELIVERYCONFIRMATIONTYPE` | `INDIRECT` | Indirect |
+| `DELIVERYCONFIRMATIONTYPE` | `SERVICE_DEFAULT` | Service Default |
+| `DOTHAZARDCLASSORDIVISION` | `1` | Class 1 - Explosives |
+| `DOTHAZARDCLASSORDIVISION` | `2` | Class 2 - Gases |
+| `DOTHAZARDCLASSORDIVISION` | `2.1` | 2.1 - Flammable Gas |
+| `DOTHAZARDCLASSORDIVISION` | `2.2` | 2.2 - Nonflammable Gas |
+| `DOTHAZARDCLASSORDIVISION` | `3` | Class 3 - Flammable Liquids |
+| `DOTHAZARDCLASSORDIVISION` | `4` | Class 4 |
+| `DOTHAZARDCLASSORDIVISION` | `4.1` | 4.1 - Flammable Solids |
+| `DOTHAZARDCLASSORDIVISION` | `4.2` | 4.2 - Spontaneous Combustibles |
+| `DOTHAZARDCLASSORDIVISION` | `4.3` | 4.3 - Dangerous When Wet |
+| `DOTHAZARDCLASSORDIVISION` | `5` | Class 5 - Oxidizing Substances and Organic Peroxides |
+| `DOTHAZARDCLASSORDIVISION` | `5.1` | 5.1 - Oxidizers |
+| `DOTHAZARDCLASSORDIVISION` | `5.2` | 5.2 - Organic Peroxides |
+| `DOTHAZARDCLASSORDIVISION` | `6` | Class 6 - Toxic (Poisonous) and Infectious Substances |
+| `DOTHAZARDCLASSORDIVISION` | `6.1` | 6.1 - Toxic Substances |
+| `DOTHAZARDCLASSORDIVISION` | `6.2` | 6.2 - Infectious Substances |
+| `DOTHAZARDCLASSORDIVISION` | `7` | Class 7 - Radioactive Material |
+| `DOTHAZARDCLASSORDIVISION` | `8` | Class 8 - Corrosives |
+| `DOTHAZARDCLASSORDIVISION` | `9` | Class 9 - Miscellaneous Dangerous Goods |
+| `FOB` | `A_DFOBO` | FOB Origin |
+| `FOB` | `B_EXW` | Ex Works |
+| `FOB` | `CFR` | CFR - Cost and Freight |
+| `FOB` | `CIF` | CIF - Cost, Insurance, and Freight (FedEx) |
+| `FOB` | `CIP` | CIP - Carriage and Insurance Paid To (FedEx) |
+| `FOB` | `CPT` | CPT - Carriage Paid To |
+| `FOB` | `DAF` | DAF - Delivered at Frontier |
+| `FOB` | `DDP` | DDP - Delivered Duty Paid (FedEx) |
+| `FOB` | `DDU` | DDU - Delivered Duty Unpaid (FedEx) |
+| `FOB` | `DEQ` | DEQ - Delivered Ex Quay |
+| `FOB` | `DES` | DES - Delivered Ex Ship |
+| `FOB` | `DFOBD` | Domestic FOB Destination |
+| `FOB` | `EXW` | EXW - Ex Works (FedEx) |
+| `FOB` | `FAS` | FAS - Free Alongside Ship |
+| `FOB` | `FCA` | FCA - Free Carrier (FedEx) |
+| `FOB` | `FOB` | FOB - Free on Board (FedEx) |
+| `FREIGHTCHARGES` | `A_Col` | Collect |
+| `FREIGHTCHARGES` | `B_3P` | 3rd Party |
+| `FREIGHTCHARGES` | `C_Con` | Consignee |
+| `FREIGHTCHARGES` | `D_PP` | Prepaid |
+| `FREIGHTCHARGES` | `E_PPB` | Prepaid and Bill |
+| `HOMEDELIVERYPREMIUMTYPE` | `APPOINTMENT` | Appointment |
+| `HOMEDELIVERYPREMIUMTYPE` | `DATE_CERTAIN` | Date Certain |
+| `HOMEDELIVERYPREMIUMTYPE` | `EVENING` | Evening |
+| `INSURANCE` | `1` | Insure |
+| `INSURANCE` | `2` | Do Not Insure |
+| `NOTIFICATIONTYPE` | `RE` | Recipient |
+| `NOTIFICATIONTYPE` | `RS` | Recipient / Sender |
+| `NOTIFICATIONTYPE` | `SE` | Sender |
+| `PAYMENTRULE` | `B` | Cash |
+| `PAYMENTRULE` | `D` | Direct Debit |
+| `PAYMENTRULE` | `K` | Credit Card |
+| `PAYMENTRULE` | `M` | Mixed POS Payment |
+| `PAYMENTRULE` | `P` | On Credit |
+| `PAYMENTRULE` | `S` | Check |
+| `PAYMENTRULE` | `T` | Direct Deposit |
 
 ## How it changes
 
@@ -199,8 +266,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_13_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_8_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_package.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

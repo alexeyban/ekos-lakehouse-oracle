@@ -6,14 +6,16 @@ doc_id: ADR
 purpose: "One record per decision - context, decision, alternatives, rationale, consequences, status."
 owner: "Solution Architect"
 status: generated
-version: 1.e6f3c8
+version: 2.1c1749
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADR-001 — Load engine: Trino connectors
+
+This decision record says what was decided about the platform, why, and what follows from it.
 
 - **Status:** Accepted
 - **Kind:** platform
@@ -26,18 +28,14 @@ EKOS must stay out of the data path. Settings in the plan: `source-catalog`: `id
 
 Trino `postgresql` → `iceberg` connectors move rows; EKOS only generates SQL.
 
-## Alternatives
-
-<!-- ekos:manual id="adr-001-alternatives" -->
-_The options considered and why they were not taken._
-<!-- /ekos:manual -->
-
-## Rationale
-
-<!-- ekos:manual id="adr-001-rationale" -->
-_Why this option: the forces that decided it._
-<!-- /ekos:manual -->
-
 ## Consequences
 
 Large tables load through one connection unless key-range splitting applies.
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
+<!-- ekos:manual id="adr-001-alternatives" -->
+<!-- The options considered and why they were not taken. -->
+<!-- /ekos:manual -->
+<!-- ekos:manual id="adr-001-rationale" -->
+<!-- Why this option: the forces that decided it. -->
+<!-- /ekos:manual -->

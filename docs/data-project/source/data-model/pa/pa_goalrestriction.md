@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.4aac9f
+version: 2.75892c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PA_GOALRESTRICTION
@@ -22,27 +22,27 @@ Application model: `org.compiere.model.X_PA_GoalRestriction`, access level 6 - S
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `pa_goalrestriction_id` | numeric(10,0) | PK | yes | Goal Restriction |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `goalrestrictiontype` | character(1) |  | yes | Restriction Type |  |  |  |
-| `pa_goal_id` | numeric(10,0) |  | yes | Goal | [PA_GOAL](../../../source/data-model/pa/pa_goal.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `c_bp_group_id` | numeric(10,0) |  |  | Business Partner Group | [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) |  |  |
-| `m_product_category_id` | numeric(10,0) |  |  | Product Category | [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  |
-| `pa_goalrestriction_uu` | character varying(36) |  |  | PA_GoalRestriction_UU |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `pa_goalrestriction_id` | Goal Restriction | numeric(10,0) | PK | yes |  | Performance Goal Restriction |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `goalrestrictiontype` | Restriction Type | character(1) |  | yes | `B` Business Partner, `C` Product Category, `G` Bus.Partner Group, [2 more](#codes) | Goal Restriction Type |
+| `pa_goal_id` | Goal | numeric(10,0) | → [PA_GOAL](../../../source/data-model/pa/pa_goal.md) | yes |  | Performance Goal |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) |  |  | Organizational entity within tenant |
+| `c_bp_group_id` | Business Partner Group | numeric(10,0) | → [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) |  |  | Business Partner Group |
+| `m_product_category_id` | Product Category | numeric(10,0) | → [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  | Category of a Product |
+| `pa_goalrestriction_uu` | PA_GoalRestriction_UU | character varying(36) |  |  |  | PA_GoalRestriction_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -54,14 +54,16 @@ Application model: `org.compiere.model.X_PA_GoalRestriction`, access level 6 - S
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | pa_goalrestriction.org_id → ad_org.ad_org_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | pa_goalrestriction.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) | pa_goalrestriction.c_bp_group_id → c_bp_group.c_bp_group_id | NO ACTION |
-| [M_PRODUCT](../../../source/data-model/m/m_product.md) | pa_goalrestriction.m_product_id → m_product.m_product_id | NO ACTION |
-| [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) | pa_goalrestriction.m_product_category_id → m_product_category.m_product_category_id | NO ACTION |
-| [PA_GOAL](../../../source/data-model/pa/pa_goal.md) | pa_goalrestriction.pa_goal_id → pa_goal.pa_goal_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | pa_goalrestriction.org_id → ad_org.ad_org_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | pa_goalrestriction.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) | pa_goalrestriction.c_bp_group_id → c_bp_group.c_bp_group_id |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | pa_goalrestriction.m_product_id → m_product.m_product_id |
+| [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) | pa_goalrestriction.m_product_category_id → m_product_category.m_product_category_id |
+| [PA_GOAL](../../../source/data-model/pa/pa_goal.md) | pa_goalrestriction.pa_goal_id → pa_goal.pa_goal_id |
 
 **Declared — referenced by**
 
@@ -76,6 +78,18 @@ erDiagram
   M_PRODUCT_CATEGORY ||--o{ PA_GOALRESTRICTION : ""
   PA_GOAL ||--o{ PA_GOALRESTRICTION : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `GOALRESTRICTIONTYPE` | `B` | Business Partner |
+| `GOALRESTRICTIONTYPE` | `C` | Product Category |
+| `GOALRESTRICTIONTYPE` | `G` | Bus.Partner Group |
+| `GOALRESTRICTIONTYPE` | `O` | Organization |
+| `GOALRESTRICTIONTYPE` | `P` | Product |
 
 ## How it changes
 
@@ -97,26 +111,25 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 24 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pa_goalrestriction.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

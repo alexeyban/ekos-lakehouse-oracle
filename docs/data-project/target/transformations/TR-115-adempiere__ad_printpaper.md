@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e0ba2e
+version: 2.7cad4d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-115 ADEMPIERE__AD_PRINTPAPER
 
+How `silver_ADEMPIERE.AD_PRINTPAPER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-115 |
-| Input | `bronze_idem_ADEMPIERE.AD_PRINTPAPER` (from [ADEMPIERE.AD_PRINTPAPER](../../source/tables/adempiere.ad_printpaper.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PRINTPAPER` (from [ADEMPIERE.AD_PRINTPAPER](../../source/data-model/ad/ad_printpaper.md)) |
 | Output | `silver_ADEMPIERE.AD_PRINTPAPER` — [model page](../../target/silver/tables/adempiere__ad_printpaper.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,9 +48,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-061 | `ADEMPIERE__AD_PRINTPAPER`.`DIMENSIONUNITS`: accepted_values ['I', 'M'] (from application code). | accepted_values ['I', 'M']: not run |
-| CON-1814 | `silver_ADEMPIERE.AD_PRINTPAPER` has one row per `AD_PRINTPAPER_ID`. | unique: not run |
-| CON-968 | `silver_ADEMPIERE.AD_PRINTPAPER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PRINTPAPER_ID`, `CODE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `ISLANDSCAPE`, `MARGINBOTTOM`, `MARGINLEFT`, `MARGINRIGHT`, `MARGINTOP`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (16 columns): not run 16 |
+| CON-061 | `ADEMPIERE__AD_PRINTPAPER`.`DIMENSIONUNITS`: accepted values `I` Inch, `M` MM (from application code). | accepted values `I` Inch, `M` MM: not run |
+| CON-1509 | `silver_ADEMPIERE.AD_PRINTPAPER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PRINTPAPER_ID`, `CODE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `ISLANDSCAPE`, `MARGINBOTTOM`, `MARGINLEFT`, `MARGINRIGHT`, `MARGINTOP`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (16 columns): not run 16 |
+| CON-2355 | `silver_ADEMPIERE.AD_PRINTPAPER` has one row per `AD_PRINTPAPER_ID`. | unique: not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_printpaper-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

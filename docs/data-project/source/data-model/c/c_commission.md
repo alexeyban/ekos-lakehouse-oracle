@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.fb6a82
+version: 2.ee2ed6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_COMMISSION
@@ -22,31 +22,31 @@ Application model: `org.compiere.model.X_C_Commission`, access level 3 - Client 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_commission_id` | numeric(10,0) | PK | yes | Commission |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  | yes | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `frequencytype` | character(1) |  | yes | Frequency Type |  |  |  |
-| `docbasistype` | character(1) |  | yes | Calculation Basis |  |  |  |
-| `listdetails` | character(1) |  | yes | List Details |  |  |  |
-| `datelastrun` | timestamp without time zone |  |  | Date Last Run |  |  |  |
-| `createfrom` | character(1) |  |  | Create lines from |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `c_commission_uu` | character varying(36) |  |  | C_Commission_UU |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
+21 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_commission_id` | Commission | numeric(10,0) | PK | yes |  | Commission |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | yes |  | Identifies a Business Partner |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes |  | The Currency for this record |
+| `frequencytype` | Frequency Type | character(1) |  | yes | `M` Monthly, `Q` Quarterly, `W` Weekly, [1 more](#codes) | Frequency of event |
+| `docbasistype` | Calculation Basis | character(1) |  | yes | `I` Invoice, `O` Order, `R` Receipt | Basis for the calculation the commission |
+| `listdetails` | List Details | character(1) |  | yes | `Y` yes, `N` no | List document details; default `'N'::bpchar` |
+| `datelastrun` | Date Last Run | timestamp without time zone |  |  |  | Date the process was last run. |
+| `createfrom` | Create lines from | character(1) |  |  |  | Process which will generate a new document lines based on an existing document |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  | Additional document charges |
+| `c_commission_uu` | C_Commission_UU | character varying(36) |  |  |  | C_Commission_UU; default `NULL::character varying` |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -83,6 +83,20 @@ erDiagram
   C_CURRENCY ||--o{ C_COMMISSION : ""
   M_PRODUCT ||--o{ C_COMMISSION : ""
 ```
+
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `DOCBASISTYPE` | `I` | Invoice |
+| `DOCBASISTYPE` | `O` | Order |
+| `DOCBASISTYPE` | `R` | Receipt |
+| `FREQUENCYTYPE` | `M` | Monthly |
+| `FREQUENCYTYPE` | `Q` | Quarterly |
+| `FREQUENCYTYPE` | `W` | Weekly |
+| `FREQUENCYTYPE` | `Y` | Yearly |
 
 ## How it changes
 
@@ -122,8 +136,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-10-11T19:22 | i8.2 | `add_constraint` |  | IDEMPIERE-4997 |
 | 2021-10-11T19:22 | i8.2 | `modify_column` | C_Charge_ID | IDEMPIERE-4997 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_commission.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

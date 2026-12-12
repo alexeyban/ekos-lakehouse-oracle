@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.114325
+version: 2.fd7e25
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_TAXBASE
 
+The silver table `silver_ADEMPIERE.C_TAXBASE` holds the source table `ADEMPIERE.C_TAXBASE` cleaned and typed for use: 15 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_TAXBASE](../../../source/tables/adempiere.c_taxbase.md) |
+| Source | [ADEMPIERE.C_TAXBASE](../../../source/data-model/c/c_taxbase.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_TAXBASE` |
 | Relation | `silver_ADEMPIERE.C_TAXBASE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_TAXBASE.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_TAXBASE.NAME](../../../source/tables/adempiere.c_taxbase.md) | `latest."name"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TAXBASE.AD_ORG_ID](../../../source/tables/adempiere.c_taxbase.md) | `latest."ad_org_id"` |
-| `BASE` | `varchar` |  | accepted_values ['C', 'P', 'Q', 'W'] | [ADEMPIERE.C_TAXBASE.BASE](../../../source/tables/adempiere.c_taxbase.md) | `latest."base"` |
-| `C_TAXBASE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_TAXBASE.C_TAXBASE_ID](../../../source/tables/adempiere.c_taxbase.md) | `latest."c_taxbase_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAXBASE.CREATED](../../../source/tables/adempiere.c_taxbase.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TAXBASE.CREATEDBY](../../../source/tables/adempiere.c_taxbase.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_TAXBASE.DESCRIPTION](../../../source/tables/adempiere.c_taxbase.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.C_TAXBASE.HELP](../../../source/tables/adempiere.c_taxbase.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_TAXBASE.ISACTIVE](../../../source/tables/adempiere.c_taxbase.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `PERCENTAGE` | `bigint` |  |  | [ADEMPIERE.C_TAXBASE.PERCENTAGE](../../../source/tables/adempiere.c_taxbase.md) | `latest."percentage"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAXBASE.UPDATED](../../../source/tables/adempiere.c_taxbase.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TAXBASE.UPDATEDBY](../../../source/tables/adempiere.c_taxbase.md) | `latest."updatedby"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TAXBASE.AD_CLIENT_ID](../../../source/tables/adempiere.c_taxbase.md) | `latest."ad_client_id"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_TAXBASE.VALUE](../../../source/tables/adempiere.c_taxbase.md) | `latest."value"` |
-| `C_TAXBASE_UU` | `varchar` |  |  | [ADEMPIERE.C_TAXBASE.C_TAXBASE_UU](../../../source/tables/adempiere.c_taxbase.md) | `latest."c_taxbase_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_TAXBASE.NAME](../../../source/data-model/c/c_taxbase.md) | `latest."name"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_TAXBASE.AD_ORG_ID](../../../source/data-model/c/c_taxbase.md) | `latest."ad_org_id"` |
+| `BASE` | `varchar` | accepted values `C` Cost, `P` Price, `Q` Quantity, `W` Weight | [ADEMPIERE.C_TAXBASE.BASE](../../../source/data-model/c/c_taxbase.md) | `latest."base"` |
+| `C_TAXBASE_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_TAXBASE.C_TAXBASE_ID](../../../source/data-model/c/c_taxbase.md) | `latest."c_taxbase_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAXBASE.CREATED](../../../source/data-model/c/c_taxbase.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TAXBASE.CREATEDBY](../../../source/data-model/c/c_taxbase.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_TAXBASE.DESCRIPTION](../../../source/data-model/c/c_taxbase.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.C_TAXBASE.HELP](../../../source/data-model/c/c_taxbase.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_TAXBASE.ISACTIVE](../../../source/data-model/c/c_taxbase.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `PERCENTAGE` | `bigint` |  | [ADEMPIERE.C_TAXBASE.PERCENTAGE](../../../source/data-model/c/c_taxbase.md) | `latest."percentage"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAXBASE.UPDATED](../../../source/data-model/c/c_taxbase.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TAXBASE.UPDATEDBY](../../../source/data-model/c/c_taxbase.md) | `latest."updatedby"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_TAXBASE.AD_CLIENT_ID](../../../source/data-model/c/c_taxbase.md) | `latest."ad_client_id"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_TAXBASE.VALUE](../../../source/data-model/c/c_taxbase.md) | `latest."value"` |
+| `C_TAXBASE_UU` | `varchar` |  | [ADEMPIERE.C_TAXBASE.C_TAXBASE_UU](../../../source/data-model/c/c_taxbase.md) | `latest."c_taxbase_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `BASE` | accepted_values ['C', 'P', 'Q', 'W'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `C_TAXBASE_ID` | unique | primary-key | the source's primary key | — |
-| `C_TAXBASE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `BASE` | accepted values `C` Cost, `P` Price, `Q` Quantity, `W` Weight | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `C_TAXBASE_ID` | unique | primary-key | the source's primary key |
+| `C_TAXBASE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

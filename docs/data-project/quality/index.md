@@ -6,11 +6,11 @@ doc_id: DQ-RULES
 purpose: "Every rule with id, dimension, threshold, severity, kind and last result."
 owner: "Data Steward"
 status: generated
-version: 1.01922c
+version: 2.cfacd9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data quality & reconciliation
@@ -33,8 +33,7 @@ Every rule with its id, dimension, threshold and severity: [Data quality rules](
 | Lineage, test & doc coverage, drift, lint | code | `lakehouse check --lint` |
 | Freshness, failures, unverified runs, schema pending | all | `lakehouse status` from run facts |
 
-## Sign-off
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="quality-signoff" -->
-_UAT / reconciliation sign-off: who verified, when, against which evidence run._
+<!-- UAT / reconciliation sign-off: who verified, when, against which evidence run. -->
 <!-- /ekos:manual -->

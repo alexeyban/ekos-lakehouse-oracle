@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.ef5884
+version: 2.1e187a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — IMP
@@ -33,7 +33,7 @@ Every column of area **IMP**. Allowed values come from code lists, the applicati
 | [IMP_PROCESSOR](../../source/data-model/imp/imp_processor.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [IMP_PROCESSOR](../../source/data-model/imp/imp_processor.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [IMP_PROCESSOR](../../source/data-model/imp/imp_processor.md) | `help` | character varying(2000) | yes | text | Comment/Help | Comment or Hint |  |
-| [IMP_PROCESSOR](../../source/data-model/imp/imp_processor.md) | `frequencytype` | character(1) | no | text | Frequency Type | Frequency of event |  |
+| [IMP_PROCESSOR](../../source/data-model/imp/imp_processor.md) | `frequencytype` | character(1) | no | code | Frequency Type | Frequency of event | `D` = Day; `H` = Hour; `M` = Minute |
 | [IMP_PROCESSOR](../../source/data-model/imp/imp_processor.md) | `frequency` | numeric(10,0) | no | number | Frequency | Frequency of events |  |
 | [IMP_PROCESSOR](../../source/data-model/imp/imp_processor.md) | `datelastrun` | timestamp without time zone | yes | timestamp | Date Last Run | Date the process was last run. |  |
 | [IMP_PROCESSOR](../../source/data-model/imp/imp_processor.md) | `datenextrun` | timestamp without time zone | yes | timestamp | Date Next Run | Date the process will run next |  |

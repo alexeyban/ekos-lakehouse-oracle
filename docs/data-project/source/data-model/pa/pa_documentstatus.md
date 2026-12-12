@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.1e17fd
+version: 2.a38edd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PA_DOCUMENTSTATUS
@@ -22,34 +22,36 @@ Application model: `org.compiere.model.X_PA_DocumentStatus`, access level 7 - Sy
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `pa_documentstatus_id` | numeric(10,0) | PK | yes | Document Status |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_role_id` | numeric(10,0) |  |  | Role | [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `name_printcolor_id` | numeric(10,0) |  |  | Print Color for Name | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `name_printfont_id` | numeric(10,0) |  |  | Print Font for Name | [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) |  |  |
-| `number_printcolor_id` | numeric(10,0) |  |  | Print Color for Number | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `number_printfont_id` | numeric(10,0) |  |  | Print Font for Number | [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `whereclause` | character varying(2000) |  |  | Sql WHERE |  |  |  |
-| `ad_window_id` | numeric(10,0) |  |  | Window | [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  |
-| `ad_form_id` | numeric(10,0) |  |  | Special Form | [AD_FORM](../../../source/data-model/ad/ad_form.md) |  |  |
-| `pa_documentstatus_uu` | character varying(36) |  |  | PA_DocumentStatus_UU |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
+24 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `pa_documentstatus_id` | Document Status | numeric(10,0) | PK | yes | Document Status |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `ad_role_id` | Role | numeric(10,0) | → [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  | Responsibility Role |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  | User within the system - Internal or Business Partner Contact |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  | Financial Project |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `seqno` | Sequence | numeric(10,0) |  | yes | Method of ordering records; lowest number comes first |
+| `name_printcolor_id` | Print Color for Name | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  | Print Color for Name |
+| `name_printfont_id` | Print Font for Name | numeric(10,0) | → [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) |  | Print Font for Name |
+| `number_printcolor_id` | Print Color for Number | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) (code) |  | Print Color for Number |
+| `number_printfont_id` | Print Font for Number | numeric(10,0) | → [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) (code) |  | Print Font for Number |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes | Database Table information |
+| `whereclause` | Sql WHERE | character varying(2000) |  |  | Fully qualified SQL WHERE clause |
+| `ad_window_id` | Window | numeric(10,0) | → [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  | Data entry or display window |
+| `ad_form_id` | Special Form | numeric(10,0) | → [AD_FORM](../../../source/data-model/ad/ad_form.md) |  | Special Form |
+| `pa_documentstatus_uu` | PA_DocumentStatus_UU | character varying(36) |  |  | PA_DocumentStatus_UU; default `NULL::character varying` |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
+
+values is given for 1 of 24 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -116,37 +118,42 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 95 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2025-02-22T15:13 | iD12 | `add_column` | Name_PrintColorZero_ID | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_column` | Name_PrintColorZero_ID | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_column` | AD_InfoWindow_ID | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_constraint` |  | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_constraint` |  | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_constraint` |  | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_constraint` |  | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_column` | Help | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_column` | Help | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_column` | AD_FieldGroup_ID | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_column` | AD_FieldGroup_ID | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_constraint` |  | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_constraint` |  | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_constraint` |  | IDEMPIERE-6435 |
-| 2025-02-22T15:13 | iD12 | `add_column` | AD_InfoWindow_ID | IDEMPIERE-6435 |
+release: iD12 (all 15 rows).
+
+tickets: IDEMPIERE-6435 (all 15 rows).
+
+| applied | operation | column |
+|---|---|---|
+| 2025-02-22T15:13 | `add_column` | Name_PrintColorZero_ID |
+| 2025-02-22T15:13 | `add_column` | Name_PrintColorZero_ID |
+| 2025-02-22T15:13 | `add_column` | AD_InfoWindow_ID |
+| 2025-02-22T15:13 | `add_constraint` |  |
+| 2025-02-22T15:13 | `add_constraint` |  |
+| 2025-02-22T15:13 | `add_constraint` |  |
+| 2025-02-22T15:13 | `add_constraint` |  |
+| 2025-02-22T15:13 | `add_column` | Help |
+| 2025-02-22T15:13 | `add_column` | Help |
+| 2025-02-22T15:13 | `add_column` | AD_FieldGroup_ID |
+| 2025-02-22T15:13 | `add_column` | AD_FieldGroup_ID |
+| 2025-02-22T15:13 | `add_constraint` |  |
+| 2025-02-22T15:13 | `add_constraint` |  |
+| 2025-02-22T15:13 | `add_constraint` |  |
+| 2025-02-22T15:13 | `add_column` | AD_InfoWindow_ID |
 
 ## Open conflicts
 
-| type | attribute | explanation |
-|---|---|---|
-| `model_column_missing` | `columns.AD_FieldGroup_ID` | unexplained |
-| `model_column_missing` | `columns.AD_InfoWindow_ID` | unexplained |
-| `model_column_missing` | `columns.AD_Process_ID` | unexplained |
-| `model_column_missing` | `columns.Help` | unexplained |
-| `model_column_missing` | `columns.IsHideWhenZero` | unexplained |
-| `model_column_missing` | `columns.Name_PrintColorZero_ID` | unexplained |
+explanation: unexplained (all 6 rows).
 
-## Notes
+| type | attribute |
+|---|---|
+| `model_column_missing` | `columns.AD_FieldGroup_ID` |
+| `model_column_missing` | `columns.AD_InfoWindow_ID` |
+| `model_column_missing` | `columns.AD_Process_ID` |
+| `model_column_missing` | `columns.Help` |
+| `model_column_missing` | `columns.IsHideWhenZero` |
+| `model_column_missing` | `columns.Name_PrintColorZero_ID` |
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pa_documentstatus.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.111d40
+version: 2.76659e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-561 ADEMPIERE__GL_FUNDRESTRICTION
 
+How `silver_ADEMPIERE.GL_FUNDRESTRICTION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-561 |
-| Input | `bronze_idem_ADEMPIERE.GL_FUNDRESTRICTION` (from [ADEMPIERE.GL_FUNDRESTRICTION](../../source/tables/adempiere.gl_fundrestriction.md)) |
+| Input | `bronze_idem_ADEMPIERE.GL_FUNDRESTRICTION` (from [ADEMPIERE.GL_FUNDRESTRICTION](../../source/data-model/gl/gl_fundrestriction.md)) |
 | Output | `silver_ADEMPIERE.GL_FUNDRESTRICTION` — [model page](../../target/silver/tables/adempiere__gl_fundrestriction.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1412 | `silver_ADEMPIERE.GL_FUNDRESTRICTION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ELEMENTVALUE_ID`, `GL_FUNDRESTRICTION_ID`, `GL_FUND_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2255 | `silver_ADEMPIERE.GL_FUNDRESTRICTION` has one row per `GL_FUNDRESTRICTION_ID`. | unique: not run |
-| CON-4760 | `ADEMPIERE__GL_FUNDRESTRICTION`.`C_ELEMENTVALUE_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
-| CON-4761 | `ADEMPIERE__GL_FUNDRESTRICTION`.`GL_FUND_ID` references ADEMPIERE__GL_FUND."GL_FUND_ID". | relationships → ADEMPIERE__GL_FUND."GL_FUND_ID": not run |
+| CON-1953 | `silver_ADEMPIERE.GL_FUNDRESTRICTION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ELEMENTVALUE_ID`, `GL_FUNDRESTRICTION_ID`, `GL_FUND_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2796 | `silver_ADEMPIERE.GL_FUNDRESTRICTION` has one row per `GL_FUNDRESTRICTION_ID`. | unique: not run |
+| CON-5301 | `ADEMPIERE__GL_FUNDRESTRICTION`.`C_ELEMENTVALUE_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
+| CON-5302 | `ADEMPIERE__GL_FUNDRESTRICTION`.`GL_FUND_ID` references ADEMPIERE__GL_FUND."GL_FUND_ID". | relationships → ADEMPIERE__GL_FUND."GL_FUND_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__gl_fundrestriction-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

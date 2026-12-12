@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.0fbaf6
+version: 2.c2e581
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # GL_DISTRIBUTION
@@ -22,58 +22,58 @@ Application model: `org.compiere.model.X_GL_Distribution`, access level 2 - Clie
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `gl_distribution_id` | numeric(10,0) | PK | yes | GL Distribution |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `postingtype` | character(1) |  |  | Posting Type |  |  |  |
-| `c_doctype_id` | numeric(10,0) |  |  | Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `c_acctschema_id` | numeric(10,0) |  | yes | Accounting Schema | [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |  |
-| `anyorg` | character(1) |  | yes | Any Organization |  |  |  |
-| `org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `anyacct` | character(1) |  | yes | Any Account |  |  |  |
-| `account_id` | numeric(10,0) |  |  | Account | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `anyproduct` | character(1) |  | yes | Any Product |  |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `anybpartner` | character(1) |  | yes | Any Bus.Partner |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `anyproject` | character(1) |  | yes | Any Project |  |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `anycampaign` | character(1) |  | yes | Any Campaign |  |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `anyactivity` | character(1) |  | yes | Any Activity |  |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `anysalesregion` | character(1) |  | yes | Any Sales Region |  |  |  |
-| `c_salesregion_id` | numeric(10,0) |  |  | Sales Region | [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  |
-| `anyorgtrx` | character(1) |  | yes | Any Trx Organization |  |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `anylocto` | character(1) |  | yes | Any Location To |  |  |  |
-| `c_locto_id` | numeric(10,0) |  |  | Location To | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `anylocfrom` | character(1) |  | yes | Any Location From |  |  |  |
-| `c_locfrom_id` | numeric(10,0) |  |  | Location From | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `anyuser1` | character(1) |  | yes | Any User 1 |  |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `anyuser2` | character(1) |  | yes | Any User 2 |  |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `percenttotal` | numeric |  | yes | Total Percent |  |  |  |
-| `isvalid` | character(1) |  | yes | Valid |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `iscreatereversal` | character(1) |  | yes | Create Reversal |  |  |  |
-| `gl_distribution_uu` | character varying(36) |  |  | GL_Distribution_UU |  |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `validfrom` | timestamp without time zone |  |  | Valid from |  |  |  |
-| `validto` | timestamp without time zone |  |  | Valid to |  |  |  |
+48 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `gl_distribution_id` | GL Distribution | numeric(10,0) | PK | yes |  | General Ledger Distribution |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `postingtype` | Posting Type | character(1) |  |  | `A` Actual, `B` Budget, `E` Commitment, [2 more](#codes) | The type of posted amount for the transaction |
+| `c_doctype_id` | Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  | Document type or rules |
+| `c_acctschema_id` | Accounting Schema | numeric(10,0) | → [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | yes |  | Rules for accounting |
+| `anyorg` | Any Organization | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Organization segment; default `'Y'::bpchar` |
+| `org_id` | Organization | numeric(10,0) |  |  |  | Organizational entity within tenant |
+| `anyacct` | Any Account | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Account segment; default `'Y'::bpchar` |
+| `account_id` | Account | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | Account used |
+| `anyproduct` | Any Product | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Product segment; default `'Y'::bpchar` |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `anybpartner` | Any Bus.Partner | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Business Partner segment; default `'Y'::bpchar` |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `anyproject` | Any Project | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Project segment; default `'Y'::bpchar` |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `anycampaign` | Any Campaign | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Campaign segment; default `'Y'::bpchar` |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `anyactivity` | Any Activity | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Activity segment; default `'Y'::bpchar` |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `anysalesregion` | Any Sales Region | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Sales Region segment; default `'Y'::bpchar` |
+| `c_salesregion_id` | Sales Region | numeric(10,0) | → [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  | Sales coverage region |
+| `anyorgtrx` | Any Trx Organization | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Transaction Organization segment; default `'Y'::bpchar` |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `anylocto` | Any Location To | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Location To segment; default `'Y'::bpchar` |
+| `c_locto_id` | Location To | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) (code) |  |  | Location that inventory was moved to |
+| `anylocfrom` | Any Location From | character(1) |  | yes | `Y` yes, `N` no | Match any value of the Location From segment; default `'Y'::bpchar` |
+| `c_locfrom_id` | Location From | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  | Location that inventory was moved from |
+| `anyuser1` | Any User 1 | character(1) |  | yes | `Y` yes, `N` no | Match any value of the User 1 segment; default `'Y'::bpchar` |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #1 |
+| `anyuser2` | Any User 2 | character(1) |  | yes | `Y` yes, `N` no | Match any value of the User 2 segment; default `'Y'::bpchar` |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #2 |
+| `percenttotal` | Total Percent | numeric |  | yes |  | Sum of the Percent details |
+| `isvalid` | Valid | character(1) |  | yes | `Y` yes, `N` no | Element is valid; default `'N'::bpchar` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `iscreatereversal` | Create Reversal | character(1) |  | yes | `Y` yes, `N` no | Indicates that reversal movement will be created, if disabled the original movement will be deleted.; default `'Y'::bpchar` |
+| `gl_distribution_uu` | GL_Distribution_UU | character varying(36) |  |  |  | GL_Distribution_UU; default `NULL::character varying` |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first; default `'0'::numeric` |
+| `validfrom` | Valid from | timestamp without time zone |  |  |  | Valid from including this date (first day) |
+| `validto` | Valid to | timestamp without time zone |  |  |  | Valid to including this date (last day) |
 
 ## Check constraints
 
@@ -100,19 +100,21 @@ Application model: `org.compiere.model.X_GL_Distribution`, access level 2 - Clie
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | gl_distribution.ad_org_id → ad_org.ad_org_id | NO ACTION |
-| [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | gl_distribution.c_acctschema_id → c_acctschema.c_acctschema_id | NO ACTION |
-| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | gl_distribution.c_activity_id → c_activity.c_activity_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | gl_distribution.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | gl_distribution.c_campaign_id → c_campaign.c_campaign_id | NO ACTION |
-| [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | gl_distribution.c_doctype_id → c_doctype.c_doctype_id | NO ACTION |
-| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | gl_distribution.account_id → c_elementvalue.c_elementvalue_id | NO ACTION |
-| [C_LOCATION](../../../source/data-model/c/c_location.md) | gl_distribution.c_locfrom_id → c_location.c_location_id | NO ACTION |
-| [C_PROJECT](../../../source/data-model/c/c_project.md) | gl_distribution.c_project_id → c_project.c_project_id | NO ACTION |
-| [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) | gl_distribution.c_salesregion_id → c_salesregion.c_salesregion_id | NO ACTION |
-| [M_PRODUCT](../../../source/data-model/m/m_product.md) | gl_distribution.m_product_id → m_product.m_product_id | NO ACTION |
+on delete: NO ACTION (all 11 rows).
+
+| table | columns |
+|---|---|
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | gl_distribution.ad_org_id → ad_org.ad_org_id |
+| [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | gl_distribution.c_acctschema_id → c_acctschema.c_acctschema_id |
+| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | gl_distribution.c_activity_id → c_activity.c_activity_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | gl_distribution.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) | gl_distribution.c_campaign_id → c_campaign.c_campaign_id |
+| [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | gl_distribution.c_doctype_id → c_doctype.c_doctype_id |
+| [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) | gl_distribution.account_id → c_elementvalue.c_elementvalue_id |
+| [C_LOCATION](../../../source/data-model/c/c_location.md) | gl_distribution.c_locfrom_id → c_location.c_location_id |
+| [C_PROJECT](../../../source/data-model/c/c_project.md) | gl_distribution.c_project_id → c_project.c_project_id |
+| [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) | gl_distribution.c_salesregion_id → c_salesregion.c_salesregion_id |
+| [M_PRODUCT](../../../source/data-model/m/m_product.md) | gl_distribution.m_product_id → m_product.m_product_id |
 
 **Declared — referenced by**
 
@@ -136,6 +138,18 @@ erDiagram
   M_PRODUCT ||--o{ GL_DISTRIBUTION : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `POSTINGTYPE` | `A` | Actual |
+| `POSTINGTYPE` | `B` | Budget |
+| `POSTINGTYPE` | `E` | Commitment |
+| `POSTINGTYPE` | `R` | Reservation |
+| `POSTINGTYPE` | `S` | Statistical |
+
 ## How it changes
 
 - updates: **po_only**
@@ -156,45 +170,50 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 102 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2024-05-14T13:59 | iD13 | `add_column` | AnyWarehouse | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `modify_column` | AnyEmployee | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | M_Warehouse_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_Employee_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_CostCenter_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | AnyAsset | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | AnyAttributeSetInstance | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | AnyDepartment | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_CostCenter_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | C_Employee_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_column` | M_AttributeSetInstance_ID | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `modify_column` | AnyEmployee | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `modify_column` | AnyAttributeSetInstance | IDEMPIERE-5598 |
-| 2024-05-14T13:59 | iD13 | `add_constraint` |  | IDEMPIERE-5598 |
+release: iD13 (all 15 rows).
+
+tickets: IDEMPIERE-5598 (all 15 rows).
+
+| applied | operation | column |
+|---|---|---|
+| 2024-05-14T13:59 | `add_column` | AnyWarehouse |
+| 2024-05-14T13:59 | `modify_column` | AnyEmployee |
+| 2024-05-14T13:59 | `add_constraint` |  |
+| 2024-05-14T13:59 | `add_column` | M_Warehouse_ID |
+| 2024-05-14T13:59 | `add_column` | C_Employee_ID |
+| 2024-05-14T13:59 | `add_column` | C_CostCenter_ID |
+| 2024-05-14T13:59 | `add_column` | AnyAsset |
+| 2024-05-14T13:59 | `add_column` | AnyAttributeSetInstance |
+| 2024-05-14T13:59 | `add_column` | AnyDepartment |
+| 2024-05-14T13:59 | `add_column` | C_CostCenter_ID |
+| 2024-05-14T13:59 | `add_column` | C_Employee_ID |
+| 2024-05-14T13:59 | `add_column` | M_AttributeSetInstance_ID |
+| 2024-05-14T13:59 | `modify_column` | AnyEmployee |
+| 2024-05-14T13:59 | `modify_column` | AnyAttributeSetInstance |
+| 2024-05-14T13:59 | `add_constraint` |  |
 
 ## Open conflicts
 
-| type | attribute | explanation |
-|---|---|---|
-| `model_column_missing` | `columns.A_Asset_ID` | unexplained |
-| `model_column_missing` | `columns.AnyAsset` | unexplained |
-| `model_column_missing` | `columns.AnyAttributeSetInstance` | unexplained |
-| `model_column_missing` | `columns.AnyCharge` | unexplained |
-| `model_column_missing` | `columns.AnyCostCenter` | unexplained |
-| `model_column_missing` | `columns.AnyDepartment` | unexplained |
-| `model_column_missing` | `columns.AnyEmployee` | unexplained |
-| `model_column_missing` | `columns.AnyWarehouse` | unexplained |
-| `model_column_missing` | `columns.C_Charge_ID` | unexplained |
-| `model_column_missing` | `columns.C_CostCenter_ID` | unexplained |
-| `model_column_missing` | `columns.C_Department_ID` | unexplained |
-| `model_column_missing` | `columns.C_Employee_ID` | unexplained |
-| `model_column_missing` | `columns.M_AttributeSetInstance_ID` | unexplained |
-| `model_column_missing` | `columns.M_Warehouse_ID` | unexplained |
+explanation: unexplained (all 14 rows).
 
-## Notes
+| type | attribute |
+|---|---|
+| `model_column_missing` | `columns.A_Asset_ID` |
+| `model_column_missing` | `columns.AnyAsset` |
+| `model_column_missing` | `columns.AnyAttributeSetInstance` |
+| `model_column_missing` | `columns.AnyCharge` |
+| `model_column_missing` | `columns.AnyCostCenter` |
+| `model_column_missing` | `columns.AnyDepartment` |
+| `model_column_missing` | `columns.AnyEmployee` |
+| `model_column_missing` | `columns.AnyWarehouse` |
+| `model_column_missing` | `columns.C_Charge_ID` |
+| `model_column_missing` | `columns.C_CostCenter_ID` |
+| `model_column_missing` | `columns.C_Department_ID` |
+| `model_column_missing` | `columns.C_Employee_ID` |
+| `model_column_missing` | `columns.M_AttributeSetInstance_ID` |
+| `model_column_missing` | `columns.M_Warehouse_ID` |
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.gl_distribution.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

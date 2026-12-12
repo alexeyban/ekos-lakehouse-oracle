@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.50e076
+version: 2.06e681
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — HR
@@ -25,7 +25,7 @@ Every column of area **HR**. Allowed values come from code lists, the applicatio
 | [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `ad_rule_id` | numeric(10,0) | yes | identifier | Rule | Rule | → [AD_RULE](../../source/data-model/ad/ad_rule.md) |
 | [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `amount` | numeric | yes | amount | Amount | Amount in a defined currency |  |
 | [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `c_bpartner_id` | numeric(10,0) | yes | identifier | Business Partner | Identifies a Business Partner | → [C_BPARTNER](../../source/data-model/c/c_bpartner.md) |
-| [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `columntype` | character(1) | yes | text | Column Type | Column Type |  |
+| [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `columntype` | character(1) | yes | code | Column Type | Column Type | `A` = Amount; `D` = Date; `Q` = Quantity; `T` = Text |
 | [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
@@ -48,7 +48,7 @@ Every column of area **HR**. Allowed values come from code lists, the applicatio
 | [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `validfrom` | timestamp without time zone | no | timestamp | Valid from | Valid from including this date (first day) |  |
 | [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `validto` | timestamp without time zone | yes | timestamp | Valid to | Valid to including this date (last day) |  |
 | [HR_ATTRIBUTE](../../source/data-model/hr/hr_attribute.md) | `hr_attribute_uu` | character varying(36) | yes | text | HR_Attribute_UU | HR_Attribute_UU |  |
-| [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `accountsign` | character(1) | yes | text | Account Sign | Indicates the Natural Sign of the Account as a Debit or Credit |  |
+| [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `accountsign` | character(1) | yes | code | Account Sign | Indicates the Natural Sign of the Account as a Debit or Credit | `C` = Credit; `D` = Debit; `N` = Natural |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `isreadwrite` | character(1) | yes | flag | Read Write | Field is read / write | `Y`, `N`<br>check `isreadwrite = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `isreceipt` | character(1) | yes | flag | Receipt | This is a sales transaction (receipt) | `Y`, `N`<br>check `isreceipt = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `ispaid` | character(1) | yes | flag | Paid | The document is fully paid | `Y`, `N`<br>check `ispaid = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -64,14 +64,14 @@ Every column of area **HR**. Allowed values come from code lists, the applicatio
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `isemployee` | character(1) | yes | flag | Employee | Indicates if  this Business Partner is an employee | `Y`, `N`<br>check `isemployee = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `isprinted` | character(1) | yes | flag | Printed | Indicates if this document / line is printed | `Y`, `N`<br>check `isprinted = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `isregistered` | character(1) | yes | flag | Registered | The application is registered. | `Y`, `N`<br>check `isregistered = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `type` | character(1) | no | text | Type | Type of Validation (SQL, Java Script, Java Language) |  |
+| [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `type` | character(1) | no | code | Type | Type of Validation (SQL, Java Script, Java Language) | `C` = Concept; `E` = Rule Engine; `I` = Information; `R` = Reference |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `validfrom` | timestamp without time zone | yes | timestamp | Valid from | Valid from including this date (first day) |  |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `validto` | timestamp without time zone | yes | timestamp | Valid to | Valid to including this date (last day) |  |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `isdefault` | character(1) | yes | flag | Default | Default value | `Y`, `N`<br>check `isdefault = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `ad_org_id` | numeric(10,0) | no | identifier | Organization | Organizational entity within tenant |  |
-| [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `columntype` | character(1) | no | text | Column Type | Column Type |  |
+| [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `columntype` | character(1) | no | code | Column Type | Column Type | `A` = Amount; `D` = Date; `Q` = Quantity; `T` = Text |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
@@ -250,7 +250,7 @@ Every column of area **HR**. Allowed values come from code lists, the applicatio
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `hr_process_id` | numeric(10,0) | yes | identifier | Payroll Process | Payroll Process | → [HR_PROCESS](../../source/data-model/hr/hr_process.md) |
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `c_bpartner_id` | numeric(10,0) | yes | identifier | Business Partner | Identifies a Business Partner | → [C_BPARTNER](../../source/data-model/c/c_bpartner.md) |
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `hr_concept_id` | numeric(10,0) | no | identifier | Payroll Concept | Payroll Concept | → [HR_CONCEPT](../../source/data-model/hr/hr_concept.md) |
-| [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `columntype` | character(1) | yes | text | Column Type | Column Type |  |
+| [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `columntype` | character(1) | yes | code | Column Type | Column Type | `A` = Amount; `D` = Date; `Q` = Quantity; `T` = Text |
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
@@ -282,7 +282,7 @@ Every column of area **HR**. Allowed values come from code lists, the applicatio
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `pp_cost_collector_id` | numeric(10,0) | yes | identifier | Manufacturing Cost Collector | Manufacturing Cost Collector | → [PP_COST_COLLECTOR](../../source/data-model/pp/pp_cost_collector.md) |
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `c_bp_group_id` | numeric(10,0) | yes | identifier | Business Partner Group | Business Partner Group | → [C_BP_GROUP](../../source/data-model/c/c_bp_group.md) |
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `c_bp_bankaccount_id` | numeric(10,0) | yes | identifier | Partner Bank Account | Bank Account of the Business Partner | → [C_BP_BANKACCOUNT](../../source/data-model/c/c_bp_bankaccount.md) |
-| [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `accountsign` | character(1) | yes | text | Account Sign | Indicates the Natural Sign of the Account as a Debit or Credit |  |
+| [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `accountsign` | character(1) | yes | code | Account Sign | Indicates the Natural Sign of the Account as a Debit or Credit | `C` = Credit; `D` = Debit; `N` = Natural |
 | [HR_MOVEMENT](../../source/data-model/hr/hr_movement.md) | `hr_movement_uu` | character varying(36) | yes | text | HR_Movement_UU | HR_Movement_UU |  |
 | [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `value` | character varying(40) | yes | text | Search Key | Search key for the record in the format required - must be unique |  |
@@ -294,7 +294,7 @@ Every column of area **HR**. Allowed values come from code lists, the applicatio
 | [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `hr_contract_id` | numeric(10,0) | no | identifier | Payroll Contract | Payroll Contract | → [HR_CONTRACT](../../source/data-model/hr/hr_contract.md) |
 | [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
 | [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `paymentrule` | character(1) | no | text | Payment Rule | How you pay the invoice |  |
+| [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `paymentrule` | character(1) | no | code | Payment Rule | How you pay the invoice | `A` = Direct Deposit; `C` = Credit Card; `D` = Direct Debit; `K` = Check; `T` = Account; `X` = Cash |
 | [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `processed` | character(1) | yes | flag | Processed | The document has been processed | `Y`, `N`<br>check `processed = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `processing` | character(1) | yes | flag | Process Now | Process Now | `Y`, `N` |
 | [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
@@ -353,8 +353,8 @@ Every column of area **HR**. Allowed values come from code lists, the applicatio
 | [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `dateacct` | timestamp without time zone | no | timestamp | Account Date | Accounting Date |  |
-| [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `docaction` | character(2) | no | text | Document Action | The targeted status of the document |  |
-| [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `docstatus` | character varying(2) | no | text | Document Status | The current status of the document |  |
+| [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `docaction` | character(2) | no | code | Document Action | The targeted status of the document | `--` = &lt;None&gt;; `AP` = Approve; `CL` = Close; `CO` = Complete; `IN` = Invalidate; `PO` = Post; `PR` = Prepare; `RA` = Reverse - Accrual; [and 6 more](../../source/data-model/hr/hr_process.md#codes) |
+| [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `docstatus` | character varying(2) | no | code | Document Status | The current status of the document | `??` = Unknown; `AP` = Approved; `CL` = Closed; `CO` = Completed; `DR` = Drafted; `IN` = Invalid; `IP` = In Progress; `NA` = Not Approved; [and 4 more](../../source/data-model/hr/hr_process.md#codes) |
 | [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `documentno` | character varying(90) | yes | text | Document No | Document sequence number of the document |  |
 | [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `hr_department_id` | numeric(10,0) | yes | identifier | Payroll Department | Payroll Department | → [HR_DEPARTMENT](../../source/data-model/hr/hr_department.md) |
 | [HR_PROCESS](../../source/data-model/hr/hr_process.md) | `hr_payroll_id` | numeric(10,0) | no | identifier | Payroll | Payroll | → [HR_PAYROLL](../../source/data-model/hr/hr_payroll.md) |

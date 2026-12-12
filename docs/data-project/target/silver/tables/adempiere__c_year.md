@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.98c5e0
+version: 2.b65f5c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_YEAR
 
+The silver table `silver_ADEMPIERE.C_YEAR` holds the source table `ADEMPIERE.C_YEAR` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_YEAR](../../../source/tables/adempiere.c_year.md) |
+| Source | [ADEMPIERE.C_YEAR](../../../source/data-model/c/c_year.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_YEAR` |
 | Relation | `silver_ADEMPIERE.C_YEAR` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_YEAR.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_YEAR_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_YEAR.C_YEAR_ID](../../../source/tables/adempiere.c_year.md) | `latest."c_year_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_YEAR.AD_CLIENT_ID](../../../source/tables/adempiere.c_year.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_YEAR.AD_ORG_ID](../../../source/tables/adempiere.c_year.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_YEAR.ISACTIVE](../../../source/tables/adempiere.c_year.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_YEAR.CREATED](../../../source/tables/adempiere.c_year.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_YEAR.CREATEDBY](../../../source/tables/adempiere.c_year.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_YEAR.UPDATED](../../../source/tables/adempiere.c_year.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_YEAR.UPDATEDBY](../../../source/tables/adempiere.c_year.md) | `latest."updatedby"` |
-| `FISCALYEAR` | `varchar` |  | not_null | [ADEMPIERE.C_YEAR.FISCALYEAR](../../../source/tables/adempiere.c_year.md) | `latest."fiscalyear"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_YEAR.DESCRIPTION](../../../source/tables/adempiere.c_year.md) | `latest."description"` |
-| `C_CALENDAR_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | [ADEMPIERE.C_YEAR.C_CALENDAR_ID](../../../source/tables/adempiere.c_year.md) | `latest."c_calendar_id"` |
-| `PROCESSING` | `boolean` |  |  | [ADEMPIERE.C_YEAR.PROCESSING](../../../source/tables/adempiere.c_year.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_YEAR_UU` | `varchar` |  |  | [ADEMPIERE.C_YEAR.C_YEAR_UU](../../../source/tables/adempiere.c_year.md) | `latest."c_year_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_YEAR_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_YEAR.C_YEAR_ID](../../../source/data-model/c/c_year.md) | `latest."c_year_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_YEAR.AD_CLIENT_ID](../../../source/data-model/c/c_year.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_YEAR.AD_ORG_ID](../../../source/data-model/c/c_year.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_YEAR.ISACTIVE](../../../source/data-model/c/c_year.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_YEAR.CREATED](../../../source/data-model/c/c_year.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_YEAR.CREATEDBY](../../../source/data-model/c/c_year.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_YEAR.UPDATED](../../../source/data-model/c/c_year.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_YEAR.UPDATEDBY](../../../source/data-model/c/c_year.md) | `latest."updatedby"` |
+| `FISCALYEAR` | `varchar` | not_null | [ADEMPIERE.C_YEAR.FISCALYEAR](../../../source/data-model/c/c_year.md) | `latest."fiscalyear"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_YEAR.DESCRIPTION](../../../source/data-model/c/c_year.md) | `latest."description"` |
+| `C_CALENDAR_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | [ADEMPIERE.C_YEAR.C_CALENDAR_ID](../../../source/data-model/c/c_year.md) | `latest."c_calendar_id"` |
+| `PROCESSING` | `boolean` |  | [ADEMPIERE.C_YEAR.PROCESSING](../../../source/data-model/c/c_year.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_YEAR_UU` | `varchar` |  | [ADEMPIERE.C_YEAR.C_YEAR_UU](../../../source/data-model/c/c_year.md) | `latest."c_year_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_YEAR_ID` | unique | primary-key | the source's primary key | — |
-| `C_YEAR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_YEARCLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_YEARORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `FISCALYEAR` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CALENDAR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CALENDAR_ID` | relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | foreign-key | foreign key C_CALENDAR_YEAR | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_YEAR_ID` | unique | primary-key | the source's primary key |
+| `C_YEAR_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key C_YEARCLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key C_YEARORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `FISCALYEAR` | not_null | not-null | the source column is NOT NULL |
+| `C_CALENDAR_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_CALENDAR_ID` | relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID" | foreign-key | foreign key C_CALENDAR_YEAR |
 
 ## SQL
 

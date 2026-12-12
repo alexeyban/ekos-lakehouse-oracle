@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d8bc58
+version: 2.ba4c34
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_BP_WITHHOLDING
 
+The silver table `silver_ADEMPIERE.C_BP_WITHHOLDING` holds the source table `ADEMPIERE.C_BP_WITHHOLDING` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_BP_WITHHOLDING](../../../source/tables/adempiere.c_bp_withholding.md) |
+| Source | [ADEMPIERE.C_BP_WITHHOLDING](../../../source/data-model/c/c_bp_withholding.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_BP_WITHHOLDING` |
 | Relation | `silver_ADEMPIERE.C_BP_WITHHOLDING` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_BP_WITHHOLDING.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_BPARTNER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.C_BP_WITHHOLDING.C_BPARTNER_ID](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."c_bpartner_id"` |
-| `C_WITHHOLDING_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_WITHHOLDING."C_WITHHOLDING_ID" | [ADEMPIERE.C_BP_WITHHOLDING.C_WITHHOLDING_ID](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."c_withholding_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BP_WITHHOLDING.AD_CLIENT_ID](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BP_WITHHOLDING.AD_ORG_ID](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_BP_WITHHOLDING.ISACTIVE](../../../source/tables/adempiere.c_bp_withholding.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BP_WITHHOLDING.CREATED](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BP_WITHHOLDING.CREATEDBY](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BP_WITHHOLDING.UPDATED](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BP_WITHHOLDING.UPDATEDBY](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."updatedby"` |
-| `ISMANDATORYWITHHOLDING` | `boolean` |  | not_null | [ADEMPIERE.C_BP_WITHHOLDING.ISMANDATORYWITHHOLDING](../../../source/tables/adempiere.c_bp_withholding.md) | `CASE bronze."ismandatorywithholding" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISTEMPORARYEXEMPT` | `boolean` |  | not_null | [ADEMPIERE.C_BP_WITHHOLDING.ISTEMPORARYEXEMPT](../../../source/tables/adempiere.c_bp_withholding.md) | `CASE bronze."istemporaryexempt" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `EXEMPTREASON` | `varchar` |  |  | [ADEMPIERE.C_BP_WITHHOLDING.EXEMPTREASON](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."exemptreason"` |
-| `C_BP_WITHHOLDING_UU` | `varchar` |  |  | [ADEMPIERE.C_BP_WITHHOLDING.C_BP_WITHHOLDING_UU](../../../source/tables/adempiere.c_bp_withholding.md) | `bronze."c_bp_withholding_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_BPARTNER_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.C_BP_WITHHOLDING.C_BPARTNER_ID](../../../source/data-model/c/c_bp_withholding.md) | `bronze."c_bpartner_id"` |
+| `C_WITHHOLDING_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_WITHHOLDING."C_WITHHOLDING_ID" | [ADEMPIERE.C_BP_WITHHOLDING.C_WITHHOLDING_ID](../../../source/data-model/c/c_bp_withholding.md) | `bronze."c_withholding_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_BP_WITHHOLDING.AD_CLIENT_ID](../../../source/data-model/c/c_bp_withholding.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_BP_WITHHOLDING.AD_ORG_ID](../../../source/data-model/c/c_bp_withholding.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_BP_WITHHOLDING.ISACTIVE](../../../source/data-model/c/c_bp_withholding.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BP_WITHHOLDING.CREATED](../../../source/data-model/c/c_bp_withholding.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BP_WITHHOLDING.CREATEDBY](../../../source/data-model/c/c_bp_withholding.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BP_WITHHOLDING.UPDATED](../../../source/data-model/c/c_bp_withholding.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BP_WITHHOLDING.UPDATEDBY](../../../source/data-model/c/c_bp_withholding.md) | `bronze."updatedby"` |
+| `ISMANDATORYWITHHOLDING` | `boolean` | not_null | [ADEMPIERE.C_BP_WITHHOLDING.ISMANDATORYWITHHOLDING](../../../source/data-model/c/c_bp_withholding.md) | `CASE bronze."ismandatorywithholding" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISTEMPORARYEXEMPT` | `boolean` | not_null | [ADEMPIERE.C_BP_WITHHOLDING.ISTEMPORARYEXEMPT](../../../source/data-model/c/c_bp_withholding.md) | `CASE bronze."istemporaryexempt" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `EXEMPTREASON` | `varchar` |  | [ADEMPIERE.C_BP_WITHHOLDING.EXEMPTREASON](../../../source/data-model/c/c_bp_withholding.md) | `bronze."exemptreason"` |
+| `C_BP_WITHHOLDING_UU` | `varchar` |  | [ADEMPIERE.C_BP_WITHHOLDING.C_BP_WITHHOLDING_UU](../../../source/data-model/c/c_bp_withholding.md) | `bronze."c_bp_withholding_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (C_BPARTNER_ID, C_WITHHOLDING_ID) | primary-key | the source's primary key | — |
-| `C_BPARTNER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_CBPWITHHOLDING | — |
-| `C_WITHHOLDING_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_WITHHOLDING_ID` | relationships → ADEMPIERE__C_WITHHOLDING."C_WITHHOLDING_ID" | foreign-key | foreign key CWITHHOLDING_CBPWITHHOLDING | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISMANDATORYWITHHOLDING` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTEMPORARYEXEMPT` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (C_BPARTNER_ID, C_WITHHOLDING_ID) | primary-key | the source's primary key |
+| `C_BPARTNER_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_CBPWITHHOLDING |
+| `C_WITHHOLDING_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_WITHHOLDING_ID` | relationships → ADEMPIERE__C_WITHHOLDING."C_WITHHOLDING_ID" | foreign-key | foreign key CWITHHOLDING_CBPWITHHOLDING |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISMANDATORYWITHHOLDING` | not_null | not-null | the source column is NOT NULL |
+| `ISTEMPORARYEXEMPT` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

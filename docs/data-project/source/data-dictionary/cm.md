@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.c8ecd7
+version: 2.d6eeba
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — CM
@@ -158,9 +158,9 @@ Every column of area **CM**. Allowed values come from code lists, the applicatio
 | [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `description` | character varying(255) | no | text | Description | Optional short description of the record |  |
 | [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `ad_table_id` | numeric(10,0) | no | identifier | Table | Database Table information | → [AD_TABLE](../../source/data-model/ad/ad_table.md) |
 | [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `record_id` | numeric(10,0) | yes | identifier | Record ID | Direct internal record ID |  |
-| [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `confidentialtype` | character(1) | no | text | Confidentiality | Type of Confidentiality |  |
+| [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `confidentialtype` | character(1) | no | code | Confidentiality | Type of Confidentiality | `A` = Public Information; `C` = Partner Confidential; `I` = Internal; `P` = Private Information |
 | [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `cm_chattype_id` | numeric(10,0) | yes | identifier | Chat Type | Type of discussion / chat | → [CM_CHATTYPE](../../source/data-model/cm/cm_chattype.md) |
-| [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `moderationtype` | character(1) | yes | text | Moderation Type | Type of moderation |  |
+| [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `moderationtype` | character(1) | yes | code | Moderation Type | Type of moderation | `A` = After Publishing; `B` = Before Publishing; `N` = Not moderated |
 | [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `cm_chat_uu` | character varying(36) | yes | text | CM_Chat_UU | CM_Chat_UU |  |
 | [CM_CHAT](../../source/data-model/cm/cm_chat.md) | `record_uu` | character varying(36) | yes | text | Record UUID | Record UUID |  |
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `cm_chatentry_id` | numeric(10,0) | no | identifier | Chat Entry | Individual Chat / Discussion Entry |  |
@@ -172,12 +172,12 @@ Every column of area **CM**. Allowed values come from code lists, the applicatio
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `cm_chat_id` | numeric(10,0) | no | identifier | Chat | Chat or discussion thread | → [CM_CHAT](../../source/data-model/cm/cm_chat.md) |
-| [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `confidentialtype` | character(1) | no | text | Confidentiality | Type of Confidentiality |  |
+| [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `confidentialtype` | character(1) | no | code | Confidentiality | Type of Confidentiality | `A` = Public Information; `C` = Partner Confidential; `I` = Internal; `P` = Private Information |
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `characterdata` | text | yes | text | Character Data | Long Character Field |  |
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `cm_chatentryparent_id` | numeric(10,0) | yes | identifier | Chat Entry Parent | Link to direct Parent | → [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) |
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `cm_chatentrygrandparent_id` | numeric(10,0) | yes | identifier | Chat Entry Grandparent | Link to Grand Parent (root level) | → [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) |
-| [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `chatentrytype` | character(1) | no | text | Chat Entry Type | Type of Chat/Forum Entry |  |
-| [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `moderatorstatus` | character(1) | yes | text | Moderation Status | Status of Moderation |  |
+| [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `chatentrytype` | character(1) | no | code | Chat Entry Type | Type of Chat/Forum Entry | `F` = Forum (threaded); `N` = Note (flat); `W` = Wiki |
+| [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `moderatorstatus` | character(1) | yes | code | Moderation Status | Status of Moderation | `N` = Not Displayed; `P` = Published; `R` = To be reviewed; `S` = Suspicious |
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `subject` | character varying(255) | yes | text | Subject | Email Message Subject |  |
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `ad_user_id` | numeric(10,0) | yes | identifier | User/Contact | User within the system - Internal or Business Partner Contact | → [AD_USER](../../source/data-model/ad/ad_user.md) |
 | [CM_CHATENTRY](../../source/data-model/cm/cm_chatentry.md) | `cm_chatentry_uu` | character varying(36) | yes | text | CM_ChatEntry_UU | CM_ChatEntry_UU |  |
@@ -192,7 +192,7 @@ Every column of area **CM**. Allowed values come from code lists, the applicatio
 | [CM_CHATTYPE](../../source/data-model/cm/cm_chattype.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [CM_CHATTYPE](../../source/data-model/cm/cm_chattype.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [CM_CHATTYPE](../../source/data-model/cm/cm_chattype.md) | `ad_table_id` | numeric(10,0) | no | identifier | Table | Database Table information | → [AD_TABLE](../../source/data-model/ad/ad_table.md) |
-| [CM_CHATTYPE](../../source/data-model/cm/cm_chattype.md) | `moderationtype` | character(1) | yes | text | Moderation Type | Type of moderation |  |
+| [CM_CHATTYPE](../../source/data-model/cm/cm_chattype.md) | `moderationtype` | character(1) | yes | code | Moderation Type | Type of moderation | `A` = After Publishing; `B` = Before Publishing; `N` = Not moderated |
 | [CM_CHATTYPE](../../source/data-model/cm/cm_chattype.md) | `cm_chattype_uu` | character varying(36) | yes | text | CM_ChatType_UU | CM_ChatType_UU |  |
 | [CM_CHATTYPEUPDATE](../../source/data-model/cm/cm_chattypeupdate.md) | `cm_chattype_id` | numeric(10,0) | no | identifier | Chat Type | Type of discussion / chat | → [CM_CHATTYPE](../../source/data-model/cm/cm_chattype.md) |
 | [CM_CHATTYPEUPDATE](../../source/data-model/cm/cm_chattypeupdate.md) | `ad_user_id` | numeric(10,0) | no | identifier | User/Contact | User within the system - Internal or Business Partner Contact | → [AD_USER](../../source/data-model/ad/ad_user.md) |

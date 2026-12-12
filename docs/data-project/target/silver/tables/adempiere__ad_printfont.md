@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.ac2639
+version: 2.4be623
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_PRINTFONT
 
+The silver table `silver_ADEMPIERE.AD_PRINTFONT` holds the source table `ADEMPIERE.AD_PRINTFONT` cleaned and typed for use: 12 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_PRINTFONT](../../../source/tables/adempiere.ad_printfont.md) |
+| Source | [ADEMPIERE.AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_PRINTFONT` |
 | Relation | `silver_ADEMPIERE.AD_PRINTFONT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_PRINTFONT.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_PRINTFONT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_PRINTFONT.AD_PRINTFONT_ID](../../../source/tables/adempiere.ad_printfont.md) | `latest."ad_printfont_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_PRINTFONT.AD_CLIENT_ID](../../../source/tables/adempiere.ad_printfont.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_PRINTFONT.AD_ORG_ID](../../../source/tables/adempiere.ad_printfont.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_PRINTFONT.ISACTIVE](../../../source/tables/adempiere.ad_printfont.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_PRINTFONT.CREATED](../../../source/tables/adempiere.ad_printfont.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_PRINTFONT.CREATEDBY](../../../source/tables/adempiere.ad_printfont.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_PRINTFONT.UPDATED](../../../source/tables/adempiere.ad_printfont.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_PRINTFONT.UPDATEDBY](../../../source/tables/adempiere.ad_printfont.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_PRINTFONT.NAME](../../../source/tables/adempiere.ad_printfont.md) | `latest."name"` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.AD_PRINTFONT.ISDEFAULT](../../../source/tables/adempiere.ad_printfont.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CODE` | `varchar` |  | not_null | [ADEMPIERE.AD_PRINTFONT.CODE](../../../source/tables/adempiere.ad_printfont.md) | `latest."code"` |
-| `AD_PRINTFONT_UU` | `varchar` |  |  | [ADEMPIERE.AD_PRINTFONT.AD_PRINTFONT_UU](../../../source/tables/adempiere.ad_printfont.md) | `latest."ad_printfont_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_PRINTFONT_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_PRINTFONT.AD_PRINTFONT_ID](../../../source/data-model/ad/ad_printfont.md) | `latest."ad_printfont_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_PRINTFONT.AD_CLIENT_ID](../../../source/data-model/ad/ad_printfont.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_PRINTFONT.AD_ORG_ID](../../../source/data-model/ad/ad_printfont.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_PRINTFONT.ISACTIVE](../../../source/data-model/ad/ad_printfont.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_PRINTFONT.CREATED](../../../source/data-model/ad/ad_printfont.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_PRINTFONT.CREATEDBY](../../../source/data-model/ad/ad_printfont.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_PRINTFONT.UPDATED](../../../source/data-model/ad/ad_printfont.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_PRINTFONT.UPDATEDBY](../../../source/data-model/ad/ad_printfont.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_PRINTFONT.NAME](../../../source/data-model/ad/ad_printfont.md) | `latest."name"` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.AD_PRINTFONT.ISDEFAULT](../../../source/data-model/ad/ad_printfont.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CODE` | `varchar` | not_null | [ADEMPIERE.AD_PRINTFONT.CODE](../../../source/data-model/ad/ad_printfont.md) | `latest."code"` |
+| `AD_PRINTFONT_UU` | `varchar` |  | [ADEMPIERE.AD_PRINTFONT.AD_PRINTFONT_UU](../../../source/data-model/ad/ad_printfont.md) | `latest."ad_printfont_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_PRINTFONT_ID` | unique | primary-key | the source's primary key | — |
-| `AD_PRINTFONT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
-| `CODE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_PRINTFONT_ID` | unique | primary-key | the source's primary key |
+| `AD_PRINTFONT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
+| `CODE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

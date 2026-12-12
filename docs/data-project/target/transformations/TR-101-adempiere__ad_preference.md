@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0bca3e
+version: 2.37dd3b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-101 ADEMPIERE__AD_PREFERENCE
 
+How `silver_ADEMPIERE.AD_PREFERENCE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-101 |
-| Input | `bronze_idem_ADEMPIERE.AD_PREFERENCE` (from [ADEMPIERE.AD_PREFERENCE](../../source/tables/adempiere.ad_preference.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PREFERENCE` (from [ADEMPIERE.AD_PREFERENCE](../../source/data-model/ad/ad_preference.md)) |
 | Output | `silver_ADEMPIERE.AD_PREFERENCE` — [model page](../../target/silver/tables/adempiere__ad_preference.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -38,16 +40,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-052 | `ADEMPIERE__AD_PREFERENCE`.`PREFERENCEFOR`: accepted_values ['I', 'P', 'W', 'X'] (from application code). | accepted_values ['I', 'P', 'W', 'X']: not run |
-| CON-1800 | `silver_ADEMPIERE.AD_PREFERENCE` has one row per `AD_PREFERENCE_ID`. | unique: not run |
-| CON-2878 | `ADEMPIERE__AD_PREFERENCE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2879 | `ADEMPIERE__AD_PREFERENCE`.`AD_FORM_ID` references ADEMPIERE__AD_FORM."AD_FORM_ID". | relationships → ADEMPIERE__AD_FORM."AD_FORM_ID": not run |
-| CON-2880 | `ADEMPIERE__AD_PREFERENCE`.`AD_INFOWINDOW_ID` references ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID". | relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID": not run |
-| CON-2881 | `ADEMPIERE__AD_PREFERENCE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2882 | `ADEMPIERE__AD_PREFERENCE`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
-| CON-2883 | `ADEMPIERE__AD_PREFERENCE`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-2884 | `ADEMPIERE__AD_PREFERENCE`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
-| CON-954 | `silver_ADEMPIERE.AD_PREFERENCE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PREFERENCE_ID`, `ATTRIBUTE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `PREFERENCEFOR`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (11 columns): not run 11 |
+| CON-052 | `ADEMPIERE__AD_PREFERENCE`.`PREFERENCEFOR`: accepted values `I` Info Window, `P` Process, `W` Window, `X` Form (from application code). | accepted values `I` Info Window, `P` Process, `W` Window, `X` Form: not run |
+| CON-1495 | `silver_ADEMPIERE.AD_PREFERENCE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PREFERENCE_ID`, `ATTRIBUTE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `PREFERENCEFOR`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (11 columns): not run 11 |
+| CON-2341 | `silver_ADEMPIERE.AD_PREFERENCE` has one row per `AD_PREFERENCE_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__AD_PREFERENCE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_FORM_ID`, `AD_INFOWINDOW_ID`, `AD_ORG_ID`, `AD_PROCESS_ID`, `AD_USER_ID`, `AD_WINDOW_ID` (CON-3419 to CON-3425; tests: not run 7).
 
 ## Error handling
 
@@ -61,8 +58,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_preference-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

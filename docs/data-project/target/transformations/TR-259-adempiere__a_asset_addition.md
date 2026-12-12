@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.3e734b
+version: 2.792f50
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-259 ADEMPIERE__A_ASSET_ADDITION
 
+How `silver_ADEMPIERE.A_ASSET_ADDITION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-259 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_ADDITION` (from [ADEMPIERE.A_ASSET_ADDITION](../../source/tables/adempiere.a_asset_addition.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_ADDITION` (from [ADEMPIERE.A_ASSET_ADDITION](../../source/data-model/a/a_asset_addition.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_ADDITION` — [model page](../../target/silver/tables/adempiere__a_asset_addition.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,41 +37,23 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `A_ASSET_ADDITION_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `PROCESSED` = computed as `CASE "PROCESSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `A_CREATEASSET` = computed as `CASE "A_CREATEASSET" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISAPPROVED` = computed as `CASE "ISAPPROVED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `A_ACCUMULATED_DEPR_ADJUST` = computed as `CASE "A_ACCUMULATED_DEPR_ADJUST" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) `POSTED` = computed as `CASE "POSTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-16. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-17. (result) Pass through `A_ASSET_ADDITION_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `A_ASSET_ID`, `ASSETVALUEAMT`, `C_INVOICELINE_ID`, `A_QTY_CURRENT`, `DESCRIPTION` and 33 more.
+9. 7 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `PROCESSED`, `A_CREATEASSET`, `ISAPPROVED`, `PROCESSING`, `A_ACCUMULATED_DEPR_ADJUST`, `POSTED`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `A_ASSET_ADDITION_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `A_ASSET_ID`, `ASSETVALUEAMT`, `C_INVOICELINE_ID`, `A_QTY_CURRENT`, `DESCRIPTION` and 33 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-170 | `ADEMPIERE__A_ASSET_ADDITION`.`A_CAPVSEXP`: accepted_values ['Cap', 'Exp'] (from application code). | accepted_values ['Cap', 'Exp']: not run |
-| BR-171 | `ADEMPIERE__A_ASSET_ADDITION`.`A_SOURCETYPE`: accepted_values ['IMP', 'INV', 'JRN', 'MAN', 'PRJ'] (from application code). | accepted_values ['IMP', 'INV', 'JRN', 'MAN', 'PRJ']: not run |
-| BR-172 | `ADEMPIERE__A_ASSET_ADDITION`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-173 | `ADEMPIERE__A_ASSET_ADDITION`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| BR-174 | `ADEMPIERE__A_ASSET_ADDITION`.`POSTINGTYPE`: accepted_values ['A', 'B', 'E', 'R', 'S'] (from application code). | accepted_values ['A', 'B', 'E', 'R', 'S']: not run |
-| CON-1112 | `silver_ADEMPIERE.A_ASSET_ADDITION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ASSETAMTENTERED`, `ASSETVALUEAMT`, `A_ACCUMULATED_DEPR`, `A_ACCUMULATED_DEPR_ADJUST`, `A_ACCUMULATED_DEPR_F`, `A_ASSET_ADDITION_ID`, `A_ASSET_ID`, `A_CAPVSEXP`, `A_CREATEASSET`, `A_PERIOD_START`, `A_QTY_CURRENT`, `A_SOURCETYPE`, `CREATED`, `CREATEDBY`, `C_CONVERSIONTYPE_ID`, `C_CURRENCY_ID`, `DATEDOC`, `DELTAUSELIFEYEARS`, `DELTAUSELIFEYEARS_F`, `DOCSTATUS`, `ISACTIVE`, `ISAPPROVED`, `POSTED`, `POSTINGTYPE`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (29 columns): not run 29 |
-| CON-1957 | `silver_ADEMPIERE.A_ASSET_ADDITION` has one row per `A_ASSET_ADDITION_ID`. | unique: not run |
-| CON-3460 | `ADEMPIERE__A_ASSET_ADDITION`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
-| CON-3461 | `ADEMPIERE__A_ASSET_ADDITION`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-3462 | `ADEMPIERE__A_ASSET_ADDITION`.`C_CONVERSIONTYPE_ID` references ADEMPIERE__C_CONVERSIONTYPE."C_CONVERSIONTYPE_ID". | relationships → ADEMPIERE__C_CONVERSIONTYPE."C_CONVERSIONTYPE_ID": not run |
-| CON-3463 | `ADEMPIERE__A_ASSET_ADDITION`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| CON-3464 | `ADEMPIERE__A_ASSET_ADDITION`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-3465 | `ADEMPIERE__A_ASSET_ADDITION`.`C_INVOICELINE_ID` references ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID". | relationships → ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID": not run |
-| CON-3466 | `ADEMPIERE__A_ASSET_ADDITION`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
-| CON-3467 | `ADEMPIERE__A_ASSET_ADDITION`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-3468 | `ADEMPIERE__A_ASSET_ADDITION`.`GL_JOURNALBATCH_ID` references ADEMPIERE__GL_JOURNALBATCH."GL_JOURNALBATCH_ID". | relationships → ADEMPIERE__GL_JOURNALBATCH."GL_JOURNALBATCH_ID": not run |
-| CON-3469 | `ADEMPIERE__A_ASSET_ADDITION`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-3470 | `ADEMPIERE__A_ASSET_ADDITION`.`M_INOUTLINE_ID` references ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID". | relationships → ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID": not run |
-| CON-3471 | `ADEMPIERE__A_ASSET_ADDITION`.`M_LOCATOR_ID` references ADEMPIERE__M_LOCATOR."M_LOCATOR_ID". | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID": not run |
-| CON-3472 | `ADEMPIERE__A_ASSET_ADDITION`.`M_MATCHINV_ID` references ADEMPIERE__M_MATCHINV."M_MATCHINV_ID". | relationships → ADEMPIERE__M_MATCHINV."M_MATCHINV_ID": not run |
-| CON-3473 | `ADEMPIERE__A_ASSET_ADDITION`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-1653 | `silver_ADEMPIERE.A_ASSET_ADDITION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ASSETAMTENTERED`, `ASSETVALUEAMT`, `A_ACCUMULATED_DEPR`, `A_ACCUMULATED_DEPR_ADJUST`, `A_ACCUMULATED_DEPR_F`, `A_ASSET_ADDITION_ID`, `A_ASSET_ID`, `A_CAPVSEXP`, `A_CREATEASSET`, `A_PERIOD_START`, `A_QTY_CURRENT`, `A_SOURCETYPE`, `CREATED`, `CREATEDBY`, `C_CONVERSIONTYPE_ID`, `C_CURRENCY_ID`, `DATEDOC`, `DELTAUSELIFEYEARS`, `DELTAUSELIFEYEARS_F`, `DOCSTATUS`, `ISACTIVE`, `ISAPPROVED`, `POSTED`, `POSTINGTYPE`, `PROCESSED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (29 columns): not run 29 |
+| CON-170 | `ADEMPIERE__A_ASSET_ADDITION`.`A_CAPVSEXP`: accepted values `Cap` Capital, `Exp` Expense (from application code). | accepted values `Cap` Capital, `Exp` Expense: not run |
+| CON-171 | `ADEMPIERE__A_ASSET_ADDITION`.`A_SOURCETYPE`: accepted values `IMP` Imported, `INV` Invoice, `JRN` Journal Entry, `MAN` Manual, `PRJ` Project (from application code). | accepted values `IMP` Imported, `INV` Invoice, `JRN` Journal Entry, `MAN` Manual, `PRJ` Project: not run |
+| CON-172 | `ADEMPIERE__A_ASSET_ADDITION`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-173 | `ADEMPIERE__A_ASSET_ADDITION`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+| CON-174 | `ADEMPIERE__A_ASSET_ADDITION`.`POSTINGTYPE`: accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical (from application code). | accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical: not run |
+| CON-2498 | `silver_ADEMPIERE.A_ASSET_ADDITION` has one row per `A_ASSET_ADDITION_ID`. | unique: not run |
+
+- **14 foreign key rules** of one kind, like `ADEMPIERE__A_ASSET_ADDITION`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID" on `A_ASSET_ID`, `C_CHARGE_ID`, `C_CONVERSIONTYPE_ID`, `C_CURRENCY_ID`, `C_DOCTYPE_ID`, `C_INVOICELINE_ID`, `C_INVOICE_ID`, `C_PROJECT_ID`, `GL_JOURNALBATCH_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `M_INOUTLINE_ID`, `M_LOCATOR_ID`, `M_MATCHINV_ID`, `M_PRODUCT_ID` (CON-4001 to CON-4014; tests: not run 14).
 
 ## Error handling
 
@@ -83,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_addition-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

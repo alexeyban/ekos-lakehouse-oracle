@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.6091ff
+version: 2.9de8b9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_PROJECTTYPE
 
+The silver table `silver_ADEMPIERE.C_PROJECTTYPE` holds the source table `ADEMPIERE.C_PROJECTTYPE` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_PROJECTTYPE](../../../source/tables/adempiere.c_projecttype.md) |
+| Source | [ADEMPIERE.C_PROJECTTYPE](../../../source/data-model/c/c_projecttype.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_PROJECTTYPE` |
 | Relation | `silver_ADEMPIERE.C_PROJECTTYPE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_PROJECTTYPE.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_PROJECTTYPE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_PROJECTTYPE.C_PROJECTTYPE_ID](../../../source/tables/adempiere.c_projecttype.md) | `latest."c_projecttype_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_PROJECTTYPE.AD_CLIENT_ID](../../../source/tables/adempiere.c_projecttype.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_PROJECTTYPE.AD_ORG_ID](../../../source/tables/adempiere.c_projecttype.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_PROJECTTYPE.ISACTIVE](../../../source/tables/adempiere.c_projecttype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_PROJECTTYPE.CREATED](../../../source/tables/adempiere.c_projecttype.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_PROJECTTYPE.CREATEDBY](../../../source/tables/adempiere.c_projecttype.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_PROJECTTYPE.UPDATED](../../../source/tables/adempiere.c_projecttype.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_PROJECTTYPE.UPDATEDBY](../../../source/tables/adempiere.c_projecttype.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_PROJECTTYPE.NAME](../../../source/tables/adempiere.c_projecttype.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_PROJECTTYPE.DESCRIPTION](../../../source/tables/adempiere.c_projecttype.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.C_PROJECTTYPE.HELP](../../../source/tables/adempiere.c_projecttype.md) | `latest."help"` |
-| `PROJECTCATEGORY` | `varchar` |  | not_null, accepted_values ['A', 'N', 'S', 'W'] | [ADEMPIERE.C_PROJECTTYPE.PROJECTCATEGORY](../../../source/tables/adempiere.c_projecttype.md) | `latest."projectcategory"` |
-| `C_PROJECTTYPE_UU` | `varchar` |  |  | [ADEMPIERE.C_PROJECTTYPE.C_PROJECTTYPE_UU](../../../source/tables/adempiere.c_projecttype.md) | `latest."c_projecttype_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_PROJECTTYPE_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_PROJECTTYPE.C_PROJECTTYPE_ID](../../../source/data-model/c/c_projecttype.md) | `latest."c_projecttype_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_PROJECTTYPE.AD_CLIENT_ID](../../../source/data-model/c/c_projecttype.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_PROJECTTYPE.AD_ORG_ID](../../../source/data-model/c/c_projecttype.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_PROJECTTYPE.ISACTIVE](../../../source/data-model/c/c_projecttype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_PROJECTTYPE.CREATED](../../../source/data-model/c/c_projecttype.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_PROJECTTYPE.CREATEDBY](../../../source/data-model/c/c_projecttype.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_PROJECTTYPE.UPDATED](../../../source/data-model/c/c_projecttype.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_PROJECTTYPE.UPDATEDBY](../../../source/data-model/c/c_projecttype.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_PROJECTTYPE.NAME](../../../source/data-model/c/c_projecttype.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_PROJECTTYPE.DESCRIPTION](../../../source/data-model/c/c_projecttype.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.C_PROJECTTYPE.HELP](../../../source/data-model/c/c_projecttype.md) | `latest."help"` |
+| `PROJECTCATEGORY` | `varchar` | not_null, accepted values `A` Asset Project, `N` General, `S` Service (Charge) Project, `W` Work Order (Job) | [ADEMPIERE.C_PROJECTTYPE.PROJECTCATEGORY](../../../source/data-model/c/c_projecttype.md) | `latest."projectcategory"` |
+| `C_PROJECTTYPE_UU` | `varchar` |  | [ADEMPIERE.C_PROJECTTYPE.C_PROJECTTYPE_UU](../../../source/data-model/c/c_projecttype.md) | `latest."c_projecttype_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_PROJECTTYPE_ID` | unique | primary-key | the source's primary key | — |
-| `C_PROJECTTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `PROJECTCATEGORY` | not_null | not-null | the source column is NOT NULL | — |
-| `PROJECTCATEGORY` | accepted_values ['A', 'N', 'S', 'W'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_PROJECTTYPE_ID` | unique | primary-key | the source's primary key |
+| `C_PROJECTTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `PROJECTCATEGORY` | not_null | not-null | the source column is NOT NULL |
+| `PROJECTCATEGORY` | accepted values `A` Asset Project, `N` General, `S` Service (Charge) Project, `W` Work Order (Job) | code-list | the application model's list (code-declared; the dictionary can add values) |
 
 ## SQL
 

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0d9da2
+version: 2.85df1c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-485 ADEMPIERE__C_PROJECTTASK
 
+How `silver_ADEMPIERE.C_PROJECTTASK` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-485 |
-| Input | `bronze_idem_ADEMPIERE.C_PROJECTTASK` (from [ADEMPIERE.C_PROJECTTASK](../../source/tables/adempiere.c_projecttask.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_PROJECTTASK` (from [ADEMPIERE.C_PROJECTTASK](../../source/data-model/c/c_projecttask.md)) |
 | Output | `silver_ADEMPIERE.C_PROJECTTASK` — [model page](../../target/silver/tables/adempiere__c_projecttask.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -38,12 +40,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-331 | `ADEMPIERE__C_PROJECTTASK`.`PROJINVOICERULE`: accepted_values ['-', 'C', 'P', 'T', 'c'] (from application code). | accepted_values ['-', 'C', 'P', 'T', 'c']: not run |
-| CON-1337 | `silver_ADEMPIERE.C_PROJECTTASK`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COMMITTEDAMT`, `CREATED`, `CREATEDBY`, `C_PROJECTPHASE_ID`, `C_PROJECTTASK_ID`, `ISACTIVE`, `NAME`, `PLANNEDAMT`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2181 | `silver_ADEMPIERE.C_PROJECTTASK` has one row per `C_PROJECTTASK_ID`. | unique: not run |
-| CON-4445 | `ADEMPIERE__C_PROJECTTASK`.`C_PROJECTPHASE_ID` references ADEMPIERE__C_PROJECTPHASE."C_PROJECTPHASE_ID". | relationships → ADEMPIERE__C_PROJECTPHASE."C_PROJECTPHASE_ID": not run |
-| CON-4446 | `ADEMPIERE__C_PROJECTTASK`.`C_TASK_ID` references ADEMPIERE__C_TASK."C_TASK_ID". | relationships → ADEMPIERE__C_TASK."C_TASK_ID": not run |
-| CON-4447 | `ADEMPIERE__C_PROJECTTASK`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-1878 | `silver_ADEMPIERE.C_PROJECTTASK`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COMMITTEDAMT`, `CREATED`, `CREATEDBY`, `C_PROJECTPHASE_ID`, `C_PROJECTTASK_ID`, `ISACTIVE`, `NAME`, `PLANNEDAMT`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2722 | `silver_ADEMPIERE.C_PROJECTTASK` has one row per `C_PROJECTTASK_ID`. | unique: not run |
+| CON-331 | `ADEMPIERE__C_PROJECTTASK`.`PROJINVOICERULE`: accepted values `-` None, `C` Committed Amount, `P` Product  Quantity, `T` Time&amp;Material, `c` Time&amp;Material max Committed (from application code). | accepted values `-` None, `C` Committed Amount, `P` Product  Quantity, `T` Time&amp;Material, `c` Time&amp;Material max Committed: not run |
+| CON-4986 | `ADEMPIERE__C_PROJECTTASK`.`C_PROJECTPHASE_ID` references ADEMPIERE__C_PROJECTPHASE."C_PROJECTPHASE_ID". | relationships → ADEMPIERE__C_PROJECTPHASE."C_PROJECTPHASE_ID": not run |
+| CON-4987 | `ADEMPIERE__C_PROJECTTASK`.`C_TASK_ID` references ADEMPIERE__C_TASK."C_TASK_ID". | relationships → ADEMPIERE__C_TASK."C_TASK_ID": not run |
+| CON-4988 | `ADEMPIERE__C_PROJECTTASK`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
 
 ## Error handling
 
@@ -57,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_projecttask-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

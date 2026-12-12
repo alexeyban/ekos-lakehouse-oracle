@@ -157,7 +157,9 @@ columns:
   - W-
   rules:
   - id: DQ-14034
-    expression: MOVEMENTTYPE IN ('C+', 'C-', 'I+', 'I-', 'M+', 'M-', 'P+', 'P-', 'V+', 'V-', 'W+', 'W-')
+    expression: MOVEMENTTYPE is one of C+ Customer Returns, C- Customer Shipment, I+ Inventory In, I- Inventory Out, M+ Movement
+      To, M- Movement From, P+ Production +, P- Production -, V+ Vendor Receipts, V- Vendor Returns, W+ Work Order +, W- Work
+      Order -
     dimension: Validity
   - id: DQ-14035
     expression: MOVEMENTTYPE IS NOT NULL

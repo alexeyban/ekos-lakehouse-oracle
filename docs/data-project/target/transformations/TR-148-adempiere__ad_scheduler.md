@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.687fd2
+version: 2.38dd85
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-148 ADEMPIERE__AD_SCHEDULER
 
+How `silver_ADEMPIERE.AD_SCHEDULER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-148 |
-| Input | `bronze_idem_ADEMPIERE.AD_SCHEDULER` (from [ADEMPIERE.AD_SCHEDULER](../../source/tables/adempiere.ad_scheduler.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_SCHEDULER` (from [ADEMPIERE.AD_SCHEDULER](../../source/data-model/ad/ad_scheduler.md)) |
 | Output | `silver_ADEMPIERE.AD_SCHEDULER` — [model page](../../target/silver/tables/adempiere__ad_scheduler.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,15 +47,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-086 | `ADEMPIERE__AD_SCHEDULER`.`REPORTOUTPUTTYPE`: accepted_values ['CSV', 'HTML', 'PDF', 'XLS', 'XLSX'] (from application code). | accepted_values ['CSV', 'HTML', 'PDF', 'XLS', 'XLSX']: not run |
-| CON-1001 | `silver_ADEMPIERE.AD_SCHEDULER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PROCESS_ID`, `AD_SCHEDULER_ID`, `AD_SCHEDULE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `KEEPLOGDAYS`, `NAME`, `SCHEDULETYPE`, `SUPERVISOR_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-1847 | `silver_ADEMPIERE.AD_SCHEDULER` has one row per `AD_SCHEDULER_ID`. | unique: not run |
-| CON-3046 | `ADEMPIERE__AD_SCHEDULER`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-3047 | `ADEMPIERE__AD_SCHEDULER`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
-| CON-3048 | `ADEMPIERE__AD_SCHEDULER`.`AD_SCHEDULE_ID` references ADEMPIERE__AD_SCHEDULE."AD_SCHEDULE_ID". | relationships → ADEMPIERE__AD_SCHEDULE."AD_SCHEDULE_ID": not run |
-| CON-3049 | `ADEMPIERE__AD_SCHEDULER`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3050 | `ADEMPIERE__AD_SCHEDULER`.`R_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
-| CON-3051 | `ADEMPIERE__AD_SCHEDULER`.`SUPERVISOR_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-086 | `ADEMPIERE__AD_SCHEDULER`.`REPORTOUTPUTTYPE`: accepted values `CSV` CSV, `HTML` HTML, `PDF` PDF, `XLS` XLS, `XLSX` XLSX (from application code). | accepted values `CSV` CSV, `HTML` HTML, `PDF` PDF, `XLS` XLS, `XLSX` XLSX: not run |
+| CON-1542 | `silver_ADEMPIERE.AD_SCHEDULER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_PROCESS_ID`, `AD_SCHEDULER_ID`, `AD_SCHEDULE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `KEEPLOGDAYS`, `NAME`, `SCHEDULETYPE`, `SUPERVISOR_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2388 | `silver_ADEMPIERE.AD_SCHEDULER` has one row per `AD_SCHEDULER_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__AD_SCHEDULER`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID" on `AD_PRINTFORMAT_ID`, `AD_PROCESS_ID`, `AD_SCHEDULE_ID`, `AD_TABLE_ID`, `R_MAILTEXT_ID`, `SUPERVISOR_ID` (CON-3587 to CON-3592; tests: not run 6).
 
 ## Error handling
 
@@ -67,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_scheduler-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c064bc
+version: 2.239590
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-336 ADEMPIERE__CM_MEDIADEPLOY
 
+How `silver_ADEMPIERE.CM_MEDIADEPLOY` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-336 |
-| Input | `bronze_idem_ADEMPIERE.CM_MEDIADEPLOY` (from [ADEMPIERE.CM_MEDIADEPLOY](../../source/tables/adempiere.cm_mediadeploy.md)) |
+| Input | `bronze_idem_ADEMPIERE.CM_MEDIADEPLOY` (from [ADEMPIERE.CM_MEDIADEPLOY](../../source/data-model/cm/cm_mediadeploy.md)) |
 | Output | `silver_ADEMPIERE.CM_MEDIADEPLOY` — [model page](../../target/silver/tables/adempiere__cm_mediadeploy.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1189 | `silver_ADEMPIERE.CM_MEDIADEPLOY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_MEDIADEPLOY_ID`, `CM_MEDIA_ID`, `CM_MEDIA_SERVER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEPLOYED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2033 | `silver_ADEMPIERE.CM_MEDIADEPLOY` has one row per `CM_MEDIADEPLOY_ID`. | unique: not run |
-| CON-3667 | `ADEMPIERE__CM_MEDIADEPLOY`.`CM_MEDIA_ID` references ADEMPIERE__CM_MEDIA."CM_MEDIA_ID". | relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID": not run |
-| CON-3668 | `ADEMPIERE__CM_MEDIADEPLOY`.`CM_MEDIA_SERVER_ID` references ADEMPIERE__CM_MEDIA_SERVER."CM_MEDIA_SERVER_ID". | relationships → ADEMPIERE__CM_MEDIA_SERVER."CM_MEDIA_SERVER_ID": not run |
+| CON-1730 | `silver_ADEMPIERE.CM_MEDIADEPLOY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_MEDIADEPLOY_ID`, `CM_MEDIA_ID`, `CM_MEDIA_SERVER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEPLOYED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2574 | `silver_ADEMPIERE.CM_MEDIADEPLOY` has one row per `CM_MEDIADEPLOY_ID`. | unique: not run |
+| CON-4208 | `ADEMPIERE__CM_MEDIADEPLOY`.`CM_MEDIA_ID` references ADEMPIERE__CM_MEDIA."CM_MEDIA_ID". | relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID": not run |
+| CON-4209 | `ADEMPIERE__CM_MEDIADEPLOY`.`CM_MEDIA_SERVER_ID` references ADEMPIERE__CM_MEDIA_SERVER."CM_MEDIA_SERVER_ID". | relationships → ADEMPIERE__CM_MEDIA_SERVER."CM_MEDIA_SERVER_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__cm_mediadeploy-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

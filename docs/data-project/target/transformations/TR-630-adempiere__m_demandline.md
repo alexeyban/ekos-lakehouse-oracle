@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.474f56
+version: 2.21cd03
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-630 ADEMPIERE__M_DEMANDLINE
 
+How `silver_ADEMPIERE.M_DEMANDLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-630 |
-| Input | `bronze_idem_ADEMPIERE.M_DEMANDLINE` (from [ADEMPIERE.M_DEMANDLINE](../../source/tables/adempiere.m_demandline.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_DEMANDLINE` (from [ADEMPIERE.M_DEMANDLINE](../../source/data-model/m/m_demandline.md)) |
 | Output | `silver_ADEMPIERE.M_DEMANDLINE` — [model page](../../target/silver/tables/adempiere__m_demandline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1480 | `silver_ADEMPIERE.M_DEMANDLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PERIOD_ID`, `ISACTIVE`, `M_DEMANDLINE_ID`, `M_DEMAND_ID`, `M_PRODUCT_ID`, `QTY`, `QTYCALCULATED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2323 | `silver_ADEMPIERE.M_DEMANDLINE` has one row per `M_DEMANDLINE_ID`. | unique: not run |
-| CON-4999 | `ADEMPIERE__M_DEMANDLINE`.`C_PERIOD_ID` references ADEMPIERE__C_PERIOD."C_PERIOD_ID". | relationships → ADEMPIERE__C_PERIOD."C_PERIOD_ID": not run |
-| CON-5000 | `ADEMPIERE__M_DEMANDLINE`.`M_DEMAND_ID` references ADEMPIERE__M_DEMAND."M_DEMAND_ID". | relationships → ADEMPIERE__M_DEMAND."M_DEMAND_ID": not run |
-| CON-5001 | `ADEMPIERE__M_DEMANDLINE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-2021 | `silver_ADEMPIERE.M_DEMANDLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_PERIOD_ID`, `ISACTIVE`, `M_DEMANDLINE_ID`, `M_DEMAND_ID`, `M_PRODUCT_ID`, `QTY`, `QTYCALCULATED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2864 | `silver_ADEMPIERE.M_DEMANDLINE` has one row per `M_DEMANDLINE_ID`. | unique: not run |
+| CON-5540 | `ADEMPIERE__M_DEMANDLINE`.`C_PERIOD_ID` references ADEMPIERE__C_PERIOD."C_PERIOD_ID". | relationships → ADEMPIERE__C_PERIOD."C_PERIOD_ID": not run |
+| CON-5541 | `ADEMPIERE__M_DEMANDLINE`.`M_DEMAND_ID` references ADEMPIERE__M_DEMAND."M_DEMAND_ID". | relationships → ADEMPIERE__M_DEMAND."M_DEMAND_ID": not run |
+| CON-5542 | `ADEMPIERE__M_DEMANDLINE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_demandline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

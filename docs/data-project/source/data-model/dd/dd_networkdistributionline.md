@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.5ed49a
+version: 2.468d53
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # DD_NETWORKDISTRIBUTIONLINE
@@ -22,28 +22,30 @@ Application model: `org.eevolution.model.X_DD_NetworkDistributionLine`, access l
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `dd_networkdistributionline_id` | numeric(10,0) | PK | yes | Network Distribution Line |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `m_shipper_id` | numeric(10,0) |  | yes | Shipper | [M_SHIPPER](../../../source/data-model/m/m_shipper.md) |  |  |
-| `m_warehousesource_id` | numeric(10,0) |  | yes | Source Warehouse | [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
-| `percent` | numeric |  |  | Percent |  |  |  |
-| `transferttime` | numeric(10,0) |  |  | Transfer Time |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `validto` | timestamp without time zone |  |  | Valid to |  |  |  |
-| `priorityno` | numeric(10,0) |  |  | Relative Priority |  |  |  |
-| `dd_networkdistribution_id` | numeric(10,0) |  | yes | Network Distribution | [DD_NETWORKDISTRIBUTION](../../../source/data-model/dd/dd_networkdistribution.md) |  |  |
-| `m_warehouse_id` | numeric(10,0) |  | yes | Warehouse | [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
-| `validfrom` | timestamp without time zone |  |  | Valid from |  |  |  |
-| `dd_networkdistributionline_uu` | character varying(36) |  |  | DD_NetworkDistributionLine_UU |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `dd_networkdistributionline_id` | Network Distribution Line | numeric(10,0) | PK | yes | Network Distribution Line |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system |
+| `m_shipper_id` | Shipper | numeric(10,0) | → [M_SHIPPER](../../../source/data-model/m/m_shipper.md) | yes | Method or manner of product delivery |
+| `m_warehousesource_id` | Source Warehouse | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) (code) | yes | Optional Warehouse to replenish from |
+| `percent` | Percent | numeric |  |  | Percentage |
+| `transferttime` | Transfer Time | numeric(10,0) |  |  | Transfer Time |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `validto` | Valid to | timestamp without time zone |  |  | Valid to including this date (last day) |
+| `priorityno` | Relative Priority | numeric(10,0) |  |  | Where inventory should be picked from first |
+| `dd_networkdistribution_id` | Network Distribution | numeric(10,0) | → [DD_NETWORKDISTRIBUTION](../../../source/data-model/dd/dd_networkdistribution.md) | yes | Network Distribution |
+| `m_warehouse_id` | Warehouse | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | yes | Storage Warehouse and Service Point |
+| `validfrom` | Valid from | timestamp without time zone |  |  | Valid from including this date (first day) |
+| `dd_networkdistributionline_uu` | DD_NetworkDistributionLine_UU | character varying(36) |  |  | DD_NetworkDistributionLine_UU; default `NULL::character varying` |
+
+values is given for 1 of 18 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -102,8 +104,7 @@ erDiagram
 | 2014-05-02T10:09 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 | 2014-05-02T10:09 | i2.0 | `modify_column` | updated | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.dd_networkdistributionline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

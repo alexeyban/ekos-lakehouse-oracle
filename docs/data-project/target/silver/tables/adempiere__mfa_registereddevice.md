@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.17ea4d
+version: 2.fdfd0d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__MFA_REGISTEREDDEVICE
 
+The silver table `silver_ADEMPIERE.MFA_REGISTEREDDEVICE` holds the source table `ADEMPIERE.MFA_REGISTEREDDEVICE` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.MFA_REGISTEREDDEVICE](../../../source/tables/adempiere.mfa_registereddevice.md) |
+| Source | [ADEMPIERE.MFA_REGISTEREDDEVICE](../../../source/data-model/mfa/mfa_registereddevice.md) |
 | Bronze | `bronze_idem_ADEMPIERE.MFA_REGISTEREDDEVICE` |
 | Relation | `silver_ADEMPIERE.MFA_REGISTEREDDEVICE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__MFA_REGISTEREDDEVICE.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `MFA_REGISTEREDDEVICE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.MFA_REGISTEREDDEVICE_ID](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."mfa_registereddevice_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.AD_CLIENT_ID](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.AD_ORG_ID](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.CREATED](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.CREATEDBY](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.ISACTIVE](../../../source/tables/adempiere.mfa_registereddevice.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `MFA_REGISTEREDDEVICE_UU` | `varchar` |  |  | [ADEMPIERE.MFA_REGISTEREDDEVICE.MFA_REGISTEREDDEVICE_UU](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."mfa_registereddevice_uu"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.UPDATED](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.UPDATEDBY](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."updatedby"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.MFA_REGISTEREDDEVICE.AD_USER_ID](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."ad_user_id"` |
-| `MFADEVICEIDENTIFIER` | `varchar` |  | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.MFADEVICEIDENTIFIER](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."mfadeviceidentifier"` |
-| `EXPIRATION` | `timestamp(6)` |  |  | [ADEMPIERE.MFA_REGISTEREDDEVICE.EXPIRATION](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."expiration"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.MFA_REGISTEREDDEVICE.HELP](../../../source/tables/adempiere.mfa_registereddevice.md) | `latest."help"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `MFA_REGISTEREDDEVICE_ID` | `bigint` | unique, not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.MFA_REGISTEREDDEVICE_ID](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."mfa_registereddevice_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.AD_CLIENT_ID](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.AD_ORG_ID](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.CREATED](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.CREATEDBY](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.ISACTIVE](../../../source/data-model/mfa/mfa_registereddevice.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `MFA_REGISTEREDDEVICE_UU` | `varchar` |  | [ADEMPIERE.MFA_REGISTEREDDEVICE.MFA_REGISTEREDDEVICE_UU](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."mfa_registereddevice_uu"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.UPDATED](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.UPDATEDBY](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."updatedby"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.MFA_REGISTEREDDEVICE.AD_USER_ID](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."ad_user_id"` |
+| `MFADEVICEIDENTIFIER` | `varchar` | not_null | [ADEMPIERE.MFA_REGISTEREDDEVICE.MFADEVICEIDENTIFIER](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."mfadeviceidentifier"` |
+| `EXPIRATION` | `timestamp(6)` |  | [ADEMPIERE.MFA_REGISTEREDDEVICE.EXPIRATION](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."expiration"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.MFA_REGISTEREDDEVICE.HELP](../../../source/data-model/mfa/mfa_registereddevice.md) | `latest."help"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `MFA_REGISTEREDDEVICE_ID` | unique | primary-key | the source's primary key | — |
-| `MFA_REGISTEREDDEVICE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_MFAREGISTEREDDEVICE | — |
-| `MFADEVICEIDENTIFIER` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `MFA_REGISTEREDDEVICE_ID` | unique | primary-key | the source's primary key |
+| `MFA_REGISTEREDDEVICE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_MFAREGISTEREDDEVICE |
+| `MFADEVICEIDENTIFIER` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

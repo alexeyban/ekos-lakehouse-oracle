@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.9442bc
+version: 2.1517c1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_TAXGROUP
 
+The silver table `silver_ADEMPIERE.C_TAXGROUP` holds the source table `ADEMPIERE.C_TAXGROUP` cleaned and typed for use: 13 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_TAXGROUP](../../../source/tables/adempiere.c_taxgroup.md) |
+| Source | [ADEMPIERE.C_TAXGROUP](../../../source/data-model/c/c_taxgroup.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_TAXGROUP` |
 | Relation | `silver_ADEMPIERE.C_TAXGROUP` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_TAXGROUP.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_TAXGROUP.NAME](../../../source/tables/adempiere.c_taxgroup.md) | `latest."name"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TAXGROUP.AD_ORG_ID](../../../source/tables/adempiere.c_taxgroup.md) | `latest."ad_org_id"` |
-| `C_TAXGROUP_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_TAXGROUP.C_TAXGROUP_ID](../../../source/tables/adempiere.c_taxgroup.md) | `latest."c_taxgroup_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAXGROUP.CREATED](../../../source/tables/adempiere.c_taxgroup.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TAXGROUP.CREATEDBY](../../../source/tables/adempiere.c_taxgroup.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_TAXGROUP.DESCRIPTION](../../../source/tables/adempiere.c_taxgroup.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.C_TAXGROUP.HELP](../../../source/tables/adempiere.c_taxgroup.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_TAXGROUP.ISACTIVE](../../../source/tables/adempiere.c_taxgroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAXGROUP.UPDATED](../../../source/tables/adempiere.c_taxgroup.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_TAXGROUP.UPDATEDBY](../../../source/tables/adempiere.c_taxgroup.md) | `latest."updatedby"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_TAXGROUP.AD_CLIENT_ID](../../../source/tables/adempiere.c_taxgroup.md) | `latest."ad_client_id"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_TAXGROUP.VALUE](../../../source/tables/adempiere.c_taxgroup.md) | `latest."value"` |
-| `C_TAXGROUP_UU` | `varchar` |  |  | [ADEMPIERE.C_TAXGROUP.C_TAXGROUP_UU](../../../source/tables/adempiere.c_taxgroup.md) | `latest."c_taxgroup_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_TAXGROUP.NAME](../../../source/data-model/c/c_taxgroup.md) | `latest."name"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_TAXGROUP.AD_ORG_ID](../../../source/data-model/c/c_taxgroup.md) | `latest."ad_org_id"` |
+| `C_TAXGROUP_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_TAXGROUP.C_TAXGROUP_ID](../../../source/data-model/c/c_taxgroup.md) | `latest."c_taxgroup_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAXGROUP.CREATED](../../../source/data-model/c/c_taxgroup.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TAXGROUP.CREATEDBY](../../../source/data-model/c/c_taxgroup.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_TAXGROUP.DESCRIPTION](../../../source/data-model/c/c_taxgroup.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.C_TAXGROUP.HELP](../../../source/data-model/c/c_taxgroup.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_TAXGROUP.ISACTIVE](../../../source/data-model/c/c_taxgroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAXGROUP.UPDATED](../../../source/data-model/c/c_taxgroup.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_TAXGROUP.UPDATEDBY](../../../source/data-model/c/c_taxgroup.md) | `latest."updatedby"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_TAXGROUP.AD_CLIENT_ID](../../../source/data-model/c/c_taxgroup.md) | `latest."ad_client_id"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_TAXGROUP.VALUE](../../../source/data-model/c/c_taxgroup.md) | `latest."value"` |
+| `C_TAXGROUP_UU` | `varchar` |  | [ADEMPIERE.C_TAXGROUP.C_TAXGROUP_UU](../../../source/data-model/c/c_taxgroup.md) | `latest."c_taxgroup_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_TAXGROUP_ID` | unique | primary-key | the source's primary key | — |
-| `C_TAXGROUP_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_TAXGROUP_ID` | unique | primary-key | the source's primary key |
+| `C_TAXGROUP_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

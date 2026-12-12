@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.34bb65
+version: 2.b3c02d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-786 ADEMPIERE__R_CONTACTINTEREST
 
+How `silver_ADEMPIERE.R_CONTACTINTEREST` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-786 |
-| Input | `bronze_idem_ADEMPIERE.R_CONTACTINTEREST` (from [ADEMPIERE.R_CONTACTINTEREST](../../source/tables/adempiere.r_contactinterest.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_CONTACTINTEREST` (from [ADEMPIERE.R_CONTACTINTEREST](../../source/data-model/r/r_contactinterest.md)) |
 | Output | `silver_ADEMPIERE.R_CONTACTINTEREST` — [model page](../../target/silver/tables/adempiere__r_contactinterest.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -38,10 +40,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1636 | `silver_ADEMPIERE.R_CONTACTINTEREST`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `R_INTERESTAREA_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2479 | `silver_ADEMPIERE.R_CONTACTINTEREST` has one row per `AD_USER_ID`, `R_INTERESTAREA_ID`. | unique combination (AD_USER_ID, R_INTERESTAREA_ID): not run |
-| CON-5749 | `ADEMPIERE__R_CONTACTINTEREST`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5750 | `ADEMPIERE__R_CONTACTINTEREST`.`R_INTERESTAREA_ID` references ADEMPIERE__R_INTERESTAREA."R_INTERESTAREA_ID". | relationships → ADEMPIERE__R_INTERESTAREA."R_INTERESTAREA_ID": not run |
+| CON-2177 | `silver_ADEMPIERE.R_CONTACTINTEREST`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `R_INTERESTAREA_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-3020 | `silver_ADEMPIERE.R_CONTACTINTEREST` has one row per `AD_USER_ID`, `R_INTERESTAREA_ID`. | unique combination (AD_USER_ID, R_INTERESTAREA_ID): not run |
+| CON-6290 | `ADEMPIERE__R_CONTACTINTEREST`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-6291 | `ADEMPIERE__R_CONTACTINTEREST`.`R_INTERESTAREA_ID` references ADEMPIERE__R_INTERESTAREA."R_INTERESTAREA_ID". | relationships → ADEMPIERE__R_INTERESTAREA."R_INTERESTAREA_ID": not run |
 
 ## Error handling
 
@@ -54,8 +56,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_contactinterest-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.4c86ad
+version: 2.10b846
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_COLUMN_ACCESS
 
+The silver table `silver_ADEMPIERE.AD_COLUMN_ACCESS` holds the source table `ADEMPIERE.AD_COLUMN_ACCESS` cleaned and typed for use: 13 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_COLUMN_ACCESS](../../../source/tables/adempiere.ad_column_access.md) |
+| Source | [ADEMPIERE.AD_COLUMN_ACCESS](../../../source/data-model/ad/ad_column_access.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_COLUMN_ACCESS` |
 | Relation | `silver_ADEMPIERE.AD_COLUMN_ACCESS` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_COLUMN_ACCESS.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_ROLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_COLUMN_ACCESS.AD_ROLE_ID](../../../source/tables/adempiere.ad_column_access.md) | `latest."ad_role_id"` |
-| `AD_COLUMN_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.AD_COLUMN_ACCESS.AD_COLUMN_ID](../../../source/tables/adempiere.ad_column_access.md) | `latest."ad_column_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.AD_CLIENT_ID](../../../source/tables/adempiere.ad_column_access.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.AD_ORG_ID](../../../source/tables/adempiere.ad_column_access.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.ISACTIVE](../../../source/tables/adempiere.ad_column_access.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.CREATED](../../../source/tables/adempiere.ad_column_access.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.CREATEDBY](../../../source/tables/adempiere.ad_column_access.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.UPDATED](../../../source/tables/adempiere.ad_column_access.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.UPDATEDBY](../../../source/tables/adempiere.ad_column_access.md) | `latest."updatedby"` |
-| `ISREADONLY` | `boolean` |  | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.ISREADONLY](../../../source/tables/adempiere.ad_column_access.md) | `CASE latest."isreadonly" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISEXCLUDE` | `boolean` |  | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.ISEXCLUDE](../../../source/tables/adempiere.ad_column_access.md) | `CASE latest."isexclude" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_TABLE_ID` | `bigint` |  | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_COLUMN_ACCESS.AD_TABLE_ID](../../../source/tables/adempiere.ad_column_access.md) | `latest."ad_table_id"` |
-| `AD_COLUMN_ACCESS_UU` | `varchar` |  |  | [ADEMPIERE.AD_COLUMN_ACCESS.AD_COLUMN_ACCESS_UU](../../../source/tables/adempiere.ad_column_access.md) | `latest."ad_column_access_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_ROLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | [ADEMPIERE.AD_COLUMN_ACCESS.AD_ROLE_ID](../../../source/data-model/ad/ad_column_access.md) | `latest."ad_role_id"` |
+| `AD_COLUMN_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.AD_COLUMN_ACCESS.AD_COLUMN_ID](../../../source/data-model/ad/ad_column_access.md) | `latest."ad_column_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.AD_CLIENT_ID](../../../source/data-model/ad/ad_column_access.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.AD_ORG_ID](../../../source/data-model/ad/ad_column_access.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.ISACTIVE](../../../source/data-model/ad/ad_column_access.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.CREATED](../../../source/data-model/ad/ad_column_access.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.CREATEDBY](../../../source/data-model/ad/ad_column_access.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.UPDATED](../../../source/data-model/ad/ad_column_access.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.UPDATEDBY](../../../source/data-model/ad/ad_column_access.md) | `latest."updatedby"` |
+| `ISREADONLY` | `boolean` | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.ISREADONLY](../../../source/data-model/ad/ad_column_access.md) | `CASE latest."isreadonly" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISEXCLUDE` | `boolean` | not_null | [ADEMPIERE.AD_COLUMN_ACCESS.ISEXCLUDE](../../../source/data-model/ad/ad_column_access.md) | `CASE latest."isexclude" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_TABLE_ID` | `bigint` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_COLUMN_ACCESS.AD_TABLE_ID](../../../source/data-model/ad/ad_column_access.md) | `latest."ad_table_id"` |
+| `AD_COLUMN_ACCESS_UU` | `varchar` |  | [ADEMPIERE.AD_COLUMN_ACCESS.AD_COLUMN_ACCESS_UU](../../../source/data-model/ad/ad_column_access.md) | `latest."ad_column_access_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_ROLE_ID, AD_COLUMN_ID) | primary-key | the source's primary key | — |
-| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADCOLUMNACCESS | — |
-| `AD_COLUMN_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_ADCOLUMNACCESS | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISREADONLY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISEXCLUDE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADCOLUMNACCESS | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_ROLE_ID, AD_COLUMN_ID) | primary-key | the source's primary key |
+| `AD_ROLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ROLE_ID` | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID" | foreign-key | foreign key ADROLE_ADCOLUMNACCESS |
+| `AD_COLUMN_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_ADCOLUMNACCESS |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISREADONLY` | not_null | not-null | the source column is NOT NULL |
+| `ISEXCLUDE` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADCOLUMNACCESS |
 
 ## SQL
 

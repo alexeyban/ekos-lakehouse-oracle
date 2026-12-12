@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.02a285
+version: 2.cc06cb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-805 ADEMPIERE__R_REQUESTUPDATE
 
+How `silver_ADEMPIERE.R_REQUESTUPDATE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-805 |
-| Input | `bronze_idem_ADEMPIERE.R_REQUESTUPDATE` (from [ADEMPIERE.R_REQUESTUPDATE](../../source/tables/adempiere.r_requestupdate.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_REQUESTUPDATE` (from [ADEMPIERE.R_REQUESTUPDATE](../../source/data-model/r/r_requestupdate.md)) |
 | Output | `silver_ADEMPIERE.R_REQUESTUPDATE` — [model page](../../target/silver/tables/adempiere__r_requestupdate.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,11 +45,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-526 | `ADEMPIERE__R_REQUESTUPDATE`.`CONFIDENTIALTYPEENTRY`: accepted_values ['A', 'C', 'I', 'P'] (from application code). | accepted_values ['A', 'C', 'I', 'P']: not run |
-| CON-1655 | `silver_ADEMPIERE.R_REQUESTUPDATE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CONFIDENTIALTYPEENTRY`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `R_REQUESTUPDATE_ID`, `R_REQUEST_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2498 | `silver_ADEMPIERE.R_REQUESTUPDATE` has one row per `R_REQUESTUPDATE_ID`. | unique: not run |
-| CON-5824 | `ADEMPIERE__R_REQUESTUPDATE`.`M_PRODUCTSPENT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-5825 | `ADEMPIERE__R_REQUESTUPDATE`.`R_REQUEST_ID` references ADEMPIERE__R_REQUEST."R_REQUEST_ID". | relationships → ADEMPIERE__R_REQUEST."R_REQUEST_ID": not run |
+| CON-2196 | `silver_ADEMPIERE.R_REQUESTUPDATE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CONFIDENTIALTYPEENTRY`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `R_REQUESTUPDATE_ID`, `R_REQUEST_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-3039 | `silver_ADEMPIERE.R_REQUESTUPDATE` has one row per `R_REQUESTUPDATE_ID`. | unique: not run |
+| CON-526 | `ADEMPIERE__R_REQUESTUPDATE`.`CONFIDENTIALTYPEENTRY`: accepted values `A` Public Information, `C` Partner Confidential, `I` Internal, `P` Private Information (from application code). | accepted values `A` Public Information, `C` Partner Confidential, `I` Internal, `P` Private Information: not run |
+| CON-6365 | `ADEMPIERE__R_REQUESTUPDATE`.`M_PRODUCTSPENT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-6366 | `ADEMPIERE__R_REQUESTUPDATE`.`R_REQUEST_ID` references ADEMPIERE__R_REQUEST."R_REQUEST_ID". | relationships → ADEMPIERE__R_REQUEST."R_REQUEST_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_requestupdate-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

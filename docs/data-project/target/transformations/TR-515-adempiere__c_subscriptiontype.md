@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0d452e
+version: 2.a9908b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-515 ADEMPIERE__C_SUBSCRIPTIONTYPE
 
+How `silver_ADEMPIERE.C_SUBSCRIPTIONTYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-515 |
-| Input | `bronze_idem_ADEMPIERE.C_SUBSCRIPTIONTYPE` (from [ADEMPIERE.C_SUBSCRIPTIONTYPE](../../source/tables/adempiere.c_subscriptiontype.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_SUBSCRIPTIONTYPE` (from [ADEMPIERE.C_SUBSCRIPTIONTYPE](../../source/data-model/c/c_subscriptiontype.md)) |
 | Output | `silver_ADEMPIERE.C_SUBSCRIPTIONTYPE` — [model page](../../target/silver/tables/adempiere__c_subscriptiontype.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-338 | `ADEMPIERE__C_SUBSCRIPTIONTYPE`.`FREQUENCYTYPE`: accepted_values ['D', 'H', 'M'] (from application code). | accepted_values ['D', 'H', 'M']: not run |
-| CON-1367 | `silver_ADEMPIERE.C_SUBSCRIPTIONTYPE`: `AD_CLIENT_ID`, `CREATED`, `CREATEDBY`, `C_SUBSCRIPTIONTYPE_ID`, `FREQUENCY`, `FREQUENCYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2211 | `silver_ADEMPIERE.C_SUBSCRIPTIONTYPE` has one row per `C_SUBSCRIPTIONTYPE_ID`. | unique: not run |
+| CON-1908 | `silver_ADEMPIERE.C_SUBSCRIPTIONTYPE`: `AD_CLIENT_ID`, `CREATED`, `CREATEDBY`, `C_SUBSCRIPTIONTYPE_ID`, `FREQUENCY`, `FREQUENCYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2752 | `silver_ADEMPIERE.C_SUBSCRIPTIONTYPE` has one row per `C_SUBSCRIPTIONTYPE_ID`. | unique: not run |
+| CON-338 | `ADEMPIERE__C_SUBSCRIPTIONTYPE`.`FREQUENCYTYPE`: accepted values `D` Day, `H` Hour, `M` Minute (from application code). | accepted values `D` Day, `H` Hour, `M` Minute: not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_subscriptiontype-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.10366b
+version: 2.e35e42
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-318 ADEMPIERE__CM_BROADCASTSERVER
 
+How `silver_ADEMPIERE.CM_BROADCASTSERVER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-318 |
-| Input | `bronze_idem_ADEMPIERE.CM_BROADCASTSERVER` (from [ADEMPIERE.CM_BROADCASTSERVER](../../source/tables/adempiere.cm_broadcastserver.md)) |
+| Input | `bronze_idem_ADEMPIERE.CM_BROADCASTSERVER` (from [ADEMPIERE.CM_BROADCASTSERVER](../../source/data-model/cm/cm_broadcastserver.md)) |
 | Output | `silver_ADEMPIERE.CM_BROADCASTSERVER` — [model page](../../target/silver/tables/adempiere__cm_broadcastserver.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1171 | `silver_ADEMPIERE.CM_BROADCASTSERVER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_BROADCASTSERVER_ID`, `CREATED`, `CREATEDBY`, `IP_ADDRESS`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2015 | `silver_ADEMPIERE.CM_BROADCASTSERVER` has one row per `CM_BROADCASTSERVER_ID`. | unique: not run |
-| CON-3632 | `ADEMPIERE__CM_BROADCASTSERVER`.`CM_WEBPROJECT_ID` references ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID". | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID": not run |
+| CON-1712 | `silver_ADEMPIERE.CM_BROADCASTSERVER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_BROADCASTSERVER_ID`, `CREATED`, `CREATEDBY`, `IP_ADDRESS`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2556 | `silver_ADEMPIERE.CM_BROADCASTSERVER` has one row per `CM_BROADCASTSERVER_ID`. | unique: not run |
+| CON-4173 | `ADEMPIERE__CM_BROADCASTSERVER`.`CM_WEBPROJECT_ID` references ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID". | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__cm_broadcastserver-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

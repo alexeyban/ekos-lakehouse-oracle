@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.0081fc
+version: 2.8ac309
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_DISCOUNTSCHEMALINE
@@ -22,53 +22,53 @@ Application model: `org.compiere.model.X_M_DiscountSchemaLine`, access level 3 -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_discountschemaline_id` | numeric(10,0) | PK | yes | Discount Price List |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_discountschema_id` | numeric(10,0) |  | yes | Discount Schema | [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `m_product_category_id` | numeric(10,0) |  |  | Product Category | [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `conversiondate` | timestamp without time zone |  | yes | Conversion Date |  |  |  |
-| `list_base` | character(1) |  | yes | List price Base |  |  |  |
-| `list_addamt` | numeric |  | yes | List price Surcharge Amount |  |  |  |
-| `list_discount` | numeric |  | yes | List price Discount % |  |  |  |
-| `list_rounding` | character(1) |  | yes | List price Rounding |  |  |  |
-| `list_minamt` | numeric |  | yes | List price min Margin |  |  |  |
-| `list_maxamt` | numeric |  | yes | List price max Margin |  |  |  |
-| `list_fixed` | numeric |  |  | Fixed List Price |  |  |  |
-| `std_base` | character(1) |  | yes | Standard price Base |  |  |  |
-| `std_addamt` | numeric |  | yes | Standard price Surcharge Amount |  |  |  |
-| `std_discount` | numeric |  | yes | Standard price Discount % |  |  |  |
-| `std_rounding` | character(1) |  | yes | Standard price Rounding |  |  |  |
-| `std_minamt` | numeric |  | yes | Standard price min Margin |  |  |  |
-| `std_maxamt` | numeric |  | yes | Standard max Margin |  |  |  |
-| `std_fixed` | numeric |  |  | Fixed Standard Price |  |  |  |
-| `limit_base` | character(1) |  | yes | Limit price Base |  |  |  |
-| `limit_addamt` | numeric |  | yes | Limit price Surcharge Amount |  |  |  |
-| `limit_discount` | numeric |  | yes | Limit price Discount % |  |  |  |
-| `limit_rounding` | character(1) |  | yes | Limit price Rounding |  |  |  |
-| `limit_minamt` | numeric |  | yes | Limit price min Margin |  |  |  |
-| `limit_maxamt` | numeric |  | yes | Limit price max Margin |  |  |  |
-| `limit_fixed` | numeric |  |  | Fixed Limit Price |  |  |  |
-| `c_conversiontype_id` | numeric(10,0) |  | yes | Currency Type | [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |  |  |
-| `classification` | character varying(12) |  |  | Classification |  |  |  |
-| `group2` | character varying(255) |  |  | Group2 |  |  |  |
-| `group1` | character varying(255) |  |  | Group1 |  |  |  |
-| `m_discountschemaline_uu` | character varying(36) |  |  | M_DiscountSchemaLine_UU |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isignoreiscurrentvendor` | character(1) |  | yes | Ignore Current Vendor Flag |  |  |  |
-| `vendorcategory` | character varying(30) |  |  | Partner Category |  |  |  |
+43 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_discountschemaline_id` | Discount Price List | numeric(10,0) | PK | yes |  | Line of the price list trade discount schema |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `m_discountschema_id` | Discount Schema | numeric(10,0) | → [M_DISCOUNTSCHEMA](../../../source/data-model/m/m_discountschema.md) | yes |  | Schema to calculate the trade discount percentage |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first |
+| `m_product_category_id` | Product Category | numeric(10,0) | → [M_PRODUCT_CATEGORY](../../../source/data-model/m/m_product_category.md) |  |  | Category of a Product |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `conversiondate` | Conversion Date | timestamp without time zone |  | yes |  | Date for selecting conversion rate |
+| `list_base` | List price Base | character(1) |  | yes | `F` Fixed Price, `L` List Price, `P` Product Cost, [2 more](#codes) | Price used as the basis for price list calculations |
+| `list_addamt` | List price Surcharge Amount | numeric |  | yes |  | List Price Surcharge Amount; default `0` |
+| `list_discount` | List price Discount % | numeric |  | yes |  | Discount from list price as a percentage |
+| `list_rounding` | List price Rounding | character(1) |  | yes | `0` Whole Number .00, `5` Nickel .05, .10, .15, ..., `9` Ending in 9/5, [7 more](#codes) | Rounding rule for final list price |
+| `list_minamt` | List price min Margin | numeric |  | yes |  | Minimum margin for a product; default `0` |
+| `list_maxamt` | List price max Margin | numeric |  | yes |  | Maximum margin for a product; default `0` |
+| `list_fixed` | Fixed List Price | numeric |  |  |  | Fixes List Price (not calculated); default `0` |
+| `std_base` | Standard price Base | character(1) |  | yes | `F` Fixed Price, `L` List Price, `P` Product Cost, [2 more](#codes) | Base price for calculating new standard price |
+| `std_addamt` | Standard price Surcharge Amount | numeric |  | yes |  | Amount added to a price as a surcharge; default `0` |
+| `std_discount` | Standard price Discount % | numeric |  | yes |  | Discount percentage to subtract from base price |
+| `std_rounding` | Standard price Rounding | character(1) |  | yes | `0` Whole Number .00, `5` Nickel .05, .10, .15, ..., `9` Ending in 9/5, [7 more](#codes) | Rounding rule for calculated price |
+| `std_minamt` | Standard price min Margin | numeric |  | yes |  | Minimum margin allowed for a product; default `0` |
+| `std_maxamt` | Standard max Margin | numeric |  | yes |  | Maximum margin allowed for a product; default `0` |
+| `std_fixed` | Fixed Standard Price | numeric |  |  |  | Fixed Standard Price (not calculated); default `0` |
+| `limit_base` | Limit price Base | character(1) |  | yes | `F` Fixed Price, `L` List Price, `P` Product Cost, [2 more](#codes) | Base price for calculation of the new price |
+| `limit_addamt` | Limit price Surcharge Amount | numeric |  | yes |  | Amount added to the converted/copied price before multiplying; default `0` |
+| `limit_discount` | Limit price Discount % | numeric |  | yes |  | Discount in percent to be subtracted from base, if negative it will be added to base price |
+| `limit_rounding` | Limit price Rounding | character(1) |  | yes | `0` Whole Number .00, `5` Nickel .05, .10, .15, ..., `9` Ending in 9/5, [7 more](#codes) | Rounding of the final result |
+| `limit_minamt` | Limit price min Margin | numeric |  | yes |  | Minimum difference to original limit price; ignored if zero; default `0` |
+| `limit_maxamt` | Limit price max Margin | numeric |  | yes |  | Maximum difference to original limit price; ignored if zero; default `0` |
+| `limit_fixed` | Fixed Limit Price | numeric |  |  |  | Fixed Limit Price (not calculated); default `0` |
+| `c_conversiontype_id` | Currency Type | numeric(10,0) | → [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) | yes |  | Currency Conversion Rate Type |
+| `classification` | Classification | character varying(12) |  |  |  | Classification for grouping |
+| `group2` | Group2 | character varying(255) |  |  |  | Group2 |
+| `group1` | Group1 | character varying(255) |  |  |  | Group1 |
+| `m_discountschemaline_uu` | M_DiscountSchemaLine_UU | character varying(36) |  |  |  | M_DiscountSchemaLine_UU; default `NULL::character varying` |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `isignoreiscurrentvendor` | Ignore Current Vendor Flag | character(1) |  | yes | `Y` yes, `N` no | take all PO prices into account; default `'N'::bpchar` |
+| `vendorcategory` | Partner Category | character varying(30) |  |  |  | Product Category of the Business Partner; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -101,6 +101,58 @@ erDiagram
   M_PRODUCT ||--o{ M_DISCOUNTSCHEMALINE : ""
   M_PRODUCT_CATEGORY ||--o{ M_DISCOUNTSCHEMALINE : ""
 ```
+
+## Codes
+
+The values the application's code names for 6 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `LIMIT_BASE` | `F` | Fixed Price |
+| `LIMIT_BASE` | `L` | List Price |
+| `LIMIT_BASE` | `P` | Product Cost |
+| `LIMIT_BASE` | `S` | Standard Price |
+| `LIMIT_BASE` | `X` | Limit (PO) Price |
+| `LIMIT_ROUNDING` | `0` | Whole Number .00 |
+| `LIMIT_ROUNDING` | `5` | Nickel .05, .10, .15, ... |
+| `LIMIT_ROUNDING` | `9` | Ending in 9/5 |
+| `LIMIT_ROUNDING` | `C` | Currency Precision |
+| `LIMIT_ROUNDING` | `D` | Dime .10, .20, .30, ... |
+| `LIMIT_ROUNDING` | `N` | No Rounding |
+| `LIMIT_ROUNDING` | `Q` | Quarter .25 .50 .75 |
+| `LIMIT_ROUNDING` | `T` | Ten 10.00, 20.00, .. |
+| `LIMIT_ROUNDING` | `h` | Hundred |
+| `LIMIT_ROUNDING` | `t` | Thousand |
+| `LIST_BASE` | `F` | Fixed Price |
+| `LIST_BASE` | `L` | List Price |
+| `LIST_BASE` | `P` | Product Cost |
+| `LIST_BASE` | `S` | Standard Price |
+| `LIST_BASE` | `X` | Limit (PO) Price |
+| `LIST_ROUNDING` | `0` | Whole Number .00 |
+| `LIST_ROUNDING` | `5` | Nickel .05, .10, .15, ... |
+| `LIST_ROUNDING` | `9` | Ending in 9/5 |
+| `LIST_ROUNDING` | `C` | Currency Precision |
+| `LIST_ROUNDING` | `D` | Dime .10, .20, .30, ... |
+| `LIST_ROUNDING` | `N` | No Rounding |
+| `LIST_ROUNDING` | `Q` | Quarter .25 .50 .75 |
+| `LIST_ROUNDING` | `T` | Ten 10.00, 20.00, .. |
+| `LIST_ROUNDING` | `h` | Hundred |
+| `LIST_ROUNDING` | `t` | Thousand |
+| `STD_BASE` | `F` | Fixed Price |
+| `STD_BASE` | `L` | List Price |
+| `STD_BASE` | `P` | Product Cost |
+| `STD_BASE` | `S` | Standard Price |
+| `STD_BASE` | `X` | Limit (PO) Price |
+| `STD_ROUNDING` | `0` | Whole Number .00 |
+| `STD_ROUNDING` | `5` | Nickel .05, .10, .15, ... |
+| `STD_ROUNDING` | `9` | Ending in 9/5 |
+| `STD_ROUNDING` | `C` | Currency Precision |
+| `STD_ROUNDING` | `D` | Dime .10, .20, .30, ... |
+| `STD_ROUNDING` | `N` | No Rounding |
+| `STD_ROUNDING` | `Q` | Quarter .25 .50 .75 |
+| `STD_ROUNDING` | `T` | Ten 10.00, 20.00, .. |
+| `STD_ROUNDING` | `h` | Hundred |
+| `STD_ROUNDING` | `t` | Thousand |
 
 ## How it changes
 
@@ -140,8 +192,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-09-17T14:00 | i7.1z | `add_column` | VendorCategory | IDEMPIERE-4452 |
 | 2020-09-17T14:00 | i7.1z | `add_column` | IsIgnoreIsCurrentVendor | IDEMPIERE-4452 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_discountschemaline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

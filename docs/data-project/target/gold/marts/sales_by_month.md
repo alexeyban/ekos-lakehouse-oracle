@@ -6,11 +6,11 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.a296ca
+version: 2.4308ec
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # sales_by_month
@@ -57,9 +57,9 @@ Completed sales orders per month and customer.
 
 | Column | From source | Transform |
 |---|---|---|
-| `month` | [ADEMPIERE.C_ORDER.DATEORDERED](../../../source/tables/adempiere.c_order.md) | `DATE_TRUNC('MONTH', "c_order"."dateordered")` |
-| `customer` | [ADEMPIERE.C_BPARTNER.NAME](../../../source/tables/adempiere.c_bpartner.md) | `"c_bpartner"."name"` |
-| `total` | [ADEMPIERE.C_ORDER.GRANDTOTAL](../../../source/tables/adempiere.c_order.md) | `SUM("c_order"."grandtotal")` |
+| `month` | [ADEMPIERE.C_ORDER.DATEORDERED](../../../source/data-model/c/c_order.md) | `DATE_TRUNC('MONTH', "c_order"."dateordered")` |
+| `customer` | [ADEMPIERE.C_BPARTNER.NAME](../../../source/data-model/c/c_bpartner.md) | `"c_bpartner"."name"` |
+| `total` | [ADEMPIERE.C_ORDER.GRANDTOTAL](../../../source/data-model/c/c_order.md) | `SUM("c_order"."grandtotal")` |
 | `orders` |  | pass-through |
 
 ```mermaid
@@ -105,8 +105,7 @@ where "C_ORDER"."ISSOTRX" = true
 group by date_trunc('month', "C_ORDER"."DATEORDERED"), "C_BPARTNER"."NAME"
 ```
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="gold-sales_by_month" -->
-_Known limitations, refresh expectations and consumers of this mart._
+<!-- Known limitations, refresh expectations and consumers of this mart. -->
 <!-- /ekos:manual -->

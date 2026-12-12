@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.57fefb
+version: 2.71552a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_IMPORTTEMPLATE
@@ -22,29 +22,29 @@ Application model: `org.compiere.model.X_AD_ImportTemplate`, access level 7 - Sy
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_importtemplate_id` | numeric(10,0) | PK | yes | Import Template |  |  |  |
-| `ad_importtemplate_uu` | character varying(36) |  |  | AD_ImportTemplate_UU |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_tab_id` | numeric(10,0) |  | yes | Tab | [AD_TAB](../../../source/data-model/ad/ad_tab.md) |  |  |
-| `ad_window_id` | numeric(10,0) |  | yes | Window | [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  |
-| `characterset` | character varying(20) |  | yes | Character Set |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `csvaliasheader` | character varying(2000) |  |  | CSV Alias Header |  |  |  |
-| `csvheader` | character varying(2000) |  | yes | CSV Header |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `separatorchar` | character varying(1) |  | yes | Separator Character |  |  |  |
-| `quotechar` | character varying(1) |  | yes | Quote Char |  |  |  |
-| `importtemplatetype` | character varying(4) |  | yes | Import Template Type |  |  |  |
+19 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_importtemplate_id` | Import Template | numeric(10,0) | PK | yes |  | Import Template |
+| `ad_importtemplate_uu` | AD_ImportTemplate_UU | character varying(36) |  |  |  | AD_ImportTemplate_UU; default `NULL::character varying` |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `ad_tab_id` | Tab | numeric(10,0) | → [AD_TAB](../../../source/data-model/ad/ad_tab.md) | yes |  | Tab within a Window; default `NULL::numeric` |
+| `ad_window_id` | Window | numeric(10,0) | → [AD_WINDOW](../../../source/data-model/ad/ad_window.md) | yes |  | Data entry or display window; default `NULL::numeric` |
+| `characterset` | Character Set | character varying(20) |  | yes |  | Character Set; default `NULL::character varying` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  | User who created this records |
+| `csvaliasheader` | CSV Alias Header | character varying(2000) |  |  |  | CSV Alias Header; default `NULL::character varying` |
+| `csvheader` | CSV Header | character varying(2000) |  | yes |  | CSV Header; default `NULL::character varying` |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `separatorchar` | Separator Character | character varying(1) |  | yes |  | Separator Character; default `','::character varying` |
+| `quotechar` | Quote Char | character varying(1) |  | yes |  | Quote Char; default `'"'::character varying` |
+| `importtemplatetype` | Import Template Type | character varying(4) |  | yes | `CSV` Comma-separated values (CSV), `XLS` XLS, `XLSX` Excel (XLS/XLSX) | Import Template Type; default `'CSV'::character varying` |
 
 ## Check constraints
 
@@ -80,6 +80,16 @@ erDiagram
   AD_USER ||--o{ AD_IMPORTTEMPLATE : ""
   AD_WINDOW ||--o{ AD_IMPORTTEMPLATE : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `IMPORTTEMPLATETYPE` | `CSV` | Comma-separated values (CSV) |
+| `IMPORTTEMPLATETYPE` | `XLS` | XLS |
+| `IMPORTTEMPLATETYPE` | `XLSX` | Excel (XLS/XLSX) |
 
 ## How it changes
 
@@ -119,8 +129,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2014-11-04T23:22 | i2.1 | `modify_column` | CharacterSet | IDEMPIERE-2113 |
 | 2014-11-04T23:22 | i2.1 | `modify_column` | CSVHeader | IDEMPIERE-2113 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_importtemplate.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

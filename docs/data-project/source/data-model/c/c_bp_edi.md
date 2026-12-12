@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.4f37c1
+version: 2.d288e8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_BP_EDI
@@ -22,38 +22,38 @@ Application model: `org.compiere.model.X_C_BP_EDI`, access level 3 - Client - Or
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_bp_edi_id` | numeric(10,0) | PK | yes | EDI Definition |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  | yes | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `m_warehouse_id` | numeric(10,0) |  | yes | Warehouse | [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
-| `editype` | character(1) |  | yes | EDI Type |  |  |  |
-| `isaudited` | character(1) |  | yes | Activate Audit |  |  |  |
-| `customerno` | character varying(20) |  | yes | Customer No |  |  |  |
-| `ad_sequence_id` | numeric(10,0) |  | yes | Sequence | [AD_SEQUENCE](../../../source/data-model/ad/ad_sequence.md) |  |  |
-| `email_to` | character varying(60) |  |  | To EMail |  |  |  |
-| `email_from` | character varying(60) |  |  | From EMail |  |  |  |
-| `email_from_uid` | character varying(20) |  |  | From EMail User ID |  |  |  |
-| `email_from_pwd` | character varying(20) |  |  | From EMail Password |  |  |  |
-| `email_error_to` | character varying(60) |  | yes | Error EMail |  |  |  |
-| `isinfosent` | character(1) |  | yes | Send Info |  |  |  |
-| `email_info_to` | character varying(60) |  | yes | Info EMail |  |  |  |
-| `sendinquiry` | character(1) |  | yes | Send Inquiry |  |  |  |
-| `receiveinquiryreply` | character(1) |  | yes | Received Inquiry Reply |  |  |  |
-| `sendorder` | character(1) |  | yes | Send Order |  |  |  |
-| `receiveorderreply` | character(1) |  | yes | Receive Order Reply |  |  |  |
-| `c_bp_edi_uu` | character varying(36) |  |  | C_BP_EDI_UU |  |  |  |
+28 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_bp_edi_id` | EDI Definition | numeric(10,0) | PK | yes |  | Electronic Data Interchange |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | yes |  | Identifies a Business Partner |
+| `m_warehouse_id` | Warehouse | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | yes |  | Storage Warehouse and Service Point |
+| `editype` | EDI Type | character(1) |  | yes | `E` EDIFACT, `M` Email EDI, `X` ASC X12 | EDI Type |
+| `isaudited` | Activate Audit | character(1) |  | yes | `Y` yes, `N` no | Activate Audit Trail of what numbers are generated; default `'N'::bpchar` |
+| `customerno` | Customer No | character varying(20) |  | yes |  | EDI Identification Number |
+| `ad_sequence_id` | Sequence | numeric(10,0) | → [AD_SEQUENCE](../../../source/data-model/ad/ad_sequence.md) | yes |  | Document Sequence |
+| `email_to` | To EMail | character varying(60) |  |  |  | EMail address to send requests to - e.g. edi@manufacturer.com; ⚠️ may hold personal data (email) |
+| `email_from` | From EMail | character varying(60) |  |  |  | Full EMail address used to send requests - e.g. edi@organization.com; ⚠️ may hold personal data (email) |
+| `email_from_uid` | From EMail User ID | character varying(20) |  |  |  | User ID of the sending EMail address (on default SMTP Host) - e.g. edi; ⚠️ may hold personal data (email) |
+| `email_from_pwd` | From EMail Password | character varying(20) |  |  |  | Password of the sending EMail address; ⚠️ may hold personal data (email) |
+| `email_error_to` | Error EMail | character varying(60) |  | yes |  | Email address to send error messages to; ⚠️ may hold personal data (email) |
+| `isinfosent` | Send Info | character(1) |  | yes | `Y` yes, `N` no | Send informational messages and copies; default `'N'::bpchar` |
+| `email_info_to` | Info EMail | character varying(60) |  | yes |  | EMail address to send informational messages and copies; ⚠️ may hold personal data (email) |
+| `sendinquiry` | Send Inquiry | character(1) |  | yes | `Y` yes, `N` no | Quantity Availability Inquiry; default `'Y'::bpchar` |
+| `receiveinquiryreply` | Received Inquiry Reply | character(1) |  | yes | `Y` yes, `N` no | Received Inquiry Reply; default `'Y'::bpchar` |
+| `sendorder` | Send Order | character(1) |  | yes | `Y` yes, `N` no | Send Order; default `'Y'::bpchar` |
+| `receiveorderreply` | Receive Order Reply | character(1) |  | yes | `Y` yes, `N` no | Receive Order Reply; default `'Y'::bpchar` |
+| `c_bp_edi_uu` | C_BP_EDI_UU | character varying(36) |  |  |  | C_BP_EDI_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -91,6 +91,16 @@ erDiagram
   M_WAREHOUSE ||--o{ C_BP_EDI : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `EDITYPE` | `E` | EDIFACT |
+| `EDITYPE` | `M` | Email EDI |
+| `EDITYPE` | `X` | ASC X12 |
+
 ## How it changes
 
 - updates: **po_only**
@@ -121,8 +131,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_10_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | CUSTOMERNO | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_bp_edi.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

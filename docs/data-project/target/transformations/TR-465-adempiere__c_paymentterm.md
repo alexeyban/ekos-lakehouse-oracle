@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f17ece
+version: 2.393880
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-465 ADEMPIERE__C_PAYMENTTERM
 
+How `silver_ADEMPIERE.C_PAYMENTTERM` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-465 |
-| Input | `bronze_idem_ADEMPIERE.C_PAYMENTTERM` (from [ADEMPIERE.C_PAYMENTTERM](../../source/tables/adempiere.c_paymentterm.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_PAYMENTTERM` (from [ADEMPIERE.C_PAYMENTTERM](../../source/data-model/c/c_paymentterm.md)) |
 | Output | `silver_ADEMPIERE.C_PAYMENTTERM` — [model page](../../target/silver/tables/adempiere__c_paymentterm.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,24 +37,18 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `C_PAYMENTTERM_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `AFTERDELIVERY` = computed as `CASE "AFTERDELIVERY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISDUEFIXED` = computed as `CASE "ISDUEFIXED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISNEXTBUSINESSDAY` = computed as `CASE "ISNEXTBUSINESSDAY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `ISDEFAULT` = computed as `CASE "ISDEFAULT" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISVALID` = computed as `CASE "ISVALID" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-16. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-17. (result) Pass through `C_PAYMENTTERM_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `DOCUMENTNOTE`, `NETDAYS`, `GRACEDAYS` and 11 more.
+9. 7 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `AFTERDELIVERY`, `ISDUEFIXED`, `ISNEXTBUSINESSDAY`, `ISDEFAULT`, `ISVALID`, `PROCESSING`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `C_PAYMENTTERM_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `DOCUMENTNOTE`, `NETDAYS`, `GRACEDAYS` and 11 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-306 | `ADEMPIERE__C_PAYMENTTERM`.`NETDAY`: accepted_values ['1', '2', '3', '4', '5', '6', '7'] (from application code). | accepted_values ['1', '2', '3', '4', '5', '6', '7']: not run |
-| BR-307 | `ADEMPIERE__C_PAYMENTTERM`.`PAYMENTTERMUSAGE`: accepted_values ['B', 'P', 'S'] (from application code). | accepted_values ['B', 'P', 'S']: not run |
-| CON-1317 | `silver_ADEMPIERE.C_PAYMENTTERM`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AFTERDELIVERY`, `CREATED`, `CREATEDBY`, `C_PAYMENTTERM_ID`, `DISCOUNT`, `DISCOUNT2`, `DISCOUNTDAYS`, `DISCOUNTDAYS2`, `GRACEDAYS`, `ISACTIVE`, `ISDUEFIXED`, `ISVALID`, `NAME`, `NETDAYS`, `PAYMENTTERMUSAGE`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (20 columns): not run 20 |
-| CON-2161 | `silver_ADEMPIERE.C_PAYMENTTERM` has one row per `C_PAYMENTTERM_ID`. | unique: not run |
+| CON-1858 | `silver_ADEMPIERE.C_PAYMENTTERM`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AFTERDELIVERY`, `CREATED`, `CREATEDBY`, `C_PAYMENTTERM_ID`, `DISCOUNT`, `DISCOUNT2`, `DISCOUNTDAYS`, `DISCOUNTDAYS2`, `GRACEDAYS`, `ISACTIVE`, `ISDUEFIXED`, `ISVALID`, `NAME`, `NETDAYS`, `PAYMENTTERMUSAGE`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (20 columns): not run 20 |
+| CON-2702 | `silver_ADEMPIERE.C_PAYMENTTERM` has one row per `C_PAYMENTTERM_ID`. | unique: not run |
+| CON-306 | `ADEMPIERE__C_PAYMENTTERM`.`NETDAY`: accepted values `1` Monday, `2` Tuesday, `3` Wednesday, `4` Thursday, `5` Friday, `6` Saturday, `7` Sunday (from application code). | accepted values `1` Monday, `2` Tuesday, `3` Wednesday, `4` Thursday, `5` Friday, `6` Saturday, `7` Sunday: not run |
+| CON-307 | `ADEMPIERE__C_PAYMENTTERM`.`PAYMENTTERMUSAGE`: accepted values `B` Both, `P` Purchases, `S` Sales (from application code). | accepted values `B` Both, `P` Purchases, `S` Sales: not run |
 
 ## Error handling
 
@@ -66,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_paymentterm-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.d84af1
+version: 2.75579d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-828 ADEMPIERE__U_POSTERMINAL
 
+How `silver_ADEMPIERE.U_POSTERMINAL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-828 |
-| Input | `bronze_idem_ADEMPIERE.U_POSTERMINAL` (from [ADEMPIERE.U_POSTERMINAL](../../source/tables/adempiere.u_posterminal.md)) |
+| Input | `bronze_idem_ADEMPIERE.U_POSTERMINAL` (from [ADEMPIERE.U_POSTERMINAL](../../source/data-model/u/u_posterminal.md)) |
 | Output | `silver_ADEMPIERE.U_POSTERMINAL` — [model page](../../target/silver/tables/adempiere__u_posterminal.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,26 +47,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-538 | `ADEMPIERE__U_POSTERMINAL`.`CARDTRANSFERTYPE`: accepted_values ['B', 'C'] (from application code). | accepted_values ['B', 'C']: not run |
-| BR-539 | `ADEMPIERE__U_POSTERMINAL`.`CASHBOOKTRANSFERTYPE`: accepted_values ['B', 'C'] (from application code). | accepted_values ['B', 'C']: not run |
-| BR-540 | `ADEMPIERE__U_POSTERMINAL`.`CHECKTRANSFERTYPE`: accepted_values ['B', 'C'] (from application code). | accepted_values ['B', 'C']: not run |
-| CON-1678 | `silver_ADEMPIERE.U_POSTERMINAL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AUTOLOCK`, `CASHBOOKTRANSFERTYPE`, `CREATED`, `CREATEDBY`, `C_CASHBOOK_ID`, `C_CASHBPARTNER_ID`, `UPDATED`, `U_POSTERMINAL_ID` never NULL. | not_null (10 columns): not run 10 |
-| CON-2521 | `silver_ADEMPIERE.U_POSTERMINAL` has one row per `U_POSTERMINAL_ID`. | unique: not run |
-| CON-5884 | `ADEMPIERE__U_POSTERMINAL`.`CARDTRANSFERBANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
-| CON-5885 | `ADEMPIERE__U_POSTERMINAL`.`CARDTRANSFERCASHBOOK_ID` references ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID". | relationships → ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID": not run |
-| CON-5886 | `ADEMPIERE__U_POSTERMINAL`.`CARD_BANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
-| CON-5887 | `ADEMPIERE__U_POSTERMINAL`.`CASHTRANSFERBANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
-| CON-5888 | `ADEMPIERE__U_POSTERMINAL`.`CASHTRANSFERCASHBOOK_ID` references ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID". | relationships → ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID": not run |
-| CON-5889 | `ADEMPIERE__U_POSTERMINAL`.`CHECKTRANSFERBANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
-| CON-5890 | `ADEMPIERE__U_POSTERMINAL`.`CHECKTRANSFERCASHBOOK_ID` references ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID". | relationships → ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID": not run |
-| CON-5891 | `ADEMPIERE__U_POSTERMINAL`.`CHECK_BANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID". | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID": not run |
-| CON-5892 | `ADEMPIERE__U_POSTERMINAL`.`C_CASHBOOK_ID` references ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID". | relationships → ADEMPIERE__C_CASHBOOK."C_CASHBOOK_ID": not run |
-| CON-5893 | `ADEMPIERE__U_POSTERMINAL`.`C_CASHBPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-5894 | `ADEMPIERE__U_POSTERMINAL`.`C_TEMPLATEBPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-5895 | `ADEMPIERE__U_POSTERMINAL`.`M_WAREHOUSE_ID` references ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID". | relationships → ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID": not run |
-| CON-5896 | `ADEMPIERE__U_POSTERMINAL`.`PO_PRICELIST_ID` references ADEMPIERE__M_PRICELIST."M_PRICELIST_ID". | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID": not run |
-| CON-5897 | `ADEMPIERE__U_POSTERMINAL`.`SALESREP_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5898 | `ADEMPIERE__U_POSTERMINAL`.`SO_PRICELIST_ID` references ADEMPIERE__M_PRICELIST."M_PRICELIST_ID". | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID": not run |
+| CON-2219 | `silver_ADEMPIERE.U_POSTERMINAL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AUTOLOCK`, `CASHBOOKTRANSFERTYPE`, `CREATED`, `CREATEDBY`, `C_CASHBOOK_ID`, `C_CASHBPARTNER_ID`, `UPDATED`, `U_POSTERMINAL_ID` never NULL. | not_null (10 columns): not run 10 |
+| CON-3062 | `silver_ADEMPIERE.U_POSTERMINAL` has one row per `U_POSTERMINAL_ID`. | unique: not run |
+| CON-538 | `ADEMPIERE__U_POSTERMINAL`.`CARDTRANSFERTYPE`: accepted values `B` Bank Account, `C` CashBook (from application code). | accepted values `B` Bank Account, `C` CashBook: not run |
+| CON-539 | `ADEMPIERE__U_POSTERMINAL`.`CASHBOOKTRANSFERTYPE`: accepted values `B` Bank Account, `C` CashBook (from application code). | accepted values `B` Bank Account, `C` CashBook: not run |
+| CON-540 | `ADEMPIERE__U_POSTERMINAL`.`CHECKTRANSFERTYPE`: accepted values `B` Bank Account, `C` CashBook (from application code). | accepted values `B` Bank Account, `C` CashBook: not run |
+
+- **15 foreign key rules** of one kind, like `ADEMPIERE__U_POSTERMINAL`.`CARDTRANSFERBANKACCOUNT_ID` references ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID" on `CARDTRANSFERBANKACCOUNT_ID`, `CARDTRANSFERCASHBOOK_ID`, `CARD_BANKACCOUNT_ID`, `CASHTRANSFERBANKACCOUNT_ID`, `CASHTRANSFERCASHBOOK_ID`, `CHECKTRANSFERBANKACCOUNT_ID`, `CHECKTRANSFERCASHBOOK_ID`, `CHECK_BANKACCOUNT_ID`, `C_CASHBOOK_ID`, `C_CASHBPARTNER_ID`, `C_TEMPLATEBPARTNER_ID`, `M_WAREHOUSE_ID`, `PO_PRICELIST_ID`, `SALESREP_ID`, `SO_PRICELIST_ID` (CON-6425 to CON-6439; tests: not run 15).
 
 ## Error handling
 
@@ -78,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__u_posterminal-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

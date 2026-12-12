@@ -177,7 +177,7 @@ columns:
   - X
   rules:
   - id: DQ-12057
-    expression: COSTELEMENTTYPE IN ('B', 'M', 'O', 'R', 'X')
+    expression: COSTELEMENTTYPE is one of B Burden (M.Overhead), M Material, O Overhead, R Resource, X Outside Processing
     dimension: Validity
   - id: DQ-12058
     expression: COSTELEMENTTYPE IS NOT NULL
@@ -204,7 +204,8 @@ columns:
   - x
   rules:
   - id: DQ-12059
-    expression: COSTINGMETHOD IN ('A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x')
+    expression: COSTINGMETHOD is one of A Average PO, F Fifo, I Average Invoice, L Lifo, S Standard Costing, U User Defined,
+      i Last Invoice, p Last PO Price, x _
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_COSTELEMENT.COSTINGMETHOD

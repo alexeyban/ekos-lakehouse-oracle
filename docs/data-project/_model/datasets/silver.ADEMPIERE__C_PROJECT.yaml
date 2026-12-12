@@ -617,7 +617,7 @@ columns:
   - W
   rules:
   - id: DQ-9571
-    expression: PROJECTCATEGORY IN ('A', 'N', 'S', 'W')
+    expression: PROJECTCATEGORY is one of A Asset Project, N General, S Service (Charge) Project, W Work Order (Job)
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PROJECT.PROJECTCATEGORY
@@ -664,7 +664,8 @@ columns:
   - c
   rules:
   - id: DQ-9574
-    expression: PROJINVOICERULE IN ('-', 'C', 'P', 'T', 'c')
+    expression: PROJINVOICERULE is one of - None, C Committed Amount, P Product  Quantity, T Time&amp;Material, c Time&amp;Material
+      max Committed
     dimension: Validity
   - id: DQ-9575
     expression: PROJINVOICERULE IS NOT NULL
@@ -685,7 +686,7 @@ columns:
   - T
   rules:
   - id: DQ-9572
-    expression: PROJECTLINELEVEL IN ('A', 'P', 'T')
+    expression: PROJECTLINELEVEL is one of A Phase, P Project, T Task
     dimension: Validity
   - id: DQ-9573
     expression: PROJECTLINELEVEL IS NOT NULL

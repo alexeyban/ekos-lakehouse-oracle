@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.76483f
+version: 2.abd56c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-565 ADEMPIERE__GL_JOURNALGENERATORLINE
 
+How `silver_ADEMPIERE.GL_JOURNALGENERATORLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-565 |
-| Input | `bronze_idem_ADEMPIERE.GL_JOURNALGENERATORLINE` (from [ADEMPIERE.GL_JOURNALGENERATORLINE](../../source/tables/adempiere.gl_journalgeneratorline.md)) |
+| Input | `bronze_idem_ADEMPIERE.GL_JOURNALGENERATORLINE` (from [ADEMPIERE.GL_JOURNALGENERATORLINE](../../source/data-model/gl/gl_journalgeneratorline.md)) |
 | Output | `silver_ADEMPIERE.GL_JOURNALGENERATORLINE` — [model page](../../target/silver/tables/adempiere__gl_journalgeneratorline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,13 +47,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-363 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`BPDIMENSIONTYPE`: accepted_values ['C', 'F', 'S'] (from application code). | accepted_values ['C', 'F', 'S']: not run |
-| CON-1416 | `silver_ADEMPIERE.GL_JOURNALGENERATORLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `GL_JOURNALGENERATORLINE_ID`, `GL_JOURNALGENERATOR_ID`, `ISACTIVE`, `ISCOPYALLDIMENSIONS`, `ISSAMEPRODUCT`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2259 | `silver_ADEMPIERE.GL_JOURNALGENERATORLINE` has one row per `GL_JOURNALGENERATORLINE_ID`. | unique: not run |
-| CON-4781 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-4782 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`C_ELEMENTVALUECR_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
-| CON-4783 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`C_ELEMENTVALUEDR_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
-| CON-4784 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`GL_JOURNALGENERATOR_ID` references ADEMPIERE__GL_JOURNALGENERATOR."GL_JOURNALGENERATOR_ID". | relationships → ADEMPIERE__GL_JOURNALGENERATOR."GL_JOURNALGENERATOR_ID": not run |
+| CON-1957 | `silver_ADEMPIERE.GL_JOURNALGENERATORLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `GL_JOURNALGENERATORLINE_ID`, `GL_JOURNALGENERATOR_ID`, `ISACTIVE`, `ISCOPYALLDIMENSIONS`, `ISSAMEPRODUCT`, `SEQNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2800 | `silver_ADEMPIERE.GL_JOURNALGENERATORLINE` has one row per `GL_JOURNALGENERATORLINE_ID`. | unique: not run |
+| CON-363 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`BPDIMENSIONTYPE`: accepted values `C` Column, `F` Fixed, `S` Same (from application code). | accepted values `C` Column, `F` Fixed, `S` Same: not run |
+| CON-5322 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
+| CON-5323 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`C_ELEMENTVALUECR_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
+| CON-5324 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`C_ELEMENTVALUEDR_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
+| CON-5325 | `ADEMPIERE__GL_JOURNALGENERATORLINE`.`GL_JOURNALGENERATOR_ID` references ADEMPIERE__GL_JOURNALGENERATOR."GL_JOURNALGENERATOR_ID". | relationships → ADEMPIERE__GL_JOURNALGENERATOR."GL_JOURNALGENERATOR_ID": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__gl_journalgeneratorline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

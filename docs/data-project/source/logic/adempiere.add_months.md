@@ -7,25 +7,27 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.4bd900
+version: 2.5369d2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # adempiere.add_months()
 
+A plpgsql function of the source database: it touches no table, returns `timestamp with time zone`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `postgres://idempiere-db/adempiere/function/add_months(datetime timestamp with time zone, months numeric)`
-- language: plpgsql · fidelity: statements · statements recovered: 3 · unrecovered: 0
+- language: plpgsql · fidelity: statements · statements recovered: 3
 - arguments: `datetime timestamp with time zone, months numeric`
 - returns: `timestamp with time zone`
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 7 | `if` | `datetime is null or months is null` |  |  |
-| 8 | · `return` |  |  |  |
-| 10 | `return` |  |  |  |
+| line | statement | condition |
+|---|---|---|
+| 7 | `if` | `datetime is null or months is null` |
+| 8 | · `return` |  |
+| 10 | `return` |  |
 

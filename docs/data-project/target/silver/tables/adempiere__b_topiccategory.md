@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.013aa2
+version: 2.c252b7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__B_TOPICCATEGORY
 
+The silver table `silver_ADEMPIERE.B_TOPICCATEGORY` holds the source table `ADEMPIERE.B_TOPICCATEGORY` cleaned and typed for use: 12 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.B_TOPICCATEGORY](../../../source/tables/adempiere.b_topiccategory.md) |
+| Source | [ADEMPIERE.B_TOPICCATEGORY](../../../source/data-model/b/b_topiccategory.md) |
 | Bronze | `bronze_idem_ADEMPIERE.B_TOPICCATEGORY` |
 | Relation | `silver_ADEMPIERE.B_TOPICCATEGORY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__B_TOPICCATEGORY.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `B_TOPICCATEGORY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.B_TOPICCATEGORY.B_TOPICCATEGORY_ID](../../../source/tables/adempiere.b_topiccategory.md) | `latest."b_topiccategory_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.B_TOPICCATEGORY.AD_CLIENT_ID](../../../source/tables/adempiere.b_topiccategory.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.B_TOPICCATEGORY.AD_ORG_ID](../../../source/tables/adempiere.b_topiccategory.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.B_TOPICCATEGORY.ISACTIVE](../../../source/tables/adempiere.b_topiccategory.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.B_TOPICCATEGORY.CREATED](../../../source/tables/adempiere.b_topiccategory.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.B_TOPICCATEGORY.CREATEDBY](../../../source/tables/adempiere.b_topiccategory.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.B_TOPICCATEGORY.UPDATED](../../../source/tables/adempiere.b_topiccategory.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.B_TOPICCATEGORY.UPDATEDBY](../../../source/tables/adempiere.b_topiccategory.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.B_TOPICCATEGORY.NAME](../../../source/tables/adempiere.b_topiccategory.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.B_TOPICCATEGORY.DESCRIPTION](../../../source/tables/adempiere.b_topiccategory.md) | `latest."description"` |
-| `B_TOPICTYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__B_TOPICTYPE."B_TOPICTYPE_ID" | [ADEMPIERE.B_TOPICCATEGORY.B_TOPICTYPE_ID](../../../source/tables/adempiere.b_topiccategory.md) | `latest."b_topictype_id"` |
-| `B_TOPICCATEGORY_UU` | `varchar` |  |  | [ADEMPIERE.B_TOPICCATEGORY.B_TOPICCATEGORY_UU](../../../source/tables/adempiere.b_topiccategory.md) | `latest."b_topiccategory_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `B_TOPICCATEGORY_ID` | `bigint` | unique, not_null | [ADEMPIERE.B_TOPICCATEGORY.B_TOPICCATEGORY_ID](../../../source/data-model/b/b_topiccategory.md) | `latest."b_topiccategory_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.B_TOPICCATEGORY.AD_CLIENT_ID](../../../source/data-model/b/b_topiccategory.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.B_TOPICCATEGORY.AD_ORG_ID](../../../source/data-model/b/b_topiccategory.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.B_TOPICCATEGORY.ISACTIVE](../../../source/data-model/b/b_topiccategory.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.B_TOPICCATEGORY.CREATED](../../../source/data-model/b/b_topiccategory.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.B_TOPICCATEGORY.CREATEDBY](../../../source/data-model/b/b_topiccategory.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.B_TOPICCATEGORY.UPDATED](../../../source/data-model/b/b_topiccategory.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.B_TOPICCATEGORY.UPDATEDBY](../../../source/data-model/b/b_topiccategory.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.B_TOPICCATEGORY.NAME](../../../source/data-model/b/b_topiccategory.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.B_TOPICCATEGORY.DESCRIPTION](../../../source/data-model/b/b_topiccategory.md) | `latest."description"` |
+| `B_TOPICTYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__B_TOPICTYPE."B_TOPICTYPE_ID" | [ADEMPIERE.B_TOPICCATEGORY.B_TOPICTYPE_ID](../../../source/data-model/b/b_topiccategory.md) | `latest."b_topictype_id"` |
+| `B_TOPICCATEGORY_UU` | `varchar` |  | [ADEMPIERE.B_TOPICCATEGORY.B_TOPICCATEGORY_UU](../../../source/data-model/b/b_topiccategory.md) | `latest."b_topiccategory_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `B_TOPICCATEGORY_ID` | unique | primary-key | the source's primary key | — |
-| `B_TOPICCATEGORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `B_TOPICTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `B_TOPICTYPE_ID` | relationships → ADEMPIERE__B_TOPICTYPE."B_TOPICTYPE_ID" | foreign-key | foreign key BTOPICTYPE_BTOPICCATEGORY | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `B_TOPICCATEGORY_ID` | unique | primary-key | the source's primary key |
+| `B_TOPICCATEGORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `B_TOPICTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `B_TOPICTYPE_ID` | relationships → ADEMPIERE__B_TOPICTYPE."B_TOPICTYPE_ID" | foreign-key | foreign key BTOPICTYPE_BTOPICCATEGORY |
 
 ## SQL
 

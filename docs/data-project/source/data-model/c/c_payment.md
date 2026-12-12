@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.9dfad7
+version: 2.02bf28
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_PAYMENT
@@ -22,112 +22,112 @@ Application model: `org.compiere.model.X_C_Payment`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_payment_id` | numeric(10,0) | PK | yes | Payment |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `documentno` | character varying(30) |  | yes | Document No |  |  |  |
-| `datetrx` | timestamp without time zone |  | yes | Transaction Date |  |  |  |
-| `isreceipt` | character(1) |  | yes | Receipt |  |  |  |
-| `c_doctype_id` | numeric(10,0) |  | yes | Document Type | [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) |  |  |
-| `trxtype` | character(1) |  | yes | Transaction Type |  |  |  |
-| `c_bankaccount_id` | numeric(10,0) |  |  | Bank Account | [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_invoice_id` | numeric(10,0) |  |  | Invoice | [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  |
-| `c_bp_bankaccount_id` | numeric(10,0) |  |  | Partner Bank Account | [C_BP_BANKACCOUNT](../../../source/data-model/c/c_bp_bankaccount.md) |  |  |
-| `c_paymentbatch_id` | numeric(10,0) |  |  | Payment Batch | [C_PAYMENTBATCH](../../../source/data-model/c/c_paymentbatch.md) |  |  |
-| `tendertype` | character(1) |  | yes | Tender type |  |  |  |
-| `creditcardtype` | character(1) |  |  | Credit Card |  |  |  |
-| `creditcardnumber` | character varying(20) |  |  | Number |  |  |  |
-| `creditcardvv` | character varying(4) |  |  | Verification Code |  |  |  |
-| `creditcardexpmm` | numeric(10,0) |  |  | Exp. Month |  |  |  |
-| `creditcardexpyy` | numeric(10,0) |  |  | Exp. Year |  |  |  |
-| `micr` | character varying(20) |  |  | Micr |  |  |  |
-| `routingno` | character varying(20) |  |  | Routing No |  |  |  |
-| `accountno` | character varying(20) |  |  | Account No |  |  |  |
-| `checkno` | character varying(20) |  |  | Check No |  |  |  |
-| `a_name` | character varying(60) |  |  | Account Name |  |  |  |
-| `a_street` | character varying(60) |  |  | Account Street |  |  |  |
-| `a_city` | character varying(60) |  |  | Account City |  |  |  |
-| `a_state` | character varying(40) |  |  | Account State |  |  |  |
-| `a_zip` | character varying(20) |  |  | Account Zip/Postal |  |  |  |
-| `a_ident_dl` | character varying(20) |  |  | Driver License |  |  |  |
-| `a_ident_ssn` | character varying(20) |  |  | Social Security No |  |  |  |
-| `a_email` | character varying(60) |  |  | Account EMail |  |  |  |
-| `voiceauthcode` | character varying(20) |  |  | Voice authorization code |  |  |  |
-| `orig_trxid` | character varying(20) |  |  | Original Transaction ID |  |  |  |
-| `ponum` | character varying(60) |  |  | PO Number |  |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `payamt` | numeric |  | yes | Payment amount |  |  |  |
-| `discountamt` | numeric |  |  | Discount Amount |  |  |  |
-| `writeoffamt` | numeric |  |  | Write-off Amount |  |  |  |
-| `taxamt` | numeric |  |  | Tax Amount |  |  |  |
-| `isapproved` | character(1) |  | yes | Approved |  |  |  |
-| `r_pnref` | character varying(20) |  |  | Reference |  |  |  |
-| `r_result` | character varying(20) |  |  | Result |  |  |  |
-| `r_respmsg` | character varying(60) |  |  | Response Message |  |  |  |
-| `r_authcode` | character varying(20) |  |  | Authorization Code |  |  |  |
-| `r_avsaddr` | character(1) |  |  | Address verified |  |  |  |
-| `r_avszip` | character(1) |  |  | Zip verified |  |  |  |
-| `r_info` | character varying(2000) |  |  | Info |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `oprocessing` | character(1) |  |  | Online Processing |  |  |  |
-| `docstatus` | character(2) |  | yes | Document Status |  |  |  |
-| `docaction` | character(2) |  | yes | Document Action |  |  |  |
-| `isreconciled` | character(1) |  | yes | Reconciled |  |  |  |
-| `isallocated` | character(1) |  | yes | Allocated |  |  |  |
-| `isonline` | character(1) |  | yes | Online Access |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `posted` | character(1) |  | yes | Posted |  |  |  |
-| `isoverunderpayment` | character(1) |  | yes | Over/Under Payment |  |  |  |
-| `overunderamt` | numeric |  |  | Over/Under Payment |  |  |  |
-| `a_country` | character varying(40) |  |  | Account Country |  |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `isselfservice` | character(1) |  | yes | Self-Service |  |  |  |
-| `chargeamt` | numeric |  |  | Charge amount |  |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `isdelayedcapture` | character(1) |  | yes | Delayed Capture |  |  |  |
-| `r_authcode_dc` | character varying(20) |  |  | Authorization Code (DC) |  |  |  |
-| `r_cvv2match` | character(1) |  |  | CVV Match |  |  |  |
-| `r_pnref_dc` | character varying(20) |  |  | Reference (DC) |  |  |  |
-| `swipe` | character varying(80) |  |  | Swipe |  |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `user1_id` | numeric(10,0) |  |  | User Element List 1 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `user2_id` | numeric(10,0) |  |  | User Element List 2 | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `c_conversiontype_id` | numeric(10,0) |  |  | Currency Type | [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `dateacct` | timestamp without time zone |  | yes | Account Date |  |  |  |
-| `c_order_id` | numeric(10,0) |  |  | Order | [C_ORDER](../../../source/data-model/c/c_order.md) |  |  |
-| `isprepayment` | character(1) |  | yes | Prepayment |  |  |  |
-| `ref_payment_id` | numeric(10,0) |  |  | Referenced Payment | [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  |
-| `reversal_id` | numeric(10,0) |  |  | Reversal ID | [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  |
-| `c_cashbook_id` | numeric(10,0) |  |  | Cash Book | [C_CASHBOOK](../../../source/data-model/c/c_cashbook.md) |  |  |
-| `processedon` | numeric |  |  | Processed On |  |  |  |
-| `c_payment_uu` | character varying(36) |  |  | C_Payment_UU |  |  |  |
-| `c_postendertype_id` | numeric(10,0) |  |  | POS Tender Type | [C_POSTENDERTYPE](../../../source/data-model/c/c_postendertype.md) |  |  |
-| `c_paymentprocessor_id` | numeric(10,0) |  |  | Payment Processor | [C_PAYMENTPROCESSOR](../../../source/data-model/c/c_paymentprocessor.md) |  |  |
-| `customerpaymentprofileid` | character varying(60) |  |  | Customer Payment Profile ID |  |  |  |
-| `customerprofileid` | character varying(60) |  |  | Customer Profile ID |  |  |  |
-| `customeraddressid` | character varying(60) |  |  | Customer Address ID |  |  |  |
-| `isvoided` | character(1) |  | yes | Voided |  |  |  |
-| `r_voidmsg` | character varying(255) |  |  | Void Message |  |  |  |
-| `c_depositbatch_id` | numeric(10,0) |  |  | Deposit Batch | [C_DEPOSITBATCH](../../../source/data-model/c/c_depositbatch.md) |  |  |
-| `iban` | character varying(40) |  |  | IBAN |  |  |  |
-| `swiftcode` | character varying(20) |  |  | Swift code |  |  |  |
-| `currencyrate` | numeric |  |  | Rate |  |  |  |
-| `convertedamt` | numeric |  |  | Converted Amount |  |  |  |
-| `isoverridecurrencyrate` | character(1) |  | yes | Override Currency Conversion Rate |  |  |  |
-| `c_banktransfer_id` | numeric(10,0) |  |  | Bank Transfer | [C_BANKTRANSFER](../../../source/data-model/c/c_banktransfer.md) |  |  |
+102 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_payment_id` | Payment | numeric(10,0) | PK | yes |  | Payment identifier |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `documentno` | Document No | character varying(30) |  | yes |  | Document sequence number of the document |
+| `datetrx` | Transaction Date | timestamp without time zone |  | yes |  | Transaction Date |
+| `isreceipt` | Receipt | character(1) |  | yes | `Y` yes, `N` no | This is a sales transaction (receipt); default `'Y'::bpchar` |
+| `c_doctype_id` | Document Type | numeric(10,0) | → [C_DOCTYPE](../../../source/data-model/c/c_doctype.md) | yes |  | Document type or rules |
+| `trxtype` | Transaction Type | character(1) |  | yes | `A` Authorization, `C` Credit (Payment), `D` Delayed Capture, [3 more](#codes) | Type of credit card transaction |
+| `c_bankaccount_id` | Bank Account | numeric(10,0) | → [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  | Account at the Bank |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `c_invoice_id` | Invoice | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  | Invoice Identifier |
+| `c_bp_bankaccount_id` | Partner Bank Account | numeric(10,0) | → [C_BP_BANKACCOUNT](../../../source/data-model/c/c_bp_bankaccount.md) |  |  | Bank Account of the Business Partner |
+| `c_paymentbatch_id` | Payment Batch | numeric(10,0) | → [C_PAYMENTBATCH](../../../source/data-model/c/c_paymentbatch.md) |  |  | Payment batch for EFT |
+| `tendertype` | Tender type | character(1) |  | yes | `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, [3 more](#codes) | Method of Payment |
+| `creditcardtype` | Credit Card | character(1) |  |  | `A` Amex, `C` ATM, `D` Diners, [4 more](#codes) | Credit Card (Visa, MC, AmEx); ⚠️ may hold personal data (payment card) |
+| `creditcardnumber` | Number | character varying(20) |  |  |  | Credit Card Number; ⚠️ may hold personal data (payment card) |
+| `creditcardvv` | Verification Code | character varying(4) |  |  |  | Credit Card Verification code on credit card; ⚠️ may hold personal data (payment card) |
+| `creditcardexpmm` | Exp. Month | numeric(10,0) |  |  |  | Expiry Month; ⚠️ may hold personal data (payment card) |
+| `creditcardexpyy` | Exp. Year | numeric(10,0) |  |  |  | Expiry Year; ⚠️ may hold personal data (payment card) |
+| `micr` | Micr | character varying(20) |  |  |  | Combination of routing no, account and check no |
+| `routingno` | Routing No | character varying(20) |  |  |  | Bank Routing Number |
+| `accountno` | Account No | character varying(20) |  |  |  | Account Number |
+| `checkno` | Check No | character varying(20) |  |  |  | Check Number |
+| `a_name` | Account Name | character varying(60) |  |  |  | Name on Credit Card or Account holder |
+| `a_street` | Account Street | character varying(60) |  |  |  | Street address of the Credit Card or Account holder; ⚠️ may hold personal data (postal address) |
+| `a_city` | Account City | character varying(60) |  |  |  | City or the Credit Card or Account Holder |
+| `a_state` | Account State | character varying(40) |  |  |  | State of the Credit Card or Account holder |
+| `a_zip` | Account Zip/Postal | character varying(20) |  |  |  | Zip Code of the Credit Card or Account Holder |
+| `a_ident_dl` | Driver License | character varying(20) |  |  |  | Payment Identification - Driver License |
+| `a_ident_ssn` | Social Security No | character varying(20) |  |  |  | Payment Identification - Social Security No; ⚠️ may hold personal data (national id) |
+| `a_email` | Account EMail | character varying(60) |  |  |  | Email Address; ⚠️ may hold personal data (email) |
+| `voiceauthcode` | Voice authorization code | character varying(20) |  |  |  | Voice Authorization Code from credit card company |
+| `orig_trxid` | Original Transaction ID | character varying(20) |  |  |  | Original Transaction ID |
+| `ponum` | PO Number | character varying(60) |  |  |  | Purchase Order Number |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes |  | The Currency for this record |
+| `payamt` | Payment amount | numeric |  | yes |  | Amount being paid; default `0` |
+| `discountamt` | Discount Amount | numeric |  |  |  | Calculated amount of discount; default `0` |
+| `writeoffamt` | Write-off Amount | numeric |  |  |  | Amount to write-off; default `0` |
+| `taxamt` | Tax Amount | numeric |  |  |  | Tax Amount for a document; default `0` |
+| `isapproved` | Approved | character(1) |  | yes | `Y` yes, `N` no | Indicates if this document requires approval; default `'N'::bpchar` |
+| `r_pnref` | Reference | character varying(20) |  |  |  | Payment reference |
+| `r_result` | Result | character varying(20) |  |  |  | Result of transmission |
+| `r_respmsg` | Response Message | character varying(60) |  |  |  | Response message |
+| `r_authcode` | Authorization Code | character varying(20) |  |  |  | Authorization Code returned |
+| `r_avsaddr` | Address verified | character(1) |  |  | `N` No Match, `X` Unavailable, `Y` Match | This address has been verified |
+| `r_avszip` | Zip verified | character(1) |  |  | `N` No Match, `X` Unavailable, `Y` Match | The Zip Code has been verified |
+| `r_info` | Info | character varying(2000) |  |  |  | Response info |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `oprocessing` | Online Processing | character(1) |  |  |  | This payment can be processed online |
+| `docstatus` | Document Status | character(2) |  | yes | `??` Unknown, `AP` Approved, `CL` Closed, [9 more](#codes) | The current status of the document |
+| `docaction` | Document Action | character(2) |  | yes | `--` &lt;None&gt;, `AP` Approve, `CL` Close, [11 more](#codes) | The targeted status of the document |
+| `isreconciled` | Reconciled | character(1) |  | yes | `Y` yes, `N` no | Payment is reconciled with bank statement; default `'N'::bpchar` |
+| `isallocated` | Allocated | character(1) |  | yes | `Y` yes, `N` no | Indicates if the payment has been allocated; default `'N'::bpchar` |
+| `isonline` | Online Access | character(1) |  | yes | `Y` yes, `N` no | Can be accessed online; default `'N'::bpchar` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `posted` | Posted | character(1) |  | yes | `Y` yes, `N` no | Posting status; default `'N'::bpchar` |
+| `isoverunderpayment` | Over/Under Payment | character(1) |  | yes | `Y` yes, `N` no | Over-Payment (unallocated) or Under-Payment (partial payment); default `'Y'::bpchar` |
+| `overunderamt` | Over/Under Payment | numeric |  |  |  | Over-Payment (unallocated) or Under-Payment (partial payment) Amount; default `0` |
+| `a_country` | Account Country | character varying(40) |  |  |  | Country |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `isselfservice` | Self-Service | character(1) |  | yes | `Y` yes, `N` no | This is a Self-Service entry or this entry can be changed via Self-Service; default `'N'::bpchar` |
+| `chargeamt` | Charge amount | numeric |  |  |  | Charge Amount; default `0` |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  | Additional document charges |
+| `isdelayedcapture` | Delayed Capture | character(1) |  | yes | `Y` yes, `N` no | Charge after Shipment; default `'N'::bpchar` |
+| `r_authcode_dc` | Authorization Code (DC) | character varying(20) |  |  |  | Authorization Code Delayed Capture returned |
+| `r_cvv2match` | CVV Match | character(1) |  |  | `Y` yes, `N` no | Credit Card Verification Code Match |
+| `r_pnref_dc` | Reference (DC) | character varying(20) |  |  |  | Payment Reference Delayed Capture |
+| `swipe` | Swipe | character varying(80) |  |  |  | Track 1 and 2 of the Credit Card |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `user1_id` | User Element List 1 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | User defined list element #1 |
+| `user2_id` | User Element List 2 | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) (code) |  |  | User defined list element #2 |
+| `c_conversiontype_id` | Currency Type | numeric(10,0) | → [C_CONVERSIONTYPE](../../../source/data-model/c/c_conversiontype.md) |  |  | Currency Conversion Rate Type |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `dateacct` | Account Date | timestamp without time zone |  | yes |  | Accounting Date |
+| `c_order_id` | Order | numeric(10,0) | → [C_ORDER](../../../source/data-model/c/c_order.md) |  |  | Order |
+| `isprepayment` | Prepayment | character(1) |  | yes | `Y` yes, `N` no | The Payment/Receipt is a Prepayment; default `'N'::bpchar` |
+| `ref_payment_id` | Referenced Payment | numeric(10,0) | → [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  | Referenced Payment |
+| `reversal_id` | Reversal ID | numeric(10,0) | → [C_PAYMENT](../../../source/data-model/c/c_payment.md) (code) |  |  | ID of document reversal |
+| `c_cashbook_id` | Cash Book | numeric(10,0) | → [C_CASHBOOK](../../../source/data-model/c/c_cashbook.md) |  |  | Cash Book for recording petty cash transactions |
+| `processedon` | Processed On | numeric |  |  |  | The date+time (expressed in decimal format) when the document has been processed |
+| `c_payment_uu` | C_Payment_UU | character varying(36) |  |  |  | C_Payment_UU; default `NULL::character varying` |
+| `c_postendertype_id` | POS Tender Type | numeric(10,0) | → [C_POSTENDERTYPE](../../../source/data-model/c/c_postendertype.md) |  |  | POS Tender Type; default `NULL::numeric` |
+| `c_paymentprocessor_id` | Payment Processor | numeric(10,0) | → [C_PAYMENTPROCESSOR](../../../source/data-model/c/c_paymentprocessor.md) |  |  | Payment processor for electronic payments; default `NULL::numeric` |
+| `customerpaymentprofileid` | Customer Payment Profile ID | character varying(60) |  |  |  | Customer Payment Profile ID; default `NULL::character varying` |
+| `customerprofileid` | Customer Profile ID | character varying(60) |  |  |  | Customer Profile ID; default `NULL::character varying` |
+| `customeraddressid` | Customer Address ID | character varying(60) |  |  |  | Customer Address ID; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `isvoided` | Voided | character(1) |  | yes | `Y` yes, `N` no | Voided; default `'N'::bpchar` |
+| `r_voidmsg` | Void Message | character varying(255) |  |  |  | Void Message; default `NULL::character varying` |
+| `c_depositbatch_id` | Deposit Batch | numeric(10,0) | → [C_DEPOSITBATCH](../../../source/data-model/c/c_depositbatch.md) |  |  | Deposit Batch; default `NULL::numeric` |
+| `iban` | IBAN | character varying(40) |  |  |  | International Bank Account Number; ⚠️ may hold personal data (bank account); default `NULL::character varying` |
+| `swiftcode` | Swift code | character varying(20) |  |  |  | Swift Code or BIC; default `NULL::character varying` |
+| `currencyrate` | Rate | numeric |  |  |  | Currency Conversion Rate |
+| `convertedamt` | Converted Amount | numeric |  |  |  | Converted Amount |
+| `isoverridecurrencyrate` | Override Currency Conversion Rate | character(1) |  | yes | `Y` yes, `N` no | Override Currency Conversion Rate; default `'N'::bpchar` |
+| `c_banktransfer_id` | Bank Transfer | numeric(10,0) | → [C_BANKTRANSFER](../../../source/data-model/c/c_banktransfer.md) |  |  | Bank Transfer; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -234,6 +234,64 @@ erDiagram
 
 8 more neighbour(s) not drawn.
 
+## Codes
+
+The values the application's code names for 7 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `CREDITCARDTYPE` | `A` | Amex |
+| `CREDITCARDTYPE` | `C` | ATM |
+| `CREDITCARDTYPE` | `D` | Diners |
+| `CREDITCARDTYPE` | `M` | MasterCard |
+| `CREDITCARDTYPE` | `N` | Discover |
+| `CREDITCARDTYPE` | `P` | Purchase Card |
+| `CREDITCARDTYPE` | `V` | Visa |
+| `DOCACTION` | `--` | &lt;None&gt; |
+| `DOCACTION` | `AP` | Approve |
+| `DOCACTION` | `CL` | Close |
+| `DOCACTION` | `CO` | Complete |
+| `DOCACTION` | `IN` | Invalidate |
+| `DOCACTION` | `PO` | Post |
+| `DOCACTION` | `PR` | Prepare |
+| `DOCACTION` | `RA` | Reverse - Accrual |
+| `DOCACTION` | `RC` | Reverse - Correct |
+| `DOCACTION` | `RE` | Re-activate |
+| `DOCACTION` | `RJ` | Reject |
+| `DOCACTION` | `VO` | Void |
+| `DOCACTION` | `WC` | Wait Complete |
+| `DOCACTION` | `XL` | Unlock |
+| `DOCSTATUS` | `??` | Unknown |
+| `DOCSTATUS` | `AP` | Approved |
+| `DOCSTATUS` | `CL` | Closed |
+| `DOCSTATUS` | `CO` | Completed |
+| `DOCSTATUS` | `DR` | Drafted |
+| `DOCSTATUS` | `IN` | Invalid |
+| `DOCSTATUS` | `IP` | In Progress |
+| `DOCSTATUS` | `NA` | Not Approved |
+| `DOCSTATUS` | `RE` | Reversed |
+| `DOCSTATUS` | `VO` | Voided |
+| `DOCSTATUS` | `WC` | Waiting Confirmation |
+| `DOCSTATUS` | `WP` | Waiting Payment |
+| `R_AVSADDR` | `N` | No Match |
+| `R_AVSADDR` | `X` | Unavailable |
+| `R_AVSADDR` | `Y` | Match |
+| `R_AVSZIP` | `N` | No Match |
+| `R_AVSZIP` | `X` | Unavailable |
+| `R_AVSZIP` | `Y` | Match |
+| `TENDERTYPE` | `A` | Direct Deposit |
+| `TENDERTYPE` | `C` | Credit Card |
+| `TENDERTYPE` | `D` | Direct Debit |
+| `TENDERTYPE` | `K` | Check |
+| `TENDERTYPE` | `T` | Account |
+| `TENDERTYPE` | `X` | Cash |
+| `TRXTYPE` | `A` | Authorization |
+| `TRXTYPE` | `C` | Credit (Payment) |
+| `TRXTYPE` | `D` | Delayed Capture |
+| `TRXTYPE` | `F` | Voice Authorization |
+| `TRXTYPE` | `S` | Sales |
+| `TRXTYPE` | `V` | Void |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -246,23 +304,23 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| routine | `c_dunning_line_v` | read |  |  |
-| routine | `c_dunning_line_vt` | read |  |  |
-| routine | `c_payment_v` | read |  |  |
-| routine | `c_payselection_check_v` | read |  |  |
-| routine | `c_payselection_check_vt` | read |  |  |
-| routine | [currencyConvertPayment](../../../source/logic/currencyconvertpayment.md) | read |  |  |
-| routine | [migr_fix_payment_cashline](../../../source/logic/migr_fix_payment_cashline.md) | read |  |  |
-| routine | [paymentAllocated](../../../source/logic/paymentallocated.md) | read |  |  |
-| routine | [paymentAvailable](../../../source/logic/paymentavailable.md) | read |  |  |
-| routine | `rv_payment` | read |  |  |
-| routine | `rv_unposted` | read |  |  |
-| routine | `rv_unprocessed` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui` | read |
+| routine | `c_dunning_line_v` | read |
+| routine | `c_dunning_line_vt` | read |
+| routine | `c_payment_v` | read |
+| routine | `c_payselection_check_v` | read |
+| routine | `c_payselection_check_vt` | read |
+| routine | [currencyConvertPayment](../../../source/logic/currencyconvertpayment.md) | read |
+| routine | [migr_fix_payment_cashline](../../../source/logic/migr_fix_payment_cashline.md) | read |
+| routine | [paymentAllocated](../../../source/logic/paymentallocated.md) | read |
+| routine | [paymentAvailable](../../../source/logic/paymentavailable.md) | read |
+| routine | `rv_payment` | read |
+| routine | `rv_unposted` | read |
+| routine | `rv_unprocessed` | read |
 
 ## Schema history
 
@@ -295,8 +353,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.C_Department_ID` | unexplained |
 | `model_column_missing` | `columns.C_Employee_ID` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_payment.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

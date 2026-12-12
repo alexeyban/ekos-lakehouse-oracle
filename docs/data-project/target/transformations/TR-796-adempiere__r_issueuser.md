@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.bb4c40
+version: 2.a947cd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-796 ADEMPIERE__R_ISSUEUSER
 
+How `silver_ADEMPIERE.R_ISSUEUSER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-796 |
-| Input | `bronze_idem_ADEMPIERE.R_ISSUEUSER` (from [ADEMPIERE.R_ISSUEUSER](../../source/tables/adempiere.r_issueuser.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_ISSUEUSER` (from [ADEMPIERE.R_ISSUEUSER](../../source/data-model/r/r_issueuser.md)) |
 | Output | `silver_ADEMPIERE.R_ISSUEUSER` — [model page](../../target/silver/tables/adempiere__r_issueuser.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1646 | `silver_ADEMPIERE.R_ISSUEUSER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `R_ISSUEUSER_ID`, `UPDATED`, `UPDATEDBY`, `USERNAME` never NULL. | not_null (9 columns): not run 9 |
-| CON-2489 | `silver_ADEMPIERE.R_ISSUEUSER` has one row per `R_ISSUEUSER_ID`. | unique: not run |
-| CON-5765 | `ADEMPIERE__R_ISSUEUSER`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-2187 | `silver_ADEMPIERE.R_ISSUEUSER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `R_ISSUEUSER_ID`, `UPDATED`, `UPDATEDBY`, `USERNAME` never NULL. | not_null (9 columns): not run 9 |
+| CON-3030 | `silver_ADEMPIERE.R_ISSUEUSER` has one row per `R_ISSUEUSER_ID`. | unique: not run |
+| CON-6306 | `ADEMPIERE__R_ISSUEUSER`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_issueuser-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.74023b
+version: 2.540891
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_SALESREGION
 
+The silver table `silver_ADEMPIERE.C_SALESREGION` holds the source table `ADEMPIERE.C_SALESREGION` cleaned and typed for use: 15 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_SALESREGION](../../../source/tables/adempiere.c_salesregion.md) |
+| Source | [ADEMPIERE.C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_SALESREGION` |
 | Relation | `silver_ADEMPIERE.C_SALESREGION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_SALESREGION.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_SALESREGION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_SALESREGION.C_SALESREGION_ID](../../../source/tables/adempiere.c_salesregion.md) | `latest."c_salesregion_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SALESREGION.AD_CLIENT_ID](../../../source/tables/adempiere.c_salesregion.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_SALESREGION.AD_ORG_ID](../../../source/tables/adempiere.c_salesregion.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_SALESREGION.ISACTIVE](../../../source/tables/adempiere.c_salesregion.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SALESREGION.CREATED](../../../source/tables/adempiere.c_salesregion.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SALESREGION.CREATEDBY](../../../source/tables/adempiere.c_salesregion.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_SALESREGION.UPDATED](../../../source/tables/adempiere.c_salesregion.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_SALESREGION.UPDATEDBY](../../../source/tables/adempiere.c_salesregion.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_SALESREGION.VALUE](../../../source/tables/adempiere.c_salesregion.md) | `latest."value"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_SALESREGION.NAME](../../../source/tables/adempiere.c_salesregion.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_SALESREGION.DESCRIPTION](../../../source/tables/adempiere.c_salesregion.md) | `latest."description"` |
-| `ISSUMMARY` | `boolean` |  | not_null | [ADEMPIERE.C_SALESREGION.ISSUMMARY](../../../source/tables/adempiere.c_salesregion.md) | `CASE latest."issummary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `SALESREP_ID` | `bigint` |  | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_SALESREGION.SALESREP_ID](../../../source/tables/adempiere.c_salesregion.md) | `latest."salesrep_id"` |
-| `ISDEFAULT` | `boolean` |  | not_null | [ADEMPIERE.C_SALESREGION.ISDEFAULT](../../../source/tables/adempiere.c_salesregion.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_SALESREGION_UU` | `varchar` |  |  | [ADEMPIERE.C_SALESREGION.C_SALESREGION_UU](../../../source/tables/adempiere.c_salesregion.md) | `latest."c_salesregion_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_SALESREGION_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_SALESREGION.C_SALESREGION_ID](../../../source/data-model/c/c_salesregion.md) | `latest."c_salesregion_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_SALESREGION.AD_CLIENT_ID](../../../source/data-model/c/c_salesregion.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_SALESREGION.AD_ORG_ID](../../../source/data-model/c/c_salesregion.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_SALESREGION.ISACTIVE](../../../source/data-model/c/c_salesregion.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SALESREGION.CREATED](../../../source/data-model/c/c_salesregion.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SALESREGION.CREATEDBY](../../../source/data-model/c/c_salesregion.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_SALESREGION.UPDATED](../../../source/data-model/c/c_salesregion.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_SALESREGION.UPDATEDBY](../../../source/data-model/c/c_salesregion.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_SALESREGION.VALUE](../../../source/data-model/c/c_salesregion.md) | `latest."value"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_SALESREGION.NAME](../../../source/data-model/c/c_salesregion.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_SALESREGION.DESCRIPTION](../../../source/data-model/c/c_salesregion.md) | `latest."description"` |
+| `ISSUMMARY` | `boolean` | not_null | [ADEMPIERE.C_SALESREGION.ISSUMMARY](../../../source/data-model/c/c_salesregion.md) | `CASE latest."issummary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `SALESREP_ID` | `bigint` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_SALESREGION.SALESREP_ID](../../../source/data-model/c/c_salesregion.md) | `latest."salesrep_id"` |
+| `ISDEFAULT` | `boolean` | not_null | [ADEMPIERE.C_SALESREGION.ISDEFAULT](../../../source/data-model/c/c_salesregion.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_SALESREGION_UU` | `varchar` |  | [ADEMPIERE.C_SALESREGION.C_SALESREGION_UU](../../../source/data-model/c/c_salesregion.md) | `latest."c_salesregion_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_SALESREGION_ID` | unique | primary-key | the source's primary key | — |
-| `C_SALESREGION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISSUMMARY` | not_null | not-null | the source column is NOT NULL | — |
-| `SALESREP_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key SALESREP_CSALESREGION | — |
-| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_SALESREGION_ID` | unique | primary-key | the source's primary key |
+| `C_SALESREGION_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISSUMMARY` | not_null | not-null | the source column is NOT NULL |
+| `SALESREP_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key SALESREP_CSALESREGION |
+| `ISDEFAULT` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

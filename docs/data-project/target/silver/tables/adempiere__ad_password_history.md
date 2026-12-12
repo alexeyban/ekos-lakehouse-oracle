@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.fdf565
+version: 2.c02cf9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_PASSWORD_HISTORY
 
+The silver table `silver_ADEMPIERE.AD_PASSWORD_HISTORY` holds the source table `ADEMPIERE.AD_PASSWORD_HISTORY` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_PASSWORD_HISTORY](../../../source/tables/adempiere.ad_password_history.md) |
+| Source | [ADEMPIERE.AD_PASSWORD_HISTORY](../../../source/data-model/ad/ad_password_history.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_PASSWORD_HISTORY` |
 | Relation | `silver_ADEMPIERE.AD_PASSWORD_HISTORY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_PASSWORD_HISTORY.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_PASSWORD_HISTORY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_PASSWORD_HISTORY_ID](../../../source/tables/adempiere.ad_password_history.md) | `latest."ad_password_history_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_CLIENT_ID](../../../source/tables/adempiere.ad_password_history.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_ORG_ID](../../../source/tables/adempiere.ad_password_history.md) | `latest."ad_org_id"` |
-| `AD_USER_ID` | `bigint` |  | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_USER_ID](../../../source/tables/adempiere.ad_password_history.md) | `latest."ad_user_id"` |
-| `PASSWORD` | `varchar` |  |  | [ADEMPIERE.AD_PASSWORD_HISTORY.PASSWORD](../../../source/tables/adempiere.ad_password_history.md) | `latest."password"` |
-| `SALT` | `varchar` |  |  | [ADEMPIERE.AD_PASSWORD_HISTORY.SALT](../../../source/tables/adempiere.ad_password_history.md) | `latest."salt"` |
-| `DATEPASSWORDCHANGED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_PASSWORD_HISTORY.DATEPASSWORDCHANGED](../../../source/tables/adempiere.ad_password_history.md) | `latest."datepasswordchanged"` |
-| `AD_PASSWORD_HISTORY_UU` | `varchar` |  |  | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_PASSWORD_HISTORY_UU](../../../source/tables/adempiere.ad_password_history.md) | `latest."ad_password_history_uu"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_PASSWORD_HISTORY.CREATED](../../../source/tables/adempiere.ad_password_history.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.CREATEDBY](../../../source/tables/adempiere.ad_password_history.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_PASSWORD_HISTORY.ISACTIVE](../../../source/tables/adempiere.ad_password_history.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_PASSWORD_HISTORY.UPDATED](../../../source/tables/adempiere.ad_password_history.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.UPDATEDBY](../../../source/tables/adempiere.ad_password_history.md) | `latest."updatedby"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_PASSWORD_HISTORY_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_PASSWORD_HISTORY_ID](../../../source/data-model/ad/ad_password_history.md) | `latest."ad_password_history_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_CLIENT_ID](../../../source/data-model/ad/ad_password_history.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_ORG_ID](../../../source/data-model/ad/ad_password_history.md) | `latest."ad_org_id"` |
+| `AD_USER_ID` | `bigint` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_USER_ID](../../../source/data-model/ad/ad_password_history.md) | `latest."ad_user_id"` |
+| `PASSWORD` | `varchar` |  | [ADEMPIERE.AD_PASSWORD_HISTORY.PASSWORD](../../../source/data-model/ad/ad_password_history.md) | `latest."password"` |
+| `SALT` | `varchar` |  | [ADEMPIERE.AD_PASSWORD_HISTORY.SALT](../../../source/data-model/ad/ad_password_history.md) | `latest."salt"` |
+| `DATEPASSWORDCHANGED` | `timestamp(6)` |  | [ADEMPIERE.AD_PASSWORD_HISTORY.DATEPASSWORDCHANGED](../../../source/data-model/ad/ad_password_history.md) | `latest."datepasswordchanged"` |
+| `AD_PASSWORD_HISTORY_UU` | `varchar` |  | [ADEMPIERE.AD_PASSWORD_HISTORY.AD_PASSWORD_HISTORY_UU](../../../source/data-model/ad/ad_password_history.md) | `latest."ad_password_history_uu"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_PASSWORD_HISTORY.CREATED](../../../source/data-model/ad/ad_password_history.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.CREATEDBY](../../../source/data-model/ad/ad_password_history.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_PASSWORD_HISTORY.ISACTIVE](../../../source/data-model/ad/ad_password_history.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_PASSWORD_HISTORY.UPDATED](../../../source/data-model/ad/ad_password_history.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_PASSWORD_HISTORY.UPDATEDBY](../../../source/data-model/ad/ad_password_history.md) | `latest."updatedby"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_PASSWORD_HISTORY_ID` | unique | primary-key | the source's primary key | — |
-| `AD_PASSWORD_HISTORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADPASSWORDHISTORY | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADPASSWORDHISTORY | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADPASSWORDHISTORY | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADPASSWORDHISTORY | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADPASSWORDHISTORY | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_PASSWORD_HISTORY_ID` | unique | primary-key | the source's primary key |
+| `AD_PASSWORD_HISTORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADPASSWORDHISTORY |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADPASSWORDHISTORY |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADPASSWORDHISTORY |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADPASSWORDHISTORY |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADPASSWORDHISTORY |
 
 ## SQL
 

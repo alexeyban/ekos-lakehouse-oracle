@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.bf2ead
+version: 2.f368a2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_MEDIA
 
+The silver table `silver_ADEMPIERE.CM_MEDIA` holds the source table `ADEMPIERE.CM_MEDIA` cleaned and typed for use: 18 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_MEDIA](../../../source/tables/adempiere.cm_media.md) |
+| Source | [ADEMPIERE.CM_MEDIA](../../../source/data-model/cm/cm_media.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_MEDIA` |
 | Relation | `silver_ADEMPIERE.CM_MEDIA` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_MEDIA.sql` |
@@ -26,45 +28,45 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_MEDIA_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.CM_MEDIA.CM_MEDIA_ID](../../../source/tables/adempiere.cm_media.md) | `latest."cm_media_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_MEDIA.AD_CLIENT_ID](../../../source/tables/adempiere.cm_media.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_MEDIA.AD_ORG_ID](../../../source/tables/adempiere.cm_media.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_MEDIA.ISACTIVE](../../../source/tables/adempiere.cm_media.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_MEDIA.CREATED](../../../source/tables/adempiere.cm_media.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_MEDIA.CREATEDBY](../../../source/tables/adempiere.cm_media.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_MEDIA.UPDATED](../../../source/tables/adempiere.cm_media.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_MEDIA.UPDATEDBY](../../../source/tables/adempiere.cm_media.md) | `latest."updatedby"` |
-| `MEDIATYPE` | `varchar` |  |  | [ADEMPIERE.CM_MEDIA.MEDIATYPE](../../../source/tables/adempiere.cm_media.md) | `latest."mediatype"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.CM_MEDIA.NAME](../../../source/tables/adempiere.cm_media.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.CM_MEDIA.DESCRIPTION](../../../source/tables/adempiere.cm_media.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.CM_MEDIA.HELP](../../../source/tables/adempiere.cm_media.md) | `latest."help"` |
-| `ISSUMMARY` | `varchar` |  | not_null | [ADEMPIERE.CM_MEDIA.ISSUMMARY](../../../source/tables/adempiere.cm_media.md) | `latest."issummary"` |
-| `CM_WEBPROJECT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | [ADEMPIERE.CM_MEDIA.CM_WEBPROJECT_ID](../../../source/tables/adempiere.cm_media.md) | `latest."cm_webproject_id"` |
-| `AD_IMAGE_ID` | `bigint` |  | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID" | [ADEMPIERE.CM_MEDIA.AD_IMAGE_ID](../../../source/tables/adempiere.cm_media.md) | `latest."ad_image_id"` |
-| `CONTENTTEXT` | `varchar` |  |  | [ADEMPIERE.CM_MEDIA.CONTENTTEXT](../../../source/tables/adempiere.cm_media.md) | `latest."contenttext"` |
-| `DIRECTDEPLOY` | `varchar` |  |  | [ADEMPIERE.CM_MEDIA.DIRECTDEPLOY](../../../source/tables/adempiere.cm_media.md) | `latest."directdeploy"` |
-| `CM_MEDIA_UU` | `varchar` |  |  | [ADEMPIERE.CM_MEDIA.CM_MEDIA_UU](../../../source/tables/adempiere.cm_media.md) | `latest."cm_media_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_MEDIA_ID` | `bigint` | unique, not_null | [ADEMPIERE.CM_MEDIA.CM_MEDIA_ID](../../../source/data-model/cm/cm_media.md) | `latest."cm_media_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_MEDIA.AD_CLIENT_ID](../../../source/data-model/cm/cm_media.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_MEDIA.AD_ORG_ID](../../../source/data-model/cm/cm_media.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_MEDIA.ISACTIVE](../../../source/data-model/cm/cm_media.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_MEDIA.CREATED](../../../source/data-model/cm/cm_media.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_MEDIA.CREATEDBY](../../../source/data-model/cm/cm_media.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_MEDIA.UPDATED](../../../source/data-model/cm/cm_media.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_MEDIA.UPDATEDBY](../../../source/data-model/cm/cm_media.md) | `latest."updatedby"` |
+| `MEDIATYPE` | `varchar` |  | [ADEMPIERE.CM_MEDIA.MEDIATYPE](../../../source/data-model/cm/cm_media.md) | `latest."mediatype"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.CM_MEDIA.NAME](../../../source/data-model/cm/cm_media.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.CM_MEDIA.DESCRIPTION](../../../source/data-model/cm/cm_media.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.CM_MEDIA.HELP](../../../source/data-model/cm/cm_media.md) | `latest."help"` |
+| `ISSUMMARY` | `varchar` | not_null | [ADEMPIERE.CM_MEDIA.ISSUMMARY](../../../source/data-model/cm/cm_media.md) | `latest."issummary"` |
+| `CM_WEBPROJECT_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | [ADEMPIERE.CM_MEDIA.CM_WEBPROJECT_ID](../../../source/data-model/cm/cm_media.md) | `latest."cm_webproject_id"` |
+| `AD_IMAGE_ID` | `bigint` | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID" | [ADEMPIERE.CM_MEDIA.AD_IMAGE_ID](../../../source/data-model/cm/cm_media.md) | `latest."ad_image_id"` |
+| `CONTENTTEXT` | `varchar` |  | [ADEMPIERE.CM_MEDIA.CONTENTTEXT](../../../source/data-model/cm/cm_media.md) | `latest."contenttext"` |
+| `DIRECTDEPLOY` | `varchar` |  | [ADEMPIERE.CM_MEDIA.DIRECTDEPLOY](../../../source/data-model/cm/cm_media.md) | `latest."directdeploy"` |
+| `CM_MEDIA_UU` | `varchar` |  | [ADEMPIERE.CM_MEDIA.CM_MEDIA_UU](../../../source/data-model/cm/cm_media.md) | `latest."cm_media_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `CM_MEDIA_ID` | unique | primary-key | the source's primary key | — |
-| `CM_MEDIA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISSUMMARY` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_WEBPROJECT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_WEBPROJECT_ID` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | foreign-key | foreign key CMWEBPROJECT_CMMEDIA | — |
-| `AD_IMAGE_ID` | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID" | foreign-key | foreign key ADIMAGE_CMMEDIA | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `CM_MEDIA_ID` | unique | primary-key | the source's primary key |
+| `CM_MEDIA_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISSUMMARY` | not_null | not-null | the source column is NOT NULL |
+| `CM_WEBPROJECT_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_WEBPROJECT_ID` | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID" | foreign-key | foreign key CMWEBPROJECT_CMMEDIA |
+| `AD_IMAGE_ID` | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID" | foreign-key | foreign key ADIMAGE_CMMEDIA |
 
 ## SQL
 

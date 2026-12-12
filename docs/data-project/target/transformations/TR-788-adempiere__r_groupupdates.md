@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.033a70
+version: 2.05fd47
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-788 ADEMPIERE__R_GROUPUPDATES
 
+How `silver_ADEMPIERE.R_GROUPUPDATES` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-788 |
-| Input | `bronze_idem_ADEMPIERE.R_GROUPUPDATES` (from [ADEMPIERE.R_GROUPUPDATES](../../source/tables/adempiere.r_groupupdates.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_GROUPUPDATES` (from [ADEMPIERE.R_GROUPUPDATES](../../source/data-model/r/r_groupupdates.md)) |
 | Output | `silver_ADEMPIERE.R_GROUPUPDATES` — [model page](../../target/silver/tables/adempiere__r_groupupdates.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1638 | `silver_ADEMPIERE.R_GROUPUPDATES`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSELFSERVICE`, `R_GROUP_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2481 | `silver_ADEMPIERE.R_GROUPUPDATES` has one row per `AD_USER_ID`, `R_GROUP_ID`. | unique combination (AD_USER_ID, R_GROUP_ID): not run |
-| CON-5754 | `ADEMPIERE__R_GROUPUPDATES`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5755 | `ADEMPIERE__R_GROUPUPDATES`.`R_GROUP_ID` references ADEMPIERE__R_GROUP."R_GROUP_ID". | relationships → ADEMPIERE__R_GROUP."R_GROUP_ID": not run |
+| CON-2179 | `silver_ADEMPIERE.R_GROUPUPDATES`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSELFSERVICE`, `R_GROUP_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-3022 | `silver_ADEMPIERE.R_GROUPUPDATES` has one row per `AD_USER_ID`, `R_GROUP_ID`. | unique combination (AD_USER_ID, R_GROUP_ID): not run |
+| CON-6295 | `ADEMPIERE__R_GROUPUPDATES`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-6296 | `ADEMPIERE__R_GROUPUPDATES`.`R_GROUP_ID` references ADEMPIERE__R_GROUP."R_GROUP_ID". | relationships → ADEMPIERE__R_GROUP."R_GROUP_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_groupupdates-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

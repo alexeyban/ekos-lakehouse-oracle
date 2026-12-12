@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.9ca5e6
+version: 2.44ff48
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_LANDEDCOST
@@ -22,26 +22,26 @@ Application model: `org.compiere.model.X_C_LandedCost`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_landedcost_id` | numeric(10,0) | PK | yes | Landed Cost |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `c_invoiceline_id` | numeric(10,0) |  | yes | Invoice Line | [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) |  |  |
-| `m_costelement_id` | numeric(10,0) |  | yes | Cost Element | [M_COSTELEMENT](../../../source/data-model/m/m_costelement.md) |  |  |
-| `m_inoutline_id` | numeric(10,0) |  |  | Shipment/Receipt Line | [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  |
-| `m_inout_id` | numeric(10,0) |  |  | Shipment/Receipt | [M_INOUT](../../../source/data-model/m/m_inout.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `landedcostdistribution` | character(1) |  | yes | Cost Distribution |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `c_landedcost_uu` | character varying(36) |  |  | C_LandedCost_UU |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_landedcost_id` | Landed Cost | numeric(10,0) | PK | yes |  | Landed cost to be allocated to material receipts |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `c_invoiceline_id` | Invoice Line | numeric(10,0) | → [C_INVOICELINE](../../../source/data-model/c/c_invoiceline.md) | yes |  | Invoice Detail Line |
+| `m_costelement_id` | Cost Element | numeric(10,0) | → [M_COSTELEMENT](../../../source/data-model/m/m_costelement.md) | yes |  | Product Cost Element |
+| `m_inoutline_id` | Shipment/Receipt Line | numeric(10,0) | → [M_INOUTLINE](../../../source/data-model/m/m_inoutline.md) |  |  | Line on Shipment or Receipt document |
+| `m_inout_id` | Shipment/Receipt | numeric(10,0) | → [M_INOUT](../../../source/data-model/m/m_inout.md) |  |  | Material Shipment Document |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `landedcostdistribution` | Cost Distribution | character(1) |  | yes | `C` Costs, `L` Line, `Q` Quantity, [2 more](#codes) | Landed Cost Distribution |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `c_landedcost_uu` | C_LandedCost_UU | character varying(36) |  |  |  | C_LandedCost_UU; default `NULL::character varying` |
 
 ## Keys and references
 
@@ -67,6 +67,18 @@ erDiagram
   M_INOUTLINE ||--o{ C_LANDEDCOST : ""
   M_PRODUCT ||--o{ C_LANDEDCOST : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `LANDEDCOSTDISTRIBUTION` | `C` | Costs |
+| `LANDEDCOSTDISTRIBUTION` | `L` | Line |
+| `LANDEDCOSTDISTRIBUTION` | `Q` | Quantity |
+| `LANDEDCOSTDISTRIBUTION` | `V` | Volume |
+| `LANDEDCOSTDISTRIBUTION` | `W` | Weight |
 
 ## How it changes
 
@@ -112,8 +124,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `model_column_missing` | `columns.Qty` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_landedcost.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

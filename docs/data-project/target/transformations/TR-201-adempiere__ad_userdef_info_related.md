@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.231379
+version: 2.e35114
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-201 ADEMPIERE__AD_USERDEF_INFO_RELATED
 
+How `silver_ADEMPIERE.AD_USERDEF_INFO_RELATED` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-201 |
-| Input | `bronze_idem_ADEMPIERE.AD_USERDEF_INFO_RELATED` (from [ADEMPIERE.AD_USERDEF_INFO_RELATED](../../source/tables/adempiere.ad_userdef_info_related.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_USERDEF_INFO_RELATED` (from [ADEMPIERE.AD_USERDEF_INFO_RELATED](../../source/data-model/ad/ad_userdef_info_related.md)) |
 | Output | `silver_ADEMPIERE.AD_USERDEF_INFO_RELATED` — [model page](../../target/silver/tables/adempiere__ad_userdef_info_related.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1054 | `silver_ADEMPIERE.AD_USERDEF_INFO_RELATED`: `AD_CLIENT_ID`, `AD_INFORELATED_ID`, `AD_ORG_ID`, `AD_USERDEF_INFO_ID`, `AD_USERDEF_INFO_RELATED_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-1899 | `silver_ADEMPIERE.AD_USERDEF_INFO_RELATED` has one row per `AD_USERDEF_INFO_RELATED_ID`. | unique: not run |
-| CON-3220 | `ADEMPIERE__AD_USERDEF_INFO_RELATED`.`AD_INFORELATED_ID` references ADEMPIERE__AD_INFORELATED."AD_INFORELATED_ID". | relationships → ADEMPIERE__AD_INFORELATED."AD_INFORELATED_ID": not run |
-| CON-3221 | `ADEMPIERE__AD_USERDEF_INFO_RELATED`.`AD_USERDEF_INFO_ID` references ADEMPIERE__AD_USERDEF_INFO."AD_USERDEF_INFO_ID". | relationships → ADEMPIERE__AD_USERDEF_INFO."AD_USERDEF_INFO_ID": not run |
+| CON-1595 | `silver_ADEMPIERE.AD_USERDEF_INFO_RELATED`: `AD_CLIENT_ID`, `AD_INFORELATED_ID`, `AD_ORG_ID`, `AD_USERDEF_INFO_ID`, `AD_USERDEF_INFO_RELATED_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2440 | `silver_ADEMPIERE.AD_USERDEF_INFO_RELATED` has one row per `AD_USERDEF_INFO_RELATED_ID`. | unique: not run |
+| CON-3761 | `ADEMPIERE__AD_USERDEF_INFO_RELATED`.`AD_INFORELATED_ID` references ADEMPIERE__AD_INFORELATED."AD_INFORELATED_ID". | relationships → ADEMPIERE__AD_INFORELATED."AD_INFORELATED_ID": not run |
+| CON-3762 | `ADEMPIERE__AD_USERDEF_INFO_RELATED`.`AD_USERDEF_INFO_ID` references ADEMPIERE__AD_USERDEF_INFO."AD_USERDEF_INFO_ID". | relationships → ADEMPIERE__AD_USERDEF_INFO."AD_USERDEF_INFO_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_userdef_info_related-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

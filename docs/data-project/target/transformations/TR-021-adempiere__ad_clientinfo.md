@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.016660
+version: 2.8d881e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-021 ADEMPIERE__AD_CLIENTINFO
 
+How `silver_ADEMPIERE.AD_CLIENTINFO` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-021 |
-| Input | `bronze_idem_ADEMPIERE.AD_CLIENTINFO` (from [ADEMPIERE.AD_CLIENTINFO](../../source/tables/adempiere.ad_clientinfo.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_CLIENTINFO` (from [ADEMPIERE.AD_CLIENTINFO](../../source/data-model/ad/ad_clientinfo.md)) |
 | Output | `silver_ADEMPIERE.AD_CLIENTINFO` — [model page](../../target/silver/tables/adempiere__ad_clientinfo.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -41,32 +43,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1720 | `silver_ADEMPIERE.AD_CLIENTINFO` has one row per `AD_CLIENT_ID`. | unique: not run |
-| CON-2592 | `ADEMPIERE__AD_CLIENTINFO`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2593 | `ADEMPIERE__AD_CLIENTINFO`.`AD_STORAGEPROVIDER_ID` references ADEMPIERE__AD_STORAGEPROVIDER."AD_STORAGEPROVIDER_ID". | relationships → ADEMPIERE__AD_STORAGEPROVIDER."AD_STORAGEPROVIDER_ID": not run |
-| CON-2594 | `ADEMPIERE__AD_CLIENTINFO`.`AD_TREE_ACTIVITY_ID` references ADEMPIERE__AD_TREE."AD_TREE_ID". | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID": not run |
-| CON-2595 | `ADEMPIERE__AD_CLIENTINFO`.`AD_TREE_BPARTNER_ID` references ADEMPIERE__AD_TREE."AD_TREE_ID". | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID": not run |
-| CON-2596 | `ADEMPIERE__AD_CLIENTINFO`.`AD_TREE_CAMPAIGN_ID` references ADEMPIERE__AD_TREE."AD_TREE_ID". | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID": not run |
-| CON-2597 | `ADEMPIERE__AD_CLIENTINFO`.`AD_TREE_MENU_ID` references ADEMPIERE__AD_TREE."AD_TREE_ID". | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID": not run |
-| CON-2598 | `ADEMPIERE__AD_CLIENTINFO`.`AD_TREE_ORG_ID` references ADEMPIERE__AD_TREE."AD_TREE_ID". | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID": not run |
-| CON-2599 | `ADEMPIERE__AD_CLIENTINFO`.`AD_TREE_PRODUCT_ID` references ADEMPIERE__AD_TREE."AD_TREE_ID". | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID": not run |
-| CON-2600 | `ADEMPIERE__AD_CLIENTINFO`.`AD_TREE_PROJECT_ID` references ADEMPIERE__AD_TREE."AD_TREE_ID". | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID": not run |
-| CON-2601 | `ADEMPIERE__AD_CLIENTINFO`.`AD_TREE_SALESREGION_ID` references ADEMPIERE__AD_TREE."AD_TREE_ID". | relationships → ADEMPIERE__AD_TREE."AD_TREE_ID": not run |
-| CON-2602 | `ADEMPIERE__AD_CLIENTINFO`.`C_ACCTSCHEMA1_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
-| CON-2603 | `ADEMPIERE__AD_CLIENTINFO`.`C_BPARTNERCASHTRX_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-2604 | `ADEMPIERE__AD_CLIENTINFO`.`C_CALENDAR_ID` references ADEMPIERE__C_CALENDAR."C_CALENDAR_ID". | relationships → ADEMPIERE__C_CALENDAR."C_CALENDAR_ID": not run |
-| CON-2605 | `ADEMPIERE__AD_CLIENTINFO`.`C_CHARGEFREIGHT_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-2606 | `ADEMPIERE__AD_CLIENTINFO`.`C_UOM_LENGTH_ID` references ADEMPIERE__C_UOM."C_UOM_ID". | relationships → ADEMPIERE__C_UOM."C_UOM_ID": not run |
-| CON-2607 | `ADEMPIERE__AD_CLIENTINFO`.`C_UOM_TIME_ID` references ADEMPIERE__C_UOM."C_UOM_ID". | relationships → ADEMPIERE__C_UOM."C_UOM_ID": not run |
-| CON-2608 | `ADEMPIERE__AD_CLIENTINFO`.`C_UOM_VOLUME_ID` references ADEMPIERE__C_UOM."C_UOM_ID". | relationships → ADEMPIERE__C_UOM."C_UOM_ID": not run |
-| CON-2609 | `ADEMPIERE__AD_CLIENTINFO`.`C_UOM_WEIGHT_ID` references ADEMPIERE__C_UOM."C_UOM_ID". | relationships → ADEMPIERE__C_UOM."C_UOM_ID": not run |
-| CON-2610 | `ADEMPIERE__AD_CLIENTINFO`.`LOGOREPORT_ID` references ADEMPIERE__AD_IMAGE."AD_IMAGE_ID". | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID": not run |
-| CON-2611 | `ADEMPIERE__AD_CLIENTINFO`.`LOGOWEB_ID` references ADEMPIERE__AD_IMAGE."AD_IMAGE_ID". | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID": not run |
-| CON-2612 | `ADEMPIERE__AD_CLIENTINFO`.`LOGO_ID` references ADEMPIERE__AD_IMAGE."AD_IMAGE_ID". | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID": not run |
-| CON-2613 | `ADEMPIERE__AD_CLIENTINFO`.`M_PRODUCTFREIGHT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-2614 | `ADEMPIERE__AD_CLIENTINFO`.`STORAGEARCHIVE_ID` references ADEMPIERE__AD_STORAGEPROVIDER."AD_STORAGEPROVIDER_ID". | relationships → ADEMPIERE__AD_STORAGEPROVIDER."AD_STORAGEPROVIDER_ID": not run |
-| CON-2615 | `ADEMPIERE__AD_CLIENTINFO`.`STORAGEIMAGE_ID` references ADEMPIERE__AD_STORAGEPROVIDER."AD_STORAGEPROVIDER_ID". | relationships → ADEMPIERE__AD_STORAGEPROVIDER."AD_STORAGEPROVIDER_ID": not run |
-| CON-874 | `silver_ADEMPIERE.AD_CLIENTINFO`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISCONFIRMONDOCCLOSE`, `ISCONFIRMONDOCVOID`, `ISDISCOUNTLINEAMT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-1415 | `silver_ADEMPIERE.AD_CLIENTINFO`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISCONFIRMONDOCCLOSE`, `ISCONFIRMONDOCVOID`, `ISDISCOUNTLINEAMT`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2261 | `silver_ADEMPIERE.AD_CLIENTINFO` has one row per `AD_CLIENT_ID`. | unique: not run |
+
+- **24 foreign key rules** of one kind, like `ADEMPIERE__AD_CLIENTINFO`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_STORAGEPROVIDER_ID`, `AD_TREE_ACTIVITY_ID`, `AD_TREE_BPARTNER_ID`, `AD_TREE_CAMPAIGN_ID`, `AD_TREE_MENU_ID`, `AD_TREE_ORG_ID`, `AD_TREE_PRODUCT_ID`, `AD_TREE_PROJECT_ID`, `AD_TREE_SALESREGION_ID`, `C_ACCTSCHEMA1_ID`, `C_BPARTNERCASHTRX_ID`, `C_CALENDAR_ID`, `C_CHARGEFREIGHT_ID`, `C_UOM_LENGTH_ID`, `C_UOM_TIME_ID`, `C_UOM_VOLUME_ID`, `C_UOM_WEIGHT_ID`, `LOGOREPORT_ID`, `LOGOWEB_ID`, `LOGO_ID`, `M_PRODUCTFREIGHT_ID`, `STORAGEARCHIVE_ID`, `STORAGEIMAGE_ID` (CON-3133 to CON-3156; tests: not run 24).
 
 ## Error handling
 
@@ -79,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_clientinfo-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

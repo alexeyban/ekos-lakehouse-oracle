@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.60ebc0
+version: 2.097cdf
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_CLASS
@@ -22,30 +22,34 @@ Application model: `org.compiere.model.X_A_Asset_Class`, access level 7 - System
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_class_id` | numeric(10,0) | PK | yes | Asset class |  |  |  |
-| `description` | character varying(2000) |  |  | Description |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `name` | character varying(2000) |  | yes | Name |  |  |  |
-| `a_life_period_min` | numeric(10,0) |  | yes | Life periods (min) |  |  |  |
-| `a_life_period_max` | numeric(10,0) |  | yes | Life periods (max) |  |  |  |
-| `a_value_2004` | character varying(40) |  |  | Value 2004 |  |  |  |
-| `a_life_period_2004` | numeric(10,0) |  |  | Life Periods 2004 (min) |  |  |  |
-| `mfx_grupa` | numeric(10,0) |  |  | Fixed Asset Group |  |  |  |
-| `mfx_subgrupa` | numeric(10,0) |  |  | Fixed Asset Subgroup |  |  |  |
-| `mfx_clasa` | numeric(10,0) |  |  | Fixed Asset Class |  |  |  |
-| `mfx_subclasa` | numeric(10,0) |  |  | Fixed Asset Subclass |  |  |  |
-| `a_asset_class_uu` | character varying(36) |  |  | A_Asset_Class_UU |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | notes |
+|---|---|---|---|---|
+| `a_asset_class_id` | Asset class | numeric(10,0) | yes | Asset class |
+| `description` | Description | character varying(2000) |  | Optional short description of the record |
+| `ad_client_id` | Tenant | numeric(10,0) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | Organizational entity within tenant; default `NULL::numeric` |
+| `created` | Created | timestamp without time zone | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) | yes | User who updated this records |
+| `isactive` | Active | character(1) |  | The record is active in the system; default `NULL::bpchar` |
+| `value` | Search Key | character varying(40) | yes | Search key for the record in the format required - must be unique |
+| `name` | Name | character varying(2000) | yes | Alphanumeric identifier of the entity |
+| `a_life_period_min` | Life periods (min) | numeric(10,0) | yes | Life periods (min) |
+| `a_life_period_max` | Life periods (max) | numeric(10,0) | yes | Life periods (max) |
+| `a_value_2004` | Value 2004 | character varying(40) |  | Value 2004; default `NULL::character varying` |
+| `a_life_period_2004` | Life Periods 2004 (min) | numeric(10,0) |  | Life Periods 2004 (min); default `NULL::numeric` |
+| `mfx_grupa` | Fixed Asset Group | numeric(10,0) |  | Fixed Asset Group; default `NULL::numeric` |
+| `mfx_subgrupa` | Fixed Asset Subgroup | numeric(10,0) |  | Fixed Asset Subgroup; default `NULL::numeric` |
+| `mfx_clasa` | Fixed Asset Class | numeric(10,0) |  | Fixed Asset Class; default `NULL::numeric` |
+| `mfx_subclasa` | Fixed Asset Subclass | numeric(10,0) |  | Fixed Asset Subclass; default `NULL::numeric` |
+| `a_asset_class_uu` | A_Asset_Class_UU | character varying(36) |  | A_Asset_Class_UU; default `NULL::character varying` |
+
+key is given for 1 of 20 rows only: `a_asset_class_id` (PK).
+
+values is given for 1 of 20 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -112,8 +116,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_class.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

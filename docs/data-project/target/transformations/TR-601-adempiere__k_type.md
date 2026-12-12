@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e9104e
+version: 2.6ebfc8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-601 ADEMPIERE__K_TYPE
 
+How `silver_ADEMPIERE.K_TYPE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-601 |
-| Input | `bronze_idem_ADEMPIERE.K_TYPE` (from [ADEMPIERE.K_TYPE](../../source/tables/adempiere.k_type.md)) |
+| Input | `bronze_idem_ADEMPIERE.K_TYPE` (from [ADEMPIERE.K_TYPE](../../source/data-model/k/k_type.md)) |
 | Output | `silver_ADEMPIERE.K_TYPE` — [model page](../../target/silver/tables/adempiere__k_type.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,8 +46,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1451 | `silver_ADEMPIERE.K_TYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISPUBLIC`, `ISPUBLICWRITE`, `K_TYPE_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2294 | `silver_ADEMPIERE.K_TYPE` has one row per `K_TYPE_ID`. | unique: not run |
+| CON-1992 | `silver_ADEMPIERE.K_TYPE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISPUBLIC`, `ISPUBLICWRITE`, `K_TYPE_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2835 | `silver_ADEMPIERE.K_TYPE` has one row per `K_TYPE_ID`. | unique: not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__k_type-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

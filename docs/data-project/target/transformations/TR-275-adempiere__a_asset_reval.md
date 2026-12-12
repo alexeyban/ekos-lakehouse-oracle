@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8dc5d8
+version: 2.9083e0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-275 ADEMPIERE__A_ASSET_REVAL
 
+How `silver_ADEMPIERE.A_ASSET_REVAL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-275 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_REVAL` (from [ADEMPIERE.A_ASSET_REVAL](../../source/tables/adempiere.a_asset_reval.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_REVAL` (from [ADEMPIERE.A_ASSET_REVAL](../../source/data-model/a/a_asset_reval.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_REVAL` — [model page](../../target/silver/tables/adempiere__a_asset_reval.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,12 +48,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-192 | `ADEMPIERE__A_ASSET_REVAL`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-193 | `ADEMPIERE__A_ASSET_REVAL`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| BR-194 | `ADEMPIERE__A_ASSET_REVAL`.`POSTINGTYPE`: accepted_values ['A', 'B', 'E', 'R', 'S'] (from application code). | accepted_values ['A', 'B', 'E', 'R', 'S']: not run |
-| CON-1128 | `silver_ADEMPIERE.A_ASSET_REVAL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_COST_CHANGE`, `A_ASSET_ID`, `A_ASSET_REVAL_ID`, `A_CHANGE_ACUMULATED_DEPR`, `CREATED`, `CREATEDBY`, `DATEACCT`, `DOCACTION`, `DOCSTATUS`, `ISACTIVE`, `POSTINGTYPE`, `PROCESSED`, `PROCESSING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (17 columns): not run 17 |
-| CON-1973 | `silver_ADEMPIERE.A_ASSET_REVAL` has one row per `A_ASSET_REVAL_ID`. | unique: not run |
-| CON-3539 | `ADEMPIERE__A_ASSET_REVAL`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
+| CON-1669 | `silver_ADEMPIERE.A_ASSET_REVAL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ASSET_COST_CHANGE`, `A_ASSET_ID`, `A_ASSET_REVAL_ID`, `A_CHANGE_ACUMULATED_DEPR`, `CREATED`, `CREATEDBY`, `DATEACCT`, `DOCACTION`, `DOCSTATUS`, `ISACTIVE`, `POSTINGTYPE`, `PROCESSED`, `PROCESSING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (17 columns): not run 17 |
+| CON-192 | `ADEMPIERE__A_ASSET_REVAL`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-193 | `ADEMPIERE__A_ASSET_REVAL`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+| CON-194 | `ADEMPIERE__A_ASSET_REVAL`.`POSTINGTYPE`: accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical (from application code). | accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical: not run |
+| CON-2514 | `silver_ADEMPIERE.A_ASSET_REVAL` has one row per `A_ASSET_REVAL_ID`. | unique: not run |
+| CON-4080 | `ADEMPIERE__A_ASSET_REVAL`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
 
 ## Error handling
 
@@ -65,8 +67,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_reval-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

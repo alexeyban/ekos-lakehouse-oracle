@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b586f4
+version: 2.3f7891
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-545 ADEMPIERE__DD_ORDERLINE
 
+How `silver_ADEMPIERE.DD_ORDERLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-545 |
-| Input | `bronze_idem_ADEMPIERE.DD_ORDERLINE` (from [ADEMPIERE.DD_ORDERLINE](../../source/tables/adempiere.dd_orderline.md)) |
+| Input | `bronze_idem_ADEMPIERE.DD_ORDERLINE` (from [ADEMPIERE.DD_ORDERLINE](../../source/data-model/dd/dd_orderline.md)) |
 | Output | `silver_ADEMPIERE.DD_ORDERLINE` — [model page](../../target/silver/tables/adempiere__dd_orderline.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -41,23 +43,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1396 | `silver_ADEMPIERE.DD_ORDERLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_UOM_ID`, `DD_ORDERLINE_ID`, `DD_ORDER_ID`, `ISACTIVE`, `ISDESCRIPTION`, `ISINVOICED`, `LINE`, `M_LOCATORTO_ID`, `M_LOCATOR_ID`, `PROCESSED`, `QTYENTERED`, `QTYORDERED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (18 columns): not run 18 |
-| CON-2240 | `silver_ADEMPIERE.DD_ORDERLINE` has one row per `DD_ORDERLINE_ID`. | unique: not run |
-| CON-4652 | `ADEMPIERE__DD_ORDERLINE`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-4653 | `ADEMPIERE__DD_ORDERLINE`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
-| CON-4654 | `ADEMPIERE__DD_ORDERLINE`.`C_CAMPAIGN_ID` references ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID". | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID": not run |
-| CON-4655 | `ADEMPIERE__DD_ORDERLINE`.`C_CHARGE_ID` references ADEMPIERE__C_CHARGE."C_CHARGE_ID". | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID": not run |
-| CON-4656 | `ADEMPIERE__DD_ORDERLINE`.`C_PROJECT_ID` references ADEMPIERE__C_PROJECT."C_PROJECT_ID". | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID": not run |
-| CON-4657 | `ADEMPIERE__DD_ORDERLINE`.`C_UOM_ID` references ADEMPIERE__C_UOM."C_UOM_ID". | relationships → ADEMPIERE__C_UOM."C_UOM_ID": not run |
-| CON-4658 | `ADEMPIERE__DD_ORDERLINE`.`DD_ORDER_ID` references ADEMPIERE__DD_ORDER."DD_ORDER_ID". | relationships → ADEMPIERE__DD_ORDER."DD_ORDER_ID": not run |
-| CON-4659 | `ADEMPIERE__DD_ORDERLINE`.`M_ATTRIBUTESETINSTANCETO_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-4660 | `ADEMPIERE__DD_ORDERLINE`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-4661 | `ADEMPIERE__DD_ORDERLINE`.`M_LOCATORTO_ID` references ADEMPIERE__M_LOCATOR."M_LOCATOR_ID". | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID": not run |
-| CON-4662 | `ADEMPIERE__DD_ORDERLINE`.`M_LOCATOR_ID` references ADEMPIERE__M_LOCATOR."M_LOCATOR_ID". | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID": not run |
-| CON-4663 | `ADEMPIERE__DD_ORDERLINE`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-4664 | `ADEMPIERE__DD_ORDERLINE`.`M_SHIPPER_ID` references ADEMPIERE__M_SHIPPER."M_SHIPPER_ID". | relationships → ADEMPIERE__M_SHIPPER."M_SHIPPER_ID": not run |
-| CON-4665 | `ADEMPIERE__DD_ORDERLINE`.`USER1_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
-| CON-4666 | `ADEMPIERE__DD_ORDERLINE`.`USER2_ID` references ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID". | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID": not run |
+| CON-1937 | `silver_ADEMPIERE.DD_ORDERLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_UOM_ID`, `DD_ORDERLINE_ID`, `DD_ORDER_ID`, `ISACTIVE`, `ISDESCRIPTION`, `ISINVOICED`, `LINE`, `M_LOCATORTO_ID`, `M_LOCATOR_ID`, `PROCESSED`, `QTYENTERED`, `QTYORDERED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (18 columns): not run 18 |
+| CON-2781 | `silver_ADEMPIERE.DD_ORDERLINE` has one row per `DD_ORDERLINE_ID`. | unique: not run |
+
+- **15 foreign key rules** of one kind, like `ADEMPIERE__DD_ORDERLINE`.`AD_ORGTRX_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID" on `AD_ORGTRX_ID`, `C_ACTIVITY_ID`, `C_CAMPAIGN_ID`, `C_CHARGE_ID`, `C_PROJECT_ID`, `C_UOM_ID`, `DD_ORDER_ID`, `M_ATTRIBUTESETINSTANCETO_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `M_LOCATORTO_ID`, `M_LOCATOR_ID`, `M_PRODUCT_ID`, `M_SHIPPER_ID`, `USER1_ID`, `USER2_ID` (CON-5193 to CON-5207; tests: not run 15).
 
 ## Error handling
 
@@ -70,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__dd_orderline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

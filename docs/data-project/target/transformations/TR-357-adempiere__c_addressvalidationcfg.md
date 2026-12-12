@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.d20765
+version: 2.a4415c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-357 ADEMPIERE__C_ADDRESSVALIDATIONCFG
 
+How `silver_ADEMPIERE.C_ADDRESSVALIDATIONCFG` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-357 |
-| Input | `bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG` (from [ADEMPIERE.C_ADDRESSVALIDATIONCFG](../../source/tables/adempiere.c_addressvalidationcfg.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_ADDRESSVALIDATIONCFG` (from [ADEMPIERE.C_ADDRESSVALIDATIONCFG](../../source/data-model/c/c_addressvalidationcfg.md)) |
 | Output | `silver_ADEMPIERE.C_ADDRESSVALIDATIONCFG` — [model page](../../target/silver/tables/adempiere__c_addressvalidationcfg.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,12 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1209 | `silver_ADEMPIERE.C_ADDRESSVALIDATIONCFG`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ADDRESSVALIDATIONCFG_ID`, `HOSTADDRESS`, `HOSTPORT`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2053 | `silver_ADEMPIERE.C_ADDRESSVALIDATIONCFG` has one row per `C_ADDRESSVALIDATIONCFG_ID`. | unique: not run |
-| CON-3812 | `ADEMPIERE__C_ADDRESSVALIDATIONCFG`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-3813 | `ADEMPIERE__C_ADDRESSVALIDATIONCFG`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3814 | `ADEMPIERE__C_ADDRESSVALIDATIONCFG`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3815 | `ADEMPIERE__C_ADDRESSVALIDATIONCFG`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1750 | `silver_ADEMPIERE.C_ADDRESSVALIDATIONCFG`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ADDRESSVALIDATIONCFG_ID`, `HOSTADDRESS`, `HOSTPORT`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2594 | `silver_ADEMPIERE.C_ADDRESSVALIDATIONCFG` has one row per `C_ADDRESSVALIDATIONCFG_ID`. | unique: not run |
+| CON-4353 | `ADEMPIERE__C_ADDRESSVALIDATIONCFG`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
+| CON-4354 | `ADEMPIERE__C_ADDRESSVALIDATIONCFG`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-4355 | `ADEMPIERE__C_ADDRESSVALIDATIONCFG`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-4356 | `ADEMPIERE__C_ADDRESSVALIDATIONCFG`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_addressvalidationcfg-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

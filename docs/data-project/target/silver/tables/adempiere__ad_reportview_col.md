@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.4b15ef
+version: 2.02804d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_REPORTVIEW_COL
 
+The silver table `silver_ADEMPIERE.AD_REPORTVIEW_COL` holds the source table `ADEMPIERE.AD_REPORTVIEW_COL` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_REPORTVIEW_COL](../../../source/tables/adempiere.ad_reportview_col.md) |
+| Source | [ADEMPIERE.AD_REPORTVIEW_COL](../../../source/data-model/ad/ad_reportview_col.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_REPORTVIEW_COL` |
 | Relation | `silver_ADEMPIERE.AD_REPORTVIEW_COL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_REPORTVIEW_COL.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_REPORTVIEW_COL_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_REPORTVIEW_COL.AD_REPORTVIEW_COL_ID](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."ad_reportview_col_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.AD_CLIENT_ID](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.AD_ORG_ID](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.ISACTIVE](../../../source/tables/adempiere.ad_reportview_col.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.CREATED](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.CREATEDBY](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.UPDATED](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.UPDATEDBY](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."updatedby"` |
-| `AD_REPORTVIEW_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID" | [ADEMPIERE.AD_REPORTVIEW_COL.AD_REPORTVIEW_ID](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."ad_reportview_id"` |
-| `AD_COLUMN_ID` | `bigint` |  | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.AD_REPORTVIEW_COL.AD_COLUMN_ID](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."ad_column_id"` |
-| `FUNCTIONCOLUMN` | `varchar` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.FUNCTIONCOLUMN](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."functioncolumn"` |
-| `ISGROUPFUNCTION` | `boolean` |  | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.ISGROUPFUNCTION](../../../source/tables/adempiere.ad_reportview_col.md) | `CASE latest."isgroupfunction" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_REPORTVIEW_COL_UU` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW_COL.AD_REPORTVIEW_COL_UU](../../../source/tables/adempiere.ad_reportview_col.md) | `latest."ad_reportview_col_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_REPORTVIEW_COL_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_REPORTVIEW_COL.AD_REPORTVIEW_COL_ID](../../../source/data-model/ad/ad_reportview_col.md) | `latest."ad_reportview_col_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.AD_CLIENT_ID](../../../source/data-model/ad/ad_reportview_col.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.AD_ORG_ID](../../../source/data-model/ad/ad_reportview_col.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.ISACTIVE](../../../source/data-model/ad/ad_reportview_col.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.CREATED](../../../source/data-model/ad/ad_reportview_col.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.CREATEDBY](../../../source/data-model/ad/ad_reportview_col.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.UPDATED](../../../source/data-model/ad/ad_reportview_col.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.UPDATEDBY](../../../source/data-model/ad/ad_reportview_col.md) | `latest."updatedby"` |
+| `AD_REPORTVIEW_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID" | [ADEMPIERE.AD_REPORTVIEW_COL.AD_REPORTVIEW_ID](../../../source/data-model/ad/ad_reportview_col.md) | `latest."ad_reportview_id"` |
+| `AD_COLUMN_ID` | `bigint` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.AD_REPORTVIEW_COL.AD_COLUMN_ID](../../../source/data-model/ad/ad_reportview_col.md) | `latest."ad_column_id"` |
+| `FUNCTIONCOLUMN` | `varchar` | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.FUNCTIONCOLUMN](../../../source/data-model/ad/ad_reportview_col.md) | `latest."functioncolumn"` |
+| `ISGROUPFUNCTION` | `boolean` | not_null | [ADEMPIERE.AD_REPORTVIEW_COL.ISGROUPFUNCTION](../../../source/data-model/ad/ad_reportview_col.md) | `CASE latest."isgroupfunction" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_REPORTVIEW_COL_UU` | `varchar` |  | [ADEMPIERE.AD_REPORTVIEW_COL.AD_REPORTVIEW_COL_UU](../../../source/data-model/ad/ad_reportview_col.md) | `latest."ad_reportview_col_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_REPORTVIEW_COL_ID` | unique | primary-key | the source's primary key | — |
-| `AD_REPORTVIEW_COL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_REPORTVIEW_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_REPORTVIEW_ID` | relationships → ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID" | foreign-key | foreign key ADREPORTVIEW_COL | — |
-| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_ADREPORTVIEWCOL | — |
-| `FUNCTIONCOLUMN` | not_null | not-null | the source column is NOT NULL | — |
-| `ISGROUPFUNCTION` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_REPORTVIEW_COL_ID` | unique | primary-key | the source's primary key |
+| `AD_REPORTVIEW_COL_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_REPORTVIEW_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_REPORTVIEW_ID` | relationships → ADEMPIERE__AD_REPORTVIEW."AD_REPORTVIEW_ID" | foreign-key | foreign key ADREPORTVIEW_COL |
+| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_ADREPORTVIEWCOL |
+| `FUNCTIONCOLUMN` | not_null | not-null | the source column is NOT NULL |
+| `ISGROUPFUNCTION` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

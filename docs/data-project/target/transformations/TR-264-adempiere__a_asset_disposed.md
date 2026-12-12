@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.44cdd0
+version: 2.776e5d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-264 ADEMPIERE__A_ASSET_DISPOSED
 
+How `silver_ADEMPIERE.A_ASSET_DISPOSED` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-264 |
-| Input | `bronze_idem_ADEMPIERE.A_ASSET_DISPOSED` (from [ADEMPIERE.A_ASSET_DISPOSED](../../source/tables/adempiere.a_asset_disposed.md)) |
+| Input | `bronze_idem_ADEMPIERE.A_ASSET_DISPOSED` (from [ADEMPIERE.A_ASSET_DISPOSED](../../source/data-model/a/a_asset_disposed.md)) |
 | Output | `silver_ADEMPIERE.A_ASSET_DISPOSED` — [model page](../../target/silver/tables/adempiere__a_asset_disposed.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,34 +37,25 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `A_ASSET_DISPOSED_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `PROCESSED` = computed as `CASE "PROCESSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISAPPROVED` = computed as `CASE "ISAPPROVED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `ISDISPOSED` = computed as `CASE "ISDISPOSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `POSTED` = computed as `CASE "POSTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-16. (result) Pass through `A_ASSET_DISPOSED_ID`, `AD_CLIENT_ID`, `A_ASSET_ID`, `A_DISPOSED_DATE`, `A_DISPOSED_REASON`, `C_PERIOD_ID`, `CREATEDBY`, `DATEDOC`, `UPDATEDBY`, `UPDATED`, `DATEACCT`, `CREATED` and 21 more.
+9. 6 Y/N flags become booleans (`Y` true, `N` false): `PROCESSED`, `PROCESSING`, `ISACTIVE`, `ISAPPROVED`, `ISDISPOSED`, `POSTED`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `A_ASSET_DISPOSED_ID`, `AD_CLIENT_ID`, `A_ASSET_ID`, `A_DISPOSED_DATE`, `A_DISPOSED_REASON`, `C_PERIOD_ID`, `CREATEDBY`, `DATEDOC`, `UPDATEDBY`, `UPDATED`, `DATEACCT`, `CREATED` and 21 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-179 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_ACTIVATION_METHOD`: accepted_values ['AA'] (from application code). | accepted_values ['AA']: not run |
-| BR-180 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_ASSET_STATUS`: accepted_values ['AC', 'DI', 'DP', 'NW', 'PR', 'RE', 'SO'] (from application code). | accepted_values ['AC', 'DI', 'DP', 'NW', 'PR', 'RE', 'SO']: not run |
-| BR-181 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_DISPOSED_METHOD`: accepted_values ['C', 'C_', 'PD', 'PR', 'S', 'S_', 'T1', 'T2'] (from application code). | accepted_values ['C', 'C_', 'PD', 'PR', 'S', 'S_', 'T1', 'T2']: not run |
-| BR-182 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_DISPOSED_REASON`: accepted_values ['C', 'D', 'S', 'S1', 'S2', 'T'] (from application code). | accepted_values ['C', 'D', 'S', 'S1', 'S2', 'T']: not run |
-| BR-183 | `ADEMPIERE__A_ASSET_DISPOSED`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-184 | `ADEMPIERE__A_ASSET_DISPOSED`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| BR-185 | `ADEMPIERE__A_ASSET_DISPOSED`.`POSTINGTYPE`: accepted_values ['A', 'B', 'E', 'R', 'S'] (from application code). | accepted_values ['A', 'B', 'E', 'R', 'S']: not run |
-| CON-1117 | `silver_ADEMPIERE.A_ASSET_DISPOSED`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ACCUMULATED_DEPR`, `A_ACCUMULATED_DEPR_DELTA`, `A_ACTIVATION_METHOD`, `A_ASSET_DISPOSED_ID`, `A_ASSET_ID`, `A_DISPOSAL_AMT`, `A_DISPOSED_DATE`, `A_DISPOSED_METHOD`, `CREATED`, `CREATEDBY`, `DATEACCT`, `DATEDOC`, `DOCUMENTNO`, `EXPENSE`, `ISACTIVE`, `ISAPPROVED`, `POSTED`, `POSTINGTYPE`, `PROCESSED`, `PROCESSING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (24 columns): not run 24 |
-| CON-1962 | `silver_ADEMPIERE.A_ASSET_DISPOSED` has one row per `A_ASSET_DISPOSED_ID`. | unique: not run |
-| CON-3496 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
-| CON-3497 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_ASSET_TRADE_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID". | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID": not run |
-| CON-3498 | `ADEMPIERE__A_ASSET_DISPOSED`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-3499 | `ADEMPIERE__A_ASSET_DISPOSED`.`C_INVOICELINE_ID` references ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID". | relationships → ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID": not run |
-| CON-3500 | `ADEMPIERE__A_ASSET_DISPOSED`.`C_INVOICE_ID` references ADEMPIERE__C_INVOICE."C_INVOICE_ID". | relationships → ADEMPIERE__C_INVOICE."C_INVOICE_ID": not run |
-| CON-3501 | `ADEMPIERE__A_ASSET_DISPOSED`.`C_PERIOD_ID` references ADEMPIERE__C_PERIOD."C_PERIOD_ID". | relationships → ADEMPIERE__C_PERIOD."C_PERIOD_ID": not run |
+| CON-1658 | `silver_ADEMPIERE.A_ASSET_DISPOSED`: `AD_CLIENT_ID`, `AD_ORG_ID`, `A_ACCUMULATED_DEPR`, `A_ACCUMULATED_DEPR_DELTA`, `A_ACTIVATION_METHOD`, `A_ASSET_DISPOSED_ID`, `A_ASSET_ID`, `A_DISPOSAL_AMT`, `A_DISPOSED_DATE`, `A_DISPOSED_METHOD`, `CREATED`, `CREATEDBY`, `DATEACCT`, `DATEDOC`, `DOCUMENTNO`, `EXPENSE`, `ISACTIVE`, `ISAPPROVED`, `POSTED`, `POSTINGTYPE`, `PROCESSED`, `PROCESSING`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (24 columns): not run 24 |
+| CON-179 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_ACTIVATION_METHOD`: accepted values `AA` Activation (from application code). | accepted values `AA` Activation: not run |
+| CON-180 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_ASSET_STATUS`: accepted values `AC` Activated, `DI` Disposed, `DP` Depreciated, `NW` New, `PR` Preservation, `RE` Retired, `SO` Sold (from application code). | accepted values `AC` Activated, `DI` Disposed, `DP` Depreciated, `NW` New, `PR` Preservation, `RE` Retired, `SO` Sold: not run |
+| CON-181 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_DISPOSED_METHOD`: accepted values `C` Cash, `C_` Cash_, `PD` Partial Retirement, `PR` Preservation, `S` Simple, `S_` Simple_, `T1` Trade, `T2` Trade w/cash (from application code). | accepted values `C` Cash, `C_` Cash_, `PD` Partial Retirement, `PR` Preservation, `S` Simple, `S_` Simple_, `T1` Trade, `T2` Trade w/cash: not run |
+| CON-182 | `ADEMPIERE__A_ASSET_DISPOSED`.`A_DISPOSED_REASON`: accepted values `C` Charity, `D` Destroyed, `S` Scraped, `S1` Sold, `S2` Sold w/Trade, `T` Theft (from application code). | accepted values `C` Charity, `D` Destroyed, `S` Scraped, `S1` Sold, `S2` Sold w/Trade, `T` Theft: not run |
+| CON-183 | `ADEMPIERE__A_ASSET_DISPOSED`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-184 | `ADEMPIERE__A_ASSET_DISPOSED`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+| CON-185 | `ADEMPIERE__A_ASSET_DISPOSED`.`POSTINGTYPE`: accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical (from application code). | accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical: not run |
+| CON-2503 | `silver_ADEMPIERE.A_ASSET_DISPOSED` has one row per `A_ASSET_DISPOSED_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__A_ASSET_DISPOSED`.`A_ASSET_ID` references ADEMPIERE__A_ASSET."A_ASSET_ID" on `A_ASSET_ID`, `A_ASSET_TRADE_ID`, `C_DOCTYPE_ID`, `C_INVOICELINE_ID`, `C_INVOICE_ID`, `C_PERIOD_ID` (CON-4037 to CON-4042; tests: not run 6).
 
 ## Error handling
 
@@ -76,8 +69,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__a_asset_disposed-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

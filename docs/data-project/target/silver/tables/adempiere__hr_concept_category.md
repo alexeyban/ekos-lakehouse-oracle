@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.42193e
+version: 2.147cfa
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__HR_CONCEPT_CATEGORY
 
+The silver table `silver_ADEMPIERE.HR_CONCEPT_CATEGORY` holds the source table `ADEMPIERE.HR_CONCEPT_CATEGORY` cleaned and typed for use: 14 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.HR_CONCEPT_CATEGORY](../../../source/tables/adempiere.hr_concept_category.md) |
+| Source | [ADEMPIERE.HR_CONCEPT_CATEGORY](../../../source/data-model/hr/hr_concept_category.md) |
 | Bronze | `bronze_idem_ADEMPIERE.HR_CONCEPT_CATEGORY` |
 | Relation | `silver_ADEMPIERE.HR_CONCEPT_CATEGORY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__HR_CONCEPT_CATEGORY.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.NAME](../../../source/tables/adempiere.hr_concept_category.md) | `latest."name"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.AD_ORG_ID](../../../source/tables/adempiere.hr_concept_category.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.CREATED](../../../source/tables/adempiere.hr_concept_category.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.CREATEDBY](../../../source/tables/adempiere.hr_concept_category.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.HR_CONCEPT_CATEGORY.DESCRIPTION](../../../source/tables/adempiere.hr_concept_category.md) | `latest."description"` |
-| `HR_CONCEPT_ACCT` | `bigint` |  | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.HR_CONCEPT_CATEGORY.HR_CONCEPT_ACCT](../../../source/tables/adempiere.hr_concept_category.md) | `latest."hr_concept_acct"` |
-| `HR_CONCEPT_CATEGORY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.HR_CONCEPT_CATEGORY_ID](../../../source/tables/adempiere.hr_concept_category.md) | `latest."hr_concept_category_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.ISACTIVE](../../../source/tables/adempiere.hr_concept_category.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISDEFAULT` | `boolean` |  |  | [ADEMPIERE.HR_CONCEPT_CATEGORY.ISDEFAULT](../../../source/tables/adempiere.hr_concept_category.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.UPDATED](../../../source/tables/adempiere.hr_concept_category.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.UPDATEDBY](../../../source/tables/adempiere.hr_concept_category.md) | `latest."updatedby"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.AD_CLIENT_ID](../../../source/tables/adempiere.hr_concept_category.md) | `latest."ad_client_id"` |
-| `VALUE` | `varchar` |  |  | [ADEMPIERE.HR_CONCEPT_CATEGORY.VALUE](../../../source/tables/adempiere.hr_concept_category.md) | `latest."value"` |
-| `HR_CONCEPT_CATEGORY_UU` | `varchar` |  |  | [ADEMPIERE.HR_CONCEPT_CATEGORY.HR_CONCEPT_CATEGORY_UU](../../../source/tables/adempiere.hr_concept_category.md) | `latest."hr_concept_category_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `NAME` | `varchar` | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.NAME](../../../source/data-model/hr/hr_concept_category.md) | `latest."name"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.AD_ORG_ID](../../../source/data-model/hr/hr_concept_category.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.CREATED](../../../source/data-model/hr/hr_concept_category.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.CREATEDBY](../../../source/data-model/hr/hr_concept_category.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.HR_CONCEPT_CATEGORY.DESCRIPTION](../../../source/data-model/hr/hr_concept_category.md) | `latest."description"` |
+| `HR_CONCEPT_ACCT` | `bigint` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | [ADEMPIERE.HR_CONCEPT_CATEGORY.HR_CONCEPT_ACCT](../../../source/data-model/hr/hr_concept_category.md) | `latest."hr_concept_acct"` |
+| `HR_CONCEPT_CATEGORY_ID` | `bigint` | unique, not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.HR_CONCEPT_CATEGORY_ID](../../../source/data-model/hr/hr_concept_category.md) | `latest."hr_concept_category_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.ISACTIVE](../../../source/data-model/hr/hr_concept_category.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISDEFAULT` | `boolean` |  | [ADEMPIERE.HR_CONCEPT_CATEGORY.ISDEFAULT](../../../source/data-model/hr/hr_concept_category.md) | `CASE latest."isdefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.UPDATED](../../../source/data-model/hr/hr_concept_category.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.UPDATEDBY](../../../source/data-model/hr/hr_concept_category.md) | `latest."updatedby"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.HR_CONCEPT_CATEGORY.AD_CLIENT_ID](../../../source/data-model/hr/hr_concept_category.md) | `latest."ad_client_id"` |
+| `VALUE` | `varchar` |  | [ADEMPIERE.HR_CONCEPT_CATEGORY.VALUE](../../../source/data-model/hr/hr_concept_category.md) | `latest."value"` |
+| `HR_CONCEPT_CATEGORY_UU` | `varchar` |  | [ADEMPIERE.HR_CONCEPT_CATEGORY.HR_CONCEPT_CATEGORY_UU](../../../source/data-model/hr/hr_concept_category.md) | `latest."hr_concept_category_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `HR_CONCEPT_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key HRCONCEPT_HRCONCEPTCATEGORY | — |
-| `HR_CONCEPT_CATEGORY_ID` | unique | primary-key | the source's primary key | — |
-| `HR_CONCEPT_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `HR_CONCEPT_ACCT` | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID" | foreign-key | foreign key HRCONCEPT_HRCONCEPTCATEGORY |
+| `HR_CONCEPT_CATEGORY_ID` | unique | primary-key | the source's primary key |
+| `HR_CONCEPT_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

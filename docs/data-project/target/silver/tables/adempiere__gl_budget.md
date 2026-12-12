@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.fa4d91
+version: 2.b20c39
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__GL_BUDGET
 
+The silver table `silver_ADEMPIERE.GL_BUDGET` holds the source table `ADEMPIERE.GL_BUDGET` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.GL_BUDGET](../../../source/tables/adempiere.gl_budget.md) |
+| Source | [ADEMPIERE.GL_BUDGET](../../../source/data-model/gl/gl_budget.md) |
 | Bronze | `bronze_idem_ADEMPIERE.GL_BUDGET` |
 | Relation | `silver_ADEMPIERE.GL_BUDGET` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__GL_BUDGET.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `GL_BUDGET_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.GL_BUDGET.GL_BUDGET_ID](../../../source/tables/adempiere.gl_budget.md) | `latest."gl_budget_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.GL_BUDGET.AD_CLIENT_ID](../../../source/tables/adempiere.gl_budget.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.GL_BUDGET.AD_ORG_ID](../../../source/tables/adempiere.gl_budget.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.GL_BUDGET.ISACTIVE](../../../source/tables/adempiere.gl_budget.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.GL_BUDGET.CREATED](../../../source/tables/adempiere.gl_budget.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.GL_BUDGET.CREATEDBY](../../../source/tables/adempiere.gl_budget.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.GL_BUDGET.UPDATED](../../../source/tables/adempiere.gl_budget.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.GL_BUDGET.UPDATEDBY](../../../source/tables/adempiere.gl_budget.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.GL_BUDGET.NAME](../../../source/tables/adempiere.gl_budget.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.GL_BUDGET.DESCRIPTION](../../../source/tables/adempiere.gl_budget.md) | `latest."description"` |
-| `ISPRIMARY` | `boolean` |  | not_null | [ADEMPIERE.GL_BUDGET.ISPRIMARY](../../../source/tables/adempiere.gl_budget.md) | `CASE latest."isprimary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `BUDGETSTATUS` | `varchar` |  | accepted_values ['A', 'D'] | [ADEMPIERE.GL_BUDGET.BUDGETSTATUS](../../../source/tables/adempiere.gl_budget.md) | `latest."budgetstatus"` |
-| `GL_BUDGET_UU` | `varchar` |  |  | [ADEMPIERE.GL_BUDGET.GL_BUDGET_UU](../../../source/tables/adempiere.gl_budget.md) | `latest."gl_budget_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `GL_BUDGET_ID` | `bigint` | unique, not_null | [ADEMPIERE.GL_BUDGET.GL_BUDGET_ID](../../../source/data-model/gl/gl_budget.md) | `latest."gl_budget_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.GL_BUDGET.AD_CLIENT_ID](../../../source/data-model/gl/gl_budget.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.GL_BUDGET.AD_ORG_ID](../../../source/data-model/gl/gl_budget.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.GL_BUDGET.ISACTIVE](../../../source/data-model/gl/gl_budget.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.GL_BUDGET.CREATED](../../../source/data-model/gl/gl_budget.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.GL_BUDGET.CREATEDBY](../../../source/data-model/gl/gl_budget.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.GL_BUDGET.UPDATED](../../../source/data-model/gl/gl_budget.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.GL_BUDGET.UPDATEDBY](../../../source/data-model/gl/gl_budget.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.GL_BUDGET.NAME](../../../source/data-model/gl/gl_budget.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.GL_BUDGET.DESCRIPTION](../../../source/data-model/gl/gl_budget.md) | `latest."description"` |
+| `ISPRIMARY` | `boolean` | not_null | [ADEMPIERE.GL_BUDGET.ISPRIMARY](../../../source/data-model/gl/gl_budget.md) | `CASE latest."isprimary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `BUDGETSTATUS` | `varchar` | accepted values `A` Approved, `D` Draft | [ADEMPIERE.GL_BUDGET.BUDGETSTATUS](../../../source/data-model/gl/gl_budget.md) | `latest."budgetstatus"` |
+| `GL_BUDGET_UU` | `varchar` |  | [ADEMPIERE.GL_BUDGET.GL_BUDGET_UU](../../../source/data-model/gl/gl_budget.md) | `latest."gl_budget_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `GL_BUDGET_ID` | unique | primary-key | the source's primary key | — |
-| `GL_BUDGET_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISPRIMARY` | not_null | not-null | the source column is NOT NULL | — |
-| `BUDGETSTATUS` | accepted_values ['A', 'D'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `GL_BUDGET_ID` | unique | primary-key | the source's primary key |
+| `GL_BUDGET_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISPRIMARY` | not_null | not-null | the source column is NOT NULL |
+| `BUDGETSTATUS` | accepted values `A` Approved, `D` Draft | code-list | the application model's list (code-declared; the dictionary can add values) |
 
 ## SQL
 

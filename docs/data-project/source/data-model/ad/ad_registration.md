@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.66827f
+version: 2.bf87d0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_REGISTRATION
@@ -22,36 +22,36 @@ Application model: `org.compiere.model.X_AD_Registration`, access level 4 - Syst
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_registration_id` | numeric(10,0) | PK | yes | System Registration |  |  |  |
-| `ad_client_id` | numeric(10,0) | PK | yes | Tenant |  |  |  |
-| `ad_system_id` | numeric(10,0) | PK | yes | System | [AD_SYSTEM](../../../source/data-model/ad/ad_system.md) |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `isregistered` | character(1) |  | yes | Registered |  |  |  |
-| `record_id` | numeric(10,0) |  |  | Record ID |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `c_location_id` | numeric(10,0) |  |  | Address | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `isinproduction` | character(1) |  | yes | In Production |  |  |  |
-| `startproductiondate` | timestamp without time zone |  |  | Start Implementation/Production |  |  |  |
-| `isallowpublish` | character(1) |  | yes | Allowed to be Published |  |  |  |
-| `isallowstatistics` | character(1) |  | yes | Maintain Statistics |  |  |  |
-| `platforminfo` | character varying(255) |  |  | Platform Info |  |  |  |
-| `industryinfo` | character varying(255) |  |  | Industry Info |  |  |  |
-| `salesvolume` | numeric(10,0) |  |  | Sales Volume in 1.000 |  |  |  |
-| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `numberemployees` | numeric(10,0) |  |  | Employees |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `remote_host` | character varying(120) |  |  | Remote Host |  |  |  |
-| `remote_addr` | character varying(60) |  |  | Remote Addr |  |  |  |
-| `ad_registration_uu` | character varying(36) |  |  | AD_Registration_UU |  |  |  |
+26 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_registration_id` | System Registration | numeric(10,0) | PK | yes |  | System Registration |
+| `ad_client_id` | Tenant | numeric(10,0) | PK → [AD_SYSTEM](../../../source/data-model/ad/ad_system.md) | yes |  | Tenant for this installation. |
+| `ad_system_id` | System | numeric(10,0) | PK → [AD_SYSTEM](../../../source/data-model/ad/ad_system.md) | yes |  | System Definition |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `isregistered` | Registered | character(1) |  | yes | `Y` yes, `N` no | The application is registered.; default `'N'::bpchar` |
+| `record_id` | Record ID | numeric(10,0) |  |  |  | Direct internal record ID |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `c_location_id` | Address | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  | Location or Address |
+| `isinproduction` | In Production | character(1) |  | yes | `Y` yes, `N` no | The system is in production; default `'N'::bpchar` |
+| `startproductiondate` | Start Implementation/Production | timestamp without time zone |  |  |  | The day you started the implementation (if implementing) - or production (went life) with iDempiere |
+| `isallowpublish` | Allowed to be Published | character(1) |  | yes | `Y` yes, `N` no | You allow to publish the information, not just statistical summary info; default `'Y'::bpchar` |
+| `isallowstatistics` | Maintain Statistics | character(1) |  | yes | `Y` yes, `N` no | Maintain general statistics; default `'Y'::bpchar` |
+| `platforminfo` | Platform Info | character varying(255) |  |  |  | Information about Server and Tenant Platform |
+| `industryinfo` | Industry Info | character varying(255) |  |  |  | Information of the industry (e.g. professional service, distribution of furnitures, ..) |
+| `salesvolume` | Sales Volume in 1.000 | numeric(10,0) |  |  |  | Total Volume of Sales in Thousands of Currency; default `0` |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  | The Currency for this record |
+| `numberemployees` | Employees | numeric(10,0) |  |  |  | Number of employees; default `0` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `remote_host` | Remote Host | character varying(120) |  |  |  | Remote host Info |
+| `remote_addr` | Remote Addr | character varying(60) |  |  |  | Remote Address |
+| `ad_registration_uu` | AD_Registration_UU | character varying(36) |  |  |  | AD_Registration_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -114,8 +114,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_registration.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

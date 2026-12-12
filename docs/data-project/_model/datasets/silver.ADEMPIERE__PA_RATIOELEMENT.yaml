@@ -194,7 +194,7 @@ columns:
   - P
   rules:
   - id: DQ-14429
-    expression: RATIOOPERAND IN ('D', 'M', 'N', 'P')
+    expression: RATIOOPERAND is one of D Divide, M Multiply, N Minus, P Plus
     dimension: Validity
   - id: DQ-14430
     expression: RATIOOPERAND IS NOT NULL
@@ -216,7 +216,7 @@ columns:
   - X
   rules:
   - id: DQ-14427
-    expression: RATIOELEMENTTYPE IN ('A', 'C', 'R', 'X')
+    expression: RATIOELEMENTTYPE is one of A Account Value, C Constant, R Ratio, X Calculation
     dimension: Validity
   - id: DQ-14428
     expression: RATIOELEMENTTYPE IS NOT NULL
@@ -311,7 +311,7 @@ columns:
   - S
   rules:
   - id: DQ-14426
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PA_RATIOELEMENT.POSTINGTYPE

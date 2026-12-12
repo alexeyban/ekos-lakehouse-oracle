@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.e0f086
+version: 2.93ddd7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_STYLE
 
+The silver table `silver_ADEMPIERE.AD_STYLE` holds the source table `ADEMPIERE.AD_STYLE` cleaned and typed for use: 13 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_STYLE](../../../source/tables/adempiere.ad_style.md) |
+| Source | [ADEMPIERE.AD_STYLE](../../../source/data-model/ad/ad_style.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_STYLE` |
 | Relation | `silver_ADEMPIERE.AD_STYLE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_STYLE.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_STYLE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_style.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_STYLE.AD_ORG_ID](../../../source/tables/adempiere.ad_style.md) | `latest."ad_org_id"` |
-| `AD_STYLE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_STYLE.AD_STYLE_ID](../../../source/tables/adempiere.ad_style.md) | `latest."ad_style_id"` |
-| `AD_STYLE_UU` | `varchar` |  | not_null | [ADEMPIERE.AD_STYLE.AD_STYLE_UU](../../../source/tables/adempiere.ad_style.md) | `latest."ad_style_uu"` |
-| `CREATED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_STYLE.CREATED](../../../source/tables/adempiere.ad_style.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_STYLE.CREATEDBY](../../../source/tables/adempiere.ad_style.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_STYLE.DESCRIPTION](../../../source/tables/adempiere.ad_style.md) | `latest."description"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_STYLE.ISACTIVE](../../../source/tables/adempiere.ad_style.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_STYLE.NAME](../../../source/tables/adempiere.ad_style.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_STYLE.UPDATED](../../../source/tables/adempiere.ad_style.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_STYLE.UPDATEDBY](../../../source/tables/adempiere.ad_style.md) | `latest."updatedby"` |
-| `ENTITYTYPE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_STYLE.ENTITYTYPE](../../../source/tables/adempiere.ad_style.md) | `latest."entitytype"` |
-| `ISWRAPWITHSPAN` | `boolean` |  | not_null | [ADEMPIERE.AD_STYLE.ISWRAPWITHSPAN](../../../source/tables/adempiere.ad_style.md) | `CASE latest."iswrapwithspan" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_STYLE.AD_CLIENT_ID](../../../source/data-model/ad/ad_style.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_STYLE.AD_ORG_ID](../../../source/data-model/ad/ad_style.md) | `latest."ad_org_id"` |
+| `AD_STYLE_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_STYLE.AD_STYLE_ID](../../../source/data-model/ad/ad_style.md) | `latest."ad_style_id"` |
+| `AD_STYLE_UU` | `varchar` | not_null | [ADEMPIERE.AD_STYLE.AD_STYLE_UU](../../../source/data-model/ad/ad_style.md) | `latest."ad_style_uu"` |
+| `CREATED` | `timestamp(6)` |  | [ADEMPIERE.AD_STYLE.CREATED](../../../source/data-model/ad/ad_style.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_STYLE.CREATEDBY](../../../source/data-model/ad/ad_style.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_STYLE.DESCRIPTION](../../../source/data-model/ad/ad_style.md) | `latest."description"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_STYLE.ISACTIVE](../../../source/data-model/ad/ad_style.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_STYLE.NAME](../../../source/data-model/ad/ad_style.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_STYLE.UPDATED](../../../source/data-model/ad/ad_style.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_STYLE.UPDATEDBY](../../../source/data-model/ad/ad_style.md) | `latest."updatedby"` |
+| `ENTITYTYPE` | `varchar` | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_STYLE.ENTITYTYPE](../../../source/data-model/ad/ad_style.md) | `latest."entitytype"` |
+| `ISWRAPWITHSPAN` | `boolean` | not_null | [ADEMPIERE.AD_STYLE.ISWRAPWITHSPAN](../../../source/data-model/ad/ad_style.md) | `CASE latest."iswrapwithspan" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_STYLE_ID` | unique | primary-key | the source's primary key | — |
-| `AD_STYLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_STYLE_UU` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYTYPE_ADSTYLE | — |
-| `ISWRAPWITHSPAN` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_STYLE_ID` | unique | primary-key | the source's primary key |
+| `AD_STYLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_STYLE_UU` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYTYPE_ADSTYLE |
+| `ISWRAPWITHSPAN` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

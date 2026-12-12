@@ -94,7 +94,7 @@ columns:
   - T
   rules:
   - id: DQ-5366
-    expression: A_DISPOSED_REASON IN ('C', 'D', 'S', 'S1', 'S2', 'T')
+    expression: A_DISPOSED_REASON is one of C Charity, D Destroyed, S Scraped, S1 Sold, S2 Sold w/Trade, T Theft
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_DISPOSED.A_DISPOSED_REASON
@@ -279,7 +279,8 @@ columns:
   - T2
   rules:
   - id: DQ-5364
-    expression: A_DISPOSED_METHOD IN ('C', 'C_', 'PD', 'PR', 'S', 'S_', 'T1', 'T2')
+    expression: A_DISPOSED_METHOD is one of C Cash, C_ Cash_, PD Partial Retirement, PR Preservation, S Simple, S_ Simple_,
+      T1 Trade, T2 Trade w/cash
     dimension: Validity
   - id: DQ-5365
     expression: A_DISPOSED_METHOD IS NOT NULL
@@ -353,7 +354,8 @@ columns:
   - XL
   rules:
   - id: DQ-5375
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_DISPOSED.DOCACTION
@@ -380,7 +382,8 @@ columns:
   - WP
   rules:
   - id: DQ-5376
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_DISPOSED.DOCSTATUS
@@ -426,7 +429,7 @@ columns:
   - AA
   rules:
   - id: DQ-5354
-    expression: A_ACTIVATION_METHOD IN ('AA')
+    expression: A_ACTIVATION_METHOD is one of AA Activation
     dimension: Validity
   - id: DQ-5355
     expression: A_ACTIVATION_METHOD IS NOT NULL
@@ -475,7 +478,8 @@ columns:
   - SO
   rules:
   - id: DQ-5360
-    expression: A_ASSET_STATUS IN ('AC', 'DI', 'DP', 'NW', 'PR', 'RE', 'SO')
+    expression: A_ASSET_STATUS is one of AC Activated, DI Disposed, DP Depreciated, NW New, PR Preservation, RE Retired, SO
+      Sold
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_DISPOSED.A_ASSET_STATUS
@@ -540,7 +544,7 @@ columns:
   - S
   rules:
   - id: DQ-5382
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   - id: DQ-5383
     expression: POSTINGTYPE IS NOT NULL

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.fa59bd
+version: 2.4146a2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__PP_COST_COLLECTORMA
 
+The silver table `silver_ADEMPIERE.PP_COST_COLLECTORMA` holds the source table `ADEMPIERE.PP_COST_COLLECTORMA` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.PP_COST_COLLECTORMA](../../../source/tables/adempiere.pp_cost_collectorma.md) |
+| Source | [ADEMPIERE.PP_COST_COLLECTORMA](../../../source/data-model/pp/pp_cost_collectorma.md) |
 | Bronze | `bronze_idem_ADEMPIERE.PP_COST_COLLECTORMA` |
 | Relation | `silver_ADEMPIERE.PP_COST_COLLECTORMA` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PP_COST_COLLECTORMA.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.AD_CLIENT_ID](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.AD_ORG_ID](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.CREATED](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.CREATEDBY](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.ISACTIVE](../../../source/tables/adempiere.pp_cost_collectorma.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_ATTRIBUTESETINSTANCE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | [ADEMPIERE.PP_COST_COLLECTORMA.M_ATTRIBUTESETINSTANCE_ID](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."m_attributesetinstance_id"` |
-| `MOVEMENTQTY` | `decimal(38,10)` |  | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.MOVEMENTQTY](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."movementqty"` |
-| `PP_COST_COLLECTORMA_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.PP_COST_COLLECTORMA.PP_COST_COLLECTORMA_ID](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."pp_cost_collectorma_id"` |
-| `PP_COST_COLLECTOR_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__PP_COST_COLLECTOR."PP_COST_COLLECTOR_ID" | [ADEMPIERE.PP_COST_COLLECTORMA.PP_COST_COLLECTOR_ID](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."pp_cost_collector_id"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.UPDATED](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.UPDATEDBY](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."updatedby"` |
-| `PP_COST_COLLECTORMA_UU` | `varchar` |  |  | [ADEMPIERE.PP_COST_COLLECTORMA.PP_COST_COLLECTORMA_UU](../../../source/tables/adempiere.pp_cost_collectorma.md) | `latest."pp_cost_collectorma_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.AD_CLIENT_ID](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.AD_ORG_ID](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.CREATED](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.CREATEDBY](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.ISACTIVE](../../../source/data-model/pp/pp_cost_collectorma.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_ATTRIBUTESETINSTANCE_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | [ADEMPIERE.PP_COST_COLLECTORMA.M_ATTRIBUTESETINSTANCE_ID](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."m_attributesetinstance_id"` |
+| `MOVEMENTQTY` | `decimal(38,10)` | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.MOVEMENTQTY](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."movementqty"` |
+| `PP_COST_COLLECTORMA_ID` | `bigint` | unique, not_null | [ADEMPIERE.PP_COST_COLLECTORMA.PP_COST_COLLECTORMA_ID](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."pp_cost_collectorma_id"` |
+| `PP_COST_COLLECTOR_ID` | `bigint` | not_null, relationships → ADEMPIERE__PP_COST_COLLECTOR."PP_COST_COLLECTOR_ID" | [ADEMPIERE.PP_COST_COLLECTORMA.PP_COST_COLLECTOR_ID](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."pp_cost_collector_id"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.UPDATED](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.PP_COST_COLLECTORMA.UPDATEDBY](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."updatedby"` |
+| `PP_COST_COLLECTORMA_UU` | `varchar` |  | [ADEMPIERE.PP_COST_COLLECTORMA.PP_COST_COLLECTORMA_UU](../../../source/data-model/pp/pp_cost_collectorma.md) | `latest."pp_cost_collectorma_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `M_ATTRIBUTESETINSTANCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_ATTRIBUTESETINSTANCE_ID` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | foreign-key | foreign key MATTRIBUTESETINSTANCE_PPCOSTMA | — |
-| `MOVEMENTQTY` | not_null | not-null | the source column is NOT NULL | — |
-| `PP_COST_COLLECTORMA_ID` | unique | primary-key | the source's primary key | — |
-| `PP_COST_COLLECTORMA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `PP_COST_COLLECTOR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `PP_COST_COLLECTOR_ID` | relationships → ADEMPIERE__PP_COST_COLLECTOR."PP_COST_COLLECTOR_ID" | foreign-key | foreign key PPCOSTCOLLECTOR_PPCCMA | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `M_ATTRIBUTESETINSTANCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_ATTRIBUTESETINSTANCE_ID` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | foreign-key | foreign key MATTRIBUTESETINSTANCE_PPCOSTMA |
+| `MOVEMENTQTY` | not_null | not-null | the source column is NOT NULL |
+| `PP_COST_COLLECTORMA_ID` | unique | primary-key | the source's primary key |
+| `PP_COST_COLLECTORMA_ID` | not_null | not-null | the source column is NOT NULL |
+| `PP_COST_COLLECTOR_ID` | not_null | not-null | the source column is NOT NULL |
+| `PP_COST_COLLECTOR_ID` | relationships → ADEMPIERE__PP_COST_COLLECTOR."PP_COST_COLLECTOR_ID" | foreign-key | foreign key PPCOSTCOLLECTOR_PPCCMA |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

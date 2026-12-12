@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.864251
+version: 2.7aa6d8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_VAL_RULE
 
+The silver table `silver_ADEMPIERE.AD_VAL_RULE` holds the source table `ADEMPIERE.AD_VAL_RULE` cleaned and typed for use: 14 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_VAL_RULE](../../../source/tables/adempiere.ad_val_rule.md) |
+| Source | [ADEMPIERE.AD_VAL_RULE](../../../source/data-model/ad/ad_val_rule.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_VAL_RULE` |
 | Relation | `silver_ADEMPIERE.AD_VAL_RULE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_VAL_RULE.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_VAL_RULE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_VAL_RULE.AD_VAL_RULE_ID](../../../source/tables/adempiere.ad_val_rule.md) | `latest."ad_val_rule_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_VAL_RULE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_val_rule.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_VAL_RULE.AD_ORG_ID](../../../source/tables/adempiere.ad_val_rule.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_VAL_RULE.ISACTIVE](../../../source/tables/adempiere.ad_val_rule.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_VAL_RULE.CREATED](../../../source/tables/adempiere.ad_val_rule.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_VAL_RULE.CREATEDBY](../../../source/tables/adempiere.ad_val_rule.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_VAL_RULE.UPDATED](../../../source/tables/adempiere.ad_val_rule.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_VAL_RULE.UPDATEDBY](../../../source/tables/adempiere.ad_val_rule.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_VAL_RULE.NAME](../../../source/tables/adempiere.ad_val_rule.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_VAL_RULE.DESCRIPTION](../../../source/tables/adempiere.ad_val_rule.md) | `latest."description"` |
-| `TYPE` | `varchar` |  | accepted_values ['E', 'J', 'S'] | [ADEMPIERE.AD_VAL_RULE.TYPE](../../../source/tables/adempiere.ad_val_rule.md) | `latest."type"` |
-| `CODE` | `varchar` |  |  | [ADEMPIERE.AD_VAL_RULE.CODE](../../../source/tables/adempiere.ad_val_rule.md) | `latest."code"` |
-| `ENTITYTYPE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_VAL_RULE.ENTITYTYPE](../../../source/tables/adempiere.ad_val_rule.md) | `latest."entitytype"` |
-| `AD_VAL_RULE_UU` | `varchar` |  |  | [ADEMPIERE.AD_VAL_RULE.AD_VAL_RULE_UU](../../../source/tables/adempiere.ad_val_rule.md) | `latest."ad_val_rule_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_VAL_RULE_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_VAL_RULE.AD_VAL_RULE_ID](../../../source/data-model/ad/ad_val_rule.md) | `latest."ad_val_rule_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_VAL_RULE.AD_CLIENT_ID](../../../source/data-model/ad/ad_val_rule.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_VAL_RULE.AD_ORG_ID](../../../source/data-model/ad/ad_val_rule.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_VAL_RULE.ISACTIVE](../../../source/data-model/ad/ad_val_rule.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_VAL_RULE.CREATED](../../../source/data-model/ad/ad_val_rule.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_VAL_RULE.CREATEDBY](../../../source/data-model/ad/ad_val_rule.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_VAL_RULE.UPDATED](../../../source/data-model/ad/ad_val_rule.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_VAL_RULE.UPDATEDBY](../../../source/data-model/ad/ad_val_rule.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_VAL_RULE.NAME](../../../source/data-model/ad/ad_val_rule.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_VAL_RULE.DESCRIPTION](../../../source/data-model/ad/ad_val_rule.md) | `latest."description"` |
+| `TYPE` | `varchar` | accepted values `E` Java Script, `J` Java Language, `S` SQL | [ADEMPIERE.AD_VAL_RULE.TYPE](../../../source/data-model/ad/ad_val_rule.md) | `latest."type"` |
+| `CODE` | `varchar` |  | [ADEMPIERE.AD_VAL_RULE.CODE](../../../source/data-model/ad/ad_val_rule.md) | `latest."code"` |
+| `ENTITYTYPE` | `varchar` | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_VAL_RULE.ENTITYTYPE](../../../source/data-model/ad/ad_val_rule.md) | `latest."entitytype"` |
+| `AD_VAL_RULE_UU` | `varchar` |  | [ADEMPIERE.AD_VAL_RULE.AD_VAL_RULE_UU](../../../source/data-model/ad/ad_val_rule.md) | `latest."ad_val_rule_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_VAL_RULE_ID` | unique | primary-key | the source's primary key | — |
-| `AD_VAL_RULE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key VAL_RULECLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key VAL_RULEORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `TYPE` | accepted_values ['E', 'J', 'S'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADVALRULE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_VAL_RULE_ID` | unique | primary-key | the source's primary key |
+| `AD_VAL_RULE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key VAL_RULECLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key VAL_RULEORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `TYPE` | accepted values `E` Java Script, `J` Java Language, `S` SQL | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADVALRULE |
 
 ## SQL
 

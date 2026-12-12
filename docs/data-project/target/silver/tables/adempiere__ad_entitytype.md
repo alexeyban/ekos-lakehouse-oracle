@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.47affe
+version: 2.631cdf
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_ENTITYTYPE
 
+The silver table `silver_ADEMPIERE.AD_ENTITYTYPE` holds the source table `ADEMPIERE.AD_ENTITYTYPE` cleaned and typed for use: 17 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_ENTITYTYPE](../../../source/tables/adempiere.ad_entitytype.md) |
+| Source | [ADEMPIERE.AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_ENTITYTYPE` |
 | Relation | `silver_ADEMPIERE.AD_ENTITYTYPE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_ENTITYTYPE.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `ENTITYTYPE` | `varchar` |  | unique, not_null | [ADEMPIERE.AD_ENTITYTYPE.ENTITYTYPE](../../../source/tables/adempiere.ad_entitytype.md) | `latest."entitytype"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_ENTITYTYPE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_entitytype.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_ENTITYTYPE.AD_ORG_ID](../../../source/tables/adempiere.ad_entitytype.md) | `latest."ad_org_id"` |
-| `AD_ENTITYTYPE_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_ENTITYTYPE.AD_ENTITYTYPE_ID](../../../source/tables/adempiere.ad_entitytype.md) | `latest."ad_entitytype_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_ENTITYTYPE.ISACTIVE](../../../source/tables/adempiere.ad_entitytype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_ENTITYTYPE.CREATED](../../../source/tables/adempiere.ad_entitytype.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_ENTITYTYPE.CREATEDBY](../../../source/tables/adempiere.ad_entitytype.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_ENTITYTYPE.UPDATED](../../../source/tables/adempiere.ad_entitytype.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_ENTITYTYPE.UPDATEDBY](../../../source/tables/adempiere.ad_entitytype.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_ENTITYTYPE.NAME](../../../source/tables/adempiere.ad_entitytype.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_ENTITYTYPE.DESCRIPTION](../../../source/tables/adempiere.ad_entitytype.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.AD_ENTITYTYPE.HELP](../../../source/tables/adempiere.ad_entitytype.md) | `latest."help"` |
-| `VERSION` | `varchar` |  |  | [ADEMPIERE.AD_ENTITYTYPE.VERSION](../../../source/tables/adempiere.ad_entitytype.md) | `latest."version"` |
-| `MODELPACKAGE` | `varchar` |  |  | [ADEMPIERE.AD_ENTITYTYPE.MODELPACKAGE](../../../source/tables/adempiere.ad_entitytype.md) | `latest."modelpackage"` |
-| `CLASSPATH` | `varchar` |  |  | [ADEMPIERE.AD_ENTITYTYPE.CLASSPATH](../../../source/tables/adempiere.ad_entitytype.md) | `latest."classpath"` |
-| `PROCESSING` | `boolean` |  |  | [ADEMPIERE.AD_ENTITYTYPE.PROCESSING](../../../source/tables/adempiere.ad_entitytype.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_ENTITYTYPE_UU` | `varchar` |  |  | [ADEMPIERE.AD_ENTITYTYPE.AD_ENTITYTYPE_UU](../../../source/tables/adempiere.ad_entitytype.md) | `latest."ad_entitytype_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `ENTITYTYPE` | `varchar` | unique, not_null | [ADEMPIERE.AD_ENTITYTYPE.ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | `latest."entitytype"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_ENTITYTYPE.AD_CLIENT_ID](../../../source/data-model/ad/ad_entitytype.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_ENTITYTYPE.AD_ORG_ID](../../../source/data-model/ad/ad_entitytype.md) | `latest."ad_org_id"` |
+| `AD_ENTITYTYPE_ID` | `bigint` | not_null | [ADEMPIERE.AD_ENTITYTYPE.AD_ENTITYTYPE_ID](../../../source/data-model/ad/ad_entitytype.md) | `latest."ad_entitytype_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_ENTITYTYPE.ISACTIVE](../../../source/data-model/ad/ad_entitytype.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_ENTITYTYPE.CREATED](../../../source/data-model/ad/ad_entitytype.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_ENTITYTYPE.CREATEDBY](../../../source/data-model/ad/ad_entitytype.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_ENTITYTYPE.UPDATED](../../../source/data-model/ad/ad_entitytype.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_ENTITYTYPE.UPDATEDBY](../../../source/data-model/ad/ad_entitytype.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_ENTITYTYPE.NAME](../../../source/data-model/ad/ad_entitytype.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_ENTITYTYPE.DESCRIPTION](../../../source/data-model/ad/ad_entitytype.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.AD_ENTITYTYPE.HELP](../../../source/data-model/ad/ad_entitytype.md) | `latest."help"` |
+| `VERSION` | `varchar` |  | [ADEMPIERE.AD_ENTITYTYPE.VERSION](../../../source/data-model/ad/ad_entitytype.md) | `latest."version"` |
+| `MODELPACKAGE` | `varchar` |  | [ADEMPIERE.AD_ENTITYTYPE.MODELPACKAGE](../../../source/data-model/ad/ad_entitytype.md) | `latest."modelpackage"` |
+| `CLASSPATH` | `varchar` |  | [ADEMPIERE.AD_ENTITYTYPE.CLASSPATH](../../../source/data-model/ad/ad_entitytype.md) | `latest."classpath"` |
+| `PROCESSING` | `boolean` |  | [ADEMPIERE.AD_ENTITYTYPE.PROCESSING](../../../source/data-model/ad/ad_entitytype.md) | `CASE latest."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_ENTITYTYPE_UU` | `varchar` |  | [ADEMPIERE.AD_ENTITYTYPE.AD_ENTITYTYPE_UU](../../../source/data-model/ad/ad_entitytype.md) | `latest."ad_entitytype_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `ENTITYTYPE` | unique | primary-key | the source's primary key | — |
-| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ENTITYTYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `ENTITYTYPE` | unique | primary-key | the source's primary key |
+| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ENTITYTYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

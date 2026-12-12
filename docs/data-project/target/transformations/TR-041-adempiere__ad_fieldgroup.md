@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.15f178
+version: 2.fb2ec5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-041 ADEMPIERE__AD_FIELDGROUP
 
+How `silver_ADEMPIERE.AD_FIELDGROUP` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-041 |
-| Input | `bronze_idem_ADEMPIERE.AD_FIELDGROUP` (from [ADEMPIERE.AD_FIELDGROUP](../../source/tables/adempiere.ad_fieldgroup.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_FIELDGROUP` (from [ADEMPIERE.AD_FIELDGROUP](../../source/data-model/ad/ad_fieldgroup.md)) |
 | Output | `silver_ADEMPIERE.AD_FIELDGROUP` — [model page](../../target/silver/tables/adempiere__ad_fieldgroup.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-030 | `ADEMPIERE__AD_FIELDGROUP`.`FIELDGROUPTYPE`: accepted_values ['C', 'D', 'L', 'T'] (from application code). | accepted_values ['C', 'D', 'L', 'T']: not run |
-| CON-1740 | `silver_ADEMPIERE.AD_FIELDGROUP` has one row per `AD_FIELDGROUP_ID`. | unique: not run |
-| CON-2680 | `ADEMPIERE__AD_FIELDGROUP`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-894 | `silver_ADEMPIERE.AD_FIELDGROUP`: `AD_CLIENT_ID`, `AD_FIELDGROUP_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-030 | `ADEMPIERE__AD_FIELDGROUP`.`FIELDGROUPTYPE`: accepted values `C` Collapse, `D` Do Nothing, `L` Label, `T` Tab (from application code). | accepted values `C` Collapse, `D` Do Nothing, `L` Label, `T` Tab: not run |
+| CON-1435 | `silver_ADEMPIERE.AD_FIELDGROUP`: `AD_CLIENT_ID`, `AD_FIELDGROUP_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2281 | `silver_ADEMPIERE.AD_FIELDGROUP` has one row per `AD_FIELDGROUP_ID`. | unique: not run |
+| CON-3221 | `ADEMPIERE__AD_FIELDGROUP`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_fieldgroup-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

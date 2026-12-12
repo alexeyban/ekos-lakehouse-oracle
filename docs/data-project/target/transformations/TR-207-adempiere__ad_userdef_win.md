@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.9c40f0
+version: 2.fbee2b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-207 ADEMPIERE__AD_USERDEF_WIN
 
+How `silver_ADEMPIERE.AD_USERDEF_WIN` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-207 |
-| Input | `bronze_idem_ADEMPIERE.AD_USERDEF_WIN` (from [ADEMPIERE.AD_USERDEF_WIN](../../source/tables/adempiere.ad_userdef_win.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_USERDEF_WIN` (from [ADEMPIERE.AD_USERDEF_WIN](../../source/data-model/ad/ad_userdef_win.md)) |
 | Output | `silver_ADEMPIERE.AD_USERDEF_WIN` — [model page](../../target/silver/tables/adempiere__ad_userdef_win.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,12 +48,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1060 | `silver_ADEMPIERE.AD_USERDEF_WIN`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USERDEF_WIN_ID`, `AD_WINDOW_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `ISREADONLY`, `ISUSERUPDATEABLE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-1905 | `silver_ADEMPIERE.AD_USERDEF_WIN` has one row per `AD_USERDEF_WIN_ID`. | unique: not run |
-| CON-3246 | `ADEMPIERE__AD_USERDEF_WIN`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-3247 | `ADEMPIERE__AD_USERDEF_WIN`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-3248 | `ADEMPIERE__AD_USERDEF_WIN`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3249 | `ADEMPIERE__AD_USERDEF_WIN`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
+| CON-1601 | `silver_ADEMPIERE.AD_USERDEF_WIN`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USERDEF_WIN_ID`, `AD_WINDOW_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `ISREADONLY`, `ISUSERUPDATEABLE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2446 | `silver_ADEMPIERE.AD_USERDEF_WIN` has one row per `AD_USERDEF_WIN_ID`. | unique: not run |
+| CON-3787 | `ADEMPIERE__AD_USERDEF_WIN`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
+| CON-3788 | `ADEMPIERE__AD_USERDEF_WIN`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
+| CON-3789 | `ADEMPIERE__AD_USERDEF_WIN`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-3790 | `ADEMPIERE__AD_USERDEF_WIN`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
 
 ## Error handling
 
@@ -64,8 +66,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_userdef_win-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

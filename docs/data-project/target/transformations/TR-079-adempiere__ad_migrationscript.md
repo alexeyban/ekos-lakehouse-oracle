@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.81343a
+version: 2.27b49b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-079 ADEMPIERE__AD_MIGRATIONSCRIPT
 
+How `silver_ADEMPIERE.AD_MIGRATIONSCRIPT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-079 |
-| Input | `bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT` (from [ADEMPIERE.AD_MIGRATIONSCRIPT](../../source/tables/adempiere.ad_migrationscript.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_MIGRATIONSCRIPT` (from [ADEMPIERE.AD_MIGRATIONSCRIPT](../../source/data-model/ad/ad_migrationscript.md)) |
 | Output | `silver_ADEMPIERE.AD_MIGRATIONSCRIPT` — [model page](../../target/silver/tables/adempiere__ad_migrationscript.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -39,9 +41,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-044 | `ADEMPIERE__AD_MIGRATIONSCRIPT`.`STATUS`: accepted_values ['CO', 'ER', 'IP'] (from application code). | accepted_values ['CO', 'ER', 'IP']: not run |
-| CON-1778 | `silver_ADEMPIERE.AD_MIGRATIONSCRIPT` has one row per `AD_MIGRATIONSCRIPT_ID`. | unique: not run |
-| CON-932 | `silver_ADEMPIERE.AD_MIGRATIONSCRIPT`: `AD_CLIENT_ID`, `AD_MIGRATIONSCRIPT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `FILENAME`, `ISACTIVE`, `ISAPPLY`, `NAME`, `PROJECTNAME`, `RELEASENO`, `STATUS`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-044 | `ADEMPIERE__AD_MIGRATIONSCRIPT`.`STATUS`: accepted values `CO` Completed, `ER` Error, `IP` In Progress (from application code). | accepted values `CO` Completed, `ER` Error, `IP` In Progress: not run |
+| CON-1473 | `silver_ADEMPIERE.AD_MIGRATIONSCRIPT`: `AD_CLIENT_ID`, `AD_MIGRATIONSCRIPT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `FILENAME`, `ISACTIVE`, `ISAPPLY`, `NAME`, `PROJECTNAME`, `RELEASENO`, `STATUS`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2319 | `silver_ADEMPIERE.AD_MIGRATIONSCRIPT` has one row per `AD_MIGRATIONSCRIPT_ID`. | unique: not run |
 
 ## Error handling
 
@@ -55,8 +57,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_migrationscript-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

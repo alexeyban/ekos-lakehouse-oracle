@@ -6,11 +6,11 @@ doc_id: SA-DEPL
 purpose: "Where each container runs and how it is deployed."
 owner: "Solution Architect"
 status: generated
-version: 1.911f33
+version: 2.38c8b5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Deployment
@@ -34,8 +34,7 @@ Files read: `../testbed/docker-compose.oracle.yml`, `../src/ekos-lakehouse/deplo
 
 **Named volumes:** `oracle-xe-data` (../testbed/docker-compose.oracle.yml), `lh-pg-data` (../src/ekos-lakehouse/deploy/docker-compose.lakehouse.yml), `lh-s3-data` (../src/ekos-lakehouse/deploy/docker-compose.lakehouse.yml)
 
-## Environments
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="deployment-topology" -->
-_Production topology: hosts or cloud services, network zones, scaling, who can deploy._
+<!-- Production topology: hosts or cloud services, network zones, scaling, who can deploy. -->
 <!-- /ekos:manual -->

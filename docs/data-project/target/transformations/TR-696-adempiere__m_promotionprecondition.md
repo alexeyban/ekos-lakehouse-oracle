@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c733ba
+version: 2.2a29c1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-696 ADEMPIERE__M_PROMOTIONPRECONDITION
 
+How `silver_ADEMPIERE.M_PROMOTIONPRECONDITION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-696 |
-| Input | `bronze_idem_ADEMPIERE.M_PROMOTIONPRECONDITION` (from [ADEMPIERE.M_PROMOTIONPRECONDITION](../../source/tables/adempiere.m_promotionprecondition.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_PROMOTIONPRECONDITION` (from [ADEMPIERE.M_PROMOTIONPRECONDITION](../../source/data-model/m/m_promotionprecondition.md)) |
 | Output | `silver_ADEMPIERE.M_PROMOTIONPRECONDITION` — [model page](../../target/silver/tables/adempiere__m_promotionprecondition.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,14 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1546 | `silver_ADEMPIERE.M_PROMOTIONPRECONDITION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_PROMOTIONPRECONDITION_ID`, `M_PROMOTION_ID`, `SEQNO`, `STARTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2389 | `silver_ADEMPIERE.M_PROMOTIONPRECONDITION` has one row per `M_PROMOTIONPRECONDITION_ID`. | unique: not run |
-| CON-5340 | `ADEMPIERE__M_PROMOTIONPRECONDITION`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID". | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID": not run |
-| CON-5341 | `ADEMPIERE__M_PROMOTIONPRECONDITION`.`C_BPARTNER_ID` references ADEMPIERE__C_BPARTNER."C_BPARTNER_ID". | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID": not run |
-| CON-5342 | `ADEMPIERE__M_PROMOTIONPRECONDITION`.`C_BP_GROUP_ID` references ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID". | relationships → ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID": not run |
-| CON-5343 | `ADEMPIERE__M_PROMOTIONPRECONDITION`.`M_PRICELIST_ID` references ADEMPIERE__M_PRICELIST."M_PRICELIST_ID". | relationships → ADEMPIERE__M_PRICELIST."M_PRICELIST_ID": not run |
-| CON-5344 | `ADEMPIERE__M_PROMOTIONPRECONDITION`.`M_PROMOTION_ID` references ADEMPIERE__M_PROMOTION."M_PROMOTION_ID". | relationships → ADEMPIERE__M_PROMOTION."M_PROMOTION_ID": not run |
-| CON-5345 | `ADEMPIERE__M_PROMOTIONPRECONDITION`.`M_WAREHOUSE_ID` references ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID". | relationships → ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID": not run |
+| CON-2087 | `silver_ADEMPIERE.M_PROMOTIONPRECONDITION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `M_PROMOTIONPRECONDITION_ID`, `M_PROMOTION_ID`, `SEQNO`, `STARTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2930 | `silver_ADEMPIERE.M_PROMOTIONPRECONDITION` has one row per `M_PROMOTIONPRECONDITION_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__M_PROMOTIONPRECONDITION`.`C_ACTIVITY_ID` references ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID" on `C_ACTIVITY_ID`, `C_BPARTNER_ID`, `C_BP_GROUP_ID`, `M_PRICELIST_ID`, `M_PROMOTION_ID`, `M_WAREHOUSE_ID` (CON-5881 to CON-5886; tests: not run 6).
 
 ## Error handling
 
@@ -63,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_promotionprecondition-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

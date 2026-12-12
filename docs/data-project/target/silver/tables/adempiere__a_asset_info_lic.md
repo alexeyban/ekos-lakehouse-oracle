@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.b104b5
+version: 2.64e6dc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__A_ASSET_INFO_LIC
 
+The silver table `silver_ADEMPIERE.A_ASSET_INFO_LIC` holds the source table `ADEMPIERE.A_ASSET_INFO_LIC` cleaned and typed for use: 17 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.A_ASSET_INFO_LIC](../../../source/tables/adempiere.a_asset_info_lic.md) |
+| Source | [ADEMPIERE.A_ASSET_INFO_LIC](../../../source/data-model/a/a_asset_info_lic.md) |
 | Bronze | `bronze_idem_ADEMPIERE.A_ASSET_INFO_LIC` |
 | Relation | `silver_ADEMPIERE.A_ASSET_INFO_LIC` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__A_ASSET_INFO_LIC.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `A_ASSET_INFO_LIC_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.A_ASSET_INFO_LIC.A_ASSET_INFO_LIC_ID](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."a_asset_info_lic_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.AD_CLIENT_ID](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.AD_ORG_ID](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."ad_org_id"` |
-| `A_LICENSE_FEE` | `decimal(38,10)` |  |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_LICENSE_FEE](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."a_license_fee"` |
-| `A_RENEWAL_DATE` | `timestamp(6)` |  |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_RENEWAL_DATE](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."a_renewal_date"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.CREATED](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."created"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.ISACTIVE](../../../source/tables/adempiere.a_asset_info_lic.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.UPDATED](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.UPDATEDBY](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."updatedby"` |
-| `TEXT` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_LIC.TEXT](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."text"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.CREATEDBY](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."createdby"` |
-| `A_STATE` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_STATE](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."a_state"` |
-| `A_LICENSE_NO` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_LICENSE_NO](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."a_license_no"` |
-| `A_ISSUING_AGENCY` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_ISSUING_AGENCY](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."a_issuing_agency"` |
-| `A_ASSET_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | [ADEMPIERE.A_ASSET_INFO_LIC.A_ASSET_ID](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."a_asset_id"` |
-| `A_ASSET_INFO_LIC_UU` | `varchar` |  |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_ASSET_INFO_LIC_UU](../../../source/tables/adempiere.a_asset_info_lic.md) | `latest."a_asset_info_lic_uu"` |
-| `PROCESSED` | `boolean` |  |  | [ADEMPIERE.A_ASSET_INFO_LIC.PROCESSED](../../../source/tables/adempiere.a_asset_info_lic.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `A_ASSET_INFO_LIC_ID` | `bigint` | unique, not_null | [ADEMPIERE.A_ASSET_INFO_LIC.A_ASSET_INFO_LIC_ID](../../../source/data-model/a/a_asset_info_lic.md) | `latest."a_asset_info_lic_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.AD_CLIENT_ID](../../../source/data-model/a/a_asset_info_lic.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.AD_ORG_ID](../../../source/data-model/a/a_asset_info_lic.md) | `latest."ad_org_id"` |
+| `A_LICENSE_FEE` | `decimal(38,10)` |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_LICENSE_FEE](../../../source/data-model/a/a_asset_info_lic.md) | `latest."a_license_fee"` |
+| `A_RENEWAL_DATE` | `timestamp(6)` |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_RENEWAL_DATE](../../../source/data-model/a/a_asset_info_lic.md) | `latest."a_renewal_date"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.CREATED](../../../source/data-model/a/a_asset_info_lic.md) | `latest."created"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.ISACTIVE](../../../source/data-model/a/a_asset_info_lic.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.UPDATED](../../../source/data-model/a/a_asset_info_lic.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.UPDATEDBY](../../../source/data-model/a/a_asset_info_lic.md) | `latest."updatedby"` |
+| `TEXT` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_LIC.TEXT](../../../source/data-model/a/a_asset_info_lic.md) | `latest."text"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.A_ASSET_INFO_LIC.CREATEDBY](../../../source/data-model/a/a_asset_info_lic.md) | `latest."createdby"` |
+| `A_STATE` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_STATE](../../../source/data-model/a/a_asset_info_lic.md) | `latest."a_state"` |
+| `A_LICENSE_NO` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_LICENSE_NO](../../../source/data-model/a/a_asset_info_lic.md) | `latest."a_license_no"` |
+| `A_ISSUING_AGENCY` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_ISSUING_AGENCY](../../../source/data-model/a/a_asset_info_lic.md) | `latest."a_issuing_agency"` |
+| `A_ASSET_ID` | `bigint` | not_null, relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | [ADEMPIERE.A_ASSET_INFO_LIC.A_ASSET_ID](../../../source/data-model/a/a_asset_info_lic.md) | `latest."a_asset_id"` |
+| `A_ASSET_INFO_LIC_UU` | `varchar` |  | [ADEMPIERE.A_ASSET_INFO_LIC.A_ASSET_INFO_LIC_UU](../../../source/data-model/a/a_asset_info_lic.md) | `latest."a_asset_info_lic_uu"` |
+| `PROCESSED` | `boolean` |  | [ADEMPIERE.A_ASSET_INFO_LIC.PROCESSED](../../../source/data-model/a/a_asset_info_lic.md) | `CASE latest."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `A_ASSET_INFO_LIC_ID` | unique | primary-key | the source's primary key | — |
-| `A_ASSET_INFO_LIC_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `A_ASSET_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `A_ASSET_ID` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | foreign-key | foreign key AASSET_AASSETINFOLIC | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `A_ASSET_INFO_LIC_ID` | unique | primary-key | the source's primary key |
+| `A_ASSET_INFO_LIC_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `A_ASSET_ID` | not_null | not-null | the source column is NOT NULL |
+| `A_ASSET_ID` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | foreign-key | foreign key AASSET_AASSETINFOLIC |
 
 ## SQL
 

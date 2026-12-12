@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.7a661b
+version: 2.fc3780
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PACKAGE_UUID_MAP
@@ -22,22 +22,26 @@ Application model: `org.compiere.model.X_AD_Package_UUID_Map`, access level 2 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_package_uuid_map_id` | numeric(10,0) | PK | yes | UUID Mapping |  |  |  |
-| `ad_package_uuid_map_uu` | character varying(36) |  | yes | AD_Package_UUID_Map_UU |  |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `source_uuid` | character varying(36) |  | yes | Source UUID |  |  |  |
-| `target_uuid` | character varying(36) |  | yes | Target UUID |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+required: yes (all 12 rows).
+
+| column | business name | type | key | notes |
+|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | Organizational entity within tenant |
+| `ad_package_uuid_map_id` | UUID Mapping | numeric(10,0) | PK | UUID Mapping between tenant |
+| `ad_package_uuid_map_uu` | AD_Package_UUID_Map_UU | character varying(36) |  | AD_Package_UUID_Map_UU |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | Database Table information |
+| `created` | Created | timestamp without time zone |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | User who created this records |
+| `isactive` | Active | character(1) |  | The record is active in the system; default `'Y'::bpchar` |
+| `source_uuid` | Source UUID | character varying(36) |  | UUID from the source tenant |
+| `target_uuid` | Target UUID | character varying(36) |  | New UUID created by the pack in tenant |
+| `updated` | Updated | timestamp without time zone |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | User who updated this records |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -82,26 +86,29 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 31 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | SOURCE_UUID | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | SOURCE_UUID | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | AD_PACKAGE_UUID_MAP_UU | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_constraint` |  | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | AD_PACKAGE_UUID_MAP_UU | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | TARGET_UUID | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | AD_PACKAGE_UUID_MAP_UU | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | TARGET_UUID | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_constraint` |  | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | SOURCE_UUID | IDEMPIERE-3862 |
+release: i7.1z (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-3862 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2020-08-04T01:00 | `add_column` | tmp_col_3_tmp |
+| 2020-08-04T01:00 | `modify_column` | SOURCE_UUID |
+| 2020-08-04T01:00 | `add_column` | tmp_col_2_tmp |
+| 2020-08-04T01:00 | `modify_column` | SOURCE_UUID |
+| 2020-08-04T01:00 | `modify_column` | AD_PACKAGE_UUID_MAP_UU |
+| 2020-08-04T01:00 | `add_constraint` |  |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_1_tmp |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_3_tmp |
+| 2020-08-04T01:00 | `modify_column` | AD_PACKAGE_UUID_MAP_UU |
+| 2020-08-04T01:00 | `modify_column` | TARGET_UUID |
+| 2020-08-04T01:00 | `modify_column` | AD_PACKAGE_UUID_MAP_UU |
+| 2020-08-04T01:00 | `add_column` | tmp_col_1_tmp |
+| 2020-08-04T01:00 | `modify_column` | TARGET_UUID |
+| 2020-08-04T01:00 | `drop_constraint` |  |
+| 2020-08-04T01:00 | `modify_column` | SOURCE_UUID |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_package_uuid_map.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

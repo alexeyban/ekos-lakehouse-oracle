@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.532bc6
+version: 2.6c35e5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__ASP_MODULE
 
+The silver table `silver_ADEMPIERE.ASP_MODULE` holds the source table `ADEMPIERE.ASP_MODULE` cleaned and typed for use: 13 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.ASP_MODULE](../../../source/tables/adempiere.asp_module.md) |
+| Source | [ADEMPIERE.ASP_MODULE](../../../source/data-model/asp/asp_module.md) |
 | Bronze | `bronze_idem_ADEMPIERE.ASP_MODULE` |
 | Relation | `silver_ADEMPIERE.ASP_MODULE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__ASP_MODULE.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.ASP_MODULE.AD_CLIENT_ID](../../../source/tables/adempiere.asp_module.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.ASP_MODULE.AD_ORG_ID](../../../source/tables/adempiere.asp_module.md) | `latest."ad_org_id"` |
-| `ASP_MODULE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.ASP_MODULE.ASP_MODULE_ID](../../../source/tables/adempiere.asp_module.md) | `latest."asp_module_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.ASP_MODULE.CREATED](../../../source/tables/adempiere.asp_module.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.ASP_MODULE.CREATEDBY](../../../source/tables/adempiere.asp_module.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.ASP_MODULE.DESCRIPTION](../../../source/tables/adempiere.asp_module.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.ASP_MODULE.HELP](../../../source/tables/adempiere.asp_module.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.ASP_MODULE.ISACTIVE](../../../source/tables/adempiere.asp_module.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.ASP_MODULE.NAME](../../../source/tables/adempiere.asp_module.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.ASP_MODULE.UPDATED](../../../source/tables/adempiere.asp_module.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.ASP_MODULE.UPDATEDBY](../../../source/tables/adempiere.asp_module.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.ASP_MODULE.VALUE](../../../source/tables/adempiere.asp_module.md) | `latest."value"` |
-| `ASP_MODULE_UU` | `varchar` |  |  | [ADEMPIERE.ASP_MODULE.ASP_MODULE_UU](../../../source/tables/adempiere.asp_module.md) | `latest."asp_module_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.ASP_MODULE.AD_CLIENT_ID](../../../source/data-model/asp/asp_module.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.ASP_MODULE.AD_ORG_ID](../../../source/data-model/asp/asp_module.md) | `latest."ad_org_id"` |
+| `ASP_MODULE_ID` | `bigint` | unique, not_null | [ADEMPIERE.ASP_MODULE.ASP_MODULE_ID](../../../source/data-model/asp/asp_module.md) | `latest."asp_module_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.ASP_MODULE.CREATED](../../../source/data-model/asp/asp_module.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.ASP_MODULE.CREATEDBY](../../../source/data-model/asp/asp_module.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.ASP_MODULE.DESCRIPTION](../../../source/data-model/asp/asp_module.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.ASP_MODULE.HELP](../../../source/data-model/asp/asp_module.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.ASP_MODULE.ISACTIVE](../../../source/data-model/asp/asp_module.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.ASP_MODULE.NAME](../../../source/data-model/asp/asp_module.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.ASP_MODULE.UPDATED](../../../source/data-model/asp/asp_module.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.ASP_MODULE.UPDATEDBY](../../../source/data-model/asp/asp_module.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.ASP_MODULE.VALUE](../../../source/data-model/asp/asp_module.md) | `latest."value"` |
+| `ASP_MODULE_UU` | `varchar` |  | [ADEMPIERE.ASP_MODULE.ASP_MODULE_UU](../../../source/data-model/asp/asp_module.md) | `latest."asp_module_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ASP_MODULE_ID` | unique | primary-key | the source's primary key | — |
-| `ASP_MODULE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ASP_MODULE_ID` | unique | primary-key | the source's primary key |
+| `ASP_MODULE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

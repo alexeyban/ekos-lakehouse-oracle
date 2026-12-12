@@ -332,7 +332,8 @@ columns:
   - x
   rules:
   - id: DQ-13340
-    expression: COSTINGMETHOD IN ('A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x')
+    expression: COSTINGMETHOD is one of A Average PO, F Fifo, I Average Invoice, L Lifo, S Standard Costing, U User Defined,
+      i Last Invoice, p Last PO Price, x _
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_CATEGORY_ACCT.COSTINGMETHOD
@@ -350,7 +351,7 @@ columns:
   - O
   rules:
   - id: DQ-13339
-    expression: COSTINGLEVEL IN ('B', 'C', 'O')
+    expression: COSTINGLEVEL is one of B Batch/Lot, C Client, O Organization
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.M_PRODUCT_CATEGORY_ACCT.COSTINGLEVEL

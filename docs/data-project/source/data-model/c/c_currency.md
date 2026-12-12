@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.2b9ca7
+version: 2.90a4e6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_CURRENCY
@@ -22,29 +22,29 @@ Application model: `org.compiere.model.X_C_Currency`, access level 6 - System - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_currency_id` | numeric(10,0) | PK | yes | Currency |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `iso_code` | character(3) |  | yes | ISO Currency Code |  |  |  |
-| `cursymbol` | character varying(10) |  |  | Symbol |  |  |  |
-| `description` | character varying(255) |  | yes | Description |  |  |  |
-| `stdprecision` | numeric(10,0) |  | yes | Standard Precision |  |  |  |
-| `costingprecision` | numeric(10,0) |  | yes | Costing Precision |  |  |  |
-| `iseuro` | character(1) |  | yes | The Euro Currency |  |  |  |
-| `isemumember` | character(1) |  | yes | EMU Member |  |  |  |
-| `emuentrydate` | timestamp without time zone |  |  | EMU Entry Date |  |  |  |
-| `emurate` | numeric |  |  | EMU Rate |  |  |  |
-| `roundofffactor` | numeric |  |  | Round Off Factor |  |  |  |
-| `c_currency_uu` | character varying(36) |  |  | C_Currency_UU |  |  |  |
+19 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_currency_id` | Currency | numeric(10,0) | PK | yes |  | The Currency for this record |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `iso_code` | ISO Currency Code | character(3) |  | yes |  | Three letter ISO 4217 Code of the Currency |
+| `cursymbol` | Symbol | character varying(10) |  |  |  | Symbol of the currency (opt used for printing only) |
+| `description` | Description | character varying(255) |  | yes |  | Optional short description of the record |
+| `stdprecision` | Standard Precision | numeric(10,0) |  | yes |  | Rule for rounding  calculated amounts |
+| `costingprecision` | Costing Precision | numeric(10,0) |  | yes |  | Rounding used costing calculations |
+| `iseuro` | The Euro Currency | character(1) |  | yes | `Y` yes, `N` no | This currency is the Euro; default `'N'::bpchar` |
+| `isemumember` | EMU Member | character(1) |  | yes | `Y` yes, `N` no | This currency is member if the European Monetary Union; default `'N'::bpchar` |
+| `emuentrydate` | EMU Entry Date | timestamp without time zone |  |  |  | Date when the currency joined / will join the EMU |
+| `emurate` | EMU Rate | numeric |  |  |  | Official rate to the Euro; default `0` |
+| `roundofffactor` | Round Off Factor | numeric |  |  |  | Used to Round Off Payment Amount |
+| `c_currency_uu` | C_Currency_UU | character varying(36) |  |  |  | C_Currency_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -177,29 +177,31 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [InvoiceopenToDate](../../../source/logic/invoiceopentodate.md) | read |  |  |
-| routine | [InvoicepaidToDate](../../../source/logic/invoicepaidtodate.md) | read |  |  |
-| routine | [M_PRICELIST_CREATE](../../../source/logic/m_pricelist_create.md) | read |  |  |
-| routine | `c_invoice_header_v` | read |  |  |
-| routine | `c_order_header_v` | read |  |  |
-| routine | `c_rfqresponse_v` | read |  |  |
-| routine | `c_rfqresponse_vt` | read |  |  |
-| routine | [currencyRate](../../../source/logic/currencyrate.md) | read |  |  |
-| routine | [currencyRound](../../../source/logic/currencyround.md) | read |  |  |
-| routine | [invoiceOpen](../../../source/logic/invoiceopen.md) | read |  |  |
-| routine | [invoicePaid](../../../source/logic/invoicepaid.md) | read |  |  |
-| routine | [invoiceopen](../../../source/logic/invoiceopen.md) | read |  |  |
-| routine | [paymentAllocated](../../../source/logic/paymentallocated.md) | read |  |  |
-| routine | [paymentAvailable](../../../source/logic/paymentavailable.md) | read |  |  |
-| routine | [paymentTermDiscount](../../../source/logic/paymenttermdiscount.md) | read |  |  |
-| routine | [paymenttermDiscount](../../../source/logic/paymenttermdiscount.md) | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
+declared: read (all 21 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.ui` |
+| component | `org.adempiere.ui.zk` |
+| routine | [InvoiceopenToDate](../../../source/logic/invoiceopentodate.md) |
+| routine | [InvoicepaidToDate](../../../source/logic/invoicepaidtodate.md) |
+| routine | [M_PRICELIST_CREATE](../../../source/logic/m_pricelist_create.md) |
+| routine | `c_invoice_header_v` |
+| routine | `c_order_header_v` |
+| routine | `c_rfqresponse_v` |
+| routine | `c_rfqresponse_vt` |
+| routine | [currencyRate](../../../source/logic/currencyrate.md) |
+| routine | [currencyRound](../../../source/logic/currencyround.md) |
+| routine | [invoiceOpen](../../../source/logic/invoiceopen.md) |
+| routine | [invoicePaid](../../../source/logic/invoicepaid.md) |
+| routine | [invoiceopen](../../../source/logic/invoiceopen.md) |
+| routine | [paymentAllocated](../../../source/logic/paymentallocated.md) |
+| routine | [paymentAvailable](../../../source/logic/paymentavailable.md) |
+| routine | [paymentTermDiscount](../../../source/logic/paymenttermdiscount.md) |
+| routine | [paymenttermDiscount](../../../source/logic/paymenttermdiscount.md) |
+| routine | `rv_fact_adaxa` |
 
 ## Schema history
 
@@ -229,8 +231,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.RoundOffFactor.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_currency.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

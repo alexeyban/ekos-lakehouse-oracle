@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.7ed334
+version: 2.049163
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_ACCESSMEDIA
 
+The silver table `silver_ADEMPIERE.CM_ACCESSMEDIA` holds the source table `ADEMPIERE.CM_ACCESSMEDIA` cleaned and typed for use: 10 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_ACCESSMEDIA](../../../source/tables/adempiere.cm_accessmedia.md) |
+| Source | [ADEMPIERE.CM_ACCESSMEDIA](../../../source/data-model/cm/cm_accessmedia.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_ACCESSMEDIA` |
 | Relation | `silver_ADEMPIERE.CM_ACCESSMEDIA` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_ACCESSMEDIA.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_MEDIA_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID" | [ADEMPIERE.CM_ACCESSMEDIA.CM_MEDIA_ID](../../../source/tables/adempiere.cm_accessmedia.md) | `latest."cm_media_id"` |
-| `CM_ACCESSPROFILE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSMEDIA.CM_ACCESSPROFILE_ID](../../../source/tables/adempiere.cm_accessmedia.md) | `latest."cm_accessprofile_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSMEDIA.AD_CLIENT_ID](../../../source/tables/adempiere.cm_accessmedia.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSMEDIA.AD_ORG_ID](../../../source/tables/adempiere.cm_accessmedia.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_ACCESSMEDIA.ISACTIVE](../../../source/tables/adempiere.cm_accessmedia.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSMEDIA.CREATED](../../../source/tables/adempiere.cm_accessmedia.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSMEDIA.CREATEDBY](../../../source/tables/adempiere.cm_accessmedia.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSMEDIA.UPDATED](../../../source/tables/adempiere.cm_accessmedia.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSMEDIA.UPDATEDBY](../../../source/tables/adempiere.cm_accessmedia.md) | `latest."updatedby"` |
-| `CM_ACCESSMEDIA_UU` | `varchar` |  |  | [ADEMPIERE.CM_ACCESSMEDIA.CM_ACCESSMEDIA_UU](../../../source/tables/adempiere.cm_accessmedia.md) | `latest."cm_accessmedia_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_MEDIA_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID" | [ADEMPIERE.CM_ACCESSMEDIA.CM_MEDIA_ID](../../../source/data-model/cm/cm_accessmedia.md) | `latest."cm_media_id"` |
+| `CM_ACCESSPROFILE_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSMEDIA.CM_ACCESSPROFILE_ID](../../../source/data-model/cm/cm_accessmedia.md) | `latest."cm_accessprofile_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSMEDIA.AD_CLIENT_ID](../../../source/data-model/cm/cm_accessmedia.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSMEDIA.AD_ORG_ID](../../../source/data-model/cm/cm_accessmedia.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_ACCESSMEDIA.ISACTIVE](../../../source/data-model/cm/cm_accessmedia.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSMEDIA.CREATED](../../../source/data-model/cm/cm_accessmedia.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSMEDIA.CREATEDBY](../../../source/data-model/cm/cm_accessmedia.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSMEDIA.UPDATED](../../../source/data-model/cm/cm_accessmedia.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSMEDIA.UPDATEDBY](../../../source/data-model/cm/cm_accessmedia.md) | `latest."updatedby"` |
+| `CM_ACCESSMEDIA_UU` | `varchar` |  | [ADEMPIERE.CM_ACCESSMEDIA.CM_ACCESSMEDIA_UU](../../../source/data-model/cm/cm_accessmedia.md) | `latest."cm_accessmedia_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (CM_MEDIA_ID, CM_ACCESSPROFILE_ID) | primary-key | the source's primary key | — |
-| `CM_MEDIA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_MEDIA_ID` | relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID" | foreign-key | foreign key CMMEDIA_CMACCESSMEDIA | — |
-| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESSPROFILE_CMACCESSMEDIA | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (CM_MEDIA_ID, CM_ACCESSPROFILE_ID) | primary-key | the source's primary key |
+| `CM_MEDIA_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_MEDIA_ID` | relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID" | foreign-key | foreign key CMMEDIA_CMACCESSMEDIA |
+| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESSPROFILE_CMACCESSMEDIA |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

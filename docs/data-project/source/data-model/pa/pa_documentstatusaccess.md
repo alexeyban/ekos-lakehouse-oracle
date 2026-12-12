@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.6b2347
+version: 2.ef3307
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PA_DOCUMENTSTATUSACCESS
@@ -22,22 +22,24 @@ Application model: `org.compiere.model.X_PA_DocumentStatusAccess`, access level 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `pa_documentstatusaccess_id` | numeric(10,0) | PK | yes | Document Status Access |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `pa_documentstatusaccess_uu` | character varying(36) |  |  | PA_DocumentStatusAccess_UU |  |  |  |
-| `ad_role_id` | numeric(10,0) |  |  | Role | [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `pa_documentstatus_id` | numeric(10,0) |  |  | Document Status | [PA_DOCUMENTSTATUS](../../../source/data-model/pa/pa_documentstatus.md) |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `pa_documentstatusaccess_id` | Document Status Access | numeric(10,0) | PK | yes | Document Status Access |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `pa_documentstatusaccess_uu` | PA_DocumentStatusAccess_UU | character varying(36) |  |  | PA_DocumentStatusAccess_UU; default `NULL::character varying` |
+| `ad_role_id` | Role | numeric(10,0) | → [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  | Responsibility Role; default `NULL::numeric` |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  | User within the system - Internal or Business Partner Contact; default `NULL::numeric` |
+| `pa_documentstatus_id` | Document Status | numeric(10,0) | → [PA_DOCUMENTSTATUS](../../../source/data-model/pa/pa_documentstatus.md) |  | Document Status; default `NULL::numeric` |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -86,26 +88,29 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 34 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2021-06-28T22:30 | i8.2z | `add_column` | PA_DocumentStatus_ID | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | UpdatedBy | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `create_index` |  | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | PA_DocumentStatusAccess_UU | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | PA_DocumentStatus_ID | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | CreatedBy | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | CreatedBy | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | AD_User_ID | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `create_index` |  | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | AD_Org_ID | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | UpdatedBy | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | Updated | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_constraint` |  | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | IsActive | IDEMPIERE-4836 |
-| 2021-06-28T22:30 | i8.2z | `add_column` | Updated | IDEMPIERE-4836 |
+release: i8.2z (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-4836 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2021-06-28T22:30 | `add_column` | PA_DocumentStatus_ID |
+| 2021-06-28T22:30 | `add_column` | UpdatedBy |
+| 2021-06-28T22:30 | `create_index` |  |
+| 2021-06-28T22:30 | `add_column` | PA_DocumentStatusAccess_UU |
+| 2021-06-28T22:30 | `add_column` | PA_DocumentStatus_ID |
+| 2021-06-28T22:30 | `add_column` | CreatedBy |
+| 2021-06-28T22:30 | `add_column` | CreatedBy |
+| 2021-06-28T22:30 | `add_column` | AD_User_ID |
+| 2021-06-28T22:30 | `create_index` |  |
+| 2021-06-28T22:30 | `add_column` | AD_Org_ID |
+| 2021-06-28T22:30 | `add_column` | UpdatedBy |
+| 2021-06-28T22:30 | `add_column` | Updated |
+| 2021-06-28T22:30 | `add_constraint` |  |
+| 2021-06-28T22:30 | `add_column` | IsActive |
+| 2021-06-28T22:30 | `add_column` | Updated |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pa_documentstatusaccess.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

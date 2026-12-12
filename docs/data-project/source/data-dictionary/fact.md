@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.d1286b
+version: 2.b3e860
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — FACT
@@ -40,7 +40,7 @@ Every column of area **FACT**. Allowed values come from code lists, the applicat
 | [FACT_ACCT](../../source/data-model/fact/fact_acct.md) | `gl_budget_id` | numeric(10,0) | yes | identifier | Budget | General Ledger Budget | → [GL_BUDGET](../../source/data-model/gl/gl_budget.md) |
 | [FACT_ACCT](../../source/data-model/fact/fact_acct.md) | `c_tax_id` | numeric(10,0) | yes | identifier | Tax | Tax identifier | → [C_TAX](../../source/data-model/c/c_tax.md) |
 | [FACT_ACCT](../../source/data-model/fact/fact_acct.md) | `m_locator_id` | numeric(10,0) | yes | identifier | Locator | Warehouse Locator | → [M_LOCATOR](../../source/data-model/m/m_locator.md) |
-| [FACT_ACCT](../../source/data-model/fact/fact_acct.md) | `postingtype` | character(1) | no | text | Posting Type | The type of posted amount for the transaction |  |
+| [FACT_ACCT](../../source/data-model/fact/fact_acct.md) | `postingtype` | character(1) | no | code | Posting Type | The type of posted amount for the transaction | `A` = Actual; `B` = Budget; `E` = Commitment; `R` = Reservation; `S` = Statistical |
 | [FACT_ACCT](../../source/data-model/fact/fact_acct.md) | `c_currency_id` | numeric(10,0) | no | identifier | Currency | The Currency for this record | → [C_CURRENCY](../../source/data-model/c/c_currency.md) |
 | [FACT_ACCT](../../source/data-model/fact/fact_acct.md) | `amtsourcedr` | numeric | no | amount | Source Debit | Source Debit Amount |  |
 | [FACT_ACCT](../../source/data-model/fact/fact_acct.md) | `amtsourcecr` | numeric | no | amount | Source Credit | Source Credit Amount |  |

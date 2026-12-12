@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.ba86da
+version: 2.b3bcb5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__R_ISSUEPROJECT
 
+The silver table `silver_ADEMPIERE.R_ISSUEPROJECT` holds the source table `ADEMPIERE.R_ISSUEPROJECT` cleaned and typed for use: 16 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.R_ISSUEPROJECT](../../../source/tables/adempiere.r_issueproject.md) |
+| Source | [ADEMPIERE.R_ISSUEPROJECT](../../../source/data-model/r/r_issueproject.md) |
 | Bronze | `bronze_idem_ADEMPIERE.R_ISSUEPROJECT` |
 | Relation | `silver_ADEMPIERE.R_ISSUEPROJECT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__R_ISSUEPROJECT.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `R_ISSUEPROJECT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.R_ISSUEPROJECT.R_ISSUEPROJECT_ID](../../../source/tables/adempiere.r_issueproject.md) | `latest."r_issueproject_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUEPROJECT.AD_CLIENT_ID](../../../source/tables/adempiere.r_issueproject.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUEPROJECT.AD_ORG_ID](../../../source/tables/adempiere.r_issueproject.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.R_ISSUEPROJECT.ISACTIVE](../../../source/tables/adempiere.r_issueproject.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUEPROJECT.CREATED](../../../source/tables/adempiere.r_issueproject.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUEPROJECT.CREATEDBY](../../../source/tables/adempiere.r_issueproject.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUEPROJECT.UPDATED](../../../source/tables/adempiere.r_issueproject.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUEPROJECT.UPDATEDBY](../../../source/tables/adempiere.r_issueproject.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.R_ISSUEPROJECT.NAME](../../../source/tables/adempiere.r_issueproject.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.R_ISSUEPROJECT.DESCRIPTION](../../../source/tables/adempiere.r_issueproject.md) | `latest."description"` |
-| `A_ASSET_ID` | `bigint` |  | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | [ADEMPIERE.R_ISSUEPROJECT.A_ASSET_ID](../../../source/tables/adempiere.r_issueproject.md) | `latest."a_asset_id"` |
-| `C_PROJECT_ID` | `bigint` |  | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | [ADEMPIERE.R_ISSUEPROJECT.C_PROJECT_ID](../../../source/tables/adempiere.r_issueproject.md) | `latest."c_project_id"` |
-| `STATISTICSINFO` | `varchar` |  |  | [ADEMPIERE.R_ISSUEPROJECT.STATISTICSINFO](../../../source/tables/adempiere.r_issueproject.md) | `latest."statisticsinfo"` |
-| `PROFILEINFO` | `varchar` |  |  | [ADEMPIERE.R_ISSUEPROJECT.PROFILEINFO](../../../source/tables/adempiere.r_issueproject.md) | `latest."profileinfo"` |
-| `SYSTEMSTATUS` | `varchar` |  | not_null, accepted_values ['E', 'I', 'P'] | [ADEMPIERE.R_ISSUEPROJECT.SYSTEMSTATUS](../../../source/tables/adempiere.r_issueproject.md) | `latest."systemstatus"` |
-| `R_ISSUEPROJECT_UU` | `varchar` |  |  | [ADEMPIERE.R_ISSUEPROJECT.R_ISSUEPROJECT_UU](../../../source/tables/adempiere.r_issueproject.md) | `latest."r_issueproject_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `R_ISSUEPROJECT_ID` | `bigint` | unique, not_null | [ADEMPIERE.R_ISSUEPROJECT.R_ISSUEPROJECT_ID](../../../source/data-model/r/r_issueproject.md) | `latest."r_issueproject_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUEPROJECT.AD_CLIENT_ID](../../../source/data-model/r/r_issueproject.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUEPROJECT.AD_ORG_ID](../../../source/data-model/r/r_issueproject.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.R_ISSUEPROJECT.ISACTIVE](../../../source/data-model/r/r_issueproject.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUEPROJECT.CREATED](../../../source/data-model/r/r_issueproject.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUEPROJECT.CREATEDBY](../../../source/data-model/r/r_issueproject.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUEPROJECT.UPDATED](../../../source/data-model/r/r_issueproject.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUEPROJECT.UPDATEDBY](../../../source/data-model/r/r_issueproject.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.R_ISSUEPROJECT.NAME](../../../source/data-model/r/r_issueproject.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.R_ISSUEPROJECT.DESCRIPTION](../../../source/data-model/r/r_issueproject.md) | `latest."description"` |
+| `A_ASSET_ID` | `bigint` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | [ADEMPIERE.R_ISSUEPROJECT.A_ASSET_ID](../../../source/data-model/r/r_issueproject.md) | `latest."a_asset_id"` |
+| `C_PROJECT_ID` | `bigint` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | [ADEMPIERE.R_ISSUEPROJECT.C_PROJECT_ID](../../../source/data-model/r/r_issueproject.md) | `latest."c_project_id"` |
+| `STATISTICSINFO` | `varchar` |  | [ADEMPIERE.R_ISSUEPROJECT.STATISTICSINFO](../../../source/data-model/r/r_issueproject.md) | `latest."statisticsinfo"` |
+| `PROFILEINFO` | `varchar` |  | [ADEMPIERE.R_ISSUEPROJECT.PROFILEINFO](../../../source/data-model/r/r_issueproject.md) | `latest."profileinfo"` |
+| `SYSTEMSTATUS` | `varchar` | not_null, accepted values `E` Evaluation, `I` Implementation, `P` Production | [ADEMPIERE.R_ISSUEPROJECT.SYSTEMSTATUS](../../../source/data-model/r/r_issueproject.md) | `latest."systemstatus"` |
+| `R_ISSUEPROJECT_UU` | `varchar` |  | [ADEMPIERE.R_ISSUEPROJECT.R_ISSUEPROJECT_UU](../../../source/data-model/r/r_issueproject.md) | `latest."r_issueproject_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `R_ISSUEPROJECT_ID` | unique | primary-key | the source's primary key | — |
-| `R_ISSUEPROJECT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `A_ASSET_ID` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | foreign-key | foreign key AASSET_RISSUEPROJECT | — |
-| `C_PROJECT_ID` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | foreign-key | foreign key CPROJECT_RISSUEPROJECT | — |
-| `SYSTEMSTATUS` | not_null | not-null | the source column is NOT NULL | — |
-| `SYSTEMSTATUS` | accepted_values ['E', 'I', 'P'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `R_ISSUEPROJECT_ID` | unique | primary-key | the source's primary key |
+| `R_ISSUEPROJECT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `A_ASSET_ID` | relationships → ADEMPIERE__A_ASSET."A_ASSET_ID" | foreign-key | foreign key AASSET_RISSUEPROJECT |
+| `C_PROJECT_ID` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | foreign-key | foreign key CPROJECT_RISSUEPROJECT |
+| `SYSTEMSTATUS` | not_null | not-null | the source column is NOT NULL |
+| `SYSTEMSTATUS` | accepted values `E` Evaluation, `I` Implementation, `P` Production | code-list | the application model's list (code-declared; the dictionary can add values) |
 
 ## SQL
 

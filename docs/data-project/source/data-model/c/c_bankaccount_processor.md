@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.caa073
+version: 2.4ba205
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_BANKACCOUNT_PROCESSOR
@@ -22,37 +22,37 @@ Application model: `org.compiere.model.X_C_BankAccount_Processor`, access level 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `c_bankaccount_id` | numeric(10,0) | PK | yes | Bank Account | [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  |
-| `c_bankaccount_processor_uu` | character varying(36) |  |  | C_BankAccount_Processor_UU |  |  |  |
-| `c_paymentprocessor_id` | numeric(10,0) | PK | yes | Payment Processor | [C_PAYMENTPROCESSOR](../../../source/data-model/c/c_paymentprocessor.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `acceptamex` | character(1) |  | yes | Accept AMEX |  |  |  |
-| `acceptatm` | character(1) |  | yes | Accept ATM |  |  |  |
-| `acceptcheck` | character(1) |  | yes | Accept Electronic Check |  |  |  |
-| `acceptcorporate` | character(1) |  | yes | Accept Corporate |  |  |  |
-| `acceptdiners` | character(1) |  | yes | Accept Diners |  |  |  |
-| `acceptdirectdebit` | character(1) |  | yes | Accept Direct Debit |  |  |  |
-| `acceptdirectdeposit` | character(1) |  | yes | Accept Direct Deposit |  |  |  |
-| `acceptdiscover` | character(1) |  | yes | Accept Discover |  |  |  |
-| `acceptmc` | character(1) |  | yes | Accept MasterCard |  |  |  |
-| `acceptvisa` | character(1) |  | yes | Accept Visa |  |  |  |
-| `partnerid` | character varying(60) |  |  | Partner ID |  |  |  |
-| `vendorid` | character varying(60) |  |  | Vendor ID |  |  |  |
-| `userid` | character varying(100) |  | yes | User ID |  |  |  |
-| `password` | character varying(60) |  | yes |  |  |  |  |
-| `minimumamt` | numeric |  |  | Minimum Amt |  |  |  |
-| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `requirevv` | character(1) |  | yes | Require Credit Card Verification Code |  |  |  |
+27 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `c_bankaccount_id` | Bank Account | numeric(10,0) | PK → [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) | yes |  | Account at the Bank |
+| `c_bankaccount_processor_uu` | C_BankAccount_Processor_UU | character varying(36) |  |  |  | C_BankAccount_Processor_UU; default `NULL::character varying` |
+| `c_paymentprocessor_id` | Payment Processor | numeric(10,0) | PK → [C_PAYMENTPROCESSOR](../../../source/data-model/c/c_paymentprocessor.md) | yes |  | Payment processor for electronic payments |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `acceptamex` | Accept AMEX | character(1) |  | yes | `Y` yes, `N` no | Accept American Express Card; default `'N'::bpchar` |
+| `acceptatm` | Accept ATM | character(1) |  | yes | `Y` yes, `N` no | Accept Bank ATM Card; default `'N'::bpchar` |
+| `acceptcheck` | Accept Electronic Check | character(1) |  | yes | `Y` yes, `N` no | Accept ECheck (Electronic Checks); default `'N'::bpchar` |
+| `acceptcorporate` | Accept Corporate | character(1) |  | yes | `Y` yes, `N` no | Accept Corporate Purchase Cards; default `'N'::bpchar` |
+| `acceptdiners` | Accept Diners | character(1) |  | yes | `Y` yes, `N` no | Accept Diner&#039;s Club; default `'N'::bpchar` |
+| `acceptdirectdebit` | Accept Direct Debit | character(1) |  | yes | `Y` yes, `N` no | Accept Direct Debits (vendor initiated); default `'N'::bpchar` |
+| `acceptdirectdeposit` | Accept Direct Deposit | character(1) |  | yes | `Y` yes, `N` no | Accept Direct Deposit (payee initiated); default `'N'::bpchar` |
+| `acceptdiscover` | Accept Discover | character(1) |  | yes | `Y` yes, `N` no | Accept Discover Card; default `'N'::bpchar` |
+| `acceptmc` | Accept MasterCard | character(1) |  | yes | `Y` yes, `N` no | Accept Master Card; default `'N'::bpchar` |
+| `acceptvisa` | Accept Visa | character(1) |  | yes | `Y` yes, `N` no | Accept Visa Cards; default `'N'::bpchar` |
+| `partnerid` | Partner ID | character varying(60) |  |  |  | Partner ID or Account for the Payment Processor; default `NULL::character varying` |
+| `vendorid` | Vendor ID | character varying(60) |  |  |  | Vendor ID for the Payment Processor; default `NULL::character varying` |
+| `userid` | User ID | character varying(100) |  | yes |  | User ID or account number; default `NULL::character varying` |
+| `password` |  | character varying(60) |  | yes |  | ⚠️ may hold personal data (credential); default `NULL::character varying` |
+| `minimumamt` | Minimum Amt | numeric |  |  |  | Minimum Amount in Document Currency |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  | The Currency for this record; default `NULL::numeric` |
+| `requirevv` | Require Credit Card Verification Code | character(1) |  | yes | `Y` yes, `N` no | Require 3/4 digit Credit Verification Code; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -130,8 +130,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | PARTNERID | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_bankaccount_processor.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

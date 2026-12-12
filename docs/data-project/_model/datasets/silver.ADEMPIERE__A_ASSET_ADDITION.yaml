@@ -252,7 +252,7 @@ columns:
   - S
   rules:
   - id: DQ-5270
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   - id: DQ-5271
     expression: POSTINGTYPE IS NOT NULL
@@ -317,7 +317,7 @@ columns:
   - PRJ
   rules:
   - id: DQ-5242
-    expression: A_SOURCETYPE IN ('IMP', 'INV', 'JRN', 'MAN', 'PRJ')
+    expression: A_SOURCETYPE is one of IMP Imported, INV Invoice, JRN Journal Entry, MAN Manual, PRJ Project
     dimension: Validity
   - id: DQ-5243
     expression: A_SOURCETYPE IS NOT NULL
@@ -337,7 +337,7 @@ columns:
   - Exp
   rules:
   - id: DQ-5237
-    expression: A_CAPVSEXP IN ('Cap', 'Exp')
+    expression: A_CAPVSEXP is one of Cap Capital, Exp Expense
     dimension: Validity
   - id: DQ-5238
     expression: A_CAPVSEXP IS NOT NULL
@@ -394,7 +394,8 @@ columns:
   - WP
   rules:
   - id: DQ-5259
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   - id: DQ-5260
     expression: DOCSTATUS IS NOT NULL
@@ -426,7 +427,8 @@ columns:
   - XL
   rules:
   - id: DQ-5258
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.A_ASSET_ADDITION.DOCACTION

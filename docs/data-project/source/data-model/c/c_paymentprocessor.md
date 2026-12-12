@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.a34a03
+version: 2.53b27a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_PAYMENTPROCESSOR
@@ -22,46 +22,46 @@ Application model: `org.compiere.model.X_C_PaymentProcessor`, access level 6 - S
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_paymentprocessor_id` | numeric(10,0) | PK | yes | Payment Processor |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `c_bankaccount_id` | numeric(10,0) |  |  | Bank Account | [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  |
-| `ad_sequence_id` | numeric(10,0) |  |  | Sequence | [AD_SEQUENCE](../../../source/data-model/ad/ad_sequence.md) |  |  |
-| `payprocessorclass` | character varying(60) |  |  | Payment Processor Class |  |  |  |
-| `hostaddress` | character varying(60) |  |  | Host Address |  |  |  |
-| `hostport` | numeric(10,0) |  |  | Host port |  |  |  |
-| `proxyaddress` | character varying(60) |  |  | Proxy address |  |  |  |
-| `proxyport` | numeric(10,0) |  |  | Proxy port |  |  |  |
-| `proxylogon` | character varying(60) |  |  | Proxy logon |  |  |  |
-| `proxypassword` | character varying(60) |  |  | Proxy password |  |  |  |
-| `acceptvisa` | character(1) |  | yes | Accept Visa |  |  |  |
-| `acceptmc` | character(1) |  | yes | Accept MasterCard |  |  |  |
-| `acceptamex` | character(1) |  | yes | Accept AMEX |  |  |  |
-| `acceptdiners` | character(1) |  | yes | Accept Diners |  |  |  |
-| `acceptdiscover` | character(1) |  | yes | Accept Discover |  |  |  |
-| `acceptcorporate` | character(1) |  | yes | Accept Corporate |  |  |  |
-| `acceptcheck` | character(1) |  | yes | Accept Electronic Check |  |  |  |
-| `acceptatm` | character(1) |  | yes | Accept ATM |  |  |  |
-| `requirevv` | character(1) |  | yes | Require Credit Card Verification Code |  |  |  |
-| `c_currency_id` | numeric(10,0) |  |  | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `costpertrx` | numeric |  | yes | Cost per transaction |  |  |  |
-| `commission` | numeric |  | yes | Commission % |  |  |  |
-| `minimumamt` | numeric |  |  | Minimum Amt |  |  |  |
-| `acceptdirectdebit` | character(1) |  | yes | Accept Direct Debit |  |  |  |
-| `acceptdirectdeposit` | character(1) |  | yes | Accept Direct Deposit |  |  |  |
-| `c_paymentprocessor_uu` | character varying(36) |  |  | C_PaymentProcessor_UU |  |  |  |
-| `trxtype` | character(1) |  |  | Transaction Type |  |  |  |
+36 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_paymentprocessor_id` | Payment Processor | numeric(10,0) | PK | yes |  | Payment processor for electronic payments |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `c_bankaccount_id` | Bank Account | numeric(10,0) | → [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  | Account at the Bank |
+| `ad_sequence_id` | Sequence | numeric(10,0) | → [AD_SEQUENCE](../../../source/data-model/ad/ad_sequence.md) |  |  | Document Sequence |
+| `payprocessorclass` | Payment Processor Class | character varying(60) |  |  |  | Payment Processor Java Class |
+| `hostaddress` | Host Address | character varying(60) |  |  |  | Host Address URL or DNS; ⚠️ may hold personal data (postal address) |
+| `hostport` | Host port | numeric(10,0) |  |  |  | Host Communication Port |
+| `proxyaddress` | Proxy address | character varying(60) |  |  |  | Address of your proxy server; ⚠️ may hold personal data (postal address) |
+| `proxyport` | Proxy port | numeric(10,0) |  |  |  | Port of your proxy server |
+| `proxylogon` | Proxy logon | character varying(60) |  |  |  | Logon of your proxy server |
+| `proxypassword` | Proxy password | character varying(60) |  |  |  | Password of your proxy server; ⚠️ may hold personal data (credential) |
+| `acceptvisa` | Accept Visa | character(1) |  | yes | `Y` yes, `N` no | Accept Visa Cards; default `'Y'::bpchar` |
+| `acceptmc` | Accept MasterCard | character(1) |  | yes | `Y` yes, `N` no | Accept Master Card; default `'Y'::bpchar` |
+| `acceptamex` | Accept AMEX | character(1) |  | yes | `Y` yes, `N` no | Accept American Express Card; default `'Y'::bpchar` |
+| `acceptdiners` | Accept Diners | character(1) |  | yes | `Y` yes, `N` no | Accept Diner&#039;s Club; default `'Y'::bpchar` |
+| `acceptdiscover` | Accept Discover | character(1) |  | yes | `Y` yes, `N` no | Accept Discover Card; default `'Y'::bpchar` |
+| `acceptcorporate` | Accept Corporate | character(1) |  | yes | `Y` yes, `N` no | Accept Corporate Purchase Cards; default `'Y'::bpchar` |
+| `acceptcheck` | Accept Electronic Check | character(1) |  | yes | `Y` yes, `N` no | Accept ECheck (Electronic Checks); default `'Y'::bpchar` |
+| `acceptatm` | Accept ATM | character(1) |  | yes | `Y` yes, `N` no | Accept Bank ATM Card; default `'Y'::bpchar` |
+| `requirevv` | Require Credit Card Verification Code | character(1) |  | yes | `Y` yes, `N` no | Require 3/4 digit Credit Verification Code; default `'N'::bpchar` |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  | The Currency for this record |
+| `costpertrx` | Cost per transaction | numeric |  | yes |  | Fixed cost per transaction; default `0` |
+| `commission` | Commission % | numeric |  | yes |  | Commission stated as a percentage |
+| `minimumamt` | Minimum Amt | numeric |  |  |  | Minimum Amount in Document Currency; default `0` |
+| `acceptdirectdebit` | Accept Direct Debit | character(1) |  | yes | `Y` yes, `N` no | Accept Direct Debits (vendor initiated); default `'N'::bpchar` |
+| `acceptdirectdeposit` | Accept Direct Deposit | character(1) |  | yes | `Y` yes, `N` no | Accept Direct Deposit (payee initiated); default `'N'::bpchar` |
+| `c_paymentprocessor_uu` | C_PaymentProcessor_UU | character varying(36) |  |  |  | C_PaymentProcessor_UU; default `NULL::character varying` |
+| `trxtype` | Transaction Type | character(1) |  |  | `A` Authorization, `C` Credit (Payment), `D` Delayed Capture, [3 more](#codes) | Type of credit card transaction; default `NULL::bpchar` |
 
 ## Check constraints
 
@@ -110,6 +110,19 @@ erDiagram
   C_PAYMENTPROCESSOR ||--o{ C_PAYMENTTRANSACTION : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `TRXTYPE` | `A` | Authorization |
+| `TRXTYPE` | `C` | Credit (Payment) |
+| `TRXTYPE` | `D` | Delayed Capture |
+| `TRXTYPE` | `F` | Voice Authorization |
+| `TRXTYPE` | `S` | Sales |
+| `TRXTYPE` | `V` | Void |
+
 ## How it changes
 
 - updates: **po_only**
@@ -155,8 +168,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.HostAddress.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.HostPort.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_paymentprocessor.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.dd7dd5
+version: 2.4a5399
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_DOCBASEGROUP
 
+The silver table `silver_ADEMPIERE.C_DOCBASEGROUP` holds the source table `ADEMPIERE.C_DOCBASEGROUP` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_DOCBASEGROUP](../../../source/tables/adempiere.c_docbasegroup.md) |
+| Source | [ADEMPIERE.C_DOCBASEGROUP](../../../source/data-model/c/c_docbasegroup.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_DOCBASEGROUP` |
 | Relation | `silver_ADEMPIERE.C_DOCBASEGROUP` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_DOCBASEGROUP.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_DOCBASEGROUP.AD_CLIENT_ID](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_DOCBASEGROUP.AD_ORG_ID](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."ad_org_id"` |
-| `C_DOCBASEGROUP_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_DOCBASEGROUP.C_DOCBASEGROUP_ID](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."c_docbasegroup_id"` |
-| `C_DOCBASEGROUP_UU` | `varchar` |  |  | [ADEMPIERE.C_DOCBASEGROUP.C_DOCBASEGROUP_UU](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."c_docbasegroup_uu"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_DOCBASEGROUP.CREATED](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_DOCBASEGROUP.CREATEDBY](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."createdby"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.C_DOCBASEGROUP.HELP](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_DOCBASEGROUP.ISACTIVE](../../../source/tables/adempiere.c_docbasegroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_DOCBASEGROUP.NAME](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_DOCBASEGROUP.UPDATED](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_DOCBASEGROUP.UPDATEDBY](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  |  | [ADEMPIERE.C_DOCBASEGROUP.VALUE](../../../source/tables/adempiere.c_docbasegroup.md) | `latest."value"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_DOCBASEGROUP.AD_CLIENT_ID](../../../source/data-model/c/c_docbasegroup.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_DOCBASEGROUP.AD_ORG_ID](../../../source/data-model/c/c_docbasegroup.md) | `latest."ad_org_id"` |
+| `C_DOCBASEGROUP_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_DOCBASEGROUP.C_DOCBASEGROUP_ID](../../../source/data-model/c/c_docbasegroup.md) | `latest."c_docbasegroup_id"` |
+| `C_DOCBASEGROUP_UU` | `varchar` |  | [ADEMPIERE.C_DOCBASEGROUP.C_DOCBASEGROUP_UU](../../../source/data-model/c/c_docbasegroup.md) | `latest."c_docbasegroup_uu"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_DOCBASEGROUP.CREATED](../../../source/data-model/c/c_docbasegroup.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_DOCBASEGROUP.CREATEDBY](../../../source/data-model/c/c_docbasegroup.md) | `latest."createdby"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.C_DOCBASEGROUP.HELP](../../../source/data-model/c/c_docbasegroup.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_DOCBASEGROUP.ISACTIVE](../../../source/data-model/c/c_docbasegroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_DOCBASEGROUP.NAME](../../../source/data-model/c/c_docbasegroup.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_DOCBASEGROUP.UPDATED](../../../source/data-model/c/c_docbasegroup.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_DOCBASEGROUP.UPDATEDBY](../../../source/data-model/c/c_docbasegroup.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` |  | [ADEMPIERE.C_DOCBASEGROUP.VALUE](../../../source/data-model/c/c_docbasegroup.md) | `latest."value"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_CPERIODDOCGROUP | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_CPERIODDOCGROUP | — |
-| `C_DOCBASEGROUP_ID` | unique | primary-key | the source's primary key | — |
-| `C_DOCBASEGROUP_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_CPERIODDOCGROUP | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_CPERIODDOCGROUP | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_CPERIODDOCGROUP |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_CPERIODDOCGROUP |
+| `C_DOCBASEGROUP_ID` | unique | primary-key | the source's primary key |
+| `C_DOCBASEGROUP_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_CPERIODDOCGROUP |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_CPERIODDOCGROUP |
 
 ## SQL
 

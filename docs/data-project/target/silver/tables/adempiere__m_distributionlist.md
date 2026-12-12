@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d4c58c
+version: 2.eb32c4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_DISTRIBUTIONLIST
 
+The silver table `silver_ADEMPIERE.M_DISTRIBUTIONLIST` holds the source table `ADEMPIERE.M_DISTRIBUTIONLIST` cleaned and typed for use: 14 column(s) checked by 10 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_DISTRIBUTIONLIST](../../../source/tables/adempiere.m_distributionlist.md) |
+| Source | [ADEMPIERE.M_DISTRIBUTIONLIST](../../../source/data-model/m/m_distributionlist.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_DISTRIBUTIONLIST` |
 | Relation | `silver_ADEMPIERE.M_DISTRIBUTIONLIST` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_DISTRIBUTIONLIST.sql` |
@@ -26,37 +28,37 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_DISTRIBUTIONLIST_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.M_DISTRIBUTIONLIST_ID](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."m_distributionlist_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.AD_CLIENT_ID](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.AD_ORG_ID](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.ISACTIVE](../../../source/tables/adempiere.m_distributionlist.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.CREATED](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.CREATEDBY](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.UPDATED](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.UPDATEDBY](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.NAME](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_DISTRIBUTIONLIST.DESCRIPTION](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.M_DISTRIBUTIONLIST.HELP](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."help"` |
-| `RATIOTOTAL` | `decimal(38,0)` |  |  | [ADEMPIERE.M_DISTRIBUTIONLIST.RATIOTOTAL](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."ratiototal"` |
-| `PROCESSING` | `boolean` |  |  | [ADEMPIERE.M_DISTRIBUTIONLIST.PROCESSING](../../../source/tables/adempiere.m_distributionlist.md) | `CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_DISTRIBUTIONLIST_UU` | `varchar` |  |  | [ADEMPIERE.M_DISTRIBUTIONLIST.M_DISTRIBUTIONLIST_UU](../../../source/tables/adempiere.m_distributionlist.md) | `bronze."m_distributionlist_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_DISTRIBUTIONLIST_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.M_DISTRIBUTIONLIST_ID](../../../source/data-model/m/m_distributionlist.md) | `bronze."m_distributionlist_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.AD_CLIENT_ID](../../../source/data-model/m/m_distributionlist.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.AD_ORG_ID](../../../source/data-model/m/m_distributionlist.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.ISACTIVE](../../../source/data-model/m/m_distributionlist.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.CREATED](../../../source/data-model/m/m_distributionlist.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.CREATEDBY](../../../source/data-model/m/m_distributionlist.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.UPDATED](../../../source/data-model/m/m_distributionlist.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.UPDATEDBY](../../../source/data-model/m/m_distributionlist.md) | `bronze."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_DISTRIBUTIONLIST.NAME](../../../source/data-model/m/m_distributionlist.md) | `bronze."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_DISTRIBUTIONLIST.DESCRIPTION](../../../source/data-model/m/m_distributionlist.md) | `bronze."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.M_DISTRIBUTIONLIST.HELP](../../../source/data-model/m/m_distributionlist.md) | `bronze."help"` |
+| `RATIOTOTAL` | `decimal(38,0)` |  | [ADEMPIERE.M_DISTRIBUTIONLIST.RATIOTOTAL](../../../source/data-model/m/m_distributionlist.md) | `bronze."ratiototal"` |
+| `PROCESSING` | `boolean` |  | [ADEMPIERE.M_DISTRIBUTIONLIST.PROCESSING](../../../source/data-model/m/m_distributionlist.md) | `CASE bronze."processing" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_DISTRIBUTIONLIST_UU` | `varchar` |  | [ADEMPIERE.M_DISTRIBUTIONLIST.M_DISTRIBUTIONLIST_UU](../../../source/data-model/m/m_distributionlist.md) | `bronze."m_distributionlist_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_DISTRIBUTIONLIST_ID` | unique | primary-key | the source's primary key | — |
-| `M_DISTRIBUTIONLIST_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_DISTRIBUTIONLIST_ID` | unique | primary-key | the source's primary key |
+| `M_DISTRIBUTIONLIST_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

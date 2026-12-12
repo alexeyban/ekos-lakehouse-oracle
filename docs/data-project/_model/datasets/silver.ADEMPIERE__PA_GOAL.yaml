@@ -310,7 +310,7 @@ columns:
   - '8'
   rules:
   - id: DQ-14303
-    expression: MEASURESCOPE IN ('0', '1', '3', '5', '7', '8')
+    expression: MEASURESCOPE is one of 0 Total, 1 Year, 3 Quarter, 5 Month, 7 Week, 8 Day
     dimension: Validity
   - id: DQ-14304
     expression: MEASURESCOPE IS NOT NULL
@@ -334,7 +334,7 @@ columns:
   - '8'
   rules:
   - id: DQ-14302
-    expression: MEASUREDISPLAY IN ('0', '1', '3', '5', '7', '8')
+    expression: MEASUREDISPLAY is one of 0 Total, 1 Year, 3 Quarter, 5 Month, 7 Week, 8 Day
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PA_GOAL.MEASUREDISPLAY
@@ -430,7 +430,8 @@ columns:
   - WC
   rules:
   - id: DQ-14296
-    expression: CHARTTYPE IN ('AC', 'BC', 'LC', 'PC', 'RC', 'WC')
+    expression: CHARTTYPE is one of AC Area Chart, BC Bar Chart, LC Line Chart, PC Pie Chart, RC Ring Chart, WC Waterfall
+      Chart
     dimension: Validity
   - id: DQ-14297
     expression: CHARTTYPE IS NOT NULL

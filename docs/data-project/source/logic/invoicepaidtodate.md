@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.935c5f
+version: 2.ba8ffc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # InvoicepaidToDate()
 
+A plpgsql function of the source database: it reads 3 table(s) and writes none, returns `numeric`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration-historic/i2.0z/postgresql/201403261215_IDEMPIERE-1856.sql`
-- language: plpgsql · fidelity: statements · statements recovered: 10 · unrecovered: 0
+- language: plpgsql · fidelity: statements · statements recovered: 10
 - arguments: `p_C_Invoice_ID		IN	numeric, p_C_Currency_ID	    	IN	numeric, p_MultiplierAP		IN	numeric, -- DEFAULT 1<br>	p_DateAcct 		IN	timestamp with time zone`
 - returns: `numeric`
 - also defined in `migration-historic/352a-353a/postgresql/316_replace_pljava_for352.sql` (plpgsql)
@@ -32,16 +34,16 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 375 | `sql` |  | c_currency |  |
-| 380 | `sql` |  |  |  |
-| 383 | `if` | `(p_MultiplierAP IS NOT NULL)` |  |  |
-| 384 | · `assign` |  |  |  |
-| 387 | `loop` |  | c_allocationhdr, c_allocationline |  |
-| 393 | · `assign` |  |  |  |
-| 399 | `if` | `(v_PaymentAmt > -v_Min AND v_PaymentAmt < v_Min)` |  |  |
-| 400 | · `assign` |  |  |  |
-| 404 | `assign` |  |  |  |
-| 406 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 375 | `sql` |  | c_currency |
+| 380 | `sql` |  |  |
+| 383 | `if` | `(p_MultiplierAP IS NOT NULL)` |  |
+| 384 | · `assign` |  |  |
+| 387 | `loop` |  | c_allocationhdr, c_allocationline |
+| 393 | · `assign` |  |  |
+| 399 | `if` | `(v_PaymentAmt > -v_Min AND v_PaymentAmt < v_Min)` |  |
+| 400 | · `assign` |  |  |
+| 404 | `assign` |  |  |
+| 406 | `return` |  |  |
 

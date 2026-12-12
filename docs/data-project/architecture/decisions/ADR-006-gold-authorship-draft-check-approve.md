@@ -6,14 +6,16 @@ doc_id: ADR
 purpose: "One record per decision - context, decision, alternatives, rationale, consequences, status."
 owner: "Solution Architect"
 status: generated
-version: 1.ef34f3
+version: 2.4a8cf6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADR-006 — Gold authorship: draft, check, approve
+
+This decision record says what was decided about the platform, why, and what follows from it.
 
 - **Status:** Accepted
 - **Kind:** platform
@@ -26,18 +28,14 @@ Business meaning is never inferred unconfirmed.
 
 A model drafts gold SQL under an anti-invention check; stakeholder + data engineer approve by merge.
 
-## Alternatives
-
-<!-- ekos:manual id="adr-006-alternatives" -->
-_The options considered and why they were not taken._
-<!-- /ekos:manual -->
-
-## Rationale
-
-<!-- ekos:manual id="adr-006-rationale" -->
-_Why this option: the forces that decided it._
-<!-- /ekos:manual -->
-
 ## Consequences
 
 Vague descriptions come back as questions.
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
+<!-- ekos:manual id="adr-006-alternatives" -->
+<!-- The options considered and why they were not taken. -->
+<!-- /ekos:manual -->
+<!-- ekos:manual id="adr-006-rationale" -->
+<!-- Why this option: the forces that decided it. -->
+<!-- /ekos:manual -->

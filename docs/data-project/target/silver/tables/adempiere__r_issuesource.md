@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.32cdfd
+version: 2.1b65b8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__R_ISSUESOURCE
 
+The silver table `silver_ADEMPIERE.R_ISSUESOURCE` holds the source table `ADEMPIERE.R_ISSUESOURCE` cleaned and typed for use: 13 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.R_ISSUESOURCE](../../../source/tables/adempiere.r_issuesource.md) |
+| Source | [ADEMPIERE.R_ISSUESOURCE](../../../source/data-model/r/r_issuesource.md) |
 | Bronze | `bronze_idem_ADEMPIERE.R_ISSUESOURCE` |
 | Relation | `silver_ADEMPIERE.R_ISSUESOURCE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__R_ISSUESOURCE.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `R_ISSUESOURCE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.R_ISSUESOURCE.R_ISSUESOURCE_ID](../../../source/tables/adempiere.r_issuesource.md) | `latest."r_issuesource_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESOURCE.AD_CLIENT_ID](../../../source/tables/adempiere.r_issuesource.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESOURCE.AD_ORG_ID](../../../source/tables/adempiere.r_issuesource.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.R_ISSUESOURCE.ISACTIVE](../../../source/tables/adempiere.r_issuesource.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUESOURCE.CREATED](../../../source/tables/adempiere.r_issuesource.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESOURCE.CREATEDBY](../../../source/tables/adempiere.r_issuesource.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_ISSUESOURCE.UPDATED](../../../source/tables/adempiere.r_issuesource.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_ISSUESOURCE.UPDATEDBY](../../../source/tables/adempiere.r_issuesource.md) | `latest."updatedby"` |
-| `R_ISSUESYSTEM_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__R_ISSUESYSTEM."R_ISSUESYSTEM_ID" | [ADEMPIERE.R_ISSUESOURCE.R_ISSUESYSTEM_ID](../../../source/tables/adempiere.r_issuesource.md) | `latest."r_issuesystem_id"` |
-| `R_ISSUEPROJECT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__R_ISSUEPROJECT."R_ISSUEPROJECT_ID" | [ADEMPIERE.R_ISSUESOURCE.R_ISSUEPROJECT_ID](../../../source/tables/adempiere.r_issuesource.md) | `latest."r_issueproject_id"` |
-| `R_ISSUEUSER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__R_ISSUEUSER."R_ISSUEUSER_ID" | [ADEMPIERE.R_ISSUESOURCE.R_ISSUEUSER_ID](../../../source/tables/adempiere.r_issuesource.md) | `latest."r_issueuser_id"` |
-| `STATISTICSINFO` | `varchar` |  |  | [ADEMPIERE.R_ISSUESOURCE.STATISTICSINFO](../../../source/tables/adempiere.r_issuesource.md) | `latest."statisticsinfo"` |
-| `PROFILEINFO` | `varchar` |  |  | [ADEMPIERE.R_ISSUESOURCE.PROFILEINFO](../../../source/tables/adempiere.r_issuesource.md) | `latest."profileinfo"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `R_ISSUESOURCE_ID` | `bigint` | unique, not_null | [ADEMPIERE.R_ISSUESOURCE.R_ISSUESOURCE_ID](../../../source/data-model/r/r_issuesource.md) | `latest."r_issuesource_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUESOURCE.AD_CLIENT_ID](../../../source/data-model/r/r_issuesource.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.R_ISSUESOURCE.AD_ORG_ID](../../../source/data-model/r/r_issuesource.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.R_ISSUESOURCE.ISACTIVE](../../../source/data-model/r/r_issuesource.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUESOURCE.CREATED](../../../source/data-model/r/r_issuesource.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUESOURCE.CREATEDBY](../../../source/data-model/r/r_issuesource.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_ISSUESOURCE.UPDATED](../../../source/data-model/r/r_issuesource.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.R_ISSUESOURCE.UPDATEDBY](../../../source/data-model/r/r_issuesource.md) | `latest."updatedby"` |
+| `R_ISSUESYSTEM_ID` | `bigint` | not_null, relationships → ADEMPIERE__R_ISSUESYSTEM."R_ISSUESYSTEM_ID" | [ADEMPIERE.R_ISSUESOURCE.R_ISSUESYSTEM_ID](../../../source/data-model/r/r_issuesource.md) | `latest."r_issuesystem_id"` |
+| `R_ISSUEPROJECT_ID` | `bigint` | not_null, relationships → ADEMPIERE__R_ISSUEPROJECT."R_ISSUEPROJECT_ID" | [ADEMPIERE.R_ISSUESOURCE.R_ISSUEPROJECT_ID](../../../source/data-model/r/r_issuesource.md) | `latest."r_issueproject_id"` |
+| `R_ISSUEUSER_ID` | `bigint` | not_null, relationships → ADEMPIERE__R_ISSUEUSER."R_ISSUEUSER_ID" | [ADEMPIERE.R_ISSUESOURCE.R_ISSUEUSER_ID](../../../source/data-model/r/r_issuesource.md) | `latest."r_issueuser_id"` |
+| `STATISTICSINFO` | `varchar` |  | [ADEMPIERE.R_ISSUESOURCE.STATISTICSINFO](../../../source/data-model/r/r_issuesource.md) | `latest."statisticsinfo"` |
+| `PROFILEINFO` | `varchar` |  | [ADEMPIERE.R_ISSUESOURCE.PROFILEINFO](../../../source/data-model/r/r_issuesource.md) | `latest."profileinfo"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `R_ISSUESOURCE_ID` | unique | primary-key | the source's primary key | — |
-| `R_ISSUESOURCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `R_ISSUESYSTEM_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `R_ISSUESYSTEM_ID` | relationships → ADEMPIERE__R_ISSUESYSTEM."R_ISSUESYSTEM_ID" | foreign-key | foreign key RISSUESYSTEM_RISSUESOURCE | — |
-| `R_ISSUEPROJECT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `R_ISSUEPROJECT_ID` | relationships → ADEMPIERE__R_ISSUEPROJECT."R_ISSUEPROJECT_ID" | foreign-key | foreign key RISSUEPROJECT_RISSUESOURCE | — |
-| `R_ISSUEUSER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `R_ISSUEUSER_ID` | relationships → ADEMPIERE__R_ISSUEUSER."R_ISSUEUSER_ID" | foreign-key | foreign key RISSUEUSER_RISSUESOURCE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `R_ISSUESOURCE_ID` | unique | primary-key | the source's primary key |
+| `R_ISSUESOURCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `R_ISSUESYSTEM_ID` | not_null | not-null | the source column is NOT NULL |
+| `R_ISSUESYSTEM_ID` | relationships → ADEMPIERE__R_ISSUESYSTEM."R_ISSUESYSTEM_ID" | foreign-key | foreign key RISSUESYSTEM_RISSUESOURCE |
+| `R_ISSUEPROJECT_ID` | not_null | not-null | the source column is NOT NULL |
+| `R_ISSUEPROJECT_ID` | relationships → ADEMPIERE__R_ISSUEPROJECT."R_ISSUEPROJECT_ID" | foreign-key | foreign key RISSUEPROJECT_RISSUESOURCE |
+| `R_ISSUEUSER_ID` | not_null | not-null | the source column is NOT NULL |
+| `R_ISSUEUSER_ID` | relationships → ADEMPIERE__R_ISSUEUSER."R_ISSUEUSER_ID" | foreign-key | foreign key RISSUEUSER_RISSUESOURCE |
 
 ## SQL
 

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.92a85a
+version: 2.1d26aa
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_DEMANDDETAIL
 
+The silver table `silver_ADEMPIERE.M_DEMANDDETAIL` holds the source table `ADEMPIERE.M_DEMANDDETAIL` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_DEMANDDETAIL](../../../source/tables/adempiere.m_demanddetail.md) |
+| Source | [ADEMPIERE.M_DEMANDDETAIL](../../../source/data-model/m/m_demanddetail.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_DEMANDDETAIL` |
 | Relation | `silver_ADEMPIERE.M_DEMANDDETAIL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_DEMANDDETAIL.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_DEMANDDETAIL_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_DEMANDDETAIL.M_DEMANDDETAIL_ID](../../../source/tables/adempiere.m_demanddetail.md) | `latest."m_demanddetail_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_DEMANDDETAIL.AD_CLIENT_ID](../../../source/tables/adempiere.m_demanddetail.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_DEMANDDETAIL.AD_ORG_ID](../../../source/tables/adempiere.m_demanddetail.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_DEMANDDETAIL.ISACTIVE](../../../source/tables/adempiere.m_demanddetail.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_DEMANDDETAIL.CREATED](../../../source/tables/adempiere.m_demanddetail.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_DEMANDDETAIL.CREATEDBY](../../../source/tables/adempiere.m_demanddetail.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_DEMANDDETAIL.UPDATED](../../../source/tables/adempiere.m_demanddetail.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_DEMANDDETAIL.UPDATEDBY](../../../source/tables/adempiere.m_demanddetail.md) | `latest."updatedby"` |
-| `M_DEMANDLINE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_DEMANDLINE."M_DEMANDLINE_ID" | [ADEMPIERE.M_DEMANDDETAIL.M_DEMANDLINE_ID](../../../source/tables/adempiere.m_demanddetail.md) | `latest."m_demandline_id"` |
-| `M_FORECASTLINE_ID` | `bigint` |  | relationships → ADEMPIERE__M_FORECASTLINE."M_FORECASTLINE_ID" | [ADEMPIERE.M_DEMANDDETAIL.M_FORECASTLINE_ID](../../../source/tables/adempiere.m_demanddetail.md) | `latest."m_forecastline_id"` |
-| `M_REQUISITIONLINE_ID` | `bigint` |  | relationships → ADEMPIERE__M_REQUISITIONLINE."M_REQUISITIONLINE_ID" | [ADEMPIERE.M_DEMANDDETAIL.M_REQUISITIONLINE_ID](../../../source/tables/adempiere.m_demanddetail.md) | `latest."m_requisitionline_id"` |
-| `C_ORDERLINE_ID` | `bigint` |  | relationships → ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID" | [ADEMPIERE.M_DEMANDDETAIL.C_ORDERLINE_ID](../../../source/tables/adempiere.m_demanddetail.md) | `latest."c_orderline_id"` |
-| `M_DEMANDDETAIL_UU` | `varchar` |  |  | [ADEMPIERE.M_DEMANDDETAIL.M_DEMANDDETAIL_UU](../../../source/tables/adempiere.m_demanddetail.md) | `latest."m_demanddetail_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_DEMANDDETAIL_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_DEMANDDETAIL.M_DEMANDDETAIL_ID](../../../source/data-model/m/m_demanddetail.md) | `latest."m_demanddetail_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_DEMANDDETAIL.AD_CLIENT_ID](../../../source/data-model/m/m_demanddetail.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_DEMANDDETAIL.AD_ORG_ID](../../../source/data-model/m/m_demanddetail.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_DEMANDDETAIL.ISACTIVE](../../../source/data-model/m/m_demanddetail.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_DEMANDDETAIL.CREATED](../../../source/data-model/m/m_demanddetail.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_DEMANDDETAIL.CREATEDBY](../../../source/data-model/m/m_demanddetail.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_DEMANDDETAIL.UPDATED](../../../source/data-model/m/m_demanddetail.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_DEMANDDETAIL.UPDATEDBY](../../../source/data-model/m/m_demanddetail.md) | `latest."updatedby"` |
+| `M_DEMANDLINE_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_DEMANDLINE."M_DEMANDLINE_ID" | [ADEMPIERE.M_DEMANDDETAIL.M_DEMANDLINE_ID](../../../source/data-model/m/m_demanddetail.md) | `latest."m_demandline_id"` |
+| `M_FORECASTLINE_ID` | `bigint` | relationships → ADEMPIERE__M_FORECASTLINE."M_FORECASTLINE_ID" | [ADEMPIERE.M_DEMANDDETAIL.M_FORECASTLINE_ID](../../../source/data-model/m/m_demanddetail.md) | `latest."m_forecastline_id"` |
+| `M_REQUISITIONLINE_ID` | `bigint` | relationships → ADEMPIERE__M_REQUISITIONLINE."M_REQUISITIONLINE_ID" | [ADEMPIERE.M_DEMANDDETAIL.M_REQUISITIONLINE_ID](../../../source/data-model/m/m_demanddetail.md) | `latest."m_requisitionline_id"` |
+| `C_ORDERLINE_ID` | `bigint` | relationships → ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID" | [ADEMPIERE.M_DEMANDDETAIL.C_ORDERLINE_ID](../../../source/data-model/m/m_demanddetail.md) | `latest."c_orderline_id"` |
+| `M_DEMANDDETAIL_UU` | `varchar` |  | [ADEMPIERE.M_DEMANDDETAIL.M_DEMANDDETAIL_UU](../../../source/data-model/m/m_demanddetail.md) | `latest."m_demanddetail_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_DEMANDDETAIL_ID` | unique | primary-key | the source's primary key | — |
-| `M_DEMANDDETAIL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `M_DEMANDLINE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_DEMANDLINE_ID` | relationships → ADEMPIERE__M_DEMANDLINE."M_DEMANDLINE_ID" | foreign-key | foreign key MDEMANDLINE_MDEMANDDETAIL | — |
-| `M_FORECASTLINE_ID` | relationships → ADEMPIERE__M_FORECASTLINE."M_FORECASTLINE_ID" | foreign-key | foreign key MFORECASTLINE_MDEMANDDETAIL | — |
-| `M_REQUISITIONLINE_ID` | relationships → ADEMPIERE__M_REQUISITIONLINE."M_REQUISITIONLINE_ID" | foreign-key | foreign key MREQLINE_MDEMANDDETAIL | — |
-| `C_ORDERLINE_ID` | relationships → ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID" | foreign-key | foreign key CORDERLINE_MDEMANDDETAIL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_DEMANDDETAIL_ID` | unique | primary-key | the source's primary key |
+| `M_DEMANDDETAIL_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `M_DEMANDLINE_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_DEMANDLINE_ID` | relationships → ADEMPIERE__M_DEMANDLINE."M_DEMANDLINE_ID" | foreign-key | foreign key MDEMANDLINE_MDEMANDDETAIL |
+| `M_FORECASTLINE_ID` | relationships → ADEMPIERE__M_FORECASTLINE."M_FORECASTLINE_ID" | foreign-key | foreign key MFORECASTLINE_MDEMANDDETAIL |
+| `M_REQUISITIONLINE_ID` | relationships → ADEMPIERE__M_REQUISITIONLINE."M_REQUISITIONLINE_ID" | foreign-key | foreign key MREQLINE_MDEMANDDETAIL |
+| `C_ORDERLINE_ID` | relationships → ADEMPIERE__C_ORDERLINE."C_ORDERLINE_ID" | foreign-key | foreign key CORDERLINE_MDEMANDDETAIL |
 
 ## SQL
 

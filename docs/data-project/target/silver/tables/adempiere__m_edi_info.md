@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.36bfb0
+version: 2.796380
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_EDI_INFO
 
+The silver table `silver_ADEMPIERE.M_EDI_INFO` holds the source table `ADEMPIERE.M_EDI_INFO` cleaned and typed for use: 10 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_EDI_INFO](../../../source/tables/adempiere.m_edi_info.md) |
+| Source | [ADEMPIERE.M_EDI_INFO](../../../source/data-model/m/m_edi_info.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_EDI_INFO` |
 | Relation | `silver_ADEMPIERE.M_EDI_INFO` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_EDI_INFO.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_EDI_INFO_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_EDI_INFO.M_EDI_INFO_ID](../../../source/tables/adempiere.m_edi_info.md) | `latest."m_edi_info_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_EDI_INFO.AD_CLIENT_ID](../../../source/tables/adempiere.m_edi_info.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_EDI_INFO.AD_ORG_ID](../../../source/tables/adempiere.m_edi_info.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_EDI_INFO.ISACTIVE](../../../source/tables/adempiere.m_edi_info.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_EDI_INFO.CREATED](../../../source/tables/adempiere.m_edi_info.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_EDI_INFO.CREATEDBY](../../../source/tables/adempiere.m_edi_info.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_EDI_INFO.UPDATED](../../../source/tables/adempiere.m_edi_info.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_EDI_INFO.UPDATEDBY](../../../source/tables/adempiere.m_edi_info.md) | `latest."updatedby"` |
-| `M_EDI_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_EDI."M_EDI_ID" | [ADEMPIERE.M_EDI_INFO.M_EDI_ID](../../../source/tables/adempiere.m_edi_info.md) | `latest."m_edi_id"` |
-| `INFO` | `varchar` |  | not_null | [ADEMPIERE.M_EDI_INFO.INFO](../../../source/tables/adempiere.m_edi_info.md) | `latest."info"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_EDI_INFO_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_EDI_INFO.M_EDI_INFO_ID](../../../source/data-model/m/m_edi_info.md) | `latest."m_edi_info_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_EDI_INFO.AD_CLIENT_ID](../../../source/data-model/m/m_edi_info.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_EDI_INFO.AD_ORG_ID](../../../source/data-model/m/m_edi_info.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_EDI_INFO.ISACTIVE](../../../source/data-model/m/m_edi_info.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_EDI_INFO.CREATED](../../../source/data-model/m/m_edi_info.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_EDI_INFO.CREATEDBY](../../../source/data-model/m/m_edi_info.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_EDI_INFO.UPDATED](../../../source/data-model/m/m_edi_info.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_EDI_INFO.UPDATEDBY](../../../source/data-model/m/m_edi_info.md) | `latest."updatedby"` |
+| `M_EDI_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_EDI."M_EDI_ID" | [ADEMPIERE.M_EDI_INFO.M_EDI_ID](../../../source/data-model/m/m_edi_info.md) | `latest."m_edi_id"` |
+| `INFO` | `varchar` | not_null | [ADEMPIERE.M_EDI_INFO.INFO](../../../source/data-model/m/m_edi_info.md) | `latest."info"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_EDI_INFO_ID` | unique | primary-key | the source's primary key | — |
-| `M_EDI_INFO_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `M_EDI_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_EDI_ID` | relationships → ADEMPIERE__M_EDI."M_EDI_ID" | foreign-key | foreign key MEDI_EDIINFO | — |
-| `INFO` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_EDI_INFO_ID` | unique | primary-key | the source's primary key |
+| `M_EDI_INFO_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `M_EDI_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_EDI_ID` | relationships → ADEMPIERE__M_EDI."M_EDI_ID" | foreign-key | foreign key MEDI_EDIINFO |
+| `INFO` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.76224f
+version: 2.2d7bb9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # HR_EMPLOYEE
@@ -22,32 +22,34 @@ Application model: `org.eevolution.model.X_HR_Employee`, access level 3 - Client
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `code` | character varying(1) |  |  | Validation code |  |  |  |
-| `name` | character varying(30) |  |  | Name |  |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  | yes | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `enddate` | timestamp without time zone |  |  | End Date |  |  |  |
-| `hr_department_id` | numeric(10,0) |  | yes | Payroll Department | [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) |  |  |
-| `hr_employee_id` | numeric(10,0) | PK | yes | Payroll Employee |  |  |  |
-| `hr_job_id` | numeric(10,0) |  | yes | Payroll Job | [HR_JOB](../../../source/data-model/hr/hr_job.md) |  |  |
-| `hr_payroll_id` | numeric(10,0) |  |  | Payroll | [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `name2` | character varying(30) |  |  | Name 2 |  |  |  |
-| `nationalcode` | character varying(60) |  |  | National Code |  |  |  |
-| `sscode` | character varying(60) |  |  | Social Security Code |  |  |  |
-| `startdate` | timestamp without time zone |  | yes | Start Date |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `imageurl` | character varying(120) |  |  | Image URL |  |  |  |
-| `hr_employee_uu` | character varying(36) |  |  | HR_Employee_UU |  |  |  |
+22 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `code` | Validation code | character varying(1) |  |  | Validation Code |
+| `name` | Name | character varying(30) |  |  | Alphanumeric identifier of the entity |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  | Business Activity |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | yes | Identifies a Business Partner |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `enddate` | End Date | timestamp without time zone |  |  | Last effective date (inclusive) |
+| `hr_department_id` | Payroll Department | numeric(10,0) | → [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) | yes | Payroll Department |
+| `hr_employee_id` | Payroll Employee | numeric(10,0) | PK | yes | Payroll Employee |
+| `hr_job_id` | Payroll Job | numeric(10,0) | → [HR_JOB](../../../source/data-model/hr/hr_job.md) | yes | Payroll Job |
+| `hr_payroll_id` | Payroll | numeric(10,0) | → [HR_PAYROLL](../../../source/data-model/hr/hr_payroll.md) |  | Payroll |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system |
+| `name2` | Name 2 | character varying(30) |  |  | Additional Name |
+| `nationalcode` | National Code | character varying(60) |  |  | National Code |
+| `sscode` | Social Security Code | character varying(60) |  |  | Social Security Code |
+| `startdate` | Start Date | timestamp without time zone |  | yes | First effective day (inclusive) |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `imageurl` | Image URL | character varying(120) |  |  | URL of  image; default `NULL::character varying` |
+| `hr_employee_uu` | HR_Employee_UU | character varying(36) |  |  | HR_Employee_UU; default `NULL::character varying` |
+
+values is given for 1 of 22 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -117,8 +119,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.hr_employee.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.22898c
+version: 2.ac11d6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # paymentTermDiscount()
 
+A plsql function of the source database: it reads 5 table(s) and writes none, returns `NUMBER`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration-historic/i2.0z/oracle/201406061832_IDEMPIERE-1856.sql`
-- language: plsql · fidelity: statements · statements recovered: 20 · unrecovered: 0
+- language: plsql · fidelity: statements · statements recovered: 20
 - arguments: `Amount IN NUMBER, Currency_ID IN NUMBER, PaymentTerm_ID IN NUMBER, DocDate IN DATE, PayDate IN DATE`
 - returns: `NUMBER`
 - also defined in `migration-historic/320-330/oracle/006_BF_1721252_xe.sql` (plsql)
@@ -33,26 +35,26 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 43 | `assign` |  |  |  |
-| 44 | `if` | `(v_Currency = 0)` |  |  |
-| 45 | · `sql` |  | ad_clientinfo, c_acctschema, c_paymentterm |  |
-| 53 | `sql` |  | c_currency |  |
-| 58 | `sql` |  | dual |  |
-| 61 | `if` | `(Amount IS NULL OR PaymentTerm_ID IS NULL OR DocDate IS NULL)` |  |  |
-| 62 | · `return` |  |  |  |
-| 65 | `loop` |  |  |  |
-| 67 | · `assign` |  |  |  |
-| 68 | · `assign` |  |  |  |
-| 71 | · `if` | `(p.IsNextBusinessDay='Y')` |  |  |
-| 72 | · · `assign` |  |  |  |
-| 73 | · · `assign` |  |  |  |
-| 77 | · `if` | `(Discount1Date >= TRUNC(PayDate)) / (Discount2Date >= TRUNC(PayDate))` |  |  |
-| 79 | · · `assign` |  |  |  |
-| 83 | · · `assign` |  |  |  |
-| 88 | `if` | `(Discount > -v_Min AND Discount < v_Min)` |  |  |
-| 89 | · `assign` |  |  |  |
-| 93 | `assign` |  |  |  |
-| 95 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 43 | `assign` |  |  |
+| 44 | `if` | `(v_Currency = 0)` |  |
+| 45 | · `sql` |  | ad_clientinfo, c_acctschema, c_paymentterm |
+| 53 | `sql` |  | c_currency |
+| 58 | `sql` |  | dual |
+| 61 | `if` | `(Amount IS NULL OR PaymentTerm_ID IS NULL OR DocDate IS NULL)` |  |
+| 62 | · `return` |  |  |
+| 65 | `loop` |  |  |
+| 67 | · `assign` |  |  |
+| 68 | · `assign` |  |  |
+| 71 | · `if` | `(p.IsNextBusinessDay='Y')` |  |
+| 72 | · · `assign` |  |  |
+| 73 | · · `assign` |  |  |
+| 77 | · `if` | `(Discount1Date >= TRUNC(PayDate)) / (Discount2Date >= TRUNC(PayDate))` |  |
+| 79 | · · `assign` |  |  |
+| 83 | · · `assign` |  |  |
+| 88 | `if` | `(Discount > -v_Min AND Discount < v_Min)` |  |
+| 89 | · `assign` |  |  |
+| 93 | `assign` |  |  |
+| 95 | `return` |  |  |
 

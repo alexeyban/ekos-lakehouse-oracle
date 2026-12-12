@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.820718
+version: 2.881e69
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_LABELCATEGORYTABLE
 
+The silver table `silver_ADEMPIERE.AD_LABELCATEGORYTABLE` holds the source table `ADEMPIERE.AD_LABELCATEGORYTABLE` cleaned and typed for use: 12 column(s) checked by 6 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_LABELCATEGORYTABLE](../../../source/tables/adempiere.ad_labelcategorytable.md) |
+| Source | [ADEMPIERE.AD_LABELCATEGORYTABLE](../../../source/data-model/ad/ad_labelcategorytable.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_LABELCATEGORYTABLE` |
 | Relation | `silver_ADEMPIERE.AD_LABELCATEGORYTABLE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_LABELCATEGORYTABLE.sql` |
@@ -26,31 +28,31 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_LABELCATEGORYTABLE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_LABELCATEGORYTABLE_ID](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."ad_labelcategorytable_id"` |
-| `AD_LABELCATEGORYTABLE_UU` | `varchar` |  |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_LABELCATEGORYTABLE_UU](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."ad_labelcategorytable_uu"` |
-| `AD_CLIENT_ID` | `bigint` |  |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_ORG_ID](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.CREATED](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.CREATEDBY](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.UPDATED](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.UPDATEDBY](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."updatedby"` |
-| `ISACTIVE` | `boolean` |  |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.ISACTIVE](../../../source/tables/adempiere.ad_labelcategorytable.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.DESCRIPTION](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."description"` |
-| `AD_LABELCATEGORY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID" | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_LABELCATEGORY_ID](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."ad_labelcategory_id"` |
-| `AD_TABLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_TABLE_ID](../../../source/tables/adempiere.ad_labelcategorytable.md) | `latest."ad_table_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_LABELCATEGORYTABLE_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_LABELCATEGORYTABLE_ID](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."ad_labelcategorytable_id"` |
+| `AD_LABELCATEGORYTABLE_UU` | `varchar` |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_LABELCATEGORYTABLE_UU](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."ad_labelcategorytable_uu"` |
+| `AD_CLIENT_ID` | `bigint` |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_CLIENT_ID](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_ORG_ID](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.CREATED](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.CREATEDBY](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.UPDATED](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.UPDATEDBY](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."updatedby"` |
+| `ISACTIVE` | `boolean` |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.ISACTIVE](../../../source/data-model/ad/ad_labelcategorytable.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_LABELCATEGORYTABLE.DESCRIPTION](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."description"` |
+| `AD_LABELCATEGORY_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID" | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_LABELCATEGORY_ID](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."ad_labelcategory_id"` |
+| `AD_TABLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_LABELCATEGORYTABLE.AD_TABLE_ID](../../../source/data-model/ad/ad_labelcategorytable.md) | `latest."ad_table_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_LABELCATEGORYTABLE_ID` | unique | primary-key | the source's primary key | — |
-| `AD_LABELCATEGORYTABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LABELCATEGORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LABELCATEGORY_ID` | relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID" | foreign-key | foreign key ADLABELCATEGORY_ADLABCATTABLE | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADLABELCATEGORYTABLE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_LABELCATEGORYTABLE_ID` | unique | primary-key | the source's primary key |
+| `AD_LABELCATEGORYTABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_LABELCATEGORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_LABELCATEGORY_ID` | relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID" | foreign-key | foreign key ADLABELCATEGORY_ADLABCATTABLE |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADLABELCATEGORYTABLE |
 
 ## SQL
 

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.441174
+version: 2.f4cb3a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_CHART
@@ -22,31 +22,33 @@ Application model: `org.compiere.model.X_AD_Chart`, access level 6 - System - Cl
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_chart_id` | numeric(10,0) | PK | yes | Chart |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `charttype` | character varying(2) |  | yes | Chart Type |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `winheight` | numeric(10,0) |  |  | Window Height |  |  |  |
-| `isdisplaylegend` | character(1) |  | yes | Display Legend |  |  |  |
-| `chartorientation` | character(1) |  | yes | Orientation |  |  |  |
-| `istimeseries` | character(1) |  | yes | Time Series |  |  |  |
-| `timeunit` | character(1) |  |  | Time Unit |  |  |  |
-| `timescope` | numeric(10,0) |  |  | Time Scope |  |  |  |
-| `domainlabel` | character varying(60) |  |  | Domain Label |  |  |  |
-| `rangelabel` | character varying(60) |  |  | Range Label |  |  |  |
-| `ad_chart_uu` | character varying(36) |  |  | AD_Chart_UU |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
+21 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_chart_id` | Chart | numeric(10,0) | yes |  | Chart |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `charttype` | Chart Type | character varying(2) | yes | `AC` Area Chart, `AS` Stacked Area Chart, `B3` 3D Bar Chart, [9 more](#codes) | Type of chart to render |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record; default `NULL::character varying` |
+| `isactive` | Active | character(1) |  | `Y` yes, `N` no | The record is active in the system; default `NULL::bpchar` |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `winheight` | Window Height | numeric(10,0) |  |  | Window Height; default `NULL::numeric` |
+| `isdisplaylegend` | Display Legend | character(1) | yes | `Y` yes, `N` no | Display chart legend; default `'Y'::bpchar` |
+| `chartorientation` | Orientation | character(1) | yes | `H` Horizontal, `V` Vertical | The orientation of the chart.; default `'V'::bpchar` |
+| `istimeseries` | Time Series | character(1) | yes | `Y` yes, `N` no | The domain data for the chart is organised by time.; default `'N'::bpchar` |
+| `timeunit` | Time Unit | character(1) |  | `D` Day, `M` Month, `Q` Quarter, [2 more](#codes) | The unit of time for grouping chart data.; default `NULL::bpchar` |
+| `timescope` | Time Scope | numeric(10,0) |  |  | The number of time units to include the chart result. |
+| `domainlabel` | Domain Label | character varying(60) |  |  | Label for the domain axis.; default `NULL::character varying` |
+| `rangelabel` | Range Label | character varying(60) |  |  | Label for the range axis.; default `NULL::character varying` |
+| `ad_chart_uu` | AD_Chart_UU | character varying(36) |  |  | AD_Chart_UU; default `NULL::character varying` |
+| `entitytype` | Entity Type | character varying(40) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'U'::character varying` |
+
+key is given for 2 of 21 rows only: `ad_chart_id` (PK); `entitytype` (→ [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md)).
 
 ## Check constraints
 
@@ -86,6 +88,32 @@ erDiagram
   AD_ENTITYTYPE ||--o{ AD_CHART : ""
 ```
 
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `CHARTORIENTATION` | `H` | Horizontal |
+| `CHARTORIENTATION` | `V` | Vertical |
+| `CHARTTYPE` | `AC` | Area Chart |
+| `CHARTTYPE` | `AS` | Stacked Area Chart |
+| `CHARTTYPE` | `B3` | 3D Bar Chart |
+| `CHARTTYPE` | `B4` | 3D Stacked Bar Chart |
+| `CHARTTYPE` | `BC` | Bar Chart |
+| `CHARTTYPE` | `BS` | Stacked Bar Chart |
+| `CHARTTYPE` | `L3` | 3D Line Chart |
+| `CHARTTYPE` | `LC` | Line Chart |
+| `CHARTTYPE` | `P3` | 3D Pie Chart |
+| `CHARTTYPE` | `PC` | Pie Chart |
+| `CHARTTYPE` | `RC` | Ring Chart |
+| `CHARTTYPE` | `WC` | Waterfall Chart |
+| `TIMEUNIT` | `D` | Day |
+| `TIMEUNIT` | `M` | Month |
+| `TIMEUNIT` | `Q` | Quarter |
+| `TIMEUNIT` | `W` | Week |
+| `TIMEUNIT` | `Y` | Year |
+
 ## How it changes
 
 - updates: **po_only**
@@ -98,26 +126,29 @@ erDiagram
 
 57 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2020-08-04T01:00 | i7.1z | `modify_column` | CHARTTYPE | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_5_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | DESCRIPTION | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | DOMAINLABEL | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_2_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | AD_CHART_UU | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_6_tmp | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | CHARTTYPE | IDEMPIERE-3862 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
+release: i7.1z (all 15 rows).
 
-## Notes
+tickets: IDEMPIERE-3862 (all 15 rows).
 
+| applied | operation | column |
+|---|---|---|
+| 2020-08-04T01:00 | `modify_column` | CHARTTYPE |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_5_tmp |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_3_tmp |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_2_tmp |
+| 2020-08-04T01:00 | `add_column` | tmp_col_4_tmp |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_1_tmp |
+| 2020-08-04T01:00 | `modify_column` | DESCRIPTION |
+| 2020-08-04T01:00 | `modify_column` | NAME |
+| 2020-08-04T01:00 | `modify_column` | DOMAINLABEL |
+| 2020-08-04T01:00 | `add_column` | tmp_col_2_tmp |
+| 2020-08-04T01:00 | `modify_column` | AD_CHART_UU |
+| 2020-08-04T01:00 | `modify_column` | NAME |
+| 2020-08-04T01:00 | `drop_column` | tmp_col_6_tmp |
+| 2020-08-04T01:00 | `modify_column` | CHARTTYPE |
+| 2020-08-04T01:00 | `add_column` | tmp_col_3_tmp |
+
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_chart.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

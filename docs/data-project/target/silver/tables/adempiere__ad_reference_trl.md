@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.67f1dd
+version: 2.cc2e6a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_REFERENCE_TRL
 
+The silver table `silver_ADEMPIERE.AD_REFERENCE_TRL` holds the source table `ADEMPIERE.AD_REFERENCE_TRL` cleaned and typed for use: 14 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_REFERENCE_TRL](../../../source/tables/adempiere.ad_reference_trl.md) |
+| Source | [ADEMPIERE.AD_REFERENCE_TRL](../../../source/data-model/ad/ad_reference_trl.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_REFERENCE_TRL` |
 | Relation | `silver_ADEMPIERE.AD_REFERENCE_TRL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_REFERENCE_TRL.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_REFERENCE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID" | [ADEMPIERE.AD_REFERENCE_TRL.AD_REFERENCE_ID](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."ad_reference_id"` |
-| `AD_LANGUAGE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.AD_REFERENCE_TRL.AD_LANGUAGE](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."ad_language"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REFERENCE_TRL.AD_CLIENT_ID](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REFERENCE_TRL.AD_ORG_ID](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_REFERENCE_TRL.ISACTIVE](../../../source/tables/adempiere.ad_reference_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REFERENCE_TRL.CREATED](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REFERENCE_TRL.CREATEDBY](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REFERENCE_TRL.UPDATED](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REFERENCE_TRL.UPDATEDBY](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_REFERENCE_TRL.NAME](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_REFERENCE_TRL.DESCRIPTION](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.AD_REFERENCE_TRL.HELP](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."help"` |
-| `ISTRANSLATED` | `boolean` |  |  | [ADEMPIERE.AD_REFERENCE_TRL.ISTRANSLATED](../../../source/tables/adempiere.ad_reference_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_REFERENCE_TRL_UU` | `varchar` |  |  | [ADEMPIERE.AD_REFERENCE_TRL.AD_REFERENCE_TRL_UU](../../../source/tables/adempiere.ad_reference_trl.md) | `latest."ad_reference_trl_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_REFERENCE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID" | [ADEMPIERE.AD_REFERENCE_TRL.AD_REFERENCE_ID](../../../source/data-model/ad/ad_reference_trl.md) | `latest."ad_reference_id"` |
+| `AD_LANGUAGE` | `varchar` | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.AD_REFERENCE_TRL.AD_LANGUAGE](../../../source/data-model/ad/ad_reference_trl.md) | `latest."ad_language"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_REFERENCE_TRL.AD_CLIENT_ID](../../../source/data-model/ad/ad_reference_trl.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_REFERENCE_TRL.AD_ORG_ID](../../../source/data-model/ad/ad_reference_trl.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_REFERENCE_TRL.ISACTIVE](../../../source/data-model/ad/ad_reference_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REFERENCE_TRL.CREATED](../../../source/data-model/ad/ad_reference_trl.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_REFERENCE_TRL.CREATEDBY](../../../source/data-model/ad/ad_reference_trl.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REFERENCE_TRL.UPDATED](../../../source/data-model/ad/ad_reference_trl.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_REFERENCE_TRL.UPDATEDBY](../../../source/data-model/ad/ad_reference_trl.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_REFERENCE_TRL.NAME](../../../source/data-model/ad/ad_reference_trl.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_REFERENCE_TRL.DESCRIPTION](../../../source/data-model/ad/ad_reference_trl.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.AD_REFERENCE_TRL.HELP](../../../source/data-model/ad/ad_reference_trl.md) | `latest."help"` |
+| `ISTRANSLATED` | `boolean` |  | [ADEMPIERE.AD_REFERENCE_TRL.ISTRANSLATED](../../../source/data-model/ad/ad_reference_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_REFERENCE_TRL_UU` | `varchar` |  | [ADEMPIERE.AD_REFERENCE_TRL.AD_REFERENCE_TRL_UU](../../../source/data-model/ad/ad_reference_trl.md) | `latest."ad_reference_trl_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_REFERENCE_ID, AD_LANGUAGE) | primary-key | the source's primary key | — |
-| `AD_REFERENCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_REFERENCE_ID` | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID" | foreign-key | foreign key AD_REFERENCETRL | — |
-| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key AD_LANGUAGE_REFERENCETRL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_REFERENCE_ID, AD_LANGUAGE) | primary-key | the source's primary key |
+| `AD_REFERENCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_REFERENCE_ID` | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID" | foreign-key | foreign key AD_REFERENCETRL |
+| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key AD_LANGUAGE_REFERENCETRL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

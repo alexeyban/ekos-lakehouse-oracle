@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e0c5a8
+version: 2.2839dd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-168 ADEMPIERE__AD_TABLEVALRULE
 
+How `silver_ADEMPIERE.AD_TABLEVALRULE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-168 |
-| Input | `bronze_idem_ADEMPIERE.AD_TABLEVALRULE` (from [ADEMPIERE.AD_TABLEVALRULE](../../source/tables/adempiere.ad_tablevalrule.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_TABLEVALRULE` (from [ADEMPIERE.AD_TABLEVALRULE](../../source/data-model/ad/ad_tablevalrule.md)) |
 | Output | `silver_ADEMPIERE.AD_TABLEVALRULE` — [model page](../../target/silver/tables/adempiere__ad_tablevalrule.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -38,14 +40,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1021 | `silver_ADEMPIERE.AD_TABLEVALRULE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CODE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-3121 | `ADEMPIERE__AD_TABLEVALRULE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-3122 | `ADEMPIERE__AD_TABLEVALRULE`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-3123 | `ADEMPIERE__AD_TABLEVALRULE`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-3124 | `ADEMPIERE__AD_TABLEVALRULE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3125 | `ADEMPIERE__AD_TABLEVALRULE`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3126 | `ADEMPIERE__AD_TABLEVALRULE`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3127 | `ADEMPIERE__AD_TABLEVALRULE`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1562 | `silver_ADEMPIERE.AD_TABLEVALRULE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `CODE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__AD_TABLEVALRULE`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_ROLE_ID`, `AD_TABLE_ID`, `AD_USER_ID`, `CREATEDBY`, `UPDATEDBY` (CON-3662 to CON-3668; tests: not run 7).
 
 ## Error handling
 
@@ -58,8 +55,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_tablevalrule-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

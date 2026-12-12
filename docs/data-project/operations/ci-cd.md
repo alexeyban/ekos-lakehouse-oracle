@@ -6,11 +6,11 @@ doc_id: OPS-CICD
 purpose: "The workflows that build, test and deploy the pipeline."
 owner: "Platform Engineer"
 status: generated
-version: 1.153885
+version: 2.93dd10
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # CI/CD
@@ -21,8 +21,7 @@ How a change reaches production. ekos-lakehouse commits generated code to the pi
 
 _None found: no workflow file in the pipeline repository._
 
-## Promotion
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="cicd-promotion" -->
-_How code moves from development to test to production, and who approves each step._
+<!-- How code moves from development to test to production, and who approves each step. -->
 <!-- /ekos:manual -->

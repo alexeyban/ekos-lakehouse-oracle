@@ -224,7 +224,8 @@ columns:
   - Z
   rules:
   - id: DQ-4578
-    expression: ACTION IN ('B', 'C', 'D', 'F', 'I', 'M', 'P', 'R', 'T', 'V', 'W', 'X', 'Z')
+    expression: ACTION is one of B User Workbench, C User Choice, D Document Action, F Sub Workflow, I User Info, M EMail,
+      P Apps Process, R Apps Report, T Apps Task, V Set Variable, W User Window, X User Form, Z Wait (Sleep)
     dimension: Validity
   - id: DQ-4579
     expression: ACTION IS NOT NULL
@@ -382,7 +383,7 @@ columns:
   - S
   rules:
   - id: DQ-4620
-    expression: SUBFLOWEXECUTION IN ('A', 'S')
+    expression: SUBFLOWEXECUTION is one of A Asynchronously, S Synchronously
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODE.SUBFLOWEXECUTION
@@ -399,7 +400,7 @@ columns:
   - M
   rules:
   - id: DQ-4619
-    expression: STARTMODE IN ('A', 'M')
+    expression: STARTMODE is one of A Automatic, M Manual
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODE.STARTMODE
@@ -416,7 +417,7 @@ columns:
   - M
   rules:
   - id: DQ-4608
-    expression: FINISHMODE IN ('A', 'M')
+    expression: FINISHMODE is one of A Automatic, M Manual
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODE.FINISHMODE
@@ -547,7 +548,7 @@ columns:
   - X
   rules:
   - id: DQ-4612
-    expression: JOINELEMENT IN ('A', 'X')
+    expression: JOINELEMENT is one of A AND, X XOR
     dimension: Validity
   - id: DQ-4613
     expression: JOINELEMENT IS NOT NULL
@@ -567,7 +568,7 @@ columns:
   - X
   rules:
   - id: DQ-4617
-    expression: SPLITELEMENT IN ('A', 'X')
+    expression: SPLITELEMENT is one of A AND, X XOR
     dimension: Validity
   - id: DQ-4618
     expression: SPLITELEMENT IS NOT NULL
@@ -650,7 +651,8 @@ columns:
   - XL
   rules:
   - id: DQ-4602
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODE.DOCACTION
@@ -683,7 +685,7 @@ columns:
   - M
   rules:
   - id: DQ-4604
-    expression: DYNPRIORITYUNIT IN ('D', 'H', 'M')
+    expression: DYNPRIORITYUNIT is one of D Day, H Hour, M Minute
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODE.DYNPRIORITYUNIT
@@ -713,7 +715,7 @@ columns:
   - R
   rules:
   - id: DQ-4605
-    expression: EMAILRECIPIENT IN ('B', 'D', 'R')
+    expression: EMAILRECIPIENT is one of B Document Business Partner, D Document Owner, R WF Responsible
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_WF_NODE.EMAILRECIPIENT

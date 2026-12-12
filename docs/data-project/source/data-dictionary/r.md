@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.2fc2fb
+version: 2.1fb5a6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — R
@@ -130,7 +130,7 @@ Every column of area **R**. Allowed values come from code lists, the application
 | [R_ISSUEPROJECT](../../source/data-model/r/r_issueproject.md) | `c_project_id` | numeric(10,0) | yes | identifier | Project | Financial Project | → [C_PROJECT](../../source/data-model/c/c_project.md) |
 | [R_ISSUEPROJECT](../../source/data-model/r/r_issueproject.md) | `statisticsinfo` | character varying(60) | yes | text | Statistics | Information to help profiling the system for solving support issues |  |
 | [R_ISSUEPROJECT](../../source/data-model/r/r_issueproject.md) | `profileinfo` | character varying(4000) | yes | text | Profile | Information to help profiling the system for solving support issues |  |
-| [R_ISSUEPROJECT](../../source/data-model/r/r_issueproject.md) | `systemstatus` | character(1) | no | text | System Status | Status of the system - Support priority depends on system status |  |
+| [R_ISSUEPROJECT](../../source/data-model/r/r_issueproject.md) | `systemstatus` | character(1) | no | code | System Status | Status of the system - Support priority depends on system status | `E` = Evaluation; `I` = Implementation; `P` = Production |
 | [R_ISSUEPROJECT](../../source/data-model/r/r_issueproject.md) | `r_issueproject_uu` | character varying(36) | yes | text | R_IssueProject_UU | R_IssueProject_UU |  |
 | [R_ISSUERECOMMENDATION](../../source/data-model/r/r_issuerecommendation.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
 | [R_ISSUERECOMMENDATION](../../source/data-model/r/r_issuerecommendation.md) | `ad_org_id` | numeric(10,0) | no | identifier | Organization | Organizational entity within tenant |  |
@@ -179,7 +179,7 @@ Every column of area **R**. Allowed values come from code lists, the application
 | [R_ISSUESYSTEM](../../source/data-model/r/r_issuesystem.md) | `dbaddress` | character varying(255) | no | text | DB Address | JDBC URL of the database server |  |
 | [R_ISSUESYSTEM](../../source/data-model/r/r_issuesystem.md) | `statisticsinfo` | character varying(60) | yes | text | Statistics | Information to help profiling the system for solving support issues |  |
 | [R_ISSUESYSTEM](../../source/data-model/r/r_issuesystem.md) | `profileinfo` | character varying(4000) | yes | text | Profile | Information to help profiling the system for solving support issues |  |
-| [R_ISSUESYSTEM](../../source/data-model/r/r_issuesystem.md) | `systemstatus` | character(1) | no | text | System Status | Status of the system - Support priority depends on system status |  |
+| [R_ISSUESYSTEM](../../source/data-model/r/r_issuesystem.md) | `systemstatus` | character(1) | no | code | System Status | Status of the system - Support priority depends on system status | `E` = Evaluation; `I` = Implementation; `P` = Production |
 | [R_ISSUESYSTEM](../../source/data-model/r/r_issuesystem.md) | `a_asset_id` | numeric(10,0) | yes | identifier | Asset | Asset used internally or by customers | → [A_ASSET](../../source/data-model/a/a_asset.md) |
 | [R_ISSUESYSTEM](../../source/data-model/r/r_issuesystem.md) | `r_issuesystem_uu` | character varying(36) | yes | text | R_IssueSystem_UU | R_IssueSystem_UU |  |
 | [R_ISSUEUSER](../../source/data-model/r/r_issueuser.md) | `r_issueuser_id` | numeric(10,0) | no | identifier | Issue User | User who reported issues |  |
@@ -240,11 +240,11 @@ Every column of area **R**. Allowed values come from code lists, the application
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `r_status_id` | numeric(10,0) | yes | identifier | Status | Request Status | → [R_STATUS](../../source/data-model/r/r_status.md) |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `r_resolution_id` | numeric(10,0) | yes | identifier | Resolution | Request Resolution | → [R_RESOLUTION](../../source/data-model/r/r_resolution.md) |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `r_requestrelated_id` | numeric(10,0) | yes | identifier | Related Request | Related Request (Master Issue, ..) | → [R_REQUEST](../../source/data-model/r/r_request.md) |
-| [R_REQUEST](../../source/data-model/r/r_request.md) | `priority` | character(1) | no | text | Priority | Indicates if this request is of a high, medium or low priority. |  |
-| [R_REQUEST](../../source/data-model/r/r_request.md) | `priorityuser` | character(1) | yes | text | User Importance | Priority of the issue for the User |  |
-| [R_REQUEST](../../source/data-model/r/r_request.md) | `duetype` | character(1) | no | text | Due type | Status of the next action for this Request |  |
+| [R_REQUEST](../../source/data-model/r/r_request.md) | `priority` | character(1) | no | code | Priority | Indicates if this request is of a high, medium or low priority. | `1` = Urgent; `3` = High; `5` = Medium; `7` = Low; `9` = Minor |
+| [R_REQUEST](../../source/data-model/r/r_request.md) | `priorityuser` | character(1) | yes | code | User Importance | Priority of the issue for the User | `1` = Urgent; `3` = High; `5` = Medium; `7` = Low; `9` = Minor |
+| [R_REQUEST](../../source/data-model/r/r_request.md) | `duetype` | character(1) | no | code | Due type | Status of the next action for this Request | `3` = Overdue; `5` = Due; `7` = Scheduled |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `summary` | character varying(2000) | no | text | Summary | Textual summary of this request |  |
-| [R_REQUEST](../../source/data-model/r/r_request.md) | `confidentialtype` | character(1) | no | text | Confidentiality | Type of Confidentiality |  |
+| [R_REQUEST](../../source/data-model/r/r_request.md) | `confidentialtype` | character(1) | no | code | Confidentiality | Type of Confidentiality | `A` = Public Information; `C` = Partner Confidential; `I` = Internal; `P` = Private Information |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `isescalated` | character(1) | no | flag | Escalated | This request has been escalated | `Y`, `N`<br>check `isescalated = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `isselfservice` | character(1) | no | flag | Self-Service | This is a Self-Service entry or this entry can be changed via Self-Service | `Y`, `N`<br>check `isselfservice = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `salesrep_id` | numeric(10,0) | no | identifier | Sales Representative | Sales Representative or Company Agent | → [AD_USER](../../source/data-model/ad/ad_user.md) |
@@ -270,9 +270,9 @@ Every column of area **R**. Allowed values come from code lists, the application
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `requestamt` | numeric | no | amount | Request Amount | Amount associated with this request |  |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `r_mailtext_id` | numeric(10,0) | yes | identifier | Mail Template | Text templates for mailings | → [R_MAILTEXT](../../source/data-model/r/r_mailtext.md) |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `result` | character varying(2000) | yes | text | Result | Result of the action taken |  |
-| [R_REQUEST](../../source/data-model/r/r_request.md) | `confidentialtypeentry` | character(1) | no | text | Entry Confidentiality | Confidentiality of the individual entry |  |
+| [R_REQUEST](../../source/data-model/r/r_request.md) | `confidentialtypeentry` | character(1) | no | code | Entry Confidentiality | Confidentiality of the individual entry | `A` = Public Information; `C` = Partner Confidential; `I` = Internal; `P` = Private Information |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `r_standardresponse_id` | numeric(10,0) | yes | identifier | Standard Response | Request Standard Response | → [R_STANDARDRESPONSE](../../source/data-model/r/r_standardresponse.md) |
-| [R_REQUEST](../../source/data-model/r/r_request.md) | `nextaction` | character(1) | yes | text | Next action | Next Action to be taken |  |
+| [R_REQUEST](../../source/data-model/r/r_request.md) | `nextaction` | character(1) | yes | code | Next action | Next Action to be taken | `F` = Follow up; `N` = None |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `datenextaction` | timestamp without time zone | yes | timestamp | Date Next Action | Date that this request should be acted on |  |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `starttime` | timestamp without time zone | yes | timestamp | Start Time | Time started |  |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `endtime` | timestamp without time zone | yes | timestamp | End Time | End of the time span |  |
@@ -284,7 +284,7 @@ Every column of area **R**. Allowed values come from code lists, the application
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `closedate` | timestamp without time zone | yes | timestamp | Close Date | Close Date |  |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `c_invoicerequest_id` | numeric(10,0) | yes | identifier | Request Invoice | The generated invoice for this request | → [C_INVOICE](../../source/data-model/c/c_invoice.md) |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `m_changerequest_id` | numeric(10,0) | yes | identifier | Change Request | BOM (Engineering) Change Request | → [M_CHANGEREQUEST](../../source/data-model/m/m_changerequest.md) |
-| [R_REQUEST](../../source/data-model/r/r_request.md) | `taskstatus` | character(1) | yes | text | Task Status | Status of the Task |  |
+| [R_REQUEST](../../source/data-model/r/r_request.md) | `taskstatus` | character(1) | yes | code | Task Status | Status of the Task | `0` = 0% Not Started; `2` = 20% Started; `4` = 40% Busy; `6` = 60% Good Progress; `8` = 80% Nearly Done; `9` = 90% Finishing; `A` = 95% Almost Done; `C` = 99% Cleaning up; [and 1 more](../../source/data-model/r/r_request.md#codes) |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `qtyplan` | numeric | yes | quantity | Quantity Plan | Planned Quantity |  |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `datecompleteplan` | timestamp without time zone | yes | timestamp | Complete Plan | Planned Completion Date |  |
 | [R_REQUEST](../../source/data-model/r/r_request.md) | `datestartplan` | timestamp without time zone | yes | timestamp | Start Plan | Planned Start Date |  |
@@ -306,12 +306,12 @@ Every column of area **R**. Allowed values come from code lists, the application
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `r_resolution_id` | numeric(10,0) | yes | identifier | Resolution | Request Resolution | → [R_RESOLUTION](../../source/data-model/r/r_resolution.md) |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `salesrep_id` | numeric(10,0) | yes | identifier | Sales Representative | Sales Representative or Company Agent | → [AD_USER](../../source/data-model/ad/ad_user.md) |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `ad_role_id` | numeric(10,0) | yes | identifier | Role | Responsibility Role | → [AD_ROLE](../../source/data-model/ad/ad_role.md) |
-| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `isescalated` | character(1) | yes | text | Escalated | This request has been escalated |  |
+| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `isescalated` | character(1) | yes | code | Escalated | This request has been escalated | `N` = No; `Y` = Yes |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `isinvoiced` | character(1) | yes | flag | Invoiced | Is this invoiced? | `Y`, `N` |
-| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `confidentialtype` | character(1) | yes | text | Confidentiality | Type of Confidentiality |  |
-| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `isselfservice` | character(1) | yes | text | Self-Service | This is a Self-Service entry or this entry can be changed via Self-Service |  |
-| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `priority` | character(1) | yes | text | Priority | Indicates if this request is of a high, medium or low priority. |  |
-| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `priorityuser` | character(1) | yes | text | User Importance | Priority of the issue for the User |  |
+| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `confidentialtype` | character(1) | yes | code | Confidentiality | Type of Confidentiality | `A` = Public Information; `C` = Partner Confidential; `I` = Internal; `P` = Private Information |
+| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `isselfservice` | character(1) | yes | code | Self-Service | This is a Self-Service entry or this entry can be changed via Self-Service | `N` = No; `Y` = Yes |
+| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `priority` | character(1) | yes | code | Priority | Indicates if this request is of a high, medium or low priority. | `1` = Urgent; `3` = High; `5` = Medium; `7` = Low; `9` = Minor |
+| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `priorityuser` | character(1) | yes | code | User Importance | Priority of the issue for the User | `1` = Urgent; `3` = High; `5` = Medium; `7` = Low; `9` = Minor |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `c_bpartner_id` | numeric(10,0) | yes | identifier | Business Partner | Identifies a Business Partner | → [C_BPARTNER](../../source/data-model/c/c_bpartner.md) |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `ad_user_id` | numeric(10,0) | yes | identifier | User/Contact | User within the system - Internal or Business Partner Contact | → [AD_USER](../../source/data-model/ad/ad_user.md) |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `c_order_id` | numeric(10,0) | yes | identifier | Order | Order | → [C_ORDER](../../source/data-model/c/c_order.md) |
@@ -327,7 +327,7 @@ Every column of area **R**. Allowed values come from code lists, the application
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `m_inout_id` | numeric(10,0) | yes | identifier | Shipment/Receipt | Material Shipment Document | → [M_INOUT](../../source/data-model/m/m_inout.md) |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `m_rma_id` | numeric(10,0) | yes | identifier | RMA | Return Material Authorization | → [M_RMA](../../source/data-model/m/m_rma.md) |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `nullcolumns` | character varying(255) | yes | text | Null Columns | Columns with NULL value |  |
-| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `taskstatus` | character(1) | yes | text | Task Status | Status of the Task |  |
+| [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `taskstatus` | character(1) | yes | code | Task Status | Status of the Task | `0` = 0% Not Started; `2` = 20% Started; `4` = 40% Busy; `6` = 60% Good Progress; `8` = 80% Nearly Done; `9` = 90% Finishing; `A` = 95% Almost Done; `C` = 99% Cleaning up; [and 1 more](../../source/data-model/r/r_requestaction.md#codes) |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `datecompleteplan` | timestamp without time zone | yes | timestamp | Complete Plan | Planned Completion Date |  |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `qtyplan` | numeric | yes | quantity | Quantity Plan | Planned Quantity |  |
 | [R_REQUESTACTION](../../source/data-model/r/r_requestaction.md) | `qtyspent` | numeric | yes | quantity | Quantity Used | Quantity used for this event |  |
@@ -392,7 +392,7 @@ Every column of area **R**. Allowed values come from code lists, the application
 | [R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md) | `isemailwhendue` | character(1) | no | flag | EMail when Due | Send EMail when Request becomes due | `Y`, `N` |
 | [R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md) | `isinvoiced` | character(1) | yes | flag | Invoiced | Is this invoiced? | `Y`, `N` |
 | [R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md) | `autoduedatedays` | numeric(10,0) | yes | number | Auto Due Date Days | Automatic Due Date Days |  |
-| [R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md) | `confidentialtype` | character(1) | no | text | Confidentiality | Type of Confidentiality |  |
+| [R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md) | `confidentialtype` | character(1) | no | code | Confidentiality | Type of Confidentiality | `A` = Public Information; `C` = Partner Confidential; `I` = Internal; `P` = Private Information |
 | [R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md) | `isautochangerequest` | character(1) | no | flag | Create Change Request | Automatically create BOM (Engineering) Change Request | `Y`, `N` |
 | [R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md) | `isconfidentialinfo` | character(1) | no | flag | Confidential Info | Can enter confidential information | `Y`, `N` |
 | [R_REQUESTTYPE](../../source/data-model/r/r_requesttype.md) | `r_statuscategory_id` | numeric(10,0) | no | identifier | Status Category | Request Status Category | → [R_STATUSCATEGORY](../../source/data-model/r/r_statuscategory.md) |
@@ -420,7 +420,7 @@ Every column of area **R**. Allowed values come from code lists, the application
 | [R_REQUESTUPDATE](../../source/data-model/r/r_requestupdate.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [R_REQUESTUPDATE](../../source/data-model/r/r_requestupdate.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [R_REQUESTUPDATE](../../source/data-model/r/r_requestupdate.md) | `r_request_id` | numeric(10,0) | no | identifier | Request | Request from a Business Partner or Prospect | → [R_REQUEST](../../source/data-model/r/r_request.md) |
-| [R_REQUESTUPDATE](../../source/data-model/r/r_requestupdate.md) | `confidentialtypeentry` | character(1) | no | text | Entry Confidentiality | Confidentiality of the individual entry |  |
+| [R_REQUESTUPDATE](../../source/data-model/r/r_requestupdate.md) | `confidentialtypeentry` | character(1) | no | code | Entry Confidentiality | Confidentiality of the individual entry | `A` = Public Information; `C` = Partner Confidential; `I` = Internal; `P` = Private Information |
 | [R_REQUESTUPDATE](../../source/data-model/r/r_requestupdate.md) | `starttime` | timestamp without time zone | yes | timestamp | Start Time | Time started |  |
 | [R_REQUESTUPDATE](../../source/data-model/r/r_requestupdate.md) | `endtime` | timestamp without time zone | yes | timestamp | End Time | End of the time span |  |
 | [R_REQUESTUPDATE](../../source/data-model/r/r_requestupdate.md) | `qtyspent` | numeric | yes | quantity | Quantity Used | Quantity used for this event |  |

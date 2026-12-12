@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f9d65a
+version: 2.ef89cd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-669 ADEMPIERE__M_PERPETUALINV
 
+How `silver_ADEMPIERE.M_PERPETUALINV` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-669 |
-| Input | `bronze_idem_ADEMPIERE.M_PERPETUALINV` (from [ADEMPIERE.M_PERPETUALINV](../../source/tables/adempiere.m_perpetualinv.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_PERPETUALINV` (from [ADEMPIERE.M_PERPETUALINV](../../source/data-model/m/m_perpetualinv.md)) |
 | Output | `silver_ADEMPIERE.M_PERPETUALINV` — [model page](../../target/silver/tables/adempiere__m_perpetualinv.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,10 +47,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1519 | `silver_ADEMPIERE.M_PERPETUALINV`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COUNTHIGHMOVEMENT`, `CREATED`, `CREATEDBY`, `DATENEXTRUN`, `ISACTIVE`, `M_PERPETUALINV_ID`, `NAME`, `NOINVENTORYCOUNT`, `NOPRODUCTCOUNT`, `NUMBEROFRUNS`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2362 | `silver_ADEMPIERE.M_PERPETUALINV` has one row per `M_PERPETUALINV_ID`. | unique: not run |
-| CON-5191 | `ADEMPIERE__M_PERPETUALINV`.`M_PRODUCT_CATEGORY_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
-| CON-5192 | `ADEMPIERE__M_PERPETUALINV`.`M_WAREHOUSE_ID` references ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID". | relationships → ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID": not run |
+| CON-2060 | `silver_ADEMPIERE.M_PERPETUALINV`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COUNTHIGHMOVEMENT`, `CREATED`, `CREATEDBY`, `DATENEXTRUN`, `ISACTIVE`, `M_PERPETUALINV_ID`, `NAME`, `NOINVENTORYCOUNT`, `NOPRODUCTCOUNT`, `NUMBEROFRUNS`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2903 | `silver_ADEMPIERE.M_PERPETUALINV` has one row per `M_PERPETUALINV_ID`. | unique: not run |
+| CON-5732 | `ADEMPIERE__M_PERPETUALINV`.`M_PRODUCT_CATEGORY_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
+| CON-5733 | `ADEMPIERE__M_PERPETUALINV`.`M_WAREHOUSE_ID` references ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID". | relationships → ADEMPIERE__M_WAREHOUSE."M_WAREHOUSE_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_perpetualinv-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

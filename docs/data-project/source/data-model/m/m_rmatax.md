@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.0e7a3a
+version: 2.535669
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_RMATAX
@@ -22,25 +22,25 @@ Application model: `org.compiere.model.X_M_RMATax`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `c_tax_id` | numeric(10,0) | PK | yes | Tax | [C_TAX](../../../source/data-model/c/c_tax.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `istaxincluded` | character(1) |  | yes | Price includes Tax |  |  |  |
-| `m_rma_id` | numeric(10,0) | PK | yes | RMA | [M_RMA](../../../source/data-model/m/m_rma.md) |  |  |
-| `m_rmatax_uu` | character varying(36) |  |  | M_RMATax_UU |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `taxamt` | numeric |  | yes | Tax Amount |  |  |  |
-| `taxbaseamt` | numeric |  | yes | Tax base Amount |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_taxprovider_id` | numeric(10,0) |  |  | Tax Provider | [C_TAXPROVIDER](../../../source/data-model/c/c_taxprovider.md) |  |  |
+15 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `c_tax_id` | Tax | numeric(10,0) | PK → [C_TAX](../../../source/data-model/c/c_tax.md) | yes |  | Tax identifier |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `istaxincluded` | Price includes Tax | character(1) |  | yes | `Y` yes, `N` no | Tax is included in the price |
+| `m_rma_id` | RMA | numeric(10,0) | PK → [M_RMA](../../../source/data-model/m/m_rma.md) | yes |  | Return Material Authorization |
+| `m_rmatax_uu` | M_RMATax_UU | character varying(36) |  |  |  | M_RMATax_UU; default `NULL::character varying` |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed |
+| `taxamt` | Tax Amount | numeric |  | yes |  | Tax Amount for a document |
+| `taxbaseamt` | Tax base Amount | numeric |  | yes |  | Base for calculating the tax amount |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `c_taxprovider_id` | Tax Provider | numeric(10,0) | → [C_TAXPROVIDER](../../../source/data-model/c/c_taxprovider.md) |  |  | Tax Provider; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -109,8 +109,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2013-12-11T17:45 | i2.0 | `drop_constraint` |  | IDEMPIERE-1132 |
 | 2013-12-11T17:45 | i2.0 | `add_constraint` |  | IDEMPIERE-1132 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_rmatax.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

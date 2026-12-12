@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8dc72f
+version: 2.020f66
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_LOTCTL
 
+The silver table `silver_ADEMPIERE.M_LOTCTL` holds the source table `ADEMPIERE.M_LOTCTL` cleaned and typed for use: 16 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_LOTCTL](../../../source/tables/adempiere.m_lotctl.md) |
+| Source | [ADEMPIERE.M_LOTCTL](../../../source/data-model/m/m_lotctl.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_LOTCTL` |
 | Relation | `silver_ADEMPIERE.M_LOTCTL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_LOTCTL.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_LOTCTL_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_LOTCTL.M_LOTCTL_ID](../../../source/tables/adempiere.m_lotctl.md) | `latest."m_lotctl_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTL.AD_CLIENT_ID](../../../source/tables/adempiere.m_lotctl.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTL.AD_ORG_ID](../../../source/tables/adempiere.m_lotctl.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_LOTCTL.ISACTIVE](../../../source/tables/adempiere.m_lotctl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_LOTCTL.CREATED](../../../source/tables/adempiere.m_lotctl.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTL.CREATEDBY](../../../source/tables/adempiere.m_lotctl.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_LOTCTL.UPDATED](../../../source/tables/adempiere.m_lotctl.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTL.UPDATEDBY](../../../source/tables/adempiere.m_lotctl.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_LOTCTL.NAME](../../../source/tables/adempiere.m_lotctl.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_LOTCTL.DESCRIPTION](../../../source/tables/adempiere.m_lotctl.md) | `latest."description"` |
-| `STARTNO` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTL.STARTNO](../../../source/tables/adempiere.m_lotctl.md) | `latest."startno"` |
-| `INCREMENTNO` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTL.INCREMENTNO](../../../source/tables/adempiere.m_lotctl.md) | `latest."incrementno"` |
-| `CURRENTNEXT` | `bigint` |  | not_null | [ADEMPIERE.M_LOTCTL.CURRENTNEXT](../../../source/tables/adempiere.m_lotctl.md) | `latest."currentnext"` |
-| `PREFIX` | `varchar` |  |  | [ADEMPIERE.M_LOTCTL.PREFIX](../../../source/tables/adempiere.m_lotctl.md) | `latest."prefix"` |
-| `SUFFIX` | `varchar` |  |  | [ADEMPIERE.M_LOTCTL.SUFFIX](../../../source/tables/adempiere.m_lotctl.md) | `latest."suffix"` |
-| `M_LOTCTL_UU` | `varchar` |  |  | [ADEMPIERE.M_LOTCTL.M_LOTCTL_UU](../../../source/tables/adempiere.m_lotctl.md) | `latest."m_lotctl_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_LOTCTL_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_LOTCTL.M_LOTCTL_ID](../../../source/data-model/m/m_lotctl.md) | `latest."m_lotctl_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_LOTCTL.AD_CLIENT_ID](../../../source/data-model/m/m_lotctl.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_LOTCTL.AD_ORG_ID](../../../source/data-model/m/m_lotctl.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_LOTCTL.ISACTIVE](../../../source/data-model/m/m_lotctl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_LOTCTL.CREATED](../../../source/data-model/m/m_lotctl.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_LOTCTL.CREATEDBY](../../../source/data-model/m/m_lotctl.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_LOTCTL.UPDATED](../../../source/data-model/m/m_lotctl.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_LOTCTL.UPDATEDBY](../../../source/data-model/m/m_lotctl.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_LOTCTL.NAME](../../../source/data-model/m/m_lotctl.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_LOTCTL.DESCRIPTION](../../../source/data-model/m/m_lotctl.md) | `latest."description"` |
+| `STARTNO` | `bigint` | not_null | [ADEMPIERE.M_LOTCTL.STARTNO](../../../source/data-model/m/m_lotctl.md) | `latest."startno"` |
+| `INCREMENTNO` | `bigint` | not_null | [ADEMPIERE.M_LOTCTL.INCREMENTNO](../../../source/data-model/m/m_lotctl.md) | `latest."incrementno"` |
+| `CURRENTNEXT` | `bigint` | not_null | [ADEMPIERE.M_LOTCTL.CURRENTNEXT](../../../source/data-model/m/m_lotctl.md) | `latest."currentnext"` |
+| `PREFIX` | `varchar` |  | [ADEMPIERE.M_LOTCTL.PREFIX](../../../source/data-model/m/m_lotctl.md) | `latest."prefix"` |
+| `SUFFIX` | `varchar` |  | [ADEMPIERE.M_LOTCTL.SUFFIX](../../../source/data-model/m/m_lotctl.md) | `latest."suffix"` |
+| `M_LOTCTL_UU` | `varchar` |  | [ADEMPIERE.M_LOTCTL.M_LOTCTL_UU](../../../source/data-model/m/m_lotctl.md) | `latest."m_lotctl_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_LOTCTL_ID` | unique | primary-key | the source's primary key | — |
-| `M_LOTCTL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `STARTNO` | not_null | not-null | the source column is NOT NULL | — |
-| `INCREMENTNO` | not_null | not-null | the source column is NOT NULL | — |
-| `CURRENTNEXT` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_LOTCTL_ID` | unique | primary-key | the source's primary key |
+| `M_LOTCTL_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `STARTNO` | not_null | not-null | the source column is NOT NULL |
+| `INCREMENTNO` | not_null | not-null | the source column is NOT NULL |
+| `CURRENTNEXT` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

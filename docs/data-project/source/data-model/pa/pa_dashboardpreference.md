@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.ce33ef
+version: 2.ea715d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PA_DASHBOARDPREFERENCE
@@ -22,27 +22,27 @@ Application model: `org.compiere.model.X_PA_DashboardPreference`, access level 6
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_role_id` | numeric(10,0) |  | yes | Role | [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  |
-| `ad_user_id` | numeric(10,0) |  | yes | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `columnno` | numeric(10,0) |  |  | Column No |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `iscollapsedbydefault` | character(1) |  | yes | Collapsed By Default |  |  |  |
-| `isshowindashboard` | character(1) |  | yes | Show in Dashboard |  |  |  |
-| `line` | numeric |  |  | Line No |  |  |  |
-| `pa_dashboardcontent_id` | numeric(10,0) |  | yes | Dashboard Content | [PA_DASHBOARDCONTENT](../../../source/data-model/pa/pa_dashboardcontent.md) |  |  |
-| `pa_dashboardpreference_id` | numeric(10,0) | PK | yes | Dashboard Preference |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `pa_dashboardpreference_uu` | character varying(36) |  |  | PA_DashboardPreference_UU |  |  |  |
-| `flexgrow` | numeric(10,0) |  | yes | Flex Grow |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `ad_role_id` | Role | numeric(10,0) | → [AD_ROLE](../../../source/data-model/ad/ad_role.md) | yes |  | Responsibility Role; default `0` |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  | User within the system - Internal or Business Partner Contact; default `0` |
+| `columnno` | Column No | numeric(10,0) |  |  |  | Dashboard content column number; default `1` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `iscollapsedbydefault` | Collapsed By Default | character(1) |  | yes | `Y` yes, `N` no | Flag to set the initial state of collapsible field group.; default `'N'::bpchar` |
+| `isshowindashboard` | Show in Dashboard | character(1) |  | yes | `Y` yes, `N` no | Show the dashlet in the dashboard; default `'Y'::bpchar` |
+| `line` | Line No | numeric |  |  |  | Unique line for this document |
+| `pa_dashboardcontent_id` | Dashboard Content | numeric(10,0) | → [PA_DASHBOARDCONTENT](../../../source/data-model/pa/pa_dashboardcontent.md) | yes |  | Dashboard Content |
+| `pa_dashboardpreference_id` | Dashboard Preference | numeric(10,0) | PK | yes |  | Dashboard Preference |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `pa_dashboardpreference_uu` | PA_DashboardPreference_UU | character varying(36) |  |  |  | PA_DashboardPreference_UU; default `NULL::character varying` |
+| `flexgrow` | Flex Grow | numeric(10,0) |  | yes |  | This defines the ability for a flex item to grow if necessary. It accepts a unitless value that serves as a proportion. It dictates what amount of the available space inside the flex container the item should take up.; default `'1'::numeric` |
 
 ## Check constraints
 
@@ -112,8 +112,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | PA_DASHBOARDPREFERENCE_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pa_dashboardpreference.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

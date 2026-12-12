@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.165d90
+version: 2.04f836
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-300 ADEMPIERE__B_BIDCOMMENT
 
+How `silver_ADEMPIERE.B_BIDCOMMENT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-300 |
-| Input | `bronze_idem_ADEMPIERE.B_BIDCOMMENT` (from [ADEMPIERE.B_BIDCOMMENT](../../source/tables/adempiere.b_bidcomment.md)) |
+| Input | `bronze_idem_ADEMPIERE.B_BIDCOMMENT` (from [ADEMPIERE.B_BIDCOMMENT](../../source/data-model/b/b_bidcomment.md)) |
 | Output | `silver_ADEMPIERE.B_BIDCOMMENT` — [model page](../../target/silver/tables/adempiere__b_bidcomment.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1153 | `silver_ADEMPIERE.B_BIDCOMMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `B_BIDCOMMENT_ID`, `B_TOPIC_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `TEXTMSG`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-1997 | `silver_ADEMPIERE.B_BIDCOMMENT` has one row per `B_TOPIC_ID`, `B_BIDCOMMENT_ID`. | unique combination (B_TOPIC_ID, B_BIDCOMMENT_ID): not run |
-| CON-3598 | `ADEMPIERE__B_BIDCOMMENT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3599 | `ADEMPIERE__B_BIDCOMMENT`.`B_TOPIC_ID` references ADEMPIERE__B_TOPIC."B_TOPIC_ID". | relationships → ADEMPIERE__B_TOPIC."B_TOPIC_ID": not run |
+| CON-1694 | `silver_ADEMPIERE.B_BIDCOMMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `B_BIDCOMMENT_ID`, `B_TOPIC_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `TEXTMSG`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2538 | `silver_ADEMPIERE.B_BIDCOMMENT` has one row per `B_TOPIC_ID`, `B_BIDCOMMENT_ID`. | unique combination (B_TOPIC_ID, B_BIDCOMMENT_ID): not run |
+| CON-4139 | `ADEMPIERE__B_BIDCOMMENT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-4140 | `ADEMPIERE__B_BIDCOMMENT`.`B_TOPIC_ID` references ADEMPIERE__B_TOPIC."B_TOPIC_ID". | relationships → ADEMPIERE__B_TOPIC."B_TOPIC_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__b_bidcomment-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

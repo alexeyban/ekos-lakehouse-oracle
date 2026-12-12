@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.d37a15
+version: 2.19424d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_TAB
@@ -22,57 +22,57 @@ Application model: `org.compiere.model.X_AD_Tab`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_tab_id` | numeric(10,0) | PK | yes | Tab |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `ad_table_id` | numeric(10,0) |  | yes | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `ad_window_id` | numeric(10,0) |  | yes | Window | [AD_WINDOW](../../../source/data-model/ad/ad_window.md) |  |  |
-| `seqno` | numeric(10,0) |  | yes | Sequence |  |  |  |
-| `tablevel` | numeric(10,0) |  | yes | Tab Level |  |  |  |
-| `issinglerow` | character(1) |  | yes | Single Row Layout |  |  |  |
-| `isinfotab` | character(1) |  |  | Accounting Tab |  |  |  |
-| `istranslationtab` | character(1) |  | yes | Translation Tab |  |  |  |
-| `isreadonly` | character(1) |  | yes | Read Only |  |  |  |
-| `ad_column_id` | numeric(10,0) |  |  | Column | [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  |
-| `hastree` | character(1) |  | yes | Has Tree |  |  |  |
-| `whereclause` | character varying(2000) |  |  | Sql WHERE |  |  |  |
-| `orderbyclause` | character varying(2000) |  |  | Sql ORDER BY |  |  |  |
-| `commitwarning` | character varying(2000) |  |  | Commit Warning |  |  |  |
-| `ad_process_id` | numeric(10,0) |  |  | Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `ad_image_id` | numeric(10,0) |  |  | Image | [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  |  |
-| `importfields` | character(1) |  |  | Import Fields |  |  |  |
-| `ad_columnsortorder_id` | numeric(10,0) |  |  | Order Column | [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  |
-| `ad_columnsortyesno_id` | numeric(10,0) |  |  | Included Column | [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  |
-| `issorttab` | character(1) |  | yes | Order Tab |  |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `included_tab_id` | numeric(10,0) |  |  | Included Tab | [AD_TAB](../../../source/data-model/ad/ad_tab.md) |  |  |
-| `readonlylogic` | character varying(2000) |  |  | Read Only Logic |  |  |  |
-| `displaylogic` | character varying(2000) |  |  | Display Logic |  |  |  |
-| `isinsertrecord` | character(1) |  | yes | Insert Record |  |  |  |
-| `isadvancedtab` | character(1) |  | yes | Advanced Tab |  |  |  |
-| `parent_column_id` | numeric(10,0) |  |  | Parent Column | [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  |
-| `ad_tab_uu` | character varying(36) |  |  | AD_Tab_UU |  |  |  |
-| `ad_ctxhelp_id` | numeric(10,0) |  |  | Context Help | [AD_CTXHELP](../../../source/data-model/ad/ad_ctxhelp.md) |  |  |
-| `treedisplayedon` | character(1) |  | yes | Tree displayed |  |  |  |
-| `maxqueryrecords` | numeric(10,0) |  |  | Max Query Records |  |  |  |
-| `islookuponlyselection` | character(1) |  |  | Lookup Only Selection Columns |  |  |  |
-| `isallowadvancedlookup` | character(1) |  |  | Allow Advanced Lookup |  |  |  |
-| `ad_tabtype` | character varying(40) |  |  | Tab Type |  |  |  |
-| `ishighvolume` | character(1) |  |  | High Volume |  |  |  |
-| `deleteconfirmationlogic` | character varying(255) |  |  | Delete Confirmation Logic |  |  |  |
+47 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_tab_id` | Tab | numeric(10,0) | PK | yes |  | Tab within a Window |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) | yes |  | Database Table information |
+| `ad_window_id` | Window | numeric(10,0) | → [AD_WINDOW](../../../source/data-model/ad/ad_window.md) | yes |  | Data entry or display window |
+| `seqno` | Sequence | numeric(10,0) |  | yes |  | Method of ordering records; lowest number comes first |
+| `tablevel` | Tab Level | numeric(10,0) |  | yes |  | Hierarchical Tab Level (0 = top) |
+| `issinglerow` | Single Row Layout | character(1) |  | yes | `Y` yes, `N` no | Default for toggle between Single- and Multi-Row (Grid) Layout; default `'Y'::bpchar` |
+| `isinfotab` | Accounting Tab | character(1) |  |  | `Y` yes, `N` no | This Tab contains accounting information; default `'N'::bpchar` |
+| `istranslationtab` | Translation Tab | character(1) |  | yes | `Y` yes, `N` no | This Tab contains translation information; default `'N'::bpchar` |
+| `isreadonly` | Read Only | character(1) |  | yes | `Y` yes, `N` no | Field is read only; default `'N'::bpchar` |
+| `ad_column_id` | Column | numeric(10,0) | → [AD_COLUMN](../../../source/data-model/ad/ad_column.md) |  |  | Column in the table |
+| `hastree` | Has Tree | character(1) |  | yes | `Y` yes, `N` no | Window has Tree Graph; default `'N'::bpchar` |
+| `whereclause` | Sql WHERE | character varying(2000) |  |  |  | Fully qualified SQL WHERE clause |
+| `orderbyclause` | Sql ORDER BY | character varying(2000) |  |  |  | Fully qualified ORDER BY clause |
+| `commitwarning` | Commit Warning | character varying(2000) |  |  |  | Warning displayed when saving |
+| `ad_process_id` | Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  | Process or Report |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `ad_image_id` | Image | numeric(10,0) | → [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  |  | Image or Icon |
+| `importfields` | Import Fields | character(1) |  |  |  | Create Fields from Table Columns |
+| `ad_columnsortorder_id` | Order Column | numeric(10,0) | → [AD_COLUMN](../../../source/data-model/ad/ad_column.md) (code) |  |  | Column determining the order |
+| `ad_columnsortyesno_id` | Included Column | numeric(10,0) | → [AD_COLUMN](../../../source/data-model/ad/ad_column.md) (code) |  |  | Column determining if a Table Column is included in Ordering |
+| `issorttab` | Order Tab | character(1) |  | yes | `Y` yes, `N` no | The Tab determines the Order; default `'N'::bpchar` |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes |  | Dictionary Entity Type; Determines ownership and synchronization; default `'D'::character varying` |
+| `included_tab_id` | Included Tab | numeric(10,0) | → [AD_TAB](../../../source/data-model/ad/ad_tab.md) |  |  | Included Tab in this Tab (Master Detail) |
+| `readonlylogic` | Read Only Logic | character varying(2000) |  |  |  | Logic to determine if field is read only (applies only when field is read-write) |
+| `displaylogic` | Display Logic | character varying(2000) |  |  |  | If the Field is displayed, the result determines if the field is actually displayed |
+| `isinsertrecord` | Insert Record | character(1) |  | yes | `Y` yes, `N` no | The user can insert a new Record; default `'Y'::bpchar` |
+| `isadvancedtab` | Advanced Tab | character(1) |  | yes | `Y` yes, `N` no | This Tab contains advanced Functionality; default `'N'::bpchar` |
+| `parent_column_id` | Parent Column | numeric(10,0) | → [AD_COLUMN](../../../source/data-model/ad/ad_column.md) (code) |  |  | The link column on the parent tab.; default `NULL::numeric` |
+| `ad_tab_uu` | AD_Tab_UU | character varying(36) |  |  |  | AD_Tab_UU; default `NULL::character varying` |
+| `ad_ctxhelp_id` | Context Help | numeric(10,0) | → [AD_CTXHELP](../../../source/data-model/ad/ad_ctxhelp.md) |  |  | Context Help; default `NULL::numeric` |
+| `treedisplayedon` | Tree displayed | character(1) |  | yes | `B` Both, `D` Detail Tab, `M` Master Tab | The tree can be displayed on master tab, detail tab or both; default `'B'::bpchar` |
+| `maxqueryrecords` | Max Query Records | numeric(10,0) |  |  |  | If defined, you cannot query more records as defined - the query criteria needs to be changed to query less records; default `'0'::numeric` |
+| `islookuponlyselection` | Lookup Only Selection Columns | character(1) |  |  | `Y` yes, `N` no | When defined to true Lookup panel will display only selection columns. Default to false.; default `'N'::bpchar` |
+| `isallowadvancedlookup` | Allow Advanced Lookup | character(1) |  |  | `Y` yes, `N` no | Allow Advanced Lookup; default `'Y'::bpchar` |
+| `ad_tabtype` | Tab Type | character varying(40) |  |  | `FORM` Form, `SORT` Sort | Defines Tab Type; default `NULL::character varying` |
+| `ishighvolume` | High Volume | character(1) |  |  | `N` No, `Y` Yes | Use Search instead of Pick list; default `NULL::bpchar` |
+| `deleteconfirmationlogic` | Delete Confirmation Logic | character varying(255) |  |  |  | Delete Confirmation Logic; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -148,6 +148,20 @@ erDiagram
   AD_WINDOW ||--o{ AD_TAB : ""
 ```
 
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `AD_TABTYPE` | `FORM` | Form |
+| `AD_TABTYPE` | `SORT` | Sort |
+| `ISHIGHVOLUME` | `N` | No |
+| `ISHIGHVOLUME` | `Y` | Yes |
+| `TREEDISPLAYEDON` | `B` | Both |
+| `TREEDISPLAYEDON` | `D` | Detail Tab |
+| `TREEDISPLAYEDON` | `M` | Master Tab |
+
 ## How it changes
 
 - updates: **po_only**
@@ -160,18 +174,20 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.pipo.handlers` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | read |  |  |
-| routine | `ad_field_v` | read |  |  |
-| routine | `ad_field_vt` | read |  |  |
-| routine | `ad_tab_v` | read |  |  |
-| routine | `ad_tab_vt` | read |  |  |
+declared: read (all 10 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.pipo.handlers` |
+| component | `org.adempiere.ui` |
+| component | `org.adempiere.ui.zk` |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) |
+| routine | `ad_field_v` |
+| routine | `ad_field_vt` |
+| routine | `ad_tab_v` |
+| routine | `ad_tab_vt` |
 
 ## Schema history
 
@@ -195,8 +211,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_tab.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

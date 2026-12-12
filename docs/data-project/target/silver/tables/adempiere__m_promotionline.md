@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.69957f
+version: 2.331688
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_PROMOTIONLINE
 
+The silver table `silver_ADEMPIERE.M_PROMOTIONLINE` holds the source table `ADEMPIERE.M_PROMOTIONLINE` cleaned and typed for use: 13 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_PROMOTIONLINE](../../../source/tables/adempiere.m_promotionline.md) |
+| Source | [ADEMPIERE.M_PROMOTIONLINE](../../../source/data-model/m/m_promotionline.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_PROMOTIONLINE` |
 | Relation | `silver_ADEMPIERE.M_PROMOTIONLINE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_PROMOTIONLINE.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PROMOTIONLINE.AD_CLIENT_ID](../../../source/tables/adempiere.m_promotionline.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PROMOTIONLINE.AD_ORG_ID](../../../source/tables/adempiere.m_promotionline.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PROMOTIONLINE.CREATED](../../../source/tables/adempiere.m_promotionline.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PROMOTIONLINE.CREATEDBY](../../../source/tables/adempiere.m_promotionline.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_PROMOTIONLINE.ISACTIVE](../../../source/tables/adempiere.m_promotionline.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISMANDATORYPL` | `boolean` |  | not_null | [ADEMPIERE.M_PROMOTIONLINE.ISMANDATORYPL](../../../source/tables/adempiere.m_promotionline.md) | `CASE latest."ismandatorypl" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_PROMOTIONGROUP_ID` | `bigint` |  | relationships → ADEMPIERE__M_PROMOTIONGROUP."M_PROMOTIONGROUP_ID" | [ADEMPIERE.M_PROMOTIONLINE.M_PROMOTIONGROUP_ID](../../../source/tables/adempiere.m_promotionline.md) | `latest."m_promotiongroup_id"` |
-| `M_PROMOTIONLINE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_PROMOTIONLINE.M_PROMOTIONLINE_ID](../../../source/tables/adempiere.m_promotionline.md) | `latest."m_promotionline_id"` |
-| `M_PROMOTION_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PROMOTION."M_PROMOTION_ID" | [ADEMPIERE.M_PROMOTIONLINE.M_PROMOTION_ID](../../../source/tables/adempiere.m_promotionline.md) | `latest."m_promotion_id"` |
-| `MINIMUMAMT` | `decimal(38,10)` |  |  | [ADEMPIERE.M_PROMOTIONLINE.MINIMUMAMT](../../../source/tables/adempiere.m_promotionline.md) | `latest."minimumamt"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PROMOTIONLINE.UPDATED](../../../source/tables/adempiere.m_promotionline.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PROMOTIONLINE.UPDATEDBY](../../../source/tables/adempiere.m_promotionline.md) | `latest."updatedby"` |
-| `M_PROMOTIONLINE_UU` | `varchar` |  |  | [ADEMPIERE.M_PROMOTIONLINE.M_PROMOTIONLINE_UU](../../../source/tables/adempiere.m_promotionline.md) | `latest."m_promotionline_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_PROMOTIONLINE.AD_CLIENT_ID](../../../source/data-model/m/m_promotionline.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_PROMOTIONLINE.AD_ORG_ID](../../../source/data-model/m/m_promotionline.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PROMOTIONLINE.CREATED](../../../source/data-model/m/m_promotionline.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PROMOTIONLINE.CREATEDBY](../../../source/data-model/m/m_promotionline.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_PROMOTIONLINE.ISACTIVE](../../../source/data-model/m/m_promotionline.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISMANDATORYPL` | `boolean` | not_null | [ADEMPIERE.M_PROMOTIONLINE.ISMANDATORYPL](../../../source/data-model/m/m_promotionline.md) | `CASE latest."ismandatorypl" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_PROMOTIONGROUP_ID` | `bigint` | relationships → ADEMPIERE__M_PROMOTIONGROUP."M_PROMOTIONGROUP_ID" | [ADEMPIERE.M_PROMOTIONLINE.M_PROMOTIONGROUP_ID](../../../source/data-model/m/m_promotionline.md) | `latest."m_promotiongroup_id"` |
+| `M_PROMOTIONLINE_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_PROMOTIONLINE.M_PROMOTIONLINE_ID](../../../source/data-model/m/m_promotionline.md) | `latest."m_promotionline_id"` |
+| `M_PROMOTION_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PROMOTION."M_PROMOTION_ID" | [ADEMPIERE.M_PROMOTIONLINE.M_PROMOTION_ID](../../../source/data-model/m/m_promotionline.md) | `latest."m_promotion_id"` |
+| `MINIMUMAMT` | `decimal(38,10)` |  | [ADEMPIERE.M_PROMOTIONLINE.MINIMUMAMT](../../../source/data-model/m/m_promotionline.md) | `latest."minimumamt"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PROMOTIONLINE.UPDATED](../../../source/data-model/m/m_promotionline.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PROMOTIONLINE.UPDATEDBY](../../../source/data-model/m/m_promotionline.md) | `latest."updatedby"` |
+| `M_PROMOTIONLINE_UU` | `varchar` |  | [ADEMPIERE.M_PROMOTIONLINE.M_PROMOTIONLINE_UU](../../../source/data-model/m/m_promotionline.md) | `latest."m_promotionline_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISMANDATORYPL` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PROMOTIONGROUP_ID` | relationships → ADEMPIERE__M_PROMOTIONGROUP."M_PROMOTIONGROUP_ID" | foreign-key | foreign key MPROMOTIONGROUP_MPROMOTIONLINE | — |
-| `M_PROMOTIONLINE_ID` | unique | primary-key | the source's primary key | — |
-| `M_PROMOTIONLINE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PROMOTION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PROMOTION_ID` | relationships → ADEMPIERE__M_PROMOTION."M_PROMOTION_ID" | foreign-key | foreign key MPROMOTION_MPROMOTIONLINE | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISMANDATORYPL` | not_null | not-null | the source column is NOT NULL |
+| `M_PROMOTIONGROUP_ID` | relationships → ADEMPIERE__M_PROMOTIONGROUP."M_PROMOTIONGROUP_ID" | foreign-key | foreign key MPROMOTIONGROUP_MPROMOTIONLINE |
+| `M_PROMOTIONLINE_ID` | unique | primary-key | the source's primary key |
+| `M_PROMOTIONLINE_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PROMOTION_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PROMOTION_ID` | relationships → ADEMPIERE__M_PROMOTION."M_PROMOTION_ID" | foreign-key | foreign key MPROMOTION_MPROMOTIONLINE |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

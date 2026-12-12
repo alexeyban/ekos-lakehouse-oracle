@@ -190,7 +190,8 @@ columns:
   - WP
   rules:
   - id: DQ-8516
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   - id: DQ-8517
     expression: DOCSTATUS IS NOT NULL
@@ -222,7 +223,8 @@ columns:
   - XL
   rules:
   - id: DQ-8514
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   - id: DQ-8515
     expression: DOCACTION IS NOT NULL
@@ -547,7 +549,8 @@ columns:
   - T
   rules:
   - id: DQ-8536
-    expression: PAYMENTRULE IN ('B', 'D', 'K', 'M', 'P', 'S', 'T')
+    expression: PAYMENTRULE is one of B Cash, D Direct Debit, K Credit Card, M Mixed POS Payment, P On Credit, S Check, T
+      Direct Deposit
     dimension: Validity
   - id: DQ-8537
     expression: PAYMENTRULE IS NOT NULL
@@ -953,7 +956,7 @@ columns:
   - U
   rules:
   - id: DQ-8520
-    expression: INVOICECOLLECTIONTYPE IN ('C', 'D', 'L', 'U')
+    expression: INVOICECOLLECTIONTYPE is one of C Collection Agency, D Dunning, L Legal Procedure, U Uncollectable
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_INVOICE.INVOICECOLLECTIONTYPE

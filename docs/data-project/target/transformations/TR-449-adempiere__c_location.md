@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.17e8fd
+version: 2.ce8c3f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-449 ADEMPIERE__C_LOCATION
 
+How `silver_ADEMPIERE.C_LOCATION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-449 |
-| Input | `bronze_idem_ADEMPIERE.C_LOCATION` (from [ADEMPIERE.C_LOCATION](../../source/tables/adempiere.c_location.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_LOCATION` (from [ADEMPIERE.C_LOCATION](../../source/data-model/c/c_location.md)) |
 | Output | `silver_ADEMPIERE.C_LOCATION` — [model page](../../target/silver/tables/adempiere__c_location.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,14 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1301 | `silver_ADEMPIERE.C_LOCATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_COUNTRY_ID`, `C_LOCATION_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
-| CON-2145 | `silver_ADEMPIERE.C_LOCATION` has one row per `C_LOCATION_ID`. | unique: not run |
-| CON-4222 | `ADEMPIERE__C_LOCATION`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-4223 | `ADEMPIERE__C_LOCATION`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-4224 | `ADEMPIERE__C_LOCATION`.`C_ADDRESSVALIDATION_ID` references ADEMPIERE__C_ADDRESSVALIDATION."C_ADDRESSVALIDATION_ID". | relationships → ADEMPIERE__C_ADDRESSVALIDATION."C_ADDRESSVALIDATION_ID": not run |
-| CON-4225 | `ADEMPIERE__C_LOCATION`.`C_CITY_ID` references ADEMPIERE__C_CITY."C_CITY_ID". | relationships → ADEMPIERE__C_CITY."C_CITY_ID": not run |
-| CON-4226 | `ADEMPIERE__C_LOCATION`.`C_COUNTRY_ID` references ADEMPIERE__C_COUNTRY."C_COUNTRY_ID". | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID": not run |
-| CON-4227 | `ADEMPIERE__C_LOCATION`.`C_REGION_ID` references ADEMPIERE__C_REGION."C_REGION_ID". | relationships → ADEMPIERE__C_REGION."C_REGION_ID": not run |
+| CON-1842 | `silver_ADEMPIERE.C_LOCATION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_COUNTRY_ID`, `C_LOCATION_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (9 columns): not run 9 |
+| CON-2686 | `silver_ADEMPIERE.C_LOCATION` has one row per `C_LOCATION_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__C_LOCATION`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_ORG_ID`, `C_ADDRESSVALIDATION_ID`, `C_CITY_ID`, `C_COUNTRY_ID`, `C_REGION_ID` (CON-4763 to CON-4768; tests: not run 6).
 
 ## Error handling
 
@@ -64,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_location-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

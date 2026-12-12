@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.8d89a4
+version: 2.56abd1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_SCHEDULERRECIPIENT
@@ -22,25 +22,25 @@ Application model: `org.compiere.model.X_AD_SchedulerRecipient`, access level 6 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_schedulerrecipient_id` | numeric(10,0) | PK | yes | Scheduler Recipient |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_scheduler_id` | numeric(10,0) |  | yes | Scheduler | [AD_SCHEDULER](../../../source/data-model/ad/ad_scheduler.md) |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `ad_role_id` | numeric(10,0) |  |  | Role | [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  |
-| `ad_schedulerrecipient_uu` | character varying(36) |  |  | AD_SchedulerRecipient_UU |  |  |  |
-| `isupload` | character(1) |  | yes | Upload |  |  |  |
-| `ad_authorizationaccount_id` | numeric(10,0) |  |  | Authorization Account | [AD_AUTHORIZATIONACCOUNT](../../../source/data-model/ad/ad_authorizationaccount.md) |  |  |
-| `filename` | character varying(255) |  |  | File Name |  |  |  |
+15 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_schedulerrecipient_id` | Scheduler Recipient | numeric(10,0) | PK | yes |  | Recipient of the Scheduler Notification |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `ad_scheduler_id` | Scheduler | numeric(10,0) | → [AD_SCHEDULER](../../../source/data-model/ad/ad_scheduler.md) | yes |  | Schedule Processes |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | User within the system - Internal or Business Partner Contact |
+| `ad_role_id` | Role | numeric(10,0) | → [AD_ROLE](../../../source/data-model/ad/ad_role.md) |  |  | Responsibility Role |
+| `ad_schedulerrecipient_uu` | AD_SchedulerRecipient_UU | character varying(36) |  |  |  | AD_SchedulerRecipient_UU; default `NULL::character varying` |
+| `isupload` | Upload | character(1) |  | yes | `Y` yes, `N` no | Upload; default `'N'::bpchar` |
+| `ad_authorizationaccount_id` | Authorization Account | numeric(10,0) | → [AD_AUTHORIZATIONACCOUNT](../../../source/data-model/ad/ad_authorizationaccount.md) |  |  | Authorization Account; default `NULL::numeric` |
+| `filename` | File Name | character varying(255) |  |  |  | Name of the local file or URL; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -110,8 +110,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-05-09T10:48 | i8.2z | `add_column` | AD_AuthorizationAccount_ID | IDEMPIERE-4771 |
 | 2021-05-09T10:48 | i8.2z | `add_column` | FileName | IDEMPIERE-4771 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_schedulerrecipient.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

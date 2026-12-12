@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.f65dd6
+version: 2.f81d65
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_BANK
 
+The silver table `silver_ADEMPIERE.C_BANK` holds the source table `ADEMPIERE.C_BANK` cleaned and typed for use: 15 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_BANK](../../../source/tables/adempiere.c_bank.md) |
+| Source | [ADEMPIERE.C_BANK](../../../source/data-model/c/c_bank.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_BANK` |
 | Relation | `silver_ADEMPIERE.C_BANK` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_BANK.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_BANK_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_BANK.C_BANK_ID](../../../source/tables/adempiere.c_bank.md) | `latest."c_bank_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BANK.AD_CLIENT_ID](../../../source/tables/adempiere.c_bank.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BANK.AD_ORG_ID](../../../source/tables/adempiere.c_bank.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_BANK.ISACTIVE](../../../source/tables/adempiere.c_bank.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BANK.CREATED](../../../source/tables/adempiere.c_bank.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BANK.CREATEDBY](../../../source/tables/adempiere.c_bank.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BANK.UPDATED](../../../source/tables/adempiere.c_bank.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BANK.UPDATEDBY](../../../source/tables/adempiere.c_bank.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_BANK.NAME](../../../source/tables/adempiere.c_bank.md) | `latest."name"` |
-| `ROUTINGNO` | `varchar` |  | not_null | [ADEMPIERE.C_BANK.ROUTINGNO](../../../source/tables/adempiere.c_bank.md) | `latest."routingno"` |
-| `C_LOCATION_ID` | `bigint` |  | relationships → ADEMPIERE__C_LOCATION."C_LOCATION_ID" | [ADEMPIERE.C_BANK.C_LOCATION_ID](../../../source/tables/adempiere.c_bank.md) | `latest."c_location_id"` |
-| `SWIFTCODE` | `varchar` |  |  | [ADEMPIERE.C_BANK.SWIFTCODE](../../../source/tables/adempiere.c_bank.md) | `latest."swiftcode"` |
-| `ISOWNBANK` | `boolean` |  | not_null | [ADEMPIERE.C_BANK.ISOWNBANK](../../../source/tables/adempiere.c_bank.md) | `CASE latest."isownbank" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_BANK.DESCRIPTION](../../../source/tables/adempiere.c_bank.md) | `latest."description"` |
-| `C_BANK_UU` | `varchar` |  |  | [ADEMPIERE.C_BANK.C_BANK_UU](../../../source/tables/adempiere.c_bank.md) | `latest."c_bank_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_BANK_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_BANK.C_BANK_ID](../../../source/data-model/c/c_bank.md) | `latest."c_bank_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_BANK.AD_CLIENT_ID](../../../source/data-model/c/c_bank.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_BANK.AD_ORG_ID](../../../source/data-model/c/c_bank.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_BANK.ISACTIVE](../../../source/data-model/c/c_bank.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BANK.CREATED](../../../source/data-model/c/c_bank.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BANK.CREATEDBY](../../../source/data-model/c/c_bank.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BANK.UPDATED](../../../source/data-model/c/c_bank.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BANK.UPDATEDBY](../../../source/data-model/c/c_bank.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_BANK.NAME](../../../source/data-model/c/c_bank.md) | `latest."name"` |
+| `ROUTINGNO` | `varchar` | not_null | [ADEMPIERE.C_BANK.ROUTINGNO](../../../source/data-model/c/c_bank.md) | `latest."routingno"` |
+| `C_LOCATION_ID` | `bigint` | relationships → ADEMPIERE__C_LOCATION."C_LOCATION_ID" | [ADEMPIERE.C_BANK.C_LOCATION_ID](../../../source/data-model/c/c_bank.md) | `latest."c_location_id"` |
+| `SWIFTCODE` | `varchar` |  | [ADEMPIERE.C_BANK.SWIFTCODE](../../../source/data-model/c/c_bank.md) | `latest."swiftcode"` |
+| `ISOWNBANK` | `boolean` | not_null | [ADEMPIERE.C_BANK.ISOWNBANK](../../../source/data-model/c/c_bank.md) | `CASE latest."isownbank" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_BANK.DESCRIPTION](../../../source/data-model/c/c_bank.md) | `latest."description"` |
+| `C_BANK_UU` | `varchar` |  | [ADEMPIERE.C_BANK.C_BANK_UU](../../../source/data-model/c/c_bank.md) | `latest."c_bank_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_BANK_ID` | unique | primary-key | the source's primary key | — |
-| `C_BANK_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ROUTINGNO` | not_null | not-null | the source column is NOT NULL | — |
-| `C_LOCATION_ID` | relationships → ADEMPIERE__C_LOCATION."C_LOCATION_ID" | foreign-key | foreign key CLOCATION_CBANK | — |
-| `ISOWNBANK` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_BANK_ID` | unique | primary-key | the source's primary key |
+| `C_BANK_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ROUTINGNO` | not_null | not-null | the source column is NOT NULL |
+| `C_LOCATION_ID` | relationships → ADEMPIERE__C_LOCATION."C_LOCATION_ID" | foreign-key | foreign key CLOCATION_CBANK |
+| `ISOWNBANK` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.b61a9f
+version: 2.4f50ab
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-624 ADEMPIERE__M_COSTELEMENT
 
+How `silver_ADEMPIERE.M_COSTELEMENT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-624 |
-| Input | `bronze_idem_ADEMPIERE.M_COSTELEMENT` (from [ADEMPIERE.M_COSTELEMENT](../../source/tables/adempiere.m_costelement.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_COSTELEMENT` (from [ADEMPIERE.M_COSTELEMENT](../../source/data-model/m/m_costelement.md)) |
 | Output | `silver_ADEMPIERE.M_COSTELEMENT` — [model page](../../target/silver/tables/adempiere__m_costelement.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -39,10 +41,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-381 | `ADEMPIERE__M_COSTELEMENT`.`COSTELEMENTTYPE`: accepted_values ['B', 'M', 'O', 'R', 'X'] (from application code). | accepted_values ['B', 'M', 'O', 'R', 'X']: not run |
-| BR-382 | `ADEMPIERE__M_COSTELEMENT`.`COSTINGMETHOD`: accepted_values ['A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x'] (from application code). | accepted_values ['A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x']: not run |
-| CON-1474 | `silver_ADEMPIERE.M_COSTELEMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COSTELEMENTTYPE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISCALCULATED`, `M_COSTELEMENT_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2317 | `silver_ADEMPIERE.M_COSTELEMENT` has one row per `M_COSTELEMENT_ID`. | unique: not run |
+| CON-2015 | `silver_ADEMPIERE.M_COSTELEMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COSTELEMENTTYPE`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISCALCULATED`, `M_COSTELEMENT_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2858 | `silver_ADEMPIERE.M_COSTELEMENT` has one row per `M_COSTELEMENT_ID`. | unique: not run |
+| CON-381 | `ADEMPIERE__M_COSTELEMENT`.`COSTELEMENTTYPE`: accepted values `B` Burden (M.Overhead), `M` Material, `O` Overhead, `R` Resource, `X` Outside Processing (from application code). | accepted values `B` Burden (M.Overhead), `M` Material, `O` Overhead, `R` Resource, `X` Outside Processing: not run |
+| CON-382 | `ADEMPIERE__M_COSTELEMENT`.`COSTINGMETHOD`: accepted values `A` Average PO, `F` Fifo, `I` Average Invoice, `L` Lifo, `S` Standard Costing, `U` User Defined, `i` Last Invoice, `p` Last PO Price, `x` _ (from application code). | accepted values `A` Average PO, `F` Fifo, `I` Average Invoice, `L` Lifo, `S` Standard Costing, `U` User Defined, `i` Last Invoice, `p` Last PO Price, `x` _: not run |
 
 ## Error handling
 
@@ -56,8 +58,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_costelement-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

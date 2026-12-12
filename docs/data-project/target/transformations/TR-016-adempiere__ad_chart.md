@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.766304
+version: 2.7cdeef
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-016 ADEMPIERE__AD_CHART
 
+How `silver_ADEMPIERE.AD_CHART` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-016 |
-| Input | `bronze_idem_ADEMPIERE.AD_CHART` (from [ADEMPIERE.AD_CHART](../../source/tables/adempiere.ad_chart.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_CHART` (from [ADEMPIERE.AD_CHART](../../source/data-model/ad/ad_chart.md)) |
 | Output | `silver_ADEMPIERE.AD_CHART` — [model page](../../target/silver/tables/adempiere__ad_chart.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,12 +47,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-009 | `ADEMPIERE__AD_CHART`.`CHARTORIENTATION`: accepted_values ['H', 'V'] (from application code). | accepted_values ['H', 'V']: not run |
-| BR-010 | `ADEMPIERE__AD_CHART`.`CHARTTYPE`: accepted_values ['AC', 'AS', 'B3', 'B4', 'BC', 'BS', 'L3', 'LC', 'P3', 'PC', 'RC', 'WC'] (from application code). | accepted_values ['AC', 'AS', 'B3', 'B4', 'BC', 'BS', 'L3', 'LC', 'P3', 'PC', 'RC', 'WC']: not run |
-| BR-011 | `ADEMPIERE__AD_CHART`.`TIMEUNIT`: accepted_values ['D', 'M', 'Q', 'W', 'Y'] (from application code). | accepted_values ['D', 'M', 'Q', 'W', 'Y']: not run |
-| CON-1715 | `silver_ADEMPIERE.AD_CHART` has one row per `AD_CHART_ID`. | unique: not run |
-| CON-2577 | `ADEMPIERE__AD_CHART`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-869 | `silver_ADEMPIERE.AD_CHART`: `AD_CHART_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CHARTORIENTATION`, `CHARTTYPE`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISDISPLAYLEGEND`, `ISTIMESERIES`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-009 | `ADEMPIERE__AD_CHART`.`CHARTORIENTATION`: accepted values `H` Horizontal, `V` Vertical (from application code). | accepted values `H` Horizontal, `V` Vertical: not run |
+| CON-010 | `ADEMPIERE__AD_CHART`.`CHARTTYPE`: accepted values `AC` Area Chart, `AS` Stacked Area Chart, `B3` 3D Bar Chart, `B4` 3D Stacked Bar Chart, `BC` Bar Chart, `BS` Stacked Bar Chart, `L3` 3D Line Chart, `LC` Line Chart, `P3` 3D Pie Chart, `PC` Pie Chart, `RC` Ring Chart, `WC` Waterfall Chart (from application code). | accepted values `AC` Area Chart, `AS` Stacked Area Chart, `B3` 3D Bar Chart, `B4` 3D Stacked Bar Chart, `BC` Bar Chart, `BS` Stacked Bar Chart, `L3` 3D Line Chart, `LC` Line Chart, `P3` 3D Pie Chart, `PC` Pie Chart, `RC` Ring Chart, `WC` Waterfall Chart: not run |
+| CON-011 | `ADEMPIERE__AD_CHART`.`TIMEUNIT`: accepted values `D` Day, `M` Month, `Q` Quarter, `W` Week, `Y` Year (from application code). | accepted values `D` Day, `M` Month, `Q` Quarter, `W` Week, `Y` Year: not run |
+| CON-1410 | `silver_ADEMPIERE.AD_CHART`: `AD_CHART_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CHARTORIENTATION`, `CHARTTYPE`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISDISPLAYLEGEND`, `ISTIMESERIES`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2256 | `silver_ADEMPIERE.AD_CHART` has one row per `AD_CHART_ID`. | unique: not run |
+| CON-3118 | `ADEMPIERE__AD_CHART`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
 
 ## Error handling
 
@@ -64,8 +66,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_chart-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

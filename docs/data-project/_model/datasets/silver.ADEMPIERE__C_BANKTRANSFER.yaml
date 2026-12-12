@@ -126,7 +126,8 @@ columns:
   - XL
   rules:
   - id: DQ-7244
-    expression: DOCACTION IN ('--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL')
+    expression: DOCACTION is one of -- &lt;None&gt;, AP Approve, CL Close, CO Complete, IN Invalidate, PO Post, PR Prepare,
+      RA Reverse - Accrual, RC Reverse - Correct, RE Re-activate, RJ Reject, VO Void, WC Wait Complete, XL Unlock
     dimension: Validity
   - id: DQ-7245
     expression: DOCACTION IS NOT NULL
@@ -156,7 +157,8 @@ columns:
   - WP
   rules:
   - id: DQ-7246
-    expression: DOCSTATUS IN ('??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP')
+    expression: DOCSTATUS is one of ?? Unknown, AP Approved, CL Closed, CO Completed, DR Drafted, IN Invalid, IP In Progress,
+      NA Not Approved, RE Reversed, VO Voided, WC Waiting Confirmation, WP Waiting Payment
     dimension: Validity
   - id: DQ-7247
     expression: DOCSTATUS IS NOT NULL
@@ -483,7 +485,7 @@ columns:
   - X
   rules:
   - id: DQ-7260
-    expression: FROM_TENDERTYPE IN ('A', 'C', 'D', 'K', 'T', 'X')
+    expression: FROM_TENDERTYPE is one of A Direct Deposit, C Credit Card, D Direct Debit, K Check, T Account, X Cash
     dimension: Validity
   - id: DQ-7261
     expression: FROM_TENDERTYPE IS NOT NULL
@@ -507,7 +509,7 @@ columns:
   - X
   rules:
   - id: DQ-7278
-    expression: TO_TENDERTYPE IN ('A', 'C', 'D', 'K', 'T', 'X')
+    expression: TO_TENDERTYPE is one of A Direct Deposit, C Credit Card, D Direct Debit, K Check, T Account, X Cash
     dimension: Validity
   - id: DQ-7279
     expression: TO_TENDERTYPE IS NOT NULL

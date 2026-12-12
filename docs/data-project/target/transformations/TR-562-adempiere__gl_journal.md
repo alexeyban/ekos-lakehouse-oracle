@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.7e5f6e
+version: 2.9ea13f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-562 ADEMPIERE__GL_JOURNAL
 
+How `silver_ADEMPIERE.GL_JOURNAL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-562 |
-| Input | `bronze_idem_ADEMPIERE.GL_JOURNAL` (from [ADEMPIERE.GL_JOURNAL](../../source/tables/adempiere.gl_journal.md)) |
+| Input | `bronze_idem_ADEMPIERE.GL_JOURNAL` (from [ADEMPIERE.GL_JOURNAL](../../source/data-model/gl/gl_journal.md)) |
 | Output | `silver_ADEMPIERE.GL_JOURNAL` — [model page](../../target/silver/tables/adempiere__gl_journal.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -30,33 +32,21 @@ ekos_docs_profile: data-project@1
 1. (bronze) Read `bronze_idem_ADEMPIERE.GL_JOURNAL`.
 2. (bronze) Keep every input column.
 3. (result) Read `bronze`.
-4. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-5. (result) `ISAPPROVED` = computed as `CASE "ISAPPROVED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-6. (result) `ISPRINTED` = computed as `CASE "ISPRINTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-7. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-8. (result) `PROCESSED` = computed as `CASE "PROCESSED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-9. (result) `POSTED` = computed as `CASE "POSTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-11. (result) Pass through `GL_JOURNAL_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `C_ACCTSCHEMA_ID`, `C_DOCTYPE_ID`, `DOCUMENTNO`, `DOCSTATUS`, `DOCACTION` and 18 more.
+4. 6 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISAPPROVED`, `ISPRINTED`, `PROCESSING`, `PROCESSED`, `POSTED`.
+5. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+6. (result) Pass through `GL_JOURNAL_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `C_ACCTSCHEMA_ID`, `C_DOCTYPE_ID`, `DOCUMENTNO`, `DOCSTATUS`, `DOCACTION` and 18 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-356 | `ADEMPIERE__GL_JOURNAL`.`DOCACTION`: accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL'] (from application code). | accepted_values ['--', 'AP', 'CL', 'CO', 'IN', 'PO', 'PR', 'RA', 'RC', 'RE', 'RJ', 'VO', 'WC', 'XL']: not run |
-| BR-357 | `ADEMPIERE__GL_JOURNAL`.`DOCSTATUS`: accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP'] (from application code). | accepted_values ['??', 'AP', 'CL', 'CO', 'DR', 'IN', 'IP', 'NA', 'RE', 'VO', 'WC', 'WP']: not run |
-| BR-358 | `ADEMPIERE__GL_JOURNAL`.`POSTINGTYPE`: accepted_values ['A', 'B', 'E', 'R', 'S'] (from application code). | accepted_values ['A', 'B', 'E', 'R', 'S']: not run |
-| CON-1413 | `silver_ADEMPIERE.GL_JOURNAL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `CURRENCYRATE`, `C_ACCTSCHEMA_ID`, `C_CONVERSIONTYPE_ID`, `C_DOCTYPE_ID`, `C_PERIOD_ID`, `DATEACCT`, `DATEDOC`, `DESCRIPTION`, `DOCACTION`, `DOCSTATUS`, `DOCUMENTNO`, `GL_CATEGORY_ID`, `GL_JOURNAL_ID`, `ISACTIVE`, `ISAPPROVED`, `ISPRINTED`, `POSTED`, `POSTINGTYPE`, `TOTALCR`, `TOTALDR`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (26 columns): not run 26 |
-| CON-2256 | `silver_ADEMPIERE.GL_JOURNAL` has one row per `GL_JOURNAL_ID`. | unique: not run |
-| CON-4762 | `ADEMPIERE__GL_JOURNAL`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
-| CON-4763 | `ADEMPIERE__GL_JOURNAL`.`C_CONVERSIONTYPE_ID` references ADEMPIERE__C_CONVERSIONTYPE."C_CONVERSIONTYPE_ID". | relationships → ADEMPIERE__C_CONVERSIONTYPE."C_CONVERSIONTYPE_ID": not run |
-| CON-4764 | `ADEMPIERE__GL_JOURNAL`.`C_CURRENCY_ID` references ADEMPIERE__C_CURRENCY."C_CURRENCY_ID". | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID": not run |
-| CON-4765 | `ADEMPIERE__GL_JOURNAL`.`C_DOCTYPE_ID` references ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID". | relationships → ADEMPIERE__C_DOCTYPE."C_DOCTYPE_ID": not run |
-| CON-4766 | `ADEMPIERE__GL_JOURNAL`.`C_PERIOD_ID` references ADEMPIERE__C_PERIOD."C_PERIOD_ID". | relationships → ADEMPIERE__C_PERIOD."C_PERIOD_ID": not run |
-| CON-4767 | `ADEMPIERE__GL_JOURNAL`.`GL_BUDGET_ID` references ADEMPIERE__GL_BUDGET."GL_BUDGET_ID". | relationships → ADEMPIERE__GL_BUDGET."GL_BUDGET_ID": not run |
-| CON-4768 | `ADEMPIERE__GL_JOURNAL`.`GL_CATEGORY_ID` references ADEMPIERE__GL_CATEGORY."GL_CATEGORY_ID". | relationships → ADEMPIERE__GL_CATEGORY."GL_CATEGORY_ID": not run |
-| CON-4769 | `ADEMPIERE__GL_JOURNAL`.`GL_JOURNALBATCH_ID` references ADEMPIERE__GL_JOURNALBATCH."GL_JOURNALBATCH_ID". | relationships → ADEMPIERE__GL_JOURNALBATCH."GL_JOURNALBATCH_ID": not run |
-| CON-4770 | `ADEMPIERE__GL_JOURNAL`.`REVERSAL_ID` references ADEMPIERE__GL_JOURNAL."GL_JOURNAL_ID". | relationships → ADEMPIERE__GL_JOURNAL."GL_JOURNAL_ID": not run |
+| CON-1954 | `silver_ADEMPIERE.GL_JOURNAL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `CURRENCYRATE`, `C_ACCTSCHEMA_ID`, `C_CONVERSIONTYPE_ID`, `C_DOCTYPE_ID`, `C_PERIOD_ID`, `DATEACCT`, `DATEDOC`, `DESCRIPTION`, `DOCACTION`, `DOCSTATUS`, `DOCUMENTNO`, `GL_CATEGORY_ID`, `GL_JOURNAL_ID`, `ISACTIVE`, `ISAPPROVED`, `ISPRINTED`, `POSTED`, `POSTINGTYPE`, `TOTALCR`, `TOTALDR`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (26 columns): not run 26 |
+| CON-2797 | `silver_ADEMPIERE.GL_JOURNAL` has one row per `GL_JOURNAL_ID`. | unique: not run |
+| CON-356 | `ADEMPIERE__GL_JOURNAL`.`DOCACTION`: accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock (from application code). | accepted values `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, `IN` Invalidate, `PO` Post, `PR` Prepare, `RA` Reverse - Accrual, `RC` Reverse - Correct, `RE` Re-activate, `RJ` Reject, `VO` Void, `WC` Wait Complete, `XL` Unlock: not run |
+| CON-357 | `ADEMPIERE__GL_JOURNAL`.`DOCSTATUS`: accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment (from application code). | accepted values `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, `DR` Drafted, `IN` Invalid, `IP` In Progress, `NA` Not Approved, `RE` Reversed, `VO` Voided, `WC` Waiting Confirmation, `WP` Waiting Payment: not run |
+| CON-358 | `ADEMPIERE__GL_JOURNAL`.`POSTINGTYPE`: accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical (from application code). | accepted values `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, `S` Statistical: not run |
+
+- **9 foreign key rules** of one kind, like `ADEMPIERE__GL_JOURNAL`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" on `C_ACCTSCHEMA_ID`, `C_CONVERSIONTYPE_ID`, `C_CURRENCY_ID`, `C_DOCTYPE_ID`, `C_PERIOD_ID`, `GL_BUDGET_ID`, `GL_CATEGORY_ID`, `GL_JOURNALBATCH_ID`, `REVERSAL_ID` (CON-5303 to CON-5311; tests: not run 9).
 
 ## Error handling
 
@@ -70,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__gl_journal-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

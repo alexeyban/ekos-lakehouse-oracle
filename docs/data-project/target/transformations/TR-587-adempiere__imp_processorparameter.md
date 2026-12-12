@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.fddeb5
+version: 2.7acf5e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-587 ADEMPIERE__IMP_PROCESSORPARAMETER
 
+How `silver_ADEMPIERE.IMP_PROCESSORPARAMETER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-587 |
-| Input | `bronze_idem_ADEMPIERE.IMP_PROCESSORPARAMETER` (from [ADEMPIERE.IMP_PROCESSORPARAMETER](../../source/tables/adempiere.imp_processorparameter.md)) |
+| Input | `bronze_idem_ADEMPIERE.IMP_PROCESSORPARAMETER` (from [ADEMPIERE.IMP_PROCESSORPARAMETER](../../source/data-model/imp/imp_processorparameter.md)) |
 | Output | `silver_ADEMPIERE.IMP_PROCESSORPARAMETER` — [model page](../../target/silver/tables/adempiere__imp_processorparameter.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1438 | `silver_ADEMPIERE.IMP_PROCESSORPARAMETER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `IMP_PROCESSORPARAMETER_ID`, `IMP_PROCESSOR_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (11 columns): not run 11 |
-| CON-2281 | `silver_ADEMPIERE.IMP_PROCESSORPARAMETER` has one row per `IMP_PROCESSORPARAMETER_ID`. | unique: not run |
-| CON-4895 | `ADEMPIERE__IMP_PROCESSORPARAMETER`.`IMP_PROCESSOR_ID` references ADEMPIERE__IMP_PROCESSOR."IMP_PROCESSOR_ID". | relationships → ADEMPIERE__IMP_PROCESSOR."IMP_PROCESSOR_ID": not run |
+| CON-1979 | `silver_ADEMPIERE.IMP_PROCESSORPARAMETER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `IMP_PROCESSORPARAMETER_ID`, `IMP_PROCESSOR_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (11 columns): not run 11 |
+| CON-2822 | `silver_ADEMPIERE.IMP_PROCESSORPARAMETER` has one row per `IMP_PROCESSORPARAMETER_ID`. | unique: not run |
+| CON-5436 | `ADEMPIERE__IMP_PROCESSORPARAMETER`.`IMP_PROCESSOR_ID` references ADEMPIERE__IMP_PROCESSOR."IMP_PROCESSOR_ID". | relationships → ADEMPIERE__IMP_PROCESSOR."IMP_PROCESSOR_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__imp_processorparameter-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.6da7b3
+version: 2.c84c36
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_LOCATION
@@ -22,36 +22,38 @@ Application model: `org.compiere.model.X_C_Location`, access level 7 - System - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_location_id` | numeric(10,0) | PK | yes | Address |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `address1` | character varying(60) |  |  | Address 1 |  |  |  |
-| `address2` | character varying(60) |  |  | Address 2 |  |  |  |
-| `city` | character varying(60) |  |  | City |  |  |  |
-| `postal` | character varying(10) |  |  | ZIP |  |  |  |
-| `postal_add` | character varying(10) |  |  | Additional Zip |  |  |  |
-| `c_country_id` | numeric(10,0) |  | yes | Country | [C_COUNTRY](../../../source/data-model/c/c_country.md) |  |  |
-| `c_region_id` | numeric(10,0) |  |  | Region | [C_REGION](../../../source/data-model/c/c_region.md) |  |  |
-| `c_city_id` | numeric(10,0) |  |  | City | [C_CITY](../../../source/data-model/c/c_city.md) |  |  |
-| `regionname` | character varying(40) |  |  | Region |  |  |  |
-| `address3` | character varying(60) |  |  | Address 3 |  |  |  |
-| `address4` | character varying(60) |  |  | Address 4 |  |  |  |
-| `c_location_uu` | character varying(36) |  |  | C_Location_UU |  |  |  |
-| `validateaddress` | character(1) |  |  | Validate Address |  |  |  |
-| `result` | character varying(2000) |  |  | Result |  |  |  |
-| `isvalid` | character(1) |  |  | Valid |  |  |  |
-| `c_addressvalidation_id` | numeric(10,0) |  |  | Address Validation | [C_ADDRESSVALIDATION](../../../source/data-model/c/c_addressvalidation.md) |  |  |
-| `address5` | character varying(60) |  |  | Address 5 |  |  |  |
-| `comments` | character varying(2000) |  |  | Comments |  |  |  |
+26 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `c_location_id` | Address | numeric(10,0) | PK | yes | Location or Address |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `address1` | Address 1 | character varying(60) |  |  | Address line 1 for this location; ⚠️ may hold personal data (postal address) |
+| `address2` | Address 2 | character varying(60) |  |  | Address line 2 for this location; ⚠️ may hold personal data (postal address) |
+| `city` | City | character varying(60) |  |  | Identifies a City |
+| `postal` | ZIP | character varying(10) |  |  | Postal code |
+| `postal_add` | Additional Zip | character varying(10) |  |  | Additional ZIP or Postal code |
+| `c_country_id` | Country | numeric(10,0) | → [C_COUNTRY](../../../source/data-model/c/c_country.md) | yes | Country |
+| `c_region_id` | Region | numeric(10,0) | → [C_REGION](../../../source/data-model/c/c_region.md) |  | Identifies a geographical Region |
+| `c_city_id` | City | numeric(10,0) | → [C_CITY](../../../source/data-model/c/c_city.md) |  | City |
+| `regionname` | Region | character varying(40) |  |  | Name of the Region |
+| `address3` | Address 3 | character varying(60) |  |  | Address Line 3 for the location; ⚠️ may hold personal data (postal address) |
+| `address4` | Address 4 | character varying(60) |  |  | Address Line 4 for the location; ⚠️ may hold personal data (postal address) |
+| `c_location_uu` | C_Location_UU | character varying(36) |  |  | C_Location_UU; default `NULL::character varying` |
+| `validateaddress` | Validate Address | character(1) |  |  | Validate Address; ⚠️ may hold personal data (postal address); default `NULL::bpchar` |
+| `result` | Result | character varying(2000) |  |  | Result of the action taken; default `NULL::character varying` |
+| `isvalid` | Valid | character(1) |  |  | Element is valid; default `'N'::bpchar` |
+| `c_addressvalidation_id` | Address Validation | numeric(10,0) | → [C_ADDRESSVALIDATION](../../../source/data-model/c/c_addressvalidation.md) |  | Address Validation; ⚠️ may hold personal data (postal address); default `NULL::numeric` |
+| `address5` | Address 5 | character varying(60) |  |  | Address Line 5 for the location; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `comments` | Comments | character varying(2000) |  |  | Comments or additional information; default `NULL::character varying` |
+
+values is given for 2 of 26 rows only: `isactive` (`Y` yes, `N` no); `isvalid` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -64,14 +66,16 @@ Application model: `org.compiere.model.X_C_Location`, access level 7 - System - 
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | c_location.ad_client_id → ad_client.ad_client_id | NO ACTION |
-| [AD_ORG](../../../source/data-model/ad/ad_org.md) | c_location.ad_org_id → ad_org.ad_org_id | NO ACTION |
-| [C_ADDRESSVALIDATION](../../../source/data-model/c/c_addressvalidation.md) | c_location.c_addressvalidation_id → c_addressvalidation.c_addressvalidation_id | NO ACTION |
-| [C_CITY](../../../source/data-model/c/c_city.md) | c_location.c_city_id → c_city.c_city_id | NO ACTION |
-| [C_COUNTRY](../../../source/data-model/c/c_country.md) | c_location.c_country_id → c_country.c_country_id | NO ACTION |
-| [C_REGION](../../../source/data-model/c/c_region.md) | c_location.c_region_id → c_region.c_region_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | c_location.ad_client_id → ad_client.ad_client_id |
+| [AD_ORG](../../../source/data-model/ad/ad_org.md) | c_location.ad_org_id → ad_org.ad_org_id |
+| [C_ADDRESSVALIDATION](../../../source/data-model/c/c_addressvalidation.md) | c_location.c_addressvalidation_id → c_addressvalidation.c_addressvalidation_id |
+| [C_CITY](../../../source/data-model/c/c_city.md) | c_location.c_city_id → c_city.c_city_id |
+| [C_COUNTRY](../../../source/data-model/c/c_country.md) | c_location.c_country_id → c_country.c_country_id |
+| [C_REGION](../../../source/data-model/c/c_region.md) | c_location.c_region_id → c_region.c_region_id |
 
 **Declared — referenced by**
 
@@ -146,27 +150,29 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| routine | `C_ORDER_HEADER_V` | read |  |  |
-| routine | `C_ORDER_HEADER_VT` | read |  |  |
-| routine | `M_INOUT_HEADER_V` | read |  |  |
-| routine | `M_INOUT_HEADER_VT` | read |  |  |
-| routine | `c_dunning_header_v` | read |  |  |
-| routine | `c_dunning_header_vt` | read |  |  |
-| routine | `c_invoice_header_v` | read |  |  |
-| routine | `c_invoice_header_vt` | read |  |  |
-| routine | `c_order_header_v` | read |  |  |
-| routine | `c_order_header_vt` | read |  |  |
-| routine | `dd_order_header_v` | read |  |  |
-| routine | `dd_order_header_vt` | read |  |  |
-| routine | `m_inout_header_v` | read |  |  |
-| routine | `m_inout_header_vt` | read |  |  |
-| routine | `rv_bpartner` | read |  |  |
-| routine | `rv_c_invoice` | read |  |  |
-| routine | `rv_t_1099extract` | read |  |  |
+declared: read (all 19 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| routine | `C_ORDER_HEADER_V` |
+| routine | `C_ORDER_HEADER_VT` |
+| routine | `M_INOUT_HEADER_V` |
+| routine | `M_INOUT_HEADER_VT` |
+| routine | `c_dunning_header_v` |
+| routine | `c_dunning_header_vt` |
+| routine | `c_invoice_header_v` |
+| routine | `c_invoice_header_vt` |
+| routine | `c_order_header_v` |
+| routine | `c_order_header_vt` |
+| routine | `dd_order_header_v` |
+| routine | `dd_order_header_vt` |
+| routine | `m_inout_header_v` |
+| routine | `m_inout_header_vt` |
+| routine | `rv_bpartner` |
+| routine | `rv_c_invoice` |
+| routine | `rv_t_1099extract` |
 
 ## Schema history
 
@@ -190,8 +196,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | ADDRESS3 | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | ADDRESS4 | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_location.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

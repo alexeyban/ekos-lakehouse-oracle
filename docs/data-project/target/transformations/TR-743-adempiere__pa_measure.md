@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f4b2fc
+version: 2.59e22a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-743 ADEMPIERE__PA_MEASURE
 
+How `silver_ADEMPIERE.PA_MEASURE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-743 |
-| Input | `bronze_idem_ADEMPIERE.PA_MEASURE` (from [ADEMPIERE.PA_MEASURE](../../source/tables/adempiere.pa_measure.md)) |
+| Input | `bronze_idem_ADEMPIERE.PA_MEASURE` (from [ADEMPIERE.PA_MEASURE](../../source/data-model/pa/pa_measure.md)) |
 | Output | `silver_ADEMPIERE.PA_MEASURE` — [model page](../../target/silver/tables/adempiere__pa_measure.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,16 +45,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-453 | `ADEMPIERE__PA_MEASURE`.`MEASUREDATATYPE`: accepted_values ['S', 'T'] (from application code). | accepted_values ['S', 'T']: not run |
-| BR-454 | `ADEMPIERE__PA_MEASURE`.`MEASURETYPE`: accepted_values ['A', 'C', 'M', 'P', 'Q', 'R', 'U'] (from application code). | accepted_values ['A', 'C', 'M', 'P', 'Q', 'R', 'U']: not run |
-| CON-1593 | `silver_ADEMPIERE.PA_MEASURE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `MEASUREDATATYPE`, `MEASURETYPE`, `NAME`, `PA_MEASURE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2436 | `silver_ADEMPIERE.PA_MEASURE` has one row per `PA_MEASURE_ID`. | unique: not run |
-| CON-5532 | `ADEMPIERE__PA_MEASURE`.`C_PROJECTTYPE_ID` references ADEMPIERE__C_PROJECTTYPE."C_PROJECTTYPE_ID". | relationships → ADEMPIERE__C_PROJECTTYPE."C_PROJECTTYPE_ID": not run |
-| CON-5533 | `ADEMPIERE__PA_MEASURE`.`PA_BENCHMARK_ID` references ADEMPIERE__PA_BENCHMARK."PA_BENCHMARK_ID". | relationships → ADEMPIERE__PA_BENCHMARK."PA_BENCHMARK_ID": not run |
-| CON-5534 | `ADEMPIERE__PA_MEASURE`.`PA_HIERARCHY_ID` references ADEMPIERE__PA_HIERARCHY."PA_HIERARCHY_ID". | relationships → ADEMPIERE__PA_HIERARCHY."PA_HIERARCHY_ID": not run |
-| CON-5535 | `ADEMPIERE__PA_MEASURE`.`PA_MEASURECALC_ID` references ADEMPIERE__PA_MEASURECALC."PA_MEASURECALC_ID". | relationships → ADEMPIERE__PA_MEASURECALC."PA_MEASURECALC_ID": not run |
-| CON-5536 | `ADEMPIERE__PA_MEASURE`.`PA_RATIO_ID` references ADEMPIERE__PA_RATIO."PA_RATIO_ID". | relationships → ADEMPIERE__PA_RATIO."PA_RATIO_ID": not run |
-| CON-5537 | `ADEMPIERE__PA_MEASURE`.`R_REQUESTTYPE_ID` references ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID". | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID": not run |
+| CON-2134 | `silver_ADEMPIERE.PA_MEASURE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `MEASUREDATATYPE`, `MEASURETYPE`, `NAME`, `PA_MEASURE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2977 | `silver_ADEMPIERE.PA_MEASURE` has one row per `PA_MEASURE_ID`. | unique: not run |
+| CON-453 | `ADEMPIERE__PA_MEASURE`.`MEASUREDATATYPE`: accepted values `S` Status Qty/Amount, `T` Qty/Amount in Time (from application code). | accepted values `S` Status Qty/Amount, `T` Qty/Amount in Time: not run |
+| CON-454 | `ADEMPIERE__PA_MEASURE`.`MEASURETYPE`: accepted values `A` Achievements, `C` Calculated, `M` Manual, `P` Project, `Q` Request, `R` Ratio, `U` User defined (from application code). | accepted values `A` Achievements, `C` Calculated, `M` Manual, `P` Project, `Q` Request, `R` Ratio, `U` User defined: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__PA_MEASURE`.`C_PROJECTTYPE_ID` references ADEMPIERE__C_PROJECTTYPE."C_PROJECTTYPE_ID" on `C_PROJECTTYPE_ID`, `PA_BENCHMARK_ID`, `PA_HIERARCHY_ID`, `PA_MEASURECALC_ID`, `PA_RATIO_ID`, `R_REQUESTTYPE_ID` (CON-6073 to CON-6078; tests: not run 6).
 
 ## Error handling
 
@@ -66,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pa_measure-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,11 +6,11 @@ doc_id: DM-TGT-LOG
 purpose: "Silver and gold entities, attributes and relationships, independent of the engine."
 owner: "Data Architect"
 status: generated
-version: 1.b0b751
+version: 2.b0b751
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Target logical data model

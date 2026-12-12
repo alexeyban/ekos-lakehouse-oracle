@@ -226,7 +226,8 @@ columns:
   - S
   rules:
   - id: DQ-10879
-    expression: COMMITMENTTYPE IN ('A', 'B', 'C', 'N', 'O', 'S')
+    expression: COMMITMENTTYPE is one of A PO/SO Commitment &amp; Reservation, B PO Commitment &amp; Reservation, C PO Commitment
+      only, N None, O PO/SO Commitment, S SO Commitment only
     dimension: Validity
   - id: DQ-10880
     expression: COMMITMENTTYPE IS NOT NULL
@@ -262,7 +263,7 @@ columns:
   - Y
   rules:
   - id: DQ-10877
-    expression: BUDGETCONTROLSCOPE IN ('P', 'T', 'Y')
+    expression: BUDGETCONTROLSCOPE is one of P Period only, T Total, Y Year To Date
     dimension: Validity
   - id: DQ-10878
     expression: BUDGETCONTROLSCOPE IS NOT NULL

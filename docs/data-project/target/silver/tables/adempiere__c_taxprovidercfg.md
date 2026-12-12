@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.2ea64c
+version: 2.069314
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_TAXPROVIDERCFG
 
+The silver table `silver_ADEMPIERE.C_TAXPROVIDERCFG` holds the source table `ADEMPIERE.C_TAXPROVIDERCFG` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_TAXPROVIDERCFG](../../../source/tables/adempiere.c_taxprovidercfg.md) |
+| Source | [ADEMPIERE.C_TAXPROVIDERCFG](../../../source/data-model/c/c_taxprovidercfg.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_TAXPROVIDERCFG` |
 | Relation | `silver_ADEMPIERE.C_TAXPROVIDERCFG` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_TAXPROVIDERCFG.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_TAXPROVIDERCFG.AD_CLIENT_ID](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_TAXPROVIDERCFG.AD_ORG_ID](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."ad_org_id"` |
-| `C_TAXPROVIDERCFG_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_TAXPROVIDERCFG.C_TAXPROVIDERCFG_ID](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."c_taxprovidercfg_id"` |
-| `C_TAXPROVIDERCFG_UU` | `varchar` |  |  | [ADEMPIERE.C_TAXPROVIDERCFG.C_TAXPROVIDERCFG_UU](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."c_taxprovidercfg_uu"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAXPROVIDERCFG.CREATED](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_TAXPROVIDERCFG.CREATEDBY](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_TAXPROVIDERCFG.DESCRIPTION](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."description"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_TAXPROVIDERCFG.ISACTIVE](../../../source/tables/adempiere.c_taxprovidercfg.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_TAXPROVIDERCFG.NAME](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."name"` |
-| `TAXPROVIDERCLASS` | `varchar` |  |  | [ADEMPIERE.C_TAXPROVIDERCFG.TAXPROVIDERCLASS](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."taxproviderclass"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_TAXPROVIDERCFG.UPDATED](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_TAXPROVIDERCFG.UPDATEDBY](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."updatedby"` |
-| `URL` | `varchar` |  |  | [ADEMPIERE.C_TAXPROVIDERCFG.URL](../../../source/tables/adempiere.c_taxprovidercfg.md) | `latest."url"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.C_TAXPROVIDERCFG.AD_CLIENT_ID](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_TAXPROVIDERCFG.AD_ORG_ID](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."ad_org_id"` |
+| `C_TAXPROVIDERCFG_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_TAXPROVIDERCFG.C_TAXPROVIDERCFG_ID](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."c_taxprovidercfg_id"` |
+| `C_TAXPROVIDERCFG_UU` | `varchar` |  | [ADEMPIERE.C_TAXPROVIDERCFG.C_TAXPROVIDERCFG_UU](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."c_taxprovidercfg_uu"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAXPROVIDERCFG.CREATED](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_TAXPROVIDERCFG.CREATEDBY](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_TAXPROVIDERCFG.DESCRIPTION](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."description"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_TAXPROVIDERCFG.ISACTIVE](../../../source/data-model/c/c_taxprovidercfg.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_TAXPROVIDERCFG.NAME](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."name"` |
+| `TAXPROVIDERCLASS` | `varchar` |  | [ADEMPIERE.C_TAXPROVIDERCFG.TAXPROVIDERCLASS](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."taxproviderclass"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_TAXPROVIDERCFG.UPDATED](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_TAXPROVIDERCFG.UPDATEDBY](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."updatedby"` |
+| `URL` | `varchar` |  | [ADEMPIERE.C_TAXPROVIDERCFG.URL](../../../source/data-model/c/c_taxprovidercfg.md) | `latest."url"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADTAXPROVIDER | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADTAXPROVIDER | — |
-| `C_TAXPROVIDERCFG_ID` | unique | primary-key | the source's primary key | — |
-| `C_TAXPROVIDERCFG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADTAXPROVIDER | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADTAXPROVIDER | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADTAXPROVIDER |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADTAXPROVIDER |
+| `C_TAXPROVIDERCFG_ID` | unique | primary-key | the source's primary key |
+| `C_TAXPROVIDERCFG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADTAXPROVIDER |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADTAXPROVIDER |
 
 ## SQL
 

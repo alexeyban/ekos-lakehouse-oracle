@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.3760f1
+version: 2.59a3e4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_REPLICATION_RUN
 
+The silver table `silver_ADEMPIERE.AD_REPLICATION_RUN` holds the source table `ADEMPIERE.AD_REPLICATION_RUN` cleaned and typed for use: 13 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_REPLICATION_RUN](../../../source/tables/adempiere.ad_replication_run.md) |
+| Source | [ADEMPIERE.AD_REPLICATION_RUN](../../../source/data-model/ad/ad_replication_run.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_REPLICATION_RUN` |
 | Relation | `silver_ADEMPIERE.AD_REPLICATION_RUN` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_REPLICATION_RUN.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_REPLICATION_RUN_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_REPLICATION_RUN.AD_REPLICATION_RUN_ID](../../../source/tables/adempiere.ad_replication_run.md) | `latest."ad_replication_run_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REPLICATION_RUN.AD_CLIENT_ID](../../../source/tables/adempiere.ad_replication_run.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REPLICATION_RUN.AD_ORG_ID](../../../source/tables/adempiere.ad_replication_run.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_REPLICATION_RUN.ISACTIVE](../../../source/tables/adempiere.ad_replication_run.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPLICATION_RUN.CREATED](../../../source/tables/adempiere.ad_replication_run.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REPLICATION_RUN.CREATEDBY](../../../source/tables/adempiere.ad_replication_run.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPLICATION_RUN.UPDATED](../../../source/tables/adempiere.ad_replication_run.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REPLICATION_RUN.UPDATEDBY](../../../source/tables/adempiere.ad_replication_run.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_REPLICATION_RUN.NAME](../../../source/tables/adempiere.ad_replication_run.md) | `latest."name"` |
-| `AD_REPLICATION_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_REPLICATION."AD_REPLICATION_ID" | [ADEMPIERE.AD_REPLICATION_RUN.AD_REPLICATION_ID](../../../source/tables/adempiere.ad_replication_run.md) | `latest."ad_replication_id"` |
-| `ISREPLICATED` | `boolean` |  | not_null | [ADEMPIERE.AD_REPLICATION_RUN.ISREPLICATED](../../../source/tables/adempiere.ad_replication_run.md) | `CASE latest."isreplicated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_REPLICATION_RUN.DESCRIPTION](../../../source/tables/adempiere.ad_replication_run.md) | `latest."description"` |
-| `AD_REPLICATION_RUN_UU` | `varchar` |  |  | [ADEMPIERE.AD_REPLICATION_RUN.AD_REPLICATION_RUN_UU](../../../source/tables/adempiere.ad_replication_run.md) | `latest."ad_replication_run_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_REPLICATION_RUN_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_REPLICATION_RUN.AD_REPLICATION_RUN_ID](../../../source/data-model/ad/ad_replication_run.md) | `latest."ad_replication_run_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_REPLICATION_RUN.AD_CLIENT_ID](../../../source/data-model/ad/ad_replication_run.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_REPLICATION_RUN.AD_ORG_ID](../../../source/data-model/ad/ad_replication_run.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_REPLICATION_RUN.ISACTIVE](../../../source/data-model/ad/ad_replication_run.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REPLICATION_RUN.CREATED](../../../source/data-model/ad/ad_replication_run.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_REPLICATION_RUN.CREATEDBY](../../../source/data-model/ad/ad_replication_run.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_REPLICATION_RUN.UPDATED](../../../source/data-model/ad/ad_replication_run.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_REPLICATION_RUN.UPDATEDBY](../../../source/data-model/ad/ad_replication_run.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_REPLICATION_RUN.NAME](../../../source/data-model/ad/ad_replication_run.md) | `latest."name"` |
+| `AD_REPLICATION_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_REPLICATION."AD_REPLICATION_ID" | [ADEMPIERE.AD_REPLICATION_RUN.AD_REPLICATION_ID](../../../source/data-model/ad/ad_replication_run.md) | `latest."ad_replication_id"` |
+| `ISREPLICATED` | `boolean` | not_null | [ADEMPIERE.AD_REPLICATION_RUN.ISREPLICATED](../../../source/data-model/ad/ad_replication_run.md) | `CASE latest."isreplicated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_REPLICATION_RUN.DESCRIPTION](../../../source/data-model/ad/ad_replication_run.md) | `latest."description"` |
+| `AD_REPLICATION_RUN_UU` | `varchar` |  | [ADEMPIERE.AD_REPLICATION_RUN.AD_REPLICATION_RUN_UU](../../../source/data-model/ad/ad_replication_run.md) | `latest."ad_replication_run_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_REPLICATION_RUN_ID` | unique | primary-key | the source's primary key | — |
-| `AD_REPLICATION_RUN_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_REPLICATION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_REPLICATION_ID` | relationships → ADEMPIERE__AD_REPLICATION."AD_REPLICATION_ID" | foreign-key | foreign key ADREPLICATION_ADREPRUN | — |
-| `ISREPLICATED` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_REPLICATION_RUN_ID` | unique | primary-key | the source's primary key |
+| `AD_REPLICATION_RUN_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_REPLICATION_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_REPLICATION_ID` | relationships → ADEMPIERE__AD_REPLICATION."AD_REPLICATION_ID" | foreign-key | foreign key ADREPLICATION_ADREPRUN |
+| `ISREPLICATED` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

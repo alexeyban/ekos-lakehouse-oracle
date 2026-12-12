@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.39bcfd
+version: 2.f5db59
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_SERNOCTLEXCLUDE
 
+The silver table `silver_ADEMPIERE.M_SERNOCTLEXCLUDE` holds the source table `ADEMPIERE.M_SERNOCTLEXCLUDE` cleaned and typed for use: 12 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_SERNOCTLEXCLUDE](../../../source/tables/adempiere.m_sernoctlexclude.md) |
+| Source | [ADEMPIERE.M_SERNOCTLEXCLUDE](../../../source/data-model/m/m_sernoctlexclude.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_SERNOCTLEXCLUDE` |
 | Relation | `silver_ADEMPIERE.M_SERNOCTLEXCLUDE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_SERNOCTLEXCLUDE.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_SERNOCTLEXCLUDE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.M_SERNOCTLEXCLUDE_ID](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."m_sernoctlexclude_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.AD_CLIENT_ID](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.AD_ORG_ID](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.ISACTIVE](../../../source/tables/adempiere.m_sernoctlexclude.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.CREATED](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.CREATEDBY](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.UPDATED](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.UPDATEDBY](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."updatedby"` |
-| `M_SERNOCTL_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_SERNOCTL."M_SERNOCTL_ID" | [ADEMPIERE.M_SERNOCTLEXCLUDE.M_SERNOCTL_ID](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."m_sernoctl_id"` |
-| `AD_TABLE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.M_SERNOCTLEXCLUDE.AD_TABLE_ID](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."ad_table_id"` |
-| `ISSOTRX` | `boolean` |  | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.ISSOTRX](../../../source/tables/adempiere.m_sernoctlexclude.md) | `CASE latest."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_SERNOCTLEXCLUDE_UU` | `varchar` |  |  | [ADEMPIERE.M_SERNOCTLEXCLUDE.M_SERNOCTLEXCLUDE_UU](../../../source/tables/adempiere.m_sernoctlexclude.md) | `latest."m_sernoctlexclude_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_SERNOCTLEXCLUDE_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.M_SERNOCTLEXCLUDE_ID](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."m_sernoctlexclude_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.AD_CLIENT_ID](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.AD_ORG_ID](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.ISACTIVE](../../../source/data-model/m/m_sernoctlexclude.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.CREATED](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.CREATEDBY](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.UPDATED](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.UPDATEDBY](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."updatedby"` |
+| `M_SERNOCTL_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_SERNOCTL."M_SERNOCTL_ID" | [ADEMPIERE.M_SERNOCTLEXCLUDE.M_SERNOCTL_ID](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."m_sernoctl_id"` |
+| `AD_TABLE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.M_SERNOCTLEXCLUDE.AD_TABLE_ID](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."ad_table_id"` |
+| `ISSOTRX` | `boolean` | not_null | [ADEMPIERE.M_SERNOCTLEXCLUDE.ISSOTRX](../../../source/data-model/m/m_sernoctlexclude.md) | `CASE latest."issotrx" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_SERNOCTLEXCLUDE_UU` | `varchar` |  | [ADEMPIERE.M_SERNOCTLEXCLUDE.M_SERNOCTLEXCLUDE_UU](../../../source/data-model/m/m_sernoctlexclude.md) | `latest."m_sernoctlexclude_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_SERNOCTLEXCLUDE_ID` | unique | primary-key | the source's primary key | — |
-| `M_SERNOCTLEXCLUDE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `M_SERNOCTL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_SERNOCTL_ID` | relationships → ADEMPIERE__M_SERNOCTL."M_SERNOCTL_ID" | foreign-key | foreign key MSERNOCTL_MSERNOCTLEXCLUDE | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_MSERNOCTLEXCLUDE | — |
-| `ISSOTRX` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_SERNOCTLEXCLUDE_ID` | unique | primary-key | the source's primary key |
+| `M_SERNOCTLEXCLUDE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `M_SERNOCTL_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_SERNOCTL_ID` | relationships → ADEMPIERE__M_SERNOCTL."M_SERNOCTL_ID" | foreign-key | foreign key MSERNOCTL_MSERNOCTLEXCLUDE |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_MSERNOCTLEXCLUDE |
+| `ISSOTRX` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

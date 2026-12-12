@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.4d1ab1
+version: 2.6986f2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__K_SYNONYM
 
+The silver table `silver_ADEMPIERE.K_SYNONYM` holds the source table `ADEMPIERE.K_SYNONYM` cleaned and typed for use: 12 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.K_SYNONYM](../../../source/tables/adempiere.k_synonym.md) |
+| Source | [ADEMPIERE.K_SYNONYM](../../../source/data-model/k/k_synonym.md) |
 | Bronze | `bronze_idem_ADEMPIERE.K_SYNONYM` |
 | Relation | `silver_ADEMPIERE.K_SYNONYM` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__K_SYNONYM.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `K_SYNONYM_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.K_SYNONYM.K_SYNONYM_ID](../../../source/tables/adempiere.k_synonym.md) | `latest."k_synonym_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.K_SYNONYM.AD_CLIENT_ID](../../../source/tables/adempiere.k_synonym.md) | `latest."ad_client_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.K_SYNONYM.ISACTIVE](../../../source/tables/adempiere.k_synonym.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_SYNONYM.CREATED](../../../source/tables/adempiere.k_synonym.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_SYNONYM.CREATEDBY](../../../source/tables/adempiere.k_synonym.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_SYNONYM.UPDATED](../../../source/tables/adempiere.k_synonym.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_SYNONYM.UPDATEDBY](../../../source/tables/adempiere.k_synonym.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.K_SYNONYM.NAME](../../../source/tables/adempiere.k_synonym.md) | `latest."name"` |
-| `SYNONYMNAME` | `varchar` |  | not_null | [ADEMPIERE.K_SYNONYM.SYNONYMNAME](../../../source/tables/adempiere.k_synonym.md) | `latest."synonymname"` |
-| `AD_LANGUAGE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.K_SYNONYM.AD_LANGUAGE](../../../source/tables/adempiere.k_synonym.md) | `latest."ad_language"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.K_SYNONYM.AD_ORG_ID](../../../source/tables/adempiere.k_synonym.md) | `latest."ad_org_id"` |
-| `K_SYNONYM_UU` | `varchar` |  |  | [ADEMPIERE.K_SYNONYM.K_SYNONYM_UU](../../../source/tables/adempiere.k_synonym.md) | `latest."k_synonym_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `K_SYNONYM_ID` | `bigint` | unique, not_null | [ADEMPIERE.K_SYNONYM.K_SYNONYM_ID](../../../source/data-model/k/k_synonym.md) | `latest."k_synonym_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.K_SYNONYM.AD_CLIENT_ID](../../../source/data-model/k/k_synonym.md) | `latest."ad_client_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.K_SYNONYM.ISACTIVE](../../../source/data-model/k/k_synonym.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_SYNONYM.CREATED](../../../source/data-model/k/k_synonym.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.K_SYNONYM.CREATEDBY](../../../source/data-model/k/k_synonym.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_SYNONYM.UPDATED](../../../source/data-model/k/k_synonym.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.K_SYNONYM.UPDATEDBY](../../../source/data-model/k/k_synonym.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.K_SYNONYM.NAME](../../../source/data-model/k/k_synonym.md) | `latest."name"` |
+| `SYNONYMNAME` | `varchar` | not_null | [ADEMPIERE.K_SYNONYM.SYNONYMNAME](../../../source/data-model/k/k_synonym.md) | `latest."synonymname"` |
+| `AD_LANGUAGE` | `varchar` | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.K_SYNONYM.AD_LANGUAGE](../../../source/data-model/k/k_synonym.md) | `latest."ad_language"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.K_SYNONYM.AD_ORG_ID](../../../source/data-model/k/k_synonym.md) | `latest."ad_org_id"` |
+| `K_SYNONYM_UU` | `varchar` |  | [ADEMPIERE.K_SYNONYM.K_SYNONYM_UU](../../../source/data-model/k/k_synonym.md) | `latest."k_synonym_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `K_SYNONYM_ID` | unique | primary-key | the source's primary key | — |
-| `K_SYNONYM_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `SYNONYMNAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGU_KSYNONYM | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `K_SYNONYM_ID` | unique | primary-key | the source's primary key |
+| `K_SYNONYM_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `SYNONYMNAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGU_KSYNONYM |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.e507f4
+version: 2.4c53a4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_LABEL
 
+The silver table `silver_ADEMPIERE.AD_LABEL` holds the source table `ADEMPIERE.AD_LABEL` cleaned and typed for use: 13 column(s) checked by 5 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_LABEL](../../../source/tables/adempiere.ad_label.md) |
+| Source | [ADEMPIERE.AD_LABEL](../../../source/data-model/ad/ad_label.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_LABEL` |
 | Relation | `silver_ADEMPIERE.AD_LABEL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_LABEL.sql` |
@@ -26,31 +28,31 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_LABEL_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_LABEL.AD_LABEL_ID](../../../source/tables/adempiere.ad_label.md) | `latest."ad_label_id"` |
-| `AD_LABEL_UU` | `varchar` |  |  | [ADEMPIERE.AD_LABEL.AD_LABEL_UU](../../../source/tables/adempiere.ad_label.md) | `latest."ad_label_uu"` |
-| `AD_CLIENT_ID` | `bigint` |  |  | [ADEMPIERE.AD_LABEL.AD_CLIENT_ID](../../../source/tables/adempiere.ad_label.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  |  | [ADEMPIERE.AD_LABEL.AD_ORG_ID](../../../source/tables/adempiere.ad_label.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_LABEL.CREATED](../../../source/tables/adempiere.ad_label.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_LABEL.CREATEDBY](../../../source/tables/adempiere.ad_label.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_LABEL.UPDATED](../../../source/tables/adempiere.ad_label.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_LABEL.UPDATEDBY](../../../source/tables/adempiere.ad_label.md) | `latest."updatedby"` |
-| `ISACTIVE` | `boolean` |  |  | [ADEMPIERE.AD_LABEL.ISACTIVE](../../../source/tables/adempiere.ad_label.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_LABEL.DESCRIPTION](../../../source/tables/adempiere.ad_label.md) | `latest."description"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_LABEL.NAME](../../../source/tables/adempiere.ad_label.md) | `latest."name"` |
-| `AD_LABELCATEGORY_ID` | `bigint` |  | relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID" | [ADEMPIERE.AD_LABEL.AD_LABELCATEGORY_ID](../../../source/tables/adempiere.ad_label.md) | `latest."ad_labelcategory_id"` |
-| `AD_LABELSTYLE_ID` | `bigint` |  | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID" | [ADEMPIERE.AD_LABEL.AD_LABELSTYLE_ID](../../../source/tables/adempiere.ad_label.md) | `latest."ad_labelstyle_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_LABEL_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_LABEL.AD_LABEL_ID](../../../source/data-model/ad/ad_label.md) | `latest."ad_label_id"` |
+| `AD_LABEL_UU` | `varchar` |  | [ADEMPIERE.AD_LABEL.AD_LABEL_UU](../../../source/data-model/ad/ad_label.md) | `latest."ad_label_uu"` |
+| `AD_CLIENT_ID` | `bigint` |  | [ADEMPIERE.AD_LABEL.AD_CLIENT_ID](../../../source/data-model/ad/ad_label.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  | [ADEMPIERE.AD_LABEL.AD_ORG_ID](../../../source/data-model/ad/ad_label.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` |  | [ADEMPIERE.AD_LABEL.CREATED](../../../source/data-model/ad/ad_label.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | [ADEMPIERE.AD_LABEL.CREATEDBY](../../../source/data-model/ad/ad_label.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | [ADEMPIERE.AD_LABEL.UPDATED](../../../source/data-model/ad/ad_label.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | [ADEMPIERE.AD_LABEL.UPDATEDBY](../../../source/data-model/ad/ad_label.md) | `latest."updatedby"` |
+| `ISACTIVE` | `boolean` |  | [ADEMPIERE.AD_LABEL.ISACTIVE](../../../source/data-model/ad/ad_label.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_LABEL.DESCRIPTION](../../../source/data-model/ad/ad_label.md) | `latest."description"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_LABEL.NAME](../../../source/data-model/ad/ad_label.md) | `latest."name"` |
+| `AD_LABELCATEGORY_ID` | `bigint` | relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID" | [ADEMPIERE.AD_LABEL.AD_LABELCATEGORY_ID](../../../source/data-model/ad/ad_label.md) | `latest."ad_labelcategory_id"` |
+| `AD_LABELSTYLE_ID` | `bigint` | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID" | [ADEMPIERE.AD_LABEL.AD_LABELSTYLE_ID](../../../source/data-model/ad/ad_label.md) | `latest."ad_labelstyle_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_LABEL_ID` | unique | primary-key | the source's primary key | — |
-| `AD_LABEL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LABELCATEGORY_ID` | relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID" | foreign-key | foreign key ADLABELCATEGORY_ADLABEL | — |
-| `AD_LABELSTYLE_ID` | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID" | foreign-key | foreign key ADLABELSTYLE_ADLABEL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_LABEL_ID` | unique | primary-key | the source's primary key |
+| `AD_LABEL_ID` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_LABELCATEGORY_ID` | relationships → ADEMPIERE__AD_LABELCATEGORY."AD_LABELCATEGORY_ID" | foreign-key | foreign key ADLABELCATEGORY_ADLABEL |
+| `AD_LABELSTYLE_ID` | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID" | foreign-key | foreign key ADLABELSTYLE_ADLABEL |
 
 ## SQL
 

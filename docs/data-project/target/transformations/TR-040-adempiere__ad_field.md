@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a45907
+version: 2.28418a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-040 ADEMPIERE__AD_FIELD
 
+How `silver_ADEMPIERE.AD_FIELD` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-040 |
-| Input | `bronze_idem_ADEMPIERE.AD_FIELD` (from [ADEMPIERE.AD_FIELD](../../source/tables/adempiere.ad_field.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_FIELD` (from [ADEMPIERE.AD_FIELD](../../source/data-model/ad/ad_field.md)) |
 | Output | `silver_ADEMPIERE.AD_FIELD` — [model page](../../target/silver/tables/adempiere__ad_field.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -30,50 +32,21 @@ ekos_docs_profile: data-project@1
 1. (bronze) Read `bronze_idem_ADEMPIERE.AD_FIELD`.
 2. (bronze) Keep every input column.
 3. (result) Read `bronze`.
-4. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-5. (result) `ISCENTRALLYMAINTAINED` = computed as `CASE "ISCENTRALLYMAINTAINED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-6. (result) `ISDISPLAYED` = computed as `CASE "ISDISPLAYED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-7. (result) `ISREADONLY` = computed as `CASE "ISREADONLY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-8. (result) `ISSAMELINE` = computed as `CASE "ISSAMELINE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-9. (result) `ISHEADING` = computed as `CASE "ISHEADING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISFIELDONLY` = computed as `CASE "ISFIELDONLY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `ISENCRYPTED` = computed as `CASE "ISENCRYPTED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISDISPLAYEDGRID` = computed as `CASE "ISDISPLAYEDGRID" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `ISQUICKENTRY` = computed as `CASE "ISQUICKENTRY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISADVANCEDFIELD` = computed as `CASE "ISADVANCEDFIELD" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) `ISDEFAULTFOCUS` = computed as `CASE "ISDEFAULTFOCUS" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-16. (result) `ISQUICKFORM` = computed as `CASE "ISQUICKFORM" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-17. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-18. (result) Pass through `AD_FIELD_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `HELP`, `AD_TAB_ID`, `AD_COLUMN_ID` and 35 more.
+4. 13 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISCENTRALLYMAINTAINED`, `ISDISPLAYED`, `ISREADONLY`, `ISSAMELINE`, `ISHEADING`, `ISFIELDONLY`, `ISENCRYPTED`, `ISDISPLAYEDGRID`, `ISQUICKENTRY`, `ISADVANCEDFIELD`, `ISDEFAULTFOCUS`, `ISQUICKFORM`.
+5. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+6. (result) Pass through `AD_FIELD_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `HELP`, `AD_TAB_ID`, `AD_COLUMN_ID` and 35 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-022 | `ADEMPIERE__AD_FIELD`.`ISALLOWCOPY`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-023 | `ADEMPIERE__AD_FIELD`.`ISALWAYSUPDATEABLE`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-024 | `ADEMPIERE__AD_FIELD`.`ISHTML`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-025 | `ADEMPIERE__AD_FIELD`.`ISMANDATORY`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-026 | `ADEMPIERE__AD_FIELD`.`ISSELECTIONCOLUMN`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-027 | `ADEMPIERE__AD_FIELD`.`ISTOOLBARBUTTON`: accepted_values ['B', 'N', 'Y'] (from application code). | accepted_values ['B', 'N', 'Y']: not run |
-| BR-028 | `ADEMPIERE__AD_FIELD`.`ISUPDATEABLE`: accepted_values ['N', 'Y'] (from application code). | accepted_values ['N', 'Y']: not run |
-| BR-029 | `ADEMPIERE__AD_FIELD`.`OBSCURETYPE`: accepted_values ['904', '944', 'A04', 'A44'] (from application code). | accepted_values ['904', '944', 'A04', 'A44']: not run |
-| CON-1739 | `silver_ADEMPIERE.AD_FIELD` has one row per `AD_FIELD_ID`. | unique: not run |
-| CON-2666 | `ADEMPIERE__AD_FIELD`.`AD_CHART_ID` references ADEMPIERE__AD_CHART."AD_CHART_ID". | relationships → ADEMPIERE__AD_CHART."AD_CHART_ID": not run |
-| CON-2667 | `ADEMPIERE__AD_FIELD`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2668 | `ADEMPIERE__AD_FIELD`.`AD_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
-| CON-2669 | `ADEMPIERE__AD_FIELD`.`AD_FIELDGROUP_ID` references ADEMPIERE__AD_FIELDGROUP."AD_FIELDGROUP_ID". | relationships → ADEMPIERE__AD_FIELDGROUP."AD_FIELDGROUP_ID": not run |
-| CON-2670 | `ADEMPIERE__AD_FIELD`.`AD_FIELDSTYLE_ID` references ADEMPIERE__AD_STYLE."AD_STYLE_ID". | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID": not run |
-| CON-2671 | `ADEMPIERE__AD_FIELD`.`AD_LABELSTYLE_ID` references ADEMPIERE__AD_STYLE."AD_STYLE_ID". | relationships → ADEMPIERE__AD_STYLE."AD_STYLE_ID": not run |
-| CON-2672 | `ADEMPIERE__AD_FIELD`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2673 | `ADEMPIERE__AD_FIELD`.`AD_REFERENCE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-2674 | `ADEMPIERE__AD_FIELD`.`AD_REFERENCE_VALUE_ID` references ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID". | relationships → ADEMPIERE__AD_REFERENCE."AD_REFERENCE_ID": not run |
-| CON-2675 | `ADEMPIERE__AD_FIELD`.`AD_TAB_ID` references ADEMPIERE__AD_TAB."AD_TAB_ID". | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID": not run |
-| CON-2676 | `ADEMPIERE__AD_FIELD`.`AD_VAL_RULE_ID` references ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID". | relationships → ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID": not run |
-| CON-2677 | `ADEMPIERE__AD_FIELD`.`AD_VAL_RULE_LOOKUP_ID` references ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID". | relationships → ADEMPIERE__AD_VAL_RULE."AD_VAL_RULE_ID": not run |
-| CON-2678 | `ADEMPIERE__AD_FIELD`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-2679 | `ADEMPIERE__AD_FIELD`.`INCLUDED_TAB_ID` references ADEMPIERE__AD_TAB."AD_TAB_ID". | relationships → ADEMPIERE__AD_TAB."AD_TAB_ID": not run |
-| CON-893 | `silver_ADEMPIERE.AD_FIELD`: `AD_CLIENT_ID`, `AD_FIELD_ID`, `AD_ORG_ID`, `AD_TAB_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `ISCENTRALLYMAINTAINED`, `ISDEFAULTFOCUS`, `ISDISPLAYED`, `ISENCRYPTED`, `ISFIELDONLY`, `ISHEADING`, `ISQUICKENTRY`, `ISQUICKFORM`, `ISREADONLY`, `ISSAMELINE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (21 columns): not run 21 |
+| CON-027 | `ADEMPIERE__AD_FIELD`.`ISTOOLBARBUTTON`: accepted values `B` Both, `N` Window, `Y` Toolbar (from application code). | accepted values `B` Both, `N` Window, `Y` Toolbar: not run |
+| CON-029 | `ADEMPIERE__AD_FIELD`.`OBSCURETYPE`: accepted values `904` Obscure Digits but last 4, `944` Obscure Digits but first/last 4, `A04` Obscure AlphaNumeric but last 4, `A44` Obscure AlphaNumeric but first/last 4 (from application code). | accepted values `904` Obscure Digits but last 4, `944` Obscure Digits but first/last 4, `A04` Obscure AlphaNumeric but last 4, `A44` Obscure AlphaNumeric but first/last 4: not run |
+| CON-1434 | `silver_ADEMPIERE.AD_FIELD`: `AD_CLIENT_ID`, `AD_FIELD_ID`, `AD_ORG_ID`, `AD_TAB_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `ISCENTRALLYMAINTAINED`, `ISDEFAULTFOCUS`, `ISDISPLAYED`, `ISENCRYPTED`, `ISFIELDONLY`, `ISHEADING`, `ISQUICKENTRY`, `ISQUICKFORM`, `ISREADONLY`, `ISSAMELINE`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (21 columns): not run 21 |
+| CON-2280 | `silver_ADEMPIERE.AD_FIELD` has one row per `AD_FIELD_ID`. | unique: not run |
+
+- **6 code assumption rules** of one kind, like `ADEMPIERE__AD_FIELD`.`ISALLOWCOPY`: accepted values `N` No, `Y` Yes (from application code) on `ISALLOWCOPY`, `ISALWAYSUPDATEABLE`, `ISHTML`, `ISMANDATORY`, `ISSELECTIONCOLUMN`, `ISUPDATEABLE` (CON-022 to CON-028; tests: not run 6).
+- **14 foreign key rules** of one kind, like `ADEMPIERE__AD_FIELD`.`AD_CHART_ID` references ADEMPIERE__AD_CHART."AD_CHART_ID" on `AD_CHART_ID`, `AD_CLIENT_ID`, `AD_COLUMN_ID`, `AD_FIELDGROUP_ID`, `AD_FIELDSTYLE_ID`, `AD_LABELSTYLE_ID`, `AD_ORG_ID`, `AD_REFERENCE_ID`, `AD_REFERENCE_VALUE_ID`, `AD_TAB_ID`, `AD_VAL_RULE_ID`, `AD_VAL_RULE_LOOKUP_ID`, `ENTITYTYPE`, `INCLUDED_TAB_ID` (CON-3207 to CON-3220; tests: not run 14).
 
 ## Error handling
 
@@ -87,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_field-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

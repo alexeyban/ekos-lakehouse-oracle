@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.1c0ba4
+version: 2.77134a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_COSTELEMENT
 
+The silver table `silver_ADEMPIERE.M_COSTELEMENT` holds the source table `ADEMPIERE.M_COSTELEMENT` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_COSTELEMENT](../../../source/tables/adempiere.m_costelement.md) |
+| Source | [ADEMPIERE.M_COSTELEMENT](../../../source/data-model/m/m_costelement.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_COSTELEMENT` |
 | Relation | `silver_ADEMPIERE.M_COSTELEMENT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_COSTELEMENT.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_COSTELEMENT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_COSTELEMENT.M_COSTELEMENT_ID](../../../source/tables/adempiere.m_costelement.md) | `bronze."m_costelement_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_COSTELEMENT.AD_CLIENT_ID](../../../source/tables/adempiere.m_costelement.md) | `bronze."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_COSTELEMENT.AD_ORG_ID](../../../source/tables/adempiere.m_costelement.md) | `bronze."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_COSTELEMENT.ISACTIVE](../../../source/tables/adempiere.m_costelement.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_COSTELEMENT.CREATED](../../../source/tables/adempiere.m_costelement.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_COSTELEMENT.CREATEDBY](../../../source/tables/adempiere.m_costelement.md) | `bronze."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_COSTELEMENT.UPDATED](../../../source/tables/adempiere.m_costelement.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_COSTELEMENT.UPDATEDBY](../../../source/tables/adempiere.m_costelement.md) | `bronze."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_COSTELEMENT.NAME](../../../source/tables/adempiere.m_costelement.md) | `bronze."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_COSTELEMENT.DESCRIPTION](../../../source/tables/adempiere.m_costelement.md) | `bronze."description"` |
-| `COSTELEMENTTYPE` | `varchar` |  | not_null, accepted_values ['B', 'M', 'O', 'R', 'X'] | [ADEMPIERE.M_COSTELEMENT.COSTELEMENTTYPE](../../../source/tables/adempiere.m_costelement.md) | `bronze."costelementtype"` |
-| `COSTINGMETHOD` | `varchar` |  | accepted_values ['A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x'] | [ADEMPIERE.M_COSTELEMENT.COSTINGMETHOD](../../../source/tables/adempiere.m_costelement.md) | `bronze."costingmethod"` |
-| `ISCALCULATED` | `boolean` |  | not_null | [ADEMPIERE.M_COSTELEMENT.ISCALCULATED](../../../source/tables/adempiere.m_costelement.md) | `CASE bronze."iscalculated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `M_COSTELEMENT_UU` | `varchar` |  |  | [ADEMPIERE.M_COSTELEMENT.M_COSTELEMENT_UU](../../../source/tables/adempiere.m_costelement.md) | `bronze."m_costelement_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_COSTELEMENT_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_COSTELEMENT.M_COSTELEMENT_ID](../../../source/data-model/m/m_costelement.md) | `bronze."m_costelement_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_COSTELEMENT.AD_CLIENT_ID](../../../source/data-model/m/m_costelement.md) | `bronze."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_COSTELEMENT.AD_ORG_ID](../../../source/data-model/m/m_costelement.md) | `bronze."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_COSTELEMENT.ISACTIVE](../../../source/data-model/m/m_costelement.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_COSTELEMENT.CREATED](../../../source/data-model/m/m_costelement.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_COSTELEMENT.CREATEDBY](../../../source/data-model/m/m_costelement.md) | `bronze."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_COSTELEMENT.UPDATED](../../../source/data-model/m/m_costelement.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_COSTELEMENT.UPDATEDBY](../../../source/data-model/m/m_costelement.md) | `bronze."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_COSTELEMENT.NAME](../../../source/data-model/m/m_costelement.md) | `bronze."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_COSTELEMENT.DESCRIPTION](../../../source/data-model/m/m_costelement.md) | `bronze."description"` |
+| `COSTELEMENTTYPE` | `varchar` | not_null, accepted values `B` Burden (M.Overhead), `M` Material, `O` Overhead, `R` Resource, `X` Outside Processing | [ADEMPIERE.M_COSTELEMENT.COSTELEMENTTYPE](../../../source/data-model/m/m_costelement.md) | `bronze."costelementtype"` |
+| `COSTINGMETHOD` | `varchar` | accepted values `A` Average PO, `F` Fifo, `I` Average Invoice, `L` Lifo, `S` Standard Costing, `U` User Defined, `i` Last Invoice, `p` Last PO Price, `x` _ | [ADEMPIERE.M_COSTELEMENT.COSTINGMETHOD](../../../source/data-model/m/m_costelement.md) | `bronze."costingmethod"` |
+| `ISCALCULATED` | `boolean` | not_null | [ADEMPIERE.M_COSTELEMENT.ISCALCULATED](../../../source/data-model/m/m_costelement.md) | `CASE bronze."iscalculated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `M_COSTELEMENT_UU` | `varchar` |  | [ADEMPIERE.M_COSTELEMENT.M_COSTELEMENT_UU](../../../source/data-model/m/m_costelement.md) | `bronze."m_costelement_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_COSTELEMENT_ID` | unique | primary-key | the source's primary key | — |
-| `M_COSTELEMENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `COSTELEMENTTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `COSTELEMENTTYPE` | accepted_values ['B', 'M', 'O', 'R', 'X'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `COSTINGMETHOD` | accepted_values ['A', 'F', 'I', 'L', 'S', 'U', 'i', 'p', 'x'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `ISCALCULATED` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_COSTELEMENT_ID` | unique | primary-key | the source's primary key |
+| `M_COSTELEMENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `COSTELEMENTTYPE` | not_null | not-null | the source column is NOT NULL |
+| `COSTELEMENTTYPE` | accepted values `B` Burden (M.Overhead), `M` Material, `O` Overhead, `R` Resource, `X` Outside Processing | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `COSTINGMETHOD` | accepted values `A` Average PO, `F` Fifo, `I` Average Invoice, `L` Lifo, `S` Standard Costing, `U` User Defined, `i` Last Invoice, `p` Last PO Price, `x` _ | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `ISCALCULATED` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

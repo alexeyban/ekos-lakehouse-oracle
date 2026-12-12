@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.a7ba30
+version: 2.5f10f5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_PRODUCTPRICEVENDORBREAK
@@ -22,26 +22,28 @@ Application model: `org.compiere.model.X_M_ProductPriceVendorBreak`, access leve
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `breakvalue` | numeric |  | yes | Break Value |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `m_pricelist_version_id` | numeric(10,0) |  | yes | Price List Version | [M_PRICELIST_VERSION](../../../source/data-model/m/m_pricelist_version.md) |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `pricelimit` | numeric |  | yes | Limit Price |  |  |  |
-| `pricelist` | numeric |  | yes | List Price |  |  |  |
-| `pricestd` | numeric |  | yes | Standard Price |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `m_productpricevendorbreak_id` | numeric(10,0) | PK | yes | Product Price Break |  |  |  |
-| `m_productpricevendorbreak_uu` | character varying(36) |  |  | M_ProductPriceVendorBreak_UU |  |  |  |
+16 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `breakvalue` | Break Value | numeric |  | yes | Low Value of trade discount break level |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  | Identifies a Business Partner |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `m_pricelist_version_id` | Price List Version | numeric(10,0) | → [M_PRICELIST_VERSION](../../../source/data-model/m/m_pricelist_version.md) | yes | Identifies a unique instance of a Price List |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes | Product, Service, Item |
+| `pricelimit` | Limit Price | numeric |  | yes | Lowest price for a product |
+| `pricelist` | List Price | numeric |  | yes | List Price |
+| `pricestd` | Standard Price | numeric |  | yes | Standard Price |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `m_productpricevendorbreak_id` | Product Price Break | numeric(10,0) | PK | yes | Product Price Break |
+| `m_productpricevendorbreak_uu` | M_ProductPriceVendorBreak_UU | character varying(36) |  |  | M_ProductPriceVendorBreak_UU; default `NULL::character varying` |
+
+values is given for 1 of 16 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -109,8 +111,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2015-03-25T12:55 | i2.1 | `modify_column` | C_BPartner_ID | IDEMPIERE-2540 |
 | 2015-03-25T12:55 | i2.1 | `drop_constraint` |  | IDEMPIERE-2540 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_productpricevendorbreak.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

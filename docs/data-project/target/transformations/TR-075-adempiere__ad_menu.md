@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.8dcb47
+version: 2.bfa9e0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-075 ADEMPIERE__AD_MENU
 
+How `silver_ADEMPIERE.AD_MENU` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-075 |
-| Input | `bronze_idem_ADEMPIERE.AD_MENU` (from [ADEMPIERE.AD_MENU](../../source/tables/adempiere.ad_menu.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_MENU` (from [ADEMPIERE.AD_MENU](../../source/data-model/ad/ad_menu.md)) |
 | Output | `silver_ADEMPIERE.AD_MENU` — [model page](../../target/silver/tables/adempiere__ad_menu.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -42,19 +44,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-042 | `ADEMPIERE__AD_MENU`.`ACTION`: accepted_values ['B', 'D', 'F', 'I', 'P', 'R', 'T', 'W', 'X'] (from application code). | accepted_values ['B', 'D', 'F', 'I', 'P', 'R', 'T', 'W', 'X']: not run |
-| CON-1774 | `silver_ADEMPIERE.AD_MENU` has one row per `AD_MENU_ID`. | unique: not run |
-| CON-2785 | `ADEMPIERE__AD_MENU`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-2786 | `ADEMPIERE__AD_MENU`.`AD_FORM_ID` references ADEMPIERE__AD_FORM."AD_FORM_ID". | relationships → ADEMPIERE__AD_FORM."AD_FORM_ID": not run |
-| CON-2787 | `ADEMPIERE__AD_MENU`.`AD_INFOWINDOW_ID` references ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID". | relationships → ADEMPIERE__AD_INFOWINDOW."AD_INFOWINDOW_ID": not run |
-| CON-2788 | `ADEMPIERE__AD_MENU`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-2789 | `ADEMPIERE__AD_MENU`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
-| CON-2790 | `ADEMPIERE__AD_MENU`.`AD_TASK_ID` references ADEMPIERE__AD_TASK."AD_TASK_ID". | relationships → ADEMPIERE__AD_TASK."AD_TASK_ID": not run |
-| CON-2791 | `ADEMPIERE__AD_MENU`.`AD_WINDOW_ID` references ADEMPIERE__AD_WINDOW."AD_WINDOW_ID". | relationships → ADEMPIERE__AD_WINDOW."AD_WINDOW_ID": not run |
-| CON-2792 | `ADEMPIERE__AD_MENU`.`AD_WORKBENCH_ID` references ADEMPIERE__AD_WORKBENCH."AD_WORKBENCH_ID". | relationships → ADEMPIERE__AD_WORKBENCH."AD_WORKBENCH_ID": not run |
-| CON-2793 | `ADEMPIERE__AD_MENU`.`AD_WORKFLOW_ID` references ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID". | relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID": not run |
-| CON-2794 | `ADEMPIERE__AD_MENU`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-928 | `silver_ADEMPIERE.AD_MENU`: `AD_CLIENT_ID`, `AD_MENU_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `ISREADONLY`, `ISSOTRX`, `ISSUMMARY`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-042 | `ADEMPIERE__AD_MENU`.`ACTION`: accepted values `B` Workbench, `D` Detail, `F` WorkFlow, `I` Info, `P` Process, `R` Report, `T` Task, `W` Window, `X` Form (from application code). | accepted values `B` Workbench, `D` Detail, `F` WorkFlow, `I` Info, `P` Process, `R` Report, `T` Task, `W` Window, `X` Form: not run |
+| CON-1469 | `silver_ADEMPIERE.AD_MENU`: `AD_CLIENT_ID`, `AD_MENU_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `ISREADONLY`, `ISSOTRX`, `ISSUMMARY`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2315 | `silver_ADEMPIERE.AD_MENU` has one row per `AD_MENU_ID`. | unique: not run |
+
+- **10 foreign key rules** of one kind, like `ADEMPIERE__AD_MENU`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_FORM_ID`, `AD_INFOWINDOW_ID`, `AD_ORG_ID`, `AD_PROCESS_ID`, `AD_TASK_ID`, `AD_WINDOW_ID`, `AD_WORKBENCH_ID`, `AD_WORKFLOW_ID`, `ENTITYTYPE` (CON-3326 to CON-3335; tests: not run 10).
 
 ## Error handling
 
@@ -68,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_menu-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

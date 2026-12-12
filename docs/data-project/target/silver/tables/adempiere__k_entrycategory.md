@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.46a564
+version: 2.efe6bc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__K_ENTRYCATEGORY
 
+The silver table `silver_ADEMPIERE.K_ENTRYCATEGORY` holds the source table `ADEMPIERE.K_ENTRYCATEGORY` cleaned and typed for use: 11 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.K_ENTRYCATEGORY](../../../source/tables/adempiere.k_entrycategory.md) |
+| Source | [ADEMPIERE.K_ENTRYCATEGORY](../../../source/data-model/k/k_entrycategory.md) |
 | Bronze | `bronze_idem_ADEMPIERE.K_ENTRYCATEGORY` |
 | Relation | `silver_ADEMPIERE.K_ENTRYCATEGORY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__K_ENTRYCATEGORY.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `K_CATEGORY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__K_CATEGORY."K_CATEGORY_ID" | [ADEMPIERE.K_ENTRYCATEGORY.K_CATEGORY_ID](../../../source/tables/adempiere.k_entrycategory.md) | `latest."k_category_id"` |
-| `K_ENTRY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | [ADEMPIERE.K_ENTRYCATEGORY.K_ENTRY_ID](../../../source/tables/adempiere.k_entrycategory.md) | `latest."k_entry_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.K_ENTRYCATEGORY.AD_CLIENT_ID](../../../source/tables/adempiere.k_entrycategory.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.K_ENTRYCATEGORY.AD_ORG_ID](../../../source/tables/adempiere.k_entrycategory.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.K_ENTRYCATEGORY.ISACTIVE](../../../source/tables/adempiere.k_entrycategory.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_ENTRYCATEGORY.CREATED](../../../source/tables/adempiere.k_entrycategory.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_ENTRYCATEGORY.CREATEDBY](../../../source/tables/adempiere.k_entrycategory.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_ENTRYCATEGORY.UPDATED](../../../source/tables/adempiere.k_entrycategory.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_ENTRYCATEGORY.UPDATEDBY](../../../source/tables/adempiere.k_entrycategory.md) | `latest."updatedby"` |
-| `K_CATEGORYVALUE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__K_CATEGORYVALUE."K_CATEGORYVALUE_ID" | [ADEMPIERE.K_ENTRYCATEGORY.K_CATEGORYVALUE_ID](../../../source/tables/adempiere.k_entrycategory.md) | `latest."k_categoryvalue_id"` |
-| `K_ENTRYCATEGORY_UU` | `varchar` |  |  | [ADEMPIERE.K_ENTRYCATEGORY.K_ENTRYCATEGORY_UU](../../../source/tables/adempiere.k_entrycategory.md) | `latest."k_entrycategory_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `K_CATEGORY_ID` | `bigint` | not_null, relationships → ADEMPIERE__K_CATEGORY."K_CATEGORY_ID" | [ADEMPIERE.K_ENTRYCATEGORY.K_CATEGORY_ID](../../../source/data-model/k/k_entrycategory.md) | `latest."k_category_id"` |
+| `K_ENTRY_ID` | `bigint` | not_null, relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | [ADEMPIERE.K_ENTRYCATEGORY.K_ENTRY_ID](../../../source/data-model/k/k_entrycategory.md) | `latest."k_entry_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.K_ENTRYCATEGORY.AD_CLIENT_ID](../../../source/data-model/k/k_entrycategory.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.K_ENTRYCATEGORY.AD_ORG_ID](../../../source/data-model/k/k_entrycategory.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.K_ENTRYCATEGORY.ISACTIVE](../../../source/data-model/k/k_entrycategory.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_ENTRYCATEGORY.CREATED](../../../source/data-model/k/k_entrycategory.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.K_ENTRYCATEGORY.CREATEDBY](../../../source/data-model/k/k_entrycategory.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_ENTRYCATEGORY.UPDATED](../../../source/data-model/k/k_entrycategory.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.K_ENTRYCATEGORY.UPDATEDBY](../../../source/data-model/k/k_entrycategory.md) | `latest."updatedby"` |
+| `K_CATEGORYVALUE_ID` | `bigint` | not_null, relationships → ADEMPIERE__K_CATEGORYVALUE."K_CATEGORYVALUE_ID" | [ADEMPIERE.K_ENTRYCATEGORY.K_CATEGORYVALUE_ID](../../../source/data-model/k/k_entrycategory.md) | `latest."k_categoryvalue_id"` |
+| `K_ENTRYCATEGORY_UU` | `varchar` |  | [ADEMPIERE.K_ENTRYCATEGORY.K_ENTRYCATEGORY_UU](../../../source/data-model/k/k_entrycategory.md) | `latest."k_entrycategory_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (K_CATEGORY_ID, K_ENTRY_ID) | primary-key | the source's primary key | — |
-| `K_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `K_CATEGORY_ID` | relationships → ADEMPIERE__K_CATEGORY."K_CATEGORY_ID" | foreign-key | foreign key KCATEGORY_KENTRYCATEGORY | — |
-| `K_ENTRY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `K_ENTRY_ID` | relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | foreign-key | foreign key KENTRY_KENTRYCATALOG | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `K_CATEGORYVALUE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `K_CATEGORYVALUE_ID` | relationships → ADEMPIERE__K_CATEGORYVALUE."K_CATEGORYVALUE_ID" | foreign-key | foreign key KCATEGORYVALUE_KENTRYCATEGORY | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (K_CATEGORY_ID, K_ENTRY_ID) | primary-key | the source's primary key |
+| `K_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `K_CATEGORY_ID` | relationships → ADEMPIERE__K_CATEGORY."K_CATEGORY_ID" | foreign-key | foreign key KCATEGORY_KENTRYCATEGORY |
+| `K_ENTRY_ID` | not_null | not-null | the source column is NOT NULL |
+| `K_ENTRY_ID` | relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | foreign-key | foreign key KENTRY_KENTRYCATALOG |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `K_CATEGORYVALUE_ID` | not_null | not-null | the source column is NOT NULL |
+| `K_CATEGORYVALUE_ID` | relationships → ADEMPIERE__K_CATEGORYVALUE."K_CATEGORYVALUE_ID" | foreign-key | foreign key KCATEGORYVALUE_KENTRYCATEGORY |
 
 ## SQL
 

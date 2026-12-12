@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.5044af
+version: 2.a0e34d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-557 ADEMPIERE__GL_CATEGORY_TRL
 
+How `silver_ADEMPIERE.GL_CATEGORY_TRL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-557 |
-| Input | `bronze_idem_ADEMPIERE.GL_CATEGORY_TRL` (from [ADEMPIERE.GL_CATEGORY_TRL](../../source/tables/adempiere.gl_category_trl.md)) |
+| Input | `bronze_idem_ADEMPIERE.GL_CATEGORY_TRL` (from [ADEMPIERE.GL_CATEGORY_TRL](../../source/data-model/gl/gl_category_trl.md)) |
 | Output | `silver_ADEMPIERE.GL_CATEGORY_TRL` — [model page](../../target/silver/tables/adempiere__gl_category_trl.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,14 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1408 | `silver_ADEMPIERE.GL_CATEGORY_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `GL_CATEGORY_ID`, `ISACTIVE`, `ISTRANSLATED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2251 | `silver_ADEMPIERE.GL_CATEGORY_TRL` has one row per `AD_LANGUAGE`, `GL_CATEGORY_ID`. | unique combination (AD_LANGUAGE, GL_CATEGORY_ID): not run |
-| CON-4722 | `ADEMPIERE__GL_CATEGORY_TRL`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID". | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID": not run |
-| CON-4723 | `ADEMPIERE__GL_CATEGORY_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-4724 | `ADEMPIERE__GL_CATEGORY_TRL`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-4725 | `ADEMPIERE__GL_CATEGORY_TRL`.`CREATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-4726 | `ADEMPIERE__GL_CATEGORY_TRL`.`GL_CATEGORY_ID` references ADEMPIERE__GL_CATEGORY."GL_CATEGORY_ID". | relationships → ADEMPIERE__GL_CATEGORY."GL_CATEGORY_ID": not run |
-| CON-4727 | `ADEMPIERE__GL_CATEGORY_TRL`.`UPDATEDBY` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-1949 | `silver_ADEMPIERE.GL_CATEGORY_TRL`: `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `GL_CATEGORY_ID`, `ISACTIVE`, `ISTRANSLATED`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2792 | `silver_ADEMPIERE.GL_CATEGORY_TRL` has one row per `AD_LANGUAGE`, `GL_CATEGORY_ID`. | unique combination (AD_LANGUAGE, GL_CATEGORY_ID): not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__GL_CATEGORY_TRL`.`AD_CLIENT_ID` references ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" on `AD_CLIENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATEDBY`, `GL_CATEGORY_ID`, `UPDATEDBY` (CON-5263 to CON-5268; tests: not run 6).
 
 ## Error handling
 
@@ -64,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__gl_category_trl-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

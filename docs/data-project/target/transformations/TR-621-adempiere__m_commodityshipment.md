@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.e8f8ed
+version: 2.c28fec
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-621 ADEMPIERE__M_COMMODITYSHIPMENT
 
+How `silver_ADEMPIERE.M_COMMODITYSHIPMENT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-621 |
-| Input | `bronze_idem_ADEMPIERE.M_COMMODITYSHIPMENT` (from [ADEMPIERE.M_COMMODITYSHIPMENT](../../source/tables/adempiere.m_commodityshipment.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_COMMODITYSHIPMENT` (from [ADEMPIERE.M_COMMODITYSHIPMENT](../../source/data-model/m/m_commodityshipment.md)) |
 | Output | `silver_ADEMPIERE.M_COMMODITYSHIPMENT` — [model page](../../target/silver/tables/adempiere__m_commodityshipment.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1471 | `silver_ADEMPIERE.M_COMMODITYSHIPMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COUNTRYOFMANUFACTURE_ID`, `CREATED`, `CREATEDBY`, `HARMONIZEDCODE`, `ISACTIVE`, `M_COMMODITYSHIPMENT_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2314 | `silver_ADEMPIERE.M_COMMODITYSHIPMENT` has one row per `M_COMMODITYSHIPMENT_ID`. | unique: not run |
-| CON-4959 | `ADEMPIERE__M_COMMODITYSHIPMENT`.`COUNTRYOFMANUFACTURE_ID` references ADEMPIERE__C_COUNTRY."C_COUNTRY_ID". | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID": not run |
-| CON-4960 | `ADEMPIERE__M_COMMODITYSHIPMENT`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-2012 | `silver_ADEMPIERE.M_COMMODITYSHIPMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `COUNTRYOFMANUFACTURE_ID`, `CREATED`, `CREATEDBY`, `HARMONIZEDCODE`, `ISACTIVE`, `M_COMMODITYSHIPMENT_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2855 | `silver_ADEMPIERE.M_COMMODITYSHIPMENT` has one row per `M_COMMODITYSHIPMENT_ID`. | unique: not run |
+| CON-5500 | `ADEMPIERE__M_COMMODITYSHIPMENT`.`COUNTRYOFMANUFACTURE_ID` references ADEMPIERE__C_COUNTRY."C_COUNTRY_ID". | relationships → ADEMPIERE__C_COUNTRY."C_COUNTRY_ID": not run |
+| CON-5501 | `ADEMPIERE__M_COMMODITYSHIPMENT`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_commodityshipment-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

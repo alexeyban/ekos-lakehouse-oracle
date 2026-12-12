@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.cd3e7b
+version: 2.a44cf1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_LOCATOR
@@ -22,27 +22,27 @@ Application model: `org.compiere.model.X_M_Locator`, access level 7 - System - C
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_locator_id` | numeric(10,0) | PK | yes | Locator |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `value` | character varying(40) |  | yes | Search Key |  |  |  |
-| `m_warehouse_id` | numeric(10,0) |  | yes | Warehouse | [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
-| `priorityno` | numeric(10,0) |  | yes | Relative Priority |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `x` | character varying(60) |  |  | Aisle (X) |  |  |  |
-| `y` | character varying(60) |  |  | Bin (Y) |  |  |  |
-| `z` | character varying(60) |  |  | Level (Z) |  |  |  |
-| `m_locator_uu` | character varying(36) |  |  | M_Locator_UU |  |  |  |
-| `m_locatortype_id` | numeric(10,0) |  |  | Locator Type | [M_LOCATORTYPE](../../../source/data-model/m/m_locatortype.md) |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `m_locator_id` | Locator | numeric(10,0) | PK | yes |  | Warehouse Locator |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `value` | Search Key | character varying(40) |  | yes |  | Search key for the record in the format required - must be unique |
+| `m_warehouse_id` | Warehouse | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | yes |  | Storage Warehouse and Service Point |
+| `priorityno` | Relative Priority | numeric(10,0) |  | yes |  | Where inventory should be picked from first |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `x` | Aisle (X) | character varying(60) |  |  |  | X dimension, e.g., Aisle |
+| `y` | Bin (Y) | character varying(60) |  |  |  | Y dimension, e.g., Bin |
+| `z` | Level (Z) | character varying(60) |  |  |  | Z dimension, e.g., Level |
+| `m_locator_uu` | M_Locator_UU | character varying(36) |  |  |  | M_Locator_UU; default `NULL::character varying` |
+| `m_locatortype_id` | Locator Type | numeric(10,0) | → [M_LOCATORTYPE](../../../source/data-model/m/m_locatortype.md) |  |  | Locator Type; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -134,42 +134,42 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base.process` | read, update |  |  |
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [BOMQTYONHAND](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | [BOMQTYORDERED](../../../source/logic/bomqtyordered.md) | read |  |  |
-| routine | [BOMQTYRESERVED](../../../source/logic/bomqtyreserved.md) | read |  |  |
-| routine | [BOMQtyOnHand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | [Bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [BomqtyonhandASI](../../../source/logic/bomqtyonhandasi.md) | read |  |  |
-| routine | [Bomqtyordered](../../../source/logic/bomqtyordered.md) | read |  |  |
-| routine | [BomqtyorderedASI](../../../source/logic/bomqtyorderedasi.md) | read |  |  |
-| routine | [Bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |  |  |
-| routine | [BomqtyreservedASI](../../../source/logic/bomqtyreservedasi.md) | read |  |  |
-| routine | [bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |  |  |
-| routine | [bomqtyordered](../../../source/logic/bomqtyordered.md) | read |  |  |
-| routine | [bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |  |  |
-| routine | `m_inout_line_v` | read |  |  |
-| routine | `m_inout_line_vt` | read |  |  |
-| routine | `m_inout_lineconfirm_v` | read |  |  |
-| routine | `m_inout_lineconfirm_vt` | read |  |  |
-| routine | `m_product_stock_v` | read |  |  |
-| routine | `m_product_substituterelated_v` | read |  |  |
-| routine | [prodqtyordered](../../../source/logic/prodqtyordered.md) | read |  |  |
-| routine | [prodqtyreserved](../../../source/logic/prodqtyreserved.md) | read |  |  |
-| routine | `rv_inoutdetails` | read |  |  |
-| routine | `rv_m_transaction_sum` | read |  |  |
-| routine | `rv_pp_order_storage` | read |  |  |
-| routine | `rv_storage` | read |  |  |
-| routine | `rv_storage_per_product` | read |  |  |
-| routine | `rv_transaction` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base.process` | read, update |
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.base.callout` | read |
+| component | `org.adempiere.ui` | read |
+| component | `org.adempiere.ui.zk` | read |
+| routine | [BOMQTYONHAND](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) | read |
+| routine | [BOMQTYORDERED](../../../source/logic/bomqtyordered.md) | read |
+| routine | [BOMQTYRESERVED](../../../source/logic/bomqtyreserved.md) | read |
+| routine | [BOMQtyOnHand](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) | read |
+| routine | [Bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [BomqtyonhandASI](../../../source/logic/bomqtyonhandasi.md) | read |
+| routine | [Bomqtyordered](../../../source/logic/bomqtyordered.md) | read |
+| routine | [BomqtyorderedASI](../../../source/logic/bomqtyorderedasi.md) | read |
+| routine | [Bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |
+| routine | [BomqtyreservedASI](../../../source/logic/bomqtyreservedasi.md) | read |
+| routine | [bomqtyonhand](../../../source/logic/bomqtyonhand.md) | read |
+| routine | [bomqtyordered](../../../source/logic/bomqtyordered.md) | read |
+| routine | [bomqtyreserved](../../../source/logic/bomqtyreserved.md) | read |
+| routine | `m_inout_line_v` | read |
+| routine | `m_inout_line_vt` | read |
+| routine | `m_inout_lineconfirm_v` | read |
+| routine | `m_inout_lineconfirm_vt` | read |
+| routine | `m_product_stock_v` | read |
+| routine | `m_product_substituterelated_v` | read |
+| routine | [prodqtyordered](../../../source/logic/prodqtyordered.md) | read |
+| routine | [prodqtyreserved](../../../source/logic/prodqtyreserved.md) | read |
+| routine | `rv_inoutdetails` | read |
+| routine | `rv_m_transaction_sum` | read |
+| routine | `rv_pp_order_storage` | read |
+| routine | `rv_storage` | read |
+| routine | `rv_storage_per_product` | read |
+| routine | `rv_transaction` | read |
 
 ## Schema history
 
@@ -201,8 +201,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.Y.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.Z.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_locator.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

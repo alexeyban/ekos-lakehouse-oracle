@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.38f5ea
+version: 2.adfac5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-542 ADEMPIERE__DD_NETWORKDISTRIBUTION
 
+How `silver_ADEMPIERE.DD_NETWORKDISTRIBUTION` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-542 |
-| Input | `bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTION` (from [ADEMPIERE.DD_NETWORKDISTRIBUTION](../../source/tables/adempiere.dd_networkdistribution.md)) |
+| Input | `bronze_idem_ADEMPIERE.DD_NETWORKDISTRIBUTION` (from [ADEMPIERE.DD_NETWORKDISTRIBUTION](../../source/data-model/dd/dd_networkdistribution.md)) |
 | Output | `silver_ADEMPIERE.DD_NETWORKDISTRIBUTION` — [model page](../../target/silver/tables/adempiere__dd_networkdistribution.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1393 | `silver_ADEMPIERE.DD_NETWORKDISTRIBUTION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `DD_NETWORKDISTRIBUTION_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
-| CON-2237 | `silver_ADEMPIERE.DD_NETWORKDISTRIBUTION` has one row per `DD_NETWORKDISTRIBUTION_ID`. | unique: not run |
-| CON-4630 | `ADEMPIERE__DD_NETWORKDISTRIBUTION`.`M_CHANGENOTICE_ID` references ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID". | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID": not run |
+| CON-1934 | `silver_ADEMPIERE.DD_NETWORKDISTRIBUTION`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `DD_NETWORKDISTRIBUTION_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (10 columns): not run 10 |
+| CON-2778 | `silver_ADEMPIERE.DD_NETWORKDISTRIBUTION` has one row per `DD_NETWORKDISTRIBUTION_ID`. | unique: not run |
+| CON-5171 | `ADEMPIERE__DD_NETWORKDISTRIBUTION`.`M_CHANGENOTICE_ID` references ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID". | relationships → ADEMPIERE__M_CHANGENOTICE."M_CHANGENOTICE_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__dd_networkdistribution-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

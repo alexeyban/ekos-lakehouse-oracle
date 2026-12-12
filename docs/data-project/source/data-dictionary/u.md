@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.6ff53c
+version: 2.7b444d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — U
@@ -37,8 +37,8 @@ Every column of area **U**. Allowed values come from code lists, the application
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `card_bankaccount_id` | numeric(10,0) | yes | identifier | Card Bank Account | Bank Account on which card transactions will be processed | → [C_BANKACCOUNT](../../source/data-model/c/c_bankaccount.md) |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `cardtransferbankaccount_id` | numeric(10,0) | yes | identifier | Transfer Card trx to | Bank account on which to transfer Card transactions | → [C_BANKACCOUNT](../../source/data-model/c/c_bankaccount.md) |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `cardtransfercashbook_id` | numeric(10,0) | yes | identifier | Transfer Card trx to | Cash Book on which to transfer all Card transactions | → [C_CASHBOOK](../../source/data-model/c/c_cashbook.md) |
-| [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `cardtransfertype` | character(1) | yes | text | Card Transfer Type | Card Transfer Type |  |
-| [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `cashbooktransfertype` | character(1) | no | text | Cash Book Transfer Type | Where the money in the cash book should be transferred to. Either a Bank Account or another Cash Book |  |
+| [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `cardtransfertype` | character(1) | yes | code | Card Transfer Type | Card Transfer Type | `B` = Bank Account; `C` = CashBook |
+| [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `cashbooktransfertype` | character(1) | no | code | Cash Book Transfer Type | Where the money in the cash book should be transferred to. Either a Bank Account or another Cash Book | `B` = Bank Account; `C` = CashBook |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `cashtransferbankaccount_id` | numeric(10,0) | yes | identifier | Transfer Cash trx to | Bank Account on which to transfer all Cash transactions | → [C_BANKACCOUNT](../../source/data-model/c/c_bankaccount.md) |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `cashtransfercashbook_id` | numeric(10,0) | yes | identifier | Transfer Cash trx to | Cash Book on which to transfer all Cash transactions | → [C_CASHBOOK](../../source/data-model/c/c_cashbook.md) |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `c_cashbook_id` | numeric(10,0) | no | identifier | Cash Book | Cash Book for recording petty cash transactions | → [C_CASHBOOK](../../source/data-model/c/c_cashbook.md) |
@@ -46,7 +46,7 @@ Every column of area **U**. Allowed values come from code lists, the application
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `check_bankaccount_id` | numeric(10,0) | yes | identifier | Check Bank Account | Bank Account to be used for processing Check transactions | → [C_BANKACCOUNT](../../source/data-model/c/c_bankaccount.md) |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `checktransferbankaccount_id` | numeric(10,0) | yes | identifier | Transfer Check trx to | Bank account on which to transfer Check transactions | → [C_BANKACCOUNT](../../source/data-model/c/c_bankaccount.md) |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `checktransfercashbook_id` | numeric(10,0) | yes | identifier | Transfer Check trx to | Cash Book on which to transfer all Check transactions | → [C_CASHBOOK](../../source/data-model/c/c_cashbook.md) |
-| [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `checktransfertype` | character(1) | yes | text | Check Transfer Type | Check Transfer Type |  |
+| [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `checktransfertype` | character(1) | yes | code | Check Transfer Type | Check Transfer Type | `B` = Bank Account; `C` = CashBook |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [U_POSTERMINAL](../../source/data-model/u/u_posterminal.md) | `c_templatebpartner_id` | numeric(10,0) | yes | identifier | Template BPartner | BPartner that is to be used as template when new customers are created | → [C_BPARTNER](../../source/data-model/c/c_bpartner.md) |

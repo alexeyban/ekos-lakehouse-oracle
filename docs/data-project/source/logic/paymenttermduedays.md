@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.4ba40e
+version: 2.b88379
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # paymentTermDueDays()
 
+A plpgsql function of the source database: it touches no table. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration-historic/312-313/011_PAYMENTTERMDUEDAYS.sql`
-- language: plpgsql · fidelity: signature · statements recovered: 0 · unrecovered: 0
+- language: plpgsql · fidelity: signature · statements recovered: 0
 - arguments: `PaymentTerm_ID	IN	NUMBER, DocDate			IN	DATE, PayDate			IN	DATE`
 - also defined in `db/oracle/functions/C_PaymentTerm_DueDays.sql` (plsql)
 - also defined in `db/postgresql/functions/C_PaymentTerm_DueDays.sql` (plpgsql)

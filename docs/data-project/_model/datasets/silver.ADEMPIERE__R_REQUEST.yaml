@@ -258,7 +258,7 @@ columns:
   - '9'
   rules:
   - id: DQ-15465
-    expression: PRIORITY IN ('1', '3', '5', '7', '9')
+    expression: PRIORITY is one of 1 Urgent, 3 High, 5 Medium, 7 Low, 9 Minor
     dimension: Validity
   - id: DQ-15466
     expression: PRIORITY IS NOT NULL
@@ -281,7 +281,7 @@ columns:
   - '9'
   rules:
   - id: DQ-15467
-    expression: PRIORITYUSER IN ('1', '3', '5', '7', '9')
+    expression: PRIORITYUSER is one of 1 Urgent, 3 High, 5 Medium, 7 Low, 9 Minor
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.R_REQUEST.PRIORITYUSER
@@ -299,7 +299,7 @@ columns:
   - '7'
   rules:
   - id: DQ-15452
-    expression: DUETYPE IN ('3', '5', '7')
+    expression: DUETYPE is one of 3 Overdue, 5 Due, 7 Scheduled
     dimension: Validity
   - id: DQ-15453
     expression: DUETYPE IS NOT NULL
@@ -336,7 +336,7 @@ columns:
   - P
   rules:
   - id: DQ-15437
-    expression: CONFIDENTIALTYPE IN ('A', 'C', 'I', 'P')
+    expression: CONFIDENTIALTYPE is one of A Public Information, C Partner Confidential, I Internal, P Private Information
     dimension: Validity
   - id: DQ-15438
     expression: CONFIDENTIALTYPE IS NOT NULL
@@ -721,7 +721,7 @@ columns:
   - P
   rules:
   - id: DQ-15439
-    expression: CONFIDENTIALTYPEENTRY IN ('A', 'C', 'I', 'P')
+    expression: CONFIDENTIALTYPEENTRY is one of A Public Information, C Partner Confidential, I Internal, P Private Information
     dimension: Validity
   - id: DQ-15440
     expression: CONFIDENTIALTYPEENTRY IS NOT NULL
@@ -756,7 +756,7 @@ columns:
   - N
   rules:
   - id: DQ-15464
-    expression: NEXTACTION IN ('F', 'N')
+    expression: NEXTACTION is one of F Follow up, N None
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.R_REQUEST.NEXTACTION
@@ -924,7 +924,8 @@ columns:
   - D
   rules:
   - id: DQ-15484
-    expression: TASKSTATUS IN ('0', '2', '4', '6', '8', '9', 'A', 'C', 'D')
+    expression: TASKSTATUS is one of 0 0% Not Started, 2 20% Started, 4 40% Busy, 6 60% Good Progress, 8 80% Nearly Done,
+      9 90% Finishing, A 95% Almost Done, C 99% Cleaning up, D 100% Complete
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.R_REQUEST.TASKSTATUS

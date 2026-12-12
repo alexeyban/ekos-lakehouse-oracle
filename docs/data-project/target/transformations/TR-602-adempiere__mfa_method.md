@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.9e76e0
+version: 2.6614eb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-602 ADEMPIERE__MFA_METHOD
 
+How `silver_ADEMPIERE.MFA_METHOD` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-602 |
-| Input | `bronze_idem_ADEMPIERE.MFA_METHOD` (from [ADEMPIERE.MFA_METHOD](../../source/tables/adempiere.mfa_method.md)) |
+| Input | `bronze_idem_ADEMPIERE.MFA_METHOD` (from [ADEMPIERE.MFA_METHOD](../../source/data-model/mfa/mfa_method.md)) |
 | Output | `silver_ADEMPIERE.MFA_METHOD` — [model page](../../target/silver/tables/adempiere__mfa_method.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,13 +45,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-374 | `ADEMPIERE__MFA_METHOD`.`METHOD`: accepted_values ['EMail', 'TOTP'] (from application code). | accepted_values ['EMail', 'TOTP']: not run |
-| BR-375 | `ADEMPIERE__MFA_METHOD`.`MFATIMEPROVIDER`: accepted_values ['N', 'S'] (from application code). | accepted_values ['N', 'S']: not run |
-| BR-376 | `ADEMPIERE__MFA_METHOD`.`MFATYPE`: accepted_values ['A', 'H', 'K', 'L'] (from application code). | accepted_values ['A', 'H', 'K', 'L']: not run |
-| CON-1452 | `silver_ADEMPIERE.MFA_METHOD`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `METHOD`, `MFA_METHOD_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2295 | `silver_ADEMPIERE.MFA_METHOD` has one row per `MFA_METHOD_ID`. | unique: not run |
-| CON-4916 | `ADEMPIERE__MFA_METHOD`.`MFA_ELEMENTPRM_ID` references ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID". | relationships → ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID": not run |
-| CON-4917 | `ADEMPIERE__MFA_METHOD`.`R_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
+| CON-1993 | `silver_ADEMPIERE.MFA_METHOD`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `METHOD`, `MFA_METHOD_ID`, `NAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2836 | `silver_ADEMPIERE.MFA_METHOD` has one row per `MFA_METHOD_ID`. | unique: not run |
+| CON-374 | `ADEMPIERE__MFA_METHOD`.`METHOD`: accepted values `EMail` EMail, `TOTP` Time-Based One-Time Password (from application code). | accepted values `EMail` EMail, `TOTP` Time-Based One-Time Password: not run |
+| CON-375 | `ADEMPIERE__MFA_METHOD`.`MFATIMEPROVIDER`: accepted values `N` Ntp, `S` System (from application code). | accepted values `N` Ntp, `S` System: not run |
+| CON-376 | `ADEMPIERE__MFA_METHOD`.`MFATYPE`: accepted values `A` Something you Are (Biometrics), `H` Something you Have, `K` Something you Know, `L` Location (from application code). | accepted values `A` Something you Are (Biometrics), `H` Something you Have, `K` Something you Know, `L` Location: not run |
+| CON-5457 | `ADEMPIERE__MFA_METHOD`.`MFA_ELEMENTPRM_ID` references ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID". | relationships → ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID": not run |
+| CON-5458 | `ADEMPIERE__MFA_METHOD`.`R_MAILTEXT_ID` references ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID". | relationships → ADEMPIERE__R_MAILTEXT."R_MAILTEXT_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__mfa_method-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

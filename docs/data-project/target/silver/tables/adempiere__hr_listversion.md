@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.12677d
+version: 2.a050e0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__HR_LISTVERSION
 
+The silver table `silver_ADEMPIERE.HR_LISTVERSION` holds the source table `ADEMPIERE.HR_LISTVERSION` cleaned and typed for use: 15 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.HR_LISTVERSION](../../../source/tables/adempiere.hr_listversion.md) |
+| Source | [ADEMPIERE.HR_LISTVERSION](../../../source/data-model/hr/hr_listversion.md) |
 | Bronze | `bronze_idem_ADEMPIERE.HR_LISTVERSION` |
 | Relation | `silver_ADEMPIERE.HR_LISTVERSION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__HR_LISTVERSION.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.HR_LISTVERSION.NAME](../../../source/tables/adempiere.hr_listversion.md) | `latest."name"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_LISTVERSION.AD_ORG_ID](../../../source/tables/adempiere.hr_listversion.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_LISTVERSION.CREATED](../../../source/tables/adempiere.hr_listversion.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_LISTVERSION.CREATEDBY](../../../source/tables/adempiere.hr_listversion.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.HR_LISTVERSION.DESCRIPTION](../../../source/tables/adempiere.hr_listversion.md) | `latest."description"` |
-| `HR_LISTBASE_ID` | `bigint` |  | relationships → ADEMPIERE__HR_LIST."HR_LIST_ID" | [ADEMPIERE.HR_LISTVERSION.HR_LISTBASE_ID](../../../source/tables/adempiere.hr_listversion.md) | `latest."hr_listbase_id"` |
-| `HR_LISTVERSION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.HR_LISTVERSION.HR_LISTVERSION_ID](../../../source/tables/adempiere.hr_listversion.md) | `latest."hr_listversion_id"` |
-| `HR_LIST_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__HR_LIST."HR_LIST_ID" | [ADEMPIERE.HR_LISTVERSION.HR_LIST_ID](../../../source/tables/adempiere.hr_listversion.md) | `latest."hr_list_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.HR_LISTVERSION.ISACTIVE](../../../source/tables/adempiere.hr_listversion.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_LISTVERSION.UPDATED](../../../source/tables/adempiere.hr_listversion.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.HR_LISTVERSION.UPDATEDBY](../../../source/tables/adempiere.hr_listversion.md) | `latest."updatedby"` |
-| `VALIDFROM` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_LISTVERSION.VALIDFROM](../../../source/tables/adempiere.hr_listversion.md) | `latest."validfrom"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.HR_LISTVERSION.AD_CLIENT_ID](../../../source/tables/adempiere.hr_listversion.md) | `latest."ad_client_id"` |
-| `VALIDTO` | `timestamp(6)` |  | not_null | [ADEMPIERE.HR_LISTVERSION.VALIDTO](../../../source/tables/adempiere.hr_listversion.md) | `latest."validto"` |
-| `HR_LISTVERSION_UU` | `varchar` |  |  | [ADEMPIERE.HR_LISTVERSION.HR_LISTVERSION_UU](../../../source/tables/adempiere.hr_listversion.md) | `latest."hr_listversion_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `NAME` | `varchar` | not_null | [ADEMPIERE.HR_LISTVERSION.NAME](../../../source/data-model/hr/hr_listversion.md) | `latest."name"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.HR_LISTVERSION.AD_ORG_ID](../../../source/data-model/hr/hr_listversion.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_LISTVERSION.CREATED](../../../source/data-model/hr/hr_listversion.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_LISTVERSION.CREATEDBY](../../../source/data-model/hr/hr_listversion.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.HR_LISTVERSION.DESCRIPTION](../../../source/data-model/hr/hr_listversion.md) | `latest."description"` |
+| `HR_LISTBASE_ID` | `bigint` | relationships → ADEMPIERE__HR_LIST."HR_LIST_ID" | [ADEMPIERE.HR_LISTVERSION.HR_LISTBASE_ID](../../../source/data-model/hr/hr_listversion.md) | `latest."hr_listbase_id"` |
+| `HR_LISTVERSION_ID` | `bigint` | unique, not_null | [ADEMPIERE.HR_LISTVERSION.HR_LISTVERSION_ID](../../../source/data-model/hr/hr_listversion.md) | `latest."hr_listversion_id"` |
+| `HR_LIST_ID` | `bigint` | not_null, relationships → ADEMPIERE__HR_LIST."HR_LIST_ID" | [ADEMPIERE.HR_LISTVERSION.HR_LIST_ID](../../../source/data-model/hr/hr_listversion.md) | `latest."hr_list_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.HR_LISTVERSION.ISACTIVE](../../../source/data-model/hr/hr_listversion.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.HR_LISTVERSION.UPDATED](../../../source/data-model/hr/hr_listversion.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.HR_LISTVERSION.UPDATEDBY](../../../source/data-model/hr/hr_listversion.md) | `latest."updatedby"` |
+| `VALIDFROM` | `timestamp(6)` | not_null | [ADEMPIERE.HR_LISTVERSION.VALIDFROM](../../../source/data-model/hr/hr_listversion.md) | `latest."validfrom"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.HR_LISTVERSION.AD_CLIENT_ID](../../../source/data-model/hr/hr_listversion.md) | `latest."ad_client_id"` |
+| `VALIDTO` | `timestamp(6)` | not_null | [ADEMPIERE.HR_LISTVERSION.VALIDTO](../../../source/data-model/hr/hr_listversion.md) | `latest."validto"` |
+| `HR_LISTVERSION_UU` | `varchar` |  | [ADEMPIERE.HR_LISTVERSION.HR_LISTVERSION_UU](../../../source/data-model/hr/hr_listversion.md) | `latest."hr_listversion_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `HR_LISTBASE_ID` | relationships → ADEMPIERE__HR_LIST."HR_LIST_ID" | foreign-key | foreign key HRLISTBASE_HRLISTVERSION | — |
-| `HR_LISTVERSION_ID` | unique | primary-key | the source's primary key | — |
-| `HR_LISTVERSION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `HR_LIST_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `HR_LIST_ID` | relationships → ADEMPIERE__HR_LIST."HR_LIST_ID" | foreign-key | foreign key HRLIST_HRLISTVERSION | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALIDFROM` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `VALIDTO` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `HR_LISTBASE_ID` | relationships → ADEMPIERE__HR_LIST."HR_LIST_ID" | foreign-key | foreign key HRLISTBASE_HRLISTVERSION |
+| `HR_LISTVERSION_ID` | unique | primary-key | the source's primary key |
+| `HR_LISTVERSION_ID` | not_null | not-null | the source column is NOT NULL |
+| `HR_LIST_ID` | not_null | not-null | the source column is NOT NULL |
+| `HR_LIST_ID` | relationships → ADEMPIERE__HR_LIST."HR_LIST_ID" | foreign-key | foreign key HRLIST_HRLISTVERSION |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALIDFROM` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `VALIDTO` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

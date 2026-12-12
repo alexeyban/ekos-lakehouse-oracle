@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.91c9ff
+version: 2.d87c91
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_DESKTOP
 
+The silver table `silver_ADEMPIERE.AD_DESKTOP` holds the source table `ADEMPIERE.AD_DESKTOP` cleaned and typed for use: 14 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_DESKTOP](../../../source/tables/adempiere.ad_desktop.md) |
+| Source | [ADEMPIERE.AD_DESKTOP](../../../source/data-model/ad/ad_desktop.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_DESKTOP` |
 | Relation | `silver_ADEMPIERE.AD_DESKTOP` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_DESKTOP.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_DESKTOP_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_DESKTOP.AD_DESKTOP_ID](../../../source/tables/adempiere.ad_desktop.md) | `latest."ad_desktop_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_DESKTOP.AD_CLIENT_ID](../../../source/tables/adempiere.ad_desktop.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_DESKTOP.AD_ORG_ID](../../../source/tables/adempiere.ad_desktop.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_DESKTOP.ISACTIVE](../../../source/tables/adempiere.ad_desktop.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_DESKTOP.CREATED](../../../source/tables/adempiere.ad_desktop.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_DESKTOP.CREATEDBY](../../../source/tables/adempiere.ad_desktop.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_DESKTOP.UPDATED](../../../source/tables/adempiere.ad_desktop.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_DESKTOP.UPDATEDBY](../../../source/tables/adempiere.ad_desktop.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_DESKTOP.NAME](../../../source/tables/adempiere.ad_desktop.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_DESKTOP.DESCRIPTION](../../../source/tables/adempiere.ad_desktop.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.AD_DESKTOP.HELP](../../../source/tables/adempiere.ad_desktop.md) | `latest."help"` |
-| `AD_IMAGE_ID` | `bigint` |  | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID" | [ADEMPIERE.AD_DESKTOP.AD_IMAGE_ID](../../../source/tables/adempiere.ad_desktop.md) | `latest."ad_image_id"` |
-| `AD_COLOR_ID` | `bigint` |  | relationships → ADEMPIERE__AD_COLOR."AD_COLOR_ID" | [ADEMPIERE.AD_DESKTOP.AD_COLOR_ID](../../../source/tables/adempiere.ad_desktop.md) | `latest."ad_color_id"` |
-| `AD_DESKTOP_UU` | `varchar` |  |  | [ADEMPIERE.AD_DESKTOP.AD_DESKTOP_UU](../../../source/tables/adempiere.ad_desktop.md) | `latest."ad_desktop_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_DESKTOP_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_DESKTOP.AD_DESKTOP_ID](../../../source/data-model/ad/ad_desktop.md) | `latest."ad_desktop_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_DESKTOP.AD_CLIENT_ID](../../../source/data-model/ad/ad_desktop.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_DESKTOP.AD_ORG_ID](../../../source/data-model/ad/ad_desktop.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_DESKTOP.ISACTIVE](../../../source/data-model/ad/ad_desktop.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_DESKTOP.CREATED](../../../source/data-model/ad/ad_desktop.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_DESKTOP.CREATEDBY](../../../source/data-model/ad/ad_desktop.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_DESKTOP.UPDATED](../../../source/data-model/ad/ad_desktop.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_DESKTOP.UPDATEDBY](../../../source/data-model/ad/ad_desktop.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_DESKTOP.NAME](../../../source/data-model/ad/ad_desktop.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_DESKTOP.DESCRIPTION](../../../source/data-model/ad/ad_desktop.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.AD_DESKTOP.HELP](../../../source/data-model/ad/ad_desktop.md) | `latest."help"` |
+| `AD_IMAGE_ID` | `bigint` | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID" | [ADEMPIERE.AD_DESKTOP.AD_IMAGE_ID](../../../source/data-model/ad/ad_desktop.md) | `latest."ad_image_id"` |
+| `AD_COLOR_ID` | `bigint` | relationships → ADEMPIERE__AD_COLOR."AD_COLOR_ID" | [ADEMPIERE.AD_DESKTOP.AD_COLOR_ID](../../../source/data-model/ad/ad_desktop.md) | `latest."ad_color_id"` |
+| `AD_DESKTOP_UU` | `varchar` |  | [ADEMPIERE.AD_DESKTOP.AD_DESKTOP_UU](../../../source/data-model/ad/ad_desktop.md) | `latest."ad_desktop_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_DESKTOP_ID` | unique | primary-key | the source's primary key | — |
-| `AD_DESKTOP_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_IMAGE_ID` | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID" | foreign-key | foreign key ADIMAGE_ADDESKTOP | — |
-| `AD_COLOR_ID` | relationships → ADEMPIERE__AD_COLOR."AD_COLOR_ID" | foreign-key | foreign key ADCOLOR_ADDESKTOP | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_DESKTOP_ID` | unique | primary-key | the source's primary key |
+| `AD_DESKTOP_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_IMAGE_ID` | relationships → ADEMPIERE__AD_IMAGE."AD_IMAGE_ID" | foreign-key | foreign key ADIMAGE_ADDESKTOP |
+| `AD_COLOR_ID` | relationships → ADEMPIERE__AD_COLOR."AD_COLOR_ID" | foreign-key | foreign key ADCOLOR_ADDESKTOP |
 
 ## SQL
 

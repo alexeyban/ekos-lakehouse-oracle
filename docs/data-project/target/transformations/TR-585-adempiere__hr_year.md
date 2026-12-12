@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.1c80bd
+version: 2.c7eaa5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-585 ADEMPIERE__HR_YEAR
 
+How `silver_ADEMPIERE.HR_YEAR` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-585 |
-| Input | `bronze_idem_ADEMPIERE.HR_YEAR` (from [ADEMPIERE.HR_YEAR](../../source/tables/adempiere.hr_year.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_YEAR` (from [ADEMPIERE.HR_YEAR](../../source/data-model/hr/hr_year.md)) |
 | Output | `silver_ADEMPIERE.HR_YEAR` — [model page](../../target/silver/tables/adempiere__hr_year.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,10 +47,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1436 | `silver_ADEMPIERE.HR_YEAR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_YEAR_ID`, `HR_PAYROLL_ID`, `HR_YEAR_ID`, `ISACTIVE`, `NETDAYS`, `QTY`, `STARTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
-| CON-2279 | `silver_ADEMPIERE.HR_YEAR` has one row per `HR_YEAR_ID`. | unique: not run |
-| CON-4892 | `ADEMPIERE__HR_YEAR`.`C_YEAR_ID` references ADEMPIERE__C_YEAR."C_YEAR_ID". | relationships → ADEMPIERE__C_YEAR."C_YEAR_ID": not run |
-| CON-4893 | `ADEMPIERE__HR_YEAR`.`HR_PAYROLL_ID` references ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID". | relationships → ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID": not run |
+| CON-1977 | `silver_ADEMPIERE.HR_YEAR`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_YEAR_ID`, `HR_PAYROLL_ID`, `HR_YEAR_ID`, `ISACTIVE`, `NETDAYS`, `QTY`, `STARTDATE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2820 | `silver_ADEMPIERE.HR_YEAR` has one row per `HR_YEAR_ID`. | unique: not run |
+| CON-5433 | `ADEMPIERE__HR_YEAR`.`C_YEAR_ID` references ADEMPIERE__C_YEAR."C_YEAR_ID". | relationships → ADEMPIERE__C_YEAR."C_YEAR_ID": not run |
+| CON-5434 | `ADEMPIERE__HR_YEAR`.`HR_PAYROLL_ID` references ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID". | relationships → ADEMPIERE__HR_PAYROLL."HR_PAYROLL_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_year-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

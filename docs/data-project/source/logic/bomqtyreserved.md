@@ -7,17 +7,19 @@ doc_id: SRC-LOGIC
 purpose: "Routines, views and triggers of the source and what they read and write."
 owner: "Data Architect"
 status: generated
-version: 1.4e370b
+version: 2.e43bd2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # bomqtyreserved()
 
+A plpgsql function of the source database: it reads 5 table(s) and writes none, returns `numeric`. Below: where it is defined, the tables it uses and its statements in order.
+
 - defined in: `migration-historic/i2.0/postgresql/201405160521_IDEMPIERE-1953.sql`
-- language: plpgsql · fidelity: statements · statements recovered: 30 · unrecovered: 0
+- language: plpgsql · fidelity: statements · statements recovered: 30
 - arguments: `in p_product_id numeric, in p_warehouse_id numeric, in p_locator_id numeric`
 - returns: `numeric`
 - also defined in `db/oracle/functions/BOM_Qty_Reserved.sql` (plsql)
@@ -41,36 +43,36 @@ ekos_docs_profile: data-project@1
 
 ## Statements
 
-| line | statement | condition | reads | writes |
-|---|---|---|---|---|
-| 371 | `assign` |  |  |  |
-| 372 | `if` | `(v_Warehouse_ID IS NULL)` |  |  |
-| 373 | · `if` | `(p_Locator_ID IS NULL)` |  |  |
-| 374 | · · `return` |  |  |  |
-| 376 | · · `sql` |  | m_locator |  |
-| 381 | `if` | `(v_Warehouse_ID IS NULL)` |  |  |
-| 382 | · `return` |  |  |  |
-| 386 | `block` |  |  |  |
-| 387 | · `sql` |  | m_product |  |
-| 394 | · `return` |  |  |  |
-| 398 | `if` | `(v_IsBOM='N' AND (v_ProductType<>'I' OR v_IsStocked='N')) / (v_IsStocked='Y')` |  |  |
-| 399 | · `return` |  |  |  |
-| 403 | · `sql` |  | m_storagereservation |  |
-| 411 | · `return` |  |  |  |
-| 415 | `loop` |  | m_product, m_product_bom |  |
-| 427 | · `if` | `(bom.ProductType = 'I' AND bom.IsStocked = 'Y') / (bom.IsBOM = 'Y')` |  |  |
-| 429 | · · `sql` |  | m_storagereservation |  |
-| 437 | · · `sql` |  | c_uom, m_product |  |
-| 442 | · · `assign` |  |  |  |
-| 444 | · · `if` | `(v_ProductQty < v_Quantity)` |  |  |
-| 445 | · · · `assign` |  |  |  |
-| 449 | · · `assign` |  |  |  |
-| 451 | · · `if` | `(v_ProductQty < v_Quantity)` |  |  |
-| 452 | · · · `assign` |  |  |  |
-| 458 | `if` | `(v_Quantity = 99999)` |  |  |
-| 459 | · `return` |  |  |  |
-| 462 | `if` | `(v_Quantity > 0)` |  |  |
-| 464 | · `sql` |  | c_uom, m_product |  |
-| 469 | · `return` |  |  |  |
-| 471 | `return` |  |  |  |
+| line | statement | condition | reads |
+|---|---|---|---|
+| 371 | `assign` |  |  |
+| 372 | `if` | `(v_Warehouse_ID IS NULL)` |  |
+| 373 | · `if` | `(p_Locator_ID IS NULL)` |  |
+| 374 | · · `return` |  |  |
+| 376 | · · `sql` |  | m_locator |
+| 381 | `if` | `(v_Warehouse_ID IS NULL)` |  |
+| 382 | · `return` |  |  |
+| 386 | `block` |  |  |
+| 387 | · `sql` |  | m_product |
+| 394 | · `return` |  |  |
+| 398 | `if` | `(v_IsBOM='N' AND (v_ProductType<>'I' OR v_IsStocked='N')) / (v_IsStocked='Y')` |  |
+| 399 | · `return` |  |  |
+| 403 | · `sql` |  | m_storagereservation |
+| 411 | · `return` |  |  |
+| 415 | `loop` |  | m_product, m_product_bom |
+| 427 | · `if` | `(bom.ProductType = 'I' AND bom.IsStocked = 'Y') / (bom.IsBOM = 'Y')` |  |
+| 429 | · · `sql` |  | m_storagereservation |
+| 437 | · · `sql` |  | c_uom, m_product |
+| 442 | · · `assign` |  |  |
+| 444 | · · `if` | `(v_ProductQty < v_Quantity)` |  |
+| 445 | · · · `assign` |  |  |
+| 449 | · · `assign` |  |  |
+| 451 | · · `if` | `(v_ProductQty < v_Quantity)` |  |
+| 452 | · · · `assign` |  |  |
+| 458 | `if` | `(v_Quantity = 99999)` |  |
+| 459 | · `return` |  |  |
+| 462 | `if` | `(v_Quantity > 0)` |  |
+| 464 | · `sql` |  | c_uom, m_product |
+| 469 | · `return` |  |  |
+| 471 | `return` |  |  |
 

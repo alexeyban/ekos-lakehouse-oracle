@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.525d39
+version: 2.18132d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_WITHHOLDING
@@ -22,33 +22,33 @@ Application model: `org.compiere.model.X_C_Withholding`, access level 3 - Client
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_withholding_id` | numeric(10,0) | PK | yes | Withholding |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `c_paymentterm_id` | numeric(10,0) |  | yes | Payment Term | [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) |  |  |
-| `istaxwithholding` | character(1) |  | yes | Tax withholding |  |  |  |
-| `istaxprorated` | character(1) |  | yes | Prorate tax |  |  |  |
-| `ispaidto3party` | character(1) |  | yes | Paid to third party |  |  |  |
-| `beneficiary` | numeric(10,0) |  |  | Beneficiary |  |  |  |
-| `ispercentwithholding` | character(1) |  | yes | Percent withholding |  |  |  |
-| `percent` | numeric |  |  | Percent |  |  |  |
-| `fixamt` | numeric |  |  | Fix amount |  |  |  |
-| `thresholdmin` | numeric |  |  | Threshold min |  |  |  |
-| `thresholdmax` | numeric |  |  | Threshold max |  |  |  |
-| `minamt` | numeric |  |  | Min Amount |  |  |  |
-| `maxamt` | numeric |  |  | Max Amount |  |  |  |
-| `c_withholding_uu` | character varying(36) |  |  | C_Withholding_UU |  |  |  |
+23 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_withholding_id` | Withholding | numeric(10,0) | PK | yes |  | Withholding type defined |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `c_paymentterm_id` | Payment Term | numeric(10,0) | → [C_PAYMENTTERM](../../../source/data-model/c/c_paymentterm.md) | yes |  | The terms of Payment (timing, discount) |
+| `istaxwithholding` | Tax withholding | character(1) |  | yes | `Y` yes, `N` no | This is a tax related withholding; default `'Y'::bpchar` |
+| `istaxprorated` | Prorate tax | character(1) |  | yes | `Y` yes, `N` no | Tax is Prorated; default `'N'::bpchar` |
+| `ispaidto3party` | Paid to third party | character(1) |  | yes | `Y` yes, `N` no | Amount paid to someone other than the Business Partner; default `'Y'::bpchar` |
+| `beneficiary` | Beneficiary | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Business Partner to whom payment is made |
+| `ispercentwithholding` | Percent withholding | character(1) |  | yes | `Y` yes, `N` no | Withholding amount is a percentage of the invoice amount; default `'Y'::bpchar` |
+| `percent` | Percent | numeric |  |  |  | Percentage; default `0` |
+| `fixamt` | Fix amount | numeric |  |  |  | Fix amounted amount to be levied or paid; default `0` |
+| `thresholdmin` | Threshold min | numeric |  |  |  | Minimum gross amount for withholding calculation; default `0` |
+| `thresholdmax` | Threshold max | numeric |  |  |  | Maximum gross amount for withholding calculation  (0=no limit); default `0` |
+| `minamt` | Min Amount | numeric |  |  |  | Minimum Amount in invoice currency; default `0` |
+| `maxamt` | Max Amount | numeric |  |  |  | Maximum Amount in invoice currency; default `0` |
+| `c_withholding_uu` | C_Withholding_UU | character varying(36) |  |  |  | C_Withholding_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -120,8 +120,7 @@ erDiagram
 |---|---|---|
 | `mandatory_but_nullable` | `columns.Beneficiary.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_withholding.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

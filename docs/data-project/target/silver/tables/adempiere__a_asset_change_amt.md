@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.7177f6
+version: 2.860406
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__A_ASSET_CHANGE_AMT
 
+The silver table `silver_ADEMPIERE.A_ASSET_CHANGE_AMT` holds the source table `ADEMPIERE.A_ASSET_CHANGE_AMT` cleaned and typed for use: 13 column(s) checked by 16 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.A_ASSET_CHANGE_AMT](../../../source/tables/adempiere.a_asset_change_amt.md) |
+| Source | [ADEMPIERE.A_ASSET_CHANGE_AMT](../../../source/data-model/a/a_asset_change_amt.md) |
 | Bronze | `bronze_idem_ADEMPIERE.A_ASSET_CHANGE_AMT` |
 | Relation | `silver_ADEMPIERE.A_ASSET_CHANGE_AMT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__A_ASSET_CHANGE_AMT.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `A_ASSET_CHANGE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__A_ASSET_CHANGE."A_ASSET_CHANGE_ID" | [ADEMPIERE.A_ASSET_CHANGE_AMT.A_ASSET_CHANGE_ID](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."a_asset_change_id"` |
-| `C_ACCTSCHEMA_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.A_ASSET_CHANGE_AMT.C_ACCTSCHEMA_ID](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."c_acctschema_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.AD_CLIENT_ID](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.AD_ORG_ID](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ISACTIVE](../../../source/tables/adempiere.a_asset_change_amt.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.CREATED](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.CREATEDBY](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.UPDATED](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.UPDATEDBY](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."updatedby"` |
-| `ASSETVALUEAMT` | `decimal(38,10)` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ASSETVALUEAMT](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."assetvalueamt"` |
-| `ASSETMARKETVALUEAMT` | `decimal(38,10)` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ASSETMARKETVALUEAMT](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."assetmarketvalueamt"` |
-| `ASSETBOOKVALUEAMT` | `decimal(38,10)` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ASSETBOOKVALUEAMT](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."assetbookvalueamt"` |
-| `ASSETACCUMDEPRECIATIONAMT` | `decimal(38,10)` |  | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ASSETACCUMDEPRECIATIONAMT](../../../source/tables/adempiere.a_asset_change_amt.md) | `latest."assetaccumdepreciationamt"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `A_ASSET_CHANGE_ID` | `bigint` | not_null, relationships → ADEMPIERE__A_ASSET_CHANGE."A_ASSET_CHANGE_ID" | [ADEMPIERE.A_ASSET_CHANGE_AMT.A_ASSET_CHANGE_ID](../../../source/data-model/a/a_asset_change_amt.md) | `latest."a_asset_change_id"` |
+| `C_ACCTSCHEMA_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.A_ASSET_CHANGE_AMT.C_ACCTSCHEMA_ID](../../../source/data-model/a/a_asset_change_amt.md) | `latest."c_acctschema_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.AD_CLIENT_ID](../../../source/data-model/a/a_asset_change_amt.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.AD_ORG_ID](../../../source/data-model/a/a_asset_change_amt.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ISACTIVE](../../../source/data-model/a/a_asset_change_amt.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.CREATED](../../../source/data-model/a/a_asset_change_amt.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.CREATEDBY](../../../source/data-model/a/a_asset_change_amt.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.UPDATED](../../../source/data-model/a/a_asset_change_amt.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.UPDATEDBY](../../../source/data-model/a/a_asset_change_amt.md) | `latest."updatedby"` |
+| `ASSETVALUEAMT` | `decimal(38,10)` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ASSETVALUEAMT](../../../source/data-model/a/a_asset_change_amt.md) | `latest."assetvalueamt"` |
+| `ASSETMARKETVALUEAMT` | `decimal(38,10)` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ASSETMARKETVALUEAMT](../../../source/data-model/a/a_asset_change_amt.md) | `latest."assetmarketvalueamt"` |
+| `ASSETBOOKVALUEAMT` | `decimal(38,10)` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ASSETBOOKVALUEAMT](../../../source/data-model/a/a_asset_change_amt.md) | `latest."assetbookvalueamt"` |
+| `ASSETACCUMDEPRECIATIONAMT` | `decimal(38,10)` | not_null | [ADEMPIERE.A_ASSET_CHANGE_AMT.ASSETACCUMDEPRECIATIONAMT](../../../source/data-model/a/a_asset_change_amt.md) | `latest."assetaccumdepreciationamt"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (A_ASSET_CHANGE_ID, C_ACCTSCHEMA_ID) | primary-key | the source's primary key | — |
-| `A_ASSET_CHANGE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `A_ASSET_CHANGE_ID` | relationships → ADEMPIERE__A_ASSET_CHANGE."A_ASSET_CHANGE_ID" | foreign-key | foreign key AASSETCHANGE_AASSETCHANGEAMT | — |
-| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_AASSETCHANGEAMT | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ASSETVALUEAMT` | not_null | not-null | the source column is NOT NULL | — |
-| `ASSETMARKETVALUEAMT` | not_null | not-null | the source column is NOT NULL | — |
-| `ASSETBOOKVALUEAMT` | not_null | not-null | the source column is NOT NULL | — |
-| `ASSETACCUMDEPRECIATIONAMT` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (A_ASSET_CHANGE_ID, C_ACCTSCHEMA_ID) | primary-key | the source's primary key |
+| `A_ASSET_CHANGE_ID` | not_null | not-null | the source column is NOT NULL |
+| `A_ASSET_CHANGE_ID` | relationships → ADEMPIERE__A_ASSET_CHANGE."A_ASSET_CHANGE_ID" | foreign-key | foreign key AASSETCHANGE_AASSETCHANGEAMT |
+| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_AASSETCHANGEAMT |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ASSETVALUEAMT` | not_null | not-null | the source column is NOT NULL |
+| `ASSETMARKETVALUEAMT` | not_null | not-null | the source column is NOT NULL |
+| `ASSETBOOKVALUEAMT` | not_null | not-null | the source column is NOT NULL |
+| `ASSETACCUMDEPRECIATIONAMT` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

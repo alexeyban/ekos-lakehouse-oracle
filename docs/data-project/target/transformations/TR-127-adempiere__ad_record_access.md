@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0b5ac9
+version: 2.651047
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-127 ADEMPIERE__AD_RECORD_ACCESS
 
+How `silver_ADEMPIERE.AD_RECORD_ACCESS` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-127 |
-| Input | `bronze_idem_ADEMPIERE.AD_RECORD_ACCESS` (from [ADEMPIERE.AD_RECORD_ACCESS](../../source/tables/adempiere.ad_record_access.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_RECORD_ACCESS` (from [ADEMPIERE.AD_RECORD_ACCESS](../../source/data-model/ad/ad_record_access.md)) |
 | Output | `silver_ADEMPIERE.AD_RECORD_ACCESS` — [model page](../../target/silver/tables/adempiere__ad_record_access.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,10 +48,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1826 | `silver_ADEMPIERE.AD_RECORD_ACCESS` has one row per `AD_ROLE_ID`, `AD_TABLE_ID`, `RECORD_ID`. | unique combination (AD_ROLE_ID, AD_TABLE_ID, RECORD_ID): not run |
-| CON-2986 | `ADEMPIERE__AD_RECORD_ACCESS`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
-| CON-2987 | `ADEMPIERE__AD_RECORD_ACCESS`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-980 | `silver_ADEMPIERE.AD_RECORD_ACCESS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_ROLE_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEPENDENTENTITIES`, `ISEXCLUDE`, `ISREADONLY`, `RECORD_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-1521 | `silver_ADEMPIERE.AD_RECORD_ACCESS`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_ROLE_ID`, `AD_TABLE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEPENDENTENTITIES`, `ISEXCLUDE`, `ISREADONLY`, `RECORD_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (13 columns): not run 13 |
+| CON-2367 | `silver_ADEMPIERE.AD_RECORD_ACCESS` has one row per `AD_ROLE_ID`, `AD_TABLE_ID`, `RECORD_ID`. | unique combination (AD_ROLE_ID, AD_TABLE_ID, RECORD_ID): not run |
+| CON-3527 | `ADEMPIERE__AD_RECORD_ACCESS`.`AD_ROLE_ID` references ADEMPIERE__AD_ROLE."AD_ROLE_ID". | relationships → ADEMPIERE__AD_ROLE."AD_ROLE_ID": not run |
+| CON-3528 | `ADEMPIERE__AD_RECORD_ACCESS`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_record_access-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

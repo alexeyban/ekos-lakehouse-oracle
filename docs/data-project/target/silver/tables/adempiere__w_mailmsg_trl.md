@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.903c84
+version: 2.d8e02b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__W_MAILMSG_TRL
 
+The silver table `silver_ADEMPIERE.W_MAILMSG_TRL` holds the source table `ADEMPIERE.W_MAILMSG_TRL` cleaned and typed for use: 15 column(s) checked by 15 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.W_MAILMSG_TRL](../../../source/tables/adempiere.w_mailmsg_trl.md) |
+| Source | [ADEMPIERE.W_MAILMSG_TRL](../../../source/data-model/w/w_mailmsg_trl.md) |
 | Bronze | `bronze_idem_ADEMPIERE.W_MAILMSG_TRL` |
 | Relation | `silver_ADEMPIERE.W_MAILMSG_TRL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__W_MAILMSG_TRL.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `W_MAILMSG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__W_MAILMSG."W_MAILMSG_ID" | [ADEMPIERE.W_MAILMSG_TRL.W_MAILMSG_ID](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."w_mailmsg_id"` |
-| `AD_LANGUAGE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.W_MAILMSG_TRL.AD_LANGUAGE](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."ad_language"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.AD_CLIENT_ID](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.AD_ORG_ID](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.ISACTIVE](../../../source/tables/adempiere.w_mailmsg_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.CREATED](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.CREATEDBY](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.UPDATED](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.UPDATEDBY](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."updatedby"` |
-| `ISTRANSLATED` | `boolean` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.ISTRANSLATED](../../../source/tables/adempiere.w_mailmsg_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `SUBJECT` | `varchar` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.SUBJECT](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."subject"` |
-| `MESSAGE` | `varchar` |  | not_null | [ADEMPIERE.W_MAILMSG_TRL.MESSAGE](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."message"` |
-| `MESSAGE2` | `varchar` |  |  | [ADEMPIERE.W_MAILMSG_TRL.MESSAGE2](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."message2"` |
-| `MESSAGE3` | `varchar` |  |  | [ADEMPIERE.W_MAILMSG_TRL.MESSAGE3](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."message3"` |
-| `W_MAILMSG_TRL_UU` | `varchar` |  |  | [ADEMPIERE.W_MAILMSG_TRL.W_MAILMSG_TRL_UU](../../../source/tables/adempiere.w_mailmsg_trl.md) | `latest."w_mailmsg_trl_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `W_MAILMSG_ID` | `bigint` | not_null, relationships → ADEMPIERE__W_MAILMSG."W_MAILMSG_ID" | [ADEMPIERE.W_MAILMSG_TRL.W_MAILMSG_ID](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."w_mailmsg_id"` |
+| `AD_LANGUAGE` | `varchar` | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.W_MAILMSG_TRL.AD_LANGUAGE](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."ad_language"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.W_MAILMSG_TRL.AD_CLIENT_ID](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.W_MAILMSG_TRL.AD_ORG_ID](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.W_MAILMSG_TRL.ISACTIVE](../../../source/data-model/w/w_mailmsg_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_MAILMSG_TRL.CREATED](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.W_MAILMSG_TRL.CREATEDBY](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_MAILMSG_TRL.UPDATED](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.W_MAILMSG_TRL.UPDATEDBY](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."updatedby"` |
+| `ISTRANSLATED` | `boolean` | not_null | [ADEMPIERE.W_MAILMSG_TRL.ISTRANSLATED](../../../source/data-model/w/w_mailmsg_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `SUBJECT` | `varchar` | not_null | [ADEMPIERE.W_MAILMSG_TRL.SUBJECT](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."subject"` |
+| `MESSAGE` | `varchar` | not_null | [ADEMPIERE.W_MAILMSG_TRL.MESSAGE](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."message"` |
+| `MESSAGE2` | `varchar` |  | [ADEMPIERE.W_MAILMSG_TRL.MESSAGE2](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."message2"` |
+| `MESSAGE3` | `varchar` |  | [ADEMPIERE.W_MAILMSG_TRL.MESSAGE3](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."message3"` |
+| `W_MAILMSG_TRL_UU` | `varchar` |  | [ADEMPIERE.W_MAILMSG_TRL.W_MAILMSG_TRL_UU](../../../source/data-model/w/w_mailmsg_trl.md) | `latest."w_mailmsg_trl_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (W_MAILMSG_ID, AD_LANGUAGE) | primary-key | the source's primary key | — |
-| `W_MAILMSG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `W_MAILMSG_ID` | relationships → ADEMPIERE__W_MAILMSG."W_MAILMSG_ID" | foreign-key | foreign key WMAILMSG_WMAILMSGTRL | — |
-| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_WMAILMSGTRL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL | — |
-| `SUBJECT` | not_null | not-null | the source column is NOT NULL | — |
-| `MESSAGE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (W_MAILMSG_ID, AD_LANGUAGE) | primary-key | the source's primary key |
+| `W_MAILMSG_ID` | not_null | not-null | the source column is NOT NULL |
+| `W_MAILMSG_ID` | relationships → ADEMPIERE__W_MAILMSG."W_MAILMSG_ID" | foreign-key | foreign key WMAILMSG_WMAILMSGTRL |
+| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_WMAILMSGTRL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL |
+| `SUBJECT` | not_null | not-null | the source column is NOT NULL |
+| `MESSAGE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

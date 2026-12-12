@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.3aa9b1
+version: 2.cd6e23
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-013 ADEMPIERE__AD_AUTHORIZATIONSCOPEPROV
 
+How `silver_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-013 |
-| Input | `bronze_idem_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` (from [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV](../../source/tables/adempiere.ad_authorizationscopeprov.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` (from [ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV](../../source/data-model/ad/ad_authorizationscopeprov.md)) |
 | Output | `silver_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` — [model page](../../target/silver/tables/adempiere__ad_authorizationscopeprov.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-005 | `ADEMPIERE__AD_AUTHORIZATIONSCOPEPROV`.`AD_AUTHORIZATIONSCOPE`: accepted_values ['Calendar', 'Document', 'EMail', 'Profile', 'Storage'] (from application code). | accepted_values ['Calendar', 'Document', 'EMail', 'Profile', 'Storage']: not run |
-| CON-1712 | `silver_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` has one row per `AD_AUTHORIZATIONSCOPEPROV_ID`. | unique: not run |
-| CON-2567 | `ADEMPIERE__AD_AUTHORIZATIONSCOPEPROV`.`AD_AUTHORIZATIONPROVIDER_ID` references ADEMPIERE__AD_AUTHORIZATIONPROVIDER."AD_AUTHORIZATIONPROVIDER_ID". | relationships → ADEMPIERE__AD_AUTHORIZATIONPROVIDER."AD_AUTHORIZATIONPROVIDER_ID": not run |
-| CON-866 | `silver_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV`: `AD_AUTHORIZATIONSCOPE`, `AD_AUTHORIZATIONSCOPEPROV_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `SCOPEURL`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-005 | `ADEMPIERE__AD_AUTHORIZATIONSCOPEPROV`.`AD_AUTHORIZATIONSCOPE`: accepted values `Calendar` Calendar, `Document` Document, `EMail` EMail, `Profile` Profile, `Storage` Storage (from application code). | accepted values `Calendar` Calendar, `Document` Document, `EMail` EMail, `Profile` Profile, `Storage` Storage: not run |
+| CON-1407 | `silver_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV`: `AD_AUTHORIZATIONSCOPE`, `AD_AUTHORIZATIONSCOPEPROV_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `SCOPEURL`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2253 | `silver_ADEMPIERE.AD_AUTHORIZATIONSCOPEPROV` has one row per `AD_AUTHORIZATIONSCOPEPROV_ID`. | unique: not run |
+| CON-3108 | `ADEMPIERE__AD_AUTHORIZATIONSCOPEPROV`.`AD_AUTHORIZATIONPROVIDER_ID` references ADEMPIERE__AD_AUTHORIZATIONPROVIDER."AD_AUTHORIZATIONPROVIDER_ID". | relationships → ADEMPIERE__AD_AUTHORIZATIONPROVIDER."AD_AUTHORIZATIONPROVIDER_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_authorizationscopeprov-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

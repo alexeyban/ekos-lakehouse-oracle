@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.08e1b6
+version: 2.0fd6da
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-245 ADEMPIERE__ASP_CLIENTLEVEL
 
+How `silver_ADEMPIERE.ASP_CLIENTLEVEL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-245 |
-| Input | `bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL` (from [ADEMPIERE.ASP_CLIENTLEVEL](../../source/tables/adempiere.asp_clientlevel.md)) |
+| Input | `bronze_idem_ADEMPIERE.ASP_CLIENTLEVEL` (from [ADEMPIERE.ASP_CLIENTLEVEL](../../source/data-model/asp/asp_clientlevel.md)) |
 | Output | `silver_ADEMPIERE.ASP_CLIENTLEVEL` — [model page](../../target/silver/tables/adempiere__asp_clientlevel.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1098 | `silver_ADEMPIERE.ASP_CLIENTLEVEL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ASP_CLIENTLEVEL_ID`, `ASP_LEVEL_ID`, `ASP_MODULE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-1943 | `silver_ADEMPIERE.ASP_CLIENTLEVEL` has one row per `ASP_CLIENTLEVEL_ID`. | unique: not run |
-| CON-3401 | `ADEMPIERE__ASP_CLIENTLEVEL`.`ASP_LEVEL_ID` references ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID". | relationships → ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID": not run |
-| CON-3402 | `ADEMPIERE__ASP_CLIENTLEVEL`.`ASP_MODULE_ID` references ADEMPIERE__ASP_MODULE."ASP_MODULE_ID". | relationships → ADEMPIERE__ASP_MODULE."ASP_MODULE_ID": not run |
+| CON-1639 | `silver_ADEMPIERE.ASP_CLIENTLEVEL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `ASP_CLIENTLEVEL_ID`, `ASP_LEVEL_ID`, `ASP_MODULE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2484 | `silver_ADEMPIERE.ASP_CLIENTLEVEL` has one row per `ASP_CLIENTLEVEL_ID`. | unique: not run |
+| CON-3942 | `ADEMPIERE__ASP_CLIENTLEVEL`.`ASP_LEVEL_ID` references ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID". | relationships → ADEMPIERE__ASP_LEVEL."ASP_LEVEL_ID": not run |
+| CON-3943 | `ADEMPIERE__ASP_CLIENTLEVEL`.`ASP_MODULE_ID` references ADEMPIERE__ASP_MODULE."ASP_MODULE_ID". | relationships → ADEMPIERE__ASP_MODULE."ASP_MODULE_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__asp_clientlevel-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

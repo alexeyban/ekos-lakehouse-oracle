@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.6151ce
+version: 2.81f210
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-657 ADEMPIERE__M_MATCHINV
 
+How `silver_ADEMPIERE.M_MATCHINV` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-657 |
-| Input | `bronze_idem_ADEMPIERE.M_MATCHINV` (from [ADEMPIERE.M_MATCHINV](../../source/tables/adempiere.m_matchinv.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_MATCHINV` (from [ADEMPIERE.M_MATCHINV](../../source/data-model/m/m_matchinv.md)) |
 | Output | `silver_ADEMPIERE.M_MATCHINV` — [model page](../../target/silver/tables/adempiere__m_matchinv.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,14 +48,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1507 | `silver_ADEMPIERE.M_MATCHINV`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_INVOICELINE_ID`, `DATETRX`, `ISACTIVE`, `M_MATCHINV_ID`, `POSTED`, `PROCESSED`, `PROCESSING`, `QTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
-| CON-2350 | `silver_ADEMPIERE.M_MATCHINV` has one row per `M_MATCHINV_ID`. | unique: not run |
-| CON-5124 | `ADEMPIERE__M_MATCHINV`.`C_INVOICELINE_ID` references ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID". | relationships → ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID": not run |
-| CON-5125 | `ADEMPIERE__M_MATCHINV`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-5126 | `ADEMPIERE__M_MATCHINV`.`M_INOUTLINE_ID` references ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID". | relationships → ADEMPIERE__M_INOUTLINE."M_INOUTLINE_ID": not run |
-| CON-5127 | `ADEMPIERE__M_MATCHINV`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
-| CON-5128 | `ADEMPIERE__M_MATCHINV`.`REF_MATCHINV_ID` references ADEMPIERE__M_MATCHINV."M_MATCHINV_ID". | relationships → ADEMPIERE__M_MATCHINV."M_MATCHINV_ID": not run |
-| CON-5129 | `ADEMPIERE__M_MATCHINV`.`REVERSAL_ID` references ADEMPIERE__M_MATCHINV."M_MATCHINV_ID". | relationships → ADEMPIERE__M_MATCHINV."M_MATCHINV_ID": not run |
+| CON-2048 | `silver_ADEMPIERE.M_MATCHINV`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_INVOICELINE_ID`, `DATETRX`, `ISACTIVE`, `M_MATCHINV_ID`, `POSTED`, `PROCESSED`, `PROCESSING`, `QTY`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (14 columns): not run 14 |
+| CON-2891 | `silver_ADEMPIERE.M_MATCHINV` has one row per `M_MATCHINV_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__M_MATCHINV`.`C_INVOICELINE_ID` references ADEMPIERE__C_INVOICELINE."C_INVOICELINE_ID" on `C_INVOICELINE_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `M_INOUTLINE_ID`, `M_PRODUCT_ID`, `REF_MATCHINV_ID`, `REVERSAL_ID` (CON-5665 to CON-5670; tests: not run 6).
 
 ## Error handling
 
@@ -66,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_matchinv-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

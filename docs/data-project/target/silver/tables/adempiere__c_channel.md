@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.697382
+version: 2.d6b7a9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_CHANNEL
 
+The silver table `silver_ADEMPIERE.C_CHANNEL` holds the source table `ADEMPIERE.C_CHANNEL` cleaned and typed for use: 12 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_CHANNEL](../../../source/tables/adempiere.c_channel.md) |
+| Source | [ADEMPIERE.C_CHANNEL](../../../source/data-model/c/c_channel.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_CHANNEL` |
 | Relation | `silver_ADEMPIERE.C_CHANNEL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_CHANNEL.sql` |
@@ -26,36 +28,36 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_CHANNEL_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_CHANNEL.C_CHANNEL_ID](../../../source/tables/adempiere.c_channel.md) | `latest."c_channel_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CHANNEL.AD_CLIENT_ID](../../../source/tables/adempiere.c_channel.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CHANNEL.AD_ORG_ID](../../../source/tables/adempiere.c_channel.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CHANNEL.ISACTIVE](../../../source/tables/adempiere.c_channel.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CHANNEL.CREATED](../../../source/tables/adempiere.c_channel.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CHANNEL.CREATEDBY](../../../source/tables/adempiere.c_channel.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CHANNEL.UPDATED](../../../source/tables/adempiere.c_channel.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CHANNEL.UPDATEDBY](../../../source/tables/adempiere.c_channel.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_CHANNEL.NAME](../../../source/tables/adempiere.c_channel.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_CHANNEL.DESCRIPTION](../../../source/tables/adempiere.c_channel.md) | `latest."description"` |
-| `AD_PRINTCOLOR_ID` | `bigint` |  | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID" | [ADEMPIERE.C_CHANNEL.AD_PRINTCOLOR_ID](../../../source/tables/adempiere.c_channel.md) | `latest."ad_printcolor_id"` |
-| `C_CHANNEL_UU` | `varchar` |  |  | [ADEMPIERE.C_CHANNEL.C_CHANNEL_UU](../../../source/tables/adempiere.c_channel.md) | `latest."c_channel_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_CHANNEL_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_CHANNEL.C_CHANNEL_ID](../../../source/data-model/c/c_channel.md) | `latest."c_channel_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_CHANNEL.AD_CLIENT_ID](../../../source/data-model/c/c_channel.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_CHANNEL.AD_ORG_ID](../../../source/data-model/c/c_channel.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_CHANNEL.ISACTIVE](../../../source/data-model/c/c_channel.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CHANNEL.CREATED](../../../source/data-model/c/c_channel.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CHANNEL.CREATEDBY](../../../source/data-model/c/c_channel.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CHANNEL.UPDATED](../../../source/data-model/c/c_channel.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CHANNEL.UPDATEDBY](../../../source/data-model/c/c_channel.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_CHANNEL.NAME](../../../source/data-model/c/c_channel.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_CHANNEL.DESCRIPTION](../../../source/data-model/c/c_channel.md) | `latest."description"` |
+| `AD_PRINTCOLOR_ID` | `bigint` | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID" | [ADEMPIERE.C_CHANNEL.AD_PRINTCOLOR_ID](../../../source/data-model/c/c_channel.md) | `latest."ad_printcolor_id"` |
+| `C_CHANNEL_UU` | `varchar` |  | [ADEMPIERE.C_CHANNEL.C_CHANNEL_UU](../../../source/data-model/c/c_channel.md) | `latest."c_channel_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_CHANNEL_ID` | unique | primary-key | the source's primary key | — |
-| `C_CHANNEL_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_PRINTCOLOR_ID` | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID" | foreign-key | foreign key ADPRINTCOLOR_CCHANNEL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_CHANNEL_ID` | unique | primary-key | the source's primary key |
+| `C_CHANNEL_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_PRINTCOLOR_ID` | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID" | foreign-key | foreign key ADPRINTCOLOR_CCHANNEL |
 
 ## SQL
 

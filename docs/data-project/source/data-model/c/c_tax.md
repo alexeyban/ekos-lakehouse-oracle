@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.e2bf7c
+version: 2.a67bbd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_TAX
@@ -22,42 +22,42 @@ Application model: `org.compiere.model.X_C_Tax`, access level 2 - Client.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_tax_id` | numeric(10,0) | PK | yes | Tax |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `taxindicator` | character varying(10) |  |  | Tax Indicator |  |  |  |
-| `isdocumentlevel` | character(1) |  | yes | Document Level |  |  |  |
-| `validfrom` | timestamp without time zone |  | yes | Valid from |  |  |  |
-| `issummary` | character(1) |  | yes | Summary Level |  |  |  |
-| `requirestaxcertificate` | character(1) |  | yes | Requires Tax Certificate |  |  |  |
-| `rate` | numeric |  | yes | Rate |  |  |  |
-| `parent_tax_id` | numeric(10,0) |  |  | Parent Tax | [C_TAX](../../../source/data-model/c/c_tax.md) |  |  |
-| `c_country_id` | numeric(10,0) |  |  | Country |  |  |  |
-| `c_region_id` | numeric(10,0) |  |  | Region | [C_REGION](../../../source/data-model/c/c_region.md) |  |  |
-| `to_country_id` | numeric(10,0) |  |  | To |  |  |  |
-| `to_region_id` | numeric(10,0) |  |  | To | [C_REGION](../../../source/data-model/c/c_region.md) |  |  |
-| `c_taxcategory_id` | numeric(10,0) |  | yes | Tax Category | [C_TAXCATEGORY](../../../source/data-model/c/c_taxcategory.md) |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `istaxexempt` | character(1) |  | yes | SO Tax exempt |  |  |  |
-| `sopotype` | character(1) |  | yes | SO/PO Type |  |  |  |
-| `issalestax` | character(1) |  | yes | Sales Tax |  |  |  |
-| `ad_rule_id` | numeric(10,0) |  |  | Rule | [AD_RULE](../../../source/data-model/ad/ad_rule.md) |  |  |
-| `c_tax_uu` | character varying(36) |  |  | C_Tax_UU |  |  |  |
-| `c_taxprovider_id` | numeric(10,0) |  |  | Tax Provider | [C_TAXPROVIDER](../../../source/data-model/c/c_taxprovider.md) |  |  |
-| `c_countrygroupfrom_id` | numeric(10,0) |  |  | Country Group From | [C_COUNTRYGROUP](../../../source/data-model/c/c_countrygroup.md) |  |  |
-| `c_countrygroupto_id` | numeric(10,0) |  |  | Country Group To | [C_COUNTRYGROUP](../../../source/data-model/c/c_countrygroup.md) |  |  |
-| `taxpostingindicator` | character(1) |  |  | Posting Indicator |  |  |  |
+32 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_tax_id` | Tax | numeric(10,0) | PK | yes |  | Tax identifier |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `taxindicator` | Tax Indicator | character varying(10) |  |  |  | Short form for Tax to be printed on documents |
+| `isdocumentlevel` | Document Level | character(1) |  | yes | `Y` yes, `N` no | Tax is calculated on document level (rather than line by line); default `'Y'::bpchar` |
+| `validfrom` | Valid from | timestamp without time zone |  | yes |  | Valid from including this date (first day) |
+| `issummary` | Summary Level | character(1) |  | yes | `Y` yes, `N` no | This is a summary entity; default `'N'::bpchar` |
+| `requirestaxcertificate` | Requires Tax Certificate | character(1) |  | yes | `Y` yes, `N` no | This tax rate requires the Business Partner to be tax exempt; default `'N'::bpchar` |
+| `rate` | Rate | numeric |  | yes |  | Rate or Tax or Exchange |
+| `parent_tax_id` | Parent Tax | numeric(10,0) | → [C_TAX](../../../source/data-model/c/c_tax.md) |  |  | Parent Tax indicates a tax that is made up of multiple taxes |
+| `c_country_id` | Country | numeric(10,0) | → [C_COUNTRY](../../../source/data-model/c/c_country.md) |  |  | Country |
+| `c_region_id` | Region | numeric(10,0) | → [C_REGION](../../../source/data-model/c/c_region.md) |  |  | Identifies a geographical Region |
+| `to_country_id` | To | numeric(10,0) |  |  |  | Receiving Country |
+| `to_region_id` | To | numeric(10,0) | → [C_REGION](../../../source/data-model/c/c_region.md) (code) |  |  | Receiving Region |
+| `c_taxcategory_id` | Tax Category | numeric(10,0) | → [C_TAXCATEGORY](../../../source/data-model/c/c_taxcategory.md) | yes |  | Tax Category |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `istaxexempt` | SO Tax exempt | character(1) |  | yes | `Y` yes, `N` no | Business partner is exempt from tax on sales; default `'N'::bpchar` |
+| `sopotype` | SO/PO Type | character(1) |  | yes | `B` Both, `P` Purchase Tax, `S` Sales Tax | Sales Tax applies to sales situations, Purchase Tax to purchase situations; default `'B'::bpchar` |
+| `issalestax` | Sales Tax | character(1) |  | yes | `Y` yes, `N` no | This is a sales tax (i.e. not a value added tax); default `'N'::bpchar` |
+| `ad_rule_id` | Rule | numeric(10,0) | → [AD_RULE](../../../source/data-model/ad/ad_rule.md) |  |  | Rule |
+| `c_tax_uu` | C_Tax_UU | character varying(36) |  |  |  | C_Tax_UU; default `NULL::character varying` |
+| `c_taxprovider_id` | Tax Provider | numeric(10,0) | → [C_TAXPROVIDER](../../../source/data-model/c/c_taxprovider.md) |  |  | Tax Provider; default `NULL::numeric` |
+| `c_countrygroupfrom_id` | Country Group From | numeric(10,0) | → [C_COUNTRYGROUP](../../../source/data-model/c/c_countrygroup.md) |  |  | Country Group From; default `NULL::numeric` |
+| `c_countrygroupto_id` | Country Group To | numeric(10,0) | → [C_COUNTRYGROUP](../../../source/data-model/c/c_countrygroup.md) (code) |  |  | Country Group To; default `NULL::numeric` |
+| `taxpostingindicator` | Posting Indicator | character(1) |  |  | `0` Separate Tax Posting, `1` Distribute Tax with Relevant Expense | Type of input tax (deductible and non deductible); default `'0'::bpchar` |
 
 ## Check constraints
 
@@ -128,6 +128,18 @@ erDiagram
   C_TAXPROVIDER ||--o{ C_TAX : ""
 ```
 
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `SOPOTYPE` | `B` | Both |
+| `SOPOTYPE` | `P` | Purchase Tax |
+| `SOPOTYPE` | `S` | Sales Tax |
+| `TAXPOSTINGINDICATOR` | `0` | Separate Tax Posting |
+| `TAXPOSTINGINDICATOR` | `1` | Distribute Tax with Relevant Expense |
+
 ## How it changes
 
 - updates: **po_only**
@@ -140,16 +152,18 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| routine | `c_invoice_linetax_v` | read |  |  |
-| routine | `c_invoice_linetax_vt` | read |  |  |
-| routine | `c_order_linetax_v` | read |  |  |
-| routine | `c_order_linetax_vt` | read |  |  |
-| routine | `rv_fact_adaxa` | read |  |  |
+declared: read (all 8 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.callout` |
+| component | `org.adempiere.base.process` |
+| routine | `c_invoice_linetax_v` |
+| routine | `c_invoice_linetax_vt` |
+| routine | `c_order_linetax_v` |
+| routine | `c_order_linetax_vt` |
+| routine | `rv_fact_adaxa` |
 
 ## Schema history
 
@@ -173,8 +187,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
 | 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_tax.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

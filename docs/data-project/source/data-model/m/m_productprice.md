@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.abde5d
+version: 2.cf4c13
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_PRODUCTPRICE
@@ -22,24 +22,26 @@ Application model: `org.compiere.model.X_M_ProductPrice`, access level 3 - Clien
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `m_pricelist_version_id` | numeric(10,0) |  | yes | Price List Version | [M_PRICELIST_VERSION](../../../source/data-model/m/m_pricelist_version.md) |  |  |
-| `m_product_id` | numeric(10,0) |  | yes | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `pricelist` | numeric |  | yes | List Price |  |  |  |
-| `pricestd` | numeric |  | yes | Standard Price |  |  |  |
-| `pricelimit` | numeric |  | yes | Limit Price |  |  |  |
-| `m_productprice_uu` | character varying(36) |  |  | M_ProductPrice_UU |  |  |  |
-| `m_productprice_id` | numeric(10,0) | PK | yes | Product Price |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `m_pricelist_version_id` | Price List Version | numeric(10,0) | → [M_PRICELIST_VERSION](../../../source/data-model/m/m_pricelist_version.md) | yes | Identifies a unique instance of a Price List |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) | yes | Product, Service, Item |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `pricelist` | List Price | numeric |  | yes | List Price; default `0` |
+| `pricestd` | Standard Price | numeric |  | yes | Standard Price; default `0` |
+| `pricelimit` | Limit Price | numeric |  | yes | Lowest price for a product; default `0` |
+| `m_productprice_uu` | M_ProductPrice_UU | character varying(36) |  |  | M_ProductPrice_UU; default `NULL::character varying` |
+| `m_productprice_id` | Product Price | numeric(10,0) | PK | yes | Intersection between a Product and a Price List Version; default `NULL::numeric` |
+
+values is given for 1 of 14 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -78,24 +80,24 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base.process` | read, delete |  |  |
-| routine | [M_PRICELIST_CREATE](../../../source/logic/m_pricelist_create.md) | read, insert, update |  |  |
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| routine | [BOMPRICELIMIT](../../../source/logic/bompricelimit.md) | read |  |  |
-| routine | [BOMPRICELIST](../../../source/logic/bompricelist.md) | read |  |  |
-| routine | [BOMPRICESTD](../../../source/logic/bompricestd.md) | read |  |  |
-| routine | [Bompricelimit](../../../source/logic/bompricelimit.md) | read |  |  |
-| routine | [Bompricelist](../../../source/logic/bompricelist.md) | read |  |  |
-| routine | [Bompricestd](../../../source/logic/bompricestd.md) | read |  |  |
-| routine | [bompricelimit](../../../source/logic/bompricelimit.md) | read |  |  |
-| routine | [bompricelist](../../../source/logic/bompricelist.md) | read |  |  |
-| routine | [bompricestd](../../../source/logic/bompricestd.md) | read |  |  |
-| routine | `m_product_substituterelated_v` | read |  |  |
-| routine | `rv_m_forecast` | read |  |  |
-| routine | `rv_warehouseprice` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base.process` | read, delete |
+| routine | [M_PRICELIST_CREATE](../../../source/logic/m_pricelist_create.md) | read, insert, update |
+| component | `org.adempiere.base` | read |
+| component | `org.adempiere.base.callout` | read |
+| routine | [BOMPRICELIMIT](../../../source/logic/bompricelimit.md) | read |
+| routine | [BOMPRICELIST](../../../source/logic/bompricelist.md) | read |
+| routine | [BOMPRICESTD](../../../source/logic/bompricestd.md) | read |
+| routine | [Bompricelimit](../../../source/logic/bompricelimit.md) | read |
+| routine | [Bompricelist](../../../source/logic/bompricelist.md) | read |
+| routine | [Bompricestd](../../../source/logic/bompricestd.md) | read |
+| routine | [bompricelimit](../../../source/logic/bompricelimit.md) | read |
+| routine | [bompricelist](../../../source/logic/bompricelist.md) | read |
+| routine | [bompricestd](../../../source/logic/bompricestd.md) | read |
+| routine | `m_product_substituterelated_v` | read |
+| routine | `rv_m_forecast` | read |
+| routine | `rv_warehouseprice` | read |
 
 ## Schema history
 
@@ -119,8 +121,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2015-10-16T08:47 | i2.1z | `add_constraint` |  | IDEMPIERE-2811 |
 | 2015-10-16T08:47 | i2.1z | `add_column` | M_ProductPrice_ID | IDEMPIERE-2811 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_productprice.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

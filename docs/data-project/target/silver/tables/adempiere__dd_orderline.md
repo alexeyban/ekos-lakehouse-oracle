@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.37f3df
+version: 2.6efa80
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__DD_ORDERLINE
 
+The silver table `silver_ADEMPIERE.DD_ORDERLINE` holds the source table `ADEMPIERE.DD_ORDERLINE` cleaned and typed for use: 43 column(s) checked by 34 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.DD_ORDERLINE](../../../source/tables/adempiere.dd_orderline.md) |
+| Source | [ADEMPIERE.DD_ORDERLINE](../../../source/data-model/dd/dd_orderline.md) |
 | Bronze | `bronze_idem_ADEMPIERE.DD_ORDERLINE` |
 | Relation | `silver_ADEMPIERE.DD_ORDERLINE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__DD_ORDERLINE.sql` |
@@ -26,90 +28,90 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `LINE` | `bigint` |  | not_null | [ADEMPIERE.DD_ORDERLINE.LINE](../../../source/tables/adempiere.dd_orderline.md) | `bronze."line"` |
-| `QTYINTRANSIT` | `decimal(38,10)` |  |  | [ADEMPIERE.DD_ORDERLINE.QTYINTRANSIT](../../../source/tables/adempiere.dd_orderline.md) | `bronze."qtyintransit"` |
-| `QTYORDERED` | `decimal(38,10)` |  | not_null | [ADEMPIERE.DD_ORDERLINE.QTYORDERED](../../../source/tables/adempiere.dd_orderline.md) | `bronze."qtyordered"` |
-| `M_PRODUCT_ID` | `bigint` |  | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.DD_ORDERLINE.M_PRODUCT_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."m_product_id"` |
-| `DD_ORDER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__DD_ORDER."DD_ORDER_ID" | [ADEMPIERE.DD_ORDERLINE.DD_ORDER_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."dd_order_id"` |
-| `C_CHARGE_ID` | `bigint` |  | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID" | [ADEMPIERE.DD_ORDERLINE.C_CHARGE_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."c_charge_id"` |
-| `C_PROJECT_ID` | `bigint` |  | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | [ADEMPIERE.DD_ORDERLINE.C_PROJECT_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."c_project_id"` |
-| `C_UOM_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_UOM."C_UOM_ID" | [ADEMPIERE.DD_ORDERLINE.C_UOM_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."c_uom_id"` |
-| `CONFIRMEDQTY` | `decimal(38,10)` |  |  | [ADEMPIERE.DD_ORDERLINE.CONFIRMEDQTY](../../../source/tables/adempiere.dd_orderline.md) | `bronze."confirmedqty"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.DD_ORDERLINE.CREATED](../../../source/tables/adempiere.dd_orderline.md) | `bronze."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.DD_ORDERLINE.CREATEDBY](../../../source/tables/adempiere.dd_orderline.md) | `bronze."createdby"` |
-| `DD_ORDERLINE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.DD_ORDERLINE.DD_ORDERLINE_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."dd_orderline_id"` |
-| `DATEDELIVERED` | `timestamp(6)` |  |  | [ADEMPIERE.DD_ORDERLINE.DATEDELIVERED](../../../source/tables/adempiere.dd_orderline.md) | `bronze."datedelivered"` |
-| `DATEORDERED` | `timestamp(6)` |  |  | [ADEMPIERE.DD_ORDERLINE.DATEORDERED](../../../source/tables/adempiere.dd_orderline.md) | `bronze."dateordered"` |
-| `DATEPROMISED` | `timestamp(6)` |  |  | [ADEMPIERE.DD_ORDERLINE.DATEPROMISED](../../../source/tables/adempiere.dd_orderline.md) | `bronze."datepromised"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.DD_ORDERLINE.DESCRIPTION](../../../source/tables/adempiere.dd_orderline.md) | `bronze."description"` |
-| `FREIGHTAMT` | `decimal(38,10)` |  |  | [ADEMPIERE.DD_ORDERLINE.FREIGHTAMT](../../../source/tables/adempiere.dd_orderline.md) | `bronze."freightamt"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.DD_ORDERLINE.ISACTIVE](../../../source/tables/adempiere.dd_orderline.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISDESCRIPTION` | `boolean` |  | not_null | [ADEMPIERE.DD_ORDERLINE.ISDESCRIPTION](../../../source/tables/adempiere.dd_orderline.md) | `CASE bronze."isdescription" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISINVOICED` | `boolean` |  | not_null | [ADEMPIERE.DD_ORDERLINE.ISINVOICED](../../../source/tables/adempiere.dd_orderline.md) | `CASE bronze."isinvoiced" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `LINENETAMT` | `decimal(38,10)` |  |  | [ADEMPIERE.DD_ORDERLINE.LINENETAMT](../../../source/tables/adempiere.dd_orderline.md) | `bronze."linenetamt"` |
-| `M_ATTRIBUTESETINSTANCETO_ID` | `bigint` |  | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | [ADEMPIERE.DD_ORDERLINE.M_ATTRIBUTESETINSTANCETO_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."m_attributesetinstanceto_id"` |
-| `M_ATTRIBUTESETINSTANCE_ID` | `bigint` |  | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | [ADEMPIERE.DD_ORDERLINE.M_ATTRIBUTESETINSTANCE_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."m_attributesetinstance_id"` |
-| `M_LOCATORTO_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID" | [ADEMPIERE.DD_ORDERLINE.M_LOCATORTO_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."m_locatorto_id"` |
-| `M_LOCATOR_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID" | [ADEMPIERE.DD_ORDERLINE.M_LOCATOR_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."m_locator_id"` |
-| `PICKEDQTY` | `decimal(38,10)` |  |  | [ADEMPIERE.DD_ORDERLINE.PICKEDQTY](../../../source/tables/adempiere.dd_orderline.md) | `bronze."pickedqty"` |
-| `PROCESSED` | `boolean` |  | not_null | [ADEMPIERE.DD_ORDERLINE.PROCESSED](../../../source/tables/adempiere.dd_orderline.md) | `CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `QTYDELIVERED` | `decimal(38,10)` |  |  | [ADEMPIERE.DD_ORDERLINE.QTYDELIVERED](../../../source/tables/adempiere.dd_orderline.md) | `bronze."qtydelivered"` |
-| `QTYENTERED` | `decimal(38,10)` |  | not_null | [ADEMPIERE.DD_ORDERLINE.QTYENTERED](../../../source/tables/adempiere.dd_orderline.md) | `bronze."qtyentered"` |
-| `QTYRESERVED` | `decimal(38,10)` |  |  | [ADEMPIERE.DD_ORDERLINE.QTYRESERVED](../../../source/tables/adempiere.dd_orderline.md) | `bronze."qtyreserved"` |
-| `SCRAPPEDQTY` | `decimal(38,10)` |  |  | [ADEMPIERE.DD_ORDERLINE.SCRAPPEDQTY](../../../source/tables/adempiere.dd_orderline.md) | `bronze."scrappedqty"` |
-| `TARGETQTY` | `decimal(38,10)` |  |  | [ADEMPIERE.DD_ORDERLINE.TARGETQTY](../../../source/tables/adempiere.dd_orderline.md) | `bronze."targetqty"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.DD_ORDERLINE.UPDATED](../../../source/tables/adempiere.dd_orderline.md) | `bronze."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.DD_ORDERLINE.UPDATEDBY](../../../source/tables/adempiere.dd_orderline.md) | `bronze."updatedby"` |
-| `USER1_ID` | `bigint` |  | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | [ADEMPIERE.DD_ORDERLINE.USER1_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."user1_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.DD_ORDERLINE.AD_CLIENT_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."ad_client_id"` |
-| `USER2_ID` | `bigint` |  | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | [ADEMPIERE.DD_ORDERLINE.USER2_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."user2_id"` |
-| `AD_ORGTRX_ID` | `bigint` |  | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.DD_ORDERLINE.AD_ORGTRX_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."ad_orgtrx_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.DD_ORDERLINE.AD_ORG_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."ad_org_id"` |
-| `C_ACTIVITY_ID` | `bigint` |  | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID" | [ADEMPIERE.DD_ORDERLINE.C_ACTIVITY_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."c_activity_id"` |
-| `C_CAMPAIGN_ID` | `bigint` |  | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | [ADEMPIERE.DD_ORDERLINE.C_CAMPAIGN_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."c_campaign_id"` |
-| `M_SHIPPER_ID` | `bigint` |  | relationships → ADEMPIERE__M_SHIPPER."M_SHIPPER_ID" | [ADEMPIERE.DD_ORDERLINE.M_SHIPPER_ID](../../../source/tables/adempiere.dd_orderline.md) | `bronze."m_shipper_id"` |
-| `DD_ORDERLINE_UU` | `varchar` |  |  | [ADEMPIERE.DD_ORDERLINE.DD_ORDERLINE_UU](../../../source/tables/adempiere.dd_orderline.md) | `bronze."dd_orderline_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `LINE` | `bigint` | not_null | [ADEMPIERE.DD_ORDERLINE.LINE](../../../source/data-model/dd/dd_orderline.md) | `bronze."line"` |
+| `QTYINTRANSIT` | `decimal(38,10)` |  | [ADEMPIERE.DD_ORDERLINE.QTYINTRANSIT](../../../source/data-model/dd/dd_orderline.md) | `bronze."qtyintransit"` |
+| `QTYORDERED` | `decimal(38,10)` | not_null | [ADEMPIERE.DD_ORDERLINE.QTYORDERED](../../../source/data-model/dd/dd_orderline.md) | `bronze."qtyordered"` |
+| `M_PRODUCT_ID` | `bigint` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.DD_ORDERLINE.M_PRODUCT_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."m_product_id"` |
+| `DD_ORDER_ID` | `bigint` | not_null, relationships → ADEMPIERE__DD_ORDER."DD_ORDER_ID" | [ADEMPIERE.DD_ORDERLINE.DD_ORDER_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."dd_order_id"` |
+| `C_CHARGE_ID` | `bigint` | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID" | [ADEMPIERE.DD_ORDERLINE.C_CHARGE_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."c_charge_id"` |
+| `C_PROJECT_ID` | `bigint` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | [ADEMPIERE.DD_ORDERLINE.C_PROJECT_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."c_project_id"` |
+| `C_UOM_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_UOM."C_UOM_ID" | [ADEMPIERE.DD_ORDERLINE.C_UOM_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."c_uom_id"` |
+| `CONFIRMEDQTY` | `decimal(38,10)` |  | [ADEMPIERE.DD_ORDERLINE.CONFIRMEDQTY](../../../source/data-model/dd/dd_orderline.md) | `bronze."confirmedqty"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.DD_ORDERLINE.CREATED](../../../source/data-model/dd/dd_orderline.md) | `bronze."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.DD_ORDERLINE.CREATEDBY](../../../source/data-model/dd/dd_orderline.md) | `bronze."createdby"` |
+| `DD_ORDERLINE_ID` | `bigint` | unique, not_null | [ADEMPIERE.DD_ORDERLINE.DD_ORDERLINE_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."dd_orderline_id"` |
+| `DATEDELIVERED` | `timestamp(6)` |  | [ADEMPIERE.DD_ORDERLINE.DATEDELIVERED](../../../source/data-model/dd/dd_orderline.md) | `bronze."datedelivered"` |
+| `DATEORDERED` | `timestamp(6)` |  | [ADEMPIERE.DD_ORDERLINE.DATEORDERED](../../../source/data-model/dd/dd_orderline.md) | `bronze."dateordered"` |
+| `DATEPROMISED` | `timestamp(6)` |  | [ADEMPIERE.DD_ORDERLINE.DATEPROMISED](../../../source/data-model/dd/dd_orderline.md) | `bronze."datepromised"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.DD_ORDERLINE.DESCRIPTION](../../../source/data-model/dd/dd_orderline.md) | `bronze."description"` |
+| `FREIGHTAMT` | `decimal(38,10)` |  | [ADEMPIERE.DD_ORDERLINE.FREIGHTAMT](../../../source/data-model/dd/dd_orderline.md) | `bronze."freightamt"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.DD_ORDERLINE.ISACTIVE](../../../source/data-model/dd/dd_orderline.md) | `CASE bronze."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISDESCRIPTION` | `boolean` | not_null | [ADEMPIERE.DD_ORDERLINE.ISDESCRIPTION](../../../source/data-model/dd/dd_orderline.md) | `CASE bronze."isdescription" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISINVOICED` | `boolean` | not_null | [ADEMPIERE.DD_ORDERLINE.ISINVOICED](../../../source/data-model/dd/dd_orderline.md) | `CASE bronze."isinvoiced" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `LINENETAMT` | `decimal(38,10)` |  | [ADEMPIERE.DD_ORDERLINE.LINENETAMT](../../../source/data-model/dd/dd_orderline.md) | `bronze."linenetamt"` |
+| `M_ATTRIBUTESETINSTANCETO_ID` | `bigint` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | [ADEMPIERE.DD_ORDERLINE.M_ATTRIBUTESETINSTANCETO_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."m_attributesetinstanceto_id"` |
+| `M_ATTRIBUTESETINSTANCE_ID` | `bigint` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | [ADEMPIERE.DD_ORDERLINE.M_ATTRIBUTESETINSTANCE_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."m_attributesetinstance_id"` |
+| `M_LOCATORTO_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID" | [ADEMPIERE.DD_ORDERLINE.M_LOCATORTO_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."m_locatorto_id"` |
+| `M_LOCATOR_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID" | [ADEMPIERE.DD_ORDERLINE.M_LOCATOR_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."m_locator_id"` |
+| `PICKEDQTY` | `decimal(38,10)` |  | [ADEMPIERE.DD_ORDERLINE.PICKEDQTY](../../../source/data-model/dd/dd_orderline.md) | `bronze."pickedqty"` |
+| `PROCESSED` | `boolean` | not_null | [ADEMPIERE.DD_ORDERLINE.PROCESSED](../../../source/data-model/dd/dd_orderline.md) | `CASE bronze."processed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `QTYDELIVERED` | `decimal(38,10)` |  | [ADEMPIERE.DD_ORDERLINE.QTYDELIVERED](../../../source/data-model/dd/dd_orderline.md) | `bronze."qtydelivered"` |
+| `QTYENTERED` | `decimal(38,10)` | not_null | [ADEMPIERE.DD_ORDERLINE.QTYENTERED](../../../source/data-model/dd/dd_orderline.md) | `bronze."qtyentered"` |
+| `QTYRESERVED` | `decimal(38,10)` |  | [ADEMPIERE.DD_ORDERLINE.QTYRESERVED](../../../source/data-model/dd/dd_orderline.md) | `bronze."qtyreserved"` |
+| `SCRAPPEDQTY` | `decimal(38,10)` |  | [ADEMPIERE.DD_ORDERLINE.SCRAPPEDQTY](../../../source/data-model/dd/dd_orderline.md) | `bronze."scrappedqty"` |
+| `TARGETQTY` | `decimal(38,10)` |  | [ADEMPIERE.DD_ORDERLINE.TARGETQTY](../../../source/data-model/dd/dd_orderline.md) | `bronze."targetqty"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.DD_ORDERLINE.UPDATED](../../../source/data-model/dd/dd_orderline.md) | `bronze."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.DD_ORDERLINE.UPDATEDBY](../../../source/data-model/dd/dd_orderline.md) | `bronze."updatedby"` |
+| `USER1_ID` | `bigint` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | [ADEMPIERE.DD_ORDERLINE.USER1_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."user1_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.DD_ORDERLINE.AD_CLIENT_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."ad_client_id"` |
+| `USER2_ID` | `bigint` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | [ADEMPIERE.DD_ORDERLINE.USER2_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."user2_id"` |
+| `AD_ORGTRX_ID` | `bigint` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.DD_ORDERLINE.AD_ORGTRX_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."ad_orgtrx_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.DD_ORDERLINE.AD_ORG_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."ad_org_id"` |
+| `C_ACTIVITY_ID` | `bigint` | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID" | [ADEMPIERE.DD_ORDERLINE.C_ACTIVITY_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."c_activity_id"` |
+| `C_CAMPAIGN_ID` | `bigint` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | [ADEMPIERE.DD_ORDERLINE.C_CAMPAIGN_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."c_campaign_id"` |
+| `M_SHIPPER_ID` | `bigint` | relationships → ADEMPIERE__M_SHIPPER."M_SHIPPER_ID" | [ADEMPIERE.DD_ORDERLINE.M_SHIPPER_ID](../../../source/data-model/dd/dd_orderline.md) | `bronze."m_shipper_id"` |
+| `DD_ORDERLINE_UU` | `varchar` |  | [ADEMPIERE.DD_ORDERLINE.DD_ORDERLINE_UU](../../../source/data-model/dd/dd_orderline.md) | `bronze."dd_orderline_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `LINE` | not_null | not-null | the source column is NOT NULL | — |
-| `QTYORDERED` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_DDORDERLINE | — |
-| `DD_ORDER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `DD_ORDER_ID` | relationships → ADEMPIERE__DD_ORDER."DD_ORDER_ID" | foreign-key | foreign key DDORDER_DDORDERLINE | — |
-| `C_CHARGE_ID` | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID" | foreign-key | foreign key CCHARGE_DDORDERLINE | — |
-| `C_PROJECT_ID` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | foreign-key | foreign key CPROJECT_DDORDERLINE | — |
-| `C_UOM_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_UOM_ID` | relationships → ADEMPIERE__C_UOM."C_UOM_ID" | foreign-key | foreign key CUOM_DDORDERLINE | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `DD_ORDERLINE_ID` | unique | primary-key | the source's primary key | — |
-| `DD_ORDERLINE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISDESCRIPTION` | not_null | not-null | the source column is NOT NULL | — |
-| `ISINVOICED` | not_null | not-null | the source column is NOT NULL | — |
-| `M_ATTRIBUTESETINSTANCETO_ID` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | foreign-key | foreign key MATTRIBUTESETINSTANCETO_DDORDE | — |
-| `M_ATTRIBUTESETINSTANCE_ID` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | foreign-key | foreign key MATTRIBUTESETINSTANCE_DDORDERL | — |
-| `M_LOCATORTO_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_LOCATORTO_ID` | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID" | foreign-key | foreign key MLOCATORTO_DDORDERLINE | — |
-| `M_LOCATOR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_LOCATOR_ID` | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID" | foreign-key | foreign key MLOCATOR_DDORDERLINE | — |
-| `PROCESSED` | not_null | not-null | the source column is NOT NULL | — |
-| `QTYENTERED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `USER1_ID` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | foreign-key | foreign key USER1_DDORDERLINE | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `USER2_ID` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | foreign-key | foreign key USER2_DDORDERLINE | — |
-| `AD_ORGTRX_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORGTRX_DDORDERLINE | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACTIVITY_ID` | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID" | foreign-key | foreign key CACTIVITY_DDORDERLINE | — |
-| `C_CAMPAIGN_ID` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | foreign-key | foreign key CCAMPAIGN_DDORDERLINE | — |
-| `M_SHIPPER_ID` | relationships → ADEMPIERE__M_SHIPPER."M_SHIPPER_ID" | foreign-key | foreign key MSHIPPER_DDORDERLINE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `LINE` | not_null | not-null | the source column is NOT NULL |
+| `QTYORDERED` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_DDORDERLINE |
+| `DD_ORDER_ID` | not_null | not-null | the source column is NOT NULL |
+| `DD_ORDER_ID` | relationships → ADEMPIERE__DD_ORDER."DD_ORDER_ID" | foreign-key | foreign key DDORDER_DDORDERLINE |
+| `C_CHARGE_ID` | relationships → ADEMPIERE__C_CHARGE."C_CHARGE_ID" | foreign-key | foreign key CCHARGE_DDORDERLINE |
+| `C_PROJECT_ID` | relationships → ADEMPIERE__C_PROJECT."C_PROJECT_ID" | foreign-key | foreign key CPROJECT_DDORDERLINE |
+| `C_UOM_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_UOM_ID` | relationships → ADEMPIERE__C_UOM."C_UOM_ID" | foreign-key | foreign key CUOM_DDORDERLINE |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `DD_ORDERLINE_ID` | unique | primary-key | the source's primary key |
+| `DD_ORDERLINE_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISDESCRIPTION` | not_null | not-null | the source column is NOT NULL |
+| `ISINVOICED` | not_null | not-null | the source column is NOT NULL |
+| `M_ATTRIBUTESETINSTANCETO_ID` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | foreign-key | foreign key MATTRIBUTESETINSTANCETO_DDORDE |
+| `M_ATTRIBUTESETINSTANCE_ID` | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID" | foreign-key | foreign key MATTRIBUTESETINSTANCE_DDORDERL |
+| `M_LOCATORTO_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_LOCATORTO_ID` | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID" | foreign-key | foreign key MLOCATORTO_DDORDERLINE |
+| `M_LOCATOR_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_LOCATOR_ID` | relationships → ADEMPIERE__M_LOCATOR."M_LOCATOR_ID" | foreign-key | foreign key MLOCATOR_DDORDERLINE |
+| `PROCESSED` | not_null | not-null | the source column is NOT NULL |
+| `QTYENTERED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `USER1_ID` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | foreign-key | foreign key USER1_DDORDERLINE |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `USER2_ID` | relationships → ADEMPIERE__C_ELEMENTVALUE."C_ELEMENTVALUE_ID" | foreign-key | foreign key USER2_DDORDERLINE |
+| `AD_ORGTRX_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORGTRX_DDORDERLINE |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ACTIVITY_ID` | relationships → ADEMPIERE__C_ACTIVITY."C_ACTIVITY_ID" | foreign-key | foreign key CACTIVITY_DDORDERLINE |
+| `C_CAMPAIGN_ID` | relationships → ADEMPIERE__C_CAMPAIGN."C_CAMPAIGN_ID" | foreign-key | foreign key CCAMPAIGN_DDORDERLINE |
+| `M_SHIPPER_ID` | relationships → ADEMPIERE__M_SHIPPER."M_SHIPPER_ID" | foreign-key | foreign key MSHIPPER_DDORDERLINE |
 
 ## SQL
 

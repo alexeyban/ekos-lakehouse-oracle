@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f8764e
+version: 2.7b815a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-651 ADEMPIERE__M_INVENTORYLINEMA
 
+How `silver_ADEMPIERE.M_INVENTORYLINEMA` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-651 |
-| Input | `bronze_idem_ADEMPIERE.M_INVENTORYLINEMA` (from [ADEMPIERE.M_INVENTORYLINEMA](../../source/tables/adempiere.m_inventorylinema.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_INVENTORYLINEMA` (from [ADEMPIERE.M_INVENTORYLINEMA](../../source/data-model/m/m_inventorylinema.md)) |
 | Output | `silver_ADEMPIERE.M_INVENTORYLINEMA` — [model page](../../target/silver/tables/adempiere__m_inventorylinema.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1501 | `silver_ADEMPIERE.M_INVENTORYLINEMA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `DATEMATERIALPOLICY`, `ISACTIVE`, `MOVEMENTQTY`, `M_ATTRIBUTESETINSTANCE_ID`, `M_INVENTORYLINE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2344 | `silver_ADEMPIERE.M_INVENTORYLINEMA` has one row per `M_INVENTORYLINE_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `DATEMATERIALPOLICY`. | unique combination (M_INVENTORYLINE_ID, M_ATTRIBUTESETINSTANCE_ID, DATEMATERIALPOLICY): not run |
-| CON-5110 | `ADEMPIERE__M_INVENTORYLINEMA`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
-| CON-5111 | `ADEMPIERE__M_INVENTORYLINEMA`.`M_INVENTORYLINE_ID` references ADEMPIERE__M_INVENTORYLINE."M_INVENTORYLINE_ID". | relationships → ADEMPIERE__M_INVENTORYLINE."M_INVENTORYLINE_ID": not run |
+| CON-2042 | `silver_ADEMPIERE.M_INVENTORYLINEMA`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `DATEMATERIALPOLICY`, `ISACTIVE`, `MOVEMENTQTY`, `M_ATTRIBUTESETINSTANCE_ID`, `M_INVENTORYLINE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2885 | `silver_ADEMPIERE.M_INVENTORYLINEMA` has one row per `M_INVENTORYLINE_ID`, `M_ATTRIBUTESETINSTANCE_ID`, `DATEMATERIALPOLICY`. | unique combination (M_INVENTORYLINE_ID, M_ATTRIBUTESETINSTANCE_ID, DATEMATERIALPOLICY): not run |
+| CON-5651 | `ADEMPIERE__M_INVENTORYLINEMA`.`M_ATTRIBUTESETINSTANCE_ID` references ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID". | relationships → ADEMPIERE__M_ATTRIBUTESETINSTANCE."M_ATTRIBUTESETINSTANCE_ID": not run |
+| CON-5652 | `ADEMPIERE__M_INVENTORYLINEMA`.`M_INVENTORYLINE_ID` references ADEMPIERE__M_INVENTORYLINE."M_INVENTORYLINE_ID". | relationships → ADEMPIERE__M_INVENTORYLINE."M_INVENTORYLINE_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_inventorylinema-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

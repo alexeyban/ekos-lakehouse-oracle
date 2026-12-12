@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.390eee
+version: 2.90fcd6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__W_CLICKCOUNT
 
+The silver table `silver_ADEMPIERE.W_CLICKCOUNT` holds the source table `ADEMPIERE.W_CLICKCOUNT` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.W_CLICKCOUNT](../../../source/tables/adempiere.w_clickcount.md) |
+| Source | [ADEMPIERE.W_CLICKCOUNT](../../../source/data-model/w/w_clickcount.md) |
 | Bronze | `bronze_idem_ADEMPIERE.W_CLICKCOUNT` |
 | Relation | `silver_ADEMPIERE.W_CLICKCOUNT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__W_CLICKCOUNT.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `W_CLICKCOUNT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.W_CLICKCOUNT.W_CLICKCOUNT_ID](../../../source/tables/adempiere.w_clickcount.md) | `latest."w_clickcount_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.W_CLICKCOUNT.AD_CLIENT_ID](../../../source/tables/adempiere.w_clickcount.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.W_CLICKCOUNT.AD_ORG_ID](../../../source/tables/adempiere.w_clickcount.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.W_CLICKCOUNT.ISACTIVE](../../../source/tables/adempiere.w_clickcount.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_CLICKCOUNT.CREATED](../../../source/tables/adempiere.w_clickcount.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_CLICKCOUNT.CREATEDBY](../../../source/tables/adempiere.w_clickcount.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.W_CLICKCOUNT.UPDATED](../../../source/tables/adempiere.w_clickcount.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.W_CLICKCOUNT.UPDATEDBY](../../../source/tables/adempiere.w_clickcount.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.W_CLICKCOUNT.NAME](../../../source/tables/adempiere.w_clickcount.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.W_CLICKCOUNT.DESCRIPTION](../../../source/tables/adempiere.w_clickcount.md) | `latest."description"` |
-| `TARGETURL` | `varchar` |  | not_null | [ADEMPIERE.W_CLICKCOUNT.TARGETURL](../../../source/tables/adempiere.w_clickcount.md) | `latest."targeturl"` |
-| `C_BPARTNER_ID` | `bigint` |  | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.W_CLICKCOUNT.C_BPARTNER_ID](../../../source/tables/adempiere.w_clickcount.md) | `latest."c_bpartner_id"` |
-| `W_CLICKCOUNT_UU` | `varchar` |  |  | [ADEMPIERE.W_CLICKCOUNT.W_CLICKCOUNT_UU](../../../source/tables/adempiere.w_clickcount.md) | `latest."w_clickcount_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `W_CLICKCOUNT_ID` | `bigint` | unique, not_null | [ADEMPIERE.W_CLICKCOUNT.W_CLICKCOUNT_ID](../../../source/data-model/w/w_clickcount.md) | `latest."w_clickcount_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.W_CLICKCOUNT.AD_CLIENT_ID](../../../source/data-model/w/w_clickcount.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.W_CLICKCOUNT.AD_ORG_ID](../../../source/data-model/w/w_clickcount.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.W_CLICKCOUNT.ISACTIVE](../../../source/data-model/w/w_clickcount.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_CLICKCOUNT.CREATED](../../../source/data-model/w/w_clickcount.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.W_CLICKCOUNT.CREATEDBY](../../../source/data-model/w/w_clickcount.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.W_CLICKCOUNT.UPDATED](../../../source/data-model/w/w_clickcount.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.W_CLICKCOUNT.UPDATEDBY](../../../source/data-model/w/w_clickcount.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.W_CLICKCOUNT.NAME](../../../source/data-model/w/w_clickcount.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.W_CLICKCOUNT.DESCRIPTION](../../../source/data-model/w/w_clickcount.md) | `latest."description"` |
+| `TARGETURL` | `varchar` | not_null | [ADEMPIERE.W_CLICKCOUNT.TARGETURL](../../../source/data-model/w/w_clickcount.md) | `latest."targeturl"` |
+| `C_BPARTNER_ID` | `bigint` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | [ADEMPIERE.W_CLICKCOUNT.C_BPARTNER_ID](../../../source/data-model/w/w_clickcount.md) | `latest."c_bpartner_id"` |
+| `W_CLICKCOUNT_UU` | `varchar` |  | [ADEMPIERE.W_CLICKCOUNT.W_CLICKCOUNT_UU](../../../source/data-model/w/w_clickcount.md) | `latest."w_clickcount_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `W_CLICKCOUNT_ID` | unique | primary-key | the source's primary key | — |
-| `W_CLICKCOUNT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `TARGETURL` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_WCLICKCOUNT | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `W_CLICKCOUNT_ID` | unique | primary-key | the source's primary key |
+| `W_CLICKCOUNT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `TARGETURL` | not_null | not-null | the source column is NOT NULL |
+| `C_BPARTNER_ID` | relationships → ADEMPIERE__C_BPARTNER."C_BPARTNER_ID" | foreign-key | foreign key CBPARTNER_WCLICKCOUNT |
 
 ## SQL
 

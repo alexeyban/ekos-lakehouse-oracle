@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.21c2da
+version: 2.240c87
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__MFA_RULE
 
+The silver table `silver_ADEMPIERE.MFA_RULE` holds the source table `ADEMPIERE.MFA_RULE` cleaned and typed for use: 11 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.MFA_RULE](../../../source/tables/adempiere.mfa_rule.md) |
+| Source | [ADEMPIERE.MFA_RULE](../../../source/data-model/mfa/mfa_rule.md) |
 | Bronze | `bronze_idem_ADEMPIERE.MFA_RULE` |
 | Relation | `silver_ADEMPIERE.MFA_RULE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__MFA_RULE.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `MFA_RULE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.MFA_RULE.MFA_RULE_ID](../../../source/tables/adempiere.mfa_rule.md) | `latest."mfa_rule_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.MFA_RULE.AD_CLIENT_ID](../../../source/tables/adempiere.mfa_rule.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.MFA_RULE.AD_ORG_ID](../../../source/tables/adempiere.mfa_rule.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.MFA_RULE.CREATED](../../../source/tables/adempiere.mfa_rule.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.MFA_RULE.CREATEDBY](../../../source/tables/adempiere.mfa_rule.md) | `latest."createdby"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.MFA_RULE.HELP](../../../source/tables/adempiere.mfa_rule.md) | `latest."help"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.MFA_RULE.ISACTIVE](../../../source/tables/adempiere.mfa_rule.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `MFA_RULE_UU` | `varchar` |  |  | [ADEMPIERE.MFA_RULE.MFA_RULE_UU](../../../source/tables/adempiere.mfa_rule.md) | `latest."mfa_rule_uu"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.MFA_RULE.UPDATED](../../../source/tables/adempiere.mfa_rule.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.MFA_RULE.UPDATEDBY](../../../source/tables/adempiere.mfa_rule.md) | `latest."updatedby"` |
-| `MFA_METHOD_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__MFA_METHOD."MFA_METHOD_ID" | [ADEMPIERE.MFA_RULE.MFA_METHOD_ID](../../../source/tables/adempiere.mfa_rule.md) | `latest."mfa_method_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `MFA_RULE_ID` | `bigint` | unique, not_null | [ADEMPIERE.MFA_RULE.MFA_RULE_ID](../../../source/data-model/mfa/mfa_rule.md) | `latest."mfa_rule_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.MFA_RULE.AD_CLIENT_ID](../../../source/data-model/mfa/mfa_rule.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.MFA_RULE.AD_ORG_ID](../../../source/data-model/mfa/mfa_rule.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.MFA_RULE.CREATED](../../../source/data-model/mfa/mfa_rule.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.MFA_RULE.CREATEDBY](../../../source/data-model/mfa/mfa_rule.md) | `latest."createdby"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.MFA_RULE.HELP](../../../source/data-model/mfa/mfa_rule.md) | `latest."help"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.MFA_RULE.ISACTIVE](../../../source/data-model/mfa/mfa_rule.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `MFA_RULE_UU` | `varchar` |  | [ADEMPIERE.MFA_RULE.MFA_RULE_UU](../../../source/data-model/mfa/mfa_rule.md) | `latest."mfa_rule_uu"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.MFA_RULE.UPDATED](../../../source/data-model/mfa/mfa_rule.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.MFA_RULE.UPDATEDBY](../../../source/data-model/mfa/mfa_rule.md) | `latest."updatedby"` |
+| `MFA_METHOD_ID` | `bigint` | not_null, relationships → ADEMPIERE__MFA_METHOD."MFA_METHOD_ID" | [ADEMPIERE.MFA_RULE.MFA_METHOD_ID](../../../source/data-model/mfa/mfa_rule.md) | `latest."mfa_method_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `MFA_RULE_ID` | unique | primary-key | the source's primary key | — |
-| `MFA_RULE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `MFA_METHOD_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `MFA_METHOD_ID` | relationships → ADEMPIERE__MFA_METHOD."MFA_METHOD_ID" | foreign-key | foreign key MFAMETHOD_MFARULE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `MFA_RULE_ID` | unique | primary-key | the source's primary key |
+| `MFA_RULE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `MFA_METHOD_ID` | not_null | not-null | the source column is NOT NULL |
+| `MFA_METHOD_ID` | relationships → ADEMPIERE__MFA_METHOD."MFA_METHOD_ID" | foreign-key | foreign key MFAMETHOD_MFARULE |
 
 ## SQL
 

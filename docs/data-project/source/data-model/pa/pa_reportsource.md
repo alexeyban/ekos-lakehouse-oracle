@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.6904b3
+version: 2.3aa3f8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PA_REPORTSOURCE
@@ -22,46 +22,46 @@ Application model: `org.compiere.model.X_PA_ReportSource`, access level 3 - Clie
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `pa_reportsource_id` | numeric(10,0) | PK | yes | Report Source |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `pa_reportline_id` | numeric(10,0) |  | yes | Report Line | [PA_REPORTLINE](../../../source/data-model/pa/pa_reportline.md) |  |  |
-| `elementtype` | character(2) |  | yes | Type |  |  |  |
-| `org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `c_elementvalue_id` | numeric(10,0) |  |  | Account Element | [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  |
-| `c_project_id` | numeric(10,0) |  |  | Project | [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `m_product_id` | numeric(10,0) |  |  | Product | [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  |
-| `c_campaign_id` | numeric(10,0) |  |  | Campaign | [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  |
-| `c_location_id` | numeric(10,0) |  |  | Address | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `c_salesregion_id` | numeric(10,0) |  |  | Sales Region | [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  |
-| `c_activity_id` | numeric(10,0) |  |  | Activity | [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  |
-| `userelement1_id` | numeric(10,0) |  |  | User Column 1 |  |  |  |
-| `userelement2_id` | numeric(10,0) |  |  | User Column 2 |  |  |  |
-| `isincludenullsorg` | character(1) |  | yes | Include Nulls in Org |  |  |  |
-| `isincludenullselementvalue` | character(1) |  | yes | Include Nulls in Account |  |  |  |
-| `isincludenullsbpartner` | character(1) |  | yes | Include Nulls in BPartner |  |  |  |
-| `isincludenullsproduct` | character(1) |  | yes | Include Nulls in Product |  |  |  |
-| `isincludenullslocation` | character(1) |  | yes | Include Nulls in Location |  |  |  |
-| `isincludenullsproject` | character(1) |  | yes | Include Nulls in Project |  |  |  |
-| `isincludenullssalesregion` | character(1) |  | yes | Include Nulls in Sales Region |  |  |  |
-| `isincludenullsactivity` | character(1) |  | yes | Include Nulls in Activity |  |  |  |
-| `isincludenullscampaign` | character(1) |  | yes | Include Nulls in Campaign |  |  |  |
-| `isincludenullsuserelement1` | character(1) |  | yes | Include Nulls in User Element 1 |  |  |  |
-| `isincludenullsuserelement2` | character(1) |  | yes | Include Nulls in User Element 2 |  |  |  |
-| `isincludenullsorgtrx` | character(1) |  | yes | Include Nulls in Org Trx |  |  |  |
-| `ad_orgtrx_id` | numeric(10,0) |  |  | Trx Organization |  |  |  |
-| `pa_reportsource_uu` | character varying(36) |  |  | PA_ReportSource_UU |  |  |  |
+36 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `pa_reportsource_id` | Report Source | numeric(10,0) | PK | yes |  | Restriction of what will be shown in Report Line |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `pa_reportline_id` | Report Line | numeric(10,0) | → [PA_REPORTLINE](../../../source/data-model/pa/pa_reportline.md) | yes |  | Report Line |
+| `elementtype` | Type | character(2) |  | yes | `AC` Account, `AY` Activity, `BP` BPartner, [14 more](#codes) | Element Type (account or user defined) |
+| `org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) |  |  | Organizational entity within tenant |
+| `c_elementvalue_id` | Account Element | numeric(10,0) | → [C_ELEMENTVALUE](../../../source/data-model/c/c_elementvalue.md) |  |  | Account Element |
+| `c_project_id` | Project | numeric(10,0) | → [C_PROJECT](../../../source/data-model/c/c_project.md) |  |  | Financial Project |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  | Identifies a Business Partner |
+| `m_product_id` | Product | numeric(10,0) | → [M_PRODUCT](../../../source/data-model/m/m_product.md) |  |  | Product, Service, Item |
+| `c_campaign_id` | Campaign | numeric(10,0) | → [C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |  |  | Marketing Campaign |
+| `c_location_id` | Address | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  | Location or Address |
+| `c_salesregion_id` | Sales Region | numeric(10,0) | → [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  | Sales coverage region |
+| `c_activity_id` | Activity | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  |  | Business Activity |
+| `userelement1_id` | User Column 1 | numeric(10,0) |  |  |  | User defined accounting Element |
+| `userelement2_id` | User Column 2 | numeric(10,0) |  |  |  | User defined accounting Element |
+| `isincludenullsorg` | Include Nulls in Org | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the organization; default `'N'::bpchar` |
+| `isincludenullselementvalue` | Include Nulls in Account | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the account; default `'N'::bpchar` |
+| `isincludenullsbpartner` | Include Nulls in BPartner | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the business partner; default `'N'::bpchar` |
+| `isincludenullsproduct` | Include Nulls in Product | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the product; default `'N'::bpchar` |
+| `isincludenullslocation` | Include Nulls in Location | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the location; default `'N'::bpchar` |
+| `isincludenullsproject` | Include Nulls in Project | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the project; default `'N'::bpchar` |
+| `isincludenullssalesregion` | Include Nulls in Sales Region | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the sales region; default `'N'::bpchar` |
+| `isincludenullsactivity` | Include Nulls in Activity | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the activity; default `'N'::bpchar` |
+| `isincludenullscampaign` | Include Nulls in Campaign | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the campaign; default `'N'::bpchar` |
+| `isincludenullsuserelement1` | Include Nulls in User Element 1 | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the user element 1; default `'N'::bpchar` |
+| `isincludenullsuserelement2` | Include Nulls in User Element 2 | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the user element 2; default `'N'::bpchar` |
+| `isincludenullsorgtrx` | Include Nulls in Org Trx | character(1) |  | yes | `Y` yes, `N` no | Include nulls in the selection of the organization transaction; default `'N'::bpchar` |
+| `ad_orgtrx_id` | Trx Organization | numeric(10,0) |  |  |  | Performing or initiating organization |
+| `pa_reportsource_uu` | PA_ReportSource_UU | character varying(36) |  |  |  | PA_ReportSource_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -119,6 +119,30 @@ erDiagram
   PA_REPORTSOURCE ||--o{ I_REPORTLINE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ELEMENTTYPE` | `AC` | Account |
+| `ELEMENTTYPE` | `AY` | Activity |
+| `ELEMENTTYPE` | `BP` | BPartner |
+| `ELEMENTTYPE` | `CO` | Combination |
+| `ELEMENTTYPE` | `LF` | Location From |
+| `ELEMENTTYPE` | `LT` | Location To |
+| `ELEMENTTYPE` | `MC` | Campaign |
+| `ELEMENTTYPE` | `OO` | Organization |
+| `ELEMENTTYPE` | `OT` | Org Trx |
+| `ELEMENTTYPE` | `PJ` | Project |
+| `ELEMENTTYPE` | `PR` | Product |
+| `ELEMENTTYPE` | `SA` | Sub Account |
+| `ELEMENTTYPE` | `SR` | Sales Region |
+| `ELEMENTTYPE` | `U1` | User Element List 1 |
+| `ELEMENTTYPE` | `U2` | User Element List 2 |
+| `ELEMENTTYPE` | `X1` | User Column 1 |
+| `ELEMENTTYPE` | `X2` | User Column 2 |
+
 ## How it changes
 
 - updates: **raw_sql_sets_updated**
@@ -140,26 +164,25 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 30 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pa_reportsource.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

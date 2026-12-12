@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.37b636
+version: 2.ef1b38
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__WS_WEBSERVICEFIELDOUTPUT
 
+The silver table `silver_ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT` holds the source table `ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT` cleaned and typed for use: 11 column(s) checked by 10 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT](../../../source/tables/adempiere.ws_webservicefieldoutput.md) |
+| Source | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT](../../../source/data-model/ws/ws_webservicefieldoutput.md) |
 | Bronze | `bronze_idem_ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT` |
 | Relation | `silver_ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__WS_WEBSERVICEFIELDOUTPUT.sql` |
@@ -26,34 +28,34 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.AD_CLIENT_ID](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."ad_client_id"` |
-| `AD_COLUMN_ID` | `bigint` |  | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.AD_COLUMN_ID](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."ad_column_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.AD_ORG_ID](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.CREATED](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  |  | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.CREATEDBY](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.ISACTIVE](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.UPDATED](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  |  | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.UPDATEDBY](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."updatedby"` |
-| `WS_WEBSERVICEFIELDOUTPUT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.WS_WEBSERVICEFIELDOUTPUT_ID](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."ws_webservicefieldoutput_id"` |
-| `WS_WEBSERVICETYPE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.WS_WEBSERVICETYPE_ID](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."ws_webservicetype_id"` |
-| `WS_WEBSERVICEFIELDOUTPUT_UU` | `varchar` |  |  | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.WS_WEBSERVICEFIELDOUTPUT_UU](../../../source/tables/adempiere.ws_webservicefieldoutput.md) | `latest."ws_webservicefieldoutput_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.AD_CLIENT_ID](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."ad_client_id"` |
+| `AD_COLUMN_ID` | `bigint` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.AD_COLUMN_ID](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."ad_column_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.AD_ORG_ID](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.CREATED](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.CREATEDBY](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.ISACTIVE](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.UPDATED](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.UPDATEDBY](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."updatedby"` |
+| `WS_WEBSERVICEFIELDOUTPUT_ID` | `bigint` | unique, not_null | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.WS_WEBSERVICEFIELDOUTPUT_ID](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."ws_webservicefieldoutput_id"` |
+| `WS_WEBSERVICETYPE_ID` | `bigint` | not_null, relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.WS_WEBSERVICETYPE_ID](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."ws_webservicetype_id"` |
+| `WS_WEBSERVICEFIELDOUTPUT_UU` | `varchar` |  | [ADEMPIERE.WS_WEBSERVICEFIELDOUTPUT.WS_WEBSERVICEFIELDOUTPUT_UU](../../../source/data-model/ws/ws_webservicefieldoutput.md) | `latest."ws_webservicefieldoutput_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_WSWEBSERVICEFIELDOUTP | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICEFIELDOUTPUT_ID` | unique | primary-key | the source's primary key | — |
-| `WS_WEBSERVICEFIELDOUTPUT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICETYPE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `WS_WEBSERVICETYPE_ID` | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | foreign-key | foreign key WSWEBSERVICETYPE_WSWEBSERVICFO | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_COLUMN_ID` | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID" | foreign-key | foreign key ADCOLUMN_WSWEBSERVICEFIELDOUTP |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICEFIELDOUTPUT_ID` | unique | primary-key | the source's primary key |
+| `WS_WEBSERVICEFIELDOUTPUT_ID` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICETYPE_ID` | not_null | not-null | the source column is NOT NULL |
+| `WS_WEBSERVICETYPE_ID` | relationships → ADEMPIERE__WS_WEBSERVICETYPE."WS_WEBSERVICETYPE_ID" | foreign-key | foreign key WSWEBSERVICETYPE_WSWEBSERVICFO |
 
 ## SQL
 

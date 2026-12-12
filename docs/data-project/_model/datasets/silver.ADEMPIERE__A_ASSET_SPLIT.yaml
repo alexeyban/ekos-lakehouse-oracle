@@ -127,7 +127,7 @@ columns:
   - QTY
   rules:
   - id: DQ-5627
-    expression: A_SPLIT_TYPE IN ('AMT', 'PER', 'QTY')
+    expression: A_SPLIT_TYPE is one of AMT Amount, PER Percentage, QTY Quantity
     dimension: Validity
   - id: DQ-5628
     expression: A_SPLIT_TYPE IS NOT NULL
@@ -228,7 +228,7 @@ columns:
   - S
   rules:
   - id: DQ-5636
-    expression: POSTINGTYPE IN ('A', 'B', 'E', 'R', 'S')
+    expression: POSTINGTYPE is one of A Actual, B Budget, E Commitment, R Reservation, S Statistical
     dimension: Validity
   - id: DQ-5637
     expression: POSTINGTYPE IS NOT NULL

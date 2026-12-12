@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.2c3f7c
+version: 2.8109a0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_PRODUCTOPERATION
 
+The silver table `silver_ADEMPIERE.M_PRODUCTOPERATION` holds the source table `ADEMPIERE.M_PRODUCTOPERATION` cleaned and typed for use: 16 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_PRODUCTOPERATION](../../../source/tables/adempiere.m_productoperation.md) |
+| Source | [ADEMPIERE.M_PRODUCTOPERATION](../../../source/data-model/m/m_productoperation.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_PRODUCTOPERATION` |
 | Relation | `silver_ADEMPIERE.M_PRODUCTOPERATION` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_PRODUCTOPERATION.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_PRODUCTOPERATION_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_PRODUCTOPERATION.M_PRODUCTOPERATION_ID](../../../source/tables/adempiere.m_productoperation.md) | `latest."m_productoperation_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTOPERATION.AD_CLIENT_ID](../../../source/tables/adempiere.m_productoperation.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTOPERATION.AD_ORG_ID](../../../source/tables/adempiere.m_productoperation.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_PRODUCTOPERATION.ISACTIVE](../../../source/tables/adempiere.m_productoperation.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PRODUCTOPERATION.CREATED](../../../source/tables/adempiere.m_productoperation.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTOPERATION.CREATEDBY](../../../source/tables/adempiere.m_productoperation.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_PRODUCTOPERATION.UPDATED](../../../source/tables/adempiere.m_productoperation.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_PRODUCTOPERATION.UPDATEDBY](../../../source/tables/adempiere.m_productoperation.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_PRODUCTOPERATION.NAME](../../../source/tables/adempiere.m_productoperation.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_PRODUCTOPERATION.DESCRIPTION](../../../source/tables/adempiere.m_productoperation.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.M_PRODUCTOPERATION.HELP](../../../source/tables/adempiere.m_productoperation.md) | `latest."help"` |
-| `M_PRODUCT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_PRODUCTOPERATION.M_PRODUCT_ID](../../../source/tables/adempiere.m_productoperation.md) | `latest."m_product_id"` |
-| `SETUPTIME` | `decimal(38,10)` |  |  | [ADEMPIERE.M_PRODUCTOPERATION.SETUPTIME](../../../source/tables/adempiere.m_productoperation.md) | `latest."setuptime"` |
-| `UNITRUNTIME` | `decimal(38,10)` |  |  | [ADEMPIERE.M_PRODUCTOPERATION.UNITRUNTIME](../../../source/tables/adempiere.m_productoperation.md) | `latest."unitruntime"` |
-| `TEARDOWNTIME` | `decimal(38,10)` |  |  | [ADEMPIERE.M_PRODUCTOPERATION.TEARDOWNTIME](../../../source/tables/adempiere.m_productoperation.md) | `latest."teardowntime"` |
-| `M_PRODUCTOPERATION_UU` | `varchar` |  |  | [ADEMPIERE.M_PRODUCTOPERATION.M_PRODUCTOPERATION_UU](../../../source/tables/adempiere.m_productoperation.md) | `latest."m_productoperation_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_PRODUCTOPERATION_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_PRODUCTOPERATION.M_PRODUCTOPERATION_ID](../../../source/data-model/m/m_productoperation.md) | `latest."m_productoperation_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTOPERATION.AD_CLIENT_ID](../../../source/data-model/m/m_productoperation.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTOPERATION.AD_ORG_ID](../../../source/data-model/m/m_productoperation.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_PRODUCTOPERATION.ISACTIVE](../../../source/data-model/m/m_productoperation.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PRODUCTOPERATION.CREATED](../../../source/data-model/m/m_productoperation.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTOPERATION.CREATEDBY](../../../source/data-model/m/m_productoperation.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_PRODUCTOPERATION.UPDATED](../../../source/data-model/m/m_productoperation.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_PRODUCTOPERATION.UPDATEDBY](../../../source/data-model/m/m_productoperation.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_PRODUCTOPERATION.NAME](../../../source/data-model/m/m_productoperation.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_PRODUCTOPERATION.DESCRIPTION](../../../source/data-model/m/m_productoperation.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.M_PRODUCTOPERATION.HELP](../../../source/data-model/m/m_productoperation.md) | `latest."help"` |
+| `M_PRODUCT_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | [ADEMPIERE.M_PRODUCTOPERATION.M_PRODUCT_ID](../../../source/data-model/m/m_productoperation.md) | `latest."m_product_id"` |
+| `SETUPTIME` | `decimal(38,10)` |  | [ADEMPIERE.M_PRODUCTOPERATION.SETUPTIME](../../../source/data-model/m/m_productoperation.md) | `latest."setuptime"` |
+| `UNITRUNTIME` | `decimal(38,10)` |  | [ADEMPIERE.M_PRODUCTOPERATION.UNITRUNTIME](../../../source/data-model/m/m_productoperation.md) | `latest."unitruntime"` |
+| `TEARDOWNTIME` | `decimal(38,10)` |  | [ADEMPIERE.M_PRODUCTOPERATION.TEARDOWNTIME](../../../source/data-model/m/m_productoperation.md) | `latest."teardowntime"` |
+| `M_PRODUCTOPERATION_UU` | `varchar` |  | [ADEMPIERE.M_PRODUCTOPERATION.M_PRODUCTOPERATION_UU](../../../source/data-model/m/m_productoperation.md) | `latest."m_productoperation_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_PRODUCTOPERATION_ID` | unique | primary-key | the source's primary key | — |
-| `M_PRODUCTOPERATION_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MPRODUCTOPERATION | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_PRODUCTOPERATION_ID` | unique | primary-key | the source's primary key |
+| `M_PRODUCTOPERATION_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_PRODUCT_ID` | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID" | foreign-key | foreign key MPRODUCT_MPRODUCTOPERATION |
 
 ## SQL
 

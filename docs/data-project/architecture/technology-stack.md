@@ -6,11 +6,11 @@ doc_id: SA-STACK
 purpose: "Every technology in use with its version."
 owner: "Solution Architect"
 status: generated
-version: 1.a2fda2
+version: 2.a2fda2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Technology stack

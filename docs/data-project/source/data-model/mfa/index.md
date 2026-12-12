@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.9b238b
+version: 2.97ecd0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Area MFA
@@ -26,9 +26,9 @@ erDiagram
   }
 ```
 
-| table | class | scope | rows | description |
-|---|---|---|---|---|
-| [MFA_METHOD](../../../source/data-model/mfa/mfa_method.md) | business | in |  |  |
-| [MFA_REGISTEREDDEVICE](../../../source/data-model/mfa/mfa_registereddevice.md) | business | in |  |  |
-| [MFA_REGISTRATION](../../../source/data-model/mfa/mfa_registration.md) | business | in |  |  |
-| [MFA_RULE](../../../source/data-model/mfa/mfa_rule.md) | business | in |  |  |
+| table | class | scope |
+|---|---|---|
+| [MFA_METHOD](../../../source/data-model/mfa/mfa_method.md) | business | in |
+| [MFA_REGISTEREDDEVICE](../../../source/data-model/mfa/mfa_registereddevice.md) | business | in |
+| [MFA_REGISTRATION](../../../source/data-model/mfa/mfa_registration.md) | business | in |
+| [MFA_RULE](../../../source/data-model/mfa/mfa_rule.md) | business | in |

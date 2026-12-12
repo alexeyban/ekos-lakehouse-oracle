@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.29cf09
+version: 2.66230d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__K_ENTRYRELATED
 
+The silver table `silver_ADEMPIERE.K_ENTRYRELATED` holds the source table `ADEMPIERE.K_ENTRYRELATED` cleaned and typed for use: 11 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.K_ENTRYRELATED](../../../source/tables/adempiere.k_entryrelated.md) |
+| Source | [ADEMPIERE.K_ENTRYRELATED](../../../source/data-model/k/k_entryrelated.md) |
 | Bronze | `bronze_idem_ADEMPIERE.K_ENTRYRELATED` |
 | Relation | `silver_ADEMPIERE.K_ENTRYRELATED` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__K_ENTRYRELATED.sql` |
@@ -26,36 +28,36 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `K_ENTRY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | [ADEMPIERE.K_ENTRYRELATED.K_ENTRY_ID](../../../source/tables/adempiere.k_entryrelated.md) | `latest."k_entry_id"` |
-| `K_ENTRYRELATED_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | [ADEMPIERE.K_ENTRYRELATED.K_ENTRYRELATED_ID](../../../source/tables/adempiere.k_entryrelated.md) | `latest."k_entryrelated_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.K_ENTRYRELATED.AD_CLIENT_ID](../../../source/tables/adempiere.k_entryrelated.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.K_ENTRYRELATED.AD_ORG_ID](../../../source/tables/adempiere.k_entryrelated.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.K_ENTRYRELATED.ISACTIVE](../../../source/tables/adempiere.k_entryrelated.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_ENTRYRELATED.CREATED](../../../source/tables/adempiere.k_entryrelated.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_ENTRYRELATED.CREATEDBY](../../../source/tables/adempiere.k_entryrelated.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_ENTRYRELATED.UPDATED](../../../source/tables/adempiere.k_entryrelated.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_ENTRYRELATED.UPDATEDBY](../../../source/tables/adempiere.k_entryrelated.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  |  | [ADEMPIERE.K_ENTRYRELATED.NAME](../../../source/tables/adempiere.k_entryrelated.md) | `latest."name"` |
-| `K_ENTRYRELATED_UU` | `varchar` |  |  | [ADEMPIERE.K_ENTRYRELATED.K_ENTRYRELATED_UU](../../../source/tables/adempiere.k_entryrelated.md) | `latest."k_entryrelated_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `K_ENTRY_ID` | `bigint` | not_null, relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | [ADEMPIERE.K_ENTRYRELATED.K_ENTRY_ID](../../../source/data-model/k/k_entryrelated.md) | `latest."k_entry_id"` |
+| `K_ENTRYRELATED_ID` | `bigint` | not_null, relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | [ADEMPIERE.K_ENTRYRELATED.K_ENTRYRELATED_ID](../../../source/data-model/k/k_entryrelated.md) | `latest."k_entryrelated_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.K_ENTRYRELATED.AD_CLIENT_ID](../../../source/data-model/k/k_entryrelated.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.K_ENTRYRELATED.AD_ORG_ID](../../../source/data-model/k/k_entryrelated.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.K_ENTRYRELATED.ISACTIVE](../../../source/data-model/k/k_entryrelated.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_ENTRYRELATED.CREATED](../../../source/data-model/k/k_entryrelated.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.K_ENTRYRELATED.CREATEDBY](../../../source/data-model/k/k_entryrelated.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_ENTRYRELATED.UPDATED](../../../source/data-model/k/k_entryrelated.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.K_ENTRYRELATED.UPDATEDBY](../../../source/data-model/k/k_entryrelated.md) | `latest."updatedby"` |
+| `NAME` | `varchar` |  | [ADEMPIERE.K_ENTRYRELATED.NAME](../../../source/data-model/k/k_entryrelated.md) | `latest."name"` |
+| `K_ENTRYRELATED_UU` | `varchar` |  | [ADEMPIERE.K_ENTRYRELATED.K_ENTRYRELATED_UU](../../../source/data-model/k/k_entryrelated.md) | `latest."k_entryrelated_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (K_ENTRY_ID, K_ENTRYRELATED_ID) | primary-key | the source's primary key | — |
-| `K_ENTRY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `K_ENTRY_ID` | relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | foreign-key | foreign key KENTRY_KENTRYRELATED | — |
-| `K_ENTRYRELATED_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `K_ENTRYRELATED_ID` | relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | foreign-key | foreign key KENTRY_KENTRYRELATEDID | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (K_ENTRY_ID, K_ENTRYRELATED_ID) | primary-key | the source's primary key |
+| `K_ENTRY_ID` | not_null | not-null | the source column is NOT NULL |
+| `K_ENTRY_ID` | relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | foreign-key | foreign key KENTRY_KENTRYRELATED |
+| `K_ENTRYRELATED_ID` | not_null | not-null | the source column is NOT NULL |
+| `K_ENTRYRELATED_ID` | relationships → ADEMPIERE__K_ENTRY."K_ENTRY_ID" | foreign-key | foreign key KENTRY_KENTRYRELATEDID |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

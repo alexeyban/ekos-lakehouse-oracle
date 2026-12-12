@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.f9bc62
+version: 2.6c3649
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ASP_FIELD
@@ -22,22 +22,22 @@ Application model: `org.compiere.model.X_ASP_Field`, access level 4 - System.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_field_id` | numeric(10,0) |  | yes | Field | [AD_FIELD](../../../source/data-model/ad/ad_field.md) |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `asp_status` | character(1) |  | yes | ASP Status |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `asp_field_id` | numeric(10,0) | PK | yes | ASP Field |  |  |  |
-| `asp_tab_id` | numeric(10,0) |  |  | ASP Tab | [ASP_TAB](../../../source/data-model/asp/asp_tab.md) |  |  |
-| `asp_field_uu` | character varying(36) |  |  | ASP_Field_UU |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_field_id` | Field | numeric(10,0) | → [AD_FIELD](../../../source/data-model/ad/ad_field.md) | yes |  | Field on a database table |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `asp_status` | ASP Status | character(1) |  | yes | `H` Hide, `S` Show, `U` Undefined | ASP Status; default `'U'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `asp_field_id` | ASP Field | numeric(10,0) | PK | yes |  | ASP Field |
+| `asp_tab_id` | ASP Tab | numeric(10,0) | → [ASP_TAB](../../../source/data-model/asp/asp_tab.md) |  |  | ASP Tab |
+| `asp_field_uu` | ASP_Field_UU | character varying(36) |  |  |  | ASP_Field_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -63,6 +63,16 @@ erDiagram
   AD_FIELD ||--o{ ASP_FIELD : ""
   ASP_TAB ||--o{ ASP_FIELD : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `ASP_STATUS` | `H` | Hide |
+| `ASP_STATUS` | `S` | Show |
+| `ASP_STATUS` | `U` | Undefined |
 
 ## How it changes
 
@@ -103,8 +113,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2014-04-17T15:00 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 | 2014-04-17T15:00 | i2.0 | `modify_column` | updated | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.asp_field.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

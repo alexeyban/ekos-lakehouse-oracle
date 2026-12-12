@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.8e778a
+version: 2.ae785a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_INVOICEPAYSCHEDULE
@@ -22,28 +22,28 @@ Application model: `org.compiere.model.X_C_InvoicePaySchedule`, access level 1 -
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_invoicepayschedule_id` | numeric(10,0) | PK | yes | Invoice Payment Schedule |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_invoice_id` | numeric(10,0) |  | yes | Invoice | [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  |
-| `c_payschedule_id` | numeric(10,0) |  |  | Payment Schedule | [C_PAYSCHEDULE](../../../source/data-model/c/c_payschedule.md) |  |  |
-| `duedate` | timestamp without time zone |  | yes | Due Date |  |  |  |
-| `dueamt` | numeric |  | yes | Amount due |  |  |  |
-| `discountdate` | timestamp without time zone |  | yes | Discount Date |  |  |  |
-| `discountamt` | numeric |  | yes | Discount Amount |  |  |  |
-| `isvalid` | character(1) |  | yes | Valid |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `c_invoicepayschedule_uu` | character varying(36) |  |  | C_InvoicePaySchedule_UU |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_invoicepayschedule_id` | Invoice Payment Schedule | numeric(10,0) | PK | yes |  | Invoice Payment Schedule |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `c_invoice_id` | Invoice | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) | yes |  | Invoice Identifier |
+| `c_payschedule_id` | Payment Schedule | numeric(10,0) | → [C_PAYSCHEDULE](../../../source/data-model/c/c_payschedule.md) |  |  | Payment Schedule Template |
+| `duedate` | Due Date | timestamp without time zone |  | yes |  | Date when the payment is due |
+| `dueamt` | Amount due | numeric |  | yes |  | Amount of the payment due; default `0` |
+| `discountdate` | Discount Date | timestamp without time zone |  | yes |  | Last Date for payments with discount |
+| `discountamt` | Discount Amount | numeric |  | yes |  | Calculated amount of discount; default `0` |
+| `isvalid` | Valid | character(1) |  | yes | `Y` yes, `N` no | Element is valid; default `'N'::bpchar` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `processed` | Processed | character(1) |  | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `c_invoicepayschedule_uu` | C_InvoicePaySchedule_UU | character varying(36) |  |  |  | C_InvoicePaySchedule_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -86,18 +86,20 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| routine | [InvoiceopenToDate](../../../source/logic/invoiceopentodate.md) | read |  |  |
-| routine | `c_invoice_v` | read |  |  |
-| routine | [invoiceDiscount](../../../source/logic/invoicediscount.md) | read |  |  |
-| routine | [invoiceOpen](../../../source/logic/invoiceopen.md) | read |  |  |
-| routine | [invoiceopen](../../../source/logic/invoiceopen.md) | read |  |  |
-| routine | `rv_bpartneropen` | read |  |  |
-| routine | `rv_openitem` | read |  |  |
-| routine | `rv_openitemtodate` | read |  |  |
+declared: read (all 10 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.process` |
+| routine | [InvoiceopenToDate](../../../source/logic/invoiceopentodate.md) |
+| routine | `c_invoice_v` |
+| routine | [invoiceDiscount](../../../source/logic/invoicediscount.md) |
+| routine | [invoiceOpen](../../../source/logic/invoiceopen.md) |
+| routine | [invoiceopen](../../../source/logic/invoiceopen.md) |
+| routine | `rv_bpartneropen` |
+| routine | `rv_openitem` |
+| routine | `rv_openitemtodate` |
 
 ## Schema history
 
@@ -115,8 +117,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_invoicepayschedule.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

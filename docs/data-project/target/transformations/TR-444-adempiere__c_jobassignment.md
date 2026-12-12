@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.f5657d
+version: 2.2f1dea
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-444 ADEMPIERE__C_JOBASSIGNMENT
 
+How `silver_ADEMPIERE.C_JOBASSIGNMENT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-444 |
-| Input | `bronze_idem_ADEMPIERE.C_JOBASSIGNMENT` (from [ADEMPIERE.C_JOBASSIGNMENT](../../source/tables/adempiere.c_jobassignment.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_JOBASSIGNMENT` (from [ADEMPIERE.C_JOBASSIGNMENT](../../source/data-model/c/c_jobassignment.md)) |
 | Output | `silver_ADEMPIERE.C_JOBASSIGNMENT` — [model page](../../target/silver/tables/adempiere__c_jobassignment.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,10 +45,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1296 | `silver_ADEMPIERE.C_JOBASSIGNMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `C_JOBASSIGNMENT_ID`, `C_JOB_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY`, `VALIDFROM` never NULL. | not_null (11 columns): not run 11 |
-| CON-2140 | `silver_ADEMPIERE.C_JOBASSIGNMENT` has one row per `C_JOBASSIGNMENT_ID`. | unique: not run |
-| CON-4208 | `ADEMPIERE__C_JOBASSIGNMENT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-4209 | `ADEMPIERE__C_JOBASSIGNMENT`.`C_JOB_ID` references ADEMPIERE__C_JOB."C_JOB_ID". | relationships → ADEMPIERE__C_JOB."C_JOB_ID": not run |
+| CON-1837 | `silver_ADEMPIERE.C_JOBASSIGNMENT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `C_JOBASSIGNMENT_ID`, `C_JOB_ID`, `ISACTIVE`, `UPDATED`, `UPDATEDBY`, `VALIDFROM` never NULL. | not_null (11 columns): not run 11 |
+| CON-2681 | `silver_ADEMPIERE.C_JOBASSIGNMENT` has one row per `C_JOBASSIGNMENT_ID`. | unique: not run |
+| CON-4749 | `ADEMPIERE__C_JOBASSIGNMENT`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-4750 | `ADEMPIERE__C_JOBASSIGNMENT`.`C_JOB_ID` references ADEMPIERE__C_JOB."C_JOB_ID". | relationships → ADEMPIERE__C_JOB."C_JOB_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_jobassignment-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

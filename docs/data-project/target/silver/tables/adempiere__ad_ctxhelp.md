@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c3268b
+version: 2.63796e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_CTXHELP
 
+The silver table `silver_ADEMPIERE.AD_CTXHELP` holds the source table `ADEMPIERE.AD_CTXHELP` cleaned and typed for use: 19 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_CTXHELP](../../../source/tables/adempiere.ad_ctxhelp.md) |
+| Source | [ADEMPIERE.AD_CTXHELP](../../../source/data-model/ad/ad_ctxhelp.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_CTXHELP` |
 | Relation | `silver_ADEMPIERE.AD_CTXHELP` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_CTXHELP.sql` |
@@ -26,43 +28,43 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_CTXHELP.AD_CLIENT_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_client_id"` |
-| `AD_CTXHELP_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_CTXHELP.AD_CTXHELP_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_ctxhelp_id"` |
-| `AD_CTXHELP_UU` | `varchar` |  |  | [ADEMPIERE.AD_CTXHELP.AD_CTXHELP_UU](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_ctxhelp_uu"` |
-| `AD_FORM_ID` | `bigint` |  |  | [ADEMPIERE.AD_CTXHELP.AD_FORM_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_form_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_CTXHELP.AD_ORG_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_org_id"` |
-| `AD_PROCESS_ID` | `bigint` |  |  | [ADEMPIERE.AD_CTXHELP.AD_PROCESS_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_process_id"` |
-| `AD_TAB_ID` | `bigint` |  |  | [ADEMPIERE.AD_CTXHELP.AD_TAB_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_tab_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_CTXHELP.CREATED](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_CTXHELP.CREATEDBY](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."createdby"` |
-| `CTXTYPE` | `varchar` |  | accepted_values ['A', 'F', 'H', 'I', 'K', 'N', 'P', 'T', 'W'] | [ADEMPIERE.AD_CTXHELP.CTXTYPE](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ctxtype"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_CTXHELP.DESCRIPTION](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."description"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_CTXHELP.ISACTIVE](../../../source/tables/adempiere.ad_ctxhelp.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_CTXHELP.NAME](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."name"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_CTXHELP.UPDATED](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_CTXHELP.UPDATEDBY](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."updatedby"` |
-| `AD_INFOWINDOW_ID` | `bigint` |  |  | [ADEMPIERE.AD_CTXHELP.AD_INFOWINDOW_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_infowindow_id"` |
-| `AD_WORKFLOW_ID` | `bigint` |  |  | [ADEMPIERE.AD_CTXHELP.AD_WORKFLOW_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_workflow_id"` |
-| `AD_TASK_ID` | `bigint` |  |  | [ADEMPIERE.AD_CTXHELP.AD_TASK_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_task_id"` |
-| `AD_TABLE_ID` | `bigint` |  |  | [ADEMPIERE.AD_CTXHELP.AD_TABLE_ID](../../../source/tables/adempiere.ad_ctxhelp.md) | `latest."ad_table_id"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_CTXHELP.AD_CLIENT_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_client_id"` |
+| `AD_CTXHELP_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_CTXHELP.AD_CTXHELP_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_ctxhelp_id"` |
+| `AD_CTXHELP_UU` | `varchar` |  | [ADEMPIERE.AD_CTXHELP.AD_CTXHELP_UU](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_ctxhelp_uu"` |
+| `AD_FORM_ID` | `bigint` |  | [ADEMPIERE.AD_CTXHELP.AD_FORM_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_form_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_CTXHELP.AD_ORG_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_org_id"` |
+| `AD_PROCESS_ID` | `bigint` |  | [ADEMPIERE.AD_CTXHELP.AD_PROCESS_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_process_id"` |
+| `AD_TAB_ID` | `bigint` |  | [ADEMPIERE.AD_CTXHELP.AD_TAB_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_tab_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_CTXHELP.CREATED](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_CTXHELP.CREATEDBY](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."createdby"` |
+| `CTXTYPE` | `varchar` | accepted values `A` All, `F` Form, `H` Home, `I` Info, `K` Task, `N` Node, `P` Process, `T` Tab, `W` Workflow | [ADEMPIERE.AD_CTXHELP.CTXTYPE](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ctxtype"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_CTXHELP.DESCRIPTION](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."description"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_CTXHELP.ISACTIVE](../../../source/data-model/ad/ad_ctxhelp.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_CTXHELP.NAME](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."name"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_CTXHELP.UPDATED](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_CTXHELP.UPDATEDBY](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."updatedby"` |
+| `AD_INFOWINDOW_ID` | `bigint` |  | [ADEMPIERE.AD_CTXHELP.AD_INFOWINDOW_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_infowindow_id"` |
+| `AD_WORKFLOW_ID` | `bigint` |  | [ADEMPIERE.AD_CTXHELP.AD_WORKFLOW_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_workflow_id"` |
+| `AD_TASK_ID` | `bigint` |  | [ADEMPIERE.AD_CTXHELP.AD_TASK_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_task_id"` |
+| `AD_TABLE_ID` | `bigint` |  | [ADEMPIERE.AD_CTXHELP.AD_TABLE_ID](../../../source/data-model/ad/ad_ctxhelp.md) | `latest."ad_table_id"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CTXHELP_ID` | unique | primary-key | the source's primary key | — |
-| `AD_CTXHELP_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CTXTYPE` | accepted_values ['A', 'F', 'H', 'I', 'K', 'N', 'P', 'T', 'W'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CTXHELP_ID` | unique | primary-key | the source's primary key |
+| `AD_CTXHELP_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CTXTYPE` | accepted values `A` All, `F` Form, `H` Home, `I` Info, `K` Task, `N` Node, `P` Process, `T` Tab, `W` Workflow | code-list | the application model's list (code-declared; the dictionary can add values) |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8c1f8d
+version: 2.3f02a5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_POSTIT
 
+The silver table `silver_ADEMPIERE.AD_POSTIT` holds the source table `ADEMPIERE.AD_POSTIT` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_POSTIT](../../../source/tables/adempiere.ad_postit.md) |
+| Source | [ADEMPIERE.AD_POSTIT](../../../source/data-model/ad/ad_postit.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_POSTIT` |
 | Relation | `silver_ADEMPIERE.AD_POSTIT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_POSTIT.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_POSTIT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_POSTIT.AD_POSTIT_ID](../../../source/tables/adempiere.ad_postit.md) | `latest."ad_postit_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_POSTIT.AD_CLIENT_ID](../../../source/tables/adempiere.ad_postit.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_POSTIT.AD_ORG_ID](../../../source/tables/adempiere.ad_postit.md) | `latest."ad_org_id"` |
-| `AD_TABLE_ID` | `bigint` |  | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_POSTIT.AD_TABLE_ID](../../../source/tables/adempiere.ad_postit.md) | `latest."ad_table_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_POSTIT.CREATED](../../../source/tables/adempiere.ad_postit.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_POSTIT.CREATEDBY](../../../source/tables/adempiere.ad_postit.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_POSTIT.ISACTIVE](../../../source/tables/adempiere.ad_postit.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `TEXT` | `varchar` |  |  | [ADEMPIERE.AD_POSTIT.TEXT](../../../source/tables/adempiere.ad_postit.md) | `latest."text"` |
-| `RECORD_ID` | `bigint` |  |  | [ADEMPIERE.AD_POSTIT.RECORD_ID](../../../source/tables/adempiere.ad_postit.md) | `latest."record_id"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_POSTIT.UPDATED](../../../source/tables/adempiere.ad_postit.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_POSTIT.UPDATEDBY](../../../source/tables/adempiere.ad_postit.md) | `latest."updatedby"` |
-| `AD_POSTIT_UU` | `varchar` |  |  | [ADEMPIERE.AD_POSTIT.AD_POSTIT_UU](../../../source/tables/adempiere.ad_postit.md) | `latest."ad_postit_uu"` |
-| `RECORD_UU` | `varchar` |  |  | [ADEMPIERE.AD_POSTIT.RECORD_UU](../../../source/tables/adempiere.ad_postit.md) | `latest."record_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_POSTIT_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_POSTIT.AD_POSTIT_ID](../../../source/data-model/ad/ad_postit.md) | `latest."ad_postit_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_POSTIT.AD_CLIENT_ID](../../../source/data-model/ad/ad_postit.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_POSTIT.AD_ORG_ID](../../../source/data-model/ad/ad_postit.md) | `latest."ad_org_id"` |
+| `AD_TABLE_ID` | `bigint` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_POSTIT.AD_TABLE_ID](../../../source/data-model/ad/ad_postit.md) | `latest."ad_table_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_POSTIT.CREATED](../../../source/data-model/ad/ad_postit.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_POSTIT.CREATEDBY](../../../source/data-model/ad/ad_postit.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_POSTIT.ISACTIVE](../../../source/data-model/ad/ad_postit.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `TEXT` | `varchar` |  | [ADEMPIERE.AD_POSTIT.TEXT](../../../source/data-model/ad/ad_postit.md) | `latest."text"` |
+| `RECORD_ID` | `bigint` |  | [ADEMPIERE.AD_POSTIT.RECORD_ID](../../../source/data-model/ad/ad_postit.md) | `latest."record_id"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_POSTIT.UPDATED](../../../source/data-model/ad/ad_postit.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_POSTIT.UPDATEDBY](../../../source/data-model/ad/ad_postit.md) | `latest."updatedby"` |
+| `AD_POSTIT_UU` | `varchar` |  | [ADEMPIERE.AD_POSTIT.AD_POSTIT_UU](../../../source/data-model/ad/ad_postit.md) | `latest."ad_postit_uu"` |
+| `RECORD_UU` | `varchar` |  | [ADEMPIERE.AD_POSTIT.RECORD_UU](../../../source/data-model/ad/ad_postit.md) | `latest."record_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_POSTIT_ID` | unique | primary-key | the source's primary key | — |
-| `AD_POSTIT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADPOSTIT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADPOSTIT | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADPOSTIT | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADPOSTIT | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADPOSTIT | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_POSTIT_ID` | unique | primary-key | the source's primary key |
+| `AD_POSTIT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key ADCLIENT_ADPOSTIT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_ADPOSTIT |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADPOSTIT |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key CREATEDBY_ADPOSTIT |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key UPDATEDBY_ADPOSTIT |
 
 ## SQL
 

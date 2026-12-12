@@ -6,11 +6,11 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.c95b53
+version: 2.7fded8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # category_region_sales
@@ -57,10 +57,10 @@ monthly sales by product category and region for completed orders, last two year
 
 | Column | From source | Transform |
 |---|---|---|
-| `month` | [ADEMPIERE.C_ORDER.DATEORDERED](../../../source/tables/adempiere.c_order.md) | `DATE_TRUNC('MONTH', "c_order"."dateordered")` |
-| `product_category` | [ADEMPIERE.M_PRODUCT_CATEGORY.NAME](../../../source/tables/adempiere.m_product_category.md) | `"m_product_category"."name"` |
-| `region` | [ADEMPIERE.C_REGION.NAME](../../../source/tables/adempiere.c_region.md) | `"c_region"."name"` |
-| `sales` | [ADEMPIERE.C_ORDERLINE.LINENETAMT](../../../source/tables/adempiere.c_orderline.md) | `SUM("c_orderline"."linenetamt")` |
+| `month` | [ADEMPIERE.C_ORDER.DATEORDERED](../../../source/data-model/c/c_order.md) | `DATE_TRUNC('MONTH', "c_order"."dateordered")` |
+| `product_category` | [ADEMPIERE.M_PRODUCT_CATEGORY.NAME](../../../source/data-model/m/m_product_category.md) | `"m_product_category"."name"` |
+| `region` | [ADEMPIERE.C_REGION.NAME](../../../source/data-model/c/c_region.md) | `"c_region"."name"` |
+| `sales` | [ADEMPIERE.C_ORDERLINE.LINENETAMT](../../../source/data-model/c/c_orderline.md) | `SUM("c_orderline"."linenetamt")` |
 
 ```mermaid
 flowchart LR
@@ -115,8 +115,7 @@ where "C_ORDER"."DOCSTATUS" = 'CO'
 group by date_trunc('month', "C_ORDER"."DATEORDERED"), "M_PRODUCT_CATEGORY"."NAME", "C_REGION"."NAME"
 ```
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="gold-category_region_sales" -->
-_Known limitations, refresh expectations and consumers of this mart._
+<!-- Known limitations, refresh expectations and consumers of this mart. -->
 <!-- /ekos:manual -->

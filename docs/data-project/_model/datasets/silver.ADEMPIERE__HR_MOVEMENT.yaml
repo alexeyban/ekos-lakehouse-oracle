@@ -101,7 +101,7 @@ columns:
   - T
   rules:
   - id: DQ-11378
-    expression: COLUMNTYPE IN ('A', 'D', 'Q', 'T')
+    expression: COLUMNTYPE is one of A Amount, D Date, Q Quantity, T Text
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.COLUMNTYPE
@@ -566,7 +566,7 @@ columns:
   - N
   rules:
   - id: DQ-11373
-    expression: ACCOUNTSIGN IN ('C', 'D', 'N')
+    expression: ACCOUNTSIGN is one of C Credit, D Debit, N Natural
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.HR_MOVEMENT.ACCOUNTSIGN

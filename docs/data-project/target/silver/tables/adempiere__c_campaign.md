@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.0139d3
+version: 2.31c097
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_CAMPAIGN
 
+The silver table `silver_ADEMPIERE.C_CAMPAIGN` holds the source table `ADEMPIERE.C_CAMPAIGN` cleaned and typed for use: 17 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_CAMPAIGN](../../../source/tables/adempiere.c_campaign.md) |
+| Source | [ADEMPIERE.C_CAMPAIGN](../../../source/data-model/c/c_campaign.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_CAMPAIGN` |
 | Relation | `silver_ADEMPIERE.C_CAMPAIGN` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_CAMPAIGN.sql` |
@@ -26,44 +28,44 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_CAMPAIGN_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_CAMPAIGN.C_CAMPAIGN_ID](../../../source/tables/adempiere.c_campaign.md) | `latest."c_campaign_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CAMPAIGN.AD_CLIENT_ID](../../../source/tables/adempiere.c_campaign.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_CAMPAIGN.AD_ORG_ID](../../../source/tables/adempiere.c_campaign.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_CAMPAIGN.ISACTIVE](../../../source/tables/adempiere.c_campaign.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CAMPAIGN.CREATED](../../../source/tables/adempiere.c_campaign.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CAMPAIGN.CREATEDBY](../../../source/tables/adempiere.c_campaign.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_CAMPAIGN.UPDATED](../../../source/tables/adempiere.c_campaign.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_CAMPAIGN.UPDATEDBY](../../../source/tables/adempiere.c_campaign.md) | `latest."updatedby"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.C_CAMPAIGN.VALUE](../../../source/tables/adempiere.c_campaign.md) | `latest."value"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_CAMPAIGN.NAME](../../../source/tables/adempiere.c_campaign.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_CAMPAIGN.DESCRIPTION](../../../source/tables/adempiere.c_campaign.md) | `latest."description"` |
-| `C_CHANNEL_ID` | `bigint` |  | relationships → ADEMPIERE__C_CHANNEL."C_CHANNEL_ID" | [ADEMPIERE.C_CAMPAIGN.C_CHANNEL_ID](../../../source/tables/adempiere.c_campaign.md) | `latest."c_channel_id"` |
-| `STARTDATE` | `timestamp(6)` |  |  | [ADEMPIERE.C_CAMPAIGN.STARTDATE](../../../source/tables/adempiere.c_campaign.md) | `latest."startdate"` |
-| `ENDDATE` | `timestamp(6)` |  |  | [ADEMPIERE.C_CAMPAIGN.ENDDATE](../../../source/tables/adempiere.c_campaign.md) | `latest."enddate"` |
-| `COSTS` | `decimal(38,0)` |  | not_null | [ADEMPIERE.C_CAMPAIGN.COSTS](../../../source/tables/adempiere.c_campaign.md) | `latest."costs"` |
-| `ISSUMMARY` | `boolean` |  | not_null | [ADEMPIERE.C_CAMPAIGN.ISSUMMARY](../../../source/tables/adempiere.c_campaign.md) | `CASE latest."issummary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `C_CAMPAIGN_UU` | `varchar` |  |  | [ADEMPIERE.C_CAMPAIGN.C_CAMPAIGN_UU](../../../source/tables/adempiere.c_campaign.md) | `latest."c_campaign_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_CAMPAIGN_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_CAMPAIGN.C_CAMPAIGN_ID](../../../source/data-model/c/c_campaign.md) | `latest."c_campaign_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_CAMPAIGN.AD_CLIENT_ID](../../../source/data-model/c/c_campaign.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_CAMPAIGN.AD_ORG_ID](../../../source/data-model/c/c_campaign.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_CAMPAIGN.ISACTIVE](../../../source/data-model/c/c_campaign.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CAMPAIGN.CREATED](../../../source/data-model/c/c_campaign.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CAMPAIGN.CREATEDBY](../../../source/data-model/c/c_campaign.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_CAMPAIGN.UPDATED](../../../source/data-model/c/c_campaign.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_CAMPAIGN.UPDATEDBY](../../../source/data-model/c/c_campaign.md) | `latest."updatedby"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.C_CAMPAIGN.VALUE](../../../source/data-model/c/c_campaign.md) | `latest."value"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_CAMPAIGN.NAME](../../../source/data-model/c/c_campaign.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_CAMPAIGN.DESCRIPTION](../../../source/data-model/c/c_campaign.md) | `latest."description"` |
+| `C_CHANNEL_ID` | `bigint` | relationships → ADEMPIERE__C_CHANNEL."C_CHANNEL_ID" | [ADEMPIERE.C_CAMPAIGN.C_CHANNEL_ID](../../../source/data-model/c/c_campaign.md) | `latest."c_channel_id"` |
+| `STARTDATE` | `timestamp(6)` |  | [ADEMPIERE.C_CAMPAIGN.STARTDATE](../../../source/data-model/c/c_campaign.md) | `latest."startdate"` |
+| `ENDDATE` | `timestamp(6)` |  | [ADEMPIERE.C_CAMPAIGN.ENDDATE](../../../source/data-model/c/c_campaign.md) | `latest."enddate"` |
+| `COSTS` | `decimal(38,0)` | not_null | [ADEMPIERE.C_CAMPAIGN.COSTS](../../../source/data-model/c/c_campaign.md) | `latest."costs"` |
+| `ISSUMMARY` | `boolean` | not_null | [ADEMPIERE.C_CAMPAIGN.ISSUMMARY](../../../source/data-model/c/c_campaign.md) | `CASE latest."issummary" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `C_CAMPAIGN_UU` | `varchar` |  | [ADEMPIERE.C_CAMPAIGN.C_CAMPAIGN_UU](../../../source/data-model/c/c_campaign.md) | `latest."c_campaign_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_CAMPAIGN_ID` | unique | primary-key | the source's primary key | — |
-| `C_CAMPAIGN_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CHANNEL_ID` | relationships → ADEMPIERE__C_CHANNEL."C_CHANNEL_ID" | foreign-key | foreign key CCHANNEL_CCAMPAIGN | — |
-| `COSTS` | not_null | not-null | the source column is NOT NULL | — |
-| `ISSUMMARY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_CAMPAIGN_ID` | unique | primary-key | the source's primary key |
+| `C_CAMPAIGN_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `C_CHANNEL_ID` | relationships → ADEMPIERE__C_CHANNEL."C_CHANNEL_ID" | foreign-key | foreign key CCHANNEL_CCAMPAIGN |
+| `COSTS` | not_null | not-null | the source column is NOT NULL |
+| `ISSUMMARY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

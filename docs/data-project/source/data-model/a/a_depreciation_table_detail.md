@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.bbaaa5
+version: 2.bb144f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_DEPRECIATION_TABLE_DETAIL
@@ -22,24 +22,26 @@ Application model: `org.compiere.model.X_A_Depreciation_Table_Detail`, access le
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_depreciation_table_detail_id` | numeric(10,0) | PK | yes | Depreciation Table Detail |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `a_period` | numeric(10,0) |  | yes | Asset Period |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `a_table_rate_type` | character varying(2) |  |  | Type |  |  |  |
-| `a_depreciation_rate` | numeric |  | yes | Rate |  |  |  |
-| `a_depreciation_table_code` | character varying(20) |  | yes | Depreciation Code |  |  |  |
-| `a_depreciation_table_detail_uu` | character varying(36) |  |  | A_Depreciation_Table_Detail_UU |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `a_depreciation_table_detail_id` | Depreciation Table Detail | numeric(10,0) | yes |  | Depreciation Table Detail |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `a_period` | Asset Period | numeric(10,0) | yes |  | Asset Period |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `statement_timestamp()` |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `processed` | Processed | character(1) | yes | `Y` yes, `N` no | The document has been processed |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `a_table_rate_type` | Type | character varying(2) |  | `AM` Amount, `RT` Rate | Type; default `'RT'::character varying` |
+| `a_depreciation_rate` | Rate | numeric | yes |  | Rate |
+| `a_depreciation_table_code` | Depreciation Code | character varying(20) | yes |  | Depreciation Code |
+| `a_depreciation_table_detail_uu` | A_Depreciation_Table_Detail_UU | character varying(36) |  |  | A_Depreciation_Table_Detail_UU; default `NULL::character varying` |
+
+key is given for 1 of 14 rows only: `a_depreciation_table_detail_id` (PK).
 
 ## Check constraints
 
@@ -57,6 +59,15 @@ _None._
 **Declared — referenced by**
 
 _None._
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_TABLE_RATE_TYPE` | `AM` | Amount |
+| `A_TABLE_RATE_TYPE` | `RT` | Rate |
 
 ## How it changes
 
@@ -88,8 +99,7 @@ _None._
 | 2014-05-02T10:09 | i2.0 | `modify_column` | created | IDEMPIERE-709 |
 | 2014-05-02T10:09 | i2.0 | `modify_column` | updated | IDEMPIERE-709 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_depreciation_table_detail.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

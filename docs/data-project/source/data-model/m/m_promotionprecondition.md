@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.22b984
+version: 2.5f929d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_PROMOTIONPRECONDITION
@@ -20,31 +20,31 @@ Area [M](../../../source/data-model/m/index.md) · class **business** (proposed)
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `c_bp_group_id` | numeric(10,0) |  |  |  |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  |  |  |  |  |
-| `created` | timestamp without time zone |  | yes |  |  |  |  |
-| `createdby` | numeric(10,0) |  | yes |  |  |  |  |
-| `enddate` | timestamp without time zone |  |  |  |  |  |  |
-| `isactive` | character(1) |  | yes |  |  |  |  |
-| `m_pricelist_id` | numeric(10,0) |  |  |  |  |  |  |
-| `m_promotionprecondition_id` | numeric(10,0) | PK | yes |  |  |  |  |
-| `m_promotion_id` | numeric(10,0) |  | yes |  |  |  |  |
-| `m_warehouse_id` | numeric(10,0) |  |  |  |  |  |  |
-| `promotioncode` | character varying(30) |  |  |  |  |  |  |
-| `promotioncounter` | numeric(10,0) |  |  |  |  |  |  |
-| `promotionusagelimit` | numeric(10,0) |  |  |  |  |  |  |
-| `seqno` | numeric(10,0) |  | yes |  |  |  |  |
-| `startdate` | timestamp without time zone |  | yes |  |  |  |  |
-| `updated` | timestamp without time zone |  | yes |  |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes |  |  |  |  |
-| `c_activity_id` | numeric(10,0) |  |  |  |  |  |  |
-| `m_promotionprecondition_uu` | character varying(36) |  |  |  |  |  |  |
+21 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | type | key | required | notes |
+|---|---|---|---|---|
+| `ad_client_id` | numeric(10,0) |  | yes | default `NULL::numeric` |
+| `ad_org_id` | numeric(10,0) |  | yes | default `NULL::numeric` |
+| `c_bp_group_id` | numeric(10,0) | → [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) |  |  |
+| `c_bpartner_id` | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
+| `created` | timestamp without time zone |  | yes | default `statement_timestamp()` |
+| `createdby` | numeric(10,0) |  | yes |  |
+| `enddate` | timestamp without time zone |  |  |  |
+| `isactive` | character(1) |  | yes | default `'Y'::bpchar` |
+| `m_pricelist_id` | numeric(10,0) | → [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) |  |  |
+| `m_promotionprecondition_id` | numeric(10,0) | PK | yes |  |
+| `m_promotion_id` | numeric(10,0) | → [M_PROMOTION](../../../source/data-model/m/m_promotion.md) | yes |  |
+| `m_warehouse_id` | numeric(10,0) | → [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) |  |  |
+| `promotioncode` | character varying(30) |  |  |  |
+| `promotioncounter` | numeric(10,0) |  |  | default `0` |
+| `promotionusagelimit` | numeric(10,0) |  |  | default `0` |
+| `seqno` | numeric(10,0) |  | yes | default `0` |
+| `startdate` | timestamp without time zone |  | yes |  |
+| `updated` | timestamp without time zone |  | yes | default `statement_timestamp()` |
+| `updatedby` | numeric(10,0) |  | yes |  |
+| `c_activity_id` | numeric(10,0) | → [C_ACTIVITY](../../../source/data-model/c/c_activity.md) |  | default `NULL::numeric` |
+| `m_promotionprecondition_uu` | character varying(36) |  |  | default `NULL::character varying` |
 
 ## Check constraints
 
@@ -56,14 +56,16 @@ Area [M](../../../source/data-model/m/index.md) · class **business** (proposed)
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | m_promotionprecondition.c_activity_id → c_activity.c_activity_id | NO ACTION |
-| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | m_promotionprecondition.c_bpartner_id → c_bpartner.c_bpartner_id | NO ACTION |
-| [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) | m_promotionprecondition.c_bp_group_id → c_bp_group.c_bp_group_id | NO ACTION |
-| [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) | m_promotionprecondition.m_pricelist_id → m_pricelist.m_pricelist_id | NO ACTION |
-| [M_PROMOTION](../../../source/data-model/m/m_promotion.md) | m_promotionprecondition.m_promotion_id → m_promotion.m_promotion_id | NO ACTION |
-| [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | m_promotionprecondition.m_warehouse_id → m_warehouse.m_warehouse_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [C_ACTIVITY](../../../source/data-model/c/c_activity.md) | m_promotionprecondition.c_activity_id → c_activity.c_activity_id |
+| [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | m_promotionprecondition.c_bpartner_id → c_bpartner.c_bpartner_id |
+| [C_BP_GROUP](../../../source/data-model/c/c_bp_group.md) | m_promotionprecondition.c_bp_group_id → c_bp_group.c_bp_group_id |
+| [M_PRICELIST](../../../source/data-model/m/m_pricelist.md) | m_promotionprecondition.m_pricelist_id → m_pricelist.m_pricelist_id |
+| [M_PROMOTION](../../../source/data-model/m/m_promotion.md) | m_promotionprecondition.m_promotion_id → m_promotion.m_promotion_id |
+| [M_WAREHOUSE](../../../source/data-model/m/m_warehouse.md) | m_promotionprecondition.m_warehouse_id → m_warehouse.m_warehouse_id |
 
 **Declared — referenced by**
 
@@ -91,23 +93,25 @@ erDiagram
 
 28 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2020-08-04T01:00 | i7.1z | `modify_column` | M_PROMOTIONPRECONDITION_UU | IDEMPIERE-3862 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2020-08-04T01:00 | i7.1z | `modify_column` | IDEMPIERE-3862 |
+
+column is given for 1 of 15 rows only: 2020-08-04T01:00 i7.1z (M_PROMOTIONPRECONDITION_UU).
 
 ## Open conflicts
 
@@ -115,8 +119,7 @@ erDiagram
 |---|---|---|
 | `table_without_model` | `model_class` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_promotionprecondition.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

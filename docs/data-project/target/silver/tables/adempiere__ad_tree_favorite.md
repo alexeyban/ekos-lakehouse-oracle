@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.27128c
+version: 2.e9d0f1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_TREE_FAVORITE
 
+The silver table `silver_ADEMPIERE.AD_TREE_FAVORITE` holds the source table `ADEMPIERE.AD_TREE_FAVORITE` cleaned and typed for use: 10 column(s) checked by 8 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_TREE_FAVORITE](../../../source/tables/adempiere.ad_tree_favorite.md) |
+| Source | [ADEMPIERE.AD_TREE_FAVORITE](../../../source/data-model/ad/ad_tree_favorite.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_TREE_FAVORITE` |
 | Relation | `silver_ADEMPIERE.AD_TREE_FAVORITE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_TREE_FAVORITE.sql` |
@@ -26,31 +28,31 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_TREE_FAVORITE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_tree_favorite.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_TREE_FAVORITE.AD_ORG_ID](../../../source/tables/adempiere.ad_tree_favorite.md) | `latest."ad_org_id"` |
-| `AD_TREE_FAVORITE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_TREE_FAVORITE.AD_TREE_FAVORITE_ID](../../../source/tables/adempiere.ad_tree_favorite.md) | `latest."ad_tree_favorite_id"` |
-| `AD_TREE_FAVORITE_UU` | `varchar` |  |  | [ADEMPIERE.AD_TREE_FAVORITE.AD_TREE_FAVORITE_UU](../../../source/tables/adempiere.ad_tree_favorite.md) | `latest."ad_tree_favorite_uu"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TREE_FAVORITE.AD_USER_ID](../../../source/tables/adempiere.ad_tree_favorite.md) | `latest."ad_user_id"` |
-| `CREATED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_TREE_FAVORITE.CREATED](../../../source/tables/adempiere.ad_tree_favorite.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_TREE_FAVORITE.CREATEDBY](../../../source/tables/adempiere.ad_tree_favorite.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_TREE_FAVORITE.ISACTIVE](../../../source/tables/adempiere.ad_tree_favorite.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  |  | [ADEMPIERE.AD_TREE_FAVORITE.UPDATED](../../../source/tables/adempiere.ad_tree_favorite.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_TREE_FAVORITE.UPDATEDBY](../../../source/tables/adempiere.ad_tree_favorite.md) | `latest."updatedby"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_TREE_FAVORITE.AD_CLIENT_ID](../../../source/data-model/ad/ad_tree_favorite.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_TREE_FAVORITE.AD_ORG_ID](../../../source/data-model/ad/ad_tree_favorite.md) | `latest."ad_org_id"` |
+| `AD_TREE_FAVORITE_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_TREE_FAVORITE.AD_TREE_FAVORITE_ID](../../../source/data-model/ad/ad_tree_favorite.md) | `latest."ad_tree_favorite_id"` |
+| `AD_TREE_FAVORITE_UU` | `varchar` |  | [ADEMPIERE.AD_TREE_FAVORITE.AD_TREE_FAVORITE_UU](../../../source/data-model/ad/ad_tree_favorite.md) | `latest."ad_tree_favorite_uu"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_TREE_FAVORITE.AD_USER_ID](../../../source/data-model/ad/ad_tree_favorite.md) | `latest."ad_user_id"` |
+| `CREATED` | `timestamp(6)` |  | [ADEMPIERE.AD_TREE_FAVORITE.CREATED](../../../source/data-model/ad/ad_tree_favorite.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | [ADEMPIERE.AD_TREE_FAVORITE.CREATEDBY](../../../source/data-model/ad/ad_tree_favorite.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_TREE_FAVORITE.ISACTIVE](../../../source/data-model/ad/ad_tree_favorite.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` |  | [ADEMPIERE.AD_TREE_FAVORITE.UPDATED](../../../source/data-model/ad/ad_tree_favorite.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_TREE_FAVORITE.UPDATEDBY](../../../source/data-model/ad/ad_tree_favorite.md) | `latest."updatedby"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TREE_FAVORITE_ID` | unique | primary-key | the source's primary key | — |
-| `AD_TREE_FAVORITE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADTREEFAVORITE | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TREE_FAVORITE_ID` | unique | primary-key | the source's primary key |
+| `AD_TREE_FAVORITE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADTREEFAVORITE |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

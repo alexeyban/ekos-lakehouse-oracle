@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.aaa405
+version: 2.d6c266
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_FIELDGROUP
 
+The silver table `silver_ADEMPIERE.AD_FIELDGROUP` holds the source table `ADEMPIERE.AD_FIELDGROUP` cleaned and typed for use: 13 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_FIELDGROUP](../../../source/tables/adempiere.ad_fieldgroup.md) |
+| Source | [ADEMPIERE.AD_FIELDGROUP](../../../source/data-model/ad/ad_fieldgroup.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_FIELDGROUP` |
 | Relation | `silver_ADEMPIERE.AD_FIELDGROUP` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_FIELDGROUP.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_FIELDGROUP_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_FIELDGROUP.AD_FIELDGROUP_ID](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."ad_fieldgroup_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_FIELDGROUP.AD_CLIENT_ID](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_FIELDGROUP.AD_ORG_ID](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_FIELDGROUP.ISACTIVE](../../../source/tables/adempiere.ad_fieldgroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_FIELDGROUP.CREATED](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_FIELDGROUP.CREATEDBY](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_FIELDGROUP.UPDATED](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_FIELDGROUP.UPDATEDBY](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_FIELDGROUP.NAME](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."name"` |
-| `ENTITYTYPE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_FIELDGROUP.ENTITYTYPE](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."entitytype"` |
-| `FIELDGROUPTYPE` | `varchar` |  | accepted_values ['C', 'D', 'L', 'T'] | [ADEMPIERE.AD_FIELDGROUP.FIELDGROUPTYPE](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."fieldgrouptype"` |
-| `ISCOLLAPSEDBYDEFAULT` | `boolean` |  |  | [ADEMPIERE.AD_FIELDGROUP.ISCOLLAPSEDBYDEFAULT](../../../source/tables/adempiere.ad_fieldgroup.md) | `CASE latest."iscollapsedbydefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `AD_FIELDGROUP_UU` | `varchar` |  |  | [ADEMPIERE.AD_FIELDGROUP.AD_FIELDGROUP_UU](../../../source/tables/adempiere.ad_fieldgroup.md) | `latest."ad_fieldgroup_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_FIELDGROUP_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_FIELDGROUP.AD_FIELDGROUP_ID](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."ad_fieldgroup_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_FIELDGROUP.AD_CLIENT_ID](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_FIELDGROUP.AD_ORG_ID](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_FIELDGROUP.ISACTIVE](../../../source/data-model/ad/ad_fieldgroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_FIELDGROUP.CREATED](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_FIELDGROUP.CREATEDBY](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_FIELDGROUP.UPDATED](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_FIELDGROUP.UPDATEDBY](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_FIELDGROUP.NAME](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."name"` |
+| `ENTITYTYPE` | `varchar` | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_FIELDGROUP.ENTITYTYPE](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."entitytype"` |
+| `FIELDGROUPTYPE` | `varchar` | accepted values `C` Collapse, `D` Do Nothing, `L` Label, `T` Tab | [ADEMPIERE.AD_FIELDGROUP.FIELDGROUPTYPE](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."fieldgrouptype"` |
+| `ISCOLLAPSEDBYDEFAULT` | `boolean` |  | [ADEMPIERE.AD_FIELDGROUP.ISCOLLAPSEDBYDEFAULT](../../../source/data-model/ad/ad_fieldgroup.md) | `CASE latest."iscollapsedbydefault" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `AD_FIELDGROUP_UU` | `varchar` |  | [ADEMPIERE.AD_FIELDGROUP.AD_FIELDGROUP_UU](../../../source/data-model/ad/ad_fieldgroup.md) | `latest."ad_fieldgroup_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_FIELDGROUP_ID` | unique | primary-key | the source's primary key | — |
-| `AD_FIELDGROUP_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADFIELDGROUP | — |
-| `FIELDGROUPTYPE` | accepted_values ['C', 'D', 'L', 'T'] | code-list | the application model's list (code-declared; the dictionary can add values) | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_FIELDGROUP_ID` | unique | primary-key | the source's primary key |
+| `AD_FIELDGROUP_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADFIELDGROUP |
+| `FIELDGROUPTYPE` | accepted values `C` Collapse, `D` Do Nothing, `L` Label, `T` Tab | code-list | the application model's list (code-declared; the dictionary can add values) |
 
 ## SQL
 

@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.5b98c5
+version: 2.033818
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — AD (3 of 5)
@@ -113,9 +113,9 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `printname` | character varying(2000) | yes | text | Print Text | The label text to be printed on a document or correspondence. |  |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `isprinted` | character(1) | no | flag | Printed | Indicates if this document / line is printed | `Y`, `N`<br>check `isprinted = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `printareatype` | character(1) | no | text | Area | Print Area |  |
+| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `printareatype` | character(1) | no | code | Area | Print Area | `C` = Content; `F` = Footer; `H` = Header |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `seqno` | numeric(10,0) | no | number | Sequence | Method of ordering records; lowest number comes first |  |
-| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `printformattype` | character(1) | no | text | Format Type | Print Format Type |  |
+| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `printformattype` | character(1) | no | code | Format Type | Print Format Type | `F` = Field; `I` = Image; `L` = Line; `P` = Print Format; `R` = Rectangle; `S` = Script; `T` = Text |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `ad_column_id` | numeric(10,0) | yes | identifier | Column | Column in the table | → [AD_COLUMN](../../source/data-model/ad/ad_column.md) |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `ad_printformatchild_id` | numeric(10,0) | yes | identifier | Included Print Format | Print format that is included here. | → [AD_PRINTFORMAT](../../source/data-model/ad/ad_printformat.md) |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `isrelativeposition` | character(1) | no | flag | Relative Position | The item is relative positioned (not absolute) | `Y`, `N`<br>check `isrelativeposition = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -127,8 +127,8 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `maxwidth` | numeric(10,0) | no | number | Max Width | Maximum Width in 1/72 if an inch - 0 = no restriction |  |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `isheightoneline` | character(1) | no | flag | One Line Only | If selected, only one line is printed | `Y`, `N`<br>check `isheightoneline = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `maxheight` | numeric(10,0) | no | number | Max Height | Maximum Height in 1/72 if an inch - 0 = no restriction |  |
-| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `fieldalignmenttype` | character(1) | no | text | Field Alignment | Field Text Alignment |  |
-| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `linealignmenttype` | character(1) | no | text | Line Alignment | Line Alignment |  |
+| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `fieldalignmenttype` | character(1) | no | code | Field Alignment | Field Text Alignment | `B` = Block; `C` = Center; `D` = Default; `L` = Leading (left); `T` = Trailing (right) |
+| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `linealignmenttype` | character(1) | no | code | Line Alignment | Line Alignment | `C` = Center; `L` = Leading (left); `T` = Trailing (right); `X` = None |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `ad_printcolor_id` | numeric(10,0) | yes | identifier | Print Color | Color used for printing and display | → [AD_PRINTCOLOR](../../source/data-model/ad/ad_printcolor.md) |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `ad_printfont_id` | numeric(10,0) | yes | identifier | Print Font | Maintain Print Font | → [AD_PRINTFONT](../../source/data-model/ad/ad_printfont.md) |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `isorderby` | character(1) | no | flag | Order by | Include in sort order | `Y`, `N`<br>check `isorderby = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -156,10 +156,10 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `isfilledrectangle` | character(1) | no | flag | Fill Shape | Fill the shape with the color selected | `Y`, `N` |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `linewidth` | numeric(10,0) | yes | number | Line Width | Width of the lines |  |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `arcdiameter` | numeric(10,0) | yes | number | Arc Diameter | Arc Diameter for rounded Rectangles |  |
-| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `shapetype` | character(1) | yes | text | Shape Type | Type of the shape to be painted |  |
+| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `shapetype` | character(1) | yes | code | Shape Type | Type of the shape to be painted | `3` = 3D Rectangle; `N` = Normal Rectangle; `O` = Oval; `R` = Round Rectangle |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `iscentrallymaintained` | character(1) | no | flag | Centrally maintained | Information maintained in System Element table | `Y`, `N` |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `isimagefield` | character(1) | no | flag | Image Field | The image is retrieved from the data column | `Y`, `N` |
-| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `barcodetype` | character(3) | yes | text | Barcode Type | Type of barcode |  |
+| [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `barcodetype` | character(3) | yes | code | Barcode Type | Type of barcode | `28A` = Code 128 A character set; `28B` = Code 128 B character set; `28C` = Code 128 C character set; `2o9` = Codabar 2 of 7 linear; `39C` = Code 39 with Checksum; `39c` = Code 39 w/o Checksum; `3O9` = Code 39  3 of 9 linear with Checksum; `3o9` = Code 39  3 of 9 linear w/o Checksum; [and 20 more](../../source/data-model/ad/ad_printformatitem.md#codes) |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `formatpattern` | character varying(60) | yes | text | Format Pattern | The pattern used to format a number or date. |  |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `issuppressrepeats` | character(1) | no | flag | Suppress Repeats | Suppress repeated elements in column. | `Y`, `N`<br>check `issuppressrepeats = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) | `ad_printformatitem_uu` | character varying(36) | yes | text | AD_PrintFormatItem_UU | AD_PrintFormatItem_UU |  |
@@ -207,7 +207,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PRINTGRAPH](../../source/data-model/ad/ad_printgraph.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [AD_PRINTGRAPH](../../source/data-model/ad/ad_printgraph.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_PRINTGRAPH](../../source/data-model/ad/ad_printgraph.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
-| [AD_PRINTGRAPH](../../source/data-model/ad/ad_printgraph.md) | `graphtype` | character(1) | no | text | Graph Type | Type of graph to be painted |  |
+| [AD_PRINTGRAPH](../../source/data-model/ad/ad_printgraph.md) | `graphtype` | character(1) | no | code | Graph Type | Type of graph to be painted | `B` = Bar Chart; `L` = Line Chart; `P` = Pie Chart |
 | [AD_PRINTGRAPH](../../source/data-model/ad/ad_printgraph.md) | `description_printformatitem_id` | numeric(10,0) | no | identifier | Description Column | Description Column for Pie/Line/Bar Charts | → [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) |
 | [AD_PRINTGRAPH](../../source/data-model/ad/ad_printgraph.md) | `data_printformatitem_id` | numeric(10,0) | no | identifier | Data Column | Data Column for Pie and Line Charts | → [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) |
 | [AD_PRINTGRAPH](../../source/data-model/ad/ad_printgraph.md) | `data1_printformatitem_id` | numeric(10,0) | yes | identifier | Data Column 2 | Data Column for Line Charts | → [AD_PRINTFORMATITEM](../../source/data-model/ad/ad_printformatitem.md) |
@@ -255,7 +255,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PRINTLABELLINE](../../source/data-model/ad/ad_printlabelline.md) | `ad_printlabel_id` | numeric(10,0) | no | identifier | Print Label | Label Format to print | → [AD_PRINTLABEL](../../source/data-model/ad/ad_printlabel.md) |
 | [AD_PRINTLABELLINE](../../source/data-model/ad/ad_printlabelline.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_PRINTLABELLINE](../../source/data-model/ad/ad_printlabelline.md) | `seqno` | numeric(10,0) | no | number | Sequence | Method of ordering records; lowest number comes first |  |
-| [AD_PRINTLABELLINE](../../source/data-model/ad/ad_printlabelline.md) | `labelformattype` | character(1) | no | text | Label Format Type | Label Format Type |  |
+| [AD_PRINTLABELLINE](../../source/data-model/ad/ad_printlabelline.md) | `labelformattype` | character(1) | no | code | Label Format Type | Label Format Type | `F` = Field; `T` = Text |
 | [AD_PRINTLABELLINE](../../source/data-model/ad/ad_printlabelline.md) | `printname` | character varying(60) | yes | text | Print Text | The label text to be printed on a document or correspondence. |  |
 | [AD_PRINTLABELLINE](../../source/data-model/ad/ad_printlabelline.md) | `ad_column_id` | numeric(10,0) | yes | identifier | Column | Column in the table | → [AD_COLUMN](../../source/data-model/ad/ad_column.md) |
 | [AD_PRINTLABELLINE](../../source/data-model/ad/ad_printlabelline.md) | `ad_labelprinterfunction_id` | numeric(10,0) | no | identifier | Label printer Function | Function of Label Printer | → [AD_LABELPRINTERFUNCTION](../../source/data-model/ad/ad_labelprinterfunction.md) |
@@ -294,7 +294,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PRINTPAPER](../../source/data-model/ad/ad_printpaper.md) | `processing` | character(1) | yes | flag | Process Now | Process Now | `Y`, `N` |
 | [AD_PRINTPAPER](../../source/data-model/ad/ad_printpaper.md) | `sizex` | numeric | yes | number | Size X | X (horizontal) dimension size |  |
 | [AD_PRINTPAPER](../../source/data-model/ad/ad_printpaper.md) | `sizey` | numeric | yes | number | Size Y | Y (vertical) dimension size |  |
-| [AD_PRINTPAPER](../../source/data-model/ad/ad_printpaper.md) | `dimensionunits` | character(1) | yes | text | Dimension Units | Units of Dimension |  |
+| [AD_PRINTPAPER](../../source/data-model/ad/ad_printpaper.md) | `dimensionunits` | character(1) | yes | code | Dimension Units | Units of Dimension | `I` = Inch; `M` = MM |
 | [AD_PRINTPAPER](../../source/data-model/ad/ad_printpaper.md) | `ad_printpaper_uu` | character varying(36) | yes | text | AD_PrintPaper_UU | AD_PrintPaper_UU |  |
 | [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `ad_printtableformat_id` | numeric(10,0) | no | identifier | Print Table Format | Table Format in Reports |  |
 | [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
@@ -329,8 +329,8 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `imageisattached` | character(1) | yes | flag | Image attached | The image to be printed is attached to the record | `Y`, `N` |
 | [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `hdrstroke` | numeric | yes | number | Header Stroke | Width of the Header Line Stroke |  |
 | [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `linestroke` | numeric | yes | number | Line Stroke | Width of the Line Stroke |  |
-| [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `hdrstroketype` | character(1) | yes | text | Header Stroke Type | Type of the Header Line Stroke |  |
-| [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `linestroketype` | character(1) | yes | text | Line Stroke Type | Type of the Line Stroke |  |
+| [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `hdrstroketype` | character(1) | yes | code | Header Stroke Type | Type of the Header Line Stroke | `2` = Dash-Dotted Line; `D` = Dashed Line; `S` = Solid Line; `d` = Dotted Line |
+| [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `linestroketype` | character(1) | yes | code | Line Stroke Type | Type of the Line Stroke | `2` = Dash-Dotted Line; `D` = Dashed Line; `S` = Solid Line; `d` = Dotted Line |
 | [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `ispaintheaderlines` | character(1) | no | flag | Paint Header Lines | Paint Lines over/under the Header Line | `Y`, `N` |
 | [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `ad_image_id` | numeric(10,0) | yes | identifier | Image | Image or Icon | → [AD_IMAGE](../../source/data-model/ad/ad_image.md) |
 | [AD_PRINTTABLEFORMAT](../../source/data-model/ad/ad_printtableformat.md) | `ismultilineheader` | character(1) | no | flag | Multi Line Header | Print column headers on multiple lines if necessary. | `Y`, `N`<br>check `ismultilineheader = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -358,7 +358,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `help` | character varying(2000) | yes | text | Comment/Help | Comment or Hint |  |
-| [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `accesslevel` | character(1) | no | text | Data Access Level | Access Level required |  |
+| [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `accesslevel` | character(1) | no | code | Data Access Level | Access Level required | `1` = Organization; `2` = Client only; `3` = Client+Organization; `4` = System only; `6` = System+Client; `7` = All |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `entitytype` | character varying(40) | no | identifier | Entity Type | Dictionary Entity Type; Determines ownership and synchronization | → [AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md) |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `procedurename` | character varying(60) | yes | text | Procedure | Name of the Database Procedure |  |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `isreport` | character(1) | no | flag | Report | Indicates a Report record | `Y`, `N`<br>check `isreport = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -372,14 +372,14 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `ad_workflow_id` | numeric(10,0) | yes | identifier | Workflow | Workflow or combination of tasks | → [AD_WORKFLOW](../../source/data-model/ad/ad_workflow.md) |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `isbetafunctionality` | character(1) | no | flag | Beta Functionality | This functionality is considered Beta | `Y`, `N` |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `isserverprocess` | character(1) | yes | text |  |  |  |
-| [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `showhelp` | character(1) | yes | text | Show Help | Show Help |  |
+| [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `showhelp` | character(1) | yes | code | Show Help | Show Help | `A` = Ask user (for future use); `N` = Don&#039;t show help; `S` = Run silently - Take Defaults; `Y` = Show Help |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `jasperreport` | character varying(255) | yes | text | Jasper Report | Jasper Report |  |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `ad_form_id` | numeric(10,0) | yes | identifier | Special Form | Special Form | → [AD_FORM](../../source/data-model/ad/ad_form.md) |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `copyfromprocess` | character(1) | yes | text | Copy From Report and Process | Copy settings from one report and process to another. |  |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `ad_process_uu` | character varying(36) | yes | text | AD_Process_UU | AD_Process_UU |  |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `ad_ctxhelp_id` | numeric(10,0) | yes | identifier | Context Help | Context Help | → [AD_CTXHELP](../../source/data-model/ad/ad_ctxhelp.md) |
-| [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `executiontype` | character(1) | yes | text | Execution Type | Execution Type defines whether the report/process will always run in background or foreground. |  |
-| [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `allowmultipleexecution` | character varying(2) | no | text | Allow Concurrent Execution | Allow or disallow executing a process/report multiple times concurrently |  |
+| [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `executiontype` | character(1) | yes | code | Execution Type | Execution Type defines whether the report/process will always run in background or foreground. | `B` = Force Background; `F` = Force Foreground |
+| [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `allowmultipleexecution` | character varying(2) | no | code | Allow Concurrent Execution | Allow or disallow executing a process/report multiple times concurrently | `N` = Not from same user; `NA` = Not from any user; `P` = Not from same user and parameters; `PA` = Not from any user and same parameters; `Y` = Yes |
 | [AD_PROCESS](../../source/data-model/ad/ad_process.md) | `filenamepattern` | character varying(255) | yes | text | File Name Pattern | File Name Pattern |  |
 | [AD_PROCESS_ACCESS](../../source/data-model/ad/ad_process_access.md) | `ad_process_id` | numeric(10,0) | no | identifier | Process | Process or Report | → [AD_PROCESS](../../source/data-model/ad/ad_process.md) |
 | [AD_PROCESS_ACCESS](../../source/data-model/ad/ad_process_access.md) | `ad_role_id` | numeric(10,0) | no | identifier | Role | Responsibility Role | → [AD_ROLE](../../source/data-model/ad/ad_role.md) |
@@ -402,7 +402,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PROCESS_DRILLRULE](../../source/data-model/ad/ad_process_drillrule.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [AD_PROCESS_DRILLRULE](../../source/data-model/ad/ad_process_drillrule.md) | `name` | character varying(255) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_PROCESS_DRILLRULE](../../source/data-model/ad/ad_process_drillrule.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
-| [AD_PROCESS_DRILLRULE](../../source/data-model/ad/ad_process_drillrule.md) | `showhelp` | character(1) | yes | text | Show Help | Show Help |  |
+| [AD_PROCESS_DRILLRULE](../../source/data-model/ad/ad_process_drillrule.md) | `showhelp` | character(1) | yes | code | Show Help | Show Help | `A` = Ask user (for future use); `N` = Don&#039;t show help; `S` = Run silently - Take Defaults; `Y` = Show Help |
 | [AD_PROCESS_DRILLRULE](../../source/data-model/ad/ad_process_drillrule.md) | `ad_process_id` | numeric(10,0) | no | identifier | Process | Process or Report | → [AD_PROCESS](../../source/data-model/ad/ad_process.md) |
 | [AD_PROCESS_DRILLRULE](../../source/data-model/ad/ad_process_drillrule.md) | `ad_table_id` | numeric(10,0) | yes | identifier | Table | Database Table information | → [AD_TABLE](../../source/data-model/ad/ad_table.md) |
 | [AD_PROCESS_DRILLRULE](../../source/data-model/ad/ad_process_drillrule.md) | `ad_reportview_id` | numeric(10,0) | yes | identifier | Report View | View used to generate this report | → [AD_REPORTVIEW](../../source/data-model/ad/ad_reportview.md) |
@@ -474,7 +474,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_PROCESS_PARA](../../source/data-model/ad/ad_process_para.md) | `isautocomplete` | character(1) | no | flag | Auto complete | Automatic completion for text fields | `Y`, `N`<br>check `isautocomplete = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_PROCESS_PARA](../../source/data-model/ad/ad_process_para.md) | `ad_fieldgroup_id` | numeric(10,0) | yes | identifier | Field Group | Logical grouping of fields | → [AD_FIELDGROUP](../../source/data-model/ad/ad_fieldgroup.md) |
 | [AD_PROCESS_PARA](../../source/data-model/ad/ad_process_para.md) | `query` | character varying(2000) | yes | text | Query | SQL |  |
-| [AD_PROCESS_PARA](../../source/data-model/ad/ad_process_para.md) | `daterangeoption` | character(1) | no | text | Date Range Option | Options, how the date editor will be displayed. |  |
+| [AD_PROCESS_PARA](../../source/data-model/ad/ad_process_para.md) | `daterangeoption` | character(1) | no | code | Date Range Option | Options, how the date editor will be displayed. | `D` = Date Editor and Range Picker; `T` = Text and Range Picker |
 | [AD_PROCESS_PARA](../../source/data-model/ad/ad_process_para.md) | `isshownegatebutton` | character(1) | no | flag | Show Negate Button | Show Negate Button for Chosen Multiple editors | `Y`, `N`<br>check `isshownegatebutton = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_PROCESS_PARA_TRL](../../source/data-model/ad/ad_process_para_trl.md) | `ad_process_para_id` | numeric(10,0) | no | identifier |  |  | → [AD_PROCESS_PARA](../../source/data-model/ad/ad_process_para.md) |
 | [AD_PROCESS_PARA_TRL](../../source/data-model/ad/ad_process_para_trl.md) | `ad_language` | character varying(6) | no | identifier |  |  | → [AD_LANGUAGE](../../source/data-model/ad/ad_language.md) |
@@ -547,13 +547,13 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `help` | character varying(2000) | yes | text | Comment/Help | Comment or Hint |  |
-| [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `validationtype` | character(1) | no | text | Validation type | Different method of validating data |  |
+| [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `validationtype` | character(1) | no | code | Validation type | Different method of validating data | `D` = DataType; `L` = List Validation; `T` = Table Validation |
 | [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `vformat` | character varying(40) | yes | text | Value Format | Format of the value; Can contain fixed format elements, Variables: &quot;_lLoOaAcCa09&quot;, or ~regex |  |
 | [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `entitytype` | character varying(40) | no | identifier | Entity Type | Dictionary Entity Type; Determines ownership and synchronization | → [AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md) |
 | [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `isorderbyvalue` | character(1) | yes | flag | Order By Value | Order list using the value column instead of the name column | `Y`, `N` |
 | [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `ad_reference_uu` | character varying(36) | yes | text | AD_Reference_UU | AD_Reference_UU |  |
 | [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `ad_element_id` | numeric(10,0) | yes | identifier | System Element | System Element enables the central maintenance of column description and help. | → [AD_ELEMENT](../../source/data-model/ad/ad_element.md) |
-| [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `showinactive` | character varying(4) | no | text | Show Inactive | Show Inactive Records |  |
+| [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) | `showinactive` | character varying(4) | no | code | Show Inactive | Show Inactive Records | `N` = No; `Y` = Yes |
 | [AD_REFERENCE_TRL](../../source/data-model/ad/ad_reference_trl.md) | `ad_reference_id` | numeric(10,0) | no | identifier |  |  | → [AD_REFERENCE](../../source/data-model/ad/ad_reference.md) |
 | [AD_REFERENCE_TRL](../../source/data-model/ad/ad_reference_trl.md) | `ad_language` | character varying(6) | no | identifier |  |  | → [AD_LANGUAGE](../../source/data-model/ad/ad_language.md) |
 | [AD_REFERENCE_TRL](../../source/data-model/ad/ad_reference_trl.md) | `ad_client_id` | numeric(10,0) | no | identifier |  |  |  |
@@ -652,9 +652,9 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `isdirected` | character(1) | no | flag | Directed | Tells whether one &quot;sees&quot; the other end of the relation from each end or just from the source | `Y`, `N`<br>check `isdirected = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
-| [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `role_source` | character varying(50) | yes | text | Source Role | If set, this role will be used as label for the zoom destination instead of the destinations&#039;s window name |  |
-| [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `role_target` | character varying(50) | yes | text | Target Role | If set, this role will be used as label for the zoom destination instead of the destinations&#039;s window name |  |
-| [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `type` | character(1) | no | text | Type | Type of Validation (SQL, Java Script, Java Language) |  |
+| [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `role_source` | character varying(50) | yes | code | Source Role | If set, this role will be used as label for the zoom destination instead of the destinations&#039;s window name | `Invoice` = Invoice; `Order` = Order |
+| [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `role_target` | character varying(50) | yes | code | Target Role | If set, this role will be used as label for the zoom destination instead of the destinations&#039;s window name | `Invoice` = Invoice; `Order` = Order |
+| [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `type` | character(1) | no | code | Type | Type of Validation (SQL, Java Script, Java Language) | `E` = Explicit; `I` = Implicit |
 | [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [AD_RELATIONTYPE](../../source/data-model/ad/ad_relationtype.md) | `ad_relationtype_uu` | character varying(36) | yes | text | AD_RelationType_UU | AD_RelationType_UU |  |
@@ -694,7 +694,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_REPLICATIONDOCUMENT](../../source/data-model/ad/ad_replicationdocument.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [AD_REPLICATIONDOCUMENT](../../source/data-model/ad/ad_replicationdocument.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [AD_REPLICATIONDOCUMENT](../../source/data-model/ad/ad_replicationdocument.md) | `c_doctype_id` | numeric(10,0) | no | identifier | Document Type | Document type or rules | → [C_DOCTYPE](../../source/data-model/c/c_doctype.md) |
-| [AD_REPLICATIONDOCUMENT](../../source/data-model/ad/ad_replicationdocument.md) | `replicationtype` | character(1) | no | text | Replication Type | Type of Data Replication |  |
+| [AD_REPLICATIONDOCUMENT](../../source/data-model/ad/ad_replicationdocument.md) | `replicationtype` | character(1) | no | code | Replication Type | Type of Data Replication | `B` = Broadcast; `L` = Local; `M` = Merge; `R` = Reference |
 | [AD_REPLICATIONDOCUMENT](../../source/data-model/ad/ad_replicationdocument.md) | `ad_table_id` | numeric(10,0) | no | identifier | Table | Database Table information | → [AD_TABLE](../../source/data-model/ad/ad_table.md) |
 | [AD_REPLICATIONDOCUMENT](../../source/data-model/ad/ad_replicationdocument.md) | `ad_replicationdocument_uu` | character varying(36) | yes | text | AD_ReplicationDocument_UU | AD_ReplicationDocument_UU |  |
 | [AD_REPLICATIONSTRATEGY](../../source/data-model/ad/ad_replicationstrategy.md) | `ad_replicationstrategy_id` | numeric(10,0) | no | identifier | Replication Strategy | Data Replication Strategy |  |
@@ -722,7 +722,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_REPLICATIONTABLE](../../source/data-model/ad/ad_replicationtable.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [AD_REPLICATIONTABLE](../../source/data-model/ad/ad_replicationtable.md) | `ad_replicationstrategy_id` | numeric(10,0) | no | identifier | Replication Strategy | Data Replication Strategy | → [AD_REPLICATIONSTRATEGY](../../source/data-model/ad/ad_replicationstrategy.md) |
 | [AD_REPLICATIONTABLE](../../source/data-model/ad/ad_replicationtable.md) | `ad_table_id` | numeric(10,0) | no | identifier | Table | Database Table information | → [AD_TABLE](../../source/data-model/ad/ad_table.md) |
-| [AD_REPLICATIONTABLE](../../source/data-model/ad/ad_replicationtable.md) | `replicationtype` | character(1) | no | text | Replication Type | Type of Data Replication |  |
+| [AD_REPLICATIONTABLE](../../source/data-model/ad/ad_replicationtable.md) | `replicationtype` | character(1) | no | code | Replication Type | Type of Data Replication | `B` = Broadcast; `L` = Local; `M` = Merge; `R` = Reference |
 | [AD_REPLICATIONTABLE](../../source/data-model/ad/ad_replicationtable.md) | `entitytype` | character varying(40) | no | identifier | Entity Type | Dictionary Entity Type; Determines ownership and synchronization | → [AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md) |
 | [AD_REPLICATIONTABLE](../../source/data-model/ad/ad_replicationtable.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [AD_REPLICATIONTABLE](../../source/data-model/ad/ad_replicationtable.md) | `ad_replicationtable_uu` | character varying(36) | yes | text | AD_ReplicationTable_UU | AD_ReplicationTable_UU |  |
@@ -783,7 +783,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_REQUIREDPLUGIN](../../source/data-model/ad/ad_requiredplugin.md) | `Created` | TIMESTAMP | no | timestamp | Created | Date this record was created |  |
 | [AD_REQUIREDPLUGIN](../../source/data-model/ad/ad_requiredplugin.md) | `CreatedBy` | NUMERIC(10) | no | number | Created By | User who created this records |  |
 | [AD_REQUIREDPLUGIN](../../source/data-model/ad/ad_requiredplugin.md) | `IsActive` | CHAR(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `IsActive IN ('Y', 'N')` |
-| [AD_REQUIREDPLUGIN](../../source/data-model/ad/ad_requiredplugin.md) | `PluginExpectedState` | VARCHAR(20) | yes | text | Expected State | Expected State |  |
+| [AD_REQUIREDPLUGIN](../../source/data-model/ad/ad_requiredplugin.md) | `PluginExpectedState` | VARCHAR(20) | yes | code | Expected State | Expected State | `ACTIVE` = ACTIVE; `INSTALLED` = INSTALLED; `RESOLVED` = RESOLVED; `STARTING` = STARTING; `STOPPING` = STOPPING; `UNINSTALLED` = UNINSTALLED; `UNKNOWN` = UNKNOWN |
 | [AD_REQUIREDPLUGIN](../../source/data-model/ad/ad_requiredplugin.md) | `PluginName` | VARCHAR(1000) | yes | text | Plugin Name | Plugin Name |  |
 | [AD_REQUIREDPLUGIN](../../source/data-model/ad/ad_requiredplugin.md) | `Updated` | TIMESTAMP | no | timestamp | Updated | Date this record was updated |  |
 | [AD_REQUIREDPLUGIN](../../source/data-model/ad/ad_requiredplugin.md) | `UpdatedBy` | NUMERIC(10) | no | number | Updated By | User who updated this records |  |
@@ -797,7 +797,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
-| [AD_ROLE](../../source/data-model/ad/ad_role.md) | `userlevel` | character(3) | no | text | User Level | System Tenant Organization |  |
+| [AD_ROLE](../../source/data-model/ad/ad_role.md) | `userlevel` | character(3) | no | code | User Level | System Tenant Organization | `  O` = Organization; ` C ` = Client; ` CO` = Client+Organization; `S  ` = System |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `c_currency_id` | numeric(10,0) | yes | identifier | Currency | The Currency for this record | → [C_CURRENCY](../../source/data-model/c/c_currency.md) |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `amtapproval` | numeric | yes | amount | Approval Amount | The approval amount limit for this role |  |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `ad_tree_menu_id` | numeric(10,0) | yes | identifier | Menu Tree | Tree of the menu | → [AD_TREE](../../source/data-model/ad/ad_tree.md) |
@@ -811,7 +811,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `iscanapproveowndoc` | character(1) | no | flag | Approve own Documents | Users with this role can approve their own documents | `Y`, `N` |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `isaccessallorgs` | character(1) | no | flag | Access all Orgs | Access all Organizations (no org access control) of the tenant | `Y`, `N` |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `ischangelog` | character(1) | no | flag | Maintain Change Log | Maintain a log of changes | `Y`, `N` |
-| [AD_ROLE](../../source/data-model/ad/ad_role.md) | `preferencetype` | character(1) | no | text | Preference Level | Determines what preferences the user can set |  |
+| [AD_ROLE](../../source/data-model/ad/ad_role.md) | `preferencetype` | character(1) | no | code | Preference Level | Determines what preferences the user can set | `C` = Client; `N` = None; `O` = Organization; `U` = User |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `overwritepricelimit` | character(1) | no | flag | Overwrite Price Limit | Overwrite Price Limit if the Price List  enforces the Price Limit | `Y`, `N` |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `isuseuserorgaccess` | character(1) | no | flag | Use User Org Access | Use Org Access defined by user instead of Role Org Access | `Y`, `N` |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `ad_tree_org_id` | numeric(10,0) | yes | identifier | Organization Tree | Trees are used for (financial) reporting and security access (via role) | → [AD_TREE](../../source/data-model/ad/ad_tree.md) |
@@ -840,7 +840,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `ismenuautoexpand` | character(1) | no | flag | Auto expand menu | If ticked, the menu is automatically expanded | `Y`, `N`<br>check `ismenuautoexpand = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `ismasterrole` | character(1) | no | flag | Role Template | A role template cannot be assigned to users, it is intended to define access to menu option and documents and inherit to other roles | `Y`, `N`<br>check `ismasterrole = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `isaccessadvanced` | character(1) | yes | flag | Access Advanced | Access Advanced | `Y`, `N`<br>check `isaccessadvanced = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
-| [AD_ROLE](../../source/data-model/ad/ad_role.md) | `roletype` | character varying(2) | yes | text | Role Type | Role Type |  |
+| [AD_ROLE](../../source/data-model/ad/ad_role.md) | `roletype` | character varying(2) | yes | code | Role Type | Role Type | `E1` = External App 1; `E2` = External App 2; `E3` = External App 3; `E4` = External App 4; `E5` = External App 5; `MO` = Mobile; `SS` = System Support; `SW` = Swing; [and 2 more](../../source/data-model/ad/ad_role.md#codes) |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `isclientadministrator` | character(1) | no | flag | Tenant Administrator | This role is a tenant administrator | `Y`, `N`<br>check `isclientadministrator = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_ROLE](../../source/data-model/ad/ad_role.md) | `predefinedcontextvariables` | character varying(4000) | yes | text | Predefined Context Variables | Predefined context variables to inject when opening a menu entry or a window |  |
 | [AD_ROLE_INCLUDED](../../source/data-model/ad/ad_role_included.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
@@ -867,16 +867,16 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `ad_org_id` | numeric(10,0) | no | identifier | Organization | Organizational entity within tenant |  |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `ad_rule_id` | numeric(10,0) | no | identifier | Rule | Rule |  |
-| [AD_RULE](../../source/data-model/ad/ad_rule.md) | `accesslevel` | character(1) | yes | text | Data Access Level | Access Level required |  |
+| [AD_RULE](../../source/data-model/ad/ad_rule.md) | `accesslevel` | character(1) | yes | code | Data Access Level | Access Level required | `1` = Organization; `2` = Client only; `3` = Client+Organization; `4` = System only; `6` = System+Client; `7` = All |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `created` | timestamp without time zone | no | timestamp | Created | Date this record was created |  |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `createdby` | numeric(10,0) | no | number | Created By | User who created this records |  |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `description` | character varying(255) | yes | text | Description | Optional short description of the record |  |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `entitytype` | character varying(40) | yes | identifier | Entity Type | Dictionary Entity Type; Determines ownership and synchronization | → [AD_ENTITYTYPE](../../source/data-model/ad/ad_entitytype.md) |
-| [AD_RULE](../../source/data-model/ad/ad_rule.md) | `eventtype` | character(1) | yes | text | Event Type | Type of Event |  |
+| [AD_RULE](../../source/data-model/ad/ad_rule.md) | `eventtype` | character(1) | yes | code | Event Type | Type of Event | `C` = Callout; `D` = Model Validator Document Event; `H` = Human Resource &amp; Payroll; `L` = Model Validator Login Event; `M` = Measure for Performance Analysis; `P` = Process; `R` = GL Reconciliation; `T` = Model Validator Table Event |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `help` | character varying(2000) | yes | text | Comment/Help | Comment or Hint |  |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
-| [AD_RULE](../../source/data-model/ad/ad_rule.md) | `ruletype` | character(1) | yes | text | Rule Type | Rule Type |  |
+| [AD_RULE](../../source/data-model/ad/ad_rule.md) | `ruletype` | character(1) | yes | code | Rule Type | Rule Type | `A` = Aspect Orient Program; `Q` = SQL; `R` = JSR 94 Rule Engine API; `S` = JSR 223 Scripting APIs |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `script` | character varying(4000) | yes | text | Script | Dynamic Java Language Script to calculate result |  |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [AD_RULE](../../source/data-model/ad/ad_rule.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
@@ -890,14 +890,14 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `cronpattern` | character varying(255) | yes | text | Cron Scheduling Pattern | Cron pattern to define when the process should be invoked. |  |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `description` | character varying(225) | yes | text | Description | Optional short description of the record |  |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `frequency` | numeric(10,0) | yes | number | Frequency | Frequency of events |  |
-| [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `frequencytype` | character(1) | yes | text | Frequency Type | Frequency of event |  |
+| [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `frequencytype` | character(1) | yes | code | Frequency Type | Frequency of event | `D` = Day; `H` = Hour; `M` = Minute |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `isactive` | character varying(1) | no | flag | Active | The record is active in the system | `Y`, `N` |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `monthday` | numeric(10,0) | yes | number | Day of the Month | Day of the month 1 to 28/29/30/31 |  |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `runonlyonip` | character varying(60) | yes | text | Run only on IP | Run only on IP |  |
-| [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `scheduletype` | character(1) | yes | text | Schedule Type | Type of schedule |  |
+| [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `scheduletype` | character(1) | yes | code | Schedule Type | Type of schedule | `C` = Cron Scheduling Pattern; `F` = Frequency; `M` = Month Day; `W` = Week Day |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
-| [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `weekday` | character(1) | yes | text | Day of the Week | Day of the Week |  |
+| [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `weekday` | character(1) | yes | code | Day of the Week | Day of the Week | `1` = Monday; `2` = Tuesday; `3` = Wednesday; `4` = Thursday; `5` = Friday; `6` = Saturday; `7` = Sunday |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `ad_schedule_uu` | character varying(36) | yes | text | AD_Schedule_UU | AD_Schedule_UU |  |
 | [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) | `isignoreprocessingtime` | character(1) | no | flag | Ignore Processing Time | Do not include processing time for the DateNextRun calculation | `Y`, `N`<br>check `isignoreprocessingtime = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
@@ -930,7 +930,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_SCHEDULER](../../source/data-model/ad/ad_scheduler.md) | `ad_scheduler_uu` | character varying(36) | yes | text | AD_Scheduler_UU | AD_Scheduler_UU |  |
 | [AD_SCHEDULER](../../source/data-model/ad/ad_scheduler.md) | `ad_schedule_id` | numeric(10,0) | no | identifier | Schedule | Schedule | → [AD_SCHEDULE](../../source/data-model/ad/ad_schedule.md) |
 | [AD_SCHEDULER](../../source/data-model/ad/ad_scheduler.md) | `r_mailtext_id` | numeric(10,0) | yes | identifier | Mail Template | Text templates for mailings | → [R_MAILTEXT](../../source/data-model/r/r_mailtext.md) |
-| [AD_SCHEDULER](../../source/data-model/ad/ad_scheduler.md) | `reportoutputtype` | character varying(4) | yes | text | Report Output Type | Report Output Type |  |
+| [AD_SCHEDULER](../../source/data-model/ad/ad_scheduler.md) | `reportoutputtype` | character varying(4) | yes | code | Report Output Type | Report Output Type | `CSV` = CSV; `HTML` = HTML; `PDF` = PDF; `XLS` = XLS; `XLSX` = XLSX |
 | [AD_SCHEDULER](../../source/data-model/ad/ad_scheduler.md) | `ad_printformat_id` | numeric(10,0) | yes | identifier | Print Format | Data Print Format | → [AD_PRINTFORMAT](../../source/data-model/ad/ad_printformat.md) |
 | [AD_SCHEDULERRECIPIENT](../../source/data-model/ad/ad_schedulerrecipient.md) | `ad_schedulerrecipient_id` | numeric(10,0) | no | identifier | Scheduler Recipient | Recipient of the Scheduler Notification |  |
 | [AD_SCHEDULERRECIPIENT](../../source/data-model/ad/ad_schedulerrecipient.md) | `ad_client_id` | numeric(10,0) | no | identifier | Tenant | Tenant for this installation. |  |
@@ -973,7 +973,7 @@ Every column of area **AD**. Allowed values come from code lists, the applicatio
 | [AD_SEARCHDEFINITION](../../source/data-model/ad/ad_searchdefinition.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [AD_SEARCHDEFINITION](../../source/data-model/ad/ad_searchdefinition.md) | `name` | character varying(60) | yes | text | Name | Alphanumeric identifier of the entity |  |
 | [AD_SEARCHDEFINITION](../../source/data-model/ad/ad_searchdefinition.md) | `query` | character varying(2000) | yes | text | Query | SQL |  |
-| [AD_SEARCHDEFINITION](../../source/data-model/ad/ad_searchdefinition.md) | `searchtype` | character varying(1) | no | text | Search Type | Which kind of search is used (Query or Table) |  |
+| [AD_SEARCHDEFINITION](../../source/data-model/ad/ad_searchdefinition.md) | `searchtype` | character varying(1) | no | code | Search Type | Which kind of search is used (Query or Table) | `Q` = Query; `T` = Table |
 | [AD_SEARCHDEFINITION](../../source/data-model/ad/ad_searchdefinition.md) | `transactioncode` | character varying(8) | yes | text | Transaction Code | The transaction code represents the search definition |  |
 | [AD_SEARCHDEFINITION](../../source/data-model/ad/ad_searchdefinition.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [AD_SEARCHDEFINITION](../../source/data-model/ad/ad_searchdefinition.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |

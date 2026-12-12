@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.f3a4a4
+version: 2.5f7ed9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — MFA
@@ -32,11 +32,11 @@ Every column of area **MFA**. Allowed values come from code lists, the applicati
 | [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `name` | character varying(60) | no | text | Name | Alphanumeric identifier of the entity |  |
 | [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `updatedby` | numeric(10,0) | no | number | Updated By | User who updated this records |  |
-| [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `method` | character varying(60) | no | text | Method | Method |  |
-| [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `mfatype` | character(1) | yes | text | MFA Type | Multi-factor authentication type (Something you Know/Have/Are, Location) |  |
+| [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `method` | character varying(60) | no | code | Method | Method | `EMail` = EMail; `TOTP` = Time-Based One-Time Password |
+| [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `mfatype` | character(1) | yes | code | MFA Type | Multi-factor authentication type (Something you Know/Have/Are, Location) | `A` = Something you Are (Biometrics); `H` = Something you Have; `K` = Something you Know; `L` = Location |
 | [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `mfaissuer` | character varying(2000) | yes | text | Issuer | Issuer |  |
 | [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `mfaallowedtimediscrepancy` | numeric(10,0) | yes | number | Allowed Time Period Discrepancy | Allowed Time Period Discrepancy |  |
-| [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `mfatimeprovider` | character(1) | yes | text | Time Provider | Time Provider |  |
+| [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `mfatimeprovider` | character(1) | yes | code | Time Provider | Time Provider | `N` = Ntp; `S` = System |
 | [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `mfatimeserver` | character varying(255) | yes | text | Time Server | Time Server |  |
 | [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `expireinminutes` | numeric(10,0) | yes | number | Expire in Minutes | Expire in Minutes |  |
 | [MFA_METHOD](../../source/data-model/mfa/mfa_method.md) | `r_mailtext_id` | numeric(10,0) | yes | identifier | Mail Template | Text templates for mailings | → [R_MAILTEXT](../../source/data-model/r/r_mailtext.md) |

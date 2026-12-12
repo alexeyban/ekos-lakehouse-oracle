@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.46f435
+version: 2.ed679d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_TEMPLATE_AD_CAT
 
+The silver table `silver_ADEMPIERE.CM_TEMPLATE_AD_CAT` holds the source table `ADEMPIERE.CM_TEMPLATE_AD_CAT` cleaned and typed for use: 12 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_TEMPLATE_AD_CAT](../../../source/tables/adempiere.cm_template_ad_cat.md) |
+| Source | [ADEMPIERE.CM_TEMPLATE_AD_CAT](../../../source/data-model/cm/cm_template_ad_cat.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_TEMPLATE_AD_CAT` |
 | Relation | `silver_ADEMPIERE.CM_TEMPLATE_AD_CAT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_TEMPLATE_AD_CAT.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_AD_CAT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_AD_CAT."CM_AD_CAT_ID" | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CM_AD_CAT_ID](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."cm_ad_cat_id"` |
-| `CM_TEMPLATE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_TEMPLATE."CM_TEMPLATE_ID" | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CM_TEMPLATE_ID](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."cm_template_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.AD_CLIENT_ID](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.AD_ORG_ID](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.ISACTIVE](../../../source/tables/adempiere.cm_template_ad_cat.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CREATED](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CREATEDBY](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.UPDATED](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.UPDATEDBY](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.NAME](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.CM_TEMPLATE_AD_CAT.DESCRIPTION](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."description"` |
-| `CM_TEMPLATE_AD_CAT_UU` | `varchar` |  |  | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CM_TEMPLATE_AD_CAT_UU](../../../source/tables/adempiere.cm_template_ad_cat.md) | `latest."cm_template_ad_cat_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_AD_CAT_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_AD_CAT."CM_AD_CAT_ID" | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CM_AD_CAT_ID](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."cm_ad_cat_id"` |
+| `CM_TEMPLATE_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_TEMPLATE."CM_TEMPLATE_ID" | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CM_TEMPLATE_ID](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."cm_template_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.AD_CLIENT_ID](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.AD_ORG_ID](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.ISACTIVE](../../../source/data-model/cm/cm_template_ad_cat.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CREATED](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CREATEDBY](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.UPDATED](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.UPDATEDBY](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.CM_TEMPLATE_AD_CAT.NAME](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.CM_TEMPLATE_AD_CAT.DESCRIPTION](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."description"` |
+| `CM_TEMPLATE_AD_CAT_UU` | `varchar` |  | [ADEMPIERE.CM_TEMPLATE_AD_CAT.CM_TEMPLATE_AD_CAT_UU](../../../source/data-model/cm/cm_template_ad_cat.md) | `latest."cm_template_ad_cat_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (CM_AD_CAT_ID, CM_TEMPLATE_ID) | primary-key | the source's primary key | — |
-| `CM_AD_CAT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_AD_CAT_ID` | relationships → ADEMPIERE__CM_AD_CAT."CM_AD_CAT_ID" | foreign-key | foreign key CMADCAT_CMTEMPLATEADCAT | — |
-| `CM_TEMPLATE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_TEMPLATE_ID` | relationships → ADEMPIERE__CM_TEMPLATE."CM_TEMPLATE_ID" | foreign-key | foreign key CMTEMPLATE_CMTEMPLATEADCAT | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (CM_AD_CAT_ID, CM_TEMPLATE_ID) | primary-key | the source's primary key |
+| `CM_AD_CAT_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_AD_CAT_ID` | relationships → ADEMPIERE__CM_AD_CAT."CM_AD_CAT_ID" | foreign-key | foreign key CMADCAT_CMTEMPLATEADCAT |
+| `CM_TEMPLATE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_TEMPLATE_ID` | relationships → ADEMPIERE__CM_TEMPLATE."CM_TEMPLATE_ID" | foreign-key | foreign key CMTEMPLATE_CMTEMPLATEADCAT |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

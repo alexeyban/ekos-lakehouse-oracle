@@ -226,7 +226,8 @@ columns:
   - '7'
   rules:
   - id: DQ-3621
-    expression: ACCESSLEVEL IN ('1', '2', '3', '4', '6', '7')
+    expression: ACCESSLEVEL is one of 1 Organization, 2 Client only, 3 Client+Organization, 4 System only, 6 System+Client,
+      7 All
     dimension: Validity
   - id: DQ-3622
     expression: ACCESSLEVEL IS NOT NULL
@@ -380,7 +381,7 @@ columns:
   - R
   rules:
   - id: DQ-3644
-    expression: REPLICATIONTYPE IN ('B', 'L', 'M', 'R')
+    expression: REPLICATIONTYPE is one of B Broadcast, L Local, M Merge, R Reference
     dimension: Validity
   - id: DQ-3645
     expression: REPLICATIONTYPE IS NOT NULL

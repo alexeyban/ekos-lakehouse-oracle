@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.5249ed
+version: 2.9b07d4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__GL_FUND
 
+The silver table `silver_ADEMPIERE.GL_FUND` holds the source table `ADEMPIERE.GL_FUND` cleaned and typed for use: 16 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.GL_FUND](../../../source/tables/adempiere.gl_fund.md) |
+| Source | [ADEMPIERE.GL_FUND](../../../source/data-model/gl/gl_fund.md) |
 | Bronze | `bronze_idem_ADEMPIERE.GL_FUND` |
 | Relation | `silver_ADEMPIERE.GL_FUND` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__GL_FUND.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `GL_FUND_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.GL_FUND.GL_FUND_ID](../../../source/tables/adempiere.gl_fund.md) | `latest."gl_fund_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.GL_FUND.AD_CLIENT_ID](../../../source/tables/adempiere.gl_fund.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.GL_FUND.AD_ORG_ID](../../../source/tables/adempiere.gl_fund.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.GL_FUND.ISACTIVE](../../../source/tables/adempiere.gl_fund.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.GL_FUND.CREATED](../../../source/tables/adempiere.gl_fund.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.GL_FUND.CREATEDBY](../../../source/tables/adempiere.gl_fund.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.GL_FUND.UPDATED](../../../source/tables/adempiere.gl_fund.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.GL_FUND.UPDATEDBY](../../../source/tables/adempiere.gl_fund.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.GL_FUND.NAME](../../../source/tables/adempiere.gl_fund.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.GL_FUND.DESCRIPTION](../../../source/tables/adempiere.gl_fund.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.GL_FUND.HELP](../../../source/tables/adempiere.gl_fund.md) | `latest."help"` |
-| `C_ACCTSCHEMA_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.GL_FUND.C_ACCTSCHEMA_ID](../../../source/tables/adempiere.gl_fund.md) | `latest."c_acctschema_id"` |
-| `AMT` | `decimal(38,10)` |  | not_null | [ADEMPIERE.GL_FUND.AMT](../../../source/tables/adempiere.gl_fund.md) | `latest."amt"` |
-| `DATEFROM` | `timestamp(6)` |  |  | [ADEMPIERE.GL_FUND.DATEFROM](../../../source/tables/adempiere.gl_fund.md) | `latest."datefrom"` |
-| `DATETO` | `timestamp(6)` |  |  | [ADEMPIERE.GL_FUND.DATETO](../../../source/tables/adempiere.gl_fund.md) | `latest."dateto"` |
-| `GL_FUND_UU` | `varchar` |  |  | [ADEMPIERE.GL_FUND.GL_FUND_UU](../../../source/tables/adempiere.gl_fund.md) | `latest."gl_fund_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `GL_FUND_ID` | `bigint` | unique, not_null | [ADEMPIERE.GL_FUND.GL_FUND_ID](../../../source/data-model/gl/gl_fund.md) | `latest."gl_fund_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.GL_FUND.AD_CLIENT_ID](../../../source/data-model/gl/gl_fund.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.GL_FUND.AD_ORG_ID](../../../source/data-model/gl/gl_fund.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.GL_FUND.ISACTIVE](../../../source/data-model/gl/gl_fund.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.GL_FUND.CREATED](../../../source/data-model/gl/gl_fund.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.GL_FUND.CREATEDBY](../../../source/data-model/gl/gl_fund.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.GL_FUND.UPDATED](../../../source/data-model/gl/gl_fund.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.GL_FUND.UPDATEDBY](../../../source/data-model/gl/gl_fund.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.GL_FUND.NAME](../../../source/data-model/gl/gl_fund.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.GL_FUND.DESCRIPTION](../../../source/data-model/gl/gl_fund.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.GL_FUND.HELP](../../../source/data-model/gl/gl_fund.md) | `latest."help"` |
+| `C_ACCTSCHEMA_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | [ADEMPIERE.GL_FUND.C_ACCTSCHEMA_ID](../../../source/data-model/gl/gl_fund.md) | `latest."c_acctschema_id"` |
+| `AMT` | `decimal(38,10)` | not_null | [ADEMPIERE.GL_FUND.AMT](../../../source/data-model/gl/gl_fund.md) | `latest."amt"` |
+| `DATEFROM` | `timestamp(6)` |  | [ADEMPIERE.GL_FUND.DATEFROM](../../../source/data-model/gl/gl_fund.md) | `latest."datefrom"` |
+| `DATETO` | `timestamp(6)` |  | [ADEMPIERE.GL_FUND.DATETO](../../../source/data-model/gl/gl_fund.md) | `latest."dateto"` |
+| `GL_FUND_UU` | `varchar` |  | [ADEMPIERE.GL_FUND.GL_FUND_UU](../../../source/data-model/gl/gl_fund.md) | `latest."gl_fund_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `GL_FUND_ID` | unique | primary-key | the source's primary key | — |
-| `GL_FUND_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_GLFUND | — |
-| `AMT` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `GL_FUND_ID` | unique | primary-key | the source's primary key |
+| `GL_FUND_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `C_ACCTSCHEMA_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_ACCTSCHEMA_ID` | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID" | foreign-key | foreign key CACCTSCHEMA_GLFUND |
+| `AMT` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

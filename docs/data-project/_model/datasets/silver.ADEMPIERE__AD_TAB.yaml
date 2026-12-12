@@ -610,7 +610,7 @@ columns:
   - M
   rules:
   - id: DQ-3617
-    expression: TREEDISPLAYEDON IN ('B', 'D', 'M')
+    expression: TREEDISPLAYEDON is one of B Both, D Detail Tab, M Master Tab
     dimension: Validity
   - id: DQ-3618
     expression: TREEDISPLAYEDON IS NOT NULL
@@ -666,7 +666,7 @@ columns:
   - SORT
   rules:
   - id: DQ-3594
-    expression: AD_TABTYPE IN ('FORM', 'SORT')
+    expression: AD_TABTYPE is one of FORM Form, SORT Sort
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_TAB.AD_TABTYPE
@@ -683,7 +683,7 @@ columns:
   - Y
   rules:
   - id: DQ-3607
-    expression: ISHIGHVOLUME IN ('N', 'Y')
+    expression: ISHIGHVOLUME is one of N No, Y Yes
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.AD_TAB.ISHIGHVOLUME

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0d9394
+version: 2.7af701
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-577 ADEMPIERE__HR_LISTLINE
 
+How `silver_ADEMPIERE.HR_LISTLINE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-577 |
-| Input | `bronze_idem_ADEMPIERE.HR_LISTLINE` (from [ADEMPIERE.HR_LISTLINE](../../source/tables/adempiere.hr_listline.md)) |
+| Input | `bronze_idem_ADEMPIERE.HR_LISTLINE` (from [ADEMPIERE.HR_LISTLINE](../../source/data-model/hr/hr_listline.md)) |
 | Output | `silver_ADEMPIERE.HR_LISTLINE` — [model page](../../target/silver/tables/adempiere__hr_listline.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1428 | `silver_ADEMPIERE.HR_LISTLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_LISTLINE_ID`, `ISACTIVE`, `MAXVALUE`, `MINVALUE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2271 | `silver_ADEMPIERE.HR_LISTLINE` has one row per `HR_LISTLINE_ID`. | unique: not run |
-| CON-4848 | `ADEMPIERE__HR_LISTLINE`.`HR_LISTVERSION_ID` references ADEMPIERE__HR_LISTVERSION."HR_LISTVERSION_ID". | relationships → ADEMPIERE__HR_LISTVERSION."HR_LISTVERSION_ID": not run |
+| CON-1969 | `silver_ADEMPIERE.HR_LISTLINE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `HR_LISTLINE_ID`, `ISACTIVE`, `MAXVALUE`, `MINVALUE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-2812 | `silver_ADEMPIERE.HR_LISTLINE` has one row per `HR_LISTLINE_ID`. | unique: not run |
+| CON-5389 | `ADEMPIERE__HR_LISTLINE`.`HR_LISTVERSION_ID` references ADEMPIERE__HR_LISTVERSION."HR_LISTVERSION_ID". | relationships → ADEMPIERE__HR_LISTVERSION."HR_LISTVERSION_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__hr_listline-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

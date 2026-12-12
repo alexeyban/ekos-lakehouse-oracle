@@ -6,11 +6,11 @@ doc_id: OPS-MON
 purpose: "What is monitored, the thresholds and where alerts go."
 owner: "Platform Engineer"
 status: generated
-version: 1.8867d2
+version: 2.00afa4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Monitoring
@@ -32,6 +32,7 @@ What is watched, when it counts as a problem and where it is reported.
 
 A change of health state is posted to the webhook whose URL the variable named by `alert-webhook-env` holds; metrics go to the OpenTelemetry endpoint `otlp-endpoint` when it is set.
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="monitoring-recipients" -->
-_Who receives each alert, on which channel, and the on-call hours._
+<!-- Who receives each alert, on which channel, and the on-call hours. -->
 <!-- /ekos:manual -->

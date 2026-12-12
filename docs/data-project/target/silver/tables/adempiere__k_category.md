@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.167135
+version: 2.167ecd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__K_CATEGORY
 
+The silver table `silver_ADEMPIERE.K_CATEGORY` holds the source table `ADEMPIERE.K_CATEGORY` cleaned and typed for use: 12 column(s) checked by 10 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.K_CATEGORY](../../../source/tables/adempiere.k_category.md) |
+| Source | [ADEMPIERE.K_CATEGORY](../../../source/data-model/k/k_category.md) |
 | Bronze | `bronze_idem_ADEMPIERE.K_CATEGORY` |
 | Relation | `silver_ADEMPIERE.K_CATEGORY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__K_CATEGORY.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `K_CATEGORY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.K_CATEGORY.K_CATEGORY_ID](../../../source/tables/adempiere.k_category.md) | `latest."k_category_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.K_CATEGORY.AD_CLIENT_ID](../../../source/tables/adempiere.k_category.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.K_CATEGORY.AD_ORG_ID](../../../source/tables/adempiere.k_category.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.K_CATEGORY.ISACTIVE](../../../source/tables/adempiere.k_category.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_CATEGORY.CREATED](../../../source/tables/adempiere.k_category.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_CATEGORY.CREATEDBY](../../../source/tables/adempiere.k_category.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.K_CATEGORY.UPDATED](../../../source/tables/adempiere.k_category.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.K_CATEGORY.UPDATEDBY](../../../source/tables/adempiere.k_category.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.K_CATEGORY.NAME](../../../source/tables/adempiere.k_category.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.K_CATEGORY.DESCRIPTION](../../../source/tables/adempiere.k_category.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.K_CATEGORY.HELP](../../../source/tables/adempiere.k_category.md) | `latest."help"` |
-| `K_CATEGORY_UU` | `varchar` |  |  | [ADEMPIERE.K_CATEGORY.K_CATEGORY_UU](../../../source/tables/adempiere.k_category.md) | `latest."k_category_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `K_CATEGORY_ID` | `bigint` | unique, not_null | [ADEMPIERE.K_CATEGORY.K_CATEGORY_ID](../../../source/data-model/k/k_category.md) | `latest."k_category_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.K_CATEGORY.AD_CLIENT_ID](../../../source/data-model/k/k_category.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.K_CATEGORY.AD_ORG_ID](../../../source/data-model/k/k_category.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.K_CATEGORY.ISACTIVE](../../../source/data-model/k/k_category.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_CATEGORY.CREATED](../../../source/data-model/k/k_category.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.K_CATEGORY.CREATEDBY](../../../source/data-model/k/k_category.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.K_CATEGORY.UPDATED](../../../source/data-model/k/k_category.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.K_CATEGORY.UPDATEDBY](../../../source/data-model/k/k_category.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.K_CATEGORY.NAME](../../../source/data-model/k/k_category.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.K_CATEGORY.DESCRIPTION](../../../source/data-model/k/k_category.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.K_CATEGORY.HELP](../../../source/data-model/k/k_category.md) | `latest."help"` |
+| `K_CATEGORY_UU` | `varchar` |  | [ADEMPIERE.K_CATEGORY.K_CATEGORY_UU](../../../source/data-model/k/k_category.md) | `latest."k_category_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `K_CATEGORY_ID` | unique | primary-key | the source's primary key | — |
-| `K_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `K_CATEGORY_ID` | unique | primary-key | the source's primary key |
+| `K_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

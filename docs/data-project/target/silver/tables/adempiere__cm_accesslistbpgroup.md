@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.8b9140
+version: 2.f5cd1b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_ACCESSLISTBPGROUP
 
+The silver table `silver_ADEMPIERE.CM_ACCESSLISTBPGROUP` holds the source table `ADEMPIERE.CM_ACCESSLISTBPGROUP` cleaned and typed for use: 10 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_ACCESSLISTBPGROUP](../../../source/tables/adempiere.cm_accesslistbpgroup.md) |
+| Source | [ADEMPIERE.CM_ACCESSLISTBPGROUP](../../../source/data-model/cm/cm_accesslistbpgroup.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_ACCESSLISTBPGROUP` |
 | Relation | `silver_ADEMPIERE.CM_ACCESSLISTBPGROUP` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_ACCESSLISTBPGROUP.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_ACCESSPROFILE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSLISTBPGROUP.CM_ACCESSPROFILE_ID](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `latest."cm_accessprofile_id"` |
-| `C_BP_GROUP_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID" | [ADEMPIERE.CM_ACCESSLISTBPGROUP.C_BP_GROUP_ID](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `latest."c_bp_group_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.AD_CLIENT_ID](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.AD_ORG_ID](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.ISACTIVE](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.CREATED](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.CREATEDBY](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.UPDATED](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.UPDATEDBY](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `latest."updatedby"` |
-| `CM_ACCESSLISTBPGROUP_UU` | `varchar` |  |  | [ADEMPIERE.CM_ACCESSLISTBPGROUP.CM_ACCESSLISTBPGROUP_UU](../../../source/tables/adempiere.cm_accesslistbpgroup.md) | `latest."cm_accesslistbpgroup_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_ACCESSPROFILE_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSLISTBPGROUP.CM_ACCESSPROFILE_ID](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `latest."cm_accessprofile_id"` |
+| `C_BP_GROUP_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID" | [ADEMPIERE.CM_ACCESSLISTBPGROUP.C_BP_GROUP_ID](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `latest."c_bp_group_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.AD_CLIENT_ID](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.AD_ORG_ID](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.ISACTIVE](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.CREATED](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.CREATEDBY](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.UPDATED](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSLISTBPGROUP.UPDATEDBY](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `latest."updatedby"` |
+| `CM_ACCESSLISTBPGROUP_UU` | `varchar` |  | [ADEMPIERE.CM_ACCESSLISTBPGROUP.CM_ACCESSLISTBPGROUP_UU](../../../source/data-model/cm/cm_accesslistbpgroup.md) | `latest."cm_accesslistbpgroup_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (CM_ACCESSPROFILE_ID, C_BP_GROUP_ID) | primary-key | the source's primary key | — |
-| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESSPROFILE_CMALBPGROUP | — |
-| `C_BP_GROUP_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BP_GROUP_ID` | relationships → ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID" | foreign-key | foreign key CBPGRPUP_CMALISTBPGROUP | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (CM_ACCESSPROFILE_ID, C_BP_GROUP_ID) | primary-key | the source's primary key |
+| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESSPROFILE_CMALBPGROUP |
+| `C_BP_GROUP_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_BP_GROUP_ID` | relationships → ADEMPIERE__C_BP_GROUP."C_BP_GROUP_ID" | foreign-key | foreign key CBPGRPUP_CMALISTBPGROUP |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

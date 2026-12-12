@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.8580bc
+version: 2.c60d3c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # HR_PAYROLL
@@ -22,28 +22,28 @@ Application model: `org.eevolution.model.X_HR_Payroll`, access level 3 - Client 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `value` | character varying(40) |  |  | Search Key |  |  |  |
-| `ad_printformat_id` | numeric(10,0) |  |  | Print Format | [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `hr_contract_id` | numeric(10,0) |  | yes | Payroll Contract | [HR_CONTRACT](../../../source/data-model/hr/hr_contract.md) |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `paymentrule` | character(1) |  | yes | Payment Rule |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `hr_payroll_id` | numeric(10,0) | PK | yes | Payroll |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `hr_payroll_uu` | character varying(36) |  |  | HR_Payroll_UU |  |  |  |
+18 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `value` | Search Key | character varying(40) |  |  |  | Search key for the record in the format required - must be unique |
+| `ad_printformat_id` | Print Format | numeric(10,0) | → [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  | Data Print Format |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  | Additional document charges |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `hr_contract_id` | Payroll Contract | numeric(10,0) | → [HR_CONTRACT](../../../source/data-model/hr/hr_contract.md) | yes |  | Payroll Contract |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `paymentrule` | Payment Rule | character(1) |  | yes | `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, [3 more](#codes) | How you pay the invoice |
+| `processed` | Processed | character(1) |  |  | `Y` yes, `N` no | The document has been processed |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `hr_payroll_id` | Payroll | numeric(10,0) | PK | yes |  | Payroll |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `hr_payroll_uu` | HR_Payroll_UU | character varying(36) |  |  |  | HR_Payroll_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -64,16 +64,18 @@ Application model: `org.eevolution.model.X_HR_Payroll`, access level 3 - Client 
 
 **Declared — referenced by**
 
-| table | columns | on delete |
-|---|---|---|
-| [HR_ATTRIBUTE](../../../source/data-model/hr/hr_attribute.md) | hr_attribute.hr_payroll_id → hr_payroll.hr_payroll_id | NO ACTION |
-| [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) | hr_concept.hr_payroll_id → hr_payroll.hr_payroll_id | NO ACTION |
-| [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) | hr_employee.hr_payroll_id → hr_payroll.hr_payroll_id | NO ACTION |
-| [HR_LIST](../../../source/data-model/hr/hr_list.md) | hr_list.hr_payroll_id → hr_payroll.hr_payroll_id | NO ACTION |
-| [HR_PAYROLLCONCEPT](../../../source/data-model/hr/hr_payrollconcept.md) | hr_payrollconcept.hr_payroll_id → hr_payroll.hr_payroll_id | NO ACTION |
-| [HR_PERIOD](../../../source/data-model/hr/hr_period.md) | hr_period.hr_payroll_id → hr_payroll.hr_payroll_id | NO ACTION |
-| [HR_PROCESS](../../../source/data-model/hr/hr_process.md) | hr_process.hr_payroll_id → hr_payroll.hr_payroll_id | NO ACTION |
-| [HR_YEAR](../../../source/data-model/hr/hr_year.md) | hr_year.hr_payroll_id → hr_payroll.hr_payroll_id | NO ACTION |
+on delete: NO ACTION (all 8 rows).
+
+| table | columns |
+|---|---|
+| [HR_ATTRIBUTE](../../../source/data-model/hr/hr_attribute.md) | hr_attribute.hr_payroll_id → hr_payroll.hr_payroll_id |
+| [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) | hr_concept.hr_payroll_id → hr_payroll.hr_payroll_id |
+| [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) | hr_employee.hr_payroll_id → hr_payroll.hr_payroll_id |
+| [HR_LIST](../../../source/data-model/hr/hr_list.md) | hr_list.hr_payroll_id → hr_payroll.hr_payroll_id |
+| [HR_PAYROLLCONCEPT](../../../source/data-model/hr/hr_payrollconcept.md) | hr_payrollconcept.hr_payroll_id → hr_payroll.hr_payroll_id |
+| [HR_PERIOD](../../../source/data-model/hr/hr_period.md) | hr_period.hr_payroll_id → hr_payroll.hr_payroll_id |
+| [HR_PROCESS](../../../source/data-model/hr/hr_process.md) | hr_process.hr_payroll_id → hr_payroll.hr_payroll_id |
+| [HR_YEAR](../../../source/data-model/hr/hr_year.md) | hr_year.hr_payroll_id → hr_payroll.hr_payroll_id |
 
 ```mermaid
 erDiagram
@@ -89,6 +91,19 @@ erDiagram
   HR_PAYROLL ||--o{ HR_PROCESS : ""
   HR_PAYROLL ||--o{ HR_YEAR : ""
 ```
+
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `PAYMENTRULE` | `A` | Direct Deposit |
+| `PAYMENTRULE` | `C` | Credit Card |
+| `PAYMENTRULE` | `D` | Direct Debit |
+| `PAYMENTRULE` | `K` | Check |
+| `PAYMENTRULE` | `T` | Account |
+| `PAYMENTRULE` | `X` | Cash |
 
 ## How it changes
 
@@ -120,8 +135,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `modify_column` | HR_PAYROLL_UU | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.hr_payroll.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

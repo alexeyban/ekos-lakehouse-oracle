@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.521baf
+version: 2.292dd4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_ALERTRULE
@@ -22,30 +22,32 @@ Application model: `org.compiere.model.X_AD_AlertRule`, access level 6 - System 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_alertrule_id` | numeric(10,0) | PK | yes | Alert Rule |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `ad_alert_id` | numeric(10,0) |  | yes | Alert | [AD_ALERT](../../../source/data-model/ad/ad_alert.md) |  |  |
-| `selectclause` | character varying(2000) |  | yes | Sql SELECT |  |  |  |
-| `fromclause` | character varying(2000) |  | yes | Sql FROM |  |  |  |
-| `whereclause` | character varying(2000) |  |  | Sql WHERE |  |  |  |
-| `ad_table_id` | numeric(10,0) |  |  | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `preprocessing` | character varying(2000) |  |  | Pre Processing |  |  |  |
-| `postprocessing` | character varying(2000) |  |  | Post Processing |  |  |  |
-| `isvalid` | character(1) |  | yes | Valid |  |  |  |
-| `errormsg` | character varying(2000) |  |  | Error Msg |  |  |  |
-| `otherclause` | character varying(2000) |  |  | Other SQL Clause |  |  |  |
-| `ad_alertrule_uu` | character varying(36) |  |  | AD_AlertRule_UU |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_alertrule_id` | Alert Rule | numeric(10,0) | PK | yes | Definition of the alert element |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `ad_alert_id` | Alert | numeric(10,0) | → [AD_ALERT](../../../source/data-model/ad/ad_alert.md) | yes | iDempiere Alert |
+| `selectclause` | Sql SELECT | character varying(2000) |  | yes | SQL SELECT clause |
+| `fromclause` | Sql FROM | character varying(2000) |  | yes | SQL FROM clause |
+| `whereclause` | Sql WHERE | character varying(2000) |  |  | Fully qualified SQL WHERE clause |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  | Database Table information |
+| `preprocessing` | Pre Processing | character varying(2000) |  |  | Process SQL before executing the query |
+| `postprocessing` | Post Processing | character varying(2000) |  |  | Process SQL after executing the query |
+| `isvalid` | Valid | character(1) |  | yes | Element is valid; default `'Y'::bpchar` |
+| `errormsg` | Error Msg | character varying(2000) |  |  | Error Msg |
+| `otherclause` | Other SQL Clause | character varying(2000) |  |  | Other SQL Clause |
+| `ad_alertrule_uu` | AD_AlertRule_UU | character varying(36) |  |  | AD_AlertRule_UU; default `NULL::character varying` |
+
+values is given for 2 of 20 rows only: `isactive` (`Y` yes, `N` no); `isvalid` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -110,8 +112,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_6_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_alertrule.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

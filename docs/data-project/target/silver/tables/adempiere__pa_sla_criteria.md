@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.a38139
+version: 2.039a9c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__PA_SLA_CRITERIA
 
+The silver table `silver_ADEMPIERE.PA_SLA_CRITERIA` holds the source table `ADEMPIERE.PA_SLA_CRITERIA` cleaned and typed for use: 14 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.PA_SLA_CRITERIA](../../../source/tables/adempiere.pa_sla_criteria.md) |
+| Source | [ADEMPIERE.PA_SLA_CRITERIA](../../../source/data-model/pa/pa_sla_criteria.md) |
 | Bronze | `bronze_idem_ADEMPIERE.PA_SLA_CRITERIA` |
 | Relation | `silver_ADEMPIERE.PA_SLA_CRITERIA` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PA_SLA_CRITERIA.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `PA_SLA_CRITERIA_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.PA_SLA_CRITERIA.PA_SLA_CRITERIA_ID](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."pa_sla_criteria_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_SLA_CRITERIA.AD_CLIENT_ID](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_SLA_CRITERIA.AD_ORG_ID](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PA_SLA_CRITERIA.ISACTIVE](../../../source/tables/adempiere.pa_sla_criteria.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_SLA_CRITERIA.CREATED](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_SLA_CRITERIA.CREATEDBY](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_SLA_CRITERIA.UPDATED](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_SLA_CRITERIA.UPDATEDBY](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.PA_SLA_CRITERIA.NAME](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.PA_SLA_CRITERIA.DESCRIPTION](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.PA_SLA_CRITERIA.HELP](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."help"` |
-| `ISMANUAL` | `boolean` |  | not_null | [ADEMPIERE.PA_SLA_CRITERIA.ISMANUAL](../../../source/tables/adempiere.pa_sla_criteria.md) | `CASE latest."ismanual" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CLASSNAME` | `varchar` |  |  | [ADEMPIERE.PA_SLA_CRITERIA.CLASSNAME](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."classname"` |
-| `PA_SLA_CRITERIA_UU` | `varchar` |  |  | [ADEMPIERE.PA_SLA_CRITERIA.PA_SLA_CRITERIA_UU](../../../source/tables/adempiere.pa_sla_criteria.md) | `latest."pa_sla_criteria_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `PA_SLA_CRITERIA_ID` | `bigint` | unique, not_null | [ADEMPIERE.PA_SLA_CRITERIA.PA_SLA_CRITERIA_ID](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."pa_sla_criteria_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.PA_SLA_CRITERIA.AD_CLIENT_ID](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.PA_SLA_CRITERIA.AD_ORG_ID](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.PA_SLA_CRITERIA.ISACTIVE](../../../source/data-model/pa/pa_sla_criteria.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_SLA_CRITERIA.CREATED](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_SLA_CRITERIA.CREATEDBY](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_SLA_CRITERIA.UPDATED](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_SLA_CRITERIA.UPDATEDBY](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.PA_SLA_CRITERIA.NAME](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.PA_SLA_CRITERIA.DESCRIPTION](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.PA_SLA_CRITERIA.HELP](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."help"` |
+| `ISMANUAL` | `boolean` | not_null | [ADEMPIERE.PA_SLA_CRITERIA.ISMANUAL](../../../source/data-model/pa/pa_sla_criteria.md) | `CASE latest."ismanual" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CLASSNAME` | `varchar` |  | [ADEMPIERE.PA_SLA_CRITERIA.CLASSNAME](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."classname"` |
+| `PA_SLA_CRITERIA_UU` | `varchar` |  | [ADEMPIERE.PA_SLA_CRITERIA.PA_SLA_CRITERIA_UU](../../../source/data-model/pa/pa_sla_criteria.md) | `latest."pa_sla_criteria_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `PA_SLA_CRITERIA_ID` | unique | primary-key | the source's primary key | — |
-| `PA_SLA_CRITERIA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `ISMANUAL` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `PA_SLA_CRITERIA_ID` | unique | primary-key | the source's primary key |
+| `PA_SLA_CRITERIA_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `ISMANUAL` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

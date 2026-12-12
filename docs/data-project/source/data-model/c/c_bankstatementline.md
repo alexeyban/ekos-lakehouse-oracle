@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.086067
+version: 2.e892c3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_BANKSTATEMENTLINE
@@ -22,53 +22,55 @@ Application model: `org.compiere.model.X_C_BankStatementLine`, access level 3 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_bankstatementline_id` | numeric(10,0) | PK | yes | Bank statement line |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `c_bankstatement_id` | numeric(10,0) |  | yes | Bank Statement | [C_BANKSTATEMENT](../../../source/data-model/c/c_bankstatement.md) |  |  |
-| `line` | numeric(10,0) |  | yes | Line No |  |  |  |
-| `description` | character varying(1000) |  |  | Description |  |  |  |
-| `isreversal` | character(1) |  | yes | Reversal |  |  |  |
-| `c_payment_id` | numeric(10,0) |  |  | Payment | [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  |  |
-| `valutadate` | timestamp without time zone |  | yes | Effective date |  |  |  |
-| `dateacct` | timestamp without time zone |  | yes | Account Date |  |  |  |
-| `c_currency_id` | numeric(10,0) |  | yes | Currency | [C_CURRENCY](../../../source/data-model/c/c_currency.md) |  |  |
-| `trxamt` | numeric |  | yes | Transaction Amount |  |  |  |
-| `stmtamt` | numeric |  | yes | Statement amount |  |  |  |
-| `c_charge_id` | numeric(10,0) |  |  | Charge | [C_CHARGE](../../../source/data-model/c/c_charge.md) |  |  |
-| `chargeamt` | numeric |  | yes | Charge amount |  |  |  |
-| `interestamt` | numeric |  | yes | Interest Amount |  |  |  |
-| `memo` | character varying(4000) |  |  | Memo |  |  |  |
-| `referenceno` | character varying(255) |  |  | Reference No |  |  |  |
-| `ismanual` | character(1) |  | yes | Manual |  |  |  |
-| `efttrxid` | character varying(40) |  |  | EFT Trx ID |  |  |  |
-| `efttrxtype` | character varying(255) |  |  | EFT Trx Type |  |  |  |
-| `eftmemo` | character varying(4000) |  |  | EFT Memo |  |  |  |
-| `eftpayee` | character varying(255) |  |  | EFT Payee |  |  |  |
-| `eftpayeeaccount` | character varying(40) |  |  | EFT Payee Account |  |  |  |
-| `createpayment` | character(1) |  |  | Create Payment |  |  |  |
-| `statementlinedate` | timestamp without time zone |  | yes | Statement Line Date |  |  |  |
-| `eftstatementlinedate` | timestamp without time zone |  |  | EFT Statement Line Date |  |  |  |
-| `eftvalutadate` | timestamp without time zone |  |  | EFT Effective Date |  |  |  |
-| `eftreference` | character varying(255) |  |  | EFT Reference |  |  |  |
-| `eftcurrency` | character varying(20) |  |  | EFT Currency |  |  |  |
-| `eftamt` | numeric |  |  | EFT Amount |  |  |  |
-| `eftcheckno` | character varying(20) |  |  | EFT Check No |  |  |  |
-| `matchstatement` | character(1) |  |  | Match Statement |  |  |  |
-| `c_bpartner_id` | numeric(10,0) |  |  | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_invoice_id` | numeric(10,0) |  |  | Invoice | [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `c_bankstatementline_uu` | character varying(36) |  |  | C_BankStatementLine_UU |  |  |  |
-| `c_depositbatch_id` | numeric(10,0) |  |  | Deposit Batch | [C_DEPOSITBATCH](../../../source/data-model/c/c_depositbatch.md) |  |  |
+43 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `c_bankstatementline_id` | Bank statement line | numeric(10,0) | PK | yes | Line on a statement from this Bank |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `c_bankstatement_id` | Bank Statement | numeric(10,0) | → [C_BANKSTATEMENT](../../../source/data-model/c/c_bankstatement.md) | yes | Bank Statement of account |
+| `line` | Line No | numeric(10,0) |  | yes | Unique line for this document |
+| `description` | Description | character varying(1000) |  |  | Optional short description of the record |
+| `isreversal` | Reversal | character(1) |  | yes | This is a reversing transaction; default `'N'::bpchar` |
+| `c_payment_id` | Payment | numeric(10,0) | → [C_PAYMENT](../../../source/data-model/c/c_payment.md) |  | Payment identifier |
+| `valutadate` | Effective date | timestamp without time zone |  | yes | Date when money is available |
+| `dateacct` | Account Date | timestamp without time zone |  | yes | Accounting Date |
+| `c_currency_id` | Currency | numeric(10,0) | → [C_CURRENCY](../../../source/data-model/c/c_currency.md) | yes | The Currency for this record |
+| `trxamt` | Transaction Amount | numeric |  | yes | Amount of a transaction; default `0` |
+| `stmtamt` | Statement amount | numeric |  | yes | Statement Amount; default `0` |
+| `c_charge_id` | Charge | numeric(10,0) | → [C_CHARGE](../../../source/data-model/c/c_charge.md) |  | Additional document charges |
+| `chargeamt` | Charge amount | numeric |  | yes | Charge Amount; default `0` |
+| `interestamt` | Interest Amount | numeric |  | yes | Interest Amount; default `0` |
+| `memo` | Memo | character varying(4000) |  |  | Memo Text |
+| `referenceno` | Reference No | character varying(255) |  |  | Your customer or vendor number at the Business Partner&#039;s site |
+| `ismanual` | Manual | character(1) |  | yes | This is a manual process; default `'N'::bpchar` |
+| `efttrxid` | EFT Trx ID | character varying(40) |  |  | Electronic Funds Transfer Transaction ID |
+| `efttrxtype` | EFT Trx Type | character varying(255) |  |  | Electronic Funds Transfer Transaction Type |
+| `eftmemo` | EFT Memo | character varying(4000) |  |  | Electronic Funds Transfer Memo |
+| `eftpayee` | EFT Payee | character varying(255) |  |  | Electronic Funds Transfer Payee information |
+| `eftpayeeaccount` | EFT Payee Account | character varying(40) |  |  | Electronic Funds Transfer Payee Account Information |
+| `createpayment` | Create Payment | character(1) |  |  | Create Payment |
+| `statementlinedate` | Statement Line Date | timestamp without time zone |  | yes | Date of the Statement Line |
+| `eftstatementlinedate` | EFT Statement Line Date | timestamp without time zone |  |  | Electronic Funds Transfer Statement Line Date |
+| `eftvalutadate` | EFT Effective Date | timestamp without time zone |  |  | Electronic Funds Transfer Valuta (effective) Date |
+| `eftreference` | EFT Reference | character varying(255) |  |  | Electronic Funds Transfer Reference |
+| `eftcurrency` | EFT Currency | character varying(20) |  |  | Electronic Funds Transfer Currency |
+| `eftamt` | EFT Amount | numeric |  |  | Electronic Funds Transfer Amount; default `0` |
+| `eftcheckno` | EFT Check No | character varying(20) |  |  | Electronic Funds Transfer Check No |
+| `matchstatement` | Match Statement | character(1) |  |  | Match Statement |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  | Identifies a Business Partner |
+| `c_invoice_id` | Invoice | numeric(10,0) | → [C_INVOICE](../../../source/data-model/c/c_invoice.md) |  | Invoice Identifier |
+| `processed` | Processed | character(1) |  | yes | The document has been processed; default `'N'::bpchar` |
+| `c_bankstatementline_uu` | C_BankStatementLine_UU | character varying(36) |  |  | C_BankStatementLine_UU; default `NULL::character varying` |
+| `c_depositbatch_id` | Deposit Batch | numeric(10,0) | → [C_DEPOSITBATCH](../../../source/data-model/c/c_depositbatch.md) |  | Deposit Batch; default `NULL::numeric` |
+
+values is given for 4 of 43 rows only: `isactive` (`Y` yes, `N` no); `isreversal` (`Y` yes, `N` no); `ismanual` (`Y` yes, `N` no); `processed` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -121,11 +123,11 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | read |
+| component | `org.adempiere.ui` | read |
 
 ## Schema history
 
@@ -149,8 +151,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2022-01-10T20:35 | i9 | `modify_column` | EftReference | IDEMPIERE-5146 |
 | 2022-01-10T20:35 | i9 | `modify_column` | EftTrxType | IDEMPIERE-5146 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_bankstatementline.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

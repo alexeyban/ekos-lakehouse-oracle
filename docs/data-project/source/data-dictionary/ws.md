@@ -7,11 +7,11 @@ doc_id: DM-SRC-DICT
 purpose: "Every source column with its business name, meaning and allowed values."
 owner: "Data Steward"
 status: generated
-version: 1.8a9cd8
+version: 2.b50ac0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Data dictionary — WS
@@ -110,7 +110,7 @@ Every column of area **WS**. Allowed values come from code lists, the applicatio
 | [WS_WEBSERVICE_PARA](../../source/data-model/ws/ws_webservice_para.md) | `createdby` | numeric(10,0) | yes | number | Created By | User who created this records |  |
 | [WS_WEBSERVICE_PARA](../../source/data-model/ws/ws_webservice_para.md) | `isactive` | character(1) | no | flag | Active | The record is active in the system | `Y`, `N`<br>check `isactive = ANY (ARRAY['Y'::bpchar, 'N'::bpchar])` |
 | [WS_WEBSERVICE_PARA](../../source/data-model/ws/ws_webservice_para.md) | `parametername` | character varying(60) | yes | text | Parameter Name | Parameter Name |  |
-| [WS_WEBSERVICE_PARA](../../source/data-model/ws/ws_webservice_para.md) | `parametertype` | character(1) | no | text | Parameter Type | Parameter Type |  |
+| [WS_WEBSERVICE_PARA](../../source/data-model/ws/ws_webservice_para.md) | `parametertype` | character(1) | no | code | Parameter Type | Parameter Type | `C` = Constant; `F` = Free |
 | [WS_WEBSERVICE_PARA](../../source/data-model/ws/ws_webservice_para.md) | `updated` | timestamp without time zone | no | timestamp | Updated | Date this record was updated |  |
 | [WS_WEBSERVICE_PARA](../../source/data-model/ws/ws_webservice_para.md) | `updatedby` | numeric(10,0) | yes | number | Updated By | User who updated this records |  |
 | [WS_WEBSERVICE_PARA](../../source/data-model/ws/ws_webservice_para.md) | `ws_webservice_para_id` | numeric(10,0) | no | identifier | Web Service Parameters | Web Service Parameters |  |

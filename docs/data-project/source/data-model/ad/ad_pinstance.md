@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.522324
+version: 2.552e5f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PINSTANCE
@@ -22,36 +22,36 @@ Application model: `org.compiere.model.X_AD_PInstance`, access level 6 - System 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_pinstance_id` | numeric(10,0) | PK | yes | Process Instance |  |  |  |
-| `ad_process_id` | numeric(10,0) |  | yes | Process | [AD_PROCESS](../../../source/data-model/ad/ad_process.md) |  |  |
-| `record_id` | numeric(10,0) |  | yes | Record ID |  |  |  |
-| `isprocessing` | character(1) |  | yes | Processing |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `result` | numeric(10,0) |  |  | Result |  |  |  |
-| `errormsg` | character varying(2000) |  |  | Error Msg |  |  |  |
-| `ad_client_id` | numeric(10,0) |  |  | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  |  | Organization |  |  |  |
-| `createdby` | numeric(10,0) |  |  | Created By |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `ad_pinstance_uu` | character varying(36) |  |  | AD_PInstance_UU |  |  |  |
-| `isrunasjob` | character(1) |  |  | Run as Job |  |  |  |
-| `notificationtype` | character varying(2) |  |  | Notification Type |  |  |  |
-| `name` | character varying(60) |  |  | Name |  |  |  |
-| `reporttype` | character varying(5) |  |  | Report Type |  |  |  |
-| `ad_printformat_id` | numeric(10,0) |  |  | Print Format | [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  |
-| `issummary` | character(1) |  |  | Summary Level |  |  |  |
-| `ad_language_id` | numeric(10,0) |  |  | Language ID | [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) |  |  |
-| `ad_session_id` | numeric(10,0) |  |  | Session | [AD_SESSION](../../../source/data-model/ad/ad_session.md) |  |  |
-| `ad_table_id` | numeric(10,0) |  |  | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `record_uu` | character varying(36) |  |  | Record UUID |  |  |  |
-| `jsondata` | json |  |  | JSON Data |  |  |  |
+26 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_pinstance_id` | Process Instance | numeric(10,0) | PK | yes |  | Instance of the process |
+| `ad_process_id` | Process | numeric(10,0) | → [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | yes |  | Process or Report |
+| `record_id` | Record ID | numeric(10,0) |  | yes |  | Direct internal record ID |
+| `isprocessing` | Processing | character(1) |  | yes | `Y` yes, `N` no | Processing; default `'N'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | User within the system - Internal or Business Partner Contact |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `result` | Result | numeric(10,0) |  |  |  | Result of the action taken |
+| `errormsg` | Error Msg | character varying(2000) |  |  |  | Error Msg |
+| `ad_client_id` | Tenant | numeric(10,0) |  |  |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  |  |  | Organizational entity within tenant |
+| `createdby` | Created By | numeric(10,0) |  |  |  | User who created this records |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `isactive` | Active | character(1) |  |  | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `ad_pinstance_uu` | AD_PInstance_UU | character varying(36) |  |  |  | AD_PInstance_UU; default `NULL::character varying` |
+| `isrunasjob` | Run as Job | character(1) |  |  | `Y` yes, `N` no | Run as Job; default `'N'::bpchar` |
+| `notificationtype` | Notification Type | character varying(2) |  |  | `B` EMail+Notice, `E` EMail, `N` Notice, [1 more](#codes) | Type of Notifications; default `NULL::character varying` |
+| `name` | Name | character varying(60) |  |  |  | Alphanumeric identifier of the entity; default `NULL::character varying` |
+| `reporttype` | Report Type | character varying(5) |  |  |  | Report Type; default `NULL::character varying` |
+| `ad_printformat_id` | Print Format | numeric(10,0) | → [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) |  |  | Data Print Format; default `NULL::numeric` |
+| `issummary` | Summary Level | character(1) |  |  | `Y` yes, `N` no | This is a summary entity; default `NULL::bpchar` |
+| `ad_language_id` | Language ID | numeric(10,0) | → [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) |  |  | Language ID; default `NULL::numeric` |
+| `ad_session_id` | Session | numeric(10,0) | → [AD_SESSION](../../../source/data-model/ad/ad_session.md) |  |  | User Session Online or Web; default `NULL::numeric` |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  | Database Table information; default `NULL::numeric` |
+| `record_uu` | Record UUID | character varying(36) |  |  |  | Record UUID; default `NULL::character varying` |
+| `jsondata` | JSON Data | json |  |  |  | The json field stores json data. |
 
 ## Check constraints
 
@@ -64,31 +64,35 @@ Application model: `org.compiere.model.X_AD_PInstance`, access level 6 - System 
 
 **Declared — references**
 
-| table | columns | on delete |
-|---|---|---|
-| [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) | ad_pinstance.ad_language_id → ad_language.ad_language_id | NO ACTION |
-| [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) | ad_pinstance.ad_printformat_id → ad_printformat.ad_printformat_id | NO ACTION |
-| [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | ad_pinstance.ad_process_id → ad_process.ad_process_id | NO ACTION |
-| [AD_SESSION](../../../source/data-model/ad/ad_session.md) | ad_pinstance.ad_session_id → ad_session.ad_session_id | NO ACTION |
-| [AD_TABLE](../../../source/data-model/ad/ad_table.md) | ad_pinstance.ad_table_id → ad_table.ad_table_id | NO ACTION |
-| [AD_USER](../../../source/data-model/ad/ad_user.md) | ad_pinstance.ad_user_id → ad_user.ad_user_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [AD_LANGUAGE](../../../source/data-model/ad/ad_language.md) | ad_pinstance.ad_language_id → ad_language.ad_language_id |
+| [AD_PRINTFORMAT](../../../source/data-model/ad/ad_printformat.md) | ad_pinstance.ad_printformat_id → ad_printformat.ad_printformat_id |
+| [AD_PROCESS](../../../source/data-model/ad/ad_process.md) | ad_pinstance.ad_process_id → ad_process.ad_process_id |
+| [AD_SESSION](../../../source/data-model/ad/ad_session.md) | ad_pinstance.ad_session_id → ad_session.ad_session_id |
+| [AD_TABLE](../../../source/data-model/ad/ad_table.md) | ad_pinstance.ad_table_id → ad_table.ad_table_id |
+| [AD_USER](../../../source/data-model/ad/ad_user.md) | ad_pinstance.ad_user_id → ad_user.ad_user_id |
 
 **Declared — referenced by**
 
-| table | columns | on delete |
-|---|---|---|
-| `AD_PINSTANCE_LOG` | ad_pinstance_log.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| [AD_PINSTANCE_PARA](../../../source/data-model/ad/ad_pinstance_para.md) | ad_pinstance_para.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| [AD_VERIFYMIGRATION](../../../source/data-model/ad/ad_verifymigration.md) | ad_verifymigration.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| `T_AGING` | t_aging.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| `T_INVENTORYVALUE` | t_inventoryvalue.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| `T_INVOICEGL` | t_invoicegl.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| `T_REPLENISH` | t_replenish.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| `T_REPORT` | t_report.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| `T_REPORTSTATEMENT` | t_reportstatement.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| `T_SPOOL` | t_spool.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| `T_TRANSACTION` | t_transaction.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
-| `T_TRIALBALANCE` | t_trialbalance.ad_pinstance_id → ad_pinstance.ad_pinstance_id | CASCADE |
+on delete: CASCADE (all 12 rows).
+
+| table | columns |
+|---|---|
+| `AD_PINSTANCE_LOG` | ad_pinstance_log.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| [AD_PINSTANCE_PARA](../../../source/data-model/ad/ad_pinstance_para.md) | ad_pinstance_para.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| [AD_VERIFYMIGRATION](../../../source/data-model/ad/ad_verifymigration.md) | ad_verifymigration.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| `T_AGING` | t_aging.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| `T_INVENTORYVALUE` | t_inventoryvalue.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| `T_INVOICEGL` | t_invoicegl.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| `T_REPLENISH` | t_replenish.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| `T_REPORT` | t_report.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| `T_REPORTSTATEMENT` | t_reportstatement.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| `T_SPOOL` | t_spool.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| `T_TRANSACTION` | t_transaction.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
+| `T_TRIALBALANCE` | t_trialbalance.ad_pinstance_id → ad_pinstance.ad_pinstance_id |
 
 ```mermaid
 erDiagram
@@ -112,6 +116,17 @@ erDiagram
   AD_USER ||--o{ AD_PINSTANCE : ""
 ```
 
+## Codes
+
+The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `NOTIFICATIONTYPE` | `B` | EMail+Notice |
+| `NOTIFICATIONTYPE` | `E` | EMail |
+| `NOTIFICATIONTYPE` | `N` | Notice |
+| `NOTIFICATIONTYPE` | `X` | None |
+
 ## How it changes
 
 - updates: **raw_sql_skips_updated**
@@ -124,17 +139,17 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.ui.zk` | read, update |  |  |
-| routine | [AD_Column_Sync](../../../source/logic/ad_column_sync.md) | update |  |  |
-| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | update |  |  |
-| routine | [C_ORDER_DRILLDOWN](../../../source/logic/c_order_drilldown.md) | update |  |  |
-| routine | [Cleanup](../../../source/logic/cleanup.md) | delete |  |  |
-| routine | [DBA_Cleanup](../../../source/logic/dba_cleanup.md) | delete |  |  |
-| routine | [DBA_Recompile](../../../source/logic/dba_recompile.md) | update |  |  |
-| routine | [M_PRICELIST_CREATE](../../../source/logic/m_pricelist_create.md) | update |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.ui.zk` | read, update |
+| routine | [AD_Column_Sync](../../../source/logic/ad_column_sync.md) | update |
+| routine | [AD_Synchronize](../../../source/logic/ad_synchronize.md) | update |
+| routine | [C_ORDER_DRILLDOWN](../../../source/logic/c_order_drilldown.md) | update |
+| routine | [Cleanup](../../../source/logic/cleanup.md) | delete |
+| routine | [DBA_Cleanup](../../../source/logic/dba_cleanup.md) | delete |
+| routine | [DBA_Recompile](../../../source/logic/dba_recompile.md) | update |
+| routine | [M_PRICELIST_CREATE](../../../source/logic/m_pricelist_create.md) | update |
 
 ## Schema history
 
@@ -165,8 +180,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `model_column_missing` | `columns.ExternalTraceId` | unexplained |
 | `mandatory_but_nullable` | `columns.IsRunAsJob.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_pinstance.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

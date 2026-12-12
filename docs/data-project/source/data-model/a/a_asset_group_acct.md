@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.3e0565
+version: 2.da1c89
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_GROUP_ACCT
@@ -22,63 +22,65 @@ Application model: `org.compiere.model.X_A_Asset_Group_Acct`, access level 3 - C
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_group_id` | numeric(10,0) |  | yes | Asset Group | [A_ASSET_GROUP](../../../source/data-model/a/a_asset_group.md) |  |  |
-| `c_acctschema_id` | numeric(10,0) |  | yes | Accounting Schema | [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  |  | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  |  | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  |  | Updated By |  |  |  |
-| `a_asset_acct` | numeric(10,0) |  | yes | Asset Acct |  |  |  |
-| `a_depreciation_acct` | numeric(10,0) |  | yes | Depreciation Account |  |  |  |
-| `a_accumdepreciation_acct` | numeric(10,0) |  | yes | Accumulated Depreciation Account |  |  |  |
-| `a_disposal_loss` | character varying(22) |  |  |  |  |  |  |
-| `a_disposal_gain` | character varying(10) |  |  |  |  |  |  |
-| `a_depreciation_id` | numeric(10,0) |  | yes | Depreciation | [A_DEPRECIATION](../../../source/data-model/a/a_depreciation.md) |  |  |
-| `a_asset_group_acct_id` | numeric(10,0) | PK | yes | Asset Group Accounting |  |  |  |
-| `a_depreciation_manual_period` | character varying(2) |  |  | A_Depreciation_Manual_Period |  |  |  |
-| `a_depreciation_variable_perc` | numeric |  |  | Variable Percent |  |  |  |
-| `a_split_percent` | numeric |  | yes | Split Percent |  |  |  |
-| `a_reval_depexp_offset` | character varying(22) |  |  |  |  |  |  |
-| `a_reval_cost_offset_prior` | character varying(22) |  |  |  |  |  |  |
-| `a_reval_cost_offset` | character varying(22) |  |  |  |  |  |  |
-| `a_reval_cal_method` | character varying(22) |  |  | A_Reval_Cal_Method |  |  |  |
-| `a_reval_accumdep_offset_prior` | character varying(22) |  |  |  |  |  |  |
-| `a_reval_accumdep_offset_cur` | character varying(22) |  |  |  |  |  |  |
-| `a_disposal_revenue` | character varying(22) |  |  |  |  |  |  |
-| `uselifeyears` | numeric |  |  | Usable Life - Years |  |  |  |
-| `uselifemonths` | numeric(10,0) |  |  | Usable Life - Months |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `postingtype` | character(1) |  | yes | Posting Type |  |  |  |
-| `depreciationtype` | character varying(10) |  |  |  |  |  |  |
-| `conventiontype` | character varying(10) |  |  |  |  |  |  |
-| `a_depreciation_table_header_id` | numeric(10,0) |  |  | A_Depreciation_Table_Header_ID | [A_DEPRECIATION_TABLE_HEADER](../../../source/data-model/a/a_depreciation_table_header.md) |  |  |
-| `a_depreciation_manual_amount` | numeric |  |  | A_Depreciation_Manual_Amount |  |  |  |
-| `a_depreciation_calc_type` | character varying(10) |  |  |  |  |  |  |
-| `a_asset_spread_type` | character varying(10) |  |  |  |  |  |  |
-| `a_reval_depexp_offset_acct` | numeric(10,0) |  |  | Reval Depexp Offset Acct |  |  |  |
-| `a_reval_cost_offset_prior_acct` | numeric(10,0) |  |  | Reval Cost Offset Prior Acct |  |  |  |
-| `a_reval_cost_offset_acct` | numeric(10,0) |  |  | Reval Cost Offset Acct |  |  |  |
-| `a_reval_adep_offset_prior_acct` | numeric(10,0) |  |  | A_Reval_Accumdep_Offset_Prior |  |  |  |
-| `a_reval_adep_offset_cur_acct` | numeric(10,0) |  |  | A_Reval_Accumdep_Offset_Cur |  |  |  |
-| `a_disposal_gain_acct` | numeric(10,0) |  |  | Disposal Gain Acct |  |  |  |
-| `a_depreciation_method_id` | numeric(10,0) |  |  | Depreciation Method | [A_DEPRECIATION_METHOD](../../../source/data-model/a/a_depreciation_method.md) |  |  |
-| `a_depreciation_conv_f_id` | numeric(10,0) |  |  | Depreciation Convention (fiscal) | [A_DEPRECIATION_CONVENTION](../../../source/data-model/a/a_depreciation_convention.md) |  |  |
-| `a_depreciation_conv_id` | numeric(10,0) |  |  | Convention Type | [A_DEPRECIATION_CONVENTION](../../../source/data-model/a/a_depreciation_convention.md) |  |  |
-| `a_depreciation_method_f_id` | numeric(10,0) |  |  | Depreciation Method (fiscal) | [A_DEPRECIATION_METHOD](../../../source/data-model/a/a_depreciation_method.md) |  |  |
-| `a_depreciation_variable_perc_f` | numeric |  |  | Variable Percent (fiscal) |  |  |  |
-| `a_depreciation_f_id` | numeric(10,0) |  | yes | Depreciation (fiscal) | [A_DEPRECIATION](../../../source/data-model/a/a_depreciation.md) |  |  |
-| `uselifeyears_f` | numeric |  | yes | Use Life - Years (fiscal) |  |  |  |
-| `uselifemonths_f` | numeric(10,0) |  | yes | Use Life - Months (fiscal) |  |  |  |
-| `a_disposal_revenue_acct` | numeric(10,0) |  |  | Disposal Revenue Acct |  |  |  |
-| `a_disposal_loss_acct` | numeric(10,0) |  |  | Disposal Loss Acct |  |  |  |
-| `a_asset_group_acct_uu` | character varying(36) |  |  | A_Asset_Group_Acct_UU |  |  |  |
+53 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `a_asset_group_id` | Asset Group | numeric(10,0) | → [A_ASSET_GROUP](../../../source/data-model/a/a_asset_group.md) | yes | Group of Assets |
+| `c_acctschema_id` | Accounting Schema | numeric(10,0) | → [C_ACCTSCHEMA](../../../source/data-model/c/c_acctschema.md) | yes | Rules for accounting |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  |  | The record is active in the system |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  |  | User who updated this records |
+| `a_asset_acct` | Asset Acct | numeric(10,0) |  | yes | Asset Acct |
+| `a_depreciation_acct` | Depreciation Account | numeric(10,0) |  | yes | Depreciation Account |
+| `a_accumdepreciation_acct` | Accumulated Depreciation Account | numeric(10,0) | → [C_VALIDCOMBINATION](../../../source/data-model/c/c_validcombination.md) | yes | Accumulated Depreciation Account |
+| `a_disposal_loss` |  | character varying(22) |  |  |  |
+| `a_disposal_gain` |  | character varying(10) |  |  |  |
+| `a_depreciation_id` | Depreciation | numeric(10,0) | → [A_DEPRECIATION](../../../source/data-model/a/a_depreciation.md) | yes | Depreciation |
+| `a_asset_group_acct_id` | Asset Group Accounting | numeric(10,0) | PK | yes | Asset Group Accounting |
+| `a_depreciation_manual_period` | A_Depreciation_Manual_Period | character varying(2) |  |  | A_Depreciation_Manual_Period |
+| `a_depreciation_variable_perc` | Variable Percent | numeric |  |  | Variable Percent |
+| `a_split_percent` | Split Percent | numeric |  | yes | Split Percent; default `(1)::numeric` |
+| `a_reval_depexp_offset` |  | character varying(22) |  |  |  |
+| `a_reval_cost_offset_prior` |  | character varying(22) |  |  |  |
+| `a_reval_cost_offset` |  | character varying(22) |  |  |  |
+| `a_reval_cal_method` | A_Reval_Cal_Method | character varying(22) |  |  | A_Reval_Cal_Method |
+| `a_reval_accumdep_offset_prior` |  | character varying(22) |  |  |  |
+| `a_reval_accumdep_offset_cur` |  | character varying(22) |  |  |  |
+| `a_disposal_revenue` |  | character varying(22) |  |  |  |
+| `uselifeyears` | Usable Life - Years | numeric |  |  | Years of the usable life of the asset |
+| `uselifemonths` | Usable Life - Months | numeric(10,0) |  |  | Months of the usable life of the asset; default `(0)::numeric` |
+| `processing` | Process Now | character(1) |  |  | Process Now |
+| `postingtype` | Posting Type | character(1) |  | yes | The type of posted amount for the transaction; default `'A'::bpchar` |
+| `depreciationtype` |  | character varying(10) |  |  |  |
+| `conventiontype` |  | character varying(10) |  |  |  |
+| `a_depreciation_table_header_id` | A_Depreciation_Table_Header_ID | numeric(10,0) | → [A_DEPRECIATION_TABLE_HEADER](../../../source/data-model/a/a_depreciation_table_header.md) |  | A_Depreciation_Table_Header_ID |
+| `a_depreciation_manual_amount` | A_Depreciation_Manual_Amount | numeric |  |  | A_Depreciation_Manual_Amount |
+| `a_depreciation_calc_type` |  | character varying(10) |  |  |  |
+| `a_asset_spread_type` |  | character varying(10) |  |  |  |
+| `a_reval_depexp_offset_acct` | Reval Depexp Offset Acct | numeric(10,0) |  |  | Reval Depexp Offset Acct; default `NULL::numeric` |
+| `a_reval_cost_offset_prior_acct` | Reval Cost Offset Prior Acct | numeric(10,0) |  |  | Reval Cost Offset Prior Acct; default `NULL::numeric` |
+| `a_reval_cost_offset_acct` | Reval Cost Offset Acct | numeric(10,0) |  |  | Reval Cost Offset Acct; default `NULL::numeric` |
+| `a_reval_adep_offset_prior_acct` | A_Reval_Accumdep_Offset_Prior | numeric(10,0) |  |  | A_Reval_Accumdep_Offset_Prior; default `NULL::numeric` |
+| `a_reval_adep_offset_cur_acct` | A_Reval_Accumdep_Offset_Cur | numeric(10,0) |  |  | A_Reval_Accumdep_Offset_Cur; default `NULL::numeric` |
+| `a_disposal_gain_acct` | Disposal Gain Acct | numeric(10,0) |  |  | Disposal Gain Acct; default `NULL::numeric` |
+| `a_depreciation_method_id` | Depreciation Method | numeric(10,0) | → [A_DEPRECIATION_METHOD](../../../source/data-model/a/a_depreciation_method.md) |  | Depreciation Method |
+| `a_depreciation_conv_f_id` | Depreciation Convention (fiscal) | numeric(10,0) | → [A_DEPRECIATION_CONVENTION](../../../source/data-model/a/a_depreciation_convention.md) (code) |  | Depreciation Convention (fiscal) |
+| `a_depreciation_conv_id` | Convention Type | numeric(10,0) | → [A_DEPRECIATION_CONVENTION](../../../source/data-model/a/a_depreciation_convention.md) |  | Convention Type |
+| `a_depreciation_method_f_id` | Depreciation Method (fiscal) | numeric(10,0) | → [A_DEPRECIATION_METHOD](../../../source/data-model/a/a_depreciation_method.md) (code) |  | Depreciation Method (fiscal) |
+| `a_depreciation_variable_perc_f` | Variable Percent (fiscal) | numeric |  |  | Variable Percent (fiscal) |
+| `a_depreciation_f_id` | Depreciation (fiscal) | numeric(10,0) | → [A_DEPRECIATION](../../../source/data-model/a/a_depreciation.md) (code) | yes | Depreciation (fiscal) |
+| `uselifeyears_f` | Use Life - Years (fiscal) | numeric |  | yes | Use Life - Years (fiscal); default `'0'::numeric` |
+| `uselifemonths_f` | Use Life - Months (fiscal) | numeric(10,0) |  | yes | Use Life - Months (fiscal); default `(0)::numeric` |
+| `a_disposal_revenue_acct` | Disposal Revenue Acct | numeric(10,0) |  |  | Disposal Revenue Acct; default `NULL::numeric` |
+| `a_disposal_loss_acct` | Disposal Loss Acct | numeric(10,0) |  |  | Disposal Loss Acct; default `NULL::numeric` |
+| `a_asset_group_acct_uu` | A_Asset_Group_Acct_UU | character varying(36) |  |  | A_Asset_Group_Acct_UU; default `NULL::character varying` |
+
+values is given for 5 of 53 rows only: `isactive` (`Y` yes, `N` no); `a_depreciation_manual_period` (`PR` Period, `YR` Yearly); `a_reval_cal_method` (`DFT` Default, `IDF` Inception to date, `YBF` Year Balances); `processing` (`Y` yes, `N` no); `postingtype` (`A` Actual, `B` Budget, `E` Commitment, [2 more](#codes)).
 
 ## Check constraints
 
@@ -115,6 +117,23 @@ erDiagram
   C_ACCTSCHEMA ||--o{ A_ASSET_GROUP_ACCT : ""
   C_VALIDCOMBINATION ||--o{ A_ASSET_GROUP_ACCT : ""
 ```
+
+## Codes
+
+The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `A_DEPRECIATION_MANUAL_PERIOD` | `PR` | Period |
+| `A_DEPRECIATION_MANUAL_PERIOD` | `YR` | Yearly |
+| `A_REVAL_CAL_METHOD` | `DFT` | Default |
+| `A_REVAL_CAL_METHOD` | `IDF` | Inception to date |
+| `A_REVAL_CAL_METHOD` | `YBF` | Year Balances |
+| `POSTINGTYPE` | `A` | Actual |
+| `POSTINGTYPE` | `B` | Budget |
+| `POSTINGTYPE` | `E` | Commitment |
+| `POSTINGTYPE` | `R` | Reservation |
+| `POSTINGTYPE` | `S` | Statistical |
 
 ## How it changes
 
@@ -161,8 +180,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | `mandatory_but_nullable` | `columns.A_Disposal_Loss_Acct.nullable` | unexplained |
 | `mandatory_but_nullable` | `columns.A_Disposal_Revenue_Acct.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_group_acct.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

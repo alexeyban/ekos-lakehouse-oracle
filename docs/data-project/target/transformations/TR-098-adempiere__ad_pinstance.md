@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.7556f4
+version: 2.688c33
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-098 ADEMPIERE__AD_PINSTANCE
 
+How `silver_ADEMPIERE.AD_PINSTANCE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-098 |
-| Input | `bronze_idem_ADEMPIERE.AD_PINSTANCE` (from [ADEMPIERE.AD_PINSTANCE](../../source/tables/adempiere.ad_pinstance.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_PINSTANCE` (from [ADEMPIERE.AD_PINSTANCE](../../source/data-model/ad/ad_pinstance.md)) |
 | Output | `silver_ADEMPIERE.AD_PINSTANCE` — [model page](../../target/silver/tables/adempiere__ad_pinstance.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -41,15 +43,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-051 | `ADEMPIERE__AD_PINSTANCE`.`NOTIFICATIONTYPE`: accepted_values ['B', 'E', 'N', 'X'] (from application code). | accepted_values ['B', 'E', 'N', 'X']: not run |
-| CON-1797 | `silver_ADEMPIERE.AD_PINSTANCE` has one row per `AD_PINSTANCE_ID`. | unique: not run |
-| CON-2866 | `ADEMPIERE__AD_PINSTANCE`.`AD_LANGUAGE_ID` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE_ID". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE_ID": not run |
-| CON-2867 | `ADEMPIERE__AD_PINSTANCE`.`AD_PRINTFORMAT_ID` references ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID". | relationships → ADEMPIERE__AD_PRINTFORMAT."AD_PRINTFORMAT_ID": not run |
-| CON-2868 | `ADEMPIERE__AD_PINSTANCE`.`AD_PROCESS_ID` references ADEMPIERE__AD_PROCESS."AD_PROCESS_ID". | relationships → ADEMPIERE__AD_PROCESS."AD_PROCESS_ID": not run |
-| CON-2869 | `ADEMPIERE__AD_PINSTANCE`.`AD_SESSION_ID` references ADEMPIERE__AD_SESSION."AD_SESSION_ID". | relationships → ADEMPIERE__AD_SESSION."AD_SESSION_ID": not run |
-| CON-2870 | `ADEMPIERE__AD_PINSTANCE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-2871 | `ADEMPIERE__AD_PINSTANCE`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-951 | `silver_ADEMPIERE.AD_PINSTANCE`: `AD_PINSTANCE_ID`, `AD_PROCESS_ID`, `CREATED`, `ISPROCESSING`, `RECORD_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (7 columns): not run 7 |
+| CON-051 | `ADEMPIERE__AD_PINSTANCE`.`NOTIFICATIONTYPE`: accepted values `B` EMail+Notice, `E` EMail, `N` Notice, `X` None (from application code). | accepted values `B` EMail+Notice, `E` EMail, `N` Notice, `X` None: not run |
+| CON-1492 | `silver_ADEMPIERE.AD_PINSTANCE`: `AD_PINSTANCE_ID`, `AD_PROCESS_ID`, `CREATED`, `ISPROCESSING`, `RECORD_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (7 columns): not run 7 |
+| CON-2338 | `silver_ADEMPIERE.AD_PINSTANCE` has one row per `AD_PINSTANCE_ID`. | unique: not run |
+
+- **6 foreign key rules** of one kind, like `ADEMPIERE__AD_PINSTANCE`.`AD_LANGUAGE_ID` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE_ID" on `AD_LANGUAGE_ID`, `AD_PRINTFORMAT_ID`, `AD_PROCESS_ID`, `AD_SESSION_ID`, `AD_TABLE_ID`, `AD_USER_ID` (CON-3407 to CON-3412; tests: not run 6).
 
 ## Error handling
 
@@ -63,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_pinstance-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

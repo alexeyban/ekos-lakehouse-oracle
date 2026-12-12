@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.0406bf
+version: 2.4aa0e5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_NOTE
@@ -22,30 +22,30 @@ Application model: `org.compiere.model.X_AD_Note`, access level 7 - System - Cli
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_note_id` | numeric(10,0) | PK | yes | Notice |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_user_id` | numeric(10,0) |  |  | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `ad_message_id` | numeric(10,0) |  | yes | Message | [AD_MESSAGE](../../../source/data-model/ad/ad_message.md) |  |  |
-| `reference` | character varying(255) |  |  | Reference |  |  |  |
-| `ad_table_id` | numeric(10,0) |  |  | Table | [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  |
-| `record_id` | numeric(10,0) |  |  | Record ID |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `ad_wf_activity_id` | numeric(10,0) |  |  | Workflow Activity | [AD_WF_ACTIVITY](../../../source/data-model/ad/ad_wf_activity.md) |  |  |
-| `textmsg` | character varying(2000) |  |  | Text Message |  |  |  |
-| `ad_note_uu` | character varying(36) |  |  | AD_Note_UU |  |  |  |
-| `ad_broadcastmessage_id` | numeric(10,0) |  |  | Broadcast Message | [AD_BROADCASTMESSAGE](../../../source/data-model/ad/ad_broadcastmessage.md) |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_note_id` | Notice | numeric(10,0) | PK | yes |  | System Notice |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | User within the system - Internal or Business Partner Contact |
+| `ad_message_id` | Message | numeric(10,0) | → [AD_MESSAGE](../../../source/data-model/ad/ad_message.md) | yes |  | System Message |
+| `reference` | Reference | character varying(255) |  |  |  | Reference for this record |
+| `ad_table_id` | Table | numeric(10,0) | → [AD_TABLE](../../../source/data-model/ad/ad_table.md) |  |  | Database Table information |
+| `record_id` | Record ID | numeric(10,0) |  |  |  | Direct internal record ID |
+| `processed` | Processed | character(1) |  |  | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `processing` | Process Now | character(1) |  |  | `Y` yes, `N` no | Process Now |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `ad_wf_activity_id` | Workflow Activity | numeric(10,0) | → [AD_WF_ACTIVITY](../../../source/data-model/ad/ad_wf_activity.md) |  |  | Workflow Activity |
+| `textmsg` | Text Message | character varying(2000) |  |  |  | Text Message |
+| `ad_note_uu` | AD_Note_UU | character varying(36) |  |  |  | AD_Note_UU; default `NULL::character varying` |
+| `ad_broadcastmessage_id` | Broadcast Message | numeric(10,0) | → [AD_BROADCASTMESSAGE](../../../source/data-model/ad/ad_broadcastmessage.md) |  |  | Broadcast Message; default `NULL::numeric` |
 
 ## Check constraints
 
@@ -91,37 +91,38 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read, update |  |  |
-| component | `org.adempiere.base.process` | delete |  |  |
-| routine | [DBA_Cleanup](../../../source/logic/dba_cleanup.md) | delete |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | read, update |
+| component | `org.adempiere.base.process` | delete |
+| routine | [DBA_Cleanup](../../../source/logic/dba_cleanup.md) | delete |
+| component | `org.adempiere.ui.zk` | read |
 
 ## Schema history
 
 32 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2022-03-16T13:42 | i9 | `create_index` |  | IDEMPIERE-5221 |
-| 2022-03-16T13:42 | i9 | `create_index` |  | IDEMPIERE-5221 |
-| 2022-03-16T13:42 | i9 | `create_index` |  | IDEMPIERE-5221 |
-| 2022-03-16T13:42 | i9 | `create_index` |  | IDEMPIERE-5221 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_4_tmp | IDEMPIERE-3862 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2022-03-16T13:42 | i9 | `create_index` | IDEMPIERE-5221 |
+| 2022-03-16T13:42 | i9 | `create_index` | IDEMPIERE-5221 |
+| 2022-03-16T13:42 | i9 | `create_index` | IDEMPIERE-5221 |
+| 2022-03-16T13:42 | i9 | `create_index` | IDEMPIERE-5221 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2020-08-04T01:00 | i7.1z | `add_column` | IDEMPIERE-3862 |
 
-## Notes
+column is given for 1 of 15 rows only: 2020-08-04T01:00 i7.1z (tmp_col_4_tmp).
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_note.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

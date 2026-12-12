@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.f0283e
+version: 2.e5004d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__M_ATTRIBUTEVALUE
 
+The silver table `silver_ADEMPIERE.M_ATTRIBUTEVALUE` holds the source table `ADEMPIERE.M_ATTRIBUTEVALUE` cleaned and typed for use: 13 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.M_ATTRIBUTEVALUE](../../../source/tables/adempiere.m_attributevalue.md) |
+| Source | [ADEMPIERE.M_ATTRIBUTEVALUE](../../../source/data-model/m/m_attributevalue.md) |
 | Bronze | `bronze_idem_ADEMPIERE.M_ATTRIBUTEVALUE` |
 | Relation | `silver_ADEMPIERE.M_ATTRIBUTEVALUE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__M_ATTRIBUTEVALUE.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `M_ATTRIBUTEVALUE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.M_ATTRIBUTEVALUE_ID](../../../source/tables/adempiere.m_attributevalue.md) | `latest."m_attributevalue_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.AD_CLIENT_ID](../../../source/tables/adempiere.m_attributevalue.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.AD_ORG_ID](../../../source/tables/adempiere.m_attributevalue.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.ISACTIVE](../../../source/tables/adempiere.m_attributevalue.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.CREATED](../../../source/tables/adempiere.m_attributevalue.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.CREATEDBY](../../../source/tables/adempiere.m_attributevalue.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.UPDATED](../../../source/tables/adempiere.m_attributevalue.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.UPDATEDBY](../../../source/tables/adempiere.m_attributevalue.md) | `latest."updatedby"` |
-| `M_ATTRIBUTE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID" | [ADEMPIERE.M_ATTRIBUTEVALUE.M_ATTRIBUTE_ID](../../../source/tables/adempiere.m_attributevalue.md) | `latest."m_attribute_id"` |
-| `VALUE` | `varchar` |  | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.VALUE](../../../source/tables/adempiere.m_attributevalue.md) | `latest."value"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.NAME](../../../source/tables/adempiere.m_attributevalue.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.M_ATTRIBUTEVALUE.DESCRIPTION](../../../source/tables/adempiere.m_attributevalue.md) | `latest."description"` |
-| `M_ATTRIBUTEVALUE_UU` | `varchar` |  |  | [ADEMPIERE.M_ATTRIBUTEVALUE.M_ATTRIBUTEVALUE_UU](../../../source/tables/adempiere.m_attributevalue.md) | `latest."m_attributevalue_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `M_ATTRIBUTEVALUE_ID` | `bigint` | unique, not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.M_ATTRIBUTEVALUE_ID](../../../source/data-model/m/m_attributevalue.md) | `latest."m_attributevalue_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.AD_CLIENT_ID](../../../source/data-model/m/m_attributevalue.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.AD_ORG_ID](../../../source/data-model/m/m_attributevalue.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.ISACTIVE](../../../source/data-model/m/m_attributevalue.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.CREATED](../../../source/data-model/m/m_attributevalue.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.CREATEDBY](../../../source/data-model/m/m_attributevalue.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.UPDATED](../../../source/data-model/m/m_attributevalue.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.UPDATEDBY](../../../source/data-model/m/m_attributevalue.md) | `latest."updatedby"` |
+| `M_ATTRIBUTE_ID` | `bigint` | not_null, relationships → ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID" | [ADEMPIERE.M_ATTRIBUTEVALUE.M_ATTRIBUTE_ID](../../../source/data-model/m/m_attributevalue.md) | `latest."m_attribute_id"` |
+| `VALUE` | `varchar` | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.VALUE](../../../source/data-model/m/m_attributevalue.md) | `latest."value"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.M_ATTRIBUTEVALUE.NAME](../../../source/data-model/m/m_attributevalue.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.M_ATTRIBUTEVALUE.DESCRIPTION](../../../source/data-model/m/m_attributevalue.md) | `latest."description"` |
+| `M_ATTRIBUTEVALUE_UU` | `varchar` |  | [ADEMPIERE.M_ATTRIBUTEVALUE.M_ATTRIBUTEVALUE_UU](../../../source/data-model/m/m_attributevalue.md) | `latest."m_attributevalue_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `M_ATTRIBUTEVALUE_ID` | unique | primary-key | the source's primary key | — |
-| `M_ATTRIBUTEVALUE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `M_ATTRIBUTE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `M_ATTRIBUTE_ID` | relationships → ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID" | foreign-key | foreign key MATTRIBUTE_MATTRIBUTEVALUE | — |
-| `VALUE` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `M_ATTRIBUTEVALUE_ID` | unique | primary-key | the source's primary key |
+| `M_ATTRIBUTEVALUE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `M_ATTRIBUTE_ID` | not_null | not-null | the source column is NOT NULL |
+| `M_ATTRIBUTE_ID` | relationships → ADEMPIERE__M_ATTRIBUTE."M_ATTRIBUTE_ID" | foreign-key | foreign key MATTRIBUTE_MATTRIBUTEVALUE |
+| `VALUE` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

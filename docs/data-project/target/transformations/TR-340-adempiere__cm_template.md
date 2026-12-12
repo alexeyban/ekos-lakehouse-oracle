@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.fcc985
+version: 2.d7e5c1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-340 ADEMPIERE__CM_TEMPLATE
 
+How `silver_ADEMPIERE.CM_TEMPLATE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-340 |
-| Input | `bronze_idem_ADEMPIERE.CM_TEMPLATE` (from [ADEMPIERE.CM_TEMPLATE](../../source/tables/adempiere.cm_template.md)) |
+| Input | `bronze_idem_ADEMPIERE.CM_TEMPLATE` (from [ADEMPIERE.CM_TEMPLATE](../../source/data-model/cm/cm_template.md)) |
 | Output | `silver_ADEMPIERE.CM_TEMPLATE` — [model page](../../target/silver/tables/adempiere__cm_template.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -46,9 +48,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1193 | `silver_ADEMPIERE.CM_TEMPLATE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_TEMPLATE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISINCLUDE`, `ISNEWS`, `ISSUMMARY`, `ISUSEAD`, `ISVALID`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (15 columns): not run 15 |
-| CON-2037 | `silver_ADEMPIERE.CM_TEMPLATE` has one row per `CM_TEMPLATE_ID`. | unique: not run |
-| CON-3673 | `ADEMPIERE__CM_TEMPLATE`.`CM_WEBPROJECT_ID` references ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID". | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID": not run |
+| CON-1734 | `silver_ADEMPIERE.CM_TEMPLATE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CM_TEMPLATE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISINCLUDE`, `ISNEWS`, `ISSUMMARY`, `ISUSEAD`, `ISVALID`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (15 columns): not run 15 |
+| CON-2578 | `silver_ADEMPIERE.CM_TEMPLATE` has one row per `CM_TEMPLATE_ID`. | unique: not run |
+| CON-4214 | `ADEMPIERE__CM_TEMPLATE`.`CM_WEBPROJECT_ID` references ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID". | relationships → ADEMPIERE__CM_WEBPROJECT."CM_WEBPROJECT_ID": not run |
 
 ## Error handling
 
@@ -61,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__cm_template-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

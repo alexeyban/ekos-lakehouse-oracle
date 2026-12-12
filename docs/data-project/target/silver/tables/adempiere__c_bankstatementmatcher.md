@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.49bb2b
+version: 2.03b4f9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_BANKSTATEMENTMATCHER
 
+The silver table `silver_ADEMPIERE.C_BANKSTATEMENTMATCHER` holds the source table `ADEMPIERE.C_BANKSTATEMENTMATCHER` cleaned and typed for use: 13 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_BANKSTATEMENTMATCHER](../../../source/tables/adempiere.c_bankstatementmatcher.md) |
+| Source | [ADEMPIERE.C_BANKSTATEMENTMATCHER](../../../source/data-model/c/c_bankstatementmatcher.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_BANKSTATEMENTMATCHER` |
 | Relation | `silver_ADEMPIERE.C_BANKSTATEMENTMATCHER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_BANKSTATEMENTMATCHER.sql` |
@@ -26,38 +28,38 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_BANKSTATEMENTMATCHER_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.C_BANKSTATEMENTMATCHER_ID](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."c_bankstatementmatcher_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.AD_CLIENT_ID](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.AD_ORG_ID](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.ISACTIVE](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.CREATED](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.CREATEDBY](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.UPDATED](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.UPDATEDBY](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.NAME](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_BANKSTATEMENTMATCHER.DESCRIPTION](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."description"` |
-| `CLASSNAME` | `varchar` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.CLASSNAME](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."classname"` |
-| `SEQNO` | `bigint` |  | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.SEQNO](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."seqno"` |
-| `C_BANKSTATEMENTMATCHER_UU` | `varchar` |  |  | [ADEMPIERE.C_BANKSTATEMENTMATCHER.C_BANKSTATEMENTMATCHER_UU](../../../source/tables/adempiere.c_bankstatementmatcher.md) | `latest."c_bankstatementmatcher_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_BANKSTATEMENTMATCHER_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.C_BANKSTATEMENTMATCHER_ID](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."c_bankstatementmatcher_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.AD_CLIENT_ID](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.AD_ORG_ID](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.ISACTIVE](../../../source/data-model/c/c_bankstatementmatcher.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.CREATED](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.CREATEDBY](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.UPDATED](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.UPDATEDBY](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."updatedby"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.NAME](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_BANKSTATEMENTMATCHER.DESCRIPTION](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."description"` |
+| `CLASSNAME` | `varchar` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.CLASSNAME](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."classname"` |
+| `SEQNO` | `bigint` | not_null | [ADEMPIERE.C_BANKSTATEMENTMATCHER.SEQNO](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."seqno"` |
+| `C_BANKSTATEMENTMATCHER_UU` | `varchar` |  | [ADEMPIERE.C_BANKSTATEMENTMATCHER.C_BANKSTATEMENTMATCHER_UU](../../../source/data-model/c/c_bankstatementmatcher.md) | `latest."c_bankstatementmatcher_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_BANKSTATEMENTMATCHER_ID` | unique | primary-key | the source's primary key | — |
-| `C_BANKSTATEMENTMATCHER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `CLASSNAME` | not_null | not-null | the source column is NOT NULL | — |
-| `SEQNO` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_BANKSTATEMENTMATCHER_ID` | unique | primary-key | the source's primary key |
+| `C_BANKSTATEMENTMATCHER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `CLASSNAME` | not_null | not-null | the source column is NOT NULL |
+| `SEQNO` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

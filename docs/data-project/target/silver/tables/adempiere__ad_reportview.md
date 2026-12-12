@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.4dc049
+version: 2.ebc5c8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_REPORTVIEW
 
+The silver table `silver_ADEMPIERE.AD_REPORTVIEW` holds the source table `ADEMPIERE.AD_REPORTVIEW` cleaned and typed for use: 15 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_REPORTVIEW](../../../source/tables/adempiere.ad_reportview.md) |
+| Source | [ADEMPIERE.AD_REPORTVIEW](../../../source/data-model/ad/ad_reportview.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_REPORTVIEW` |
 | Relation | `silver_ADEMPIERE.AD_REPORTVIEW` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_REPORTVIEW.sql` |
@@ -28,40 +30,40 @@ ekos_docs_profile: data-project@1
 
 | Column | Type | Description | Tests | From source | Transform |
 |---|---|---|---|---|---|
-| `AD_REPORTVIEW_ID` | `bigint` | XML Report Definition | unique, not_null | [ADEMPIERE.AD_REPORTVIEW.AD_REPORTVIEW_ID](../../../source/tables/adempiere.ad_reportview.md) | `latest."ad_reportview_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.AD_CLIENT_ID](../../../source/tables/adempiere.ad_reportview.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.AD_ORG_ID](../../../source/tables/adempiere.ad_reportview.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.ISACTIVE](../../../source/tables/adempiere.ad_reportview.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.CREATED](../../../source/tables/adempiere.ad_reportview.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.CREATEDBY](../../../source/tables/adempiere.ad_reportview.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.UPDATED](../../../source/tables/adempiere.ad_reportview.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.UPDATEDBY](../../../source/tables/adempiere.ad_reportview.md) | `latest."updatedby"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.NAME](../../../source/tables/adempiere.ad_reportview.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW.DESCRIPTION](../../../source/tables/adempiere.ad_reportview.md) | `latest."description"` |
-| `AD_TABLE_ID` | `bigint` | AD_Table_ID Definition | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_REPORTVIEW.AD_TABLE_ID](../../../source/tables/adempiere.ad_reportview.md) | `latest."ad_table_id"` |
-| `WHERECLAUSE` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW.WHERECLAUSE](../../../source/tables/adempiere.ad_reportview.md) | `latest."whereclause"` |
-| `ORDERBYCLAUSE` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW.ORDERBYCLAUSE](../../../source/tables/adempiere.ad_reportview.md) | `latest."orderbyclause"` |
-| `ENTITYTYPE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_REPORTVIEW.ENTITYTYPE](../../../source/tables/adempiere.ad_reportview.md) | `latest."entitytype"` |
-| `AD_REPORTVIEW_UU` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW.AD_REPORTVIEW_UU](../../../source/tables/adempiere.ad_reportview.md) | `latest."ad_reportview_uu"` |
+| `AD_REPORTVIEW_ID` | `bigint` | XML Report Definition | unique, not_null | [ADEMPIERE.AD_REPORTVIEW.AD_REPORTVIEW_ID](../../../source/data-model/ad/ad_reportview.md) | `latest."ad_reportview_id"` |
+| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.AD_CLIENT_ID](../../../source/data-model/ad/ad_reportview.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.AD_ORG_ID](../../../source/data-model/ad/ad_reportview.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.ISACTIVE](../../../source/data-model/ad/ad_reportview.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.CREATED](../../../source/data-model/ad/ad_reportview.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.CREATEDBY](../../../source/data-model/ad/ad_reportview.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.UPDATED](../../../source/data-model/ad/ad_reportview.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.UPDATEDBY](../../../source/data-model/ad/ad_reportview.md) | `latest."updatedby"` |
+| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_REPORTVIEW.NAME](../../../source/data-model/ad/ad_reportview.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW.DESCRIPTION](../../../source/data-model/ad/ad_reportview.md) | `latest."description"` |
+| `AD_TABLE_ID` | `bigint` | AD_Table_ID Definition | not_null, relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | [ADEMPIERE.AD_REPORTVIEW.AD_TABLE_ID](../../../source/data-model/ad/ad_reportview.md) | `latest."ad_table_id"` |
+| `WHERECLAUSE` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW.WHERECLAUSE](../../../source/data-model/ad/ad_reportview.md) | `latest."whereclause"` |
+| `ORDERBYCLAUSE` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW.ORDERBYCLAUSE](../../../source/data-model/ad/ad_reportview.md) | `latest."orderbyclause"` |
+| `ENTITYTYPE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | [ADEMPIERE.AD_REPORTVIEW.ENTITYTYPE](../../../source/data-model/ad/ad_reportview.md) | `latest."entitytype"` |
+| `AD_REPORTVIEW_UU` | `varchar` |  |  | [ADEMPIERE.AD_REPORTVIEW.AD_REPORTVIEW_UU](../../../source/data-model/ad/ad_reportview.md) | `latest."ad_reportview_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_REPORTVIEW_ID` | unique | primary-key | the source's primary key | — |
-| `AD_REPORTVIEW_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADREPORTVIEW | — |
-| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL | — |
-| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADREPORTVIEW | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_REPORTVIEW_ID` | unique | primary-key | the source's primary key |
+| `AD_REPORTVIEW_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TABLE_ID` | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID" | foreign-key | foreign key ADTABLE_ADREPORTVIEW |
+| `ENTITYTYPE` | not_null | not-null | the source column is NOT NULL |
+| `ENTITYTYPE` | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE" | foreign-key | foreign key ENTITYT_ADREPORTVIEW |
 
 ## SQL
 

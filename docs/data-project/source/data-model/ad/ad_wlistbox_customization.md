@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.41a9ac
+version: 2.a5e1bb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_WLISTBOX_CUSTOMIZATION
@@ -22,22 +22,24 @@ Application model: `org.compiere.model.X_AD_Wlistbox_Customization`, access leve
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `ad_user_id` | numeric(10,0) |  | yes | User/Contact | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `ad_wlistbox_customization_id` | numeric(10,0) | PK | yes | Customization of the Wlistbox |  |  |  |
-| `ad_wlistbox_customization_uu` | character varying(36) |  |  | AD_Wlistbox_Customization_UU |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `custom` | character varying(4000) |  | yes | Custom |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `wlistboxname` | character varying(80) |  | yes | WlistboxName |  |  |  |
+12 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `ad_user_id` | User/Contact | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes | User within the system - Internal or Business Partner Contact |
+| `ad_wlistbox_customization_id` | Customization of the Wlistbox | numeric(10,0) | PK | yes | Customization of the Wlistbox |
+| `ad_wlistbox_customization_uu` | AD_Wlistbox_Customization_UU | character varying(36) |  |  | AD_Wlistbox_Customization_UU; default `NULL::character varying` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `custom` | Custom | character varying(4000) |  | yes | Custom |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `wlistboxname` | WlistboxName | character varying(80) |  | yes | WlistboxName |
+
+values is given for 1 of 12 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -82,20 +84,21 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 9 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2022-05-02T18:37 | i9 | `modify_column` | Custom | IDEMPIERE-4863 |
-| 2022-05-02T18:37 | i9 | `modify_column` | Custom | IDEMPIERE-4863 |
-| 2021-10-08T12:00 | i8.2z | `create_index` |  | IDEMPIERE-4863 |
-| 2021-10-08T12:00 | i8.2z | `create_table` |  | IDEMPIERE-4863 |
-| 2021-10-08T12:00 | i8.2z | `create_table` |  | IDEMPIERE-4863 |
-| 2021-10-08T12:00 | i8.2z | `create_index` |  | IDEMPIERE-4863 |
-| 2021-10-08T12:00 | i8.2z | `add_constraint` |  | IDEMPIERE-4863 |
-| 2021-10-08T12:00 | i8.2z | `create_index` |  | IDEMPIERE-4863 |
-| 2021-10-08T12:00 | i8.2z | `add_constraint` |  | IDEMPIERE-4863 |
+tickets: IDEMPIERE-4863 (all 9 rows).
 
-## Notes
+| applied | release | operation | column |
+|---|---|---|---|
+| 2022-05-02T18:37 | i9 | `modify_column` | Custom |
+| 2022-05-02T18:37 | i9 | `modify_column` | Custom |
+| 2021-10-08T12:00 | i8.2z | `create_index` |  |
+| 2021-10-08T12:00 | i8.2z | `create_table` |  |
+| 2021-10-08T12:00 | i8.2z | `create_table` |  |
+| 2021-10-08T12:00 | i8.2z | `create_index` |  |
+| 2021-10-08T12:00 | i8.2z | `add_constraint` |  |
+| 2021-10-08T12:00 | i8.2z | `create_index` |  |
+| 2021-10-08T12:00 | i8.2z | `add_constraint` |  |
 
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_wlistbox_customization.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

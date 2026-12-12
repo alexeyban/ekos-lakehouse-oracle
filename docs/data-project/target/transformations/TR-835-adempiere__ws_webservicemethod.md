@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.3f4fa3
+version: 2.c537bc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-835 ADEMPIERE__WS_WEBSERVICEMETHOD
 
+How `silver_ADEMPIERE.WS_WEBSERVICEMETHOD` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-835 |
-| Input | `bronze_idem_ADEMPIERE.WS_WEBSERVICEMETHOD` (from [ADEMPIERE.WS_WEBSERVICEMETHOD](../../source/tables/adempiere.ws_webservicemethod.md)) |
+| Input | `bronze_idem_ADEMPIERE.WS_WEBSERVICEMETHOD` (from [ADEMPIERE.WS_WEBSERVICEMETHOD](../../source/data-model/ws/ws_webservicemethod.md)) |
 | Output | `silver_ADEMPIERE.WS_WEBSERVICEMETHOD` — [model page](../../target/silver/tables/adempiere__ws_webservicemethod.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1685 | `silver_ADEMPIERE.WS_WEBSERVICEMETHOD`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE`, `WS_WEBSERVICEMETHOD_ID` never NULL. | not_null (10 columns): not run 10 |
-| CON-2528 | `silver_ADEMPIERE.WS_WEBSERVICEMETHOD` has one row per `WS_WEBSERVICEMETHOD_ID`. | unique: not run |
-| CON-5908 | `ADEMPIERE__WS_WEBSERVICEMETHOD`.`WS_WEBSERVICE_ID` references ADEMPIERE__WS_WEBSERVICE."WS_WEBSERVICE_ID". | relationships → ADEMPIERE__WS_WEBSERVICE."WS_WEBSERVICE_ID": not run |
+| CON-2226 | `silver_ADEMPIERE.WS_WEBSERVICEMETHOD`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE`, `WS_WEBSERVICEMETHOD_ID` never NULL. | not_null (10 columns): not run 10 |
+| CON-3069 | `silver_ADEMPIERE.WS_WEBSERVICEMETHOD` has one row per `WS_WEBSERVICEMETHOD_ID`. | unique: not run |
+| CON-6449 | `ADEMPIERE__WS_WEBSERVICEMETHOD`.`WS_WEBSERVICE_ID` references ADEMPIERE__WS_WEBSERVICE."WS_WEBSERVICE_ID". | relationships → ADEMPIERE__WS_WEBSERVICE."WS_WEBSERVICE_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ws_webservicemethod-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

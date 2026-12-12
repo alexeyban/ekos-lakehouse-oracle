@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.ffe629
+version: 2.ed82bf
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_ORGASSIGNMENT
 
+The silver table `silver_ADEMPIERE.C_ORGASSIGNMENT` holds the source table `ADEMPIERE.C_ORGASSIGNMENT` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_ORGASSIGNMENT](../../../source/tables/adempiere.c_orgassignment.md) |
+| Source | [ADEMPIERE.C_ORGASSIGNMENT](../../../source/data-model/c/c_orgassignment.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_ORGASSIGNMENT` |
 | Relation | `silver_ADEMPIERE.C_ORGASSIGNMENT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_ORGASSIGNMENT.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `C_ORGASSIGNMENT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.C_ORGASSIGNMENT.C_ORGASSIGNMENT_ID](../../../source/tables/adempiere.c_orgassignment.md) | `latest."c_orgassignment_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_ORGASSIGNMENT.AD_CLIENT_ID](../../../source/tables/adempiere.c_orgassignment.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_ORGASSIGNMENT.AD_ORG_ID](../../../source/tables/adempiere.c_orgassignment.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_ORGASSIGNMENT.ISACTIVE](../../../source/tables/adempiere.c_orgassignment.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_ORGASSIGNMENT.CREATED](../../../source/tables/adempiere.c_orgassignment.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_ORGASSIGNMENT.CREATEDBY](../../../source/tables/adempiere.c_orgassignment.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_ORGASSIGNMENT.UPDATED](../../../source/tables/adempiere.c_orgassignment.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_ORGASSIGNMENT.UPDATEDBY](../../../source/tables/adempiere.c_orgassignment.md) | `latest."updatedby"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_ORGASSIGNMENT.AD_USER_ID](../../../source/tables/adempiere.c_orgassignment.md) | `latest."ad_user_id"` |
-| `VALIDFROM` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_ORGASSIGNMENT.VALIDFROM](../../../source/tables/adempiere.c_orgassignment.md) | `latest."validfrom"` |
-| `VALIDTO` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_ORGASSIGNMENT.VALIDTO](../../../source/tables/adempiere.c_orgassignment.md) | `latest."validto"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.C_ORGASSIGNMENT.DESCRIPTION](../../../source/tables/adempiere.c_orgassignment.md) | `latest."description"` |
-| `C_ORGASSIGNMENT_UU` | `varchar` |  |  | [ADEMPIERE.C_ORGASSIGNMENT.C_ORGASSIGNMENT_UU](../../../source/tables/adempiere.c_orgassignment.md) | `latest."c_orgassignment_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `C_ORGASSIGNMENT_ID` | `bigint` | unique, not_null | [ADEMPIERE.C_ORGASSIGNMENT.C_ORGASSIGNMENT_ID](../../../source/data-model/c/c_orgassignment.md) | `latest."c_orgassignment_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_ORGASSIGNMENT.AD_CLIENT_ID](../../../source/data-model/c/c_orgassignment.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.C_ORGASSIGNMENT.AD_ORG_ID](../../../source/data-model/c/c_orgassignment.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_ORGASSIGNMENT.ISACTIVE](../../../source/data-model/c/c_orgassignment.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_ORGASSIGNMENT.CREATED](../../../source/data-model/c/c_orgassignment.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_ORGASSIGNMENT.CREATEDBY](../../../source/data-model/c/c_orgassignment.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_ORGASSIGNMENT.UPDATED](../../../source/data-model/c/c_orgassignment.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_ORGASSIGNMENT.UPDATEDBY](../../../source/data-model/c/c_orgassignment.md) | `latest."updatedby"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.C_ORGASSIGNMENT.AD_USER_ID](../../../source/data-model/c/c_orgassignment.md) | `latest."ad_user_id"` |
+| `VALIDFROM` | `timestamp(6)` | not_null | [ADEMPIERE.C_ORGASSIGNMENT.VALIDFROM](../../../source/data-model/c/c_orgassignment.md) | `latest."validfrom"` |
+| `VALIDTO` | `timestamp(6)` | not_null | [ADEMPIERE.C_ORGASSIGNMENT.VALIDTO](../../../source/data-model/c/c_orgassignment.md) | `latest."validto"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.C_ORGASSIGNMENT.DESCRIPTION](../../../source/data-model/c/c_orgassignment.md) | `latest."description"` |
+| `C_ORGASSIGNMENT_UU` | `varchar` |  | [ADEMPIERE.C_ORGASSIGNMENT.C_ORGASSIGNMENT_UU](../../../source/data-model/c/c_orgassignment.md) | `latest."c_orgassignment_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `C_ORGASSIGNMENT_ID` | unique | primary-key | the source's primary key | — |
-| `C_ORGASSIGNMENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_CORGASSIGNMENT | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_CORGASSIGNMENT | — |
-| `VALIDFROM` | not_null | not-null | the source column is NOT NULL | — |
-| `VALIDTO` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `C_ORGASSIGNMENT_ID` | unique | primary-key | the source's primary key |
+| `C_ORGASSIGNMENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key ADORG_CORGASSIGNMENT |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_CORGASSIGNMENT |
+| `VALIDFROM` | not_null | not-null | the source column is NOT NULL |
+| `VALIDTO` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

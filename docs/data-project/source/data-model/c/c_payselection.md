@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.23024b
+version: 2.af6afd
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_PAYSELECTION
@@ -22,30 +22,32 @@ Application model: `org.compiere.model.X_C_PaySelection`, access level 1 - Org.
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_payselection_id` | numeric(10,0) | PK | yes | Payment Selection |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(120) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `c_bankaccount_id` | numeric(10,0) |  | yes | Bank Account | [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md) |  |  |
-| `paydate` | timestamp without time zone |  | yes | Payment date |  |  |  |
-| `isapproved` | character(1) |  | yes | Approved |  |  |  |
-| `totalamt` | numeric |  | yes | Total Amount |  |  |  |
-| `createfrom` | character(1) |  |  | Create lines from |  |  |  |
-| `processing` | character(1) |  |  | Process Now |  |  |  |
-| `processed` | character(1) |  | yes | Processed |  |  |  |
-| `c_payselection_uu` | character varying(36) |  |  | C_PaySelection_UU |  |  |  |
-| `isonepaymentperinvoice` | character(1) |  |  | One Payment Per Invoice |  |  |  |
-| `reversepreparepayment` | character(1) |  |  | Reverse Prepare Payment |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `c_payselection_id` | Payment Selection | numeric(10,0) | yes |  | Payment Selection |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `name` | Name | character varying(120) | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `c_bankaccount_id` | Bank Account | numeric(10,0) | yes |  | Account at the Bank |
+| `paydate` | Payment date | timestamp without time zone | yes |  | Date Payment made |
+| `isapproved` | Approved | character(1) | yes | `Y` yes, `N` no | Indicates if this document requires approval; default `'Y'::bpchar` |
+| `totalamt` | Total Amount | numeric | yes |  | Total Amount; default `0` |
+| `createfrom` | Create lines from | character(1) |  |  | Process which will generate a new document lines based on an existing document |
+| `processing` | Process Now | character(1) |  | `Y` yes, `N` no | Process Now |
+| `processed` | Processed | character(1) | yes | `Y` yes, `N` no | The document has been processed; default `'N'::bpchar` |
+| `c_payselection_uu` | C_PaySelection_UU | character varying(36) |  |  | C_PaySelection_UU; default `NULL::character varying` |
+| `isonepaymentperinvoice` | One Payment Per Invoice | character(1) |  | `Y` yes, `N` no | One Payment Per Invoice; default `'N'::bpchar` |
+| `reversepreparepayment` | Reverse Prepare Payment | character(1) |  |  | Reverse Prepare Payment; default `NULL::bpchar` |
+
+key is given for 2 of 20 rows only: `c_payselection_id` (PK); `c_bankaccount_id` (→ [C_BANKACCOUNT](../../../source/data-model/c/c_bankaccount.md)).
 
 ## Check constraints
 
@@ -92,12 +94,12 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | update |  |  |
-| component | `org.adempiere.ui` | read |  |  |
-| routine | `c_payselection_check_v` | read |  |  |
-| routine | `c_payselection_check_vt` | read |  |  |
+| actor | name | declared |
+|---|---|---|
+| component | `org.adempiere.base` | update |
+| component | `org.adempiere.ui` | read |
+| routine | `c_payselection_check_v` | read |
+| routine | `c_payselection_check_vt` | read |
 
 ## Schema history
 
@@ -127,8 +129,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.Processing.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_payselection.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

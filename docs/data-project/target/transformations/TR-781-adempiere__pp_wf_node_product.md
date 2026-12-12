@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.6e6668
+version: 2.2ca63a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-781 ADEMPIERE__PP_WF_NODE_PRODUCT
 
+How `silver_ADEMPIERE.PP_WF_NODE_PRODUCT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-781 |
-| Input | `bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT` (from [ADEMPIERE.PP_WF_NODE_PRODUCT](../../source/tables/adempiere.pp_wf_node_product.md)) |
+| Input | `bronze_idem_ADEMPIERE.PP_WF_NODE_PRODUCT` (from [ADEMPIERE.PP_WF_NODE_PRODUCT](../../source/data-model/pp/pp_wf_node_product.md)) |
 | Output | `silver_ADEMPIERE.PP_WF_NODE_PRODUCT` — [model page](../../target/silver/tables/adempiere__pp_wf_node_product.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,12 +46,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-507 | `ADEMPIERE__PP_WF_NODE_PRODUCT`.`CONFIGURATIONLEVEL`: accepted_values ['C', 'O', 'S'] (from application code). | accepted_values ['C', 'O', 'S']: not run |
-| CON-1631 | `silver_ADEMPIERE.PP_WF_NODE_PRODUCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WF_NODE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `M_PRODUCT_ID`, `PP_WF_NODE_PRODUCT_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2474 | `silver_ADEMPIERE.PP_WF_NODE_PRODUCT` has one row per `PP_WF_NODE_PRODUCT_ID`. | unique: not run |
-| CON-5737 | `ADEMPIERE__PP_WF_NODE_PRODUCT`.`AD_WF_NODE_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
-| CON-5738 | `ADEMPIERE__PP_WF_NODE_PRODUCT`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
-| CON-5739 | `ADEMPIERE__PP_WF_NODE_PRODUCT`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
+| CON-2172 | `silver_ADEMPIERE.PP_WF_NODE_PRODUCT`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_WF_NODE_ID`, `CREATED`, `CREATEDBY`, `ENTITYTYPE`, `ISACTIVE`, `M_PRODUCT_ID`, `PP_WF_NODE_PRODUCT_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-3015 | `silver_ADEMPIERE.PP_WF_NODE_PRODUCT` has one row per `PP_WF_NODE_PRODUCT_ID`. | unique: not run |
+| CON-507 | `ADEMPIERE__PP_WF_NODE_PRODUCT`.`CONFIGURATIONLEVEL`: accepted values `C` Client, `O` Organization, `S` System (from application code). | accepted values `C` Client, `O` Organization, `S` System: not run |
+| CON-6278 | `ADEMPIERE__PP_WF_NODE_PRODUCT`.`AD_WF_NODE_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
+| CON-6279 | `ADEMPIERE__PP_WF_NODE_PRODUCT`.`ENTITYTYPE` references ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE". | relationships → ADEMPIERE__AD_ENTITYTYPE."ENTITYTYPE": not run |
+| CON-6280 | `ADEMPIERE__PP_WF_NODE_PRODUCT`.`M_PRODUCT_ID` references ADEMPIERE__M_PRODUCT."M_PRODUCT_ID". | relationships → ADEMPIERE__M_PRODUCT."M_PRODUCT_ID": not run |
 
 ## Error handling
 
@@ -63,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__pp_wf_node_product-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

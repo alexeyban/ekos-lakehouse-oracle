@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.10b2f8
+version: 2.2683d9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_MEDIADEPLOY
 
+The silver table `silver_ADEMPIERE.CM_MEDIADEPLOY` holds the source table `ADEMPIERE.CM_MEDIADEPLOY` cleaned and typed for use: 14 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_MEDIADEPLOY](../../../source/tables/adempiere.cm_mediadeploy.md) |
+| Source | [ADEMPIERE.CM_MEDIADEPLOY](../../../source/data-model/cm/cm_mediadeploy.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_MEDIADEPLOY` |
 | Relation | `silver_ADEMPIERE.CM_MEDIADEPLOY` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_MEDIADEPLOY.sql` |
@@ -26,41 +28,41 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_MEDIADEPLOY_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIADEPLOY_ID](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."cm_mediadeploy_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_MEDIADEPLOY.AD_CLIENT_ID](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_MEDIADEPLOY.AD_ORG_ID](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_MEDIADEPLOY.ISACTIVE](../../../source/tables/adempiere.cm_mediadeploy.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_MEDIADEPLOY.CREATED](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_MEDIADEPLOY.CREATEDBY](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_MEDIADEPLOY.UPDATED](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_MEDIADEPLOY.UPDATEDBY](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."updatedby"` |
-| `CM_MEDIA_SERVER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_MEDIA_SERVER."CM_MEDIA_SERVER_ID" | [ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIA_SERVER_ID](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."cm_media_server_id"` |
-| `CM_MEDIA_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID" | [ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIA_ID](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."cm_media_id"` |
-| `ISDEPLOYED` | `boolean` |  | not_null | [ADEMPIERE.CM_MEDIADEPLOY.ISDEPLOYED](../../../source/tables/adempiere.cm_mediadeploy.md) | `CASE latest."isdeployed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `LASTSYNCHRONIZED` | `timestamp(6)` |  |  | [ADEMPIERE.CM_MEDIADEPLOY.LASTSYNCHRONIZED](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."lastsynchronized"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.CM_MEDIADEPLOY.DESCRIPTION](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."description"` |
-| `CM_MEDIADEPLOY_UU` | `varchar` |  |  | [ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIADEPLOY_UU](../../../source/tables/adempiere.cm_mediadeploy.md) | `latest."cm_mediadeploy_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_MEDIADEPLOY_ID` | `bigint` | unique, not_null | [ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIADEPLOY_ID](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."cm_mediadeploy_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_MEDIADEPLOY.AD_CLIENT_ID](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_MEDIADEPLOY.AD_ORG_ID](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_MEDIADEPLOY.ISACTIVE](../../../source/data-model/cm/cm_mediadeploy.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_MEDIADEPLOY.CREATED](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_MEDIADEPLOY.CREATEDBY](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_MEDIADEPLOY.UPDATED](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_MEDIADEPLOY.UPDATEDBY](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."updatedby"` |
+| `CM_MEDIA_SERVER_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_MEDIA_SERVER."CM_MEDIA_SERVER_ID" | [ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIA_SERVER_ID](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."cm_media_server_id"` |
+| `CM_MEDIA_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID" | [ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIA_ID](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."cm_media_id"` |
+| `ISDEPLOYED` | `boolean` | not_null | [ADEMPIERE.CM_MEDIADEPLOY.ISDEPLOYED](../../../source/data-model/cm/cm_mediadeploy.md) | `CASE latest."isdeployed" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `LASTSYNCHRONIZED` | `timestamp(6)` |  | [ADEMPIERE.CM_MEDIADEPLOY.LASTSYNCHRONIZED](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."lastsynchronized"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.CM_MEDIADEPLOY.DESCRIPTION](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."description"` |
+| `CM_MEDIADEPLOY_UU` | `varchar` |  | [ADEMPIERE.CM_MEDIADEPLOY.CM_MEDIADEPLOY_UU](../../../source/data-model/cm/cm_mediadeploy.md) | `latest."cm_mediadeploy_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `CM_MEDIADEPLOY_ID` | unique | primary-key | the source's primary key | — |
-| `CM_MEDIADEPLOY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_MEDIA_SERVER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_MEDIA_SERVER_ID` | relationships → ADEMPIERE__CM_MEDIA_SERVER."CM_MEDIA_SERVER_ID" | foreign-key | foreign key CMMEDIASERVER_CMMEDIADEPLOY | — |
-| `CM_MEDIA_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_MEDIA_ID` | relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID" | foreign-key | foreign key CMMEDIA_CMMEDIADEPLOY | — |
-| `ISDEPLOYED` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `CM_MEDIADEPLOY_ID` | unique | primary-key | the source's primary key |
+| `CM_MEDIADEPLOY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `CM_MEDIA_SERVER_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_MEDIA_SERVER_ID` | relationships → ADEMPIERE__CM_MEDIA_SERVER."CM_MEDIA_SERVER_ID" | foreign-key | foreign key CMMEDIASERVER_CMMEDIADEPLOY |
+| `CM_MEDIA_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_MEDIA_ID` | relationships → ADEMPIERE__CM_MEDIA."CM_MEDIA_ID" | foreign-key | foreign key CMMEDIA_CMMEDIADEPLOY |
+| `ISDEPLOYED` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

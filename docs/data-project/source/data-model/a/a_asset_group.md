@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.9f4cc1
+version: 2.82bcbb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # A_ASSET_GROUP
@@ -22,31 +22,31 @@ Application model: `org.compiere.model.X_A_Asset_Group`, access level 3 - Client
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `a_asset_group_id` | numeric(10,0) | PK | yes | Asset Group |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isowned` | character(1) |  | yes | Owned |  |  |  |
-| `isdepreciated` | character(1) |  | yes | Depreciate |  |  |  |
-| `isoneassetperuom` | character(1) |  | yes | One Asset Per UOM |  |  |  |
-| `iscreateasactive` | character(1) |  | yes | Create As Active |  |  |  |
-| `istrackissues` | character(1) |  | yes | Track Issues |  |  |  |
-| `a_asset_group_uu` | character varying(36) |  |  | A_Asset_Group_UU |  |  |  |
-| `a_asset_class_id` | numeric(10,0) |  |  | Asset class | [A_ASSET_CLASS](../../../source/data-model/a/a_asset_class.md) |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `a_asset_type_id` | numeric(10,0) |  |  | Asset Type | [A_ASSET_TYPE](../../../source/data-model/a/a_asset_type.md) |  |  |
-| `isfixedasset` | character(1) |  |  | Is Fixed Asset |  |  |  |
+21 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `a_asset_group_id` | Asset Group | numeric(10,0) | PK | yes |  | Group of Assets |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint |
+| `isowned` | Owned | character(1) |  | yes | `Y` yes, `N` no | The asset is owned by the organization; default `'Y'::bpchar` |
+| `isdepreciated` | Depreciate | character(1) |  | yes | `Y` yes, `N` no | The asset will be depreciated; default `'Y'::bpchar` |
+| `isoneassetperuom` | One Asset Per UOM | character(1) |  | yes | `Y` yes, `N` no | Create one asset per UOM; default `'N'::bpchar` |
+| `iscreateasactive` | Create As Active | character(1) |  | yes | `Y` yes, `N` no | Create Asset and activate it; default `'Y'::bpchar` |
+| `istrackissues` | Track Issues | character(1) |  | yes | `Y` yes, `N` no | Enable tracking issues for this asset; default `'N'::bpchar` |
+| `a_asset_group_uu` | A_Asset_Group_UU | character varying(36) |  |  |  | A_Asset_Group_UU; default `NULL::character varying` |
+| `a_asset_class_id` | Asset class | numeric(10,0) | → [A_ASSET_CLASS](../../../source/data-model/a/a_asset_class.md) |  |  | Asset class; default `NULL::numeric` |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `a_asset_type_id` | Asset Type | numeric(10,0) | → [A_ASSET_TYPE](../../../source/data-model/a/a_asset_type.md) |  |  | Asset Type |
+| `isfixedasset` | Is Fixed Asset | character(1) |  |  | `Y` yes, `N` no | Is Fixed Asset; default `'Y'::bpchar` |
 
 ## Check constraints
 
@@ -131,8 +131,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.a_asset_group.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

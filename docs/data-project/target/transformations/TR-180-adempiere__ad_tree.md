@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.87e12d
+version: 2.3f0327
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-180 ADEMPIERE__AD_TREE
 
+How `silver_ADEMPIERE.AD_TREE` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-180 |
-| Input | `bronze_idem_ADEMPIERE.AD_TREE` (from [ADEMPIERE.AD_TREE](../../source/tables/adempiere.ad_tree.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_TREE` (from [ADEMPIERE.AD_TREE](../../source/data-model/ad/ad_tree.md)) |
 | Output | `silver_ADEMPIERE.AD_TREE` — [model page](../../target/silver/tables/adempiere__ad_tree.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -35,25 +37,19 @@ ekos_docs_profile: data-project@1
 6. (result) Read `latest`.
 7. (result) Keep the latest row per `AD_TREE_ID` by `_ekos_loaded_at`.
 8. (result) Drop rows deleted in the source (`_ekos_op = 'delete'`).
-9. (result) `ISACTIVE` = computed as `CASE "ISACTIVE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-10. (result) `ISALLNODES` = computed as `CASE "ISALLNODES" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-11. (result) `PROCESSING` = computed as `CASE "PROCESSING" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-12. (result) `ISDEFAULT` = computed as `CASE "ISDEFAULT" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-13. (result) `ISTREEDRIVENBYVALUE` = computed as `CASE "ISTREEDRIVENBYVALUE" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-14. (result) `ISLOADALLNODESIMMEDIATELY` = computed as `CASE "ISLOADALLNODESIMMEDIATELY" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-15. (result) `ISVALUEDISPLAYED` = computed as `CASE "ISVALUEDISPLAYED" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END`.
-16. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
-17. (result) Pass through `AD_TREE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `TREETYPE`, `AD_TREE_UU`, `AD_TABLE_ID` and 1 more.
+9. 7 Y/N flags become booleans (`Y` true, `N` false): `ISACTIVE`, `ISALLNODES`, `PROCESSING`, `ISDEFAULT`, `ISTREEDRIVENBYVALUE`, `ISLOADALLNODESIMMEDIATELY`, `ISVALUEDISPLAYED`.
+10. (result) Rename `_ekos_loaded_at` to `_ekos_bronze_loaded_at`.
+11. (result) Pass through `AD_TREE_ID`, `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `UPDATED`, `UPDATEDBY`, `NAME`, `DESCRIPTION`, `TREETYPE`, `AD_TREE_UU`, `AD_TABLE_ID` and 1 more.
 
 ## Business rules and constraints
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-104 | `ADEMPIERE__AD_TREE`.`TREETYPE`: accepted_values ['AY', 'BB', 'BP', 'CC', 'CM', 'CS', 'CT', 'EV', 'MC', 'MM', 'OO', 'PC', 'PJ', 'PR', 'SR', 'TL', 'U1', 'U2', 'U3', 'U4'] (from application code). | accepted_values ['AY', 'BB', 'BP', 'CC', 'CM', 'CS', 'CT', 'EV', 'MC', 'MM', 'OO', 'PC', 'PJ', 'PR', 'SR', 'TL', 'U1', 'U2', 'U3', 'U4']: not run |
-| CON-1033 | `silver_ADEMPIERE.AD_TREE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TREE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISALLNODES`, `ISDEFAULT`, `ISLOADALLNODESIMMEDIATELY`, `ISTREEDRIVENBYVALUE`, `ISVALUEDISPLAYED`, `NAME`, `TREETYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
-| CON-1878 | `silver_ADEMPIERE.AD_TREE` has one row per `AD_TREE_ID`. | unique: not run |
-| CON-3161 | `ADEMPIERE__AD_TREE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3162 | `ADEMPIERE__AD_TREE`.`PARENT_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
+| CON-104 | `ADEMPIERE__AD_TREE`.`TREETYPE`: accepted values `AY` Activity, `BB` BoM, `BP` BPartner, `CC` CM Container, `CM` CM Media, `CS` CM Container Stage, `CT` CM Template, `EV` Element Value, `MC` Campaign, `MM` Menu, `OO` Organization, `PC` Product Category, `PJ` Project, `PR` Product, `SR` Sales Region, `TL` Custom Table, `U1` User 1, `U2` User 2, `U3` User 3, `U4` User 4 (from application code). | accepted values `AY` Activity, `BB` BoM, `BP` BPartner, `CC` CM Container, `CM` CM Media, `CS` CM Container Stage, `CT` CM Template, `EV` Element Value, `MC` Campaign, `MM` Menu, `OO` Organization, `PC` Product Category, `PJ` Project, `PR` Product, `SR` Sales Region, `TL` Custom Table, `U1` User 1, `U2` User 2, `U3` User 3, `U4` User 4: not run |
+| CON-1574 | `silver_ADEMPIERE.AD_TREE`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TREE_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISALLNODES`, `ISDEFAULT`, `ISLOADALLNODESIMMEDIATELY`, `ISTREEDRIVENBYVALUE`, `ISVALUEDISPLAYED`, `NAME`, `TREETYPE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (15 columns): not run 15 |
+| CON-2419 | `silver_ADEMPIERE.AD_TREE` has one row per `AD_TREE_ID`. | unique: not run |
+| CON-3702 | `ADEMPIERE__AD_TREE`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
+| CON-3703 | `ADEMPIERE__AD_TREE`.`PARENT_COLUMN_ID` references ADEMPIERE__AD_COLUMN."AD_COLUMN_ID". | relationships → ADEMPIERE__AD_COLUMN."AD_COLUMN_ID": not run |
 
 ## Error handling
 
@@ -67,8 +63,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_tree-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

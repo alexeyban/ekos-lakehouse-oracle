@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.563c29
+version: 2.1e7492
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PACKAGE_EXP
@@ -22,33 +22,35 @@ Application model: `org.compiere.model.X_AD_Package_Exp`, access level 6 - Syste
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_package_exp_id` | numeric(10,0) | PK | yes | Package Exp |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_package_type` | character varying(1) |  |  | Package Type |  |  |  |
-| `email` | character varying(30) |  |  | EMail Address |  |  |  |
-| `instructions` | character varying(1000) |  |  | Instructions |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `processed` | character(1) |  |  | Processed |  |  |  |
-| `releaseno` | character varying(20) |  |  | Release No |  |  |  |
-| `version` | character varying(20) |  |  | Version |  |  |  |
-| `username` | character varying(30) |  |  | User Name |  |  |  |
-| `processing` | character(1) |  | yes | Process Now |  |  |  |
-| `pk_version` | character varying(20) |  | yes | Package Version |  |  |  |
-| `file_directory` | character varying(255) |  |  | File_Directory |  |  |  |
-| `description` | character varying(1000) |  |  | Description |  |  |  |
-| `ad_package_exp_uu` | character varying(36) |  |  | AD_Package_Exp_UU |  |  |  |
-| `datefrom` | timestamp without time zone |  |  | Date From |  |  |  |
-| `isexportdictionaryentity` | character(1) |  | yes | Export Dictionary Entity |  |  |  |
+23 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | required | values | notes |
+|---|---|---|---|---|---|
+| `ad_package_exp_id` | Package Exp | numeric(10,0) | yes |  | Package Exp. |
+| `ad_client_id` | Tenant | numeric(10,0) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) | yes |  | User who updated this records |
+| `ad_package_type` | Package Type | character varying(1) |  | `L` Local Transfer, `R` Remote Transfer, `X` XML File | Package Type |
+| `email` | EMail Address | character varying(30) |  |  | Electronic Mail Address; ⚠️ may hold personal data (email) |
+| `instructions` | Instructions | character varying(1000) |  |  | Instructions |
+| `name` | Name | character varying(60) | yes |  | Alphanumeric identifier of the entity |
+| `processed` | Processed | character(1) |  | `Y` yes, `N` no | The document has been processed |
+| `releaseno` | Release No | character varying(20) |  | `Release 2.5.2a` Release 2.5.2a, `Release 2.5.2b` Release 2.5.2b, `Release 2.5.2c` Release 2.5.2c, [8 more](#codes) | Internal Release Number |
+| `version` | Version | character varying(20) |  |  | Version of the table definition |
+| `username` | User Name | character varying(30) |  |  | User Name |
+| `processing` | Process Now | character(1) | yes | `Y` yes, `N` no | Process Now |
+| `pk_version` | Package Version | character varying(20) | yes |  | Package Version |
+| `file_directory` | File_Directory | character varying(255) |  |  | File_Directory |
+| `description` | Description | character varying(1000) |  |  | Optional short description of the record |
+| `ad_package_exp_uu` | AD_Package_Exp_UU | character varying(36) |  |  | AD_Package_Exp_UU; default `NULL::character varying` |
+| `datefrom` | Date From | timestamp without time zone |  |  | Starting date for a range |
+| `isexportdictionaryentity` | Export Dictionary Entity | character(1) | yes | `Y` yes, `N` no | Export Dictionary Entity; default `'N'::bpchar` |
+
+key is given for 1 of 23 rows only: `ad_package_exp_id` (PK).
 
 ## Check constraints
 
@@ -72,6 +74,27 @@ _None._
 erDiagram
   AD_PACKAGE_EXP ||--o{ AD_PACKAGE_EXP_DETAIL : ""
 ```
+
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `AD_PACKAGE_TYPE` | `L` | Local Transfer |
+| `AD_PACKAGE_TYPE` | `R` | Remote Transfer |
+| `AD_PACKAGE_TYPE` | `X` | XML File |
+| `RELEASENO` | `Release 2.5.2a` | Release 2.5.2a |
+| `RELEASENO` | `Release 2.5.2b` | Release 2.5.2b |
+| `RELEASENO` | `Release 2.5.2c` | Release 2.5.2c |
+| `RELEASENO` | `Release 2.5.2d` | Release 2.5.2d |
+| `RELEASENO` | `Release 2.5.2e` | Release 2.5.2e |
+| `RELEASENO` | `Release 2.5.3a` | Release 2.5.3a |
+| `RELEASENO` | `Release 2.5.3b` | Release 2.5.3b |
+| `RELEASENO` | `Release 3.1.0` | Release 3.1.0 |
+| `RELEASENO` | `Release 3.2.0` | Release 3.2.0 |
+| `RELEASENO` | `Release 3.3.0` | Release 3.3.0 |
+| `RELEASENO` | `all` | No specific release |
 
 ## How it changes
 
@@ -109,8 +132,7 @@ erDiagram
 |---|---|---|
 | `model_column_missing` | `columns.IsIncludeOrganizationId` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_package_exp.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

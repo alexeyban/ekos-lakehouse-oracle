@@ -97,7 +97,8 @@ columns:
   - VA
   rules:
   - id: DQ-15117
-    expression: COMPONENTTYPE IN ('BY', 'CO', 'CP', 'OP', 'PH', 'PK', 'PL', 'TL', 'VA')
+    expression: COMPONENTTYPE is one of BY By-Product, CO Component, CP Co-Product, OP Option, PH Phantom, PK Packing, PL
+      Planning, TL Tools, VA Variant
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_PRODUCT_BOMLINE.COMPONENTTYPE
@@ -220,7 +221,7 @@ columns:
   - '2'
   rules:
   - id: DQ-15122
-    expression: ISSUEMETHOD IN ('0', '1', '2')
+    expression: ISSUEMETHOD is one of 0 Issue, 1 Backflush, 2 Floor Stock
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.PP_PRODUCT_BOMLINE.ISSUEMETHOD

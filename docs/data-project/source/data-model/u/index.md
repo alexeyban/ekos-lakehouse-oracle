@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.28be09
+version: 2.463146
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Area U
@@ -30,10 +30,10 @@ erDiagram
   }
 ```
 
-| table | class | scope | rows | description |
-|---|---|---|---|---|
-| [U_BLACKLISTCHEQUE](../../../source/data-model/u/u_blacklistcheque.md) | business | in |  |  |
-| [U_POSTERMINAL](../../../source/data-model/u/u_posterminal.md) | business | in |  |  |
-| [U_ROLEMENU](../../../source/data-model/u/u_rolemenu.md) | business | in |  |  |
-| [U_WEBMENU](../../../source/data-model/u/u_webmenu.md) | business | in |  |  |
-| [U_WEB_PROPERTIES](../../../source/data-model/u/u_web_properties.md) | business | in |  |  |
+| table | class | scope |
+|---|---|---|
+| [U_BLACKLISTCHEQUE](../../../source/data-model/u/u_blacklistcheque.md) | business | in |
+| [U_POSTERMINAL](../../../source/data-model/u/u_posterminal.md) | business | in |
+| [U_ROLEMENU](../../../source/data-model/u/u_rolemenu.md) | business | in |
+| [U_WEBMENU](../../../source/data-model/u/u_webmenu.md) | business | in |
+| [U_WEB_PROPERTIES](../../../source/data-model/u/u_web_properties.md) | business | in |

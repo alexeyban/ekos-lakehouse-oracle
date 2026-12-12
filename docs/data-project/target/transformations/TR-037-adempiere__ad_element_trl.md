@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.a60292
+version: 2.6312cb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-037 ADEMPIERE__AD_ELEMENT_TRL
 
+How `silver_ADEMPIERE.AD_ELEMENT_TRL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-037 |
-| Input | `bronze_idem_ADEMPIERE.AD_ELEMENT_TRL` (from [ADEMPIERE.AD_ELEMENT_TRL](../../source/tables/adempiere.ad_element_trl.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_ELEMENT_TRL` (from [ADEMPIERE.AD_ELEMENT_TRL](../../source/data-model/ad/ad_element_trl.md)) |
 | Output | `silver_ADEMPIERE.AD_ELEMENT_TRL` — [model page](../../target/silver/tables/adempiere__ad_element_trl.md) |
 | Type | standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -39,10 +41,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1736 | `silver_ADEMPIERE.AD_ELEMENT_TRL` has one row per `AD_ELEMENT_ID`, `AD_LANGUAGE`. | unique combination (AD_ELEMENT_ID, AD_LANGUAGE): not run |
-| CON-2663 | `ADEMPIERE__AD_ELEMENT_TRL`.`AD_ELEMENT_ID` references ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID". | relationships → ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID": not run |
-| CON-2664 | `ADEMPIERE__AD_ELEMENT_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
-| CON-890 | `silver_ADEMPIERE.AD_ELEMENT_TRL`: `AD_CLIENT_ID`, `AD_ELEMENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `NAME`, `PRINTNAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-1431 | `silver_ADEMPIERE.AD_ELEMENT_TRL`: `AD_CLIENT_ID`, `AD_ELEMENT_ID`, `AD_LANGUAGE`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISTRANSLATED`, `NAME`, `PRINTNAME`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2277 | `silver_ADEMPIERE.AD_ELEMENT_TRL` has one row per `AD_ELEMENT_ID`, `AD_LANGUAGE`. | unique combination (AD_ELEMENT_ID, AD_LANGUAGE): not run |
+| CON-3204 | `ADEMPIERE__AD_ELEMENT_TRL`.`AD_ELEMENT_ID` references ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID". | relationships → ADEMPIERE__AD_ELEMENT."AD_ELEMENT_ID": not run |
+| CON-3205 | `ADEMPIERE__AD_ELEMENT_TRL`.`AD_LANGUAGE` references ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE". | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE": not run |
 
 ## Error handling
 
@@ -55,8 +57,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_element_trl-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

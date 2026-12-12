@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.343018
+version: 2.b011d8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # AD_PRINTTABLEFORMAT
@@ -22,49 +22,49 @@ Application model: `org.compiere.model.X_AD_PrintTableFormat`, access level 6 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_printtableformat_id` | numeric(10,0) | PK | yes | Print Table Format |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `hdr_printfont_id` | numeric(10,0) |  |  | Header Row Font | [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) |  |  |
-| `hdrtextfg_printcolor_id` | numeric(10,0) |  |  | Header Row Color | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `hdrtextbg_printcolor_id` | numeric(10,0) |  |  | Header Row BG Color | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `hdrline_printcolor_id` | numeric(10,0) |  |  | Header Line Color | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `funct_printfont_id` | numeric(10,0) |  |  | Function Font | [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) |  |  |
-| `functbg_printcolor_id` | numeric(10,0) |  |  | Function BG Color | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `functfg_printcolor_id` | numeric(10,0) |  |  | Function Color | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `line_printcolor_id` | numeric(10,0) |  |  | Line Color | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `ispaintboundarylines` | character(1) |  | yes | Paint Boundary Lines |  |  |  |
-| `ispainthlines` | character(1) |  | yes | Paint Horizontal Lines |  |  |  |
-| `ispaintvlines` | character(1) |  | yes | Paint Vertical Lines |  |  |  |
-| `isprintfunctionsymbols` | character(1) |  | yes | Print Function Symbols |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `isdefault` | character(1) |  | yes | Default |  |  |  |
-| `imageurl` | character varying(120) |  |  | Image URL |  |  |  |
-| `headerleft` | character varying(255) |  |  | Header Left |  |  |  |
-| `headercenter` | character varying(255) |  |  | Header Center |  |  |  |
-| `headerright` | character varying(255) |  |  | Header Right |  |  |  |
-| `footerleft` | character varying(255) |  |  | Footer Left |  |  |  |
-| `footercenter` | character varying(255) |  |  | Footer Center |  |  |  |
-| `footerright` | character varying(255) |  |  | Footer Right |  |  |  |
-| `imageisattached` | character(1) |  |  | Image attached |  |  |  |
-| `hdrstroke` | numeric |  |  | Header Stroke |  |  |  |
-| `linestroke` | numeric |  |  | Line Stroke |  |  |  |
-| `hdrstroketype` | character(1) |  |  | Header Stroke Type |  |  |  |
-| `linestroketype` | character(1) |  |  | Line Stroke Type |  |  |  |
-| `ispaintheaderlines` | character(1) |  | yes | Paint Header Lines |  |  |  |
-| `ad_image_id` | numeric(10,0) |  |  | Image | [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  |  |
-| `ismultilineheader` | character(1) |  | yes | Multi Line Header |  |  |  |
-| `ad_printtableformat_uu` | character varying(36) |  |  | AD_PrintTableFormat_UU |  |  |  |
+39 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_printtableformat_id` | Print Table Format | numeric(10,0) | PK | yes |  | Table Format in Reports |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `hdr_printfont_id` | Header Row Font | numeric(10,0) | → [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) (code) |  |  | Header row Font |
+| `hdrtextfg_printcolor_id` | Header Row Color | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) (code) |  |  | Foreground color if the table header row |
+| `hdrtextbg_printcolor_id` | Header Row BG Color | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) (code) |  |  | Background color of header row |
+| `hdrline_printcolor_id` | Header Line Color | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) (code) |  |  | Table header row line color |
+| `funct_printfont_id` | Function Font | numeric(10,0) | → [AD_PRINTFONT](../../../source/data-model/ad/ad_printfont.md) |  |  | Function row Font |
+| `functbg_printcolor_id` | Function BG Color | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  | Function Background Color |
+| `functfg_printcolor_id` | Function Color | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) (code) |  |  | Function Foreground Color |
+| `line_printcolor_id` | Line Color | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) (code) |  |  | Table line color |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `ispaintboundarylines` | Paint Boundary Lines | character(1) |  | yes | `Y` yes, `N` no | Paint table boundary lines; default `'N'::bpchar` |
+| `ispainthlines` | Paint Horizontal Lines | character(1) |  | yes | `Y` yes, `N` no | Paint horizontal lines; default `'N'::bpchar` |
+| `ispaintvlines` | Paint Vertical Lines | character(1) |  | yes | `Y` yes, `N` no | Paint vertical lines; default `'N'::bpchar` |
+| `isprintfunctionsymbols` | Print Function Symbols | character(1) |  | yes | `Y` yes, `N` no | Print Symbols for Functions (Sum, Average, Count); default `'Y'::bpchar` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `isdefault` | Default | character(1) |  | yes | `Y` yes, `N` no | Default value; default `'N'::bpchar` |
+| `imageurl` | Image URL | character varying(120) |  |  |  | URL of  image |
+| `headerleft` | Header Left | character varying(255) |  |  |  | Content of the left portion of the header. |
+| `headercenter` | Header Center | character varying(255) |  |  |  | Content of the center portion of the header. |
+| `headerright` | Header Right | character varying(255) |  |  |  | Content of the right portion of the header. |
+| `footerleft` | Footer Left | character varying(255) |  |  |  | Content of the left portion of the footer. |
+| `footercenter` | Footer Center | character varying(255) |  |  |  | Content of the center portion of the footer. |
+| `footerright` | Footer Right | character varying(255) |  |  |  | Content of the right portion of the footer. |
+| `imageisattached` | Image attached | character(1) |  |  | `Y` yes, `N` no | The image to be printed is attached to the record; default `'N'::bpchar` |
+| `hdrstroke` | Header Stroke | numeric |  |  |  | Width of the Header Line Stroke |
+| `linestroke` | Line Stroke | numeric |  |  |  | Width of the Line Stroke |
+| `hdrstroketype` | Header Stroke Type | character(1) |  |  | `2` Dash-Dotted Line, `D` Dashed Line, `S` Solid Line, [1 more](#codes) | Type of the Header Line Stroke |
+| `linestroketype` | Line Stroke Type | character(1) |  |  | `2` Dash-Dotted Line, `D` Dashed Line, `S` Solid Line, [1 more](#codes) | Type of the Line Stroke |
+| `ispaintheaderlines` | Paint Header Lines | character(1) |  | yes | `Y` yes, `N` no | Paint Lines over/under the Header Line; default `'Y'::bpchar` |
+| `ad_image_id` | Image | numeric(10,0) | → [AD_IMAGE](../../../source/data-model/ad/ad_image.md) |  |  | Image or Icon |
+| `ismultilineheader` | Multi Line Header | character(1) |  | yes | `Y` yes, `N` no | Print column headers on multiple lines if necessary.; default `'N'::bpchar` |
+| `ad_printtableformat_uu` | AD_PrintTableFormat_UU | character varying(36) |  |  |  | AD_PrintTableFormat_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -97,6 +97,21 @@ erDiagram
   AD_PRINTTABLEFORMAT ||--o{ AD_PRINTFORMAT : ""
 ```
 
+## Codes
+
+The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+
+| column | value | meaning |
+|---|---|---|
+| `HDRSTROKETYPE` | `2` | Dash-Dotted Line |
+| `HDRSTROKETYPE` | `D` | Dashed Line |
+| `HDRSTROKETYPE` | `S` | Solid Line |
+| `HDRSTROKETYPE` | `d` | Dotted Line |
+| `LINESTROKETYPE` | `2` | Dash-Dotted Line |
+| `LINESTROKETYPE` | `D` | Dashed Line |
+| `LINESTROKETYPE` | `S` | Solid Line |
+| `LINESTROKETYPE` | `d` | Dotted Line |
+
 ## How it changes
 
 - updates: **po_only**
@@ -117,26 +132,25 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 
 52 change(s); the latest:
 
-| applied | release | operation | column | tickets |
-|---|---|---|---|---|
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2023-04-09T15:47 | iD11 | `add_constraint` |  | IDEMPIERE-5567 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `add_constraint` |  | IDEMPIERE-5075 |
-| 2021-12-05T16:45 | i8.2z | `drop_constraint` |  | IDEMPIERE-5075 |
+| applied | release | operation | tickets |
+|---|---|---|---|
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2023-04-09T15:47 | iD11 | `add_constraint` | IDEMPIERE-5567 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `add_constraint` | IDEMPIERE-5075 |
+| 2021-12-05T16:45 | i8.2z | `drop_constraint` | IDEMPIERE-5075 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.ad_printtableformat.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

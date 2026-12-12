@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.6566c9
+version: 2.897cf1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__R_CATEGORYUPDATES
 
+The silver table `silver_ADEMPIERE.R_CATEGORYUPDATES` holds the source table `ADEMPIERE.R_CATEGORYUPDATES` cleaned and typed for use: 11 column(s) checked by 13 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.R_CATEGORYUPDATES](../../../source/tables/adempiere.r_categoryupdates.md) |
+| Source | [ADEMPIERE.R_CATEGORYUPDATES](../../../source/data-model/r/r_categoryupdates.md) |
 | Bronze | `bronze_idem_ADEMPIERE.R_CATEGORYUPDATES` |
 | Relation | `silver_ADEMPIERE.R_CATEGORYUPDATES` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__R_CATEGORYUPDATES.sql` |
@@ -26,37 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.R_CATEGORYUPDATES.AD_USER_ID](../../../source/tables/adempiere.r_categoryupdates.md) | `latest."ad_user_id"` |
-| `R_CATEGORY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__R_CATEGORY."R_CATEGORY_ID" | [ADEMPIERE.R_CATEGORYUPDATES.R_CATEGORY_ID](../../../source/tables/adempiere.r_categoryupdates.md) | `latest."r_category_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.R_CATEGORYUPDATES.AD_CLIENT_ID](../../../source/tables/adempiere.r_categoryupdates.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.R_CATEGORYUPDATES.AD_ORG_ID](../../../source/tables/adempiere.r_categoryupdates.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.R_CATEGORYUPDATES.ISACTIVE](../../../source/tables/adempiere.r_categoryupdates.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_CATEGORYUPDATES.CREATED](../../../source/tables/adempiere.r_categoryupdates.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_CATEGORYUPDATES.CREATEDBY](../../../source/tables/adempiere.r_categoryupdates.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.R_CATEGORYUPDATES.UPDATED](../../../source/tables/adempiere.r_categoryupdates.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.R_CATEGORYUPDATES.UPDATEDBY](../../../source/tables/adempiere.r_categoryupdates.md) | `latest."updatedby"` |
-| `ISSELFSERVICE` | `boolean` | Was entered and/or can be edited by user via Self Service | not_null | [ADEMPIERE.R_CATEGORYUPDATES.ISSELFSERVICE](../../../source/tables/adempiere.r_categoryupdates.md) | `CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `R_CATEGORYUPDATES_UU` | `varchar` |  |  | [ADEMPIERE.R_CATEGORYUPDATES.R_CATEGORYUPDATES_UU](../../../source/tables/adempiere.r_categoryupdates.md) | `latest."r_categoryupdates_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.R_CATEGORYUPDATES.AD_USER_ID](../../../source/data-model/r/r_categoryupdates.md) | `latest."ad_user_id"` |
+| `R_CATEGORY_ID` | `bigint` | not_null, relationships → ADEMPIERE__R_CATEGORY."R_CATEGORY_ID" | [ADEMPIERE.R_CATEGORYUPDATES.R_CATEGORY_ID](../../../source/data-model/r/r_categoryupdates.md) | `latest."r_category_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.R_CATEGORYUPDATES.AD_CLIENT_ID](../../../source/data-model/r/r_categoryupdates.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.R_CATEGORYUPDATES.AD_ORG_ID](../../../source/data-model/r/r_categoryupdates.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.R_CATEGORYUPDATES.ISACTIVE](../../../source/data-model/r/r_categoryupdates.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_CATEGORYUPDATES.CREATED](../../../source/data-model/r/r_categoryupdates.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.R_CATEGORYUPDATES.CREATEDBY](../../../source/data-model/r/r_categoryupdates.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.R_CATEGORYUPDATES.UPDATED](../../../source/data-model/r/r_categoryupdates.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.R_CATEGORYUPDATES.UPDATEDBY](../../../source/data-model/r/r_categoryupdates.md) | `latest."updatedby"` |
+| `ISSELFSERVICE` | `boolean` | not_null | [ADEMPIERE.R_CATEGORYUPDATES.ISSELFSERVICE](../../../source/data-model/r/r_categoryupdates.md) | `CASE latest."isselfservice" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `R_CATEGORYUPDATES_UU` | `varchar` |  | [ADEMPIERE.R_CATEGORYUPDATES.R_CATEGORYUPDATES_UU](../../../source/data-model/r/r_categoryupdates.md) | `latest."r_categoryupdates_uu"` |
+
+Description is given for 1 of 11 rows only: `ISSELFSERVICE` (Was entered and/or can be edited by user via Self Service).
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (AD_USER_ID, R_CATEGORY_ID) | primary-key | the source's primary key | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_RCATEGORYUPDATES | — |
-| `R_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `R_CATEGORY_ID` | relationships → ADEMPIERE__R_CATEGORY."R_CATEGORY_ID" | foreign-key | foreign key RCATEGORY_RCATEGORYUPDATES | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISSELFSERVICE` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (AD_USER_ID, R_CATEGORY_ID) | primary-key | the source's primary key |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_RCATEGORYUPDATES |
+| `R_CATEGORY_ID` | not_null | not-null | the source column is NOT NULL |
+| `R_CATEGORY_ID` | relationships → ADEMPIERE__R_CATEGORY."R_CATEGORY_ID" | foreign-key | foreign key RCATEGORY_RCATEGORYUPDATES |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISSELFSERVICE` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

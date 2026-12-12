@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.0efda9
+version: 2.6f59d4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-435 ADEMPIERE__C_INTERORG_ACCT
 
+How `silver_ADEMPIERE.C_INTERORG_ACCT` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-435 |
-| Input | `bronze_idem_ADEMPIERE.C_INTERORG_ACCT` (from [ADEMPIERE.C_INTERORG_ACCT](../../source/tables/adempiere.c_interorg_acct.md)) |
+| Input | `bronze_idem_ADEMPIERE.C_INTERORG_ACCT` (from [ADEMPIERE.C_INTERORG_ACCT](../../source/data-model/c/c_interorg_acct.md)) |
 | Output | `silver_ADEMPIERE.C_INTERORG_ACCT` — [model page](../../target/silver/tables/adempiere__c_interorg_acct.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,13 +45,13 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1287 | `silver_ADEMPIERE.C_INTERORG_ACCT`: `AD_CLIENT_ID`, `AD_ORGTO_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `INTERCOMPANYDUEFROM_ACCT`, `INTERCOMPANYDUETO_ACCT`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
-| CON-2131 | `silver_ADEMPIERE.C_INTERORG_ACCT` has one row per `C_ACCTSCHEMA_ID`, `AD_ORG_ID`, `AD_ORGTO_ID`. | unique combination (C_ACCTSCHEMA_ID, AD_ORG_ID, AD_ORGTO_ID): not run |
-| CON-4129 | `ADEMPIERE__C_INTERORG_ACCT`.`AD_ORGTO_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-4130 | `ADEMPIERE__C_INTERORG_ACCT`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
-| CON-4131 | `ADEMPIERE__C_INTERORG_ACCT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
-| CON-4132 | `ADEMPIERE__C_INTERORG_ACCT`.`INTERCOMPANYDUEFROM_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
-| CON-4133 | `ADEMPIERE__C_INTERORG_ACCT`.`INTERCOMPANYDUETO_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
+| CON-1828 | `silver_ADEMPIERE.C_INTERORG_ACCT`: `AD_CLIENT_ID`, `AD_ORGTO_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `C_ACCTSCHEMA_ID`, `INTERCOMPANYDUEFROM_ACCT`, `INTERCOMPANYDUETO_ACCT`, `ISACTIVE`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (11 columns): not run 11 |
+| CON-2672 | `silver_ADEMPIERE.C_INTERORG_ACCT` has one row per `C_ACCTSCHEMA_ID`, `AD_ORG_ID`, `AD_ORGTO_ID`. | unique combination (C_ACCTSCHEMA_ID, AD_ORG_ID, AD_ORGTO_ID): not run |
+| CON-4670 | `ADEMPIERE__C_INTERORG_ACCT`.`AD_ORGTO_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-4671 | `ADEMPIERE__C_INTERORG_ACCT`.`AD_ORG_ID` references ADEMPIERE__AD_ORG."AD_ORG_ID". | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID": not run |
+| CON-4672 | `ADEMPIERE__C_INTERORG_ACCT`.`C_ACCTSCHEMA_ID` references ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID". | relationships → ADEMPIERE__C_ACCTSCHEMA."C_ACCTSCHEMA_ID": not run |
+| CON-4673 | `ADEMPIERE__C_INTERORG_ACCT`.`INTERCOMPANYDUEFROM_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
+| CON-4674 | `ADEMPIERE__C_INTERORG_ACCT`.`INTERCOMPANYDUETO_ACCT` references ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID". | relationships → ADEMPIERE__C_VALIDCOMBINATION."C_VALIDCOMBINATION_ID": not run |
 
 ## Error handling
 
@@ -62,8 +64,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__c_interorg_acct-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

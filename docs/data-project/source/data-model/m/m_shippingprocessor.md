@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.cd7eab
+version: 2.130d1e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_SHIPPINGPROCESSOR
@@ -22,24 +22,26 @@ Application model: `org.compiere.model.X_M_ShippingProcessor`, access level 3 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `connectionkey` | character varying(60) |  |  | Connection Key |  |  |  |
-| `connectionpassword` | character varying(60) |  | yes | Connection Password |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `m_shippingprocessor_id` | numeric(10,0) | PK | yes | Shipping Processor |  |  |  |
-| `m_shippingprocessor_uu` | character varying(36) |  |  | M_ShippingProcessor_UU |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `userid` | character varying(60) |  | yes | User ID |  |  |  |
-| `m_shippingprocessorcfg_id` | numeric(10,0) |  | yes | Shipping Processor Configuration | [M_SHIPPINGPROCESSORCFG](../../../source/data-model/m/m_shippingprocessorcfg.md) |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
+14 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `connectionkey` | Connection Key | character varying(60) |  |  | Connection Key; default `NULL::character varying` |
+| `connectionpassword` | Connection Password | character varying(60) |  | yes | Connection Password; ⚠️ may hold personal data (credential) |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `m_shippingprocessor_id` | Shipping Processor | numeric(10,0) | PK | yes | Shipping Processor |
+| `m_shippingprocessor_uu` | M_ShippingProcessor_UU | character varying(36) |  |  | M_ShippingProcessor_UU; default `NULL::character varying` |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `userid` | User ID | character varying(60) |  | yes | User ID or account number |
+| `m_shippingprocessorcfg_id` | Shipping Processor Configuration | numeric(10,0) | → [M_SHIPPINGPROCESSORCFG](../../../source/data-model/m/m_shippingprocessorcfg.md) | yes | Shipping Processor Configuration |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity; default `NULL::character varying` |
+
+values is given for 1 of 14 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -109,8 +111,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_5_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | NAME | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_shippingprocessor.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.0f81e5
+version: 2.c206c3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # HR_JOB
@@ -22,27 +22,27 @@ Application model: `org.eevolution.model.X_HR_Job`, access level 3 - Client - Or
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `hr_department_id` | numeric(10,0) |  |  | Payroll Department | [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) |  |  |
-| `hr_job_id` | numeric(10,0) | PK | yes | Payroll Job |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `isparent` | character(1) |  |  | Parent link column |  |  |  |
-| `jobcant` | numeric(10,0) |  |  | Job Qty |  |  |  |
-| `next_job_id` | numeric(10,0) |  |  | Next Job | [HR_JOB](../../../source/data-model/hr/hr_job.md) |  |  |
-| `supervisor_id` | numeric(10,0) |  |  | Supervisor | [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `value` | character varying(40) |  |  | Search Key |  |  |  |
-| `hr_job_uu` | character varying(36) |  |  | HR_Job_UU |  |  |  |
+17 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record |
+| `hr_department_id` | Payroll Department | numeric(10,0) | → [HR_DEPARTMENT](../../../source/data-model/hr/hr_department.md) |  |  | Payroll Department |
+| `hr_job_id` | Payroll Job | numeric(10,0) | PK | yes |  | Payroll Job |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system |
+| `isparent` | Parent link column | character(1) |  |  | `Y` yes, `N` no | This column is a link to the parent table (e.g. header from lines) - incl. Association key columns |
+| `jobcant` | Job Qty | numeric(10,0) |  |  |  | Job Qty |
+| `next_job_id` | Next Job | numeric(10,0) | → [HR_JOB](../../../source/data-model/hr/hr_job.md) |  |  | Next Job |
+| `supervisor_id` | Supervisor | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) |  |  | Supervisor for this user/organization - used for escalation and approval |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes |  | Tenant for this installation. |
+| `value` | Search Key | character varying(40) |  |  |  | Search key for the record in the format required - must be unique |
+| `hr_job_uu` | HR_Job_UU | character varying(36) |  |  |  | HR_Job_UU; default `NULL::character varying` |
 
 ## Check constraints
 
@@ -63,14 +63,16 @@ Application model: `org.eevolution.model.X_HR_Job`, access level 3 - Client - Or
 
 **Declared — referenced by**
 
-| table | columns | on delete |
-|---|---|---|
-| [HR_ATTRIBUTE](../../../source/data-model/hr/hr_attribute.md) | hr_attribute.hr_job_id → hr_job.hr_job_id | NO ACTION |
-| [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) | hr_concept.hr_job_id → hr_job.hr_job_id | NO ACTION |
-| [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) | hr_employee.hr_job_id → hr_job.hr_job_id | NO ACTION |
-| [HR_JOB](../../../source/data-model/hr/hr_job.md) | hr_job.next_job_id → hr_job.hr_job_id | NO ACTION |
-| [HR_MOVEMENT](../../../source/data-model/hr/hr_movement.md) | hr_movement.hr_job_id → hr_job.hr_job_id | NO ACTION |
-| [HR_PROCESS](../../../source/data-model/hr/hr_process.md) | hr_process.hr_job_id → hr_job.hr_job_id | NO ACTION |
+on delete: NO ACTION (all 6 rows).
+
+| table | columns |
+|---|---|
+| [HR_ATTRIBUTE](../../../source/data-model/hr/hr_attribute.md) | hr_attribute.hr_job_id → hr_job.hr_job_id |
+| [HR_CONCEPT](../../../source/data-model/hr/hr_concept.md) | hr_concept.hr_job_id → hr_job.hr_job_id |
+| [HR_EMPLOYEE](../../../source/data-model/hr/hr_employee.md) | hr_employee.hr_job_id → hr_job.hr_job_id |
+| [HR_JOB](../../../source/data-model/hr/hr_job.md) | hr_job.next_job_id → hr_job.hr_job_id |
+| [HR_MOVEMENT](../../../source/data-model/hr/hr_movement.md) | hr_movement.hr_job_id → hr_job.hr_job_id |
+| [HR_PROCESS](../../../source/data-model/hr/hr_process.md) | hr_process.hr_job_id → hr_job.hr_job_id |
 
 ```mermaid
 erDiagram
@@ -114,8 +116,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_3_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `modify_column` | VALUE | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.hr_job.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.5306e9
+version: 2.1b60ec
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-717 ADEMPIERE__M_SHIPPERPICKUPTYPESCFG
 
+How `silver_ADEMPIERE.M_SHIPPERPICKUPTYPESCFG` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-717 |
-| Input | `bronze_idem_ADEMPIERE.M_SHIPPERPICKUPTYPESCFG` (from [ADEMPIERE.M_SHIPPERPICKUPTYPESCFG](../../source/tables/adempiere.m_shipperpickuptypescfg.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_SHIPPERPICKUPTYPESCFG` (from [ADEMPIERE.M_SHIPPERPICKUPTYPESCFG](../../source/data-model/m/m_shipperpickuptypescfg.md)) |
 | Output | `silver_ADEMPIERE.M_SHIPPERPICKUPTYPESCFG` — [model page](../../target/silver/tables/adempiere__m_shipperpickuptypescfg.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,9 +46,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1567 | `silver_ADEMPIERE.M_SHIPPERPICKUPTYPESCFG`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `M_SHIPPERCFG_ID`, `M_SHIPPERPICKUPTYPESCFG_ID`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (12 columns): not run 12 |
-| CON-2410 | `silver_ADEMPIERE.M_SHIPPERPICKUPTYPESCFG` has one row per `M_SHIPPERPICKUPTYPESCFG_ID`. | unique: not run |
-| CON-5400 | `ADEMPIERE__M_SHIPPERPICKUPTYPESCFG`.`M_SHIPPERCFG_ID` references ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID". | relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID": not run |
+| CON-2108 | `silver_ADEMPIERE.M_SHIPPERPICKUPTYPESCFG`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `M_SHIPPERCFG_ID`, `M_SHIPPERPICKUPTYPESCFG_ID`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (12 columns): not run 12 |
+| CON-2951 | `silver_ADEMPIERE.M_SHIPPERPICKUPTYPESCFG` has one row per `M_SHIPPERPICKUPTYPESCFG_ID`. | unique: not run |
+| CON-5941 | `ADEMPIERE__M_SHIPPERPICKUPTYPESCFG`.`M_SHIPPERCFG_ID` references ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID". | relationships → ADEMPIERE__M_SHIPPERCFG."M_SHIPPERCFG_ID": not run |
 
 ## Error handling
 
@@ -59,8 +61,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_shipperpickuptypescfg-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.df2cbb
+version: 2.28e22f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_USER_SUBSTITUTE
 
+The silver table `silver_ADEMPIERE.AD_USER_SUBSTITUTE` holds the source table `ADEMPIERE.AD_USER_SUBSTITUTE` cleaned and typed for use: 15 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_USER_SUBSTITUTE](../../../source/tables/adempiere.ad_user_substitute.md) |
+| Source | [ADEMPIERE.AD_USER_SUBSTITUTE](../../../source/data-model/ad/ad_user_substitute.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_USER_SUBSTITUTE` |
 | Relation | `silver_ADEMPIERE.AD_USER_SUBSTITUTE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_USER_SUBSTITUTE.sql` |
@@ -26,42 +28,42 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_USER_SUBSTITUTE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_USER_SUBSTITUTE_ID](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."ad_user_substitute_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_ORG_ID](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.ISACTIVE](../../../source/tables/adempiere.ad_user_substitute.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.CREATED](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.CREATEDBY](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.UPDATED](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.UPDATEDBY](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."updatedby"` |
-| `AD_USER_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_USER_ID](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."ad_user_id"` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.NAME](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."name"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_USER_SUBSTITUTE.DESCRIPTION](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."description"` |
-| `SUBSTITUTE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USER_SUBSTITUTE.SUBSTITUTE_ID](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."substitute_id"` |
-| `VALIDFROM` | `timestamp(6)` |  |  | [ADEMPIERE.AD_USER_SUBSTITUTE.VALIDFROM](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."validfrom"` |
-| `VALIDTO` | `timestamp(6)` |  |  | [ADEMPIERE.AD_USER_SUBSTITUTE.VALIDTO](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."validto"` |
-| `AD_USER_SUBSTITUTE_UU` | `varchar` |  |  | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_USER_SUBSTITUTE_UU](../../../source/tables/adempiere.ad_user_substitute.md) | `latest."ad_user_substitute_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_USER_SUBSTITUTE_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_USER_SUBSTITUTE_ID](../../../source/data-model/ad/ad_user_substitute.md) | `latest."ad_user_substitute_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_CLIENT_ID](../../../source/data-model/ad/ad_user_substitute.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_ORG_ID](../../../source/data-model/ad/ad_user_substitute.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.ISACTIVE](../../../source/data-model/ad/ad_user_substitute.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.CREATED](../../../source/data-model/ad/ad_user_substitute.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.CREATEDBY](../../../source/data-model/ad/ad_user_substitute.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.UPDATED](../../../source/data-model/ad/ad_user_substitute.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.UPDATEDBY](../../../source/data-model/ad/ad_user_substitute.md) | `latest."updatedby"` |
+| `AD_USER_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_USER_ID](../../../source/data-model/ad/ad_user_substitute.md) | `latest."ad_user_id"` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.AD_USER_SUBSTITUTE.NAME](../../../source/data-model/ad/ad_user_substitute.md) | `latest."name"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_USER_SUBSTITUTE.DESCRIPTION](../../../source/data-model/ad/ad_user_substitute.md) | `latest."description"` |
+| `SUBSTITUTE_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_USER."AD_USER_ID" | [ADEMPIERE.AD_USER_SUBSTITUTE.SUBSTITUTE_ID](../../../source/data-model/ad/ad_user_substitute.md) | `latest."substitute_id"` |
+| `VALIDFROM` | `timestamp(6)` |  | [ADEMPIERE.AD_USER_SUBSTITUTE.VALIDFROM](../../../source/data-model/ad/ad_user_substitute.md) | `latest."validfrom"` |
+| `VALIDTO` | `timestamp(6)` |  | [ADEMPIERE.AD_USER_SUBSTITUTE.VALIDTO](../../../source/data-model/ad/ad_user_substitute.md) | `latest."validto"` |
+| `AD_USER_SUBSTITUTE_UU` | `varchar` |  | [ADEMPIERE.AD_USER_SUBSTITUTE.AD_USER_SUBSTITUTE_UU](../../../source/data-model/ad/ad_user_substitute.md) | `latest."ad_user_substitute_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_USER_SUBSTITUTE_ID` | unique | primary-key | the source's primary key | — |
-| `AD_USER_SUBSTITUTE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADUSERSUB | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `SUBSTITUTE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `SUBSTITUTE_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSERSUB_AD_USERSUB | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_USER_SUBSTITUTE_ID` | unique | primary-key | the source's primary key |
+| `AD_USER_SUBSTITUTE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_USER_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSER_ADUSERSUB |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `SUBSTITUTE_ID` | not_null | not-null | the source column is NOT NULL |
+| `SUBSTITUTE_ID` | relationships → ADEMPIERE__AD_USER."AD_USER_ID" | foreign-key | foreign key ADUSERSUB_AD_USERSUB |
 
 ## SQL
 

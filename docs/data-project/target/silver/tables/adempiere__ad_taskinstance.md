@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.16dae6
+version: 2.10c36b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_TASKINSTANCE
 
+The silver table `silver_ADEMPIERE.AD_TASKINSTANCE` holds the source table `ADEMPIERE.AD_TASKINSTANCE` cleaned and typed for use: 10 column(s) checked by 11 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_TASKINSTANCE](../../../source/tables/adempiere.ad_taskinstance.md) |
+| Source | [ADEMPIERE.AD_TASKINSTANCE](../../../source/data-model/ad/ad_taskinstance.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_TASKINSTANCE` |
 | Relation | `silver_ADEMPIERE.AD_TASKINSTANCE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_TASKINSTANCE.sql` |
@@ -26,34 +28,34 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_TASKINSTANCE_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_TASKINSTANCE.AD_TASKINSTANCE_ID](../../../source/tables/adempiere.ad_taskinstance.md) | `latest."ad_taskinstance_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_TASKINSTANCE.AD_CLIENT_ID](../../../source/tables/adempiere.ad_taskinstance.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_TASKINSTANCE.AD_ORG_ID](../../../source/tables/adempiere.ad_taskinstance.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_TASKINSTANCE.ISACTIVE](../../../source/tables/adempiere.ad_taskinstance.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_TASKINSTANCE.CREATED](../../../source/tables/adempiere.ad_taskinstance.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_TASKINSTANCE.CREATEDBY](../../../source/tables/adempiere.ad_taskinstance.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_TASKINSTANCE.UPDATED](../../../source/tables/adempiere.ad_taskinstance.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  |  | [ADEMPIERE.AD_TASKINSTANCE.UPDATEDBY](../../../source/tables/adempiere.ad_taskinstance.md) | `latest."updatedby"` |
-| `AD_TASK_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_TASK."AD_TASK_ID" | [ADEMPIERE.AD_TASKINSTANCE.AD_TASK_ID](../../../source/tables/adempiere.ad_taskinstance.md) | `latest."ad_task_id"` |
-| `AD_TASKINSTANCE_UU` | `varchar` |  |  | [ADEMPIERE.AD_TASKINSTANCE.AD_TASKINSTANCE_UU](../../../source/tables/adempiere.ad_taskinstance.md) | `latest."ad_taskinstance_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_TASKINSTANCE_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_TASKINSTANCE.AD_TASKINSTANCE_ID](../../../source/data-model/ad/ad_taskinstance.md) | `latest."ad_taskinstance_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | [ADEMPIERE.AD_TASKINSTANCE.AD_CLIENT_ID](../../../source/data-model/ad/ad_taskinstance.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | [ADEMPIERE.AD_TASKINSTANCE.AD_ORG_ID](../../../source/data-model/ad/ad_taskinstance.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_TASKINSTANCE.ISACTIVE](../../../source/data-model/ad/ad_taskinstance.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_TASKINSTANCE.CREATED](../../../source/data-model/ad/ad_taskinstance.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` |  | [ADEMPIERE.AD_TASKINSTANCE.CREATEDBY](../../../source/data-model/ad/ad_taskinstance.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_TASKINSTANCE.UPDATED](../../../source/data-model/ad/ad_taskinstance.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` |  | [ADEMPIERE.AD_TASKINSTANCE.UPDATEDBY](../../../source/data-model/ad/ad_taskinstance.md) | `latest."updatedby"` |
+| `AD_TASK_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_TASK."AD_TASK_ID" | [ADEMPIERE.AD_TASKINSTANCE.AD_TASK_ID](../../../source/data-model/ad/ad_taskinstance.md) | `latest."ad_task_id"` |
+| `AD_TASKINSTANCE_UU` | `varchar` |  | [ADEMPIERE.AD_TASKINSTANCE.AD_TASKINSTANCE_UU](../../../source/data-model/ad/ad_taskinstance.md) | `latest."ad_taskinstance_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_TASKINSTANCE_ID` | unique | primary-key | the source's primary key | — |
-| `AD_TASKINSTANCE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key TASKINSTANCECLIENT | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key TASKINSTANCEORG | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TASK_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_TASK_ID` | relationships → ADEMPIERE__AD_TASK."AD_TASK_ID" | foreign-key | foreign key AD_TASK_TASKINSTANCE | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_TASKINSTANCE_ID` | unique | primary-key | the source's primary key |
+| `AD_TASKINSTANCE_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | relationships → ADEMPIERE__AD_CLIENT."AD_CLIENT_ID" | foreign-key | foreign key TASKINSTANCECLIENT |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | relationships → ADEMPIERE__AD_ORG."AD_ORG_ID" | foreign-key | foreign key TASKINSTANCEORG |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `AD_TASK_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_TASK_ID` | relationships → ADEMPIERE__AD_TASK."AD_TASK_ID" | foreign-key | foreign key AD_TASK_TASKINSTANCE |
 
 ## SQL
 

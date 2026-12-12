@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.72c921
+version: 2.5d624c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__DBREPLICASYNCVERIFIER
 
+The silver table `silver_ADEMPIERE.DBREPLICASYNCVERIFIER` holds the source table `ADEMPIERE.DBREPLICASYNCVERIFIER` cleaned and typed for use: 1 column(s) checked by 0 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.DBREPLICASYNCVERIFIER](../../../source/tables/adempiere.dbreplicasyncverifier.md) |
+| Source | [ADEMPIERE.DBREPLICASYNCVERIFIER](../../../source/data-model/other/dbreplicasyncverifier.md) |
 | Bronze | `bronze_idem_ADEMPIERE.DBREPLICASYNCVERIFIER` |
 | Relation | `silver_ADEMPIERE.DBREPLICASYNCVERIFIER` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__DBREPLICASYNCVERIFIER.sql` |
@@ -28,7 +30,7 @@ ekos_docs_profile: data-project@1
 
 | Column | Type | Description | Tests | From source | Transform |
 |---|---|---|---|---|---|
-| `LASTUPDATE` | `timestamp(6)` |  |  | [ADEMPIERE.DBREPLICASYNCVERIFIER.LASTUPDATE](../../../source/tables/adempiere.dbreplicasyncverifier.md) | `bronze."lastupdate"` |
+| `LASTUPDATE` | `timestamp(6)` |  |  | [ADEMPIERE.DBREPLICASYNCVERIFIER.LASTUPDATE](../../../source/data-model/other/dbreplicasyncverifier.md) | `bronze."lastupdate"` |
 
 ## Tests
 

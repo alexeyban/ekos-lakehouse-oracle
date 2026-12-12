@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.1d7aa2
+version: 2.1e51d0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__AD_WF_ACTIVITYRESULT
 
+The silver table `silver_ADEMPIERE.AD_WF_ACTIVITYRESULT` holds the source table `ADEMPIERE.AD_WF_ACTIVITYRESULT` cleaned and typed for use: 14 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.AD_WF_ACTIVITYRESULT](../../../source/tables/adempiere.ad_wf_activityresult.md) |
+| Source | [ADEMPIERE.AD_WF_ACTIVITYRESULT](../../../source/data-model/ad/ad_wf_activityresult.md) |
 | Bronze | `bronze_idem_ADEMPIERE.AD_WF_ACTIVITYRESULT` |
 | Relation | `silver_ADEMPIERE.AD_WF_ACTIVITYRESULT` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__AD_WF_ACTIVITYRESULT.sql` |
@@ -26,39 +28,39 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_WF_ACTIVITYRESULT_ID` | `bigint` |  | unique, not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_WF_ACTIVITYRESULT_ID](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."ad_wf_activityresult_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_CLIENT_ID](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_ORG_ID](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.ISACTIVE](../../../source/tables/adempiere.ad_wf_activityresult.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.CREATED](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.CREATEDBY](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.UPDATED](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.UPDATEDBY](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."updatedby"` |
-| `AD_WF_ACTIVITY_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__AD_WF_ACTIVITY."AD_WF_ACTIVITY_ID" | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_WF_ACTIVITY_ID](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."ad_wf_activity_id"` |
-| `ATTRIBUTENAME` | `varchar` |  | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.ATTRIBUTENAME](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."attributename"` |
-| `ATTRIBUTEVALUE` | `varchar` |  |  | [ADEMPIERE.AD_WF_ACTIVITYRESULT.ATTRIBUTEVALUE](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."attributevalue"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.AD_WF_ACTIVITYRESULT.DESCRIPTION](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."description"` |
-| `HELP` | `varchar` |  |  | [ADEMPIERE.AD_WF_ACTIVITYRESULT.HELP](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."help"` |
-| `AD_WF_ACTIVITYRESULT_UU` | `varchar` |  |  | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_WF_ACTIVITYRESULT_UU](../../../source/tables/adempiere.ad_wf_activityresult.md) | `latest."ad_wf_activityresult_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_WF_ACTIVITYRESULT_ID` | `bigint` | unique, not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_WF_ACTIVITYRESULT_ID](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."ad_wf_activityresult_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_CLIENT_ID](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_ORG_ID](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.ISACTIVE](../../../source/data-model/ad/ad_wf_activityresult.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.CREATED](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.CREATEDBY](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.UPDATED](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.UPDATEDBY](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."updatedby"` |
+| `AD_WF_ACTIVITY_ID` | `bigint` | not_null, relationships → ADEMPIERE__AD_WF_ACTIVITY."AD_WF_ACTIVITY_ID" | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_WF_ACTIVITY_ID](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."ad_wf_activity_id"` |
+| `ATTRIBUTENAME` | `varchar` | not_null | [ADEMPIERE.AD_WF_ACTIVITYRESULT.ATTRIBUTENAME](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."attributename"` |
+| `ATTRIBUTEVALUE` | `varchar` |  | [ADEMPIERE.AD_WF_ACTIVITYRESULT.ATTRIBUTEVALUE](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."attributevalue"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.AD_WF_ACTIVITYRESULT.DESCRIPTION](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."description"` |
+| `HELP` | `varchar` |  | [ADEMPIERE.AD_WF_ACTIVITYRESULT.HELP](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."help"` |
+| `AD_WF_ACTIVITYRESULT_UU` | `varchar` |  | [ADEMPIERE.AD_WF_ACTIVITYRESULT.AD_WF_ACTIVITYRESULT_UU](../../../source/data-model/ad/ad_wf_activityresult.md) | `latest."ad_wf_activityresult_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| `AD_WF_ACTIVITYRESULT_ID` | unique | primary-key | the source's primary key | — |
-| `AD_WF_ACTIVITYRESULT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_WF_ACTIVITY_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_WF_ACTIVITY_ID` | relationships → ADEMPIERE__AD_WF_ACTIVITY."AD_WF_ACTIVITY_ID" | foreign-key | foreign key ADWFACTIVITY_ADWFACTRESULT | — |
-| `ATTRIBUTENAME` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| `AD_WF_ACTIVITYRESULT_ID` | unique | primary-key | the source's primary key |
+| `AD_WF_ACTIVITYRESULT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `AD_WF_ACTIVITY_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_WF_ACTIVITY_ID` | relationships → ADEMPIERE__AD_WF_ACTIVITY."AD_WF_ACTIVITY_ID" | foreign-key | foreign key ADWFACTIVITY_ADWFACTRESULT |
+| `ATTRIBUTENAME` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

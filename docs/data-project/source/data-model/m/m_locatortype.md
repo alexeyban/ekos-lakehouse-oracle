@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.2de40f
+version: 2.1f7b1e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # M_LOCATORTYPE
@@ -22,25 +22,25 @@ Application model: `org.compiere.model.X_M_LocatorType`, access level 3 - Client
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `help` | character varying(2000) |  |  | Comment/Help |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `isavailableforreplenishment` | character(1) |  | yes | Available for Replenishment |  |  |  |
-| `isavailableforreservation` | character(1) |  | yes | Available for Reservation |  |  |  |
-| `isavailableforshipping` | character(1) |  | yes | Available for Shipping |  |  |  |
-| `m_locatortype_id` | numeric(10,0) | PK | yes | Locator Type |  |  |  |
-| `m_locatortype_uu` | character varying(36) |  |  | M_LocatorType_UU |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
+15 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `statement_timestamp()` |
+| `createdby` | Created By | numeric(10,0) | → [AD_USER](../../../source/data-model/ad/ad_user.md) | yes |  | User who created this records |
+| `description` | Description | character varying(255) |  |  |  | Optional short description of the record; default `NULL::character varying` |
+| `help` | Comment/Help | character varying(2000) |  |  |  | Comment or Hint; default `NULL::character varying` |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `isavailableforreplenishment` | Available for Replenishment | character(1) |  | yes | `Y` yes, `N` no | Available for Replenishment; default `'Y'::bpchar` |
+| `isavailableforreservation` | Available for Reservation | character(1) |  | yes | `Y` yes, `N` no | Available for Reservation; default `'Y'::bpchar` |
+| `isavailableforshipping` | Available for Shipping | character(1) |  | yes | `Y` yes, `N` no | Available for Shipping; default `'Y'::bpchar` |
+| `m_locatortype_id` | Locator Type | numeric(10,0) | PK | yes |  | Locator Type |
+| `m_locatortype_uu` | M_LocatorType_UU | character varying(36) |  |  |  | M_LocatorType_UU; default `NULL::character varying` |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `statement_timestamp()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
 
 ## Check constraints
 
@@ -87,15 +87,17 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) | read |  |  |
-| routine | `m_product_stock_v` | read |  |  |
-| routine | `m_product_substituterelated_v` | read |  |  |
-| routine | `rv_storage` | read |  |  |
+declared: read (all 7 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.ui.zk` |
+| routine | [BOMQTYONHANDFORRESERVATION](../../../source/logic/bomqtyonhandforreservation.md) |
+| routine | [BOMQtyOnHandForReservation](../../../source/logic/bomqtyonhandforreservation.md) |
+| routine | `m_product_stock_v` |
+| routine | `m_product_substituterelated_v` |
+| routine | `rv_storage` |
 
 ## Schema history
 
@@ -118,8 +120,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 | 2015-06-09T18:30 | i2.1z | `add_constraint` |  | IDEMPIERE-2668 |
 | 2015-06-09T18:30 | i2.1z | `add_constraint` |  | IDEMPIERE-2668 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.m_locatortype.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

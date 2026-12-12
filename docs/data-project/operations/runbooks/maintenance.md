@@ -6,11 +6,11 @@ doc_id: OPS-RB
 purpose: "One runbook per pipeline - run time, freshness, retries, idempotency, recovery."
 owner: "Platform Engineer"
 status: generated
-version: 1.7de70e
+version: 2.cecae0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # Runbook — Iceberg maintenance
@@ -27,8 +27,7 @@ ekos_docs_profile: data-project@1
 | Retry policy | none in the orchestrator: a failed asset is retried by the next scheduled run |
 | Idempotency | every step is safe to repeat |
 
-## Alert recipients
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="runbook-maintenance-recipients" -->
-_Who is paged when this pipeline fails, and the escalation path._
+<!-- Who is paged when this pipeline fails, and the escalation path. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.345163
+version: 2.5c2de4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-804 ADEMPIERE__R_REQUESTTYPEUPDATES
 
+How `silver_ADEMPIERE.R_REQUESTTYPEUPDATES` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-804 |
-| Input | `bronze_idem_ADEMPIERE.R_REQUESTTYPEUPDATES` (from [ADEMPIERE.R_REQUESTTYPEUPDATES](../../source/tables/adempiere.r_requesttypeupdates.md)) |
+| Input | `bronze_idem_ADEMPIERE.R_REQUESTTYPEUPDATES` (from [ADEMPIERE.R_REQUESTTYPEUPDATES](../../source/data-model/r/r_requesttypeupdates.md)) |
 | Output | `silver_ADEMPIERE.R_REQUESTTYPEUPDATES` — [model page](../../target/silver/tables/adempiere__r_requesttypeupdates.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -44,10 +46,10 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1654 | `silver_ADEMPIERE.R_REQUESTTYPEUPDATES`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSELFSERVICE`, `R_REQUESTTYPE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
-| CON-2497 | `silver_ADEMPIERE.R_REQUESTTYPEUPDATES` has one row per `AD_USER_ID`, `R_REQUESTTYPE_ID`. | unique combination (AD_USER_ID, R_REQUESTTYPE_ID): not run |
-| CON-5822 | `ADEMPIERE__R_REQUESTTYPEUPDATES`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-5823 | `ADEMPIERE__R_REQUESTTYPEUPDATES`.`R_REQUESTTYPE_ID` references ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID". | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID": not run |
+| CON-2195 | `silver_ADEMPIERE.R_REQUESTTYPEUPDATES`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_USER_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISSELFSERVICE`, `R_REQUESTTYPE_ID`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (10 columns): not run 10 |
+| CON-3038 | `silver_ADEMPIERE.R_REQUESTTYPEUPDATES` has one row per `AD_USER_ID`, `R_REQUESTTYPE_ID`. | unique combination (AD_USER_ID, R_REQUESTTYPE_ID): not run |
+| CON-6363 | `ADEMPIERE__R_REQUESTTYPEUPDATES`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
+| CON-6364 | `ADEMPIERE__R_REQUESTTYPEUPDATES`.`R_REQUESTTYPE_ID` references ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID". | relationships → ADEMPIERE__R_REQUESTTYPE."R_REQUESTTYPE_ID": not run |
 
 ## Error handling
 
@@ -60,8 +62,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__r_requesttypeupdates-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.22b695
+version: 2.4538c8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-218 ADEMPIERE__AD_WF_ACTIVITY
 
+How `silver_ADEMPIERE.AD_WF_ACTIVITY` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-218 |
-| Input | `bronze_idem_ADEMPIERE.AD_WF_ACTIVITY` (from [ADEMPIERE.AD_WF_ACTIVITY](../../source/tables/adempiere.ad_wf_activity.md)) |
+| Input | `bronze_idem_ADEMPIERE.AD_WF_ACTIVITY` (from [ADEMPIERE.AD_WF_ACTIVITY](../../source/data-model/ad/ad_wf_activity.md)) |
 | Output | `silver_ADEMPIERE.AD_WF_ACTIVITY` — [model page](../../target/silver/tables/adempiere__ad_wf_activity.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,16 +47,11 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-132 | `ADEMPIERE__AD_WF_ACTIVITY`.`WFSTATE`: accepted_values ['CA', 'CC', 'CT', 'ON', 'OR', 'OS'] (from application code). | accepted_values ['CA', 'CC', 'CT', 'ON', 'OR', 'OS']: not run |
-| CON-1071 | `silver_ADEMPIERE.AD_WF_ACTIVITY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `AD_WF_ACTIVITY_ID`, `AD_WF_NODE_ID`, `AD_WF_PROCESS_ID`, `AD_WORKFLOW_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `PROCESSED`, `RECORD_ID`, `UPDATED`, `UPDATEDBY`, `WFSTATE` never NULL. | not_null (15 columns): not run 15 |
-| CON-1916 | `silver_ADEMPIERE.AD_WF_ACTIVITY` has one row per `AD_WF_ACTIVITY_ID`. | unique: not run |
-| CON-3286 | `ADEMPIERE__AD_WF_ACTIVITY`.`AD_MESSAGE_ID` references ADEMPIERE__AD_MESSAGE."AD_MESSAGE_ID". | relationships → ADEMPIERE__AD_MESSAGE."AD_MESSAGE_ID": not run |
-| CON-3287 | `ADEMPIERE__AD_WF_ACTIVITY`.`AD_TABLE_ID` references ADEMPIERE__AD_TABLE."AD_TABLE_ID". | relationships → ADEMPIERE__AD_TABLE."AD_TABLE_ID": not run |
-| CON-3288 | `ADEMPIERE__AD_WF_ACTIVITY`.`AD_USER_ID` references ADEMPIERE__AD_USER."AD_USER_ID". | relationships → ADEMPIERE__AD_USER."AD_USER_ID": not run |
-| CON-3289 | `ADEMPIERE__AD_WF_ACTIVITY`.`AD_WF_NODE_ID` references ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID". | relationships → ADEMPIERE__AD_WF_NODE."AD_WF_NODE_ID": not run |
-| CON-3290 | `ADEMPIERE__AD_WF_ACTIVITY`.`AD_WF_PROCESS_ID` references ADEMPIERE__AD_WF_PROCESS."AD_WF_PROCESS_ID". | relationships → ADEMPIERE__AD_WF_PROCESS."AD_WF_PROCESS_ID": not run |
-| CON-3291 | `ADEMPIERE__AD_WF_ACTIVITY`.`AD_WF_RESPONSIBLE_ID` references ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID". | relationships → ADEMPIERE__AD_WF_RESPONSIBLE."AD_WF_RESPONSIBLE_ID": not run |
-| CON-3292 | `ADEMPIERE__AD_WF_ACTIVITY`.`AD_WORKFLOW_ID` references ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID". | relationships → ADEMPIERE__AD_WORKFLOW."AD_WORKFLOW_ID": not run |
+| CON-132 | `ADEMPIERE__AD_WF_ACTIVITY`.`WFSTATE`: accepted values `CA` Aborted, `CC` Completed, `CT` Terminated, `ON` Not Started, `OR` Running, `OS` Suspended (from application code). | accepted values `CA` Aborted, `CC` Completed, `CT` Terminated, `ON` Not Started, `OR` Running, `OS` Suspended: not run |
+| CON-1612 | `silver_ADEMPIERE.AD_WF_ACTIVITY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `AD_TABLE_ID`, `AD_WF_ACTIVITY_ID`, `AD_WF_NODE_ID`, `AD_WF_PROCESS_ID`, `AD_WORKFLOW_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `PROCESSED`, `RECORD_ID`, `UPDATED`, `UPDATEDBY`, `WFSTATE` never NULL. | not_null (15 columns): not run 15 |
+| CON-2457 | `silver_ADEMPIERE.AD_WF_ACTIVITY` has one row per `AD_WF_ACTIVITY_ID`. | unique: not run |
+
+- **7 foreign key rules** of one kind, like `ADEMPIERE__AD_WF_ACTIVITY`.`AD_MESSAGE_ID` references ADEMPIERE__AD_MESSAGE."AD_MESSAGE_ID" on `AD_MESSAGE_ID`, `AD_TABLE_ID`, `AD_USER_ID`, `AD_WF_NODE_ID`, `AD_WF_PROCESS_ID`, `AD_WF_RESPONSIBLE_ID`, `AD_WORKFLOW_ID` (CON-3827 to CON-3833; tests: not run 7).
 
 ## Error handling
 
@@ -68,8 +65,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__ad_wf_activity-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

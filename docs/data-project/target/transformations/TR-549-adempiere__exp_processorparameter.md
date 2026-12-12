@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.c13966
+version: 2.6c9b4e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-549 ADEMPIERE__EXP_PROCESSORPARAMETER
 
+How `silver_ADEMPIERE.EXP_PROCESSORPARAMETER` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-549 |
-| Input | `bronze_idem_ADEMPIERE.EXP_PROCESSORPARAMETER` (from [ADEMPIERE.EXP_PROCESSORPARAMETER](../../source/tables/adempiere.exp_processorparameter.md)) |
+| Input | `bronze_idem_ADEMPIERE.EXP_PROCESSORPARAMETER` (from [ADEMPIERE.EXP_PROCESSORPARAMETER](../../source/data-model/exp/exp_processorparameter.md)) |
 | Output | `silver_ADEMPIERE.EXP_PROCESSORPARAMETER` — [model page](../../target/silver/tables/adempiere__exp_processorparameter.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,9 +45,9 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1400 | `silver_ADEMPIERE.EXP_PROCESSORPARAMETER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `EXP_PROCESSORPARAMETER_ID`, `EXP_PROCESSOR_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (11 columns): not run 11 |
-| CON-2244 | `silver_ADEMPIERE.EXP_PROCESSORPARAMETER` has one row per `EXP_PROCESSORPARAMETER_ID`. | unique: not run |
-| CON-4672 | `ADEMPIERE__EXP_PROCESSORPARAMETER`.`EXP_PROCESSOR_ID` references ADEMPIERE__EXP_PROCESSOR."EXP_PROCESSOR_ID". | relationships → ADEMPIERE__EXP_PROCESSOR."EXP_PROCESSOR_ID": not run |
+| CON-1941 | `silver_ADEMPIERE.EXP_PROCESSORPARAMETER`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `EXP_PROCESSORPARAMETER_ID`, `EXP_PROCESSOR_ID`, `ISACTIVE`, `NAME`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (11 columns): not run 11 |
+| CON-2785 | `silver_ADEMPIERE.EXP_PROCESSORPARAMETER` has one row per `EXP_PROCESSORPARAMETER_ID`. | unique: not run |
+| CON-5213 | `ADEMPIERE__EXP_PROCESSORPARAMETER`.`EXP_PROCESSOR_ID` references ADEMPIERE__EXP_PROCESSOR."EXP_PROCESSOR_ID". | relationships → ADEMPIERE__EXP_PROCESSOR."EXP_PROCESSOR_ID": not run |
 
 ## Error handling
 
@@ -58,8 +60,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__exp_processorparameter-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

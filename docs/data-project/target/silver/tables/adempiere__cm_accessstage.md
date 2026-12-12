@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.d8c2b0
+version: 2.3583cb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__CM_ACCESSSTAGE
 
+The silver table `silver_ADEMPIERE.CM_ACCESSSTAGE` holds the source table `ADEMPIERE.CM_ACCESSSTAGE` cleaned and typed for use: 10 column(s) checked by 12 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.CM_ACCESSSTAGE](../../../source/tables/adempiere.cm_accessstage.md) |
+| Source | [ADEMPIERE.CM_ACCESSSTAGE](../../../source/data-model/cm/cm_accessstage.md) |
 | Bronze | `bronze_idem_ADEMPIERE.CM_ACCESSSTAGE` |
 | Relation | `silver_ADEMPIERE.CM_ACCESSSTAGE` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__CM_ACCESSSTAGE.sql` |
@@ -26,35 +28,35 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `CM_ACCESSPROFILE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSSTAGE.CM_ACCESSPROFILE_ID](../../../source/tables/adempiere.cm_accessstage.md) | `latest."cm_accessprofile_id"` |
-| `CM_CSTAGE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__CM_CSTAGE."CM_CSTAGE_ID" | [ADEMPIERE.CM_ACCESSSTAGE.CM_CSTAGE_ID](../../../source/tables/adempiere.cm_accessstage.md) | `latest."cm_cstage_id"` |
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSSTAGE.AD_CLIENT_ID](../../../source/tables/adempiere.cm_accessstage.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSSTAGE.AD_ORG_ID](../../../source/tables/adempiere.cm_accessstage.md) | `latest."ad_org_id"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.CM_ACCESSSTAGE.ISACTIVE](../../../source/tables/adempiere.cm_accessstage.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSSTAGE.CREATED](../../../source/tables/adempiere.cm_accessstage.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSSTAGE.CREATEDBY](../../../source/tables/adempiere.cm_accessstage.md) | `latest."createdby"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.CM_ACCESSSTAGE.UPDATED](../../../source/tables/adempiere.cm_accessstage.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.CM_ACCESSSTAGE.UPDATEDBY](../../../source/tables/adempiere.cm_accessstage.md) | `latest."updatedby"` |
-| `CM_ACCESSSTAGE_UU` | `varchar` |  |  | [ADEMPIERE.CM_ACCESSSTAGE.CM_ACCESSSTAGE_UU](../../../source/tables/adempiere.cm_accessstage.md) | `latest."cm_accessstage_uu"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `CM_ACCESSPROFILE_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | [ADEMPIERE.CM_ACCESSSTAGE.CM_ACCESSPROFILE_ID](../../../source/data-model/cm/cm_accessstage.md) | `latest."cm_accessprofile_id"` |
+| `CM_CSTAGE_ID` | `bigint` | not_null, relationships → ADEMPIERE__CM_CSTAGE."CM_CSTAGE_ID" | [ADEMPIERE.CM_ACCESSSTAGE.CM_CSTAGE_ID](../../../source/data-model/cm/cm_accessstage.md) | `latest."cm_cstage_id"` |
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSSTAGE.AD_CLIENT_ID](../../../source/data-model/cm/cm_accessstage.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSSTAGE.AD_ORG_ID](../../../source/data-model/cm/cm_accessstage.md) | `latest."ad_org_id"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.CM_ACCESSSTAGE.ISACTIVE](../../../source/data-model/cm/cm_accessstage.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSSTAGE.CREATED](../../../source/data-model/cm/cm_accessstage.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSSTAGE.CREATEDBY](../../../source/data-model/cm/cm_accessstage.md) | `latest."createdby"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.CM_ACCESSSTAGE.UPDATED](../../../source/data-model/cm/cm_accessstage.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.CM_ACCESSSTAGE.UPDATEDBY](../../../source/data-model/cm/cm_accessstage.md) | `latest."updatedby"` |
+| `CM_ACCESSSTAGE_UU` | `varchar` |  | [ADEMPIERE.CM_ACCESSSTAGE.CM_ACCESSSTAGE_UU](../../../source/data-model/cm/cm_accessstage.md) | `latest."cm_accessstage_uu"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (CM_ACCESSPROFILE_ID, CM_CSTAGE_ID) | primary-key | the source's primary key | — |
-| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESSPROFILE_CMACCESSSTAGE | — |
-| `CM_CSTAGE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CM_CSTAGE_ID` | relationships → ADEMPIERE__CM_CSTAGE."CM_CSTAGE_ID" | foreign-key | foreign key CMCSTAGE_CMACCESSSTAGE | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (CM_ACCESSPROFILE_ID, CM_CSTAGE_ID) | primary-key | the source's primary key |
+| `CM_ACCESSPROFILE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_ACCESSPROFILE_ID` | relationships → ADEMPIERE__CM_ACCESSPROFILE."CM_ACCESSPROFILE_ID" | foreign-key | foreign key CMACCESSPROFILE_CMACCESSSTAGE |
+| `CM_CSTAGE_ID` | not_null | not-null | the source column is NOT NULL |
+| `CM_CSTAGE_ID` | relationships → ADEMPIERE__CM_CSTAGE."CM_CSTAGE_ID" | foreign-key | foreign key CMCSTAGE_CMACCESSSTAGE |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

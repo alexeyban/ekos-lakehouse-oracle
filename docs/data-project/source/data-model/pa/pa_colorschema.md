@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.d87632
+version: 2.81159a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # PA_COLORSCHEMA
@@ -22,30 +22,32 @@ Application model: `org.compiere.model.X_PA_ColorSchema`, access level 6 - Syste
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `pa_colorschema_id` | numeric(10,0) | PK | yes | Color Schema |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `description` | character varying(255) |  |  | Description |  |  |  |
-| `mark1percent` | numeric(10,0) |  | yes | Mark 1 Percent |  |  |  |
-| `ad_printcolor1_id` | numeric(10,0) |  | yes | Color 1 | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `mark2percent` | numeric(10,0) |  | yes | Mark 2 Percent |  |  |  |
-| `ad_printcolor2_id` | numeric(10,0) |  | yes | Color 2 | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `mark3percent` | numeric(10,0) |  |  | Mark 3 Percent |  |  |  |
-| `ad_printcolor3_id` | numeric(10,0) |  |  | Color 3 | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `mark4percent` | numeric(10,0) |  |  | Mark 4 Percent |  |  |  |
-| `ad_printcolor4_id` | numeric(10,0) |  |  | Color 4 | [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) |  |  |
-| `entitytype` | character varying(40) |  | yes | Entity Type |  |  |  |
-| `pa_colorschema_uu` | character varying(36) |  |  | PA_ColorSchema_UU |  |  |  |
+20 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | notes |
+|---|---|---|---|---|---|
+| `pa_colorschema_id` | Color Schema | numeric(10,0) | PK | yes | Performance Color Schema |
+| `ad_client_id` | Tenant | numeric(10,0) |  | yes | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) |  | yes | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes | User who updated this records |
+| `name` | Name | character varying(60) |  | yes | Alphanumeric identifier of the entity |
+| `description` | Description | character varying(255) |  |  | Optional short description of the record |
+| `mark1percent` | Mark 1 Percent | numeric(10,0) |  | yes | Percentage up to this color is used; default `0` |
+| `ad_printcolor1_id` | Color 1 | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) | yes | First color used |
+| `mark2percent` | Mark 2 Percent | numeric(10,0) |  | yes | Percentage up to this color is used; default `0` |
+| `ad_printcolor2_id` | Color 2 | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) (code) | yes | Second color used |
+| `mark3percent` | Mark 3 Percent | numeric(10,0) |  |  | Percentage up to this color is used; default `0` |
+| `ad_printcolor3_id` | Color 3 | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) (code) |  | Third color used |
+| `mark4percent` | Mark 4 Percent | numeric(10,0) |  |  | Percentage up to this color is used; default `0` |
+| `ad_printcolor4_id` | Color 4 | numeric(10,0) | → [AD_PRINTCOLOR](../../../source/data-model/ad/ad_printcolor.md) (code) |  | Forth color used |
+| `entitytype` | Entity Type | character varying(40) | → [AD_ENTITYTYPE](../../../source/data-model/ad/ad_entitytype.md) | yes | Dictionary Entity Type; Determines ownership and synchronization |
+| `pa_colorschema_uu` | PA_ColorSchema_UU | character varying(36) |  |  | PA_ColorSchema_UU; default `NULL::character varying` |
+
+values is given for 1 of 20 rows only: `isactive` (`Y` yes, `N` no).
 
 ## Check constraints
 
@@ -105,8 +107,7 @@ erDiagram
 | 2020-08-04T01:00 | i7.1z | `drop_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 | 2020-08-04T01:00 | i7.1z | `add_column` | tmp_col_1_tmp | IDEMPIERE-3862 |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.pa_colorschema.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

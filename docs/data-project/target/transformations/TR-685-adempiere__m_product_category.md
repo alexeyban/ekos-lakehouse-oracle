@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.9e4ae8
+version: 2.b517f9
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-685 ADEMPIERE__M_PRODUCT_CATEGORY
 
+How `silver_ADEMPIERE.M_PRODUCT_CATEGORY` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-685 |
-| Input | `bronze_idem_ADEMPIERE.M_PRODUCT_CATEGORY` (from [ADEMPIERE.M_PRODUCT_CATEGORY](../../source/tables/adempiere.m_product_category.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_PRODUCT_CATEGORY` (from [ADEMPIERE.M_PRODUCT_CATEGORY](../../source/data-model/m/m_product_category.md)) |
 | Output | `silver_ADEMPIERE.M_PRODUCT_CATEGORY` — [model page](../../target/silver/tables/adempiere__m_product_category.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -45,12 +47,12 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| BR-424 | `ADEMPIERE__M_PRODUCT_CATEGORY`.`MMPOLICY`: accepted_values ['F', 'L'] (from application code). | accepted_values ['F', 'L']: not run |
-| CON-1535 | `silver_ADEMPIERE.M_PRODUCT_CATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `ISSELFSERVICE`, `MMPOLICY`, `M_PRODUCT_CATEGORY_ID`, `NAME`, `PLANNEDMARGIN`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (14 columns): not run 14 |
-| CON-2378 | `silver_ADEMPIERE.M_PRODUCT_CATEGORY` has one row per `M_PRODUCT_CATEGORY_ID`. | unique: not run |
-| CON-5288 | `ADEMPIERE__M_PRODUCT_CATEGORY`.`AD_PRINTCOLOR_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
-| CON-5289 | `ADEMPIERE__M_PRODUCT_CATEGORY`.`A_ASSET_GROUP_ID` references ADEMPIERE__A_ASSET_GROUP."A_ASSET_GROUP_ID". | relationships → ADEMPIERE__A_ASSET_GROUP."A_ASSET_GROUP_ID": not run |
-| CON-5290 | `ADEMPIERE__M_PRODUCT_CATEGORY`.`M_PRODUCT_CATEGORY_PARENT_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
+| CON-2076 | `silver_ADEMPIERE.M_PRODUCT_CATEGORY`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `ISACTIVE`, `ISDEFAULT`, `ISSELFSERVICE`, `MMPOLICY`, `M_PRODUCT_CATEGORY_ID`, `NAME`, `PLANNEDMARGIN`, `UPDATED`, `UPDATEDBY`, `VALUE` never NULL. | not_null (14 columns): not run 14 |
+| CON-2919 | `silver_ADEMPIERE.M_PRODUCT_CATEGORY` has one row per `M_PRODUCT_CATEGORY_ID`. | unique: not run |
+| CON-424 | `ADEMPIERE__M_PRODUCT_CATEGORY`.`MMPOLICY`: accepted values `F` FiFo, `L` LiFo (from application code). | accepted values `F` FiFo, `L` LiFo: not run |
+| CON-5829 | `ADEMPIERE__M_PRODUCT_CATEGORY`.`AD_PRINTCOLOR_ID` references ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID". | relationships → ADEMPIERE__AD_PRINTCOLOR."AD_PRINTCOLOR_ID": not run |
+| CON-5830 | `ADEMPIERE__M_PRODUCT_CATEGORY`.`A_ASSET_GROUP_ID` references ADEMPIERE__A_ASSET_GROUP."A_ASSET_GROUP_ID". | relationships → ADEMPIERE__A_ASSET_GROUP."A_ASSET_GROUP_ID": not run |
+| CON-5831 | `ADEMPIERE__M_PRODUCT_CATEGORY`.`M_PRODUCT_CATEGORY_PARENT_ID` references ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID". | relationships → ADEMPIERE__M_PRODUCT_CATEGORY."M_PRODUCT_CATEGORY_ID": not run |
 
 ## Error handling
 
@@ -64,8 +66,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_product_category-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

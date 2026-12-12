@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.b00cc5
+version: 2.67b27f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__PA_REPORTLINE_TRL
 
+The silver table `silver_ADEMPIERE.PA_REPORTLINE_TRL` holds the source table `ADEMPIERE.PA_REPORTLINE_TRL` cleaned and typed for use: 13 column(s) checked by 14 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.PA_REPORTLINE_TRL](../../../source/tables/adempiere.pa_reportline_trl.md) |
+| Source | [ADEMPIERE.PA_REPORTLINE_TRL](../../../source/data-model/pa/pa_reportline_trl.md) |
 | Bronze | `bronze_idem_ADEMPIERE.PA_REPORTLINE_TRL` |
 | Relation | `silver_ADEMPIERE.PA_REPORTLINE_TRL` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__PA_REPORTLINE_TRL.sql` |
@@ -26,40 +28,40 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.AD_CLIENT_ID](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."ad_client_id"` |
-| `AD_LANGUAGE` | `varchar` |  | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.PA_REPORTLINE_TRL.AD_LANGUAGE](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."ad_language"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.AD_ORG_ID](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."ad_org_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.CREATED](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.CREATEDBY](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."createdby"` |
-| `DESCRIPTION` | `varchar` |  |  | [ADEMPIERE.PA_REPORTLINE_TRL.DESCRIPTION](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."description"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.ISACTIVE](../../../source/tables/adempiere.pa_reportline_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ISTRANSLATED` | `boolean` |  | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.ISTRANSLATED](../../../source/tables/adempiere.pa_reportline_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `NAME` | `varchar` |  | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.NAME](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."name"` |
-| `PA_REPORTLINE_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__PA_REPORTLINE."PA_REPORTLINE_ID" | [ADEMPIERE.PA_REPORTLINE_TRL.PA_REPORTLINE_ID](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."pa_reportline_id"` |
-| `PA_REPORTLINE_TRL_UU` | `varchar` |  |  | [ADEMPIERE.PA_REPORTLINE_TRL.PA_REPORTLINE_TRL_UU](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."pa_reportline_trl_uu"` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.UPDATED](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.UPDATEDBY](../../../source/tables/adempiere.pa_reportline_trl.md) | `latest."updatedby"` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.AD_CLIENT_ID](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."ad_client_id"` |
+| `AD_LANGUAGE` | `varchar` | not_null, relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | [ADEMPIERE.PA_REPORTLINE_TRL.AD_LANGUAGE](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."ad_language"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.AD_ORG_ID](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."ad_org_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.CREATED](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.CREATEDBY](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."createdby"` |
+| `DESCRIPTION` | `varchar` |  | [ADEMPIERE.PA_REPORTLINE_TRL.DESCRIPTION](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."description"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.ISACTIVE](../../../source/data-model/pa/pa_reportline_trl.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ISTRANSLATED` | `boolean` | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.ISTRANSLATED](../../../source/data-model/pa/pa_reportline_trl.md) | `CASE latest."istranslated" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `NAME` | `varchar` | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.NAME](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."name"` |
+| `PA_REPORTLINE_ID` | `bigint` | not_null, relationships → ADEMPIERE__PA_REPORTLINE."PA_REPORTLINE_ID" | [ADEMPIERE.PA_REPORTLINE_TRL.PA_REPORTLINE_ID](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."pa_reportline_id"` |
+| `PA_REPORTLINE_TRL_UU` | `varchar` |  | [ADEMPIERE.PA_REPORTLINE_TRL.PA_REPORTLINE_TRL_UU](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."pa_reportline_trl_uu"` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.UPDATED](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.PA_REPORTLINE_TRL.UPDATEDBY](../../../source/data-model/pa/pa_reportline_trl.md) | `latest."updatedby"` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (PA_REPORTLINE_ID, AD_LANGUAGE) | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_PAREPORTLINETRL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL | — |
-| `NAME` | not_null | not-null | the source column is NOT NULL | — |
-| `PA_REPORTLINE_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `PA_REPORTLINE_ID` | relationships → ADEMPIERE__PA_REPORTLINE."PA_REPORTLINE_ID" | foreign-key | foreign key PAREPORTLINE_PAREPORTLINETRL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (PA_REPORTLINE_ID, AD_LANGUAGE) | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | not_null | not-null | the source column is NOT NULL |
+| `AD_LANGUAGE` | relationships → ADEMPIERE__AD_LANGUAGE."AD_LANGUAGE" | foreign-key | foreign key ADLANGUAGE_PAREPORTLINETRL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `ISTRANSLATED` | not_null | not-null | the source column is NOT NULL |
+| `NAME` | not_null | not-null | the source column is NOT NULL |
+| `PA_REPORTLINE_ID` | not_null | not-null | the source column is NOT NULL |
+| `PA_REPORTLINE_ID` | relationships → ADEMPIERE__PA_REPORTLINE."PA_REPORTLINE_ID" | foreign-key | foreign key PAREPORTLINE_PAREPORTLINETRL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

@@ -6,19 +6,21 @@ doc_id: PR-TR
 purpose: "One specification per transformation, with type, numbered logic steps, rules and error handling."
 owner: "Data Engineer"
 status: generated
-version: 1.6ad826
+version: 2.f59c9e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # TR-708 ADEMPIERE__M_SERNOCTL
 
+How `silver_ADEMPIERE.M_SERNOCTL` is built from 1 input(s), step by step, which rules check it and what happens when a check fails. For engineers changing or reviewing the transformation.
+
 |  |  |
 |---|---|
 | ID | TR-708 |
-| Input | `bronze_idem_ADEMPIERE.M_SERNOCTL` (from [ADEMPIERE.M_SERNOCTL](../../source/tables/adempiere.m_sernoctl.md)) |
+| Input | `bronze_idem_ADEMPIERE.M_SERNOCTL` (from [ADEMPIERE.M_SERNOCTL](../../source/data-model/m/m_sernoctl.md)) |
 | Output | `silver_ADEMPIERE.M_SERNOCTL` — [model page](../../target/silver/tables/adempiere__m_sernoctl.md) |
 | Type | deduplication, filter, standardization |
 | Execution | `dbt build` (table), in the Dagster job `bronze` on `0 * * * *`, after its inputs |
@@ -43,8 +45,8 @@ ekos_docs_profile: data-project@1
 
 | ID | Rule | Checked by |
 |---|---|---|
-| CON-1558 | `silver_ADEMPIERE.M_SERNOCTL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `CURRENTNEXT`, `INCREMENTNO`, `ISACTIVE`, `M_SERNOCTL_ID`, `NAME`, `STARTNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
-| CON-2401 | `silver_ADEMPIERE.M_SERNOCTL` has one row per `M_SERNOCTL_ID`. | unique: not run |
+| CON-2099 | `silver_ADEMPIERE.M_SERNOCTL`: `AD_CLIENT_ID`, `AD_ORG_ID`, `CREATED`, `CREATEDBY`, `CURRENTNEXT`, `INCREMENTNO`, `ISACTIVE`, `M_SERNOCTL_ID`, `NAME`, `STARTNO`, `UPDATED`, `UPDATEDBY` never NULL. | not_null (12 columns): not run 12 |
+| CON-2942 | `silver_ADEMPIERE.M_SERNOCTL` has one row per `M_SERNOCTL_ID`. | unique: not run |
 
 ## Error handling
 
@@ -57,8 +59,7 @@ ekos_docs_profile: data-project@1
 - run results (status, rows, time) recorded in the ledger by `lakehouse run-report` after each build
 - no rejected-records table
 
-## Why
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="tr-adempiere__m_sernoctl-why" -->
-_Why this transformation exists, or a link to the architecture decision that decided it._
+<!-- Why this transformation exists, or a link to the architecture decision that decided it. -->
 <!-- /ekos:manual -->

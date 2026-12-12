@@ -6,18 +6,20 @@ doc_id: DM-TGT-PHY
 purpose: "Bronze, silver and gold tables as built, with types, keys, partitions and tests."
 owner: "Data Engineer"
 status: generated
-version: 1.7a59c4
+version: 2.27fe68
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # ADEMPIERE__C_BANKACCOUNT_PROCESSOR
 
+The silver table `silver_ADEMPIERE.C_BANKACCOUNT_PROCESSOR` holds the source table `ADEMPIERE.C_BANKACCOUNT_PROCESSOR` cleaned and typed for use: 27 column(s) checked by 26 test(s). Below: where each column comes from, how it is checked and the SQL that builds it.
+
 |  |  |
 |---|---|
-| Source | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR](../../../source/tables/adempiere.c_bankaccount_processor.md) |
+| Source | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR](../../../source/data-model/c/c_bankaccount_processor.md) |
 | Bronze | `bronze_idem_ADEMPIERE.C_BANKACCOUNT_PROCESSOR` |
 | Relation | `silver_ADEMPIERE.C_BANKACCOUNT_PROCESSOR` |
 | File | `dbt/models/silver/ADEMPIERE/ADEMPIERE__C_BANKACCOUNT_PROCESSOR.sql` |
@@ -26,66 +28,66 @@ ekos_docs_profile: data-project@1
 
 ## Columns
 
-| Column | Type | Description | Tests | From source | Transform |
-|---|---|---|---|---|---|
-| `AD_CLIENT_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.AD_CLIENT_ID](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."ad_client_id"` |
-| `AD_ORG_ID` | `bigint` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.AD_ORG_ID](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."ad_org_id"` |
-| `C_BANKACCOUNT_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID" | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_BANKACCOUNT_ID](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."c_bankaccount_id"` |
-| `C_BANKACCOUNT_PROCESSOR_UU` | `varchar` |  |  | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_BANKACCOUNT_PROCESSOR_UU](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."c_bankaccount_processor_uu"` |
-| `C_PAYMENTPROCESSOR_ID` | `bigint` |  | not_null, relationships → ADEMPIERE__C_PAYMENTPROCESSOR."C_PAYMENTPROCESSOR_ID" | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_PAYMENTPROCESSOR_ID](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."c_paymentprocessor_id"` |
-| `CREATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.CREATED](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."created"` |
-| `CREATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.CREATEDBY](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."createdby"` |
-| `ISACTIVE` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ISACTIVE](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `UPDATED` | `timestamp(6)` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.UPDATED](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."updated"` |
-| `UPDATEDBY` | `bigint` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.UPDATEDBY](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."updatedby"` |
-| `ACCEPTAMEX` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTAMEX](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptamex" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ACCEPTATM` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTATM](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptatm" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ACCEPTCHECK` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTCHECK](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptcheck" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ACCEPTCORPORATE` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTCORPORATE](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptcorporate" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ACCEPTDINERS` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDINERS](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptdiners" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ACCEPTDIRECTDEBIT` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDIRECTDEBIT](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptdirectdebit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ACCEPTDIRECTDEPOSIT` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDIRECTDEPOSIT](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptdirectdeposit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ACCEPTDISCOVER` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDISCOVER](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptdiscover" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ACCEPTMC` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTMC](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptmc" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `ACCEPTVISA` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTVISA](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."acceptvisa" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
-| `PARTNERID` | `varchar` |  |  | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.PARTNERID](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."partnerid"` |
-| `VENDORID` | `varchar` |  |  | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.VENDORID](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."vendorid"` |
-| `USERID` | `varchar` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.USERID](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."userid"` |
-| `PASSWORD` | `varchar` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.PASSWORD](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."password"` |
-| `MINIMUMAMT` | `decimal(38,0)` |  |  | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.MINIMUMAMT](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."minimumamt"` |
-| `C_CURRENCY_ID` | `bigint` |  | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_CURRENCY_ID](../../../source/tables/adempiere.c_bankaccount_processor.md) | `latest."c_currency_id"` |
-| `REQUIREVV` | `boolean` |  | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.REQUIREVV](../../../source/tables/adempiere.c_bankaccount_processor.md) | `CASE latest."requirevv" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| Column | Type | Tests | From source | Transform |
+|---|---|---|---|---|
+| `AD_CLIENT_ID` | `bigint` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.AD_CLIENT_ID](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."ad_client_id"` |
+| `AD_ORG_ID` | `bigint` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.AD_ORG_ID](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."ad_org_id"` |
+| `C_BANKACCOUNT_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID" | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_BANKACCOUNT_ID](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."c_bankaccount_id"` |
+| `C_BANKACCOUNT_PROCESSOR_UU` | `varchar` |  | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_BANKACCOUNT_PROCESSOR_UU](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."c_bankaccount_processor_uu"` |
+| `C_PAYMENTPROCESSOR_ID` | `bigint` | not_null, relationships → ADEMPIERE__C_PAYMENTPROCESSOR."C_PAYMENTPROCESSOR_ID" | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_PAYMENTPROCESSOR_ID](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."c_paymentprocessor_id"` |
+| `CREATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.CREATED](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."created"` |
+| `CREATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.CREATEDBY](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."createdby"` |
+| `ISACTIVE` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ISACTIVE](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."isactive" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `UPDATED` | `timestamp(6)` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.UPDATED](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."updated"` |
+| `UPDATEDBY` | `bigint` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.UPDATEDBY](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."updatedby"` |
+| `ACCEPTAMEX` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTAMEX](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptamex" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ACCEPTATM` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTATM](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptatm" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ACCEPTCHECK` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTCHECK](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptcheck" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ACCEPTCORPORATE` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTCORPORATE](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptcorporate" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ACCEPTDINERS` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDINERS](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptdiners" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ACCEPTDIRECTDEBIT` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDIRECTDEBIT](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptdirectdebit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ACCEPTDIRECTDEPOSIT` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDIRECTDEPOSIT](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptdirectdeposit" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ACCEPTDISCOVER` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTDISCOVER](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptdiscover" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ACCEPTMC` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTMC](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptmc" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `ACCEPTVISA` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.ACCEPTVISA](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."acceptvisa" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
+| `PARTNERID` | `varchar` |  | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.PARTNERID](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."partnerid"` |
+| `VENDORID` | `varchar` |  | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.VENDORID](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."vendorid"` |
+| `USERID` | `varchar` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.USERID](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."userid"` |
+| `PASSWORD` | `varchar` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.PASSWORD](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."password"` |
+| `MINIMUMAMT` | `decimal(38,0)` |  | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.MINIMUMAMT](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."minimumamt"` |
+| `C_CURRENCY_ID` | `bigint` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.C_CURRENCY_ID](../../../source/data-model/c/c_bankaccount_processor.md) | `latest."c_currency_id"` |
+| `REQUIREVV` | `boolean` | not_null | [ADEMPIERE.C_BANKACCOUNT_PROCESSOR.REQUIREVV](../../../source/data-model/c/c_bankaccount_processor.md) | `CASE latest."requirevv" WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END` |
 
 ## Tests
 
-| Column | Test | Rule | Evidence | Last result |
-|---|---|---|---|---|
-| _model_ | unique combination (C_BANKACCOUNT_ID, C_PAYMENTPROCESSOR_ID) | primary-key | the source's primary key | — |
-| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BANKACCOUNT_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_BANKACCOUNT_ID` | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID" | foreign-key | foreign key CBANKACCOUNT_CBANKACCOUNTPROCE | — |
-| `C_PAYMENTPROCESSOR_ID` | not_null | not-null | the source column is NOT NULL | — |
-| `C_PAYMENTPROCESSOR_ID` | relationships → ADEMPIERE__C_PAYMENTPROCESSOR."C_PAYMENTPROCESSOR_ID" | foreign-key | foreign key CPAYMENTPROCESSOR_CBANKACCOUNT | — |
-| `CREATED` | not_null | not-null | the source column is NOT NULL | — |
-| `CREATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ISACTIVE` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATED` | not_null | not-null | the source column is NOT NULL | — |
-| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTAMEX` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTATM` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTCHECK` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTCORPORATE` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTDINERS` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTDIRECTDEBIT` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTDIRECTDEPOSIT` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTDISCOVER` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTMC` | not_null | not-null | the source column is NOT NULL | — |
-| `ACCEPTVISA` | not_null | not-null | the source column is NOT NULL | — |
-| `USERID` | not_null | not-null | the source column is NOT NULL | — |
-| `PASSWORD` | not_null | not-null | the source column is NOT NULL | — |
-| `C_CURRENCY_ID` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | foreign-key | foreign key CCURRENCY_CBANKACCOUNTPROCESSO | — |
-| `REQUIREVV` | not_null | not-null | the source column is NOT NULL | — |
+| Column | Test | Rule | Evidence |
+|---|---|---|---|
+| _model_ | unique combination (C_BANKACCOUNT_ID, C_PAYMENTPROCESSOR_ID) | primary-key | the source's primary key |
+| `AD_CLIENT_ID` | not_null | not-null | the source column is NOT NULL |
+| `AD_ORG_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_BANKACCOUNT_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_BANKACCOUNT_ID` | relationships → ADEMPIERE__C_BANKACCOUNT."C_BANKACCOUNT_ID" | foreign-key | foreign key CBANKACCOUNT_CBANKACCOUNTPROCE |
+| `C_PAYMENTPROCESSOR_ID` | not_null | not-null | the source column is NOT NULL |
+| `C_PAYMENTPROCESSOR_ID` | relationships → ADEMPIERE__C_PAYMENTPROCESSOR."C_PAYMENTPROCESSOR_ID" | foreign-key | foreign key CPAYMENTPROCESSOR_CBANKACCOUNT |
+| `CREATED` | not_null | not-null | the source column is NOT NULL |
+| `CREATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ISACTIVE` | not_null | not-null | the source column is NOT NULL |
+| `UPDATED` | not_null | not-null | the source column is NOT NULL |
+| `UPDATEDBY` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTAMEX` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTATM` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTCHECK` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTCORPORATE` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTDINERS` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTDIRECTDEBIT` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTDIRECTDEPOSIT` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTDISCOVER` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTMC` | not_null | not-null | the source column is NOT NULL |
+| `ACCEPTVISA` | not_null | not-null | the source column is NOT NULL |
+| `USERID` | not_null | not-null | the source column is NOT NULL |
+| `PASSWORD` | not_null | not-null | the source column is NOT NULL |
+| `C_CURRENCY_ID` | relationships → ADEMPIERE__C_CURRENCY."C_CURRENCY_ID" | foreign-key | foreign key CCURRENCY_CBANKACCOUNTPROCESSO |
+| `REQUIREVV` | not_null | not-null | the source column is NOT NULL |
 
 ## SQL
 

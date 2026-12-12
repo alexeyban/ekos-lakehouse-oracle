@@ -7,11 +7,11 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 1.427de1
+version: 2.b3fdcb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
-ekos_docs_profile: data-project@1
+ekos_docs_profile: data-project@2
 ---
 
 # C_BPARTNER_LOCATION
@@ -22,33 +22,33 @@ Application model: `org.compiere.model.X_C_BPartner_Location`, access level 3 - 
 
 ## Columns
 
-| column | type | key | not null | business name | references (code) | nulls | distinct |
-|---|---|---|---|---|---|---|---|
-| `c_bpartner_location_id` | numeric(10,0) | PK | yes | Partner Location |  |  |  |
-| `ad_client_id` | numeric(10,0) |  | yes | Tenant |  |  |  |
-| `ad_org_id` | numeric(10,0) |  | yes | Organization |  |  |  |
-| `isactive` | character(1) |  | yes | Active |  |  |  |
-| `created` | timestamp without time zone |  | yes | Created |  |  |  |
-| `createdby` | numeric(10,0) |  | yes | Created By |  |  |  |
-| `updated` | timestamp without time zone |  | yes | Updated |  |  |  |
-| `updatedby` | numeric(10,0) |  | yes | Updated By |  |  |  |
-| `name` | character varying(60) |  | yes | Name |  |  |  |
-| `isbillto` | character(1) |  | yes | Invoice Address |  |  |  |
-| `isshipto` | character(1) |  | yes | Ship Address |  |  |  |
-| `ispayfrom` | character(1) |  | yes | Pay-From |  |  |  |
-| `isremitto` | character(1) |  | yes | Remit-To Address |  |  |  |
-| `phone` | character varying(40) |  |  | Phone |  |  |  |
-| `phone2` | character varying(40) |  |  | 2nd Phone |  |  |  |
-| `fax` | character varying(40) |  |  | Fax |  |  |  |
-| `isdn` | character varying(40) |  |  | ISDN |  |  |  |
-| `c_salesregion_id` | numeric(10,0) |  |  | Sales Region | [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  |
-| `c_bpartner_id` | numeric(10,0) |  | yes | Business Partner | [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) |  |  |
-| `c_location_id` | numeric(10,0) |  |  | Address | [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  |
-| `c_bpartner_location_uu` | character varying(36) |  |  | C_BPartner_Location_UU |  |  |  |
-| `customeraddressid` | character varying(60) |  |  | Customer Address ID |  |  |  |
-| `ispreservecustomname` | character(1) |  | yes | Preserve custom name |  |  |  |
+23 column(s). *Values* lists a coded column's values with their labels; *→* is the table a column points to — declared by the database, or *(code)* when only the application's code says so. Counts come from the profile; no value is ever read from a row.
 
-*references (code)* is the table the application model's code says a column points to; *Keys and references* below lists the constraints the database declares, then the references inferred from code and data. Counts come from the profile; no value is ever shown.
+| column | business name | type | key | required | values | notes |
+|---|---|---|---|---|---|---|
+| `c_bpartner_location_id` | Partner Location | numeric(10,0) | PK | yes |  | Identifies the (ship to) address for this Business Partner |
+| `ad_client_id` | Tenant | numeric(10,0) | → [AD_CLIENT](../../../source/data-model/ad/ad_client.md) | yes |  | Tenant for this installation. |
+| `ad_org_id` | Organization | numeric(10,0) | → [AD_ORG](../../../source/data-model/ad/ad_org.md) | yes |  | Organizational entity within tenant |
+| `isactive` | Active | character(1) |  | yes | `Y` yes, `N` no | The record is active in the system; default `'Y'::bpchar` |
+| `created` | Created | timestamp without time zone |  | yes |  | Date this record was created; default `now()` |
+| `createdby` | Created By | numeric(10,0) |  | yes |  | User who created this records |
+| `updated` | Updated | timestamp without time zone |  | yes |  | Date this record was updated; default `now()` |
+| `updatedby` | Updated By | numeric(10,0) |  | yes |  | User who updated this records |
+| `name` | Name | character varying(60) |  | yes |  | Alphanumeric identifier of the entity |
+| `isbillto` | Invoice Address | character(1) |  | yes | `Y` yes, `N` no | Business Partner Invoice/Bill Address; default `'Y'::bpchar` |
+| `isshipto` | Ship Address | character(1) |  | yes | `Y` yes, `N` no | Business Partner Shipment Address; default `'Y'::bpchar` |
+| `ispayfrom` | Pay-From | character(1) |  | yes | `Y` yes, `N` no | Business Partner can pay invoices from the related Business Partner; default `'Y'::bpchar` |
+| `isremitto` | Remit-To Address | character(1) |  | yes | `Y` yes, `N` no | Business Partner payment address; default `'Y'::bpchar` |
+| `phone` | Phone | character varying(40) |  |  |  | Identifies a telephone number; ⚠️ may hold personal data (phone) |
+| `phone2` | 2nd Phone | character varying(40) |  |  |  | Identifies an alternate telephone number.; ⚠️ may hold personal data (phone) |
+| `fax` | Fax | character varying(40) |  |  |  | Facsimile number |
+| `isdn` | ISDN | character varying(40) |  |  |  | ISDN or modem line |
+| `c_salesregion_id` | Sales Region | numeric(10,0) | → [C_SALESREGION](../../../source/data-model/c/c_salesregion.md) |  |  | Sales coverage region |
+| `c_bpartner_id` | Business Partner | numeric(10,0) | → [C_BPARTNER](../../../source/data-model/c/c_bpartner.md) | yes |  | Identifies a Business Partner |
+| `c_location_id` | Address | numeric(10,0) | → [C_LOCATION](../../../source/data-model/c/c_location.md) |  |  | Location or Address |
+| `c_bpartner_location_uu` | C_BPartner_Location_UU | character varying(36) |  |  |  | C_BPartner_Location_UU; default `NULL::character varying` |
+| `customeraddressid` | Customer Address ID | character varying(60) |  |  |  | Customer Address ID; ⚠️ may hold personal data (postal address); default `NULL::character varying` |
+| `ispreservecustomname` | Preserve custom name | character(1) |  | yes | `Y` yes, `N` no | Preserve custom name; default `'N'::bpchar` |
 
 ## Check constraints
 
@@ -151,35 +151,37 @@ erDiagram
 
 _Declared by code only: no usage statistics were read for this source, so a writer outside the code would not show here._
 
-| actor | name | declared | observed | window |
-|---|---|---|---|---|
-| component | `org.adempiere.base` | read |  |  |
-| component | `org.adempiere.base.callout` | read |  |  |
-| component | `org.adempiere.base.process` | read |  |  |
-| component | `org.adempiere.ui.zk` | read |  |  |
-| routine | `C_ORDER_HEADER_V` | read |  |  |
-| routine | `C_ORDER_HEADER_VT` | read |  |  |
-| routine | `M_INOUT_HEADER_V` | read |  |  |
-| routine | `M_INOUT_HEADER_VT` | read |  |  |
-| routine | [bpartnerRemitLocation](../../../source/logic/bpartnerremitlocation.md) | read |  |  |
-| routine | `c_dunning_header_v` | read |  |  |
-| routine | `c_dunning_header_vt` | read |  |  |
-| routine | `c_invoice_header_v` | read |  |  |
-| routine | `c_invoice_header_vt` | read |  |  |
-| routine | `c_order_header_v` | read |  |  |
-| routine | `c_order_header_vt` | read |  |  |
-| routine | `c_order_linetax_v` | read |  |  |
-| routine | `c_order_linetax_vt` | read |  |  |
-| routine | `c_project_header_v` | read |  |  |
-| routine | `c_project_header_vt` | read |  |  |
-| routine | `c_rfqresponse_v` | read |  |  |
-| routine | `c_rfqresponse_vt` | read |  |  |
-| routine | `dd_order_header_v` | read |  |  |
-| routine | `dd_order_header_vt` | read |  |  |
-| routine | `m_inout_header_v` | read |  |  |
-| routine | `m_inout_header_vt` | read |  |  |
-| routine | `rv_bpartner` | read |  |  |
-| routine | `rv_c_invoice` | read |  |  |
+declared: read (all 27 rows).
+
+| actor | name |
+|---|---|
+| component | `org.adempiere.base` |
+| component | `org.adempiere.base.callout` |
+| component | `org.adempiere.base.process` |
+| component | `org.adempiere.ui.zk` |
+| routine | `C_ORDER_HEADER_V` |
+| routine | `C_ORDER_HEADER_VT` |
+| routine | `M_INOUT_HEADER_V` |
+| routine | `M_INOUT_HEADER_VT` |
+| routine | [bpartnerRemitLocation](../../../source/logic/bpartnerremitlocation.md) |
+| routine | `c_dunning_header_v` |
+| routine | `c_dunning_header_vt` |
+| routine | `c_invoice_header_v` |
+| routine | `c_invoice_header_vt` |
+| routine | `c_order_header_v` |
+| routine | `c_order_header_vt` |
+| routine | `c_order_linetax_v` |
+| routine | `c_order_linetax_vt` |
+| routine | `c_project_header_v` |
+| routine | `c_project_header_vt` |
+| routine | `c_rfqresponse_v` |
+| routine | `c_rfqresponse_vt` |
+| routine | `dd_order_header_v` |
+| routine | `dd_order_header_vt` |
+| routine | `m_inout_header_v` |
+| routine | `m_inout_header_vt` |
+| routine | `rv_bpartner` |
+| routine | `rv_c_invoice` |
 
 ## Schema history
 
@@ -209,8 +211,7 @@ _Declared by code only: no usage statistics were read for this source, so a writ
 |---|---|---|
 | `mandatory_but_nullable` | `columns.C_Location_ID.nullable` | unexplained |
 
-## Notes
-
+<!-- Sections for people to fill in: write between a pair of markers below; the next generation moves the text to its place on the page. -->
 <!-- ekos:manual id="table.c_bpartner_location.notes" -->
-_Business notes about this table._
+<!-- Business notes about this table. -->
 <!-- /ekos:manual -->

@@ -195,9 +195,13 @@ columns:
   - SOO
   rules:
   - id: DQ-9423
-    expression: DOCBASETYPE IN ('APC', 'API', 'APP', 'ARC', 'ARF', 'ARI', 'ARR', 'CMA', 'CMB', 'CMC', 'DOO', 'FAA', 'FAD',
-      'FDP', 'GLD', 'GLJ', 'HRP', 'MCC', 'MMI', 'MMM', 'MMP', 'MMR', 'MMS', 'MOF', 'MOP', 'MQO', 'MXI', 'MXP', 'PJI', 'POO',
-      'POR', 'SOO')
+    expression: DOCBASETYPE is one of APC AP Credit Memo, API AP Invoice, APP AP Payment, ARC AR Credit Memo, ARF AR Pro Forma
+      Invoice, ARI AR Invoice, ARR AR Receipt, CMA Payment Allocation, CMB Bank Statement, CMC Cash Journal, DOO Distribution
+      Order, FAA Fixed Assets Addition, FAD Fixed Assets Disposal, FDP Fixed Assets Depreciation, GLD GL Document, GLJ GL
+      Journal, HRP Payroll, MCC Manufacturing Cost Collector, MMI Material Physical Inventory, MMM Material Movement, MMP
+      Material Production, MMR Material Receipt, MMS Material Delivery, MOF Maintenance Order, MOP Manufacturing Order, MQO
+      Quality Order, MXI Match Invoice, MXP Match PO, PJI Project Issue, POO Purchase Order, POR Purchase Requisition, SOO
+      Sales Order
     dimension: Validity
   - id: DQ-9424
     expression: DOCBASETYPE IS NOT NULL
@@ -220,7 +224,7 @@ columns:
   - P
   rules:
   - id: DQ-9428
-    expression: PERIODSTATUS IN ('C', 'D', 'N', 'O', 'P')
+    expression: PERIODSTATUS is one of C Closed, D Document closed, N Never opened, O Open, P Permanently closed
     dimension: Validity
   inputs:
   - iceberg.bronze_idem_ADEMPIERE.C_PERIODCONTROL.PERIODSTATUS
@@ -240,7 +244,8 @@ columns:
   - P
   rules:
   - id: DQ-9426
-    expression: PERIODACTION IN ('C', 'D', 'N', 'O', 'P')
+    expression: PERIODACTION is one of C Close Period, D Document Close Period, N &lt;No Action&gt;, O Open Period, P Permanently
+      Close Period
     dimension: Validity
   - id: DQ-9427
     expression: PERIODACTION IS NOT NULL
