@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.eba40a
+version: 2.f135f2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -43,7 +43,7 @@ The fields a reader needs first, 14 of 48 columns; every column is on the [refer
 | money | Committed Amount | `committedamt` | The (legal) commitment amount |
 | dates | Contract Date | `datecontract` | The (planned) effective date of this document. |
 | dates | Finish Date | `datefinish` | Finish or (planned) completion date |
-| status | Project Category | `projectcategory` | `A` Asset Project, `N` General, `S` Service (Charge) Project, `W` Work Order (Job) |
+| codes | Project Category | `projectcategory` | `A` Asset Project, `N` General, `S` Service (Charge) Project, `W` Work Order (Job) |
 
 5 yes/no flags (`Y`/`N`, booleans in silver): Summary Level (`issummary`), Commitment (`iscommitment`), Processed (`processed`), Commitment is Ceiling (`iscommitceiling`), Process Now (`processing`).
 

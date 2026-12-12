@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.10e968
+version: 2.fd325a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -124,31 +124,31 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `DOCSTATUS` | `??` | Unknown |
-| `DOCSTATUS` | `AP` | Approved |
-| `DOCSTATUS` | `CL` | Closed |
-| `DOCSTATUS` | `CO` | Completed |
-| `DOCSTATUS` | `DR` | Drafted |
-| `DOCSTATUS` | `IN` | Invalid |
-| `DOCSTATUS` | `IP` | In Progress |
-| `DOCSTATUS` | `NA` | Not Approved |
-| `DOCSTATUS` | `RE` | Reversed |
-| `DOCSTATUS` | `VO` | Voided |
-| `DOCSTATUS` | `WC` | Waiting Confirmation |
-| `DOCSTATUS` | `WP` | Waiting Payment |
-| `ORDERTYPE` | `DOO` | Distribution Order |
-| `ORDERTYPE` | `FCT` | Forecast |
-| `ORDERTYPE` | `MOP` | Manufacturing Order |
-| `ORDERTYPE` | `POO` | Purchase Order |
-| `ORDERTYPE` | `POR` | Material Requisition |
-| `ORDERTYPE` | `SOO` | Sales Order |
-| `ORDERTYPE` | `STK` | Safety Stock |
-| `TYPEMRP` | `D` | Demand |
-| `TYPEMRP` | `S` | Supply |
+| `docstatus` | `??` | Unknown |
+| `docstatus` | `AP` | Approved |
+| `docstatus` | `CL` | Closed |
+| `docstatus` | `CO` | Completed |
+| `docstatus` | `DR` | Drafted |
+| `docstatus` | `IN` | Invalid |
+| `docstatus` | `IP` | In Progress |
+| `docstatus` | `NA` | Not Approved |
+| `docstatus` | `RE` | Reversed |
+| `docstatus` | `VO` | Voided |
+| `docstatus` | `WC` | Waiting Confirmation |
+| `docstatus` | `WP` | Waiting Payment |
+| `ordertype` | `DOO` | Distribution Order |
+| `ordertype` | `FCT` | Forecast |
+| `ordertype` | `MOP` | Manufacturing Order |
+| `ordertype` | `POO` | Purchase Order |
+| `ordertype` | `POR` | Material Requisition |
+| `ordertype` | `SOO` | Sales Order |
+| `ordertype` | `STK` | Safety Stock |
+| `typemrp` | `D` | Demand |
+| `typemrp` | `S` | Supply |
 
 ## How it changes
 

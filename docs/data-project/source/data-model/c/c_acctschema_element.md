@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.129d22
+version: 2.a0ab78
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -104,37 +104,37 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `ELEMENTTYPE` | `AC` | Account |
-| `ELEMENTTYPE` | `AI` | Attribute Set Instance |
-| `ELEMENTTYPE` | `AS` | Asset |
-| `ELEMENTTYPE` | `AY` | Activity |
-| `ELEMENTTYPE` | `BP` | BPartner |
-| `ELEMENTTYPE` | `CC` | Cost Center |
-| `ELEMENTTYPE` | `CH` | Charge |
-| `ELEMENTTYPE` | `DP` | Department |
-| `ELEMENTTYPE` | `EP` | Employee |
-| `ELEMENTTYPE` | `F1` | Custom Field 1 |
-| `ELEMENTTYPE` | `F2` | Custom Field 2 |
-| `ELEMENTTYPE` | `F3` | Custom Field 3 |
-| `ELEMENTTYPE` | `F4` | Custom Field 4 |
-| `ELEMENTTYPE` | `LF` | Location From |
-| `ELEMENTTYPE` | `LT` | Location To |
-| `ELEMENTTYPE` | `MC` | Campaign |
-| `ELEMENTTYPE` | `OO` | Organization |
-| `ELEMENTTYPE` | `OT` | Org Trx |
-| `ELEMENTTYPE` | `PJ` | Project |
-| `ELEMENTTYPE` | `PR` | Product |
-| `ELEMENTTYPE` | `SA` | Sub Account |
-| `ELEMENTTYPE` | `SR` | Sales Region |
-| `ELEMENTTYPE` | `U1` | User Element List 1 |
-| `ELEMENTTYPE` | `U2` | User Element List 2 |
-| `ELEMENTTYPE` | `WH` | Warehouse |
-| `ELEMENTTYPE` | `X1` | User Column 1 |
-| `ELEMENTTYPE` | `X2` | User Column 2 |
+| `elementtype` | `AC` | Account |
+| `elementtype` | `AI` | Attribute Set Instance |
+| `elementtype` | `AS` | Asset |
+| `elementtype` | `AY` | Activity |
+| `elementtype` | `BP` | BPartner |
+| `elementtype` | `CC` | Cost Center |
+| `elementtype` | `CH` | Charge |
+| `elementtype` | `DP` | Department |
+| `elementtype` | `EP` | Employee |
+| `elementtype` | `F1` | Custom Field 1 |
+| `elementtype` | `F2` | Custom Field 2 |
+| `elementtype` | `F3` | Custom Field 3 |
+| `elementtype` | `F4` | Custom Field 4 |
+| `elementtype` | `LF` | Location From |
+| `elementtype` | `LT` | Location To |
+| `elementtype` | `MC` | Campaign |
+| `elementtype` | `OO` | Organization |
+| `elementtype` | `OT` | Org Trx |
+| `elementtype` | `PJ` | Project |
+| `elementtype` | `PR` | Product |
+| `elementtype` | `SA` | Sub Account |
+| `elementtype` | `SR` | Sales Region |
+| `elementtype` | `U1` | User Element List 1 |
+| `elementtype` | `U2` | User Element List 2 |
+| `elementtype` | `WH` | Warehouse |
+| `elementtype` | `X1` | User Column 1 |
+| `elementtype` | `X2` | User Column 2 |
 
 ## How it changes
 

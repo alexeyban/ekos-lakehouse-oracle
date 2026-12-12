@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.b098fa
+version: 2.8f5fac
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -76,21 +76,21 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `CHATENTRYTYPE` | `F` | Forum (threaded) |
-| `CHATENTRYTYPE` | `N` | Note (flat) |
-| `CHATENTRYTYPE` | `W` | Wiki |
-| `CONFIDENTIALTYPE` | `A` | Public Information |
-| `CONFIDENTIALTYPE` | `C` | Partner Confidential |
-| `CONFIDENTIALTYPE` | `I` | Internal |
-| `CONFIDENTIALTYPE` | `P` | Private Information |
-| `MODERATORSTATUS` | `N` | Not Displayed |
-| `MODERATORSTATUS` | `P` | Published |
-| `MODERATORSTATUS` | `R` | To be reviewed |
-| `MODERATORSTATUS` | `S` | Suspicious |
+| `chatentrytype` | `F` | Forum (threaded) |
+| `chatentrytype` | `N` | Note (flat) |
+| `chatentrytype` | `W` | Wiki |
+| `confidentialtype` | `A` | Public Information |
+| `confidentialtype` | `C` | Partner Confidential |
+| `confidentialtype` | `I` | Internal |
+| `confidentialtype` | `P` | Private Information |
+| `moderatorstatus` | `N` | Not Displayed |
+| `moderatorstatus` | `P` | Published |
+| `moderatorstatus` | `R` | To be reviewed |
+| `moderatorstatus` | `S` | Suspicious |
 
 ## How it changes
 

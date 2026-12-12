@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.0fce68
+version: 2.1836f6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -74,16 +74,16 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `REMUNERATIONTYPE` | `B` | Bi-Weekly |
-| `REMUNERATIONTYPE` | `D` | Daily |
-| `REMUNERATIONTYPE` | `H` | Hourly |
-| `REMUNERATIONTYPE` | `M` | Monthly |
-| `REMUNERATIONTYPE` | `T` | Twice Monthly |
-| `REMUNERATIONTYPE` | `W` | Weekly |
+| `remunerationtype` | `B` | Bi-Weekly |
+| `remunerationtype` | `D` | Daily |
+| `remunerationtype` | `H` | Hourly |
+| `remunerationtype` | `M` | Monthly |
+| `remunerationtype` | `T` | Twice Monthly |
+| `remunerationtype` | `W` | Weekly |
 
 ## How it changes
 

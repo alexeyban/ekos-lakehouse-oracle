@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.b5b4cd
+version: 2.28cc6f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -82,18 +82,18 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `A_SPLIT_TYPE` | `AMT` | Amount |
-| `A_SPLIT_TYPE` | `PER` | Percentage |
-| `A_SPLIT_TYPE` | `QTY` | Quantity |
-| `POSTINGTYPE` | `A` | Actual |
-| `POSTINGTYPE` | `B` | Budget |
-| `POSTINGTYPE` | `E` | Commitment |
-| `POSTINGTYPE` | `R` | Reservation |
-| `POSTINGTYPE` | `S` | Statistical |
+| `a_split_type` | `AMT` | Amount |
+| `a_split_type` | `PER` | Percentage |
+| `a_split_type` | `QTY` | Quantity |
+| `postingtype` | `A` | Actual |
+| `postingtype` | `B` | Budget |
+| `postingtype` | `E` | Commitment |
+| `postingtype` | `R` | Reservation |
+| `postingtype` | `S` | Statistical |
 
 ## How it changes
 

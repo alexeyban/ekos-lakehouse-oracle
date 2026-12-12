@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.f64389
+version: 2.1b88b7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -85,24 +85,24 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `COSTELEMENTTYPE` | `B` | Burden (M.Overhead) |
-| `COSTELEMENTTYPE` | `M` | Material |
-| `COSTELEMENTTYPE` | `O` | Overhead |
-| `COSTELEMENTTYPE` | `R` | Resource |
-| `COSTELEMENTTYPE` | `X` | Outside Processing |
-| `COSTINGMETHOD` | `A` | Average PO |
-| `COSTINGMETHOD` | `F` | Fifo |
-| `COSTINGMETHOD` | `I` | Average Invoice |
-| `COSTINGMETHOD` | `L` | Lifo |
-| `COSTINGMETHOD` | `S` | Standard Costing |
-| `COSTINGMETHOD` | `U` | User Defined |
-| `COSTINGMETHOD` | `i` | Last Invoice |
-| `COSTINGMETHOD` | `p` | Last PO Price |
-| `COSTINGMETHOD` | `x` | _ |
+| `costelementtype` | `B` | Burden (M.Overhead) |
+| `costelementtype` | `M` | Material |
+| `costelementtype` | `O` | Overhead |
+| `costelementtype` | `R` | Resource |
+| `costelementtype` | `X` | Outside Processing |
+| `costingmethod` | `A` | Average PO |
+| `costingmethod` | `F` | Fifo |
+| `costingmethod` | `I` | Average Invoice |
+| `costingmethod` | `L` | Lifo |
+| `costingmethod` | `S` | Standard Costing |
+| `costingmethod` | `U` | User Defined |
+| `costingmethod` | `i` | Last Invoice |
+| `costingmethod` | `p` | Last PO Price |
+| `costingmethod` | `x` | _ |
 
 ## How it changes
 

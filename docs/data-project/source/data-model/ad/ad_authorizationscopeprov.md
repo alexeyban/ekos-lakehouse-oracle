@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.dfbc60
+version: 2.1b2582
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -65,15 +65,15 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `AD_AUTHORIZATIONSCOPE` | `Calendar` | Calendar |
-| `AD_AUTHORIZATIONSCOPE` | `Document` | Document |
-| `AD_AUTHORIZATIONSCOPE` | `EMail` | EMail |
-| `AD_AUTHORIZATIONSCOPE` | `Profile` | Profile |
-| `AD_AUTHORIZATIONSCOPE` | `Storage` | Storage |
+| `ad_authorizationscope` | `Calendar` | Calendar |
+| `ad_authorizationscope` | `Document` | Document |
+| `ad_authorizationscope` | `EMail` | EMail |
+| `ad_authorizationscope` | `Profile` | Profile |
+| `ad_authorizationscope` | `Storage` | Storage |
 
 ## How it changes
 

@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.9e20a6
+version: 2.9524dc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -59,10 +59,10 @@ The fields a reader needs first, 12 of 27 columns; every column is on the [refer
 | refers to | Document Type | `c_doctype_id` | → C doctype |
 | dates | Document Date | `datedoc` | Date of the Document |
 | dates | Account Date | `dateacct` | Accounting Date |
-| status | Entry Type | `a_entry_type` | `DEP` Depreciation, `DIS` Disposals, `FOR` Forecasts, `NEW` New, and 2 more |
-| status | Posting Type | `postingtype` | `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, and 1 more |
-| status | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
-| status | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
+| codes | Entry Type | `a_entry_type` | `DEP` Depreciation, `DIS` Disposals, `FOR` Forecasts, `NEW` New, and 2 more |
+| codes | Posting Type | `postingtype` | `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, and 1 more |
+| codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
+| codes | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
 
 4 yes/no flags (`Y`/`N`, booleans in silver): Process Now (`processing`), Processed (`processed`), Approved (`isapproved`), Posted (`posted`).
 

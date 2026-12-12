@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.1288cf
+version: 2.82d609
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -166,22 +166,22 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `ACCOUNTSIGN` | `C` | Credit |
-| `ACCOUNTSIGN` | `D` | Debit |
-| `ACCOUNTSIGN` | `N` | Natural |
-| `ACCOUNTTYPE` | `A` | Asset |
-| `ACCOUNTTYPE` | `E` | Expense |
-| `ACCOUNTTYPE` | `L` | Liability |
-| `ACCOUNTTYPE` | `M` | Memo |
-| `ACCOUNTTYPE` | `O` | Owner&#039;s Equity |
-| `ACCOUNTTYPE` | `R` | Revenue |
-| `BPARTNERTYPE` | `C` | Customer |
-| `BPARTNERTYPE` | `E` | Employee |
-| `BPARTNERTYPE` | `V` | Vendor |
+| `accountsign` | `C` | Credit |
+| `accountsign` | `D` | Debit |
+| `accountsign` | `N` | Natural |
+| `accounttype` | `A` | Asset |
+| `accounttype` | `E` | Expense |
+| `accounttype` | `L` | Liability |
+| `accounttype` | `M` | Memo |
+| `accounttype` | `O` | Owner&#039;s Equity |
+| `accounttype` | `R` | Revenue |
+| `bpartnertype` | `C` | Customer |
+| `bpartnertype` | `E` | Employee |
+| `bpartnertype` | `V` | Vendor |
 
 ## How it changes
 

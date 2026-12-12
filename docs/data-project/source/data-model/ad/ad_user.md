@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.338c15
+version: 2.89eef3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -342,33 +342,33 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 6 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 6 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `AUTHENTICATIONTYPE` | `AAS` | Application and SSO |
-| `AUTHENTICATIONTYPE` | `APO` | Application Only |
-| `AUTHENTICATIONTYPE` | `SSO` | SSO Only |
-| `ISMENUAUTOEXPAND` | `N` | No |
-| `ISMENUAUTOEXPAND` | `Y` | Yes |
-| `LEADSOURCE` | `CC` | Cold Call |
-| `LEADSOURCE` | `CN` | Conference |
-| `LEADSOURCE` | `EC` | Existing Customer |
-| `LEADSOURCE` | `EL` | Email |
-| `LEADSOURCE` | `EM` | Employee |
-| `LEADSOURCE` | `PT` | Partner |
-| `LEADSOURCE` | `TS` | Trade Show |
-| `LEADSOURCE` | `WM` | Word of Mouth |
-| `LEADSOURCE` | `WS` | Web Site |
-| `LEADSTATUS` | `C` | Converted |
-| `LEADSTATUS` | `E` | Expired |
-| `LEADSTATUS` | `N` | New |
-| `LEADSTATUS` | `R` | Recycled |
-| `LEADSTATUS` | `W` | Working |
-| `NOTIFICATIONTYPE` | `B` | EMail+Notice |
-| `NOTIFICATIONTYPE` | `E` | EMail |
-| `NOTIFICATIONTYPE` | `N` | Notice |
-| `NOTIFICATIONTYPE` | `X` | None |
+| `authenticationtype` | `AAS` | Application and SSO |
+| `authenticationtype` | `APO` | Application Only |
+| `authenticationtype` | `SSO` | SSO Only |
+| `ismenuautoexpand` | `N` | No |
+| `ismenuautoexpand` | `Y` | Yes |
+| `leadsource` | `CC` | Cold Call |
+| `leadsource` | `CN` | Conference |
+| `leadsource` | `EC` | Existing Customer |
+| `leadsource` | `EL` | Email |
+| `leadsource` | `EM` | Employee |
+| `leadsource` | `PT` | Partner |
+| `leadsource` | `TS` | Trade Show |
+| `leadsource` | `WM` | Word of Mouth |
+| `leadsource` | `WS` | Web Site |
+| `leadstatus` | `C` | Converted |
+| `leadstatus` | `E` | Expired |
+| `leadstatus` | `N` | New |
+| `leadstatus` | `R` | Recycled |
+| `leadstatus` | `W` | Working |
+| `notificationtype` | `B` | EMail+Notice |
+| `notificationtype` | `E` | EMail |
+| `notificationtype` | `N` | Notice |
+| `notificationtype` | `X` | None |
 | `PASSWORDHASHALGORITHM` | `Argon2` | Argon2 |
 | `PASSWORDHASHALGORITHM` | `PBKDF2` | PBKDF2 |
 | `PASSWORDHASHALGORITHM` | `SHA-512` | SHA-512 |

@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.98540a
+version: 2.a8e5a0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -147,61 +147,61 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 6 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 6 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `BARCODETYPE` | `28A` | Code 128 A character set |
-| `BARCODETYPE` | `28B` | Code 128 B character set |
-| `BARCODETYPE` | `28C` | Code 128 C character set |
-| `BARCODETYPE` | `2o9` | Codabar 2 of 7 linear |
-| `BARCODETYPE` | `39C` | Code 39 with Checksum |
-| `BARCODETYPE` | `39c` | Code 39 w/o Checksum |
-| `BARCODETYPE` | `3O9` | Code 39  3 of 9 linear with Checksum |
-| `BARCODETYPE` | `3o9` | Code 39  3 of 9 linear w/o Checksum |
-| `BARCODETYPE` | `417` | PDF417 two dimensional |
-| `BARCODETYPE` | `C14` | SCC-14 shipping code UCC/EAN 128 |
-| `BARCODETYPE` | `C18` | SSCC-18 number UCC/EAN 128 |
-| `BARCODETYPE` | `C28` | Code 128 dynamically switching |
-| `BARCODETYPE` | `C39` | Code 39 linear with Checksum |
-| `BARCODETYPE` | `COD` | Codeabar linear |
-| `BARCODETYPE` | `E13` | EAN 13 |
-| `BARCODETYPE` | `E28` | EAN 128 |
-| `BARCODETYPE` | `GTN` | Global Trade Item No GTIN UCC/EAN 128 |
-| `BARCODETYPE` | `MON` | Codabar Monarch linear |
-| `BARCODETYPE` | `NW7` | Codabar NW-7 linear |
-| `BARCODETYPE` | `QRC` | QR Code |
-| `BARCODETYPE` | `SID` | Shipment ID number UCC/EAN 128 |
-| `BARCODETYPE` | `U28` | UCC 128 |
-| `BARCODETYPE` | `UPA` | UPC-A |
-| `BARCODETYPE` | `US3` | Code 39 USD3 with Checksum |
-| `BARCODETYPE` | `US4` | Codabar USD-4 linear |
-| `BARCODETYPE` | `USP` | US Postal Service UCC/EAN 128 |
-| `BARCODETYPE` | `c39` | Code 39 linear w/o Checksum |
-| `BARCODETYPE` | `us3` | Code 39 USD3 w/o Checksum |
-| `FIELDALIGNMENTTYPE` | `B` | Block |
-| `FIELDALIGNMENTTYPE` | `C` | Center |
-| `FIELDALIGNMENTTYPE` | `D` | Default |
-| `FIELDALIGNMENTTYPE` | `L` | Leading (left) |
-| `FIELDALIGNMENTTYPE` | `T` | Trailing (right) |
-| `LINEALIGNMENTTYPE` | `C` | Center |
-| `LINEALIGNMENTTYPE` | `L` | Leading (left) |
-| `LINEALIGNMENTTYPE` | `T` | Trailing (right) |
-| `LINEALIGNMENTTYPE` | `X` | None |
-| `PRINTAREATYPE` | `C` | Content |
-| `PRINTAREATYPE` | `F` | Footer |
-| `PRINTAREATYPE` | `H` | Header |
-| `PRINTFORMATTYPE` | `F` | Field |
-| `PRINTFORMATTYPE` | `I` | Image |
-| `PRINTFORMATTYPE` | `L` | Line |
-| `PRINTFORMATTYPE` | `P` | Print Format |
-| `PRINTFORMATTYPE` | `R` | Rectangle |
-| `PRINTFORMATTYPE` | `S` | Script |
-| `PRINTFORMATTYPE` | `T` | Text |
-| `SHAPETYPE` | `3` | 3D Rectangle |
-| `SHAPETYPE` | `N` | Normal Rectangle |
-| `SHAPETYPE` | `O` | Oval |
-| `SHAPETYPE` | `R` | Round Rectangle |
+| `barcodetype` | `28A` | Code 128 A character set |
+| `barcodetype` | `28B` | Code 128 B character set |
+| `barcodetype` | `28C` | Code 128 C character set |
+| `barcodetype` | `2o9` | Codabar 2 of 7 linear |
+| `barcodetype` | `39C` | Code 39 with Checksum |
+| `barcodetype` | `39c` | Code 39 w/o Checksum |
+| `barcodetype` | `3O9` | Code 39  3 of 9 linear with Checksum |
+| `barcodetype` | `3o9` | Code 39  3 of 9 linear w/o Checksum |
+| `barcodetype` | `417` | PDF417 two dimensional |
+| `barcodetype` | `C14` | SCC-14 shipping code UCC/EAN 128 |
+| `barcodetype` | `C18` | SSCC-18 number UCC/EAN 128 |
+| `barcodetype` | `C28` | Code 128 dynamically switching |
+| `barcodetype` | `C39` | Code 39 linear with Checksum |
+| `barcodetype` | `COD` | Codeabar linear |
+| `barcodetype` | `E13` | EAN 13 |
+| `barcodetype` | `E28` | EAN 128 |
+| `barcodetype` | `GTN` | Global Trade Item No GTIN UCC/EAN 128 |
+| `barcodetype` | `MON` | Codabar Monarch linear |
+| `barcodetype` | `NW7` | Codabar NW-7 linear |
+| `barcodetype` | `QRC` | QR Code |
+| `barcodetype` | `SID` | Shipment ID number UCC/EAN 128 |
+| `barcodetype` | `U28` | UCC 128 |
+| `barcodetype` | `UPA` | UPC-A |
+| `barcodetype` | `US3` | Code 39 USD3 with Checksum |
+| `barcodetype` | `US4` | Codabar USD-4 linear |
+| `barcodetype` | `USP` | US Postal Service UCC/EAN 128 |
+| `barcodetype` | `c39` | Code 39 linear w/o Checksum |
+| `barcodetype` | `us3` | Code 39 USD3 w/o Checksum |
+| `fieldalignmenttype` | `B` | Block |
+| `fieldalignmenttype` | `C` | Center |
+| `fieldalignmenttype` | `D` | Default |
+| `fieldalignmenttype` | `L` | Leading (left) |
+| `fieldalignmenttype` | `T` | Trailing (right) |
+| `linealignmenttype` | `C` | Center |
+| `linealignmenttype` | `L` | Leading (left) |
+| `linealignmenttype` | `T` | Trailing (right) |
+| `linealignmenttype` | `X` | None |
+| `printareatype` | `C` | Content |
+| `printareatype` | `F` | Footer |
+| `printareatype` | `H` | Header |
+| `printformattype` | `F` | Field |
+| `printformattype` | `I` | Image |
+| `printformattype` | `L` | Line |
+| `printformattype` | `P` | Print Format |
+| `printformattype` | `R` | Rectangle |
+| `printformattype` | `S` | Script |
+| `printformattype` | `T` | Text |
+| `shapetype` | `3` | 3D Rectangle |
+| `shapetype` | `N` | Normal Rectangle |
+| `shapetype` | `O` | Oval |
+| `shapetype` | `R` | Round Rectangle |
 
 ## How it changes
 

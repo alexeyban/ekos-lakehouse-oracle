@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.330b96
+version: 2.48196c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -98,22 +98,22 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `MOVEMENTTYPE` | `C+` | Customer Returns |
-| `MOVEMENTTYPE` | `C-` | Customer Shipment |
-| `MOVEMENTTYPE` | `I+` | Inventory In |
-| `MOVEMENTTYPE` | `I-` | Inventory Out |
-| `MOVEMENTTYPE` | `M+` | Movement To |
-| `MOVEMENTTYPE` | `M-` | Movement From |
-| `MOVEMENTTYPE` | `P+` | Production + |
-| `MOVEMENTTYPE` | `P-` | Production - |
-| `MOVEMENTTYPE` | `V+` | Vendor Receipts |
-| `MOVEMENTTYPE` | `V-` | Vendor Returns |
-| `MOVEMENTTYPE` | `W+` | Work Order + |
-| `MOVEMENTTYPE` | `W-` | Work Order - |
+| `movementtype` | `C+` | Customer Returns |
+| `movementtype` | `C-` | Customer Shipment |
+| `movementtype` | `I+` | Inventory In |
+| `movementtype` | `I-` | Inventory Out |
+| `movementtype` | `M+` | Movement To |
+| `movementtype` | `M-` | Movement From |
+| `movementtype` | `P+` | Production + |
+| `movementtype` | `P-` | Production - |
+| `movementtype` | `V+` | Vendor Receipts |
+| `movementtype` | `V-` | Vendor Returns |
+| `movementtype` | `W+` | Work Order + |
+| `movementtype` | `W-` | Work Order - |
 
 ## How it changes
 

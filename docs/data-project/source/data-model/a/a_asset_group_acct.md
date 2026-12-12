@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.da1c89
+version: 2.2da49f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -120,20 +120,20 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `A_DEPRECIATION_MANUAL_PERIOD` | `PR` | Period |
-| `A_DEPRECIATION_MANUAL_PERIOD` | `YR` | Yearly |
-| `A_REVAL_CAL_METHOD` | `DFT` | Default |
-| `A_REVAL_CAL_METHOD` | `IDF` | Inception to date |
-| `A_REVAL_CAL_METHOD` | `YBF` | Year Balances |
-| `POSTINGTYPE` | `A` | Actual |
-| `POSTINGTYPE` | `B` | Budget |
-| `POSTINGTYPE` | `E` | Commitment |
-| `POSTINGTYPE` | `R` | Reservation |
-| `POSTINGTYPE` | `S` | Statistical |
+| `a_depreciation_manual_period` | `PR` | Period |
+| `a_depreciation_manual_period` | `YR` | Yearly |
+| `a_reval_cal_method` | `DFT` | Default |
+| `a_reval_cal_method` | `IDF` | Inception to date |
+| `a_reval_cal_method` | `YBF` | Year Balances |
+| `postingtype` | `A` | Actual |
+| `postingtype` | `B` | Budget |
+| `postingtype` | `E` | Commitment |
+| `postingtype` | `R` | Reservation |
+| `postingtype` | `S` | Statistical |
 
 ## How it changes
 

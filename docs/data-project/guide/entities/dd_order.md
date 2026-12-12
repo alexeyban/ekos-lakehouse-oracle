@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.f8401c
+version: 2.355b06
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -63,8 +63,8 @@ The fields a reader needs first, 14 of 64 columns; every column is on the [refer
 | dates | Date Printed | `dateprinted` | Date the document was printed. |
 | dates | Date Promised | `datepromised` | Date Order was promised |
 | dates | Date Received | `datereceived` | Date a product was received |
-| status | Delivery Rule | `deliveryrule` | `A` Availability, `F` Force, `L` Complete Line, `M` Manual, and 2 more |
-| status | Delivery Via | `deliveryviarule` | `D` Delivery, `P` Pickup, `S` Shipper |
+| codes | Delivery Rule | `deliveryrule` | `A` Availability, `F` Force, `L` Complete Line, `M` Manual, and 2 more |
+| codes | Delivery Via | `deliveryviarule` | `D` Delivery, `P` Pickup, `S` Shipper |
 
 12 yes/no flags (`Y`/`N`, booleans in silver): Approved (`isapproved`), Delivered (`isdelivered`), Drop Shipment (`isdropship`), In Dispute (`isindispute`), In Transit (`isintransit`), Printed (`isprinted`) and 6 more.
 

@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.4f195b
+version: 2.270799
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -115,30 +115,30 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `TREETYPE` | `AY` | Activity |
-| `TREETYPE` | `BB` | BoM |
-| `TREETYPE` | `BP` | BPartner |
-| `TREETYPE` | `CC` | CM Container |
-| `TREETYPE` | `CM` | CM Media |
-| `TREETYPE` | `CS` | CM Container Stage |
-| `TREETYPE` | `CT` | CM Template |
-| `TREETYPE` | `EV` | Element Value |
-| `TREETYPE` | `MC` | Campaign |
-| `TREETYPE` | `MM` | Menu |
-| `TREETYPE` | `OO` | Organization |
-| `TREETYPE` | `PC` | Product Category |
-| `TREETYPE` | `PJ` | Project |
-| `TREETYPE` | `PR` | Product |
-| `TREETYPE` | `SR` | Sales Region |
-| `TREETYPE` | `TL` | Custom Table |
-| `TREETYPE` | `U1` | User 1 |
-| `TREETYPE` | `U2` | User 2 |
-| `TREETYPE` | `U3` | User 3 |
-| `TREETYPE` | `U4` | User 4 |
+| `treetype` | `AY` | Activity |
+| `treetype` | `BB` | BoM |
+| `treetype` | `BP` | BPartner |
+| `treetype` | `CC` | CM Container |
+| `treetype` | `CM` | CM Media |
+| `treetype` | `CS` | CM Container Stage |
+| `treetype` | `CT` | CM Template |
+| `treetype` | `EV` | Element Value |
+| `treetype` | `MC` | Campaign |
+| `treetype` | `MM` | Menu |
+| `treetype` | `OO` | Organization |
+| `treetype` | `PC` | Product Category |
+| `treetype` | `PJ` | Project |
+| `treetype` | `PR` | Product |
+| `treetype` | `SR` | Sales Region |
+| `treetype` | `TL` | Custom Table |
+| `treetype` | `U1` | User 1 |
+| `treetype` | `U2` | User 2 |
+| `treetype` | `U3` | User 3 |
+| `treetype` | `U4` | User 4 |
 
 ## How it changes
 

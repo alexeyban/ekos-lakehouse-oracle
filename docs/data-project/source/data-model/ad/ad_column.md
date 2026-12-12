@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.9103a4
+version: 2.189daa
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -200,24 +200,24 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 4 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 4 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `FKCONSTRAINTTYPE` | `C` | Cascade |
-| `FKCONSTRAINTTYPE` | `D` | Do Not Create - Ignore |
-| `FKCONSTRAINTTYPE` | `M` | Model Cascade |
-| `FKCONSTRAINTTYPE` | `N` | No Action - Forbid Deletion |
-| `FKCONSTRAINTTYPE` | `O` | Model No Action - Forbid Deletion |
-| `FKCONSTRAINTTYPE` | `S` | Set Null |
-| `FKCONSTRAINTTYPE` | `T` | Model Set Null |
-| `ISENCRYPTED` | `N` | Not Encrypted |
-| `ISENCRYPTED` | `Y` | Encrypted |
-| `ISTOOLBARBUTTON` | `B` | Both |
-| `ISTOOLBARBUTTON` | `N` | Window |
-| `ISTOOLBARBUTTON` | `Y` | Toolbar |
-| `PARTITIONINGMETHOD` | `L` | List |
-| `PARTITIONINGMETHOD` | `R` | Range |
+| `fkconstrainttype` | `C` | Cascade |
+| `fkconstrainttype` | `D` | Do Not Create - Ignore |
+| `fkconstrainttype` | `M` | Model Cascade |
+| `fkconstrainttype` | `N` | No Action - Forbid Deletion |
+| `fkconstrainttype` | `O` | Model No Action - Forbid Deletion |
+| `fkconstrainttype` | `S` | Set Null |
+| `fkconstrainttype` | `T` | Model Set Null |
+| `isencrypted` | `N` | Not Encrypted |
+| `isencrypted` | `Y` | Encrypted |
+| `istoolbarbutton` | `B` | Both |
+| `istoolbarbutton` | `N` | Window |
+| `istoolbarbutton` | `Y` | Toolbar |
+| `partitioningmethod` | `L` | List |
+| `partitioningmethod` | `R` | Range |
 
 ## How it changes
 

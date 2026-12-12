@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.55152d
+version: 2.7355c7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -104,31 +104,31 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 5 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 5 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `BANKACCOUNTTYPE` | `B` | Cash |
-| `BANKACCOUNTTYPE` | `C` | Checking |
-| `BANKACCOUNTTYPE` | `D` | Card |
-| `BANKACCOUNTTYPE` | `S` | Savings |
-| `BPBANKACCTUSE` | `B` | Both |
-| `BPBANKACCTUSE` | `D` | Direct Debit |
-| `BPBANKACCTUSE` | `N` | None |
-| `BPBANKACCTUSE` | `T` | Direct Deposit |
-| `CREDITCARDTYPE` | `A` | Amex |
-| `CREDITCARDTYPE` | `C` | ATM |
-| `CREDITCARDTYPE` | `D` | Diners |
-| `CREDITCARDTYPE` | `M` | MasterCard |
-| `CREDITCARDTYPE` | `N` | Discover |
-| `CREDITCARDTYPE` | `P` | Purchase Card |
-| `CREDITCARDTYPE` | `V` | Visa |
-| `R_AVSADDR` | `N` | No Match |
-| `R_AVSADDR` | `X` | Unavailable |
-| `R_AVSADDR` | `Y` | Match |
-| `R_AVSZIP` | `N` | No Match |
-| `R_AVSZIP` | `X` | Unavailable |
-| `R_AVSZIP` | `Y` | Match |
+| `bankaccounttype` | `B` | Cash |
+| `bankaccounttype` | `C` | Checking |
+| `bankaccounttype` | `D` | Card |
+| `bankaccounttype` | `S` | Savings |
+| `bpbankacctuse` | `B` | Both |
+| `bpbankacctuse` | `D` | Direct Debit |
+| `bpbankacctuse` | `N` | None |
+| `bpbankacctuse` | `T` | Direct Deposit |
+| `creditcardtype` | `A` | Amex |
+| `creditcardtype` | `C` | ATM |
+| `creditcardtype` | `D` | Diners |
+| `creditcardtype` | `M` | MasterCard |
+| `creditcardtype` | `N` | Discover |
+| `creditcardtype` | `P` | Purchase Card |
+| `creditcardtype` | `V` | Visa |
+| `r_avsaddr` | `N` | No Match |
+| `r_avsaddr` | `X` | Unavailable |
+| `r_avsaddr` | `Y` | Match |
+| `r_avszip` | `N` | No Match |
+| `r_avszip` | `X` | Unavailable |
+| `r_avszip` | `Y` | Match |
 
 ## How it changes
 

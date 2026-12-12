@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.f7fb4f
+version: 2.90f06d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -126,54 +126,54 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `DBTYPE` | `ALL` | All Database Types |
-| `DBTYPE` | `DB2` | DB2 |
-| `DBTYPE` | `Firebird` | Firebird |
-| `DBTYPE` | `MySQL` | MySQL |
-| `DBTYPE` | `Oracle` | Oracle |
-| `DBTYPE` | `Postgres` | Postgres |
-| `DBTYPE` | `SQL` | SQL Server |
-| `DBTYPE` | `Sybase` | Sybase |
-| `RELEASENO` | `Release 2.5.2a` | Release 2.5.2a |
-| `RELEASENO` | `Release 2.5.2b` | Release 2.5.2b |
-| `RELEASENO` | `Release 2.5.2c` | Release 2.5.2c |
-| `RELEASENO` | `Release 2.5.2d` | Release 2.5.2d |
-| `RELEASENO` | `Release 2.5.2e` | Release 2.5.2e |
-| `RELEASENO` | `Release 2.5.3a` | Release 2.5.3a |
-| `RELEASENO` | `Release 2.5.3b` | Release 2.5.3b |
-| `RELEASENO` | `Release 3.1.0` | Release 3.1.0 |
-| `RELEASENO` | `Release 3.2.0` | Release 3.2.0 |
-| `RELEASENO` | `Release 3.3.0` | Release 3.3.0 |
-| `RELEASENO` | `all` | No specific release |
-| `TYPE` | `B` | Workbench |
-| `TYPE` | `C` | File - Code or other |
-| `TYPE` | `D` | Data |
-| `TYPE` | `DS` | Data Single |
-| `TYPE` | `ET` | Entity Type |
-| `TYPE` | `F` | Workflow |
-| `TYPE` | `IMP` | Import Format |
-| `TYPE` | `IW` | Info Window |
-| `TYPE` | `M` | Application or Module |
-| `TYPE` | `MSG` | Message |
-| `TYPE` | `MV` | Model Validator |
-| `TYPE` | `P` | Process/Report |
-| `TYPE` | `PFT` | PrintFormat |
-| `TYPE` | `R` | ReportView |
-| `TYPE` | `REF` | Reference |
-| `TYPE` | `S` | Role |
-| `TYPE` | `SCJ` | Script JSR223 |
-| `TYPE` | `SH` | Shell Script |
-| `TYPE` | `SNI` | Code Snippet |
-| `TYPE` | `SQL` | SQL Statement |
-| `TYPE` | `SQM` | SQL Mandatory |
-| `TYPE` | `T` | Table |
-| `TYPE` | `V` | Dynamic Validation Rule |
-| `TYPE` | `W` | Window |
-| `TYPE` | `X` | Form |
+| `dbtype` | `ALL` | All Database Types |
+| `dbtype` | `DB2` | DB2 |
+| `dbtype` | `Firebird` | Firebird |
+| `dbtype` | `MySQL` | MySQL |
+| `dbtype` | `Oracle` | Oracle |
+| `dbtype` | `Postgres` | Postgres |
+| `dbtype` | `SQL` | SQL Server |
+| `dbtype` | `Sybase` | Sybase |
+| `releaseno` | `Release 2.5.2a` | Release 2.5.2a |
+| `releaseno` | `Release 2.5.2b` | Release 2.5.2b |
+| `releaseno` | `Release 2.5.2c` | Release 2.5.2c |
+| `releaseno` | `Release 2.5.2d` | Release 2.5.2d |
+| `releaseno` | `Release 2.5.2e` | Release 2.5.2e |
+| `releaseno` | `Release 2.5.3a` | Release 2.5.3a |
+| `releaseno` | `Release 2.5.3b` | Release 2.5.3b |
+| `releaseno` | `Release 3.1.0` | Release 3.1.0 |
+| `releaseno` | `Release 3.2.0` | Release 3.2.0 |
+| `releaseno` | `Release 3.3.0` | Release 3.3.0 |
+| `releaseno` | `all` | No specific release |
+| `type` | `B` | Workbench |
+| `type` | `C` | File - Code or other |
+| `type` | `D` | Data |
+| `type` | `DS` | Data Single |
+| `type` | `ET` | Entity Type |
+| `type` | `F` | Workflow |
+| `type` | `IMP` | Import Format |
+| `type` | `IW` | Info Window |
+| `type` | `M` | Application or Module |
+| `type` | `MSG` | Message |
+| `type` | `MV` | Model Validator |
+| `type` | `P` | Process/Report |
+| `type` | `PFT` | PrintFormat |
+| `type` | `R` | ReportView |
+| `type` | `REF` | Reference |
+| `type` | `S` | Role |
+| `type` | `SCJ` | Script JSR223 |
+| `type` | `SH` | Shell Script |
+| `type` | `SNI` | Code Snippet |
+| `type` | `SQL` | SQL Statement |
+| `type` | `SQM` | SQL Mandatory |
+| `type` | `T` | Table |
+| `type` | `V` | Dynamic Validation Rule |
+| `type` | `W` | Window |
+| `type` | `X` | Form |
 
 ## How it changes
 

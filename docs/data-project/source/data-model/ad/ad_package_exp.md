@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.1e7492
+version: 2.30b204
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -77,24 +77,24 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `AD_PACKAGE_TYPE` | `L` | Local Transfer |
-| `AD_PACKAGE_TYPE` | `R` | Remote Transfer |
-| `AD_PACKAGE_TYPE` | `X` | XML File |
-| `RELEASENO` | `Release 2.5.2a` | Release 2.5.2a |
-| `RELEASENO` | `Release 2.5.2b` | Release 2.5.2b |
-| `RELEASENO` | `Release 2.5.2c` | Release 2.5.2c |
-| `RELEASENO` | `Release 2.5.2d` | Release 2.5.2d |
-| `RELEASENO` | `Release 2.5.2e` | Release 2.5.2e |
-| `RELEASENO` | `Release 2.5.3a` | Release 2.5.3a |
-| `RELEASENO` | `Release 2.5.3b` | Release 2.5.3b |
-| `RELEASENO` | `Release 3.1.0` | Release 3.1.0 |
-| `RELEASENO` | `Release 3.2.0` | Release 3.2.0 |
-| `RELEASENO` | `Release 3.3.0` | Release 3.3.0 |
-| `RELEASENO` | `all` | No specific release |
+| `ad_package_type` | `L` | Local Transfer |
+| `ad_package_type` | `R` | Remote Transfer |
+| `ad_package_type` | `X` | XML File |
+| `releaseno` | `Release 2.5.2a` | Release 2.5.2a |
+| `releaseno` | `Release 2.5.2b` | Release 2.5.2b |
+| `releaseno` | `Release 2.5.2c` | Release 2.5.2c |
+| `releaseno` | `Release 2.5.2d` | Release 2.5.2d |
+| `releaseno` | `Release 2.5.2e` | Release 2.5.2e |
+| `releaseno` | `Release 2.5.3a` | Release 2.5.3a |
+| `releaseno` | `Release 2.5.3b` | Release 2.5.3b |
+| `releaseno` | `Release 3.1.0` | Release 3.1.0 |
+| `releaseno` | `Release 3.2.0` | Release 3.2.0 |
+| `releaseno` | `Release 3.3.0` | Release 3.3.0 |
+| `releaseno` | `all` | No specific release |
 
 ## How it changes
 

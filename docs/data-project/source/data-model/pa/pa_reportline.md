@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.9f52fe
+version: 2.5dd6a0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -100,44 +100,44 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 7 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 7 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `CALCULATIONTYPE` | `A` | Add (Op1+Op2) |
-| `CALCULATIONTYPE` | `P` | Percentage (Op1 of Op2) |
-| `CALCULATIONTYPE` | `R` | Add Range (Op1 to Op2) |
-| `CALCULATIONTYPE` | `S` | Subtract (Op1-Op2) |
-| `LINETYPE` | `B` | Blank line |
-| `LINETYPE` | `C` | Calculation |
-| `LINETYPE` | `S` | Segment Value |
-| `OVERLINESTROKETYPE` | `DDS` | Double Dashed |
-| `OVERLINESTROKETYPE` | `DDT` | Double Dotted |
-| `OVERLINESTROKETYPE` | `DS` | Dashed |
-| `OVERLINESTROKETYPE` | `DSD` | Double Solid |
-| `OVERLINESTROKETYPE` | `DT` | Dotted |
-| `OVERLINESTROKETYPE` | `SD` | Solid |
-| `PAAMOUNTTYPE` | `B` | Balance (expected sign) |
-| `PAAMOUNTTYPE` | `C` | Credit Only |
-| `PAAMOUNTTYPE` | `D` | Debit Only |
-| `PAAMOUNTTYPE` | `Q` | Quantity (expected sign) |
-| `PAAMOUNTTYPE` | `R` | Quantity (accounted sign) |
-| `PAAMOUNTTYPE` | `S` | Balance (accounted sign) |
-| `PAPERIODTYPE` | `N` | Natural |
-| `PAPERIODTYPE` | `P` | Period |
-| `PAPERIODTYPE` | `T` | Total |
-| `PAPERIODTYPE` | `Y` | Year |
-| `POSTINGTYPE` | `A` | Actual |
-| `POSTINGTYPE` | `B` | Budget |
-| `POSTINGTYPE` | `E` | Commitment |
-| `POSTINGTYPE` | `R` | Reservation |
-| `POSTINGTYPE` | `S` | Statistical |
-| `UNDERLINESTROKETYPE` | `DDS` | Double Dashed |
-| `UNDERLINESTROKETYPE` | `DDT` | Double Dotted |
-| `UNDERLINESTROKETYPE` | `DS` | Dashed |
-| `UNDERLINESTROKETYPE` | `DSD` | Double Solid |
-| `UNDERLINESTROKETYPE` | `DT` | Dotted |
-| `UNDERLINESTROKETYPE` | `SD` | Solid |
+| `calculationtype` | `A` | Add (Op1+Op2) |
+| `calculationtype` | `P` | Percentage (Op1 of Op2) |
+| `calculationtype` | `R` | Add Range (Op1 to Op2) |
+| `calculationtype` | `S` | Subtract (Op1-Op2) |
+| `linetype` | `B` | Blank line |
+| `linetype` | `C` | Calculation |
+| `linetype` | `S` | Segment Value |
+| `overlinestroketype` | `DDS` | Double Dashed |
+| `overlinestroketype` | `DDT` | Double Dotted |
+| `overlinestroketype` | `DS` | Dashed |
+| `overlinestroketype` | `DSD` | Double Solid |
+| `overlinestroketype` | `DT` | Dotted |
+| `overlinestroketype` | `SD` | Solid |
+| `paamounttype` | `B` | Balance (expected sign) |
+| `paamounttype` | `C` | Credit Only |
+| `paamounttype` | `D` | Debit Only |
+| `paamounttype` | `Q` | Quantity (expected sign) |
+| `paamounttype` | `R` | Quantity (accounted sign) |
+| `paamounttype` | `S` | Balance (accounted sign) |
+| `paperiodtype` | `N` | Natural |
+| `paperiodtype` | `P` | Period |
+| `paperiodtype` | `T` | Total |
+| `paperiodtype` | `Y` | Year |
+| `postingtype` | `A` | Actual |
+| `postingtype` | `B` | Budget |
+| `postingtype` | `E` | Commitment |
+| `postingtype` | `R` | Reservation |
+| `postingtype` | `S` | Statistical |
+| `underlinestroketype` | `DDS` | Double Dashed |
+| `underlinestroketype` | `DDT` | Double Dotted |
+| `underlinestroketype` | `DS` | Dashed |
+| `underlinestroketype` | `DSD` | Double Solid |
+| `underlinestroketype` | `DT` | Dotted |
+| `underlinestroketype` | `SD` | Solid |
 
 ## How it changes
 

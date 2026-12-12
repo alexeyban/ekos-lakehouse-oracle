@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.c36f74
+version: 2.8353b2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -60,15 +60,15 @@ _None._
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `A_REVAL_CODE` | `R01` | Revaluation Code #1 |
-| `A_REVAL_CODE` | `R02` | Revaluation Code #2 |
-| `A_REVAL_CODE` | `R03` | Revaluation Code #3 |
-| `A_REVAL_MULTIPLIER` | `FAC` | Factor |
-| `A_REVAL_MULTIPLIER` | `IND` | Index |
+| `a_reval_code` | `R01` | Revaluation Code #1 |
+| `a_reval_code` | `R02` | Revaluation Code #2 |
+| `a_reval_code` | `R03` | Revaluation Code #3 |
+| `a_reval_multiplier` | `FAC` | Factor |
+| `a_reval_multiplier` | `IND` | Index |
 
 ## How it changes
 

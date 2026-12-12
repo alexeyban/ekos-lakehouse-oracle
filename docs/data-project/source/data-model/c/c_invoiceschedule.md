@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.832e1c
+version: 2.25303a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -76,28 +76,28 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `INVOICEFREQUENCY` | `D` | Daily |
-| `INVOICEFREQUENCY` | `M` | Monthly |
-| `INVOICEFREQUENCY` | `T` | Twice Monthly |
-| `INVOICEFREQUENCY` | `W` | Weekly |
-| `INVOICEWEEKDAY` | `1` | Monday |
-| `INVOICEWEEKDAY` | `2` | Tuesday |
-| `INVOICEWEEKDAY` | `3` | Wednesday |
-| `INVOICEWEEKDAY` | `4` | Thursday |
-| `INVOICEWEEKDAY` | `5` | Friday |
-| `INVOICEWEEKDAY` | `6` | Saturday |
-| `INVOICEWEEKDAY` | `7` | Sunday |
-| `INVOICEWEEKDAYCUTOFF` | `1` | Monday |
-| `INVOICEWEEKDAYCUTOFF` | `2` | Tuesday |
-| `INVOICEWEEKDAYCUTOFF` | `3` | Wednesday |
-| `INVOICEWEEKDAYCUTOFF` | `4` | Thursday |
-| `INVOICEWEEKDAYCUTOFF` | `5` | Friday |
-| `INVOICEWEEKDAYCUTOFF` | `6` | Saturday |
-| `INVOICEWEEKDAYCUTOFF` | `7` | Sunday |
+| `invoicefrequency` | `D` | Daily |
+| `invoicefrequency` | `M` | Monthly |
+| `invoicefrequency` | `T` | Twice Monthly |
+| `invoicefrequency` | `W` | Weekly |
+| `invoiceweekday` | `1` | Monday |
+| `invoiceweekday` | `2` | Tuesday |
+| `invoiceweekday` | `3` | Wednesday |
+| `invoiceweekday` | `4` | Thursday |
+| `invoiceweekday` | `5` | Friday |
+| `invoiceweekday` | `6` | Saturday |
+| `invoiceweekday` | `7` | Sunday |
+| `invoiceweekdaycutoff` | `1` | Monday |
+| `invoiceweekdaycutoff` | `2` | Tuesday |
+| `invoiceweekdaycutoff` | `3` | Wednesday |
+| `invoiceweekdaycutoff` | `4` | Thursday |
+| `invoiceweekdaycutoff` | `5` | Friday |
+| `invoiceweekdaycutoff` | `6` | Saturday |
+| `invoiceweekdaycutoff` | `7` | Sunday |
 
 ## How it changes
 

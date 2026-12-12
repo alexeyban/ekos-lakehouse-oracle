@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.859d9d
+version: 2.feb3d3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -63,15 +63,15 @@ _None._
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `TOKENSTATUS` | `C` | Completed |
-| `TOKENSTATUS` | `N` | Cancelled |
-| `TOKENSTATUS` | `P` | Pending |
-| `TOKENSTATUS` | `V` | Verified |
-| `TOKENSTATUS` | `X` | Expired |
+| `TokenStatus` | `C` | Completed |
+| `TokenStatus` | `N` | Cancelled |
+| `TokenStatus` | `P` | Pending |
+| `TokenStatus` | `V` | Verified |
+| `TokenStatus` | `X` | Expired |
 
 ## Writers and readers
 

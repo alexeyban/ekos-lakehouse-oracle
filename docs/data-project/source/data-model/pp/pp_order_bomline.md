@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.666add
+version: 2.fb7673
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -123,22 +123,22 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `COMPONENTTYPE` | `BY` | By-Product |
-| `COMPONENTTYPE` | `CO` | Component |
-| `COMPONENTTYPE` | `CP` | Co-Product |
-| `COMPONENTTYPE` | `OP` | Option |
-| `COMPONENTTYPE` | `PH` | Phantom |
-| `COMPONENTTYPE` | `PK` | Packing |
-| `COMPONENTTYPE` | `PL` | Planning |
-| `COMPONENTTYPE` | `TL` | Tools |
-| `COMPONENTTYPE` | `VA` | Variant |
-| `ISSUEMETHOD` | `0` | Issue |
-| `ISSUEMETHOD` | `1` | Backflush |
-| `ISSUEMETHOD` | `2` | Floor Stock |
+| `componenttype` | `BY` | By-Product |
+| `componenttype` | `CO` | Component |
+| `componenttype` | `CP` | Co-Product |
+| `componenttype` | `OP` | Option |
+| `componenttype` | `PH` | Phantom |
+| `componenttype` | `PK` | Packing |
+| `componenttype` | `PL` | Planning |
+| `componenttype` | `TL` | Tools |
+| `componenttype` | `VA` | Variant |
+| `issuemethod` | `0` | Issue |
+| `issuemethod` | `1` | Backflush |
+| `issuemethod` | `2` | Floor Stock |
 
 ## How it changes
 

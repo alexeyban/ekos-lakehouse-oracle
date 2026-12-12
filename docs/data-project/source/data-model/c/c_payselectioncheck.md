@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.7e009e
+version: 2.0a1e78
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -85,17 +85,17 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `PAYMENTRULE` | `B` | Cash |
-| `PAYMENTRULE` | `D` | Direct Debit |
-| `PAYMENTRULE` | `K` | Credit Card |
-| `PAYMENTRULE` | `M` | Mixed POS Payment |
-| `PAYMENTRULE` | `P` | On Credit |
-| `PAYMENTRULE` | `S` | Check |
-| `PAYMENTRULE` | `T` | Direct Deposit |
+| `paymentrule` | `B` | Cash |
+| `paymentrule` | `D` | Direct Debit |
+| `paymentrule` | `K` | Credit Card |
+| `paymentrule` | `M` | Mixed POS Payment |
+| `paymentrule` | `P` | On Credit |
+| `paymentrule` | `S` | Check |
+| `paymentrule` | `T` | Direct Deposit |
 
 ## How it changes
 

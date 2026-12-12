@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.8ac309
+version: 2.526383
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -104,55 +104,55 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 6 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 6 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `LIMIT_BASE` | `F` | Fixed Price |
-| `LIMIT_BASE` | `L` | List Price |
-| `LIMIT_BASE` | `P` | Product Cost |
-| `LIMIT_BASE` | `S` | Standard Price |
-| `LIMIT_BASE` | `X` | Limit (PO) Price |
-| `LIMIT_ROUNDING` | `0` | Whole Number .00 |
-| `LIMIT_ROUNDING` | `5` | Nickel .05, .10, .15, ... |
-| `LIMIT_ROUNDING` | `9` | Ending in 9/5 |
-| `LIMIT_ROUNDING` | `C` | Currency Precision |
-| `LIMIT_ROUNDING` | `D` | Dime .10, .20, .30, ... |
-| `LIMIT_ROUNDING` | `N` | No Rounding |
-| `LIMIT_ROUNDING` | `Q` | Quarter .25 .50 .75 |
-| `LIMIT_ROUNDING` | `T` | Ten 10.00, 20.00, .. |
-| `LIMIT_ROUNDING` | `h` | Hundred |
-| `LIMIT_ROUNDING` | `t` | Thousand |
-| `LIST_BASE` | `F` | Fixed Price |
-| `LIST_BASE` | `L` | List Price |
-| `LIST_BASE` | `P` | Product Cost |
-| `LIST_BASE` | `S` | Standard Price |
-| `LIST_BASE` | `X` | Limit (PO) Price |
-| `LIST_ROUNDING` | `0` | Whole Number .00 |
-| `LIST_ROUNDING` | `5` | Nickel .05, .10, .15, ... |
-| `LIST_ROUNDING` | `9` | Ending in 9/5 |
-| `LIST_ROUNDING` | `C` | Currency Precision |
-| `LIST_ROUNDING` | `D` | Dime .10, .20, .30, ... |
-| `LIST_ROUNDING` | `N` | No Rounding |
-| `LIST_ROUNDING` | `Q` | Quarter .25 .50 .75 |
-| `LIST_ROUNDING` | `T` | Ten 10.00, 20.00, .. |
-| `LIST_ROUNDING` | `h` | Hundred |
-| `LIST_ROUNDING` | `t` | Thousand |
-| `STD_BASE` | `F` | Fixed Price |
-| `STD_BASE` | `L` | List Price |
-| `STD_BASE` | `P` | Product Cost |
-| `STD_BASE` | `S` | Standard Price |
-| `STD_BASE` | `X` | Limit (PO) Price |
-| `STD_ROUNDING` | `0` | Whole Number .00 |
-| `STD_ROUNDING` | `5` | Nickel .05, .10, .15, ... |
-| `STD_ROUNDING` | `9` | Ending in 9/5 |
-| `STD_ROUNDING` | `C` | Currency Precision |
-| `STD_ROUNDING` | `D` | Dime .10, .20, .30, ... |
-| `STD_ROUNDING` | `N` | No Rounding |
-| `STD_ROUNDING` | `Q` | Quarter .25 .50 .75 |
-| `STD_ROUNDING` | `T` | Ten 10.00, 20.00, .. |
-| `STD_ROUNDING` | `h` | Hundred |
-| `STD_ROUNDING` | `t` | Thousand |
+| `limit_base` | `F` | Fixed Price |
+| `limit_base` | `L` | List Price |
+| `limit_base` | `P` | Product Cost |
+| `limit_base` | `S` | Standard Price |
+| `limit_base` | `X` | Limit (PO) Price |
+| `limit_rounding` | `0` | Whole Number .00 |
+| `limit_rounding` | `5` | Nickel .05, .10, .15, ... |
+| `limit_rounding` | `9` | Ending in 9/5 |
+| `limit_rounding` | `C` | Currency Precision |
+| `limit_rounding` | `D` | Dime .10, .20, .30, ... |
+| `limit_rounding` | `N` | No Rounding |
+| `limit_rounding` | `Q` | Quarter .25 .50 .75 |
+| `limit_rounding` | `T` | Ten 10.00, 20.00, .. |
+| `limit_rounding` | `h` | Hundred |
+| `limit_rounding` | `t` | Thousand |
+| `list_base` | `F` | Fixed Price |
+| `list_base` | `L` | List Price |
+| `list_base` | `P` | Product Cost |
+| `list_base` | `S` | Standard Price |
+| `list_base` | `X` | Limit (PO) Price |
+| `list_rounding` | `0` | Whole Number .00 |
+| `list_rounding` | `5` | Nickel .05, .10, .15, ... |
+| `list_rounding` | `9` | Ending in 9/5 |
+| `list_rounding` | `C` | Currency Precision |
+| `list_rounding` | `D` | Dime .10, .20, .30, ... |
+| `list_rounding` | `N` | No Rounding |
+| `list_rounding` | `Q` | Quarter .25 .50 .75 |
+| `list_rounding` | `T` | Ten 10.00, 20.00, .. |
+| `list_rounding` | `h` | Hundred |
+| `list_rounding` | `t` | Thousand |
+| `std_base` | `F` | Fixed Price |
+| `std_base` | `L` | List Price |
+| `std_base` | `P` | Product Cost |
+| `std_base` | `S` | Standard Price |
+| `std_base` | `X` | Limit (PO) Price |
+| `std_rounding` | `0` | Whole Number .00 |
+| `std_rounding` | `5` | Nickel .05, .10, .15, ... |
+| `std_rounding` | `9` | Ending in 9/5 |
+| `std_rounding` | `C` | Currency Precision |
+| `std_rounding` | `D` | Dime .10, .20, .30, ... |
+| `std_rounding` | `N` | No Rounding |
+| `std_rounding` | `Q` | Quarter .25 .50 .75 |
+| `std_rounding` | `T` | Ten 10.00, 20.00, .. |
+| `std_rounding` | `h` | Hundred |
+| `std_rounding` | `t` | Thousand |
 
 ## How it changes
 

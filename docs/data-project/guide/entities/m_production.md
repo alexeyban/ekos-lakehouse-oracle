@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.2855d2
+version: 2.6fc002
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -60,9 +60,9 @@ The fields a reader needs first, 12 of 41 columns; every column is on the [refer
 | refers to | User Element List 1 | `user1_id` | → C elementvalue |
 | dates | Movement Date | `movementdate` | Date a product was moved in or out of inventory |
 | dates | Date Promised | `datepromised` | Date Order was promised |
-| status | Records created | `iscreated` | `N` No, `Y` Yes |
-| status | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
-| status | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
+| codes | Records created | `iscreated` | `N` No, `Y` Yes |
+| codes | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
+| codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
 
 5 yes/no flags (`Y`/`N`, booleans in silver): Posted (`posted`), Processed (`processed`), Process Now (`processing`), Complete (`iscomplete`), Use Production Plan (`isuseproductionplan`).
 

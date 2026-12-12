@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.970a1e
+version: 2.3e2cc4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -87,26 +87,26 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 5 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 5 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `A_REV_CODE` | `R01` | Revaluation Code #1 |
-| `A_REV_CODE` | `R02` | Revaluation Code #2 |
-| `A_REV_CODE` | `R03` | Revaluation Code #3 |
-| `A_REVAL_CAL_METHOD` | `DFT` | Default |
-| `A_REVAL_CAL_METHOD` | `IDF` | Inception to date |
-| `A_REVAL_CAL_METHOD` | `YBF` | Year Balances |
-| `A_REVAL_EFFECTIVE_DATE` | `DA` | Date Acquired |
-| `A_REVAL_EFFECTIVE_DATE` | `RD` | Revaluation Date |
-| `A_REVAL_EFFECTIVE_DATE` | `SD` | Date Depreciation Started |
-| `A_REVAL_MULTIPLIER` | `FAC` | Factor |
-| `A_REVAL_MULTIPLIER` | `IND` | Index |
-| `POSTINGTYPE` | `A` | Actual |
-| `POSTINGTYPE` | `B` | Budget |
-| `POSTINGTYPE` | `E` | Commitment |
-| `POSTINGTYPE` | `R` | Reservation |
-| `POSTINGTYPE` | `S` | Statistical |
+| `a_rev_code` | `R01` | Revaluation Code #1 |
+| `a_rev_code` | `R02` | Revaluation Code #2 |
+| `a_rev_code` | `R03` | Revaluation Code #3 |
+| `a_reval_cal_method` | `DFT` | Default |
+| `a_reval_cal_method` | `IDF` | Inception to date |
+| `a_reval_cal_method` | `YBF` | Year Balances |
+| `a_reval_effective_date` | `DA` | Date Acquired |
+| `a_reval_effective_date` | `RD` | Revaluation Date |
+| `a_reval_effective_date` | `SD` | Date Depreciation Started |
+| `a_reval_multiplier` | `FAC` | Factor |
+| `a_reval_multiplier` | `IND` | Index |
+| `postingtype` | `A` | Actual |
+| `postingtype` | `B` | Budget |
+| `postingtype` | `E` | Commitment |
+| `postingtype` | `R` | Reservation |
+| `postingtype` | `S` | Statistical |
 
 ## How it changes
 

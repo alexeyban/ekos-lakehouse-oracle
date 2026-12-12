@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.1f4d79
+version: 2.56f643
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -178,53 +178,53 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 9 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 9 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `ACTION` | `B` | User Workbench |
-| `ACTION` | `C` | User Choice |
-| `ACTION` | `D` | Document Action |
-| `ACTION` | `F` | Sub Workflow |
-| `ACTION` | `I` | User Info |
-| `ACTION` | `M` | EMail |
-| `ACTION` | `P` | Apps Process |
-| `ACTION` | `R` | Apps Report |
-| `ACTION` | `T` | Apps Task |
-| `ACTION` | `V` | Set Variable |
-| `ACTION` | `W` | User Window |
-| `ACTION` | `X` | User Form |
-| `ACTION` | `Z` | Wait (Sleep) |
-| `DOCACTION` | `--` | &lt;None&gt; |
-| `DOCACTION` | `AP` | Approve |
-| `DOCACTION` | `CL` | Close |
-| `DOCACTION` | `CO` | Complete |
-| `DOCACTION` | `IN` | Invalidate |
-| `DOCACTION` | `PO` | Post |
-| `DOCACTION` | `PR` | Prepare |
-| `DOCACTION` | `RA` | Reverse - Accrual |
-| `DOCACTION` | `RC` | Reverse - Correct |
-| `DOCACTION` | `RE` | Re-activate |
-| `DOCACTION` | `RJ` | Reject |
-| `DOCACTION` | `VO` | Void |
-| `DOCACTION` | `WC` | Wait Complete |
-| `DOCACTION` | `XL` | Unlock |
-| `DYNPRIORITYUNIT` | `D` | Day |
-| `DYNPRIORITYUNIT` | `H` | Hour |
-| `DYNPRIORITYUNIT` | `M` | Minute |
-| `EMAILRECIPIENT` | `B` | Document Business Partner |
-| `EMAILRECIPIENT` | `D` | Document Owner |
-| `EMAILRECIPIENT` | `R` | WF Responsible |
-| `FINISHMODE` | `A` | Automatic |
-| `FINISHMODE` | `M` | Manual |
-| `JOINELEMENT` | `A` | AND |
-| `JOINELEMENT` | `X` | XOR |
-| `SPLITELEMENT` | `A` | AND |
-| `SPLITELEMENT` | `X` | XOR |
-| `STARTMODE` | `A` | Automatic |
-| `STARTMODE` | `M` | Manual |
-| `SUBFLOWEXECUTION` | `A` | Asynchronously |
-| `SUBFLOWEXECUTION` | `S` | Synchronously |
+| `action` | `B` | User Workbench |
+| `action` | `C` | User Choice |
+| `action` | `D` | Document Action |
+| `action` | `F` | Sub Workflow |
+| `action` | `I` | User Info |
+| `action` | `M` | EMail |
+| `action` | `P` | Apps Process |
+| `action` | `R` | Apps Report |
+| `action` | `T` | Apps Task |
+| `action` | `V` | Set Variable |
+| `action` | `W` | User Window |
+| `action` | `X` | User Form |
+| `action` | `Z` | Wait (Sleep) |
+| `docaction` | `--` | &lt;None&gt; |
+| `docaction` | `AP` | Approve |
+| `docaction` | `CL` | Close |
+| `docaction` | `CO` | Complete |
+| `docaction` | `IN` | Invalidate |
+| `docaction` | `PO` | Post |
+| `docaction` | `PR` | Prepare |
+| `docaction` | `RA` | Reverse - Accrual |
+| `docaction` | `RC` | Reverse - Correct |
+| `docaction` | `RE` | Re-activate |
+| `docaction` | `RJ` | Reject |
+| `docaction` | `VO` | Void |
+| `docaction` | `WC` | Wait Complete |
+| `docaction` | `XL` | Unlock |
+| `dynpriorityunit` | `D` | Day |
+| `dynpriorityunit` | `H` | Hour |
+| `dynpriorityunit` | `M` | Minute |
+| `emailrecipient` | `B` | Document Business Partner |
+| `emailrecipient` | `D` | Document Owner |
+| `emailrecipient` | `R` | WF Responsible |
+| `finishmode` | `A` | Automatic |
+| `finishmode` | `M` | Manual |
+| `joinelement` | `A` | AND |
+| `joinelement` | `X` | XOR |
+| `splitelement` | `A` | AND |
+| `splitelement` | `X` | XOR |
+| `startmode` | `A` | Automatic |
+| `startmode` | `M` | Manual |
+| `subflowexecution` | `A` | Asynchronously |
+| `subflowexecution` | `S` | Synchronously |
 
 ## How it changes
 

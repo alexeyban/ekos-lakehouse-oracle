@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.9427ad
+version: 2.4c6cdb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -89,22 +89,22 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `COLORTYPE` | `F` | Normal (Flat) |
-| `COLORTYPE` | `G` | Gradient |
-| `COLORTYPE` | `L` | Line |
-| `COLORTYPE` | `T` | Texture (Picture) |
-| `STARTPOINT` | `1` | North |
-| `STARTPOINT` | `2` | North East |
-| `STARTPOINT` | `3` | East |
-| `STARTPOINT` | `4` | South East |
-| `STARTPOINT` | `5` | South |
-| `STARTPOINT` | `6` | South West |
-| `STARTPOINT` | `7` | West |
-| `STARTPOINT` | `8` | North West |
+| `colortype` | `F` | Normal (Flat) |
+| `colortype` | `G` | Gradient |
+| `colortype` | `L` | Line |
+| `colortype` | `T` | Texture (Picture) |
+| `startpoint` | `1` | North |
+| `startpoint` | `2` | North East |
+| `startpoint` | `3` | East |
+| `startpoint` | `4` | South East |
+| `startpoint` | `5` | South |
+| `startpoint` | `6` | South West |
+| `startpoint` | `7` | West |
+| `startpoint` | `8` | North West |
 
 ## How it changes
 

@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.f553dd
+version: 2.02a30d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -43,7 +43,7 @@ The fields a reader needs first, 14 of 72 columns; every column is on the [refer
 | dates | Ship Date | `shipdate` | Shipment Date/Time |
 | dates | Date | `homedeliverypremiumdate` | Date |
 | dates | Latest Pickup Time | `latestpickuptime` | Latest Pickup Time |
-| status | Dot Hazard Class or Division | `dothazardclassordivision` | `1` Class 1 - Explosives, `2` Class 2 - Gases, `2.1` 2.1 - Flammable Gas, `2.2` 2.2 - Nonflammable Gas, and 14 more |
+| codes | Dot Hazard Class or Division | `dothazardclassordivision` | `1` Class 1 - Explosives, `2` Class 2 - Gases, `2.1` 2.1 - Flammable Gas, `2.2` 2.2 - Nonflammable Gas, and 14 more |
 
 17 yes/no flags (`Y`/`N`, booleans in silver): COD (`cashondelivery`), Delivery Confirmation (`deliveryconfirmation`), Accessible (`isaccessible`), Cargo Aircraft Only (`iscargoaircraftonly`), Dry Ice (`isdryice`), Dutiable (`isdutiable`) and 11 more.
 

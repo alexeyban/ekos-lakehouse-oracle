@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.0127e7
+version: 2.074d89
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -105,63 +105,63 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 7 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 7 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `A_ACTIVATION_METHOD` | `AA` | Activation |
-| `A_ASSET_STATUS` | `AC` | Activated |
-| `A_ASSET_STATUS` | `DI` | Disposed |
-| `A_ASSET_STATUS` | `DP` | Depreciated |
-| `A_ASSET_STATUS` | `NW` | New |
-| `A_ASSET_STATUS` | `PR` | Preservation |
-| `A_ASSET_STATUS` | `RE` | Retired |
-| `A_ASSET_STATUS` | `SO` | Sold |
-| `A_DISPOSED_METHOD` | `C` | Cash |
-| `A_DISPOSED_METHOD` | `C_` | Cash_ |
-| `A_DISPOSED_METHOD` | `PD` | Partial Retirement |
-| `A_DISPOSED_METHOD` | `PR` | Preservation |
-| `A_DISPOSED_METHOD` | `S` | Simple |
-| `A_DISPOSED_METHOD` | `S_` | Simple_ |
-| `A_DISPOSED_METHOD` | `T1` | Trade |
-| `A_DISPOSED_METHOD` | `T2` | Trade w/cash |
-| `A_DISPOSED_REASON` | `C` | Charity |
-| `A_DISPOSED_REASON` | `D` | Destroyed |
-| `A_DISPOSED_REASON` | `S` | Scraped |
-| `A_DISPOSED_REASON` | `S1` | Sold |
-| `A_DISPOSED_REASON` | `S2` | Sold w/Trade |
-| `A_DISPOSED_REASON` | `T` | Theft |
-| `DOCACTION` | `--` | &lt;None&gt; |
-| `DOCACTION` | `AP` | Approve |
-| `DOCACTION` | `CL` | Close |
-| `DOCACTION` | `CO` | Complete |
-| `DOCACTION` | `IN` | Invalidate |
-| `DOCACTION` | `PO` | Post |
-| `DOCACTION` | `PR` | Prepare |
-| `DOCACTION` | `RA` | Reverse - Accrual |
-| `DOCACTION` | `RC` | Reverse - Correct |
-| `DOCACTION` | `RE` | Re-activate |
-| `DOCACTION` | `RJ` | Reject |
-| `DOCACTION` | `VO` | Void |
-| `DOCACTION` | `WC` | Wait Complete |
-| `DOCACTION` | `XL` | Unlock |
-| `DOCSTATUS` | `??` | Unknown |
-| `DOCSTATUS` | `AP` | Approved |
-| `DOCSTATUS` | `CL` | Closed |
-| `DOCSTATUS` | `CO` | Completed |
-| `DOCSTATUS` | `DR` | Drafted |
-| `DOCSTATUS` | `IN` | Invalid |
-| `DOCSTATUS` | `IP` | In Progress |
-| `DOCSTATUS` | `NA` | Not Approved |
-| `DOCSTATUS` | `RE` | Reversed |
-| `DOCSTATUS` | `VO` | Voided |
-| `DOCSTATUS` | `WC` | Waiting Confirmation |
-| `DOCSTATUS` | `WP` | Waiting Payment |
-| `POSTINGTYPE` | `A` | Actual |
-| `POSTINGTYPE` | `B` | Budget |
-| `POSTINGTYPE` | `E` | Commitment |
-| `POSTINGTYPE` | `R` | Reservation |
-| `POSTINGTYPE` | `S` | Statistical |
+| `a_activation_method` | `AA` | Activation |
+| `a_asset_status` | `AC` | Activated |
+| `a_asset_status` | `DI` | Disposed |
+| `a_asset_status` | `DP` | Depreciated |
+| `a_asset_status` | `NW` | New |
+| `a_asset_status` | `PR` | Preservation |
+| `a_asset_status` | `RE` | Retired |
+| `a_asset_status` | `SO` | Sold |
+| `a_disposed_method` | `C` | Cash |
+| `a_disposed_method` | `C_` | Cash_ |
+| `a_disposed_method` | `PD` | Partial Retirement |
+| `a_disposed_method` | `PR` | Preservation |
+| `a_disposed_method` | `S` | Simple |
+| `a_disposed_method` | `S_` | Simple_ |
+| `a_disposed_method` | `T1` | Trade |
+| `a_disposed_method` | `T2` | Trade w/cash |
+| `a_disposed_reason` | `C` | Charity |
+| `a_disposed_reason` | `D` | Destroyed |
+| `a_disposed_reason` | `S` | Scraped |
+| `a_disposed_reason` | `S1` | Sold |
+| `a_disposed_reason` | `S2` | Sold w/Trade |
+| `a_disposed_reason` | `T` | Theft |
+| `docaction` | `--` | &lt;None&gt; |
+| `docaction` | `AP` | Approve |
+| `docaction` | `CL` | Close |
+| `docaction` | `CO` | Complete |
+| `docaction` | `IN` | Invalidate |
+| `docaction` | `PO` | Post |
+| `docaction` | `PR` | Prepare |
+| `docaction` | `RA` | Reverse - Accrual |
+| `docaction` | `RC` | Reverse - Correct |
+| `docaction` | `RE` | Re-activate |
+| `docaction` | `RJ` | Reject |
+| `docaction` | `VO` | Void |
+| `docaction` | `WC` | Wait Complete |
+| `docaction` | `XL` | Unlock |
+| `docstatus` | `??` | Unknown |
+| `docstatus` | `AP` | Approved |
+| `docstatus` | `CL` | Closed |
+| `docstatus` | `CO` | Completed |
+| `docstatus` | `DR` | Drafted |
+| `docstatus` | `IN` | Invalid |
+| `docstatus` | `IP` | In Progress |
+| `docstatus` | `NA` | Not Approved |
+| `docstatus` | `RE` | Reversed |
+| `docstatus` | `VO` | Voided |
+| `docstatus` | `WC` | Waiting Confirmation |
+| `docstatus` | `WP` | Waiting Payment |
+| `postingtype` | `A` | Actual |
+| `postingtype` | `B` | Budget |
+| `postingtype` | `E` | Commitment |
+| `postingtype` | `R` | Reservation |
+| `postingtype` | `S` | Statistical |
 
 ## How it changes
 

@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.741c82
+version: 2.0ae468
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -154,53 +154,53 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 8 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 8 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `CALCULATIONTYPE` | `A` | Add (Op1+Op2) |
-| `CALCULATIONTYPE` | `P` | Percentage (Op1 of Op2) |
-| `CALCULATIONTYPE` | `R` | Add Range (Op1 to Op2) |
-| `CALCULATIONTYPE` | `S` | Subtract (Op1-Op2) |
-| `COLUMNTYPE` | `C` | Calculation |
-| `COLUMNTYPE` | `R` | Relative Period |
-| `COLUMNTYPE` | `S` | Segment Value |
-| `CURRENCYTYPE` | `A` | Accounting Currency |
-| `CURRENCYTYPE` | `S` | Source Currency |
-| `ELEMENTTYPE` | `AC` | Account |
-| `ELEMENTTYPE` | `AY` | Activity |
-| `ELEMENTTYPE` | `BP` | BPartner |
-| `ELEMENTTYPE` | `CO` | Combination |
-| `ELEMENTTYPE` | `LF` | Location From |
-| `ELEMENTTYPE` | `LT` | Location To |
-| `ELEMENTTYPE` | `MC` | Campaign |
-| `ELEMENTTYPE` | `OO` | Organization |
-| `ELEMENTTYPE` | `OT` | Org Trx |
-| `ELEMENTTYPE` | `PJ` | Project |
-| `ELEMENTTYPE` | `PR` | Product |
-| `ELEMENTTYPE` | `SA` | Sub Account |
-| `ELEMENTTYPE` | `SR` | Sales Region |
-| `ELEMENTTYPE` | `U1` | User Element List 1 |
-| `ELEMENTTYPE` | `U2` | User Element List 2 |
-| `ELEMENTTYPE` | `X1` | User Column 1 |
-| `ELEMENTTYPE` | `X2` | User Column 2 |
-| `FACTOR` | `M` | Million |
-| `FACTOR` | `k` | Thousand |
-| `PAAMOUNTTYPE` | `B` | Balance (expected sign) |
-| `PAAMOUNTTYPE` | `C` | Credit Only |
-| `PAAMOUNTTYPE` | `D` | Debit Only |
-| `PAAMOUNTTYPE` | `Q` | Quantity (expected sign) |
-| `PAAMOUNTTYPE` | `R` | Quantity (accounted sign) |
-| `PAAMOUNTTYPE` | `S` | Balance (accounted sign) |
-| `PAPERIODTYPE` | `N` | Natural |
-| `PAPERIODTYPE` | `P` | Period |
-| `PAPERIODTYPE` | `T` | Total |
-| `PAPERIODTYPE` | `Y` | Year |
-| `POSTINGTYPE` | `A` | Actual |
-| `POSTINGTYPE` | `B` | Budget |
-| `POSTINGTYPE` | `E` | Commitment |
-| `POSTINGTYPE` | `R` | Reservation |
-| `POSTINGTYPE` | `S` | Statistical |
+| `calculationtype` | `A` | Add (Op1+Op2) |
+| `calculationtype` | `P` | Percentage (Op1 of Op2) |
+| `calculationtype` | `R` | Add Range (Op1 to Op2) |
+| `calculationtype` | `S` | Subtract (Op1-Op2) |
+| `columntype` | `C` | Calculation |
+| `columntype` | `R` | Relative Period |
+| `columntype` | `S` | Segment Value |
+| `currencytype` | `A` | Accounting Currency |
+| `currencytype` | `S` | Source Currency |
+| `elementtype` | `AC` | Account |
+| `elementtype` | `AY` | Activity |
+| `elementtype` | `BP` | BPartner |
+| `elementtype` | `CO` | Combination |
+| `elementtype` | `LF` | Location From |
+| `elementtype` | `LT` | Location To |
+| `elementtype` | `MC` | Campaign |
+| `elementtype` | `OO` | Organization |
+| `elementtype` | `OT` | Org Trx |
+| `elementtype` | `PJ` | Project |
+| `elementtype` | `PR` | Product |
+| `elementtype` | `SA` | Sub Account |
+| `elementtype` | `SR` | Sales Region |
+| `elementtype` | `U1` | User Element List 1 |
+| `elementtype` | `U2` | User Element List 2 |
+| `elementtype` | `X1` | User Column 1 |
+| `elementtype` | `X2` | User Column 2 |
+| `factor` | `M` | Million |
+| `factor` | `k` | Thousand |
+| `paamounttype` | `B` | Balance (expected sign) |
+| `paamounttype` | `C` | Credit Only |
+| `paamounttype` | `D` | Debit Only |
+| `paamounttype` | `Q` | Quantity (expected sign) |
+| `paamounttype` | `R` | Quantity (accounted sign) |
+| `paamounttype` | `S` | Balance (accounted sign) |
+| `paperiodtype` | `N` | Natural |
+| `paperiodtype` | `P` | Period |
+| `paperiodtype` | `T` | Total |
+| `paperiodtype` | `Y` | Year |
+| `postingtype` | `A` | Actual |
+| `postingtype` | `B` | Budget |
+| `postingtype` | `E` | Commitment |
+| `postingtype` | `R` | Reservation |
+| `postingtype` | `S` | Statistical |
 
 ## How it changes
 

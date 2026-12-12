@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.d21399
+version: 2.7823bf
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -37,8 +37,8 @@ The fields a reader needs first, 9 of 21 columns; every column is on the [refere
 | refers to | Charge | `c_charge_id` | → C charge |
 | refers to | Product | `m_product_id` | → M product |
 | dates | Date Last Run | `datelastrun` | Date the process was last run. |
-| status | Frequency Type | `frequencytype` | `M` Monthly, `Q` Quarterly, `W` Weekly, `Y` Yearly |
-| status | Calculation Basis | `docbasistype` | `I` Invoice, `O` Order, `R` Receipt |
+| codes | Frequency Type | `frequencytype` | `M` Monthly, `Q` Quarterly, `W` Weekly, `Y` Yearly |
+| codes | Calculation Basis | `docbasistype` | `I` Invoice, `O` Order, `R` Receipt |
 
 2 yes/no flags (`Y`/`N`, booleans in silver): List Details (`listdetails`), Process Now (`processing`).
 

@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.0491a6
+version: 2.1643b0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -62,9 +62,9 @@ The fields a reader needs first, 14 of 39 columns; every column is on the [refer
 | dates | Disposed Date | `a_disposed_date` | Disposed Date |
 | dates | Document Date | `datedoc` | Date of the Document |
 | dates | Account Date | `dateacct` | Accounting Date |
-| status | Disposed Reason | `a_disposed_reason` | `C` Charity, `D` Destroyed, `S` Scraped, `S1` Sold, and 2 more |
-| status | Disposed Method | `a_disposed_method` | `C` Cash, `C_` Cash_, `PD` Partial Retirement, `PR` Preservation, and 4 more |
-| status | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
+| codes | Disposed Reason | `a_disposed_reason` | `C` Charity, `D` Destroyed, `S` Scraped, `S1` Sold, and 2 more |
+| codes | Disposed Method | `a_disposed_method` | `C` Cash, `C_` Cash_, `PD` Partial Retirement, `PR` Preservation, and 4 more |
+| codes | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
 
 5 yes/no flags (`Y`/`N`, booleans in silver): Processed (`processed`), Process Now (`processing`), Approved (`isapproved`), Disposed (`isdisposed`), Posted (`posted`).
 

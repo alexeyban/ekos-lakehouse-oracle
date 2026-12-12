@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.6de103
+version: 2.00d0db
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -63,8 +63,8 @@ The fields a reader needs first, 14 of 102 columns; every column is on the [refe
 | money | Tax Amount | `taxamt` | Tax Amount for a document |
 | dates | Transaction Date | `datetrx` | Transaction Date |
 | dates | Account Date | `dateacct` | Accounting Date |
-| status | Transaction Type | `trxtype` | `A` Authorization, `C` Credit (Payment), `D` Delayed Capture, `F` Voice Authorization, and 2 more |
-| status | Tender type | `tendertype` | `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, and 2 more |
+| codes | Transaction Type | `trxtype` | `A` Authorization, `C` Credit (Payment), `D` Delayed Capture, `F` Voice Authorization, and 2 more |
+| codes | Tender type | `tendertype` | `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, and 2 more |
 
 15 yes/no flags (`Y`/`N`, booleans in silver): Receipt (`isreceipt`), Approved (`isapproved`), Process Now (`processing`), Reconciled (`isreconciled`), Allocated (`isallocated`), Online Access (`isonline`) and 9 more.
 

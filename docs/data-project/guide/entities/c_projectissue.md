@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.261eda
+version: 2.38f104
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -57,8 +57,8 @@ The fields a reader needs first, 8 of 27 columns; every column is on the [refere
 | refers to | Attribute Set Instance | `m_attributesetinstance_id` | → M attributesetinstance |
 | refers to | Locator | `m_locator_id` | → M locator |
 | dates | Movement Date | `movementdate` | Date a product was moved in or out of inventory |
-| status | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
-| status | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
+| codes | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
+| codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
 
 4 yes/no flags (`Y`/`N`, booleans in silver): Processed (`processed`), Posted (`posted`), Process Now (`processing`), Approved (`isapproved`).
 

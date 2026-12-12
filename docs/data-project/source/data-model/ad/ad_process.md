@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.20a147
+version: 2.770a35
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -156,27 +156,27 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 4 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 4 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `ACCESSLEVEL` | `1` | Organization |
-| `ACCESSLEVEL` | `2` | Client only |
-| `ACCESSLEVEL` | `3` | Client+Organization |
-| `ACCESSLEVEL` | `4` | System only |
-| `ACCESSLEVEL` | `6` | System+Client |
-| `ACCESSLEVEL` | `7` | All |
-| `ALLOWMULTIPLEEXECUTION` | `N` | Not from same user |
-| `ALLOWMULTIPLEEXECUTION` | `NA` | Not from any user |
-| `ALLOWMULTIPLEEXECUTION` | `P` | Not from same user and parameters |
-| `ALLOWMULTIPLEEXECUTION` | `PA` | Not from any user and same parameters |
-| `ALLOWMULTIPLEEXECUTION` | `Y` | Yes |
-| `EXECUTIONTYPE` | `B` | Force Background |
-| `EXECUTIONTYPE` | `F` | Force Foreground |
-| `SHOWHELP` | `A` | Ask user (for future use) |
-| `SHOWHELP` | `N` | Don&#039;t show help |
-| `SHOWHELP` | `S` | Run silently - Take Defaults |
-| `SHOWHELP` | `Y` | Show Help |
+| `accesslevel` | `1` | Organization |
+| `accesslevel` | `2` | Client only |
+| `accesslevel` | `3` | Client+Organization |
+| `accesslevel` | `4` | System only |
+| `accesslevel` | `6` | System+Client |
+| `accesslevel` | `7` | All |
+| `allowmultipleexecution` | `N` | Not from same user |
+| `allowmultipleexecution` | `NA` | Not from any user |
+| `allowmultipleexecution` | `P` | Not from same user and parameters |
+| `allowmultipleexecution` | `PA` | Not from any user and same parameters |
+| `allowmultipleexecution` | `Y` | Yes |
+| `executiontype` | `B` | Force Background |
+| `executiontype` | `F` | Force Foreground |
+| `showhelp` | `A` | Ask user (for future use) |
+| `showhelp` | `N` | Don&#039;t show help |
+| `showhelp` | `S` | Run silently - Take Defaults |
+| `showhelp` | `Y` | Show Help |
 
 ## How it changes
 

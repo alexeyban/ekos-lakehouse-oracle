@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.e494e8
+version: 2.3f6256
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -195,71 +195,71 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 9 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 9 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `ACTION` | `PS` | Process Shipment |
-| `ACTION` | `RI` | Rate Inquiry |
-| `ACTION` | `VS` | Void Shipment |
-| `DELIVERYCONFIRMATIONTYPE` | `ADULT` | Adult |
-| `DELIVERYCONFIRMATIONTYPE` | `DIRECT` | Direct |
-| `DELIVERYCONFIRMATIONTYPE` | `INDIRECT` | Indirect |
-| `DELIVERYCONFIRMATIONTYPE` | `SERVICE_DEFAULT` | Service Default |
-| `DOTHAZARDCLASSORDIVISION` | `1` | Class 1 - Explosives |
-| `DOTHAZARDCLASSORDIVISION` | `2` | Class 2 - Gases |
-| `DOTHAZARDCLASSORDIVISION` | `2.1` | 2.1 - Flammable Gas |
-| `DOTHAZARDCLASSORDIVISION` | `2.2` | 2.2 - Nonflammable Gas |
-| `DOTHAZARDCLASSORDIVISION` | `3` | Class 3 - Flammable Liquids |
-| `DOTHAZARDCLASSORDIVISION` | `4` | Class 4 |
-| `DOTHAZARDCLASSORDIVISION` | `4.1` | 4.1 - Flammable Solids |
-| `DOTHAZARDCLASSORDIVISION` | `4.2` | 4.2 - Spontaneous Combustibles |
-| `DOTHAZARDCLASSORDIVISION` | `4.3` | 4.3 - Dangerous When Wet |
-| `DOTHAZARDCLASSORDIVISION` | `5` | Class 5 - Oxidizing Substances and Organic Peroxides |
-| `DOTHAZARDCLASSORDIVISION` | `5.1` | 5.1 - Oxidizers |
-| `DOTHAZARDCLASSORDIVISION` | `5.2` | 5.2 - Organic Peroxides |
-| `DOTHAZARDCLASSORDIVISION` | `6` | Class 6 - Toxic (Poisonous) and Infectious Substances |
-| `DOTHAZARDCLASSORDIVISION` | `6.1` | 6.1 - Toxic Substances |
-| `DOTHAZARDCLASSORDIVISION` | `6.2` | 6.2 - Infectious Substances |
-| `DOTHAZARDCLASSORDIVISION` | `7` | Class 7 - Radioactive Material |
-| `DOTHAZARDCLASSORDIVISION` | `8` | Class 8 - Corrosives |
-| `DOTHAZARDCLASSORDIVISION` | `9` | Class 9 - Miscellaneous Dangerous Goods |
-| `FOB` | `A_DFOBO` | FOB Origin |
-| `FOB` | `B_EXW` | Ex Works |
-| `FOB` | `CFR` | CFR - Cost and Freight |
-| `FOB` | `CIF` | CIF - Cost, Insurance, and Freight (FedEx) |
-| `FOB` | `CIP` | CIP - Carriage and Insurance Paid To (FedEx) |
-| `FOB` | `CPT` | CPT - Carriage Paid To |
-| `FOB` | `DAF` | DAF - Delivered at Frontier |
-| `FOB` | `DDP` | DDP - Delivered Duty Paid (FedEx) |
-| `FOB` | `DDU` | DDU - Delivered Duty Unpaid (FedEx) |
-| `FOB` | `DEQ` | DEQ - Delivered Ex Quay |
-| `FOB` | `DES` | DES - Delivered Ex Ship |
-| `FOB` | `DFOBD` | Domestic FOB Destination |
-| `FOB` | `EXW` | EXW - Ex Works (FedEx) |
-| `FOB` | `FAS` | FAS - Free Alongside Ship |
-| `FOB` | `FCA` | FCA - Free Carrier (FedEx) |
-| `FOB` | `FOB` | FOB - Free on Board (FedEx) |
-| `FREIGHTCHARGES` | `A_Col` | Collect |
-| `FREIGHTCHARGES` | `B_3P` | 3rd Party |
-| `FREIGHTCHARGES` | `C_Con` | Consignee |
-| `FREIGHTCHARGES` | `D_PP` | Prepaid |
-| `FREIGHTCHARGES` | `E_PPB` | Prepaid and Bill |
-| `HOMEDELIVERYPREMIUMTYPE` | `APPOINTMENT` | Appointment |
-| `HOMEDELIVERYPREMIUMTYPE` | `DATE_CERTAIN` | Date Certain |
-| `HOMEDELIVERYPREMIUMTYPE` | `EVENING` | Evening |
-| `INSURANCE` | `1` | Insure |
-| `INSURANCE` | `2` | Do Not Insure |
-| `NOTIFICATIONTYPE` | `RE` | Recipient |
-| `NOTIFICATIONTYPE` | `RS` | Recipient / Sender |
-| `NOTIFICATIONTYPE` | `SE` | Sender |
-| `PAYMENTRULE` | `B` | Cash |
-| `PAYMENTRULE` | `D` | Direct Debit |
-| `PAYMENTRULE` | `K` | Credit Card |
-| `PAYMENTRULE` | `M` | Mixed POS Payment |
-| `PAYMENTRULE` | `P` | On Credit |
-| `PAYMENTRULE` | `S` | Check |
-| `PAYMENTRULE` | `T` | Direct Deposit |
+| `action` | `PS` | Process Shipment |
+| `action` | `RI` | Rate Inquiry |
+| `action` | `VS` | Void Shipment |
+| `deliveryconfirmationtype` | `ADULT` | Adult |
+| `deliveryconfirmationtype` | `DIRECT` | Direct |
+| `deliveryconfirmationtype` | `INDIRECT` | Indirect |
+| `deliveryconfirmationtype` | `SERVICE_DEFAULT` | Service Default |
+| `dothazardclassordivision` | `1` | Class 1 - Explosives |
+| `dothazardclassordivision` | `2` | Class 2 - Gases |
+| `dothazardclassordivision` | `2.1` | 2.1 - Flammable Gas |
+| `dothazardclassordivision` | `2.2` | 2.2 - Nonflammable Gas |
+| `dothazardclassordivision` | `3` | Class 3 - Flammable Liquids |
+| `dothazardclassordivision` | `4` | Class 4 |
+| `dothazardclassordivision` | `4.1` | 4.1 - Flammable Solids |
+| `dothazardclassordivision` | `4.2` | 4.2 - Spontaneous Combustibles |
+| `dothazardclassordivision` | `4.3` | 4.3 - Dangerous When Wet |
+| `dothazardclassordivision` | `5` | Class 5 - Oxidizing Substances and Organic Peroxides |
+| `dothazardclassordivision` | `5.1` | 5.1 - Oxidizers |
+| `dothazardclassordivision` | `5.2` | 5.2 - Organic Peroxides |
+| `dothazardclassordivision` | `6` | Class 6 - Toxic (Poisonous) and Infectious Substances |
+| `dothazardclassordivision` | `6.1` | 6.1 - Toxic Substances |
+| `dothazardclassordivision` | `6.2` | 6.2 - Infectious Substances |
+| `dothazardclassordivision` | `7` | Class 7 - Radioactive Material |
+| `dothazardclassordivision` | `8` | Class 8 - Corrosives |
+| `dothazardclassordivision` | `9` | Class 9 - Miscellaneous Dangerous Goods |
+| `fob` | `A_DFOBO` | FOB Origin |
+| `fob` | `B_EXW` | Ex Works |
+| `fob` | `CFR` | CFR - Cost and Freight |
+| `fob` | `CIF` | CIF - Cost, Insurance, and Freight (FedEx) |
+| `fob` | `CIP` | CIP - Carriage and Insurance Paid To (FedEx) |
+| `fob` | `CPT` | CPT - Carriage Paid To |
+| `fob` | `DAF` | DAF - Delivered at Frontier |
+| `fob` | `DDP` | DDP - Delivered Duty Paid (FedEx) |
+| `fob` | `DDU` | DDU - Delivered Duty Unpaid (FedEx) |
+| `fob` | `DEQ` | DEQ - Delivered Ex Quay |
+| `fob` | `DES` | DES - Delivered Ex Ship |
+| `fob` | `DFOBD` | Domestic FOB Destination |
+| `fob` | `EXW` | EXW - Ex Works (FedEx) |
+| `fob` | `FAS` | FAS - Free Alongside Ship |
+| `fob` | `FCA` | FCA - Free Carrier (FedEx) |
+| `fob` | `FOB` | FOB - Free on Board (FedEx) |
+| `freightcharges` | `A_Col` | Collect |
+| `freightcharges` | `B_3P` | 3rd Party |
+| `freightcharges` | `C_Con` | Consignee |
+| `freightcharges` | `D_PP` | Prepaid |
+| `freightcharges` | `E_PPB` | Prepaid and Bill |
+| `homedeliverypremiumtype` | `APPOINTMENT` | Appointment |
+| `homedeliverypremiumtype` | `DATE_CERTAIN` | Date Certain |
+| `homedeliverypremiumtype` | `EVENING` | Evening |
+| `insurance` | `1` | Insure |
+| `insurance` | `2` | Do Not Insure |
+| `notificationtype` | `RE` | Recipient |
+| `notificationtype` | `RS` | Recipient / Sender |
+| `notificationtype` | `SE` | Sender |
+| `paymentrule` | `B` | Cash |
+| `paymentrule` | `D` | Direct Debit |
+| `paymentrule` | `K` | Credit Card |
+| `paymentrule` | `M` | Mixed POS Payment |
+| `paymentrule` | `P` | On Credit |
+| `paymentrule` | `S` | Check |
+| `paymentrule` | `T` | Direct Deposit |
 
 ## How it changes
 

@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.8a76be
+version: 2.c51a20
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -129,36 +129,36 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 5 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 5 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `ACCESSLEVEL` | `1` | Organization |
-| `ACCESSLEVEL` | `2` | Client only |
-| `ACCESSLEVEL` | `3` | Client+Organization |
-| `ACCESSLEVEL` | `4` | System only |
-| `ACCESSLEVEL` | `6` | System+Client |
-| `ACCESSLEVEL` | `7` | All |
-| `DURATIONUNIT` | `D` | Day |
-| `DURATIONUNIT` | `M` | Month |
-| `DURATIONUNIT` | `Y` | Year |
-| `DURATIONUNIT` | `h` | hour |
-| `DURATIONUNIT` | `m` | minute |
-| `DURATIONUNIT` | `s` | second |
-| `PROCESSTYPE` | `BF` | Batch Flow |
-| `PROCESSTYPE` | `CF` | Continuous Flow |
-| `PROCESSTYPE` | `DR` | Dedicate Repetititive Flow |
-| `PROCESSTYPE` | `JS` | Job Shop |
-| `PROCESSTYPE` | `MR` | Mixed Repetitive Flow |
-| `PROCESSTYPE` | `PL` | Plant |
-| `PUBLISHSTATUS` | `R` | Released |
-| `PUBLISHSTATUS` | `T` | Test |
-| `PUBLISHSTATUS` | `U` | Under Revision |
-| `PUBLISHSTATUS` | `V` | Void |
-| `WORKFLOWTYPE` | `M` | Maintain |
-| `WORKFLOWTYPE` | `Q` | Query Only |
-| `WORKFLOWTYPE` | `S` | Single Record |
-| `WORKFLOWTYPE` | `T` | Transaction |
+| `accesslevel` | `1` | Organization |
+| `accesslevel` | `2` | Client only |
+| `accesslevel` | `3` | Client+Organization |
+| `accesslevel` | `4` | System only |
+| `accesslevel` | `6` | System+Client |
+| `accesslevel` | `7` | All |
+| `durationunit` | `D` | Day |
+| `durationunit` | `M` | Month |
+| `durationunit` | `Y` | Year |
+| `durationunit` | `h` | hour |
+| `durationunit` | `m` | minute |
+| `durationunit` | `s` | second |
+| `processtype` | `BF` | Batch Flow |
+| `processtype` | `CF` | Continuous Flow |
+| `processtype` | `DR` | Dedicate Repetititive Flow |
+| `processtype` | `JS` | Job Shop |
+| `processtype` | `MR` | Mixed Repetitive Flow |
+| `processtype` | `PL` | Plant |
+| `publishstatus` | `R` | Released |
+| `publishstatus` | `T` | Test |
+| `publishstatus` | `U` | Under Revision |
+| `publishstatus` | `V` | Void |
+| `workflowtype` | `M` | Maintain |
+| `workflowtype` | `Q` | Query Only |
+| `workflowtype` | `S` | Single Record |
+| `workflowtype` | `T` | Transaction |
 
 ## How it changes
 

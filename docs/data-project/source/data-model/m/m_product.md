@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.de3f62
+version: 2.de0e38
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -301,16 +301,16 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `PRODUCTTYPE` | `A` | Asset |
-| `PRODUCTTYPE` | `E` | Expense type |
-| `PRODUCTTYPE` | `I` | Item |
-| `PRODUCTTYPE` | `O` | Online |
-| `PRODUCTTYPE` | `R` | Resource |
-| `PRODUCTTYPE` | `S` | Service |
+| `producttype` | `A` | Asset |
+| `producttype` | `E` | Expense type |
+| `producttype` | `I` | Item |
+| `producttype` | `O` | Online |
+| `producttype` | `R` | Resource |
+| `producttype` | `S` | Service |
 
 ## How it changes
 

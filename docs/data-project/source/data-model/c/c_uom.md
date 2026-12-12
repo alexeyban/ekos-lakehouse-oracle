@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.2d7148
+version: 2.81d27a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -135,31 +135,31 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `UOMTYPE` | `AN` | Angle |
-| `UOMTYPE` | `AR` | Area |
-| `UOMTYPE` | `CU` | Currency |
-| `UOMTYPE` | `DE` | Density |
-| `UOMTYPE` | `DS` | Data Storage |
-| `UOMTYPE` | `DV` | Data Speed |
-| `UOMTYPE` | `EN` | Energy |
-| `UOMTYPE` | `FO` | Force |
-| `UOMTYPE` | `FR` | Frequency |
-| `UOMTYPE` | `KI` | Kitchen Measures |
-| `UOMTYPE` | `LE` | Length |
-| `UOMTYPE` | `OT` | Other |
-| `UOMTYPE` | `PO` | Power |
-| `UOMTYPE` | `PR` | Pressure |
-| `UOMTYPE` | `TE` | Temperature |
-| `UOMTYPE` | `TM` | Time |
-| `UOMTYPE` | `TO` | Torque |
-| `UOMTYPE` | `VD` | Volume Dry |
-| `UOMTYPE` | `VE` | Velocity |
-| `UOMTYPE` | `VL` | Volume Liquid |
-| `UOMTYPE` | `WE` | Weight |
+| `uomtype` | `AN` | Angle |
+| `uomtype` | `AR` | Area |
+| `uomtype` | `CU` | Currency |
+| `uomtype` | `DE` | Density |
+| `uomtype` | `DS` | Data Storage |
+| `uomtype` | `DV` | Data Speed |
+| `uomtype` | `EN` | Energy |
+| `uomtype` | `FO` | Force |
+| `uomtype` | `FR` | Frequency |
+| `uomtype` | `KI` | Kitchen Measures |
+| `uomtype` | `LE` | Length |
+| `uomtype` | `OT` | Other |
+| `uomtype` | `PO` | Power |
+| `uomtype` | `PR` | Pressure |
+| `uomtype` | `TE` | Temperature |
+| `uomtype` | `TM` | Time |
+| `uomtype` | `TO` | Torque |
+| `uomtype` | `VD` | Volume Dry |
+| `uomtype` | `VE` | Velocity |
+| `uomtype` | `VL` | Volume Liquid |
+| `uomtype` | `WE` | Weight |
 
 ## How it changes
 

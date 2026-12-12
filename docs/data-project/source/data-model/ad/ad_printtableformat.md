@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.b011d8
+version: 2.41d776
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -99,18 +99,18 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `HDRSTROKETYPE` | `2` | Dash-Dotted Line |
-| `HDRSTROKETYPE` | `D` | Dashed Line |
-| `HDRSTROKETYPE` | `S` | Solid Line |
-| `HDRSTROKETYPE` | `d` | Dotted Line |
-| `LINESTROKETYPE` | `2` | Dash-Dotted Line |
-| `LINESTROKETYPE` | `D` | Dashed Line |
-| `LINESTROKETYPE` | `S` | Solid Line |
-| `LINESTROKETYPE` | `d` | Dotted Line |
+| `hdrstroketype` | `2` | Dash-Dotted Line |
+| `hdrstroketype` | `D` | Dashed Line |
+| `hdrstroketype` | `S` | Solid Line |
+| `hdrstroketype` | `d` | Dotted Line |
+| `linestroketype` | `2` | Dash-Dotted Line |
+| `linestroketype` | `D` | Dashed Line |
+| `linestroketype` | `S` | Solid Line |
+| `linestroketype` | `d` | Dotted Line |
 
 ## How it changes
 

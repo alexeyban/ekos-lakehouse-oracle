@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.f62abb
+version: 2.bb4361
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -63,8 +63,8 @@ The fields a reader needs first, 14 of 52 columns; every column is on the [refer
 | money | Entered Amount | `assetamtentered` | Entered Amount |
 | dates | Document Date | `datedoc` | Date of the Document |
 | dates | Account Date | `dateacct` | Accounting Date |
-| status | Posting Type | `postingtype` | `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, and 1 more |
-| status | Source Type | `a_sourcetype` | `IMP` Imported, `INV` Invoice, `JRN` Journal Entry, `MAN` Manual, and 1 more |
+| codes | Posting Type | `postingtype` | `A` Actual, `B` Budget, `E` Commitment, `R` Reservation, and 1 more |
+| codes | Source Type | `a_sourcetype` | `IMP` Imported, `INV` Invoice, `JRN` Journal Entry, `MAN` Manual, and 1 more |
 
 5 yes/no flags (`Y`/`N`, booleans in silver): Processed (`processed`), Create Asset (`a_createasset`), Approved (`isapproved`), Process Now (`processing`), Posted (`posted`).
 

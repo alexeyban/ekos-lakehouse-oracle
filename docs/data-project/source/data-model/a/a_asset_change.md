@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.d22c75
+version: 2.9ca7a3
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -159,34 +159,34 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 4 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 4 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `A_DEPRECIATION_MANUAL_PERIOD` | `PR` | Period |
-| `A_DEPRECIATION_MANUAL_PERIOD` | `YR` | Yearly |
-| `A_REVAL_CAL_METHOD` | `DFT` | Default |
-| `A_REVAL_CAL_METHOD` | `IDF` | Inception to date |
-| `A_REVAL_CAL_METHOD` | `YBF` | Year Balances |
-| `CHANGETYPE` | `ADD` | Addition |
-| `CHANGETYPE` | `BAL` | Balance |
-| `CHANGETYPE` | `CRT` | Create |
-| `CHANGETYPE` | `DEP` | Depreciation |
-| `CHANGETYPE` | `DIS` | Disposal |
-| `CHANGETYPE` | `EXP` | Expense |
-| `CHANGETYPE` | `FOR` | Forecast |
-| `CHANGETYPE` | `IMP` | Import |
-| `CHANGETYPE` | `RVL` | Revaluation |
-| `CHANGETYPE` | `SET` | Setup |
-| `CHANGETYPE` | `SPL` | Split |
-| `CHANGETYPE` | `TRN` | Transfer |
-| `CHANGETYPE` | `UPD` | Update |
-| `CHANGETYPE` | `USE` | Usage |
-| `POSTINGTYPE` | `A` | Actual |
-| `POSTINGTYPE` | `B` | Budget |
-| `POSTINGTYPE` | `E` | Commitment |
-| `POSTINGTYPE` | `R` | Reservation |
-| `POSTINGTYPE` | `S` | Statistical |
+| `a_depreciation_manual_period` | `PR` | Period |
+| `a_depreciation_manual_period` | `YR` | Yearly |
+| `a_reval_cal_method` | `DFT` | Default |
+| `a_reval_cal_method` | `IDF` | Inception to date |
+| `a_reval_cal_method` | `YBF` | Year Balances |
+| `changetype` | `ADD` | Addition |
+| `changetype` | `BAL` | Balance |
+| `changetype` | `CRT` | Create |
+| `changetype` | `DEP` | Depreciation |
+| `changetype` | `DIS` | Disposal |
+| `changetype` | `EXP` | Expense |
+| `changetype` | `FOR` | Forecast |
+| `changetype` | `IMP` | Import |
+| `changetype` | `RVL` | Revaluation |
+| `changetype` | `SET` | Setup |
+| `changetype` | `SPL` | Split |
+| `changetype` | `TRN` | Transfer |
+| `changetype` | `UPD` | Update |
+| `changetype` | `USE` | Usage |
+| `postingtype` | `A` | Actual |
+| `postingtype` | `B` | Budget |
+| `postingtype` | `E` | Commitment |
+| `postingtype` | `R` | Reservation |
+| `postingtype` | `S` | Statistical |
 
 ## How it changes
 

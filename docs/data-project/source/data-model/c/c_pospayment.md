@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.93cb89
+version: 2.f51823
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -88,28 +88,28 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `CHECKSTATUS` | `C` | Charged |
-| `CHECKSTATUS` | `D` | Delayed |
-| `CHECKSTATUS` | `P` | Replaced |
-| `CHECKSTATUS` | `R` | Received |
-| `CHECKSTATUS` | `T` | Returned |
-| `CREDITCARDTYPE` | `A` | Amex |
-| `CREDITCARDTYPE` | `C` | ATM |
-| `CREDITCARDTYPE` | `D` | Diners |
-| `CREDITCARDTYPE` | `M` | MasterCard |
-| `CREDITCARDTYPE` | `N` | Discover |
-| `CREDITCARDTYPE` | `P` | Purchase Card |
-| `CREDITCARDTYPE` | `V` | Visa |
-| `TENDERTYPE` | `A` | Direct Deposit |
-| `TENDERTYPE` | `C` | Credit Card |
-| `TENDERTYPE` | `D` | Direct Debit |
-| `TENDERTYPE` | `K` | Check |
-| `TENDERTYPE` | `T` | Account |
-| `TENDERTYPE` | `X` | Cash |
+| `checkstatus` | `C` | Charged |
+| `checkstatus` | `D` | Delayed |
+| `checkstatus` | `P` | Replaced |
+| `checkstatus` | `R` | Received |
+| `checkstatus` | `T` | Returned |
+| `creditcardtype` | `A` | Amex |
+| `creditcardtype` | `C` | ATM |
+| `creditcardtype` | `D` | Diners |
+| `creditcardtype` | `M` | MasterCard |
+| `creditcardtype` | `N` | Discover |
+| `creditcardtype` | `P` | Purchase Card |
+| `creditcardtype` | `V` | Visa |
+| `tendertype` | `A` | Direct Deposit |
+| `tendertype` | `C` | Credit Card |
+| `tendertype` | `D` | Direct Debit |
+| `tendertype` | `K` | Check |
+| `tendertype` | `T` | Account |
+| `tendertype` | `X` | Cash |
 
 ## How it changes
 

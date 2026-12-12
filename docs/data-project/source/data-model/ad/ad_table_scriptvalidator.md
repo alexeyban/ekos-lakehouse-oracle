@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.644ca1
+version: 2.4eda17
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -67,35 +67,35 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `EVENTMODELVALIDATOR` | `DAAC` | Document After Reactivate |
-| `EVENTMODELVALIDATOR` | `DACL` | Document After Close |
-| `EVENTMODELVALIDATOR` | `DACO` | Document After Complete |
-| `EVENTMODELVALIDATOR` | `DAPO` | Document After Post |
-| `EVENTMODELVALIDATOR` | `DAPR` | Document After Prepare |
-| `EVENTMODELVALIDATOR` | `DARA` | Document After Reverse Accrual |
-| `EVENTMODELVALIDATOR` | `DARC` | Document After Reverse Correct |
-| `EVENTMODELVALIDATOR` | `DAVO` | Document After Void |
-| `EVENTMODELVALIDATOR` | `DBAC` | Document Before Reactivate |
-| `EVENTMODELVALIDATOR` | `DBCL` | Document Before Close |
-| `EVENTMODELVALIDATOR` | `DBCO` | Document Before Complete |
-| `EVENTMODELVALIDATOR` | `DBPO` | Document Before Post |
-| `EVENTMODELVALIDATOR` | `DBPR` | Document Before Prepare |
-| `EVENTMODELVALIDATOR` | `DBRA` | Document Before Reverse Accrual |
-| `EVENTMODELVALIDATOR` | `DBRC` | Document Before Reverse Correct |
-| `EVENTMODELVALIDATOR` | `DBVO` | Document Before Void |
-| `EVENTMODELVALIDATOR` | `TAC` | Table After Change |
-| `EVENTMODELVALIDATOR` | `TACR` | Table After Change Replication |
-| `EVENTMODELVALIDATOR` | `TAD` | Table After Delete |
-| `EVENTMODELVALIDATOR` | `TAN` | Table After New |
-| `EVENTMODELVALIDATOR` | `TANR` | Table After New Replication |
-| `EVENTMODELVALIDATOR` | `TBC` | Table Before Change |
-| `EVENTMODELVALIDATOR` | `TBD` | Table Before Delete |
-| `EVENTMODELVALIDATOR` | `TBDR` | Table Before Delete Replication |
-| `EVENTMODELVALIDATOR` | `TBN` | Table Before New |
+| `eventmodelvalidator` | `DAAC` | Document After Reactivate |
+| `eventmodelvalidator` | `DACL` | Document After Close |
+| `eventmodelvalidator` | `DACO` | Document After Complete |
+| `eventmodelvalidator` | `DAPO` | Document After Post |
+| `eventmodelvalidator` | `DAPR` | Document After Prepare |
+| `eventmodelvalidator` | `DARA` | Document After Reverse Accrual |
+| `eventmodelvalidator` | `DARC` | Document After Reverse Correct |
+| `eventmodelvalidator` | `DAVO` | Document After Void |
+| `eventmodelvalidator` | `DBAC` | Document Before Reactivate |
+| `eventmodelvalidator` | `DBCL` | Document Before Close |
+| `eventmodelvalidator` | `DBCO` | Document Before Complete |
+| `eventmodelvalidator` | `DBPO` | Document Before Post |
+| `eventmodelvalidator` | `DBPR` | Document Before Prepare |
+| `eventmodelvalidator` | `DBRA` | Document Before Reverse Accrual |
+| `eventmodelvalidator` | `DBRC` | Document Before Reverse Correct |
+| `eventmodelvalidator` | `DBVO` | Document Before Void |
+| `eventmodelvalidator` | `TAC` | Table After Change |
+| `eventmodelvalidator` | `TACR` | Table After Change Replication |
+| `eventmodelvalidator` | `TAD` | Table After Delete |
+| `eventmodelvalidator` | `TAN` | Table After New |
+| `eventmodelvalidator` | `TANR` | Table After New Replication |
+| `eventmodelvalidator` | `TBC` | Table Before Change |
+| `eventmodelvalidator` | `TBD` | Table Before Delete |
+| `eventmodelvalidator` | `TBDR` | Table Before Delete Replication |
+| `eventmodelvalidator` | `TBN` | Table Before New |
 
 ## How it changes
 

@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.7fdaa0
+version: 2.0f2952
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -250,19 +250,19 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `AUTHENTICATIONTYPE` | `AAS` | Application and SSO |
-| `AUTHENTICATIONTYPE` | `APO` | Application Only |
-| `AUTHENTICATIONTYPE` | `SSO` | SSO Only |
-| `AUTOARCHIVE` | `1` | All (Reports, Documents) |
-| `AUTOARCHIVE` | `2` | Documents |
-| `AUTOARCHIVE` | `3` | External Documents |
-| `AUTOARCHIVE` | `N` | None |
-| `MMPOLICY` | `F` | FiFo |
-| `MMPOLICY` | `L` | LiFo |
+| `authenticationtype` | `AAS` | Application and SSO |
+| `authenticationtype` | `APO` | Application Only |
+| `authenticationtype` | `SSO` | SSO Only |
+| `autoarchive` | `1` | All (Reports, Documents) |
+| `autoarchive` | `2` | Documents |
+| `autoarchive` | `3` | External Documents |
+| `autoarchive` | `N` | None |
+| `mmpolicy` | `F` | FiFo |
+| `mmpolicy` | `L` | LiFo |
 
 ## How it changes
 

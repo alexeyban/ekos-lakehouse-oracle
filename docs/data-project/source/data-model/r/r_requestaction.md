@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.8a59e2
+version: 2.98b9d0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -134,37 +134,37 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 6 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 6 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `CONFIDENTIALTYPE` | `A` | Public Information |
-| `CONFIDENTIALTYPE` | `C` | Partner Confidential |
-| `CONFIDENTIALTYPE` | `I` | Internal |
-| `CONFIDENTIALTYPE` | `P` | Private Information |
-| `ISESCALATED` | `N` | No |
-| `ISESCALATED` | `Y` | Yes |
-| `ISSELFSERVICE` | `N` | No |
-| `ISSELFSERVICE` | `Y` | Yes |
-| `PRIORITY` | `1` | Urgent |
-| `PRIORITY` | `3` | High |
-| `PRIORITY` | `5` | Medium |
-| `PRIORITY` | `7` | Low |
-| `PRIORITY` | `9` | Minor |
-| `PRIORITYUSER` | `1` | Urgent |
-| `PRIORITYUSER` | `3` | High |
-| `PRIORITYUSER` | `5` | Medium |
-| `PRIORITYUSER` | `7` | Low |
-| `PRIORITYUSER` | `9` | Minor |
-| `TASKSTATUS` | `0` | 0% Not Started |
-| `TASKSTATUS` | `2` | 20% Started |
-| `TASKSTATUS` | `4` | 40% Busy |
-| `TASKSTATUS` | `6` | 60% Good Progress |
-| `TASKSTATUS` | `8` | 80% Nearly Done |
-| `TASKSTATUS` | `9` | 90% Finishing |
-| `TASKSTATUS` | `A` | 95% Almost Done |
-| `TASKSTATUS` | `C` | 99% Cleaning up |
-| `TASKSTATUS` | `D` | 100% Complete |
+| `confidentialtype` | `A` | Public Information |
+| `confidentialtype` | `C` | Partner Confidential |
+| `confidentialtype` | `I` | Internal |
+| `confidentialtype` | `P` | Private Information |
+| `isescalated` | `N` | No |
+| `isescalated` | `Y` | Yes |
+| `isselfservice` | `N` | No |
+| `isselfservice` | `Y` | Yes |
+| `priority` | `1` | Urgent |
+| `priority` | `3` | High |
+| `priority` | `5` | Medium |
+| `priority` | `7` | Low |
+| `priority` | `9` | Minor |
+| `priorityuser` | `1` | Urgent |
+| `priorityuser` | `3` | High |
+| `priorityuser` | `5` | Medium |
+| `priorityuser` | `7` | Low |
+| `priorityuser` | `9` | Minor |
+| `taskstatus` | `0` | 0% Not Started |
+| `taskstatus` | `2` | 20% Started |
+| `taskstatus` | `4` | 40% Busy |
+| `taskstatus` | `6` | 60% Good Progress |
+| `taskstatus` | `8` | 80% Nearly Done |
+| `taskstatus` | `9` | 90% Finishing |
+| `taskstatus` | `A` | 95% Almost Done |
+| `taskstatus` | `C` | 99% Cleaning up |
+| `taskstatus` | `D` | 100% Complete |
 
 ## How it changes
 

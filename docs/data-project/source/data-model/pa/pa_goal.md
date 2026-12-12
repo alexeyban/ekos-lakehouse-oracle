@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.1e8cb0
+version: 2.a17306
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -95,28 +95,28 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `CHARTTYPE` | `AC` | Area Chart |
-| `CHARTTYPE` | `BC` | Bar Chart |
-| `CHARTTYPE` | `LC` | Line Chart |
-| `CHARTTYPE` | `PC` | Pie Chart |
-| `CHARTTYPE` | `RC` | Ring Chart |
-| `CHARTTYPE` | `WC` | Waterfall Chart |
-| `MEASUREDISPLAY` | `0` | Total |
-| `MEASUREDISPLAY` | `1` | Year |
-| `MEASUREDISPLAY` | `3` | Quarter |
-| `MEASUREDISPLAY` | `5` | Month |
-| `MEASUREDISPLAY` | `7` | Week |
-| `MEASUREDISPLAY` | `8` | Day |
-| `MEASURESCOPE` | `0` | Total |
-| `MEASURESCOPE` | `1` | Year |
-| `MEASURESCOPE` | `3` | Quarter |
-| `MEASURESCOPE` | `5` | Month |
-| `MEASURESCOPE` | `7` | Week |
-| `MEASURESCOPE` | `8` | Day |
+| `charttype` | `AC` | Area Chart |
+| `charttype` | `BC` | Bar Chart |
+| `charttype` | `LC` | Line Chart |
+| `charttype` | `PC` | Pie Chart |
+| `charttype` | `RC` | Ring Chart |
+| `charttype` | `WC` | Waterfall Chart |
+| `measuredisplay` | `0` | Total |
+| `measuredisplay` | `1` | Year |
+| `measuredisplay` | `3` | Quarter |
+| `measuredisplay` | `5` | Month |
+| `measuredisplay` | `7` | Week |
+| `measuredisplay` | `8` | Day |
+| `measurescope` | `0` | Total |
+| `measurescope` | `1` | Year |
+| `measurescope` | `3` | Quarter |
+| `measurescope` | `5` | Month |
+| `measurescope` | `7` | Week |
+| `measurescope` | `8` | Day |
 
 ## How it changes
 

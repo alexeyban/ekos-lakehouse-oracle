@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.110b57
+version: 2.3b4fd1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -195,22 +195,22 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `PROJECTCATEGORY` | `A` | Asset Project |
-| `PROJECTCATEGORY` | `N` | General |
-| `PROJECTCATEGORY` | `S` | Service (Charge) Project |
-| `PROJECTCATEGORY` | `W` | Work Order (Job) |
-| `PROJECTLINELEVEL` | `A` | Phase |
-| `PROJECTLINELEVEL` | `P` | Project |
-| `PROJECTLINELEVEL` | `T` | Task |
-| `PROJINVOICERULE` | `-` | None |
-| `PROJINVOICERULE` | `C` | Committed Amount |
-| `PROJINVOICERULE` | `P` | Product  Quantity |
-| `PROJINVOICERULE` | `T` | Time&amp;Material |
-| `PROJINVOICERULE` | `c` | Time&amp;Material max Committed |
+| `projectcategory` | `A` | Asset Project |
+| `projectcategory` | `N` | General |
+| `projectcategory` | `S` | Service (Charge) Project |
+| `projectcategory` | `W` | Work Order (Job) |
+| `projectlinelevel` | `A` | Phase |
+| `projectlinelevel` | `P` | Project |
+| `projectlinelevel` | `T` | Task |
+| `projinvoicerule` | `-` | None |
+| `projinvoicerule` | `C` | Committed Amount |
+| `projinvoicerule` | `P` | Product  Quantity |
+| `projinvoicerule` | `T` | Time&amp;Material |
+| `projinvoicerule` | `c` | Time&amp;Material max Committed |
 
 ## How it changes
 

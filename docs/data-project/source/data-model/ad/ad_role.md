@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.e73a50
+version: 2.9e197a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -189,28 +189,28 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `PREFERENCETYPE` | `C` | Client |
-| `PREFERENCETYPE` | `N` | None |
-| `PREFERENCETYPE` | `O` | Organization |
-| `PREFERENCETYPE` | `U` | User |
-| `ROLETYPE` | `E1` | External App 1 |
-| `ROLETYPE` | `E2` | External App 2 |
-| `ROLETYPE` | `E3` | External App 3 |
-| `ROLETYPE` | `E4` | External App 4 |
-| `ROLETYPE` | `E5` | External App 5 |
-| `ROLETYPE` | `MO` | Mobile |
-| `ROLETYPE` | `SS` | System Support |
-| `ROLETYPE` | `SW` | Swing |
-| `ROLETYPE` | `WS` | WebService |
-| `ROLETYPE` | `ZK` | WebUI |
-| `USERLEVEL` | `  O` | Organization |
-| `USERLEVEL` | ` C ` | Client |
-| `USERLEVEL` | ` CO` | Client+Organization |
-| `USERLEVEL` | `S  ` | System |
+| `preferencetype` | `C` | Client |
+| `preferencetype` | `N` | None |
+| `preferencetype` | `O` | Organization |
+| `preferencetype` | `U` | User |
+| `roletype` | `E1` | External App 1 |
+| `roletype` | `E2` | External App 2 |
+| `roletype` | `E3` | External App 3 |
+| `roletype` | `E4` | External App 4 |
+| `roletype` | `E5` | External App 5 |
+| `roletype` | `MO` | Mobile |
+| `roletype` | `SS` | System Support |
+| `roletype` | `SW` | Swing |
+| `roletype` | `WS` | WebService |
+| `roletype` | `ZK` | WebUI |
+| `userlevel` | `  O` | Organization |
+| `userlevel` | ` C ` | Client |
+| `userlevel` | ` CO` | Client+Organization |
+| `userlevel` | `S  ` | System |
 
 ## How it changes
 

@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.f1f854
+version: 2.958ee6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -181,37 +181,37 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 5 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 5 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `COMMITMENTTYPE` | `A` | PO/SO Commitment &amp; Reservation |
-| `COMMITMENTTYPE` | `B` | PO Commitment &amp; Reservation |
-| `COMMITMENTTYPE` | `C` | PO Commitment only |
-| `COMMITMENTTYPE` | `N` | None |
-| `COMMITMENTTYPE` | `O` | PO/SO Commitment |
-| `COMMITMENTTYPE` | `S` | SO Commitment only |
-| `COSTINGLEVEL` | `B` | Batch/Lot |
-| `COSTINGLEVEL` | `C` | Client |
-| `COSTINGLEVEL` | `O` | Organization |
-| `COSTINGMETHOD` | `A` | Average PO |
-| `COSTINGMETHOD` | `F` | Fifo |
-| `COSTINGMETHOD` | `I` | Average Invoice |
-| `COSTINGMETHOD` | `L` | Lifo |
-| `COSTINGMETHOD` | `S` | Standard Costing |
-| `COSTINGMETHOD` | `U` | User Defined |
-| `COSTINGMETHOD` | `i` | Last Invoice |
-| `COSTINGMETHOD` | `p` | Last PO Price |
-| `COSTINGMETHOD` | `x` | _ |
-| `GAAP` | `DE` | German HGB |
-| `GAAP` | `FR` | French Accounting Standard |
-| `GAAP` | `UN` | International GAAP |
-| `GAAP` | `US` | US GAAP |
-| `GAAP` | `XX` | Custom Accounting Rules |
-| `TAXCORRECTIONTYPE` | `B` | Write-off and Discount |
-| `TAXCORRECTIONTYPE` | `D` | Discount only |
-| `TAXCORRECTIONTYPE` | `N` | None |
-| `TAXCORRECTIONTYPE` | `W` | Write-off only |
+| `commitmenttype` | `A` | PO/SO Commitment &amp; Reservation |
+| `commitmenttype` | `B` | PO Commitment &amp; Reservation |
+| `commitmenttype` | `C` | PO Commitment only |
+| `commitmenttype` | `N` | None |
+| `commitmenttype` | `O` | PO/SO Commitment |
+| `commitmenttype` | `S` | SO Commitment only |
+| `costinglevel` | `B` | Batch/Lot |
+| `costinglevel` | `C` | Client |
+| `costinglevel` | `O` | Organization |
+| `costingmethod` | `A` | Average PO |
+| `costingmethod` | `F` | Fifo |
+| `costingmethod` | `I` | Average Invoice |
+| `costingmethod` | `L` | Lifo |
+| `costingmethod` | `S` | Standard Costing |
+| `costingmethod` | `U` | User Defined |
+| `costingmethod` | `i` | Last Invoice |
+| `costingmethod` | `p` | Last PO Price |
+| `costingmethod` | `x` | _ |
+| `gaap` | `DE` | German HGB |
+| `gaap` | `FR` | French Accounting Standard |
+| `gaap` | `UN` | International GAAP |
+| `gaap` | `US` | US GAAP |
+| `gaap` | `XX` | Custom Accounting Rules |
+| `taxcorrectiontype` | `B` | Write-off and Discount |
+| `taxcorrectiontype` | `D` | Discount only |
+| `taxcorrectiontype` | `N` | None |
+| `taxcorrectiontype` | `W` | Write-off only |
 
 ## How it changes
 

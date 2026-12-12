@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.d21b89
+version: 2.aa81c1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -40,8 +40,8 @@ The fields a reader needs first, 12 of 25 columns; every column is on the [refer
 | refers to | UOM | `c_uom_id` | → C uom |
 | dates | Valid from | `validfrom` | Valid from including this date (first day) |
 | dates | Valid to | `validto` | Valid to including this date (last day) |
-| status | BOM Type | `bomtype` | `A` Current Active, `C` Product Configure, `F` Future, `K` Make-To-Kit, and 5 more |
-| status | BOM Use | `bomuse` | `A` Master, `E` Engineering, `M` Manufacturing, `P` Planning, and 1 more |
+| codes | BOM Type | `bomtype` | `A` Current Active, `C` Product Configure, `F` Future, `K` Make-To-Kit, and 5 more |
+| codes | BOM Use | `bomuse` | `A` Master, `E` Engineering, `M` Manufacturing, `P` Planning, and 1 more |
 
 1 yes/no flags (`Y`/`N`, booleans in silver): Process Now (`processing`).
 

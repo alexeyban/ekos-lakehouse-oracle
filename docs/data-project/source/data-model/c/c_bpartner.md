@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.bb6f7e
+version: 2.cef1f0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -290,47 +290,47 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 7 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 7 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `DELIVERYRULE` | `A` | Availability |
-| `DELIVERYRULE` | `F` | Force |
-| `DELIVERYRULE` | `L` | Complete Line |
-| `DELIVERYRULE` | `M` | Manual |
-| `DELIVERYRULE` | `O` | Complete Order |
-| `DELIVERYRULE` | `R` | After Payment |
-| `DELIVERYVIARULE` | `D` | Delivery |
-| `DELIVERYVIARULE` | `P` | Pickup |
-| `DELIVERYVIARULE` | `S` | Shipper |
-| `FREIGHTCOSTRULE` | `C` | Calculated |
-| `FREIGHTCOSTRULE` | `F` | Fix price |
-| `FREIGHTCOSTRULE` | `I` | Freight included |
-| `FREIGHTCOSTRULE` | `L` | Line |
-| `FREIGHTCOSTRULE` | `U` | Customer Account |
-| `INVOICERULE` | `D` | After Delivery |
-| `INVOICERULE` | `I` | Immediate |
-| `INVOICERULE` | `O` | After Order delivered |
-| `INVOICERULE` | `S` | Customer Schedule after Delivery |
-| `PAYMENTRULE` | `B` | Cash |
-| `PAYMENTRULE` | `D` | Direct Debit |
-| `PAYMENTRULE` | `K` | Credit Card |
-| `PAYMENTRULE` | `M` | Mixed POS Payment |
-| `PAYMENTRULE` | `P` | On Credit |
-| `PAYMENTRULE` | `S` | Check |
-| `PAYMENTRULE` | `T` | Direct Deposit |
-| `PAYMENTRULEPO` | `B` | Cash |
-| `PAYMENTRULEPO` | `D` | Direct Debit |
-| `PAYMENTRULEPO` | `K` | Credit Card |
-| `PAYMENTRULEPO` | `M` | Mixed POS Payment |
-| `PAYMENTRULEPO` | `P` | On Credit |
-| `PAYMENTRULEPO` | `S` | Check |
-| `PAYMENTRULEPO` | `T` | Direct Deposit |
-| `SOCREDITSTATUS` | `H` | Credit Hold |
-| `SOCREDITSTATUS` | `O` | Credit OK |
-| `SOCREDITSTATUS` | `S` | Credit Stop |
-| `SOCREDITSTATUS` | `W` | Credit Watch |
-| `SOCREDITSTATUS` | `X` | No Credit Check |
+| `deliveryrule` | `A` | Availability |
+| `deliveryrule` | `F` | Force |
+| `deliveryrule` | `L` | Complete Line |
+| `deliveryrule` | `M` | Manual |
+| `deliveryrule` | `O` | Complete Order |
+| `deliveryrule` | `R` | After Payment |
+| `deliveryviarule` | `D` | Delivery |
+| `deliveryviarule` | `P` | Pickup |
+| `deliveryviarule` | `S` | Shipper |
+| `freightcostrule` | `C` | Calculated |
+| `freightcostrule` | `F` | Fix price |
+| `freightcostrule` | `I` | Freight included |
+| `freightcostrule` | `L` | Line |
+| `freightcostrule` | `U` | Customer Account |
+| `invoicerule` | `D` | After Delivery |
+| `invoicerule` | `I` | Immediate |
+| `invoicerule` | `O` | After Order delivered |
+| `invoicerule` | `S` | Customer Schedule after Delivery |
+| `paymentrule` | `B` | Cash |
+| `paymentrule` | `D` | Direct Debit |
+| `paymentrule` | `K` | Credit Card |
+| `paymentrule` | `M` | Mixed POS Payment |
+| `paymentrule` | `P` | On Credit |
+| `paymentrule` | `S` | Check |
+| `paymentrule` | `T` | Direct Deposit |
+| `paymentrulepo` | `B` | Cash |
+| `paymentrulepo` | `D` | Direct Debit |
+| `paymentrulepo` | `K` | Credit Card |
+| `paymentrulepo` | `M` | Mixed POS Payment |
+| `paymentrulepo` | `P` | On Credit |
+| `paymentrulepo` | `S` | Check |
+| `paymentrulepo` | `T` | Direct Deposit |
+| `socreditstatus` | `H` | Credit Hold |
+| `socreditstatus` | `O` | Credit OK |
+| `socreditstatus` | `S` | Credit Stop |
+| `socreditstatus` | `W` | Credit Watch |
+| `socreditstatus` | `X` | No Credit Check |
 
 ## How it changes
 

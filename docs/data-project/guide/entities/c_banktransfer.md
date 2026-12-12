@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.6bd626
+version: 2.2b2b36
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -62,9 +62,9 @@ The fields a reader needs first, 14 of 34 columns; every column is on the [refer
 | money | Rate | `rate` | Rate or Tax or Exchange |
 | dates | Payment date | `paydate` | Date Payment made |
 | dates | Account Date | `dateacct` | Accounting Date |
-| status | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
-| status | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
-| status | From Tender Type | `from_tendertype` | `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, and 2 more |
+| codes | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
+| codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
+| codes | From Tender Type | `from_tendertype` | `A` Direct Deposit, `C` Credit Card, `D` Direct Debit, `K` Check, and 2 more |
 
 3 yes/no flags (`Y`/`N`, booleans in silver): Processed (`processed`), Process Now (`processing`), Override Currency Conversion Rate (`isoverridecurrencyrate`).
 

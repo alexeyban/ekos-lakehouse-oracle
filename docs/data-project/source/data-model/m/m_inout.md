@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.3a1d37
+version: 2.752a45
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -187,90 +187,90 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 10 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 10 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `DELIVERYRULE` | `A` | Availability |
-| `DELIVERYRULE` | `F` | Force |
-| `DELIVERYRULE` | `L` | Complete Line |
-| `DELIVERYRULE` | `M` | Manual |
-| `DELIVERYRULE` | `O` | Complete Order |
-| `DELIVERYRULE` | `R` | After Payment |
-| `DELIVERYVIARULE` | `D` | Delivery |
-| `DELIVERYVIARULE` | `P` | Pickup |
-| `DELIVERYVIARULE` | `S` | Shipper |
-| `DOCACTION` | `--` | &lt;None&gt; |
-| `DOCACTION` | `AP` | Approve |
-| `DOCACTION` | `CL` | Close |
-| `DOCACTION` | `CO` | Complete |
-| `DOCACTION` | `IN` | Invalidate |
-| `DOCACTION` | `PO` | Post |
-| `DOCACTION` | `PR` | Prepare |
-| `DOCACTION` | `RA` | Reverse - Accrual |
-| `DOCACTION` | `RC` | Reverse - Correct |
-| `DOCACTION` | `RE` | Re-activate |
-| `DOCACTION` | `RJ` | Reject |
-| `DOCACTION` | `VO` | Void |
-| `DOCACTION` | `WC` | Wait Complete |
-| `DOCACTION` | `XL` | Unlock |
-| `DOCSTATUS` | `??` | Unknown |
-| `DOCSTATUS` | `AP` | Approved |
-| `DOCSTATUS` | `CL` | Closed |
-| `DOCSTATUS` | `CO` | Completed |
-| `DOCSTATUS` | `DR` | Drafted |
-| `DOCSTATUS` | `IN` | Invalid |
-| `DOCSTATUS` | `IP` | In Progress |
-| `DOCSTATUS` | `NA` | Not Approved |
-| `DOCSTATUS` | `RE` | Reversed |
-| `DOCSTATUS` | `VO` | Voided |
-| `DOCSTATUS` | `WC` | Waiting Confirmation |
-| `DOCSTATUS` | `WP` | Waiting Payment |
-| `FOB` | `A_DFOBO` | FOB Origin |
-| `FOB` | `B_EXW` | Ex Works |
-| `FOB` | `CFR` | CFR - Cost and Freight |
-| `FOB` | `CIF` | CIF - Cost, Insurance, and Freight (FedEx) |
-| `FOB` | `CIP` | CIP - Carriage and Insurance Paid To (FedEx) |
-| `FOB` | `CPT` | CPT - Carriage Paid To |
-| `FOB` | `DAF` | DAF - Delivered at Frontier |
-| `FOB` | `DDP` | DDP - Delivered Duty Paid (FedEx) |
-| `FOB` | `DDU` | DDU - Delivered Duty Unpaid (FedEx) |
-| `FOB` | `DEQ` | DEQ - Delivered Ex Quay |
-| `FOB` | `DES` | DES - Delivered Ex Ship |
-| `FOB` | `DFOBD` | Domestic FOB Destination |
-| `FOB` | `EXW` | EXW - Ex Works (FedEx) |
-| `FOB` | `FAS` | FAS - Free Alongside Ship |
-| `FOB` | `FCA` | FCA - Free Carrier (FedEx) |
-| `FOB` | `FOB` | FOB - Free on Board (FedEx) |
-| `FREIGHTCHARGES` | `A_Col` | Collect |
-| `FREIGHTCHARGES` | `B_3P` | 3rd Party |
-| `FREIGHTCHARGES` | `C_Con` | Consignee |
-| `FREIGHTCHARGES` | `D_PP` | Prepaid |
-| `FREIGHTCHARGES` | `E_PPB` | Prepaid and Bill |
-| `FREIGHTCOSTRULE` | `C` | Calculated |
-| `FREIGHTCOSTRULE` | `F` | Fix price |
-| `FREIGHTCOSTRULE` | `I` | Freight included |
-| `FREIGHTCOSTRULE` | `L` | Line |
-| `FREIGHTCOSTRULE` | `U` | Customer Account |
-| `INSURANCE` | `1` | Insure |
-| `INSURANCE` | `2` | Do Not Insure |
-| `MOVEMENTTYPE` | `C+` | Customer Returns |
-| `MOVEMENTTYPE` | `C-` | Customer Shipment |
-| `MOVEMENTTYPE` | `I+` | Inventory In |
-| `MOVEMENTTYPE` | `I-` | Inventory Out |
-| `MOVEMENTTYPE` | `M+` | Movement To |
-| `MOVEMENTTYPE` | `M-` | Movement From |
-| `MOVEMENTTYPE` | `P+` | Production + |
-| `MOVEMENTTYPE` | `P-` | Production - |
-| `MOVEMENTTYPE` | `V+` | Vendor Receipts |
-| `MOVEMENTTYPE` | `V-` | Vendor Returns |
-| `MOVEMENTTYPE` | `W+` | Work Order + |
-| `MOVEMENTTYPE` | `W-` | Work Order - |
-| `PRIORITYRULE` | `1` | Urgent |
-| `PRIORITYRULE` | `3` | High |
-| `PRIORITYRULE` | `5` | Medium |
-| `PRIORITYRULE` | `7` | Low |
-| `PRIORITYRULE` | `9` | Minor |
+| `deliveryrule` | `A` | Availability |
+| `deliveryrule` | `F` | Force |
+| `deliveryrule` | `L` | Complete Line |
+| `deliveryrule` | `M` | Manual |
+| `deliveryrule` | `O` | Complete Order |
+| `deliveryrule` | `R` | After Payment |
+| `deliveryviarule` | `D` | Delivery |
+| `deliveryviarule` | `P` | Pickup |
+| `deliveryviarule` | `S` | Shipper |
+| `docaction` | `--` | &lt;None&gt; |
+| `docaction` | `AP` | Approve |
+| `docaction` | `CL` | Close |
+| `docaction` | `CO` | Complete |
+| `docaction` | `IN` | Invalidate |
+| `docaction` | `PO` | Post |
+| `docaction` | `PR` | Prepare |
+| `docaction` | `RA` | Reverse - Accrual |
+| `docaction` | `RC` | Reverse - Correct |
+| `docaction` | `RE` | Re-activate |
+| `docaction` | `RJ` | Reject |
+| `docaction` | `VO` | Void |
+| `docaction` | `WC` | Wait Complete |
+| `docaction` | `XL` | Unlock |
+| `docstatus` | `??` | Unknown |
+| `docstatus` | `AP` | Approved |
+| `docstatus` | `CL` | Closed |
+| `docstatus` | `CO` | Completed |
+| `docstatus` | `DR` | Drafted |
+| `docstatus` | `IN` | Invalid |
+| `docstatus` | `IP` | In Progress |
+| `docstatus` | `NA` | Not Approved |
+| `docstatus` | `RE` | Reversed |
+| `docstatus` | `VO` | Voided |
+| `docstatus` | `WC` | Waiting Confirmation |
+| `docstatus` | `WP` | Waiting Payment |
+| `fob` | `A_DFOBO` | FOB Origin |
+| `fob` | `B_EXW` | Ex Works |
+| `fob` | `CFR` | CFR - Cost and Freight |
+| `fob` | `CIF` | CIF - Cost, Insurance, and Freight (FedEx) |
+| `fob` | `CIP` | CIP - Carriage and Insurance Paid To (FedEx) |
+| `fob` | `CPT` | CPT - Carriage Paid To |
+| `fob` | `DAF` | DAF - Delivered at Frontier |
+| `fob` | `DDP` | DDP - Delivered Duty Paid (FedEx) |
+| `fob` | `DDU` | DDU - Delivered Duty Unpaid (FedEx) |
+| `fob` | `DEQ` | DEQ - Delivered Ex Quay |
+| `fob` | `DES` | DES - Delivered Ex Ship |
+| `fob` | `DFOBD` | Domestic FOB Destination |
+| `fob` | `EXW` | EXW - Ex Works (FedEx) |
+| `fob` | `FAS` | FAS - Free Alongside Ship |
+| `fob` | `FCA` | FCA - Free Carrier (FedEx) |
+| `fob` | `FOB` | FOB - Free on Board (FedEx) |
+| `freightcharges` | `A_Col` | Collect |
+| `freightcharges` | `B_3P` | 3rd Party |
+| `freightcharges` | `C_Con` | Consignee |
+| `freightcharges` | `D_PP` | Prepaid |
+| `freightcharges` | `E_PPB` | Prepaid and Bill |
+| `freightcostrule` | `C` | Calculated |
+| `freightcostrule` | `F` | Fix price |
+| `freightcostrule` | `I` | Freight included |
+| `freightcostrule` | `L` | Line |
+| `freightcostrule` | `U` | Customer Account |
+| `insurance` | `1` | Insure |
+| `insurance` | `2` | Do Not Insure |
+| `movementtype` | `C+` | Customer Returns |
+| `movementtype` | `C-` | Customer Shipment |
+| `movementtype` | `I+` | Inventory In |
+| `movementtype` | `I-` | Inventory Out |
+| `movementtype` | `M+` | Movement To |
+| `movementtype` | `M-` | Movement From |
+| `movementtype` | `P+` | Production + |
+| `movementtype` | `P-` | Production - |
+| `movementtype` | `V+` | Vendor Receipts |
+| `movementtype` | `V-` | Vendor Returns |
+| `movementtype` | `W+` | Work Order + |
+| `movementtype` | `W-` | Work Order - |
+| `priorityrule` | `1` | Urgent |
+| `priorityrule` | `3` | High |
+| `priorityrule` | `5` | Medium |
+| `priorityrule` | `7` | Low |
+| `priorityrule` | `9` | Minor |
 
 ## How it changes
 

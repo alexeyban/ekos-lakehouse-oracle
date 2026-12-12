@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.dfdda2
+version: 2.4ebce8
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -83,24 +83,24 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `FREQUENCYTYPE` | `D` | Day |
-| `FREQUENCYTYPE` | `H` | Hour |
-| `FREQUENCYTYPE` | `M` | Minute |
-| `SCHEDULETYPE` | `C` | Cron Scheduling Pattern |
-| `SCHEDULETYPE` | `F` | Frequency |
-| `SCHEDULETYPE` | `M` | Month Day |
-| `SCHEDULETYPE` | `W` | Week Day |
-| `WEEKDAY` | `1` | Monday |
-| `WEEKDAY` | `2` | Tuesday |
-| `WEEKDAY` | `3` | Wednesday |
-| `WEEKDAY` | `4` | Thursday |
-| `WEEKDAY` | `5` | Friday |
-| `WEEKDAY` | `6` | Saturday |
-| `WEEKDAY` | `7` | Sunday |
+| `frequencytype` | `D` | Day |
+| `frequencytype` | `H` | Hour |
+| `frequencytype` | `M` | Minute |
+| `scheduletype` | `C` | Cron Scheduling Pattern |
+| `scheduletype` | `F` | Frequency |
+| `scheduletype` | `M` | Month Day |
+| `scheduletype` | `W` | Week Day |
+| `weekday` | `1` | Monday |
+| `weekday` | `2` | Tuesday |
+| `weekday` | `3` | Wednesday |
+| `weekday` | `4` | Thursday |
+| `weekday` | `5` | Friday |
+| `weekday` | `6` | Saturday |
+| `weekday` | `7` | Sunday |
 
 ## How it changes
 

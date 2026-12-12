@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.f4cb3a
+version: 2.b1bfdc
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -90,29 +90,29 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `CHARTORIENTATION` | `H` | Horizontal |
-| `CHARTORIENTATION` | `V` | Vertical |
-| `CHARTTYPE` | `AC` | Area Chart |
-| `CHARTTYPE` | `AS` | Stacked Area Chart |
-| `CHARTTYPE` | `B3` | 3D Bar Chart |
-| `CHARTTYPE` | `B4` | 3D Stacked Bar Chart |
-| `CHARTTYPE` | `BC` | Bar Chart |
-| `CHARTTYPE` | `BS` | Stacked Bar Chart |
-| `CHARTTYPE` | `L3` | 3D Line Chart |
-| `CHARTTYPE` | `LC` | Line Chart |
-| `CHARTTYPE` | `P3` | 3D Pie Chart |
-| `CHARTTYPE` | `PC` | Pie Chart |
-| `CHARTTYPE` | `RC` | Ring Chart |
-| `CHARTTYPE` | `WC` | Waterfall Chart |
-| `TIMEUNIT` | `D` | Day |
-| `TIMEUNIT` | `M` | Month |
-| `TIMEUNIT` | `Q` | Quarter |
-| `TIMEUNIT` | `W` | Week |
-| `TIMEUNIT` | `Y` | Year |
+| `chartorientation` | `H` | Horizontal |
+| `chartorientation` | `V` | Vertical |
+| `charttype` | `AC` | Area Chart |
+| `charttype` | `AS` | Stacked Area Chart |
+| `charttype` | `B3` | 3D Bar Chart |
+| `charttype` | `B4` | 3D Stacked Bar Chart |
+| `charttype` | `BC` | Bar Chart |
+| `charttype` | `BS` | Stacked Bar Chart |
+| `charttype` | `L3` | 3D Line Chart |
+| `charttype` | `LC` | Line Chart |
+| `charttype` | `P3` | 3D Pie Chart |
+| `charttype` | `PC` | Pie Chart |
+| `charttype` | `RC` | Ring Chart |
+| `charttype` | `WC` | Waterfall Chart |
+| `timeunit` | `D` | Day |
+| `timeunit` | `M` | Month |
+| `timeunit` | `Q` | Quarter |
+| `timeunit` | `W` | Week |
+| `timeunit` | `Y` | Year |
 
 ## How it changes
 

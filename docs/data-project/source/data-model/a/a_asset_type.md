@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.a88d81
+version: 2.37a113
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -73,25 +73,25 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 3 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 3 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `ISDEPRECIABLE` | `NX` | No |
-| `ISDEPRECIABLE` | `XN` | - / Default No |
-| `ISDEPRECIABLE` | `XX` | - |
-| `ISDEPRECIABLE` | `XY` | - / Default Yes |
-| `ISDEPRECIABLE` | `YX` | Yes |
-| `ISINPOSESSION` | `NX` | No |
-| `ISINPOSESSION` | `XN` | - / Default No |
-| `ISINPOSESSION` | `XX` | - |
-| `ISINPOSESSION` | `XY` | - / Default Yes |
-| `ISINPOSESSION` | `YX` | Yes |
-| `ISOWNED` | `NX` | No |
-| `ISOWNED` | `XN` | - / Default No |
-| `ISOWNED` | `XX` | - |
-| `ISOWNED` | `XY` | - / Default Yes |
-| `ISOWNED` | `YX` | Yes |
+| `isdepreciable` | `NX` | No |
+| `isdepreciable` | `XN` | - / Default No |
+| `isdepreciable` | `XX` | - |
+| `isdepreciable` | `XY` | - / Default Yes |
+| `isdepreciable` | `YX` | Yes |
+| `isinposession` | `NX` | No |
+| `isinposession` | `XN` | - / Default No |
+| `isinposession` | `XX` | - |
+| `isinposession` | `XY` | - / Default Yes |
+| `isinposession` | `YX` | Yes |
+| `isowned` | `NX` | No |
+| `isowned` | `XN` | - / Default No |
+| `isowned` | `XX` | - |
+| `isowned` | `XY` | - / Default Yes |
+| `isowned` | `YX` | Yes |
 
 ## How it changes
 

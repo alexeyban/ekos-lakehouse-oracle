@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.11e05e
+version: 2.668a24
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -36,7 +36,7 @@ The fields a reader needs first, 7 of 19 columns; every column is on the [refere
 | refers to | Asset Group | `a_asset_group_id` | → A asset group |
 | refers to | Print Color | `ad_printcolor_id` | → Ad printcolor |
 | refers to | Parent Product Category | `m_product_category_parent_id` | → M product category |
-| status | Material Policy | `mmpolicy` | `F` FiFo, `L` LiFo |
+| codes | Material Policy | `mmpolicy` | `F` FiFo, `L` LiFo |
 
 2 yes/no flags (`Y`/`N`, booleans in silver): Default (`isdefault`), Self-Service (`isselfservice`).
 

@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.5053b7
+version: 2.42e089
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -91,19 +91,19 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `MEASUREDATATYPE` | `S` | Status Qty/Amount |
-| `MEASUREDATATYPE` | `T` | Qty/Amount in Time |
-| `MEASURETYPE` | `A` | Achievements |
-| `MEASURETYPE` | `C` | Calculated |
-| `MEASURETYPE` | `M` | Manual |
-| `MEASURETYPE` | `P` | Project |
-| `MEASURETYPE` | `Q` | Request |
-| `MEASURETYPE` | `R` | Ratio |
-| `MEASURETYPE` | `U` | User defined |
+| `measuredatatype` | `S` | Status Qty/Amount |
+| `measuredatatype` | `T` | Qty/Amount in Time |
+| `measuretype` | `A` | Achievements |
+| `measuretype` | `C` | Calculated |
+| `measuretype` | `M` | Manual |
+| `measuretype` | `P` | Project |
+| `measuretype` | `Q` | Request |
+| `measuretype` | `R` | Ratio |
+| `measuretype` | `U` | User defined |
 
 ## How it changes
 

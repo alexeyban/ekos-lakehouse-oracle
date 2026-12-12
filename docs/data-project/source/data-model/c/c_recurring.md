@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.55f81c
+version: 2.60fa5e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -93,19 +93,19 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `FREQUENCYTYPE` | `D` | Daily |
-| `FREQUENCYTYPE` | `M` | Monthly |
-| `FREQUENCYTYPE` | `Q` | Quarterly |
-| `FREQUENCYTYPE` | `W` | Weekly |
-| `RECURRINGTYPE` | `G` | GL Journal |
-| `RECURRINGTYPE` | `I` | Invoice |
-| `RECURRINGTYPE` | `J` | Project |
-| `RECURRINGTYPE` | `O` | Order |
-| `RECURRINGTYPE` | `P` | Payment |
+| `frequencytype` | `D` | Daily |
+| `frequencytype` | `M` | Monthly |
+| `frequencytype` | `Q` | Quarterly |
+| `frequencytype` | `W` | Weekly |
+| `recurringtype` | `G` | GL Journal |
+| `recurringtype` | `I` | Invoice |
+| `recurringtype` | `J` | Project |
+| `recurringtype` | `O` | Order |
+| `recurringtype` | `P` | Payment |
 
 ## How it changes
 

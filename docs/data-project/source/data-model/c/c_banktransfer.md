@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.ec8472
+version: 2.7ffbe4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -106,48 +106,48 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 4 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 4 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `DOCACTION` | `--` | &lt;None&gt; |
-| `DOCACTION` | `AP` | Approve |
-| `DOCACTION` | `CL` | Close |
-| `DOCACTION` | `CO` | Complete |
-| `DOCACTION` | `IN` | Invalidate |
-| `DOCACTION` | `PO` | Post |
-| `DOCACTION` | `PR` | Prepare |
-| `DOCACTION` | `RA` | Reverse - Accrual |
-| `DOCACTION` | `RC` | Reverse - Correct |
-| `DOCACTION` | `RE` | Re-activate |
-| `DOCACTION` | `RJ` | Reject |
-| `DOCACTION` | `VO` | Void |
-| `DOCACTION` | `WC` | Wait Complete |
-| `DOCACTION` | `XL` | Unlock |
-| `DOCSTATUS` | `??` | Unknown |
-| `DOCSTATUS` | `AP` | Approved |
-| `DOCSTATUS` | `CL` | Closed |
-| `DOCSTATUS` | `CO` | Completed |
-| `DOCSTATUS` | `DR` | Drafted |
-| `DOCSTATUS` | `IN` | Invalid |
-| `DOCSTATUS` | `IP` | In Progress |
-| `DOCSTATUS` | `NA` | Not Approved |
-| `DOCSTATUS` | `RE` | Reversed |
-| `DOCSTATUS` | `VO` | Voided |
-| `DOCSTATUS` | `WC` | Waiting Confirmation |
-| `DOCSTATUS` | `WP` | Waiting Payment |
-| `FROM_TENDERTYPE` | `A` | Direct Deposit |
-| `FROM_TENDERTYPE` | `C` | Credit Card |
-| `FROM_TENDERTYPE` | `D` | Direct Debit |
-| `FROM_TENDERTYPE` | `K` | Check |
-| `FROM_TENDERTYPE` | `T` | Account |
-| `FROM_TENDERTYPE` | `X` | Cash |
-| `TO_TENDERTYPE` | `A` | Direct Deposit |
-| `TO_TENDERTYPE` | `C` | Credit Card |
-| `TO_TENDERTYPE` | `D` | Direct Debit |
-| `TO_TENDERTYPE` | `K` | Check |
-| `TO_TENDERTYPE` | `T` | Account |
-| `TO_TENDERTYPE` | `X` | Cash |
+| `docaction` | `--` | &lt;None&gt; |
+| `docaction` | `AP` | Approve |
+| `docaction` | `CL` | Close |
+| `docaction` | `CO` | Complete |
+| `docaction` | `IN` | Invalidate |
+| `docaction` | `PO` | Post |
+| `docaction` | `PR` | Prepare |
+| `docaction` | `RA` | Reverse - Accrual |
+| `docaction` | `RC` | Reverse - Correct |
+| `docaction` | `RE` | Re-activate |
+| `docaction` | `RJ` | Reject |
+| `docaction` | `VO` | Void |
+| `docaction` | `WC` | Wait Complete |
+| `docaction` | `XL` | Unlock |
+| `docstatus` | `??` | Unknown |
+| `docstatus` | `AP` | Approved |
+| `docstatus` | `CL` | Closed |
+| `docstatus` | `CO` | Completed |
+| `docstatus` | `DR` | Drafted |
+| `docstatus` | `IN` | Invalid |
+| `docstatus` | `IP` | In Progress |
+| `docstatus` | `NA` | Not Approved |
+| `docstatus` | `RE` | Reversed |
+| `docstatus` | `VO` | Voided |
+| `docstatus` | `WC` | Waiting Confirmation |
+| `docstatus` | `WP` | Waiting Payment |
+| `from_tendertype` | `A` | Direct Deposit |
+| `from_tendertype` | `C` | Credit Card |
+| `from_tendertype` | `D` | Direct Debit |
+| `from_tendertype` | `K` | Check |
+| `from_tendertype` | `T` | Account |
+| `from_tendertype` | `X` | Cash |
+| `to_tendertype` | `A` | Direct Deposit |
+| `to_tendertype` | `C` | Credit Card |
+| `to_tendertype` | `D` | Direct Debit |
+| `to_tendertype` | `K` | Check |
+| `to_tendertype` | `T` | Account |
+| `to_tendertype` | `X` | Cash |
 
 ## How it changes
 

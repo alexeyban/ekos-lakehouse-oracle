@@ -6,7 +6,7 @@ doc_id: HOME
 purpose: "What this documentation covers, the numbers at a glance and where everything is."
 owner: "Data Architect"
 status: generated
-version: 2.1f754c
+version: 2.e13f49
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -158,12 +158,12 @@ Every page is generated from the deployed plan (`lakehouse.lock.json`), the gene
 |  |  |
 |---|---|
 | Pipeline repository | `pipeline` |
-| Pipeline commit | `3b432106` |
+| Pipeline commit | `287e1039` |
 | Plan format | 3 |
 | Source catalog (Trino) | `idempiere` |
 | Target catalog (Iceberg) | `iceberg` |
 | Evidence collected | not collected |
-| Pipeline commit date | 2026-12-11 |
+| Pipeline commit date | 2026-12-12 |
 
 </details>
 

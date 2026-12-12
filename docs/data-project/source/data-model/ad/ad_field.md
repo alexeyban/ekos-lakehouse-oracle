@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.ce85a6
+version: 2.519598
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -153,29 +153,29 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 8 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 8 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `ISALLOWCOPY` | `N` | No |
-| `ISALLOWCOPY` | `Y` | Yes |
-| `ISALWAYSUPDATEABLE` | `N` | No |
-| `ISALWAYSUPDATEABLE` | `Y` | Yes |
-| `ISHTML` | `N` | No |
-| `ISHTML` | `Y` | Yes |
-| `ISMANDATORY` | `N` | No |
-| `ISMANDATORY` | `Y` | Yes |
-| `ISSELECTIONCOLUMN` | `N` | No |
-| `ISSELECTIONCOLUMN` | `Y` | Yes |
-| `ISTOOLBARBUTTON` | `B` | Both |
-| `ISTOOLBARBUTTON` | `N` | Window |
-| `ISTOOLBARBUTTON` | `Y` | Toolbar |
-| `ISUPDATEABLE` | `N` | No |
-| `ISUPDATEABLE` | `Y` | Yes |
-| `OBSCURETYPE` | `904` | Obscure Digits but last 4 |
-| `OBSCURETYPE` | `944` | Obscure Digits but first/last 4 |
-| `OBSCURETYPE` | `A04` | Obscure AlphaNumeric but last 4 |
-| `OBSCURETYPE` | `A44` | Obscure AlphaNumeric but first/last 4 |
+| `isallowcopy` | `N` | No |
+| `isallowcopy` | `Y` | Yes |
+| `isalwaysupdateable` | `N` | No |
+| `isalwaysupdateable` | `Y` | Yes |
+| `ishtml` | `N` | No |
+| `ishtml` | `Y` | Yes |
+| `ismandatory` | `N` | No |
+| `ismandatory` | `Y` | Yes |
+| `isselectioncolumn` | `N` | No |
+| `isselectioncolumn` | `Y` | Yes |
+| `istoolbarbutton` | `B` | Both |
+| `istoolbarbutton` | `N` | Window |
+| `istoolbarbutton` | `Y` | Toolbar |
+| `isupdateable` | `N` | No |
+| `isupdateable` | `Y` | Yes |
+| `obscuretype` | `904` | Obscure Digits but last 4 |
+| `obscuretype` | `944` | Obscure Digits but first/last 4 |
+| `obscuretype` | `A04` | Obscure AlphaNumeric but last 4 |
+| `obscuretype` | `A44` | Obscure AlphaNumeric but first/last 4 |
 
 ## How it changes
 

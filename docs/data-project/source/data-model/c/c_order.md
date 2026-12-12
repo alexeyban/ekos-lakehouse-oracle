@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.40986a
+version: 2.3bc46c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -243,66 +243,66 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 8 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 8 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `DELIVERYRULE` | `A` | Availability |
-| `DELIVERYRULE` | `F` | Force |
-| `DELIVERYRULE` | `L` | Complete Line |
-| `DELIVERYRULE` | `M` | Manual |
-| `DELIVERYRULE` | `O` | Complete Order |
-| `DELIVERYRULE` | `R` | After Payment |
-| `DELIVERYVIARULE` | `D` | Delivery |
-| `DELIVERYVIARULE` | `P` | Pickup |
-| `DELIVERYVIARULE` | `S` | Shipper |
-| `DOCACTION` | `--` | &lt;None&gt; |
-| `DOCACTION` | `AP` | Approve |
-| `DOCACTION` | `CL` | Close |
-| `DOCACTION` | `CO` | Complete |
-| `DOCACTION` | `IN` | Invalidate |
-| `DOCACTION` | `PO` | Post |
-| `DOCACTION` | `PR` | Prepare |
-| `DOCACTION` | `RA` | Reverse - Accrual |
-| `DOCACTION` | `RC` | Reverse - Correct |
-| `DOCACTION` | `RE` | Re-activate |
-| `DOCACTION` | `RJ` | Reject |
-| `DOCACTION` | `VO` | Void |
-| `DOCACTION` | `WC` | Wait Complete |
-| `DOCACTION` | `XL` | Unlock |
-| `DOCSTATUS` | `??` | Unknown |
-| `DOCSTATUS` | `AP` | Approved |
-| `DOCSTATUS` | `CL` | Closed |
-| `DOCSTATUS` | `CO` | Completed |
-| `DOCSTATUS` | `DR` | Drafted |
-| `DOCSTATUS` | `IN` | Invalid |
-| `DOCSTATUS` | `IP` | In Progress |
-| `DOCSTATUS` | `NA` | Not Approved |
-| `DOCSTATUS` | `RE` | Reversed |
-| `DOCSTATUS` | `VO` | Voided |
-| `DOCSTATUS` | `WC` | Waiting Confirmation |
-| `DOCSTATUS` | `WP` | Waiting Payment |
-| `FREIGHTCOSTRULE` | `C` | Calculated |
-| `FREIGHTCOSTRULE` | `F` | Fix price |
-| `FREIGHTCOSTRULE` | `I` | Freight included |
-| `FREIGHTCOSTRULE` | `L` | Line |
-| `FREIGHTCOSTRULE` | `U` | Customer Account |
-| `INVOICERULE` | `D` | After Delivery |
-| `INVOICERULE` | `I` | Immediate |
-| `INVOICERULE` | `O` | After Order delivered |
-| `INVOICERULE` | `S` | Customer Schedule after Delivery |
-| `PAYMENTRULE` | `B` | Cash |
-| `PAYMENTRULE` | `D` | Direct Debit |
-| `PAYMENTRULE` | `K` | Credit Card |
-| `PAYMENTRULE` | `M` | Mixed POS Payment |
-| `PAYMENTRULE` | `P` | On Credit |
-| `PAYMENTRULE` | `S` | Check |
-| `PAYMENTRULE` | `T` | Direct Deposit |
-| `PRIORITYRULE` | `1` | Urgent |
-| `PRIORITYRULE` | `3` | High |
-| `PRIORITYRULE` | `5` | Medium |
-| `PRIORITYRULE` | `7` | Low |
-| `PRIORITYRULE` | `9` | Minor |
+| `deliveryrule` | `A` | Availability |
+| `deliveryrule` | `F` | Force |
+| `deliveryrule` | `L` | Complete Line |
+| `deliveryrule` | `M` | Manual |
+| `deliveryrule` | `O` | Complete Order |
+| `deliveryrule` | `R` | After Payment |
+| `deliveryviarule` | `D` | Delivery |
+| `deliveryviarule` | `P` | Pickup |
+| `deliveryviarule` | `S` | Shipper |
+| `docaction` | `--` | &lt;None&gt; |
+| `docaction` | `AP` | Approve |
+| `docaction` | `CL` | Close |
+| `docaction` | `CO` | Complete |
+| `docaction` | `IN` | Invalidate |
+| `docaction` | `PO` | Post |
+| `docaction` | `PR` | Prepare |
+| `docaction` | `RA` | Reverse - Accrual |
+| `docaction` | `RC` | Reverse - Correct |
+| `docaction` | `RE` | Re-activate |
+| `docaction` | `RJ` | Reject |
+| `docaction` | `VO` | Void |
+| `docaction` | `WC` | Wait Complete |
+| `docaction` | `XL` | Unlock |
+| `docstatus` | `??` | Unknown |
+| `docstatus` | `AP` | Approved |
+| `docstatus` | `CL` | Closed |
+| `docstatus` | `CO` | Completed |
+| `docstatus` | `DR` | Drafted |
+| `docstatus` | `IN` | Invalid |
+| `docstatus` | `IP` | In Progress |
+| `docstatus` | `NA` | Not Approved |
+| `docstatus` | `RE` | Reversed |
+| `docstatus` | `VO` | Voided |
+| `docstatus` | `WC` | Waiting Confirmation |
+| `docstatus` | `WP` | Waiting Payment |
+| `freightcostrule` | `C` | Calculated |
+| `freightcostrule` | `F` | Fix price |
+| `freightcostrule` | `I` | Freight included |
+| `freightcostrule` | `L` | Line |
+| `freightcostrule` | `U` | Customer Account |
+| `invoicerule` | `D` | After Delivery |
+| `invoicerule` | `I` | Immediate |
+| `invoicerule` | `O` | After Order delivered |
+| `invoicerule` | `S` | Customer Schedule after Delivery |
+| `paymentrule` | `B` | Cash |
+| `paymentrule` | `D` | Direct Debit |
+| `paymentrule` | `K` | Credit Card |
+| `paymentrule` | `M` | Mixed POS Payment |
+| `paymentrule` | `P` | On Credit |
+| `paymentrule` | `S` | Check |
+| `paymentrule` | `T` | Direct Deposit |
+| `priorityrule` | `1` | Urgent |
+| `priorityrule` | `3` | High |
+| `priorityrule` | `5` | Medium |
+| `priorityrule` | `7` | Low |
+| `priorityrule` | `9` | Minor |
 
 ## How it changes
 

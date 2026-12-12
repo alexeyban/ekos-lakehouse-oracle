@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.065f4e
+version: 2.013cd0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -203,24 +203,24 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `A_ASSET_ACTION` | `DI` | Dispose |
-| `A_ASSET_ACTION` | `IB` | Inbound |
-| `A_ASSET_ACTION` | `MD` | Modify |
-| `A_ASSET_ACTION` | `OB` | Outbound |
-| `A_ASSET_ACTION` | `RE` | Reevaluate |
-| `A_ASSET_ACTION` | `RT` | Retire |
-| `A_ASSET_ACTION` | `TR` | Transfer |
-| `A_ASSET_STATUS` | `AC` | Activated |
-| `A_ASSET_STATUS` | `DI` | Disposed |
-| `A_ASSET_STATUS` | `DP` | Depreciated |
-| `A_ASSET_STATUS` | `NW` | New |
-| `A_ASSET_STATUS` | `PR` | Preservation |
-| `A_ASSET_STATUS` | `RE` | Retired |
-| `A_ASSET_STATUS` | `SO` | Sold |
+| `a_asset_action` | `DI` | Dispose |
+| `a_asset_action` | `IB` | Inbound |
+| `a_asset_action` | `MD` | Modify |
+| `a_asset_action` | `OB` | Outbound |
+| `a_asset_action` | `RE` | Reevaluate |
+| `a_asset_action` | `RT` | Retire |
+| `a_asset_action` | `TR` | Transfer |
+| `a_asset_status` | `AC` | Activated |
+| `a_asset_status` | `DI` | Disposed |
+| `a_asset_status` | `DP` | Depreciated |
+| `a_asset_status` | `NW` | New |
+| `a_asset_status` | `PR` | Preservation |
+| `a_asset_status` | `RE` | Retired |
+| `a_asset_status` | `SO` | Sold |
 
 ## How it changes
 

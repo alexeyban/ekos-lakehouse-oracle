@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.9bef32
+version: 2.fc12f4
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -179,35 +179,35 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 5 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 5 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `CREDITCARDTYPE` | `A` | Amex |
-| `CREDITCARDTYPE` | `C` | ATM |
-| `CREDITCARDTYPE` | `D` | Diners |
-| `CREDITCARDTYPE` | `M` | MasterCard |
-| `CREDITCARDTYPE` | `N` | Discover |
-| `CREDITCARDTYPE` | `P` | Purchase Card |
-| `CREDITCARDTYPE` | `V` | Visa |
-| `R_AVSADDR` | `N` | No Match |
-| `R_AVSADDR` | `X` | Unavailable |
-| `R_AVSADDR` | `Y` | Match |
-| `R_AVSZIP` | `N` | No Match |
-| `R_AVSZIP` | `X` | Unavailable |
-| `R_AVSZIP` | `Y` | Match |
-| `TENDERTYPE` | `A` | Direct Deposit |
-| `TENDERTYPE` | `C` | Credit Card |
-| `TENDERTYPE` | `D` | Direct Debit |
-| `TENDERTYPE` | `K` | Check |
-| `TENDERTYPE` | `T` | Account |
-| `TENDERTYPE` | `X` | Cash |
-| `TRXTYPE` | `A` | Authorization |
-| `TRXTYPE` | `C` | Credit (Payment) |
-| `TRXTYPE` | `D` | Delayed Capture |
-| `TRXTYPE` | `F` | Voice Authorization |
-| `TRXTYPE` | `S` | Sales |
-| `TRXTYPE` | `V` | Void |
+| `creditcardtype` | `A` | Amex |
+| `creditcardtype` | `C` | ATM |
+| `creditcardtype` | `D` | Diners |
+| `creditcardtype` | `M` | MasterCard |
+| `creditcardtype` | `N` | Discover |
+| `creditcardtype` | `P` | Purchase Card |
+| `creditcardtype` | `V` | Visa |
+| `r_avsaddr` | `N` | No Match |
+| `r_avsaddr` | `X` | Unavailable |
+| `r_avsaddr` | `Y` | Match |
+| `r_avszip` | `N` | No Match |
+| `r_avszip` | `X` | Unavailable |
+| `r_avszip` | `Y` | Match |
+| `tendertype` | `A` | Direct Deposit |
+| `tendertype` | `C` | Credit Card |
+| `tendertype` | `D` | Direct Debit |
+| `tendertype` | `K` | Check |
+| `tendertype` | `T` | Account |
+| `tendertype` | `X` | Cash |
+| `trxtype` | `A` | Authorization |
+| `trxtype` | `C` | Credit (Payment) |
+| `trxtype` | `D` | Delayed Capture |
+| `trxtype` | `F` | Voice Authorization |
+| `trxtype` | `S` | Sales |
+| `trxtype` | `V` | Void |
 
 ## How it changes
 

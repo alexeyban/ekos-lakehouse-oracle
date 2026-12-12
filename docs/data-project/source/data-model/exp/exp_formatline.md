@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.053d9e
+version: 2.b19d00
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -77,14 +77,14 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 1 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 1 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `TYPE` | `A` | XML Attribute |
-| `TYPE` | `E` | XML Element |
-| `TYPE` | `M` | Embedded EXP Format |
-| `TYPE` | `R` | Referenced EXP Format |
+| `type` | `A` | XML Attribute |
+| `type` | `E` | XML Element |
+| `type` | `M` | Embedded EXP Format |
+| `type` | `R` | Referenced EXP Format |
 
 ## How it changes
 

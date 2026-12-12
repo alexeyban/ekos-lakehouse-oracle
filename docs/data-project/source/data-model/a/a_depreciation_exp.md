@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.4b013f
+version: 2.b80155
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -102,21 +102,21 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `A_ENTRY_TYPE` | `DEP` | Depreciation |
-| `A_ENTRY_TYPE` | `DIS` | Disposals |
-| `A_ENTRY_TYPE` | `FOR` | Forecasts |
-| `A_ENTRY_TYPE` | `NEW` | New |
-| `A_ENTRY_TYPE` | `SPL` | Splits |
-| `A_ENTRY_TYPE` | `TRN` | Transfers |
-| `POSTINGTYPE` | `A` | Actual |
-| `POSTINGTYPE` | `B` | Budget |
-| `POSTINGTYPE` | `E` | Commitment |
-| `POSTINGTYPE` | `R` | Reservation |
-| `POSTINGTYPE` | `S` | Statistical |
+| `a_entry_type` | `DEP` | Depreciation |
+| `a_entry_type` | `DIS` | Disposals |
+| `a_entry_type` | `FOR` | Forecasts |
+| `a_entry_type` | `NEW` | New |
+| `a_entry_type` | `SPL` | Splits |
+| `a_entry_type` | `TRN` | Transfers |
+| `postingtype` | `A` | Actual |
+| `postingtype` | `B` | Budget |
+| `postingtype` | `E` | Commitment |
+| `postingtype` | `R` | Reservation |
+| `postingtype` | `S` | Statistical |
 
 ## How it changes
 

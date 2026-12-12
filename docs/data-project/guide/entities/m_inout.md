@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.f516e3
+version: 2.73cc35
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -63,8 +63,8 @@ The fields a reader needs first, 14 of 78 columns; every column is on the [refer
 | dates | Movement Date | `movementdate` | Date a product was moved in or out of inventory |
 | dates | Account Date | `dateacct` | Accounting Date |
 | dates | Date Printed | `dateprinted` | Date the document was printed. |
-| status | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
-| status | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
+| codes | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
+| codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
 
 11 yes/no flags (`Y`/`N`, booleans in silver): Sales Transaction (`issotrx`), Posted (`posted`), Process Now (`processing`), Processed (`processed`), Printed (`isprinted`), Send EMail (`sendemail`) and 5 more.
 

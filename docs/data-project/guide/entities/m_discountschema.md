@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.1e4955
+version: 2.baf02d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -33,8 +33,8 @@ The fields a reader needs first, 5 of 19 columns; every column is on the [refere
 | identity | Discount Schema | `m_discountschema_id` | Schema to calculate the trade discount percentage |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
 | dates | Valid from | `validfrom` | Valid from including this date (first day) |
-| status | Discount Type | `discounttype` | `B` Breaks, `F` Flat Percent, `P` Pricelist, `S` Formula |
-| status | Accumulation Level | `cumulativelevel` | `L` Line |
+| codes | Discount Type | `discounttype` | `B` Breaks, `F` Flat Percent, `P` Pricelist, `S` Formula |
+| codes | Accumulation Level | `cumulativelevel` | `L` Line |
 
 3 yes/no flags (`Y`/`N`, booleans in silver): Quantity based (`isquantitybased`), Process Now (`processing`), B.Partner Flat Discount (`isbpartnerflatdiscount`).
 

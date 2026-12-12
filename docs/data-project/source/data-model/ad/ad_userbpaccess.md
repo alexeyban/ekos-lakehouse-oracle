@@ -7,7 +7,7 @@ doc_id: DM-SRC-PHY
 purpose: "Tables, engine types, keys and constraints of the source as the database states them."
 owner: "Data Architect"
 status: generated
-version: 2.f62e45
+version: 2.cb3413
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -67,45 +67,45 @@ erDiagram
 
 ## Codes
 
-The values the application's code names for 2 coded column(s), each with its label. The labels come from the application model; no value is read from a row.
+The values the application's code names for 2 coded column(s), each with its label where one is recorded. No value is read from a row.
 
 | column | value | meaning |
 |---|---|---|
-| `BPACCESSTYPE` | `A` | Assets, Download |
-| `BPACCESSTYPE` | `B` | Business Documents |
-| `BPACCESSTYPE` | `R` | Requests |
-| `DOCBASETYPE` | `APC` | AP Credit Memo |
-| `DOCBASETYPE` | `API` | AP Invoice |
-| `DOCBASETYPE` | `APP` | AP Payment |
-| `DOCBASETYPE` | `ARC` | AR Credit Memo |
-| `DOCBASETYPE` | `ARF` | AR Pro Forma Invoice |
-| `DOCBASETYPE` | `ARI` | AR Invoice |
-| `DOCBASETYPE` | `ARR` | AR Receipt |
-| `DOCBASETYPE` | `CMA` | Payment Allocation |
-| `DOCBASETYPE` | `CMB` | Bank Statement |
-| `DOCBASETYPE` | `CMC` | Cash Journal |
-| `DOCBASETYPE` | `DOO` | Distribution Order |
-| `DOCBASETYPE` | `FAA` | Fixed Assets Addition |
-| `DOCBASETYPE` | `FAD` | Fixed Assets Disposal |
-| `DOCBASETYPE` | `FDP` | Fixed Assets Depreciation |
-| `DOCBASETYPE` | `GLD` | GL Document |
-| `DOCBASETYPE` | `GLJ` | GL Journal |
-| `DOCBASETYPE` | `HRP` | Payroll |
-| `DOCBASETYPE` | `MCC` | Manufacturing Cost Collector |
-| `DOCBASETYPE` | `MMI` | Material Physical Inventory |
-| `DOCBASETYPE` | `MMM` | Material Movement |
-| `DOCBASETYPE` | `MMP` | Material Production |
-| `DOCBASETYPE` | `MMR` | Material Receipt |
-| `DOCBASETYPE` | `MMS` | Material Delivery |
-| `DOCBASETYPE` | `MOF` | Maintenance Order |
-| `DOCBASETYPE` | `MOP` | Manufacturing Order |
-| `DOCBASETYPE` | `MQO` | Quality Order |
-| `DOCBASETYPE` | `MXI` | Match Invoice |
-| `DOCBASETYPE` | `MXP` | Match PO |
-| `DOCBASETYPE` | `PJI` | Project Issue |
-| `DOCBASETYPE` | `POO` | Purchase Order |
-| `DOCBASETYPE` | `POR` | Purchase Requisition |
-| `DOCBASETYPE` | `SOO` | Sales Order |
+| `bpaccesstype` | `A` | Assets, Download |
+| `bpaccesstype` | `B` | Business Documents |
+| `bpaccesstype` | `R` | Requests |
+| `docbasetype` | `APC` | AP Credit Memo |
+| `docbasetype` | `API` | AP Invoice |
+| `docbasetype` | `APP` | AP Payment |
+| `docbasetype` | `ARC` | AR Credit Memo |
+| `docbasetype` | `ARF` | AR Pro Forma Invoice |
+| `docbasetype` | `ARI` | AR Invoice |
+| `docbasetype` | `ARR` | AR Receipt |
+| `docbasetype` | `CMA` | Payment Allocation |
+| `docbasetype` | `CMB` | Bank Statement |
+| `docbasetype` | `CMC` | Cash Journal |
+| `docbasetype` | `DOO` | Distribution Order |
+| `docbasetype` | `FAA` | Fixed Assets Addition |
+| `docbasetype` | `FAD` | Fixed Assets Disposal |
+| `docbasetype` | `FDP` | Fixed Assets Depreciation |
+| `docbasetype` | `GLD` | GL Document |
+| `docbasetype` | `GLJ` | GL Journal |
+| `docbasetype` | `HRP` | Payroll |
+| `docbasetype` | `MCC` | Manufacturing Cost Collector |
+| `docbasetype` | `MMI` | Material Physical Inventory |
+| `docbasetype` | `MMM` | Material Movement |
+| `docbasetype` | `MMP` | Material Production |
+| `docbasetype` | `MMR` | Material Receipt |
+| `docbasetype` | `MMS` | Material Delivery |
+| `docbasetype` | `MOF` | Maintenance Order |
+| `docbasetype` | `MOP` | Manufacturing Order |
+| `docbasetype` | `MQO` | Quality Order |
+| `docbasetype` | `MXI` | Match Invoice |
+| `docbasetype` | `MXP` | Match PO |
+| `docbasetype` | `PJI` | Project Issue |
+| `docbasetype` | `POO` | Purchase Order |
+| `docbasetype` | `POR` | Purchase Requisition |
+| `docbasetype` | `SOO` | Sales Order |
 
 ## How it changes
 
