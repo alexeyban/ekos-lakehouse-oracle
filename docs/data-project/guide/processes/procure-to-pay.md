@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.fe4341
+version: 2.37bd4b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -39,13 +39,13 @@ flowchart LR
 
 ## Steps
 
-1. **Requisition** (`m_requisition`): where the flow starts. Each one names its ad user, c doctype, m pricelist and m warehouse. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/m_requisition.md).
-2. **Order** (`c_order`): follows the m requisition; no declared reference joins them (the application links them). Each one names its ad org, [c bpartner](../../guide/entities/c_bpartner.md), c bpartner location, c currency, c doctype, c paymentterm, m pricelist and m warehouse. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/c_order.md).
-3. **Shipment/Receipt** (`m_inout`): created from the c order it refers to (`c_order_id`). Each one names its ad org, [c bpartner](../../guide/entities/c_bpartner.md), c bpartner location, c doctype and m warehouse. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/m_inout.md).
-4. **Invoice** (`c_invoice`): the m inout refers to it. Each one names its ad org, [c bpartner](../../guide/entities/c_bpartner.md), c bpartner location, c currency, c doctype, c paymentterm and m pricelist. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/c_invoice.md).
-5. **Payment** (`c_payment`): created from the c invoice it refers to (`c_invoice_id`). Each one names its ad org, c currency and c doctype. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/c_payment.md).
-6. **Allocation** (`c_allocationhdr`): follows the c payment; no declared reference joins them (the application links them). Each one names its c currency. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/c_allocationhdr.md).
-7. **Accounting Fact** (`fact_acct`): follows the c allocationhdr; no declared reference joins them (the application links them). Each one names its ad client, ad org, ad table, c acctschema, c currency and c elementvalue.
+1. **Requisition** (`m_requisition`): where the flow starts. Each one names its User/Contact, document type, price list and warehouse. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/m_requisition.md).
+2. **Order** (`c_order`): follows the requisition; no declared reference joins them (the application links them). Each one names its organization, [business partner](../../guide/entities/c_bpartner.md), partner location, currency, document type, payment term, price list and warehouse. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/c_order.md).
+3. **Shipment/Receipt** (`m_inout`): created from the order it refers to (`c_order_id`). Each one names its organization, [business partner](../../guide/entities/c_bpartner.md), partner location, document type and warehouse. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/m_inout.md).
+4. **Invoice** (`c_invoice`): the Shipment/Receipt refers to it. Each one names its organization, [business partner](../../guide/entities/c_bpartner.md), partner location, currency, document type, payment term and price list. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/c_invoice.md).
+5. **Payment** (`c_payment`): created from the invoice it refers to (`c_invoice_id`). Each one names its organization, currency and document type. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/c_payment.md).
+6. **Allocation** (`c_allocationhdr`): follows the payment; no declared reference joins them (the application links them). Each one names its currency. Its status moves Drafted → In Progress → Completed → Closed. [More about it](../../guide/entities/c_allocationhdr.md).
+7. **Accounting Fact** (`fact_acct`): follows the allocation; no declared reference joins them (the application links them). Each one names its tenant, organization, table, accounting schema, currency and account element.
 
 ## Measured by
 

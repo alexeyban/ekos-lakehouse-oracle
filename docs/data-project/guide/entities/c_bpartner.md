@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.568271
+version: 2.ed16cf
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,8 +20,8 @@ Business Partner (`c_bpartner`) is a core entity of this data: this page says wh
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_bpartner.md#what-it-is" facts="58a36099d8e78e29" status="template" -->
-One row is one business Partner, identified by `c_bpartner_id`.
+<!-- ekos:narrated key="guide/entities/c_bpartner.md#what-it-is" facts="2e0916cdccbb6fa0" status="template" -->
+One row is one business partner, identified by `c_bpartner_id`.
 <!-- /ekos:narrated -->
 
 ## Key fields
@@ -33,13 +33,13 @@ The fields a reader needs first, 14 of 74 columns; every column is on the [refer
 | identity | Business Partner | `c_bpartner_id` | Identifies a Business Partner |
 | identity | Search Key | `value` | Search key for the record in the format required - must be unique |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
-| refers to | Business Partner Group | `c_bp_group_id` | → C bp group |
-| refers to | Language | `ad_language` | → Ad language |
-| refers to | Invoice Schedule | `c_invoiceschedule_id` | → C invoiceschedule |
-| refers to | Payment Term | `c_paymentterm_id` | → C paymentterm |
+| refers to | Business Partner Group | `c_bp_group_id` | → Business Partner Group |
+| refers to | Language | `ad_language` | → Language ID |
+| refers to | Invoice Schedule | `c_invoiceschedule_id` | → Invoice Schedule |
+| refers to | Payment Term | `c_paymentterm_id` | → Payment Term |
 | money | Acquisition Cost | `acqusitioncost` | The cost of gaining the prospect as a customer |
-| money | Price List | `m_pricelist_id` | → M pricelist |
-| money | Purchase Price List | `po_pricelist_id` | → M pricelist |
+| money | Price List | `m_pricelist_id` | → Price List |
+| money | Purchase Price List | `po_pricelist_id` | → Price List |
 | money | Open Balance | `totalopenbalance` | Total Open Balance Amount in primary Accounting Currency |
 | dates | First Sale | `firstsale` | Date of First Sale |
 | dates | Dunning Grace Date | `dunninggrace` | Dunning Grace Date |
@@ -49,7 +49,7 @@ The fields a reader needs first, 14 of 74 columns; every column is on the [refer
 
 ## Relationships
 
-Each business Partner refers to a [m discountschema](../../guide/entities/m_discountschema.md) in 2 roles (`m_discountschema_id`, `po_discountschema_id`). Each business Partner belongs to one c bp group (`c_bp_group_id`). A business Partner may refer to a c 1099box (`default1099box_id`). A business Partner may refer to a c dunning (`c_dunning_id`). A business Partner may refer to a c greeting (`c_greeting_id`). It refers to 10 more tables. 103 table(s) point to it, among them c banktransfer, c commission, c invoice, c order, c orderline, c payment and 97 more.
+Each business partner refers to a [discount schema](../../guide/entities/m_discountschema.md) in 2 roles (`m_discountschema_id`, `po_discountschema_id`). Each business partner belongs to one business partner group (`c_bp_group_id`). A business partner may refer to a 1099 box (`default1099box_id`). A business partner may refer to a dunning (`c_dunning_id`). A business partner may refer to a greeting (`c_greeting_id`). It refers to 10 more tables. 103 table(s) point to it, among them bank transfer, commission, invoice, order, sales order line, payment and 97 more.
 
 ## In the lakehouse
 

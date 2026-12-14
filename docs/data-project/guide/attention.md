@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.6de7c0
+version: 2.6876bb
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -22,16 +22,16 @@ What needs a person: disagreements between sources ranked by what they touch, pe
 
 440 open conflict(s) on 273 table(s); 14 of them are on tables the marts read — review these first.
 
-On tables a mart reads, so its numbers may be affected: [C order](../source/data-model/c/c_order.md) (5), [C orderline](../source/data-model/c/c_orderline.md) (4), [C invoice](../source/data-model/c/c_invoice.md) (3), [C bpartner](../source/data-model/c/c_bpartner.md) (2).
+On tables a mart reads, so its numbers may be affected: [Order](../source/data-model/c/c_order.md) (5), [Sales Order Line](../source/data-model/c/c_orderline.md) (4), [Invoice](../source/data-model/c/c_invoice.md) (3), [Business Partner](../source/data-model/c/c_bpartner.md) (2).
 
-On other core entities: [C payment](../source/data-model/c/c_payment.md) (4), [A asset addition](../source/data-model/a/a_asset_addition.md) (2), [A asset disposed](../source/data-model/a/a_asset_disposed.md) (2), [A asset reval](../source/data-model/a/a_asset_reval.md) (2), [A asset transfer](../source/data-model/a/a_asset_transfer.md) (2), [A depreciation entry](../source/data-model/a/a_depreciation_entry.md) (2) and 10 more.
+On other core entities: [Payment](../source/data-model/c/c_payment.md) (4), [Asset Addition](../source/data-model/a/a_asset_addition.md) (2), [Asset Disposed](../source/data-model/a/a_asset_disposed.md) (2), [Asset Revaluation](../source/data-model/a/a_asset_reval.md) (2), [Asset transfer](../source/data-model/a/a_asset_transfer.md) (2), [Depreciation Entry](../source/data-model/a/a_depreciation_entry.md) (2) and 10 more.
 
 On 253 reference table(s) the guide does not describe: their pages list them.
 
 
 ## Personal data
 
-8 core entities have columns named like personal data: C invoice (1), C order (1), M inout (2), C bpartner (1), Dd order (1), C payment (10) and 2 more. Each entity page's *Watch out* lists them; the lakehouse masks only the columns a person approves.
+8 core entities have columns named like personal data: Invoice (1), Order (1), Shipment/Receipt (2), Business Partner (1), Distribution Order (1), Payment (10) and 2 more. Each entity page's *Watch out* lists them; the lakehouse masks only the columns a person approves.
 
 ## Sign-offs
 

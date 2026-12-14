@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.6144f9
+version: 2.06583a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Order (`c_order`) is a core entity of this data: this page says what one row is,
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_order.md#what-it-is" facts="c82d3c5faf2df843" status="template" -->
+<!-- ekos:narrated key="guide/entities/c_order.md#what-it-is" facts="70977b60793a1358" status="template" -->
 One row is one order, identified by `c_order_id`. Sales Transaction (`issotrx`) splits the records: `Y` is a sales order, `N` a purchase order — filter on it to count one side only.
 <!-- /ekos:narrated -->
 
@@ -55,10 +55,10 @@ The fields a reader needs first, 14 of 92 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Order | `c_order_id` | Order |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
-| refers to | Target Document Type | `c_doctypetarget_id` | → C doctype |
-| refers to | Sales Representative | `salesrep_id` | → Ad user |
-| refers to | Business Partner | `c_bpartner_id` | → C bpartner |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
+| refers to | Target Document Type | `c_doctypetarget_id` | → Document Type |
+| refers to | Sales Representative | `salesrep_id` | → User/Contact |
+| refers to | Business Partner | `c_bpartner_id` | → Business Partner |
 | money | Freight Amount | `freightamt` | Freight Amount |
 | money | Charge amount | `chargeamt` | Charge Amount |
 | money | Total Lines | `totallines` | Total of all document lines |
@@ -72,7 +72,7 @@ The fields a reader needs first, 14 of 92 columns; every column is on the [refer
 
 ## Relationships
 
-Each order refers to a [c bpartner](../../guide/entities/c_bpartner.md) in 3 roles (`c_bpartner_id`, `bill_bpartner_id`, `dropship_bpartner_id`). A order may refer to a [c payment](../../guide/entities/c_payment.md) (`c_payment_id`). A order may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). Each order refers to a c bpartner location in 3 roles (`c_bpartner_location_id`, `bill_location_id`, `dropship_location_id`). Each order belongs to one c currency (`c_currency_id`). It refers to 18 more tables. A order has many lines (`C_ORDERLINE`). 25 table(s) point to it, among them c invoice, c payment, dd order, m inout, m rma, b buyerfunds and 19 more.
+Each order refers to a [business partner](../../guide/entities/c_bpartner.md) in 3 roles (`c_bpartner_id`, `bill_bpartner_id`, `dropship_bpartner_id`). An order may refer to a [payment](../../guide/entities/c_payment.md) (`c_payment_id`). An order may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). Each order refers to a partner location in 3 roles (`c_bpartner_location_id`, `bill_location_id`, `dropship_location_id`). Each order belongs to one currency (`c_currency_id`). It refers to 18 more tables. An order has many lines (`C_ORDERLINE`). 25 table(s) point to it, among them invoice, payment, distribution order, Shipment/Receipt, RMA, buyer funds and 19 more.
 
 ## In the lakehouse
 

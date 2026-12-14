@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.355b06
+version: 2.d5605f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Distribution Order (`dd_order`) is a core entity of this data: this page says wh
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/dd_order.md#what-it-is" facts="8364849c1df2ba6c" status="template" -->
-One row is one distribution Order, identified by `dd_order_id`. Sales Transaction (`issotrx`) splits the records: `Y` is a sales distribution Order, `N` a purchase distribution Order — filter on it to count one side only.
+<!-- ekos:narrated key="guide/entities/dd_order.md#what-it-is" facts="8194ff9c16de7c0a" status="template" -->
+One row is one distribution order, identified by `dd_order_id`. Sales Transaction (`issotrx`) splits the records: `Y` is a sales distribution order, `N` a purchase distribution order — filter on it to count one side only.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A distribution Order moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A distribution order moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 64 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Document No | `documentno` | Document sequence number of the document |
 | identity | Distribution Order | `dd_order_id` | Distribution Order |
-| refers to | Trx Organization | `ad_orgtrx_id` | → Ad org |
-| refers to | User/Contact | `ad_user_id` | → Ad user |
-| refers to | Activity | `c_activity_id` | → C activity |
-| refers to | Business Partner | `c_bpartner_id` | → C bpartner |
+| refers to | Trx Organization | `ad_orgtrx_id` | → Organization |
+| refers to | User/Contact | `ad_user_id` | → User/Contact |
+| refers to | Activity | `c_activity_id` | → Activity |
+| refers to | Business Partner | `c_bpartner_id` | → Business Partner |
 | money | Charge amount | `chargeamt` | Charge Amount |
 | money | Freight Amount | `freightamt` | Freight Amount |
 | dates | Date Ordered | `dateordered` | Date of Order |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 64 columns; every column is on the [refer
 
 ## Relationships
 
-Each distribution Order belongs to one [c bpartner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A distribution Order may refer to a [c invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). Each distribution Order refers to a [c order](../../guide/entities/c_order.md) in 2 roles (`c_order_id`, `ref_order_id`). A distribution Order may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). Each distribution Order belongs to one c bpartner location (`c_bpartner_location_id`). It refers to 9 more tables. A distribution Order has many lines (`DD_ORDERLINE`). 2 table(s) point to it, among them m movement, pp mrp.
+Each distribution order belongs to one [business partner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A distribution order may refer to an [invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). Each distribution order refers to an [order](../../guide/entities/c_order.md) in 2 roles (`c_order_id`, `ref_order_id`). A distribution order may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). Each distribution order belongs to one partner location (`c_bpartner_location_id`). It refers to 9 more tables. A distribution order has many lines (`DD_ORDERLINE`). 2 table(s) point to it, among them inventory move, material requirement planning.
 
 ## In the lakehouse
 

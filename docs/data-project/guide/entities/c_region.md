@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.e09175
+version: 2.054be2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Region (`c_region`) is a core entity of this data: this page says what one row i
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_region.md#what-it-is" facts="6f8cba9bf15ef7c7" status="template" -->
+<!-- ekos:narrated key="guide/entities/c_region.md#what-it-is" facts="723c929325f094ca" status="template" -->
 One row is one region, identified by `c_region_id`.
 <!-- /ekos:narrated -->
 
@@ -32,13 +32,13 @@ The fields a reader needs first, 3 of 13 columns; every column is on the [refere
 |---|---|---|---|
 | identity | Region | `c_region_id` | Identifies a geographical Region |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
-| refers to | Country | `c_country_id` | → C country |
+| refers to | Country | `c_country_id` | → Country |
 
 1 yes/no flags (`Y`/`N`, booleans in silver): Default (`isdefault`).
 
 ## Relationships
 
-Each region belongs to one c country (`c_country_id`). Each region belongs to one ad client (`ad_client_id`). Each region belongs to one ad org (`ad_org_id`). 8 table(s) point to it, among them c city, c location, c tax, m freight, c region trl, i bpartner and 2 more.
+Each region belongs to one country (`c_country_id`). Each region belongs to one tenant (`ad_client_id`). Each region belongs to one organization (`ad_org_id`). 8 table(s) point to it, among them city, address, tax, freight, region trl, import business partner and 2 more.
 
 ## In the lakehouse
 

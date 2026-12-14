@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.090297
+version: 2.9a14d5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Inventory Move (`m_movement`) is a core entity of this data: this page says what
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_movement.md#what-it-is" facts="f75cff14075eb26f" status="template" -->
-One row is one inventory Move, identified by `m_movement_id`.
+<!-- ekos:narrated key="guide/entities/m_movement.md#what-it-is" facts="39f0e34cf14abf06" status="template" -->
+One row is one inventory move, identified by `m_movement_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-An inventory Move moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+An inventory move moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 47 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Inventory Move | `m_movement_id` | Movement of Inventory |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Project | `c_project_id` | → C project |
-| refers to | Campaign | `c_campaign_id` | → C campaign |
-| refers to | Activity | `c_activity_id` | → C activity |
-| refers to | User Element List 1 | `user1_id` | → C elementvalue |
+| refers to | Project | `c_project_id` | → Project |
+| refers to | Campaign | `c_campaign_id` | → Campaign |
+| refers to | Activity | `c_activity_id` | → Activity |
+| refers to | User Element List 1 | `user1_id` | → Account Element |
 | money | Approval Amount | `approvalamt` | Document Approval Amount |
 | money | Charge amount | `chargeamt` | Charge Amount |
 | money | Freight Amount | `freightamt` | Freight Amount |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 47 columns; every column is on the [refer
 
 ## Relationships
 
-A inventory Move may refer to a [c bpartner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A inventory Move may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). A inventory Move may refer to a [dd order](../../guide/entities/dd_order.md) (`dd_order_id`). Each inventory Move belongs to one c doctype (`c_doctype_id`). A inventory Move may refer to a c activity (`c_activity_id`). It refers to 8 more tables. A inventory Move has many lines (`M_MOVEMENTLINE`). 2 table(s) point to it, among them m movementconfirm, i movement.
+An inventory move may refer to a [business partner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). An inventory move may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). An inventory move may refer to a [distribution order](../../guide/entities/dd_order.md) (`dd_order_id`). Each inventory move belongs to one document type (`c_doctype_id`). An inventory move may refer to an activity (`c_activity_id`). It refers to 8 more tables. An inventory move has many lines (`M_MOVEMENTLINE`). 2 table(s) point to it, among them move confirm, i movement.
 
 ## In the lakehouse
 

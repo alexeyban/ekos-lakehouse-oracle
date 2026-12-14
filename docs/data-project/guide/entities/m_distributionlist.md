@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.eeb10b
+version: 2.5366b5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,8 +20,8 @@ Distribution List (`m_distributionlist`) is a core entity of this data: this pag
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_distributionlist.md#what-it-is" facts="08eddeaa09a19761" status="template" -->
-One row is one distribution List, identified by `m_distributionlist_id`.
+<!-- ekos:narrated key="guide/entities/m_distributionlist.md#what-it-is" facts="d5b33175e5016fc1" status="template" -->
+One row is one distribution list, identified by `m_distributionlist_id`.
 <!-- /ekos:narrated -->
 
 ## Key fields
@@ -38,7 +38,7 @@ The fields a reader needs first, 3 of 14 columns; every column is on the [refere
 
 ## Relationships
 
-A distribution List has many lines (`M_DISTRIBUTIONLISTLINE`). 2 table(s) point to it, among them m distributionrunline, t distributionrundetail.
+A distribution list has many lines (`M_DISTRIBUTIONLISTLINE`). 2 table(s) point to it, among them distribution run line, t distributionrundetail.
 
 ## In the lakehouse
 

@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.2b2b36
+version: 2.aae363
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Bank Transfer (`c_banktransfer`) is a core entity of this data: this page says w
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_banktransfer.md#what-it-is" facts="3f0e2b5435e01670" status="template" -->
-One row is one bank Transfer, identified by `c_banktransfer_id`.
+<!-- ekos:narrated key="guide/entities/c_banktransfer.md#what-it-is" facts="bc86ac09aefa1c78" status="template" -->
+One row is one bank transfer, identified by `c_banktransfer_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A bank Transfer moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A bank transfer moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 34 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Bank Transfer | `c_banktransfer_id` | Bank Transfer |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | From Bank Account | `from_c_bankaccount_id` | → C bankaccount |
-| refers to | From Organization | `from_ad_org_id` | → Ad org |
-| refers to | From Charge | `from_c_charge_id` | → C charge |
-| refers to | From Bank Currency | `from_c_currency_id` | → C currency |
+| refers to | From Bank Account | `from_c_bankaccount_id` | → Bank Account |
+| refers to | From Organization | `from_ad_org_id` | → Organization |
+| refers to | From Charge | `from_c_charge_id` | → Charge |
+| refers to | From Bank Currency | `from_c_currency_id` | → Currency |
 | money | From Amount | `from_amt` | From Amount |
 | money | To Amount | `to_amt` | To Amount |
 | money | Rate | `rate` | Rate or Tax or Exchange |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 34 columns; every column is on the [refer
 
 ## Relationships
 
-Each bank Transfer refers to a [c bpartner](../../guide/entities/c_bpartner.md) in 2 roles (`to_c_bpartner_id`, `from_c_bpartner_id`). Each bank Transfer refers to a c bankaccount in 2 roles (`from_c_bankaccount_id`, `to_c_bankaccount_id`). Each bank Transfer refers to a c charge in 2 roles (`from_c_charge_id`, `to_c_charge_id`). Each bank Transfer refers to a c currency in 2 roles (`from_c_currency_id`, `to_c_currency_id`). A bank Transfer may refer to a c conversiontype (`c_conversiontype_id`). It refers to 1 more tables. 2 table(s) point to it, among them c payment, c allocationline.
+Each bank transfer refers to a [business partner](../../guide/entities/c_bpartner.md) in 2 roles (`to_c_bpartner_id`, `from_c_bpartner_id`). Each bank transfer refers to a bank account in 2 roles (`from_c_bankaccount_id`, `to_c_bankaccount_id`). Each bank transfer refers to a charge in 2 roles (`from_c_charge_id`, `to_c_charge_id`). Each bank transfer refers to a currency in 2 roles (`from_c_currency_id`, `to_c_currency_id`). A bank transfer may refer to a currency type (`c_conversiontype_id`). It refers to 1 more tables. 2 table(s) point to it, among them payment, allocation line.
 
 ## In the lakehouse
 

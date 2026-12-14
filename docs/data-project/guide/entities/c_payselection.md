@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.27595a
+version: 2.3a0cf1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,8 +20,8 @@ Payment Selection (`c_payselection`) is a core entity of this data: this page sa
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_payselection.md#what-it-is" facts="ea5791d808189354" status="template" -->
-One row is one payment Selection, identified by `c_payselection_id`.
+<!-- ekos:narrated key="guide/entities/c_payselection.md#what-it-is" facts="e8dde2e3eacbc37a" status="template" -->
+One row is one payment selection, identified by `c_payselection_id`.
 <!-- /ekos:narrated -->
 
 ## Key fields
@@ -32,7 +32,7 @@ The fields a reader needs first, 5 of 20 columns; every column is on the [refere
 |---|---|---|---|
 | identity | Payment Selection | `c_payselection_id` | Payment Selection |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
-| refers to | Bank Account | `c_bankaccount_id` | → C bankaccount |
+| refers to | Bank Account | `c_bankaccount_id` | → Bank Account |
 | money | Total Amount | `totalamt` | Total Amount |
 | dates | Payment date | `paydate` | Date Payment made |
 
@@ -40,7 +40,7 @@ The fields a reader needs first, 5 of 20 columns; every column is on the [refere
 
 ## Relationships
 
-Each payment Selection belongs to one c bankaccount (`c_bankaccount_id`). A payment Selection has many lines (`C_PAYSELECTIONLINE`). 2 table(s) point to it, among them c payselectioncheck, hr process.
+Each payment selection belongs to one bank account (`c_bankaccount_id`). A payment selection has many lines (`C_PAYSELECTIONLINE`). 2 table(s) point to it, among them pay selection check, payroll process.
 
 ## In the lakehouse
 

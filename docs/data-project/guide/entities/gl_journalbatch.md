@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.15307a
+version: 2.f83251
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Journal Batch (`gl_journalbatch`) is a core entity of this data: this page says 
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/gl_journalbatch.md#what-it-is" facts="835eb2477af4fb3e" status="template" -->
-One row is one journal Batch, identified by `gl_journalbatch_id`.
+<!-- ekos:narrated key="guide/entities/gl_journalbatch.md#what-it-is" facts="d14fbfaaf14661b1" status="template" -->
+One row is one journal batch, identified by `gl_journalbatch_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A journal Batch moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A journal batch moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 28 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Journal Batch | `gl_journalbatch_id` | General Ledger Journal Batch |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | GL Category | `gl_category_id` | → Gl category |
-| refers to | Period | `c_period_id` | → C period |
-| refers to | Currency | `c_currency_id` | → C currency |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
+| refers to | GL Category | `gl_category_id` | → GL Category |
+| refers to | Period | `c_period_id` | → Period |
+| refers to | Currency | `c_currency_id` | → Currency |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
 | money | Total Debit | `totaldr` | Total debit in document currency |
 | money | Total Credit | `totalcr` | Total Credit in document currency |
 | money | Control Amount | `controlamt` | If not zero, the Debit amount of the document must be equal this amount |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 28 columns; every column is on the [refer
 
 ## Relationships
 
-Each journal Batch belongs to one c doctype (`c_doctype_id`). A journal Batch may refer to a c currency (`c_currency_id`). A journal Batch may refer to a c period (`c_period_id`). A journal Batch may refer to a gl category (`gl_category_id`). 6 table(s) point to it, among them a asset addition, gl journal, c recurring, c recurring run, i fajournal, i gljournal.
+Each journal batch belongs to one document type (`c_doctype_id`). A journal batch may refer to a currency (`c_currency_id`). A journal batch may refer to a period (`c_period_id`). A journal batch may refer to a GL category (`gl_category_id`). 6 table(s) point to it, among them asset addition, journal, recurring, recurring run, FA journal, import GL journal.
 
 ## In the lakehouse
 

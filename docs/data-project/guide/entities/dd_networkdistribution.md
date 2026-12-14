@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.d7e5e0
+version: 2.171d5e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,8 +20,8 @@ Network Distribution (`dd_networkdistribution`) is a core entity of this data: t
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/dd_networkdistribution.md#what-it-is" facts="1974b6f12c855fce" status="template" -->
-One row is one network Distribution, identified by `dd_networkdistribution_id`.
+<!-- ekos:narrated key="guide/entities/dd_networkdistribution.md#what-it-is" facts="99cf3156a6ce08ee" status="template" -->
+One row is one network distribution, identified by `dd_networkdistribution_id`.
 <!-- /ekos:narrated -->
 
 ## Key fields
@@ -34,7 +34,7 @@ The fields a reader needs first, 7 of 20 columns; every column is on the [refere
 | identity | Search Key | `value` | Search key for the record in the format required - must be unique |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Change Notice | `m_changenotice_id` | → M changenotice |
+| refers to | Change Notice | `m_changenotice_id` | → Change Notice |
 | dates | Valid from | `validfrom` | Valid from including this date (first day) |
 | dates | Valid to | `validto` | Valid to including this date (last day) |
 
@@ -42,7 +42,7 @@ The fields a reader needs first, 7 of 20 columns; every column is on the [refere
 
 ## Relationships
 
-A network Distribution may refer to a m changenotice (`m_changenotice_id`). A network Distribution has many lines (`DD_NETWORKDISTRIBUTIONLINE`). 2 table(s) point to it, among them pp product planning, i productplanning.
+A network distribution may refer to a change notice (`m_changenotice_id`). A network distribution has many lines (`DD_NETWORKDISTRIBUTIONLINE`). 2 table(s) point to it, among them product planning, import product planning.
 
 ## In the lakehouse
 

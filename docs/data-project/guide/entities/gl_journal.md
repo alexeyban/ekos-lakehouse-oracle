@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.7ba37c
+version: 2.0fc4a1
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Journal (`gl_journal`) is a core entity of this data: this page says what one ro
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/gl_journal.md#what-it-is" facts="fcd09c1dc7e41581" status="template" -->
+<!-- ekos:narrated key="guide/entities/gl_journal.md#what-it-is" facts="c493b51d771a7a05" status="template" -->
 One row is one journal, identified by `gl_journal_id`.
 <!-- /ekos:narrated -->
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 36 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Journal | `gl_journal_id` | General Ledger Journal |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Accounting Schema | `c_acctschema_id` | → C acctschema |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
-| refers to | Budget | `gl_budget_id` | → Gl budget |
-| refers to | GL Category | `gl_category_id` | → Gl category |
+| refers to | Accounting Schema | `c_acctschema_id` | → Accounting Schema |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
+| refers to | Budget | `gl_budget_id` | → Budget |
+| refers to | GL Category | `gl_category_id` | → GL Category |
 | money | Rate | `currencyrate` | Currency Conversion Rate |
 | money | Total Debit | `totaldr` | Total debit in document currency |
 | money | Total Credit | `totalcr` | Total Credit in document currency |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 36 columns; every column is on the [refer
 
 ## Relationships
 
-A journal may refer to a [gl journalbatch](../../guide/entities/gl_journalbatch.md) (`gl_journalbatch_id`). Each journal belongs to one c acctschema (`c_acctschema_id`). Each journal belongs to one c conversiontype (`c_conversiontype_id`). Each journal belongs to one c doctype (`c_doctype_id`). Each journal belongs to one c period (`c_period_id`). It refers to 3 more tables. A journal has many lines (`GL_JOURNALLINE`). 3 table(s) point to it, among them c revenuerecognition run, i fajournal, i gljournal.
+A journal may refer to a [journal batch](../../guide/entities/gl_journalbatch.md) (`gl_journalbatch_id`). Each journal belongs to one accounting schema (`c_acctschema_id`). Each journal belongs to one currency type (`c_conversiontype_id`). Each journal belongs to one document type (`c_doctype_id`). Each journal belongs to one period (`c_period_id`). It refers to 3 more tables. A journal has many lines (`GL_JOURNALLINE`). 3 table(s) point to it, among them revenue recognition run, FA journal, import GL journal.
 
 ## In the lakehouse
 

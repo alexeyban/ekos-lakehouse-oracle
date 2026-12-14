@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.13b0fa
+version: 2.0d823f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Move Confirm (`m_movementconfirm`) is a core entity of this data: this page says
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_movementconfirm.md#what-it-is" facts="d5fdd7bab026a813" status="template" -->
-One row is one move Confirm, identified by `m_movementconfirm_id`.
+<!-- ekos:narrated key="guide/entities/m_movementconfirm.md#what-it-is" facts="b9b06c156d8a2991" status="template" -->
+One row is one move confirm, identified by `m_movementconfirm_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A move Confirm moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A move confirm moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,8 +53,8 @@ The fields a reader needs first, 7 of 19 columns; every column is on the [refere
 |---|---|---|---|
 | identity | Move Confirm | `m_movementconfirm_id` | Inventory Move Confirmation |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Inventory Move | `m_movement_id` | → M movement |
-| refers to | Phys.Inventory | `m_inventory_id` | → M inventory |
+| refers to | Inventory Move | `m_movement_id` | → Inventory Move |
+| refers to | Phys.Inventory | `m_inventory_id` | → Phys.Inventory |
 | money | Approval Amount | `approvalamt` | Document Approval Amount |
 | codes | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
 | codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
@@ -63,7 +63,7 @@ The fields a reader needs first, 7 of 19 columns; every column is on the [refere
 
 ## Relationships
 
-Each move Confirm belongs to one [m movement](../../guide/entities/m_movement.md) (`m_movement_id`). A move Confirm may refer to a [m inventory](../../guide/entities/m_inventory.md) (`m_inventory_id`). 1 table(s) point to it, among them m movementlineconfirm.
+Each move confirm belongs to one [inventory move](../../guide/entities/m_movement.md) (`m_movement_id`). A move confirm may refer to a [Phys.Inventory](../../guide/entities/m_inventory.md) (`m_inventory_id`). 1 table(s) point to it, among them move line confirm.
 
 ## In the lakehouse
 

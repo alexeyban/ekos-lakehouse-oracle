@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.fe7ce3
+version: 2.5bdc4c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Requisition (`m_requisition`) is a core entity of this data: this page says what
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_requisition.md#what-it-is" facts="dde0ebd66c52d111" status="template" -->
+<!-- ekos:narrated key="guide/entities/m_requisition.md#what-it-is" facts="ee1dfdaba8d2a0d6" status="template" -->
 One row is one requisition, identified by `m_requisition_id`.
 <!-- /ekos:narrated -->
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 12 of 27 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Requisition | `m_requisition_id` | Material Requisition |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | User/Contact | `ad_user_id` | → Ad user |
-| refers to | Price List | `m_pricelist_id` | → M pricelist |
-| refers to | Warehouse | `m_warehouse_id` | → M warehouse |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
+| refers to | User/Contact | `ad_user_id` | → User/Contact |
+| refers to | Price List | `m_pricelist_id` | → Price List |
+| refers to | Warehouse | `m_warehouse_id` | → Warehouse |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
 | money | Total Lines | `totallines` | Total of all document lines |
 | dates | Date Required | `daterequired` | Date when required |
 | dates | Document Date | `datedoc` | Date of the Document |
@@ -68,7 +68,7 @@ The fields a reader needs first, 12 of 27 columns; every column is on the [refer
 
 ## Relationships
 
-Each requisition belongs to one c doctype (`c_doctype_id`). Each requisition belongs to one m pricelist (`m_pricelist_id`). Each requisition belongs to one m warehouse (`m_warehouse_id`). Each requisition belongs to one ad user (`ad_user_id`). A requisition has many lines (`M_REQUISITIONLINE`). 1 table(s) point to it, among them pp mrp.
+Each requisition belongs to one document type (`c_doctype_id`). Each requisition belongs to one price list (`m_pricelist_id`). Each requisition belongs to one warehouse (`m_warehouse_id`). Each requisition belongs to one User/Contact (`ad_user_id`). A requisition has many lines (`M_REQUISITIONLINE`). 1 table(s) point to it, among them material requirement planning.
 
 ## In the lakehouse
 

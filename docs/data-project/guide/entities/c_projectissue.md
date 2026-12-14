@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.38f104
+version: 2.b54348
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Project Issue (`c_projectissue`) is a core entity of this data: this page says w
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_projectissue.md#what-it-is" facts="00df842a15f1ba4b" status="template" -->
-One row is one project Issue, identified by `c_projectissue_id`.
+<!-- ekos:narrated key="guide/entities/c_projectissue.md#what-it-is" facts="299712ff50926fc8" status="template" -->
+One row is one project issue, identified by `c_projectissue_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A project Issue moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A project issue moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -52,10 +52,10 @@ The fields a reader needs first, 8 of 27 columns; every column is on the [refere
 | group | field | column | meaning |
 |---|---|---|---|
 | identity | Project Issue | `c_projectissue_id` | Project Issues (Material, Labor) |
-| refers to | Project | `c_project_id` | → C project |
-| refers to | Product | `m_product_id` | → M product |
-| refers to | Attribute Set Instance | `m_attributesetinstance_id` | → M attributesetinstance |
-| refers to | Locator | `m_locator_id` | → M locator |
+| refers to | Project | `c_project_id` | → Project |
+| refers to | Product | `m_product_id` | → Product |
+| refers to | Attribute Set Instance | `m_attributesetinstance_id` | → Attribute Set Instance |
+| refers to | Locator | `m_locator_id` | → Locator |
 | dates | Movement Date | `movementdate` | Date a product was moved in or out of inventory |
 | codes | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
 | codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
@@ -64,7 +64,7 @@ The fields a reader needs first, 8 of 27 columns; every column is on the [refere
 
 ## Relationships
 
-Each project Issue belongs to one [c project](../../guide/entities/c_project.md) (`c_project_id`). Each project Issue belongs to one m locator (`m_locator_id`). Each project Issue belongs to one m product (`m_product_id`). A project Issue may refer to a m attributesetinstance (`m_attributesetinstance_id`). A project Issue may refer to a m inoutline (`m_inoutline_id`). It refers to 1 more tables. 5 table(s) point to it, among them c projectissuema, c projectline, m costdetail, m transaction, t transaction.
+Each project issue belongs to one [project](../../guide/entities/c_project.md) (`c_project_id`). Each project issue belongs to one locator (`m_locator_id`). Each project issue belongs to one product (`m_product_id`). A project issue may refer to an attribute set instance (`m_attributesetinstance_id`). A project issue may refer to a Shipment/Receipt line (`m_inoutline_id`). It refers to 1 more tables. 5 table(s) point to it, among them c projectissuema, project line, cost detail, inventory transaction, t transaction.
 
 ## In the lakehouse
 

@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.b22e03
+version: 2.ec664d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,8 +20,8 @@ Sales Order Line (`c_orderline`) is a core entity of this data: this page says w
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_orderline.md#what-it-is" facts="8bec240ac0f43a2b" status="template" -->
-One row is one sales Order Line, identified by `c_orderline_id`.
+<!-- ekos:narrated key="guide/entities/c_orderline.md#what-it-is" facts="37e08e97c2a3803b" status="template" -->
+One row is one sales order line, identified by `c_orderline_id`.
 <!-- /ekos:narrated -->
 
 ## Key fields
@@ -31,10 +31,10 @@ The fields a reader needs first, 13 of 59 columns; every column is on the [refer
 | group | field | column | meaning |
 |---|---|---|---|
 | identity | Sales Order Line | `c_orderline_id` | Sales Order Line |
-| refers to | Order | `c_order_id` | → C order |
-| refers to | Business Partner | `c_bpartner_id` | → C bpartner |
-| refers to | Partner Location | `c_bpartner_location_id` | → C bpartner location |
-| refers to | Product | `m_product_id` | → M product |
+| refers to | Order | `c_order_id` | → Order |
+| refers to | Business Partner | `c_bpartner_id` | → Business Partner |
+| refers to | Partner Location | `c_bpartner_location_id` | → Partner Location |
+| refers to | Product | `m_product_id` | → Product |
 | money | List Price | `pricelist` | List Price |
 | money | Unit Price | `priceactual` | Actual Price |
 | money | Limit Price | `pricelimit` | Lowest price for a product |
@@ -48,7 +48,7 @@ The fields a reader needs first, 13 of 59 columns; every column is on the [refer
 
 ## Relationships
 
-Each sales Order Line belongs to one [c order](../../guide/entities/c_order.md) (`c_order_id`). A sales Order Line may refer to a [c bpartner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A sales Order Line may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). A sales Order Line may refer to a [m promotion](../../guide/entities/m_promotion.md) (`m_promotion_id`). Each sales Order Line belongs to one c currency (`c_currency_id`). It refers to 16 more tables. 13 table(s) point to it, among them m production, c commissiondetail, c invoiceline, c orderlandedcostallocation, m costdetail, m demanddetail and 7 more.
+Each sales order line belongs to one [order](../../guide/entities/c_order.md) (`c_order_id`). A sales order line may refer to a [business partner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A sales order line may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). A sales order line may refer to a [m promotion](../../guide/entities/m_promotion.md) (`m_promotion_id`). Each sales order line belongs to one currency (`c_currency_id`). It refers to 16 more tables. 13 table(s) point to it, among them production, commission detail, invoice line, estimated landed cost allocation, cost detail, demand detail and 7 more.
 
 ## In the lakehouse
 

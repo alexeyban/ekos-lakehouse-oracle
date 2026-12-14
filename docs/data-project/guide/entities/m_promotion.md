@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.a89cff
+version: 2.a658d6
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -32,11 +32,11 @@ The fields a reader needs first, 3 of 13 columns; every column is on the [refere
 |---|---|---|
 | identity | `m_promotion_id` |  |
 | identity | `name` |  |
-| refers to | `c_campaign_id` | → C campaign |
+| refers to | `c_campaign_id` | → Campaign |
 
 ## Relationships
 
-A m promotion may refer to a c campaign (`c_campaign_id`). A m promotion has many lines (`M_PROMOTIONLINE`). 4 table(s) point to it, among them c orderline, m promotiondistribution, m promotionprecondition, m promotionreward.
+A m promotion may refer to a campaign (`c_campaign_id`). A m promotion has many lines (`M_PROMOTIONLINE`). 4 table(s) point to it, among them sales order line, m promotiondistribution, m promotionprecondition, m promotionreward.
 
 ## In the lakehouse
 

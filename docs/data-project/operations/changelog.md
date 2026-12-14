@@ -6,7 +6,7 @@ doc_id: OPS-CHG
 purpose: "Source schema changes detected at run time and the pipeline's change log."
 owner: "Data Engineer"
 status: generated
-version: 2.6e11f5
+version: 2.c08679
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -19,6 +19,7 @@ Every commit to the pipeline repository — generated changes, approved proposal
 
 | Date | Commit | Author | Subject |
 |---|---|---|---|
+| 2026-12-13 | `df81773a` | alexeyban | The data-project pack regenerated with EKOS 1709167c: codes keyed by the column's stated name, the guide's coded fields grouped as "codes" |
 | 2026-12-12 | `287e1039` | alexeyban | The data-project pack, readable by people (EKOS RFC 0298) |
 | 2026-12-11 | `3b432106` | alexeyban | The data-project documentation pack (EKOS RFC 0292–0297) |
 | 2026-10-27 | `d4e02c9e` | Alexey Banaev | Update video link to YouTube in README |

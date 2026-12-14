@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.fbcd9d
+version: 2.d8f3ca
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Deposit Batch (`c_depositbatch`) is a core entity of this data: this page says w
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_depositbatch.md#what-it-is" facts="fceb5a140681ed85" status="template" -->
-One row is one deposit Batch, identified by `c_depositbatch_id`.
+<!-- ekos:narrated key="guide/entities/c_depositbatch.md#what-it-is" facts="77e36235f941742b" status="template" -->
+One row is one deposit batch, identified by `c_depositbatch_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A deposit Batch moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A deposit batch moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,9 +53,9 @@ The fields a reader needs first, 10 of 22 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Document No | `documentno` | Document sequence number of the document |
 | identity | Deposit Batch | `c_depositbatch_id` | Deposit Batch |
-| refers to | Bank Account | `c_bankaccount_id` | → C bankaccount |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
-| refers to | Currency | `c_currency_id` | → C currency |
+| refers to | Bank Account | `c_bankaccount_id` | → Bank Account |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
+| refers to | Currency | `c_currency_id` | → Currency |
 | money | Deposit Amount | `depositamt` | Deposit Amount |
 | dates | Deposit Date | `datedeposit` | Deposit Date |
 | dates | Document Date | `datedoc` | Date of the Document |
@@ -66,7 +66,7 @@ The fields a reader needs first, 10 of 22 columns; every column is on the [refer
 
 ## Relationships
 
-Each deposit Batch belongs to one c bankaccount (`c_bankaccount_id`). Each deposit Batch belongs to one c currency (`c_currency_id`). Each deposit Batch belongs to one c doctype (`c_doctype_id`). A deposit Batch has many lines (`C_DEPOSITBATCHLINE`). 2 table(s) point to it, among them c payment, c bankstatementline.
+Each deposit batch belongs to one bank account (`c_bankaccount_id`). Each deposit batch belongs to one currency (`c_currency_id`). Each deposit batch belongs to one document type (`c_doctype_id`). A deposit batch has many lines (`C_DEPOSITBATCHLINE`). 2 table(s) point to it, among them payment, bank statement line.
 
 ## In the lakehouse
 

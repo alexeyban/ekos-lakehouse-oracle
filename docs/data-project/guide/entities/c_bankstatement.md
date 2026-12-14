@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.fd111f
+version: 2.299a7f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Bank Statement (`c_bankstatement`) is a core entity of this data: this page says
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_bankstatement.md#what-it-is" facts="8abb1eafd6bd38aa" status="template" -->
-One row is one bank Statement, identified by `c_bankstatement_id`.
+<!-- ekos:narrated key="guide/entities/c_bankstatement.md#what-it-is" facts="d416e9a382eefa54" status="template" -->
+One row is one bank statement, identified by `c_bankstatement_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A bank Statement moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A bank statement moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -54,8 +54,8 @@ The fields a reader needs first, 10 of 33 columns; every column is on the [refer
 | identity | Bank Statement | `c_bankstatement_id` | Bank Statement of account |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Bank Account | `c_bankaccount_id` | → C bankaccount |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
+| refers to | Bank Account | `c_bankaccount_id` | → Bank Account |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
 | dates | Statement date | `statementdate` | Date of the statement |
 | dates | EFT Statement Date | `eftstatementdate` | Electronic Funds Transfer Statement Date |
 | dates | Account Date | `dateacct` | Accounting Date |
@@ -66,7 +66,7 @@ The fields a reader needs first, 10 of 33 columns; every column is on the [refer
 
 ## Relationships
 
-Each bank Statement belongs to one c bankaccount (`c_bankaccount_id`). Each bank Statement belongs to one c doctype (`c_doctype_id`). A bank Statement has many lines (`C_BANKSTATEMENTLINE`). 1 table(s) point to it, among them i bankstatement.
+Each bank statement belongs to one bank account (`c_bankaccount_id`). Each bank statement belongs to one document type (`c_doctype_id`). A bank statement has many lines (`C_BANKSTATEMENTLINE`). 1 table(s) point to it, among them import bank statement.
 
 ## In the lakehouse
 

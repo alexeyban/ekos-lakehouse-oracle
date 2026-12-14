@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.1643b0
+version: 2.e9f442
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Asset Disposed (`a_asset_disposed`) is a core entity of this data: this page say
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/a_asset_disposed.md#what-it-is" facts="90092885ae9bc66b" status="template" -->
-One row is one asset Disposed, identified by `a_asset_disposed_id`.
+<!-- ekos:narrated key="guide/entities/a_asset_disposed.md#what-it-is" facts="9351e2c16246fc55" status="template" -->
+One row is one asset disposed, identified by `a_asset_disposed_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-An asset Disposed moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+An asset disposed moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 39 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Asset Disposed | `a_asset_disposed_id` | Asset Disposed |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Asset | `a_asset_id` | → A asset |
-| refers to | Period | `c_period_id` | → C period |
-| refers to | Asset Trade | `a_asset_trade_id` | → A asset |
-| refers to | Invoice | `c_invoice_id` | → C invoice |
+| refers to | Asset | `a_asset_id` | → Asset |
+| refers to | Period | `c_period_id` | → Period |
+| refers to | Asset Trade | `a_asset_trade_id` | → Asset |
+| refers to | Invoice | `c_invoice_id` | → Invoice |
 | money | Disposal Amount | `a_disposal_amt` | Disposal Amount |
 | money | Asset Cost | `a_asset_cost` | Asset Cost |
 | dates | Disposed Date | `a_disposed_date` | Disposed Date |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 39 columns; every column is on the [refer
 
 ## Relationships
 
-A asset Disposed may refer to a [c invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). Each asset Disposed refers to a a asset in 2 roles (`a_asset_id`, `a_asset_trade_id`). A asset Disposed may refer to a c doctype (`c_doctype_id`). A asset Disposed may refer to a c invoiceline (`c_invoiceline_id`). A asset Disposed may refer to a c period (`c_period_id`). 1 table(s) point to it, among them a depreciation exp.
+An asset disposed may refer to an [invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). Each asset disposed refers to an asset in 2 roles (`a_asset_id`, `a_asset_trade_id`). An asset disposed may refer to a document type (`c_doctype_id`). An asset disposed may refer to an invoice line (`c_invoiceline_id`). An asset disposed may refer to a period (`c_period_id`). 1 table(s) point to it, among them depreciation exp.
 
 ## In the lakehouse
 

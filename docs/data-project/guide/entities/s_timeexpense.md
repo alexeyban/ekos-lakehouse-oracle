@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.4ec260
+version: 2.a06461
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Expense Report (`s_timeexpense`) is a core entity of this data: this page says w
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/s_timeexpense.md#what-it-is" facts="47051a8f1799861e" status="template" -->
-One row is one expense Report, identified by `s_timeexpense_id`.
+<!-- ekos:narrated key="guide/entities/s_timeexpense.md#what-it-is" facts="fdcd862d91d09c75" status="template" -->
+One row is one expense report, identified by `s_timeexpense_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-An expense Report moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+An expense report moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,9 +53,9 @@ The fields a reader needs first, 9 of 21 columns; every column is on the [refere
 |---|---|---|---|
 | identity | Expense Report | `s_timeexpense_id` | Time and Expense Report |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Business Partner | `c_bpartner_id` | → C bpartner |
-| refers to | Price List | `m_pricelist_id` | → M pricelist |
-| refers to | Warehouse | `m_warehouse_id` | → M warehouse |
+| refers to | Business Partner | `c_bpartner_id` | → Business Partner |
+| refers to | Price List | `m_pricelist_id` | → Price List |
+| refers to | Warehouse | `m_warehouse_id` | → Warehouse |
 | money | Approval Amount | `approvalamt` | Document Approval Amount |
 | dates | Report Date | `datereport` | Expense/Time Report Date |
 | codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
@@ -65,7 +65,7 @@ The fields a reader needs first, 9 of 21 columns; every column is on the [refere
 
 ## Relationships
 
-Each expense Report belongs to one [c bpartner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). Each expense Report belongs to one m pricelist (`m_pricelist_id`). Each expense Report belongs to one m warehouse (`m_warehouse_id`). A expense Report has many lines (`S_TIMEEXPENSELINE`).
+Each expense report belongs to one [business partner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). Each expense report belongs to one price list (`m_pricelist_id`). Each expense report belongs to one warehouse (`m_warehouse_id`). An expense report has many lines (`S_TIMEEXPENSELINE`).
 
 ## In the lakehouse
 

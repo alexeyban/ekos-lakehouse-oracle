@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.0bd823
+version: 2.2f7137
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Phys.Inventory (`m_inventory`) is a core entity of this data: this page says wha
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_inventory.md#what-it-is" facts="f032b093290d7da2" status="template" -->
-One row is one phys.Inventory, identified by `m_inventory_id`.
+<!-- ekos:narrated key="guide/entities/m_inventory.md#what-it-is" facts="9457b66e698657fd" status="template" -->
+One row is one Phys.Inventory, identified by `m_inventory_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A phys.Inventory moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A Phys.Inventory moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 11 of 35 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Phys.Inventory | `m_inventory_id` | Parameters for a Physical Inventory |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Warehouse | `m_warehouse_id` | → M warehouse |
-| refers to | Perpetual Inventory | `m_perpetualinv_id` | → M perpetualinv |
-| refers to | Project | `c_project_id` | → C project |
-| refers to | Campaign | `c_campaign_id` | → C campaign |
+| refers to | Warehouse | `m_warehouse_id` | → Warehouse |
+| refers to | Perpetual Inventory | `m_perpetualinv_id` | → Perpetual Inventory |
+| refers to | Project | `c_project_id` | → Project |
+| refers to | Campaign | `c_campaign_id` | → Campaign |
 | money | Approval Amount | `approvalamt` | Document Approval Amount |
 | dates | Movement Date | `movementdate` | Date a product was moved in or out of inventory |
 | codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
@@ -67,7 +67,7 @@ The fields a reader needs first, 11 of 35 columns; every column is on the [refer
 
 ## Relationships
 
-A phys.Inventory may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). Each phys.Inventory belongs to one c doctype (`c_doctype_id`). A phys.Inventory may refer to a c activity (`c_activity_id`). A phys.Inventory may refer to a c campaign (`c_campaign_id`). A phys.Inventory may refer to a c conversiontype (`c_conversiontype_id`). It refers to 5 more tables. A phys.Inventory has many lines (`M_INVENTORYLINE`). 3 table(s) point to it, among them m inoutconfirm, m movementconfirm, i inventory.
+A Phys.Inventory may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). Each Phys.Inventory belongs to one document type (`c_doctype_id`). A Phys.Inventory may refer to an activity (`c_activity_id`). A Phys.Inventory may refer to a campaign (`c_campaign_id`). A Phys.Inventory may refer to a currency type (`c_conversiontype_id`). It refers to 5 more tables. A Phys.Inventory has many lines (`M_INVENTORYLINE`). 3 table(s) point to it, among them Ship/Receipt confirmation, move confirm, import inventory.
 
 ## In the lakehouse
 

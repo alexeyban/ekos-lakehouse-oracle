@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.be8abf
+version: 2.09cdc5
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Invoice (`c_invoice`) is a core entity of this data: this page says what one row
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_invoice.md#what-it-is" facts="fdd7bbe396a74de2" status="template" -->
+<!-- ekos:narrated key="guide/entities/c_invoice.md#what-it-is" facts="ba8706056f0e3fd1" status="template" -->
 One row is one invoice, identified by `c_invoice_id`. Sales Transaction (`issotrx`) splits the records: `Y` is a sales invoice, `N` a purchase invoice — filter on it to count one side only.
 <!-- /ekos:narrated -->
 
@@ -55,14 +55,14 @@ The fields a reader needs first, 14 of 72 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Invoice | `c_invoice_id` | Invoice Identifier |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
-| refers to | Target Document Type | `c_doctypetarget_id` | → C doctype |
-| refers to | Order | `c_order_id` | → C order |
-| refers to | Sales Representative | `salesrep_id` | → Ad user |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
+| refers to | Target Document Type | `c_doctypetarget_id` | → Document Type |
+| refers to | Order | `c_order_id` | → Order |
+| refers to | Sales Representative | `salesrep_id` | → User/Contact |
 | money | Charge amount | `chargeamt` | Charge Amount |
 | money | Total Lines | `totallines` | Total of all document lines |
 | money | Grand Total | `grandtotal` | Total amount of document |
-| money | Price List | `m_pricelist_id` | → M pricelist |
+| money | Price List | `m_pricelist_id` | → Price List |
 | dates | Date Invoiced | `dateinvoiced` | Date printed on Invoice |
 | dates | Date Printed | `dateprinted` | Date the document was printed. |
 | dates | Account Date | `dateacct` | Accounting Date |
@@ -72,7 +72,7 @@ The fields a reader needs first, 14 of 72 columns; every column is on the [refer
 
 ## Relationships
 
-Each invoice belongs to one [c bpartner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A invoice may refer to a [c order](../../guide/entities/c_order.md) (`c_order_id`). A invoice may refer to a [c payment](../../guide/entities/c_payment.md) (`c_payment_id`). A invoice may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). A invoice may refer to a [m rma](../../guide/entities/m_rma.md) (`m_rma_id`). It refers to 15 more tables. A invoice has many lines (`C_INVOICELINE`). 27 table(s) point to it, among them a asset addition, a asset disposed, c payment, dd order, m inout, m inoutconfirm and 21 more.
+Each invoice belongs to one [business partner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). An invoice may refer to an [order](../../guide/entities/c_order.md) (`c_order_id`). An invoice may refer to a [payment](../../guide/entities/c_payment.md) (`c_payment_id`). An invoice may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). An invoice may refer to an [RMA](../../guide/entities/m_rma.md) (`m_rma_id`). It refers to 15 more tables. An invoice has many lines (`C_INVOICELINE`). 27 table(s) point to it, among them asset addition, asset disposed, payment, distribution order, Shipment/Receipt, Ship/Receipt confirmation and 21 more.
 
 ## In the lakehouse
 

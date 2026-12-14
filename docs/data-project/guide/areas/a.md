@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.ef1368
+version: 2.fc9a88
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -24,7 +24,7 @@ The fixed assets area groups 5 core entities described in this guide; 36 other b
 - [Asset Disposed](../../guide/entities/a_asset_disposed.md) — 39 column(s)
 - [Depreciation Entry](../../guide/entities/a_depreciation_entry.md) — 27 column(s)
 - [Asset Revaluation](../../guide/entities/a_asset_reval.md) — 24 column(s)
-- [A asset transfer](../../guide/entities/a_asset_transfer.md) — 52 column(s)
+- [Asset transfer](../../guide/entities/a_asset_transfer.md) — 52 column(s)
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ flowchart LR
   A_ASSET_DISPOSED["Asset Disposed"]
   A_DEPRECIATION_ENTRY["Depreciation Entry"]
   A_ASSET_REVAL["Asset Revaluation"]
-  A_ASSET_TRANSFER["A asset transfer"]
+  A_ASSET_TRANSFER["Asset transfer"]
 ```
 
 An arrow points from a record to the records that refer to it.

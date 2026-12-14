@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.bb4361
+version: 2.4b0291
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Asset Addition (`a_asset_addition`) is a core entity of this data: this page say
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/a_asset_addition.md#what-it-is" facts="781adcfaaafd1849" status="template" -->
-One row is one asset Addition, identified by `a_asset_addition_id`.
+<!-- ekos:narrated key="guide/entities/a_asset_addition.md#what-it-is" facts="15930f211606519f" status="template" -->
+One row is one asset addition, identified by `a_asset_addition_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-An asset Addition moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+An asset addition moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 52 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Asset Addition | `a_asset_addition_id` | Asset Addition |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Asset | `a_asset_id` | → A asset |
-| refers to | Invoice Line | `c_invoiceline_id` | → C invoiceline |
-| refers to | Journal Batch | `gl_journalbatch_id` | → Gl journalbatch |
-| refers to | Shipment/Receipt Line | `m_inoutline_id` | → M inoutline |
+| refers to | Asset | `a_asset_id` | → Asset |
+| refers to | Invoice Line | `c_invoiceline_id` | → Invoice Line |
+| refers to | Journal Batch | `gl_journalbatch_id` | → Journal Batch |
+| refers to | Shipment/Receipt Line | `m_inoutline_id` | → Shipment/Receipt Line |
 | money | Asset value | `assetvalueamt` | Book Value of the asset |
 | money | Source Amount | `assetsourceamt` | Source Amount |
 | money | Rate | `currencyrate` | Currency Conversion Rate |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 52 columns; every column is on the [refer
 
 ## Relationships
 
-A asset Addition may refer to a [c invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). A asset Addition may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). A asset Addition may refer to a [gl journalbatch](../../guide/entities/gl_journalbatch.md) (`gl_journalbatch_id`). Each asset Addition belongs to one a asset (`a_asset_id`). Each asset Addition belongs to one c conversiontype (`c_conversiontype_id`). It refers to 10 more tables. 2 table(s) point to it, among them a asset change, a depreciation exp.
+An asset addition may refer to an [invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). An asset addition may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). An asset addition may refer to a [journal batch](../../guide/entities/gl_journalbatch.md) (`gl_journalbatch_id`). Each asset addition belongs to one asset (`a_asset_id`). Each asset addition belongs to one currency type (`c_conversiontype_id`). It refers to 10 more tables. 2 table(s) point to it, among them asset change, depreciation exp.
 
 ## In the lakehouse
 

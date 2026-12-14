@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.ef0757
+version: 2.fa2fd2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Allocation (`c_allocationhdr`) is a core entity of this data: this page says wha
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_allocationhdr.md#what-it-is" facts="aec9418f5b74d31e" status="template" -->
+<!-- ekos:narrated key="guide/entities/c_allocationhdr.md#what-it-is" facts="3cd387470c73130a" status="template" -->
 One row is one allocation, identified by `c_allocationhdr_id`.
 <!-- /ekos:narrated -->
 
@@ -53,9 +53,9 @@ The fields a reader needs first, 10 of 25 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Allocation | `c_allocationhdr_id` | Payment allocation |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Currency | `c_currency_id` | → C currency |
-| refers to | Reversal ID | `reversal_id` | → C allocationhdr |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
+| refers to | Currency | `c_currency_id` | → Currency |
+| refers to | Reversal ID | `reversal_id` | → Allocation |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
 | money | Approval Amount | `approvalamt` | Document Approval Amount |
 | dates | Transaction Date | `datetrx` | Transaction Date |
 | dates | Account Date | `dateacct` | Accounting Date |
@@ -66,7 +66,7 @@ The fields a reader needs first, 10 of 25 columns; every column is on the [refer
 
 ## Relationships
 
-Each allocation belongs to one c currency (`c_currency_id`). A allocation may refer to a c doctype (`c_doctype_id`). 1 table(s) point to it, among them c allocationline.
+Each allocation belongs to one currency (`c_currency_id`). An allocation may refer to a document type (`c_doctype_id`). 1 table(s) point to it, among them allocation line.
 
 ## In the lakehouse
 

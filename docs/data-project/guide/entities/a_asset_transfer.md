@@ -1,5 +1,5 @@
 ---
-title: "A asset transfer (a_asset_transfer)"
+title: "Asset transfer (a_asset_transfer)"
 order: 10
 ekos_generated: true
 ekos_estate_version: 5
@@ -7,26 +7,26 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.e0d65e
+version: 2.b54e61
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
 ekos_docs_profile: data-project@2
 ---
 
-# A asset transfer (a_asset_transfer)
+# Asset transfer (a_asset_transfer)
 
-A asset transfer (`a_asset_transfer`) is a core entity of this data: this page says what one row is, how it changes, which fields matter and where it goes in the lakehouse.
+Asset transfer (`a_asset_transfer`) is a core entity of this data: this page says what one row is, how it changes, which fields matter and where it goes in the lakehouse.
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/a_asset_transfer.md#what-it-is" facts="2b880634f0a7d6e4" status="template" -->
-One row is one a asset transfer, identified by `a_asset_transfer_id`.
+<!-- ekos:narrated key="guide/entities/a_asset_transfer.md#what-it-is" facts="4575e84a737e8527" status="template" -->
+One row is one asset transfer, identified by `a_asset_transfer_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-An a asset transfer moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+An asset transfer moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 52 columns; every column is on the [refer
 |---|---|---|---|
 | identity | A_Asset_Transfer_ID | `a_asset_transfer_id` | A_Asset_Transfer_ID |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Accumulated Depreciation Account | `a_accumdepreciation_acct` | → C validcombination |
-| refers to | Period | `c_period_id` | → C period |
-| refers to | Accounting Schema | `c_acctschema_id` | → C acctschema |
-| refers to | Asset | `a_asset_id` | → A asset |
+| refers to | Accumulated Depreciation Account | `a_accumdepreciation_acct` | → Combination |
+| refers to | Period | `c_period_id` | → Period |
+| refers to | Accounting Schema | `c_acctschema_id` | → Accounting Schema |
+| refers to | Asset | `a_asset_id` | → Asset |
 | money | Disposal Revenue | `a_disposal_revenue` | Disposal Revenue |
 | money | Disposal Revenue Acct (new) | `a_disposal_revenue_new_acct` | Disposal Revenue Acct (new) |
 | money | Disposal Revenue Acct | `a_disposal_revenue_acct` | Disposal Revenue Acct |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 52 columns; every column is on the [refer
 
 ## Relationships
 
-Each a asset transfer belongs to one a asset (`a_asset_id`). Each a asset transfer belongs to one c acctschema (`c_acctschema_id`). A a asset transfer may refer to a c period (`c_period_id`). A a asset transfer may refer to a c validcombination (`a_accumdepreciation_acct`).
+Each asset transfer belongs to one asset (`a_asset_id`). Each asset transfer belongs to one accounting schema (`c_acctschema_id`). An asset transfer may refer to a period (`c_period_id`). An asset transfer may refer to a combination (`a_accumdepreciation_acct`).
 
 ## In the lakehouse
 

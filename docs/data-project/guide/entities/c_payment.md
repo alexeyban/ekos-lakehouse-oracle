@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.00d0db
+version: 2.9e995f
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Payment (`c_payment`) is a core entity of this data: this page says what one row
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_payment.md#what-it-is" facts="088c0cf7c8903b1e" status="template" -->
+<!-- ekos:narrated key="guide/entities/c_payment.md#what-it-is" facts="40c0a220d89cb213" status="template" -->
 One row is one payment, identified by `c_payment_id`.
 <!-- /ekos:narrated -->
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 102 columns; every column is on the [refe
 |---|---|---|---|
 | identity | Payment | `c_payment_id` | Payment identifier |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
-| refers to | Bank Account | `c_bankaccount_id` | → C bankaccount |
-| refers to | Business Partner | `c_bpartner_id` | → C bpartner |
-| refers to | Invoice | `c_invoice_id` | → C invoice |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
+| refers to | Bank Account | `c_bankaccount_id` | → Bank Account |
+| refers to | Business Partner | `c_bpartner_id` | → Business Partner |
+| refers to | Invoice | `c_invoice_id` | → Invoice |
 | money | Payment amount | `payamt` | Amount being paid |
 | money | Discount Amount | `discountamt` | Calculated amount of discount |
 | money | Write-off Amount | `writeoffamt` | Amount to write-off |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 102 columns; every column is on the [refe
 
 ## Relationships
 
-A payment may refer to a [c banktransfer](../../guide/entities/c_banktransfer.md) (`c_banktransfer_id`). A payment may refer to a [c bpartner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A payment may refer to a [c depositbatch](../../guide/entities/c_depositbatch.md) (`c_depositbatch_id`). A payment may refer to a [c invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). A payment may refer to a [c order](../../guide/entities/c_order.md) (`c_order_id`). It refers to 15 more tables. 19 table(s) point to it, among them c invoice, c order, b buyerfunds, b sellerfunds, c allocationline, c bankstatementline and 13 more.
+A payment may refer to a [bank transfer](../../guide/entities/c_banktransfer.md) (`c_banktransfer_id`). A payment may refer to a [business partner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A payment may refer to a [deposit batch](../../guide/entities/c_depositbatch.md) (`c_depositbatch_id`). A payment may refer to an [invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). A payment may refer to an [order](../../guide/entities/c_order.md) (`c_order_id`). It refers to 15 more tables. 19 table(s) point to it, among them invoice, order, buyer funds, seller funds, allocation line, bank statement line and 13 more.
 
 ## In the lakehouse
 

@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.73cc35
+version: 2.ad477c
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Shipment/Receipt (`m_inout`) is a core entity of this data: this page says what 
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_inout.md#what-it-is" facts="075d9ea2731c166f" status="template" -->
-One row is one shipment/Receipt, identified by `m_inout_id`. Sales Transaction (`issotrx`) splits the records: `Y` is a sales shipment/Receipt, `N` a purchase shipment/Receipt — filter on it to count one side only.
+<!-- ekos:narrated key="guide/entities/m_inout.md#what-it-is" facts="267e465f269711d2" status="template" -->
+One row is one Shipment/Receipt, identified by `m_inout_id`. Sales Transaction (`issotrx`) splits the records: `Y` is a sales Shipment/Receipt, `N` a purchase Shipment/Receipt — filter on it to count one side only.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A shipment/Receipt moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A Shipment/Receipt moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 14 of 78 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Shipment/Receipt | `m_inout_id` | Material Shipment Document |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
-| refers to | Order | `c_order_id` | → C order |
-| refers to | Business Partner | `c_bpartner_id` | → C bpartner |
-| refers to | Partner Location | `c_bpartner_location_id` | → C bpartner location |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
+| refers to | Order | `c_order_id` | → Order |
+| refers to | Business Partner | `c_bpartner_id` | → Business Partner |
+| refers to | Partner Location | `c_bpartner_location_id` | → Partner Location |
 | money | Freight Amount | `freightamt` | Freight Amount |
 | money | Charge amount | `chargeamt` | Charge Amount |
 | dates | Date Ordered | `dateordered` | Date of Order |
@@ -70,7 +70,7 @@ The fields a reader needs first, 14 of 78 columns; every column is on the [refer
 
 ## Relationships
 
-Each shipment/Receipt refers to a [c bpartner](../../guide/entities/c_bpartner.md) in 3 roles (`c_bpartner_id`, `dropship_bpartner_id`, `returnbpartner_id`). A shipment/Receipt may refer to a [c invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). A shipment/Receipt may refer to a [c order](../../guide/entities/c_order.md) (`c_order_id`). A shipment/Receipt may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). A shipment/Receipt may refer to a [m rma](../../guide/entities/m_rma.md) (`m_rma_id`). It refers to 10 more tables. A shipment/Receipt has many lines (`M_INOUTLINE`). 7 table(s) point to it, among them m inoutconfirm, m package, m rma, c landedcost, m shippingtransaction, r request and 1 more.
+Each Shipment/Receipt refers to a [business partner](../../guide/entities/c_bpartner.md) in 3 roles (`c_bpartner_id`, `dropship_bpartner_id`, `returnbpartner_id`). A Shipment/Receipt may refer to an [invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). A Shipment/Receipt may refer to an [order](../../guide/entities/c_order.md) (`c_order_id`). A Shipment/Receipt may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). A Shipment/Receipt may refer to an [RMA](../../guide/entities/m_rma.md) (`m_rma_id`). It refers to 10 more tables. A Shipment/Receipt has many lines (`M_INOUTLINE`). 7 table(s) point to it, among them Ship/Receipt confirmation, package, RMA, landed cost, shipping transaction, request and 1 more.
 
 ## In the lakehouse
 

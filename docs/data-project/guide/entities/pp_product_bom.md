@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.aa81c1
+version: 2.1454ec
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,8 +20,8 @@ BOM &amp; Formula (`pp_product_bom`) is a core entity of this data: this page sa
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/pp_product_bom.md#what-it-is" facts="704f6727cffddd17" status="template" -->
-One row is one BOM &amp; Formula, identified by `pp_product_bom_id`.
+<!-- ekos:narrated key="guide/entities/pp_product_bom.md#what-it-is" facts="d2028a89ac7a5c4b" status="template" -->
+One row is one BOM &amp; formula, identified by `pp_product_bom_id`.
 <!-- /ekos:narrated -->
 
 ## Key fields
@@ -34,10 +34,10 @@ The fields a reader needs first, 12 of 25 columns; every column is on the [refer
 | identity | Name | `name` | Alphanumeric identifier of the entity |
 | identity |  | `documentno` |  |
 | identity | BOM &amp; Formula | `pp_product_bom_id` | BOM &amp; Formula |
-| refers to | Change Notice | `m_changenotice_id` | → M changenotice |
-| refers to | Product | `m_product_id` | → M product |
-| refers to | Attribute Set Instance | `m_attributesetinstance_id` | → M attributesetinstance |
-| refers to | UOM | `c_uom_id` | → C uom |
+| refers to | Change Notice | `m_changenotice_id` | → Change Notice |
+| refers to | Product | `m_product_id` | → Product |
+| refers to | Attribute Set Instance | `m_attributesetinstance_id` | → Attribute Set Instance |
+| refers to | UOM | `c_uom_id` | → UOM |
 | dates | Valid from | `validfrom` | Valid from including this date (first day) |
 | dates | Valid to | `validto` | Valid to including this date (last day) |
 | codes | BOM Type | `bomtype` | `A` Current Active, `C` Product Configure, `F` Future, `K` Make-To-Kit, and 5 more |
@@ -47,7 +47,7 @@ The fields a reader needs first, 12 of 25 columns; every column is on the [refer
 
 ## Relationships
 
-Each BOM &amp; Formula belongs to one m product (`m_product_id`). A BOM &amp; Formula may refer to a c uom (`c_uom_id`). A BOM &amp; Formula may refer to a m attributesetinstance (`m_attributesetinstance_id`). A BOM &amp; Formula may refer to a m changenotice (`m_changenotice_id`). A BOM &amp; Formula has many lines (`PP_PRODUCT_BOMLINE`). 8 table(s) point to it, among them m production, m changerequest, pp order, pp product planning, qm specification, r group and 2 more.
+Each BOM &amp; formula belongs to one product (`m_product_id`). A BOM &amp; formula may refer to a UOM (`c_uom_id`). A BOM &amp; formula may refer to an attribute set instance (`m_attributesetinstance_id`). A BOM &amp; formula may refer to a change notice (`m_changenotice_id`). A BOM &amp; formula has many lines (`PP_PRODUCT_BOMLINE`). 8 table(s) point to it, among them production, change request, manufacturing order, product planning, quality specification, group and 2 more.
 
 ## In the lakehouse
 

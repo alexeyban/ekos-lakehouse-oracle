@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.5bcb6c
+version: 2.3fa4a0
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Asset Revaluation (`a_asset_reval`) is a core entity of this data: this page say
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/a_asset_reval.md#what-it-is" facts="a903f4eff7c17dd2" status="template" -->
-One row is one asset Revaluation, identified by `a_asset_reval_id`.
+<!-- ekos:narrated key="guide/entities/a_asset_reval.md#what-it-is" facts="8a29b6367f9b2b58" status="template" -->
+One row is one asset revaluation, identified by `a_asset_reval_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-An asset Revaluation moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+An asset revaluation moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,7 +53,7 @@ The fields a reader needs first, 10 of 24 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Asset Revaluation | `a_asset_reval_id` | Asset Revaluation |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Asset | `a_asset_id` | → A asset |
+| refers to | Asset | `a_asset_id` | → Asset |
 | money | Asset Cost | `a_asset_cost` | Asset Cost |
 | money | Asset Cost Change | `a_asset_cost_change` | Asset Cost Change |
 | dates | Account Date | `dateacct` | Accounting Date |
@@ -66,7 +66,7 @@ The fields a reader needs first, 10 of 24 columns; every column is on the [refer
 
 ## Relationships
 
-Each asset Revaluation belongs to one a asset (`a_asset_id`).
+Each asset revaluation belongs to one asset (`a_asset_id`).
 
 ## In the lakehouse
 

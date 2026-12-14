@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.7823bf
+version: 2.900c7e
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Commission (`c_commission`) is a core entity of this data: this page says what o
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_commission.md#what-it-is" facts="9c58bc26235caaf6" status="template" -->
+<!-- ekos:narrated key="guide/entities/c_commission.md#what-it-is" facts="0618e8634dbaac7d" status="template" -->
 One row is one commission, identified by `c_commission_id`.
 <!-- /ekos:narrated -->
 
@@ -32,10 +32,10 @@ The fields a reader needs first, 9 of 21 columns; every column is on the [refere
 |---|---|---|---|
 | identity | Commission | `c_commission_id` | Commission |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
-| refers to | Business Partner | `c_bpartner_id` | → C bpartner |
-| refers to | Currency | `c_currency_id` | → C currency |
-| refers to | Charge | `c_charge_id` | → C charge |
-| refers to | Product | `m_product_id` | → M product |
+| refers to | Business Partner | `c_bpartner_id` | → Business Partner |
+| refers to | Currency | `c_currency_id` | → Currency |
+| refers to | Charge | `c_charge_id` | → Charge |
+| refers to | Product | `m_product_id` | → Product |
 | dates | Date Last Run | `datelastrun` | Date the process was last run. |
 | codes | Frequency Type | `frequencytype` | `M` Monthly, `Q` Quarterly, `W` Weekly, `Y` Yearly |
 | codes | Calculation Basis | `docbasistype` | `I` Invoice, `O` Order, `R` Receipt |
@@ -44,7 +44,7 @@ The fields a reader needs first, 9 of 21 columns; every column is on the [refere
 
 ## Relationships
 
-Each commission belongs to one [c bpartner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). Each commission belongs to one c currency (`c_currency_id`). A commission may refer to a c charge (`c_charge_id`). A commission may refer to a m product (`m_product_id`). A commission has many lines (`C_COMMISSIONLINE`). 1 table(s) point to it, among them c commissionrun.
+Each commission belongs to one [business partner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). Each commission belongs to one currency (`c_currency_id`). A commission may refer to a charge (`c_charge_id`). A commission may refer to a product (`m_product_id`). A commission has many lines (`C_COMMISSIONLINE`). 1 table(s) point to it, among them commission run.
 
 ## In the lakehouse
 

@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.f65ae4
+version: 2.412b2d
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ RMA (`m_rma`) is a core entity of this data: this page says what one row is, how
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_rma.md#what-it-is" facts="a8adaf338e04552e" status="template" -->
+<!-- ekos:narrated key="guide/entities/m_rma.md#what-it-is" facts="3c2a441ee70872a7" status="template" -->
 One row is one RMA, identified by `m_rma_id`. Sales Transaction (`issotrx`) splits the records: `Y` is a sales RMA, `N` a purchase RMA — filter on it to count one side only.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A RMA moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+An RMA moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -54,10 +54,10 @@ The fields a reader needs first, 10 of 31 columns; every column is on the [refer
 | identity | RMA | `m_rma_id` | Return Material Authorization |
 | identity | Document No | `documentno` | Document sequence number of the document |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
-| refers to | Shipment/Receipt | `inout_id` | → M inout |
-| refers to | Order | `c_order_id` | → C order |
-| refers to | Document Type | `c_doctype_id` | → C doctype |
-| refers to | Sales Representative | `salesrep_id` | → Ad user |
+| refers to | Shipment/Receipt | `inout_id` | → Shipment/Receipt |
+| refers to | Order | `c_order_id` | → Order |
+| refers to | Document Type | `c_doctype_id` | → Document Type |
+| refers to | Sales Representative | `salesrep_id` | → User/Contact |
 | money | Amount | `amt` | Amount |
 | codes | Document Action | `docaction` | `--` &lt;None&gt;, `AP` Approve, `CL` Close, `CO` Complete, and 10 more |
 | codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
@@ -66,7 +66,7 @@ The fields a reader needs first, 10 of 31 columns; every column is on the [refer
 
 ## Relationships
 
-Each RMA belongs to one [m inout](../../guide/entities/m_inout.md) (`inout_id`). A RMA may refer to a [c bpartner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A RMA may refer to a [c order](../../guide/entities/c_order.md) (`c_order_id`). Each RMA belongs to one c doctype (`c_doctype_id`). A RMA may refer to a c currency (`c_currency_id`). It refers to 2 more tables. A RMA has many lines (`M_RMALINE`). 5 table(s) point to it, among them c invoice, m inout, m rmatax, r request, r requestaction.
+Each RMA belongs to one [Shipment/Receipt](../../guide/entities/m_inout.md) (`inout_id`). An RMA may refer to a [business partner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). An RMA may refer to an [order](../../guide/entities/c_order.md) (`c_order_id`). Each RMA belongs to one document type (`c_doctype_id`). An RMA may refer to a currency (`c_currency_id`). It refers to 2 more tables. An RMA has many lines (`M_RMALINE`). 5 table(s) point to it, among them invoice, Shipment/Receipt, m rmatax, request, request history.
 
 ## In the lakehouse
 

@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.baf02d
+version: 2.27a58b
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,8 +20,8 @@ Discount Schema (`m_discountschema`) is a core entity of this data: this page sa
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_discountschema.md#what-it-is" facts="a98c38a60ae3d2df" status="template" -->
-One row is one discount Schema, identified by `m_discountschema_id`.
+<!-- ekos:narrated key="guide/entities/m_discountschema.md#what-it-is" facts="935a97efeeef71bf" status="template" -->
+One row is one discount schema, identified by `m_discountschema_id`.
 <!-- /ekos:narrated -->
 
 ## Key fields
@@ -40,7 +40,7 @@ The fields a reader needs first, 5 of 19 columns; every column is on the [refere
 
 ## Relationships
 
-A discount Schema has many lines (`M_DISCOUNTSCHEMALINE`). 4 table(s) point to it, among them c bpartner, c bp group, m discountschemabreak, m pricelist version.
+A discount schema has many lines (`M_DISCOUNTSCHEMALINE`). 4 table(s) point to it, among them business partner, business partner group, discount schema break, price list version.
 
 ## In the lakehouse
 

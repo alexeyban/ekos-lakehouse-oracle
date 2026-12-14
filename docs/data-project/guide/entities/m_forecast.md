@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.94d37e
+version: 2.437cda
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Forecast (`m_forecast`) is a core entity of this data: this page says what one r
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_forecast.md#what-it-is" facts="624b8c0f13811e7c" status="template" -->
+<!-- ekos:narrated key="guide/entities/m_forecast.md#what-it-is" facts="5c73ae8b5c75707b" status="template" -->
 One row is one forecast, identified by `m_forecast_id`.
 <!-- /ekos:narrated -->
 
@@ -32,15 +32,15 @@ The fields a reader needs first, 5 of 17 columns; every column is on the [refere
 |---|---|---|---|
 | identity | Forecast | `m_forecast_id` | Material Forecast |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
-| refers to | Calendar | `c_calendar_id` | → C calendar |
-| refers to | Year | `c_year_id` | → C year |
-| refers to | Price List | `m_pricelist_id` | → M pricelist |
+| refers to | Calendar | `c_calendar_id` | → Calendar |
+| refers to | Year | `c_year_id` | → Year |
+| refers to | Price List | `m_pricelist_id` | → Price List |
 
 2 yes/no flags (`Y`/`N`, booleans in silver): Default (`isdefault`), Process Now (`processing`).
 
 ## Relationships
 
-Each forecast belongs to one c calendar (`c_calendar_id`). Each forecast belongs to one c year (`c_year_id`). A forecast may refer to a m pricelist (`m_pricelist_id`). A forecast has many lines (`M_FORECASTLINE`). 2 table(s) point to it, among them pp mrp, i productplanning.
+Each forecast belongs to one calendar (`c_calendar_id`). Each forecast belongs to one year (`c_year_id`). A forecast may refer to a price list (`m_pricelist_id`). A forecast has many lines (`M_FORECASTLINE`). 2 table(s) point to it, among them material requirement planning, import product planning.
 
 ## In the lakehouse
 

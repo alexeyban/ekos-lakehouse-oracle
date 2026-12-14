@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.c3a7d8
+version: 2.20d8a7
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Ship/Receipt Confirmation (`m_inoutconfirm`) is a core entity of this data: this
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_inoutconfirm.md#what-it-is" facts="184310640f8aa173" status="template" -->
-One row is one ship/Receipt Confirmation, identified by `m_inoutconfirm_id`.
+<!-- ekos:narrated key="guide/entities/m_inoutconfirm.md#what-it-is" facts="6422a09491f61fbf" status="template" -->
+One row is one Ship/Receipt confirmation, identified by `m_inoutconfirm_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A ship/Receipt Confirmation moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A Ship/Receipt confirmation moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,9 +53,9 @@ The fields a reader needs first, 9 of 25 columns; every column is on the [refere
 |---|---|---|---|
 | identity | Ship/Receipt Confirmation | `m_inoutconfirm_id` | Material Shipment or Receipt Confirmation |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Shipment/Receipt | `m_inout_id` | → M inout |
-| refers to | Phys.Inventory | `m_inventory_id` | → M inventory |
-| refers to | Invoice | `c_invoice_id` | → C invoice |
+| refers to | Shipment/Receipt | `m_inout_id` | → Shipment/Receipt |
+| refers to | Phys.Inventory | `m_inventory_id` | → Phys.Inventory |
+| refers to | Invoice | `c_invoice_id` | → Invoice |
 | money | Approval Amount | `approvalamt` | Document Approval Amount |
 | codes | Confirmation Type | `confirmtype` | `DS` Drop Ship Confirm, `PC` Pick/QA Confirm, `SC` Ship/Receipt Confirm, `XC` Customer Confirmation, and 1 more |
 | codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
@@ -65,7 +65,7 @@ The fields a reader needs first, 9 of 25 columns; every column is on the [refere
 
 ## Relationships
 
-Each ship/Receipt Confirmation belongs to one [m inout](../../guide/entities/m_inout.md) (`m_inout_id`). A ship/Receipt Confirmation may refer to a [c invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). A ship/Receipt Confirmation may refer to a [m inventory](../../guide/entities/m_inventory.md) (`m_inventory_id`). 1 table(s) point to it, among them m inoutlineconfirm.
+Each Ship/Receipt confirmation belongs to one [Shipment/Receipt](../../guide/entities/m_inout.md) (`m_inout_id`). A Ship/Receipt confirmation may refer to an [invoice](../../guide/entities/c_invoice.md) (`c_invoice_id`). A Ship/Receipt confirmation may refer to a [Phys.Inventory](../../guide/entities/m_inventory.md) (`m_inventory_id`). 1 table(s) point to it, among them Ship/Receipt confirmation line.
 
 ## In the lakehouse
 

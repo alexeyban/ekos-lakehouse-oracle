@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.668a24
+version: 2.d65d9a
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,8 +20,8 @@ Product Category (`m_product_category`) is a core entity of this data: this page
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_product_category.md#what-it-is" facts="2ebd0ea5a13da88a" status="template" -->
-One row is one product Category, identified by `m_product_category_id`.
+<!-- ekos:narrated key="guide/entities/m_product_category.md#what-it-is" facts="e3bc81a205b9242a" status="template" -->
+One row is one product category, identified by `m_product_category_id`.
 <!-- /ekos:narrated -->
 
 ## Key fields
@@ -33,16 +33,16 @@ The fields a reader needs first, 7 of 19 columns; every column is on the [refere
 | identity | Product Category | `m_product_category_id` | Category of a Product |
 | identity | Search Key | `value` | Search key for the record in the format required - must be unique |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
-| refers to | Asset Group | `a_asset_group_id` | → A asset group |
-| refers to | Print Color | `ad_printcolor_id` | → Ad printcolor |
-| refers to | Parent Product Category | `m_product_category_parent_id` | → M product category |
+| refers to | Asset Group | `a_asset_group_id` | → Asset Group |
+| refers to | Print Color | `ad_printcolor_id` | → Print Color |
+| refers to | Parent Product Category | `m_product_category_parent_id` | → Product Category |
 | codes | Material Policy | `mmpolicy` | `F` FiFo, `L` LiFo |
 
 2 yes/no flags (`Y`/`N`, booleans in silver): Default (`isdefault`), Self-Service (`isselfservice`).
 
 ## Relationships
 
-A product Category may refer to a a asset group (`a_asset_group_id`). A product Category may refer to a ad printcolor (`ad_printcolor_id`). 15 table(s) point to it, among them c commissionline, c projectline, c rfq topicsubscriberonly, c taxdefinition, m discountschemabreak, m discountschemaline and 9 more.
+A product category may refer to an asset group (`a_asset_group_id`). A product category may refer to a print color (`ad_printcolor_id`). 15 table(s) point to it, among them commission line, project line, RfQ topic subscriber restriction, tax definition, discount schema break, discount price list and 9 more.
 
 ## In the lakehouse
 

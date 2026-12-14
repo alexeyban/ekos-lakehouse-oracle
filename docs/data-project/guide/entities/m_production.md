@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.6fc002
+version: 2.66e403
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Production (`m_production`) is a core entity of this data: this page says what o
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/m_production.md#what-it-is" facts="ff00b5c99d8dd5c1" status="template" -->
+<!-- ekos:narrated key="guide/entities/m_production.md#what-it-is" facts="64e930aebe452bd8" status="template" -->
 One row is one production, identified by `m_production_id`.
 <!-- /ekos:narrated -->
 
@@ -54,10 +54,10 @@ The fields a reader needs first, 12 of 41 columns; every column is on the [refer
 | identity | Production | `m_production_id` | Plan for producing a product |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
 | identity | Document No | `documentno` | Document sequence number of the document |
-| refers to | Project | `c_project_id` | → C project |
-| refers to | Campaign | `c_campaign_id` | → C campaign |
-| refers to | Activity | `c_activity_id` | → C activity |
-| refers to | User Element List 1 | `user1_id` | → C elementvalue |
+| refers to | Project | `c_project_id` | → Project |
+| refers to | Campaign | `c_campaign_id` | → Campaign |
+| refers to | Activity | `c_activity_id` | → Activity |
+| refers to | User Element List 1 | `user1_id` | → Account Element |
 | dates | Movement Date | `movementdate` | Date a product was moved in or out of inventory |
 | dates | Date Promised | `datepromised` | Date Order was promised |
 | codes | Records created | `iscreated` | `N` No, `Y` Yes |
@@ -68,7 +68,7 @@ The fields a reader needs first, 12 of 41 columns; every column is on the [refer
 
 ## Relationships
 
-A production may refer to a [c bpartner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A production may refer to a [c orderline](../../guide/entities/c_orderline.md) (`c_orderline_id`). A production may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). A production may refer to a [pp product bom](../../guide/entities/pp_product_bom.md) (`pp_product_bom_id`). Each production belongs to one c doctype (`c_doctype_id`). It refers to 9 more tables. A production has many lines (`M_PRODUCTIONLINE`). 2 table(s) point to it, among them c projectline, m productionplan.
+A production may refer to a [business partner](../../guide/entities/c_bpartner.md) (`c_bpartner_id`). A production may refer to a [sales order line](../../guide/entities/c_orderline.md) (`c_orderline_id`). A production may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). A production may refer to a [BOM &amp; formula](../../guide/entities/pp_product_bom.md) (`pp_product_bom_id`). Each production belongs to one document type (`c_doctype_id`). It refers to 9 more tables. A production has many lines (`M_PRODUCTIONLINE`). 2 table(s) point to it, among them project line, production plan.
 
 ## In the lakehouse
 

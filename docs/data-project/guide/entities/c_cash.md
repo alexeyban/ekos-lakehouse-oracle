@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.3cd51c
+version: 2.107fe2
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,13 +20,13 @@ Cash Journal (`c_cash`) is a core entity of this data: this page says what one r
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_cash.md#what-it-is" facts="2730c7110bc52455" status="template" -->
-One row is one cash Journal, identified by `c_cash_id`.
+<!-- ekos:narrated key="guide/entities/c_cash.md#what-it-is" facts="6a3099378eb09869" status="template" -->
+One row is one cash journal, identified by `c_cash_id`.
 <!-- /ekos:narrated -->
 
 ## Lifecycle
 
-A cash Journal moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
+A cash journal moves Drafted (`DR`) → In Progress (`IP`) → Completed (`CO`) → Closed (`CL`). It leaves that path as Voided (`VO`) or Reversed (`RE`).
 
 Every status of Document Status (`docstatus`):
 
@@ -53,10 +53,10 @@ The fields a reader needs first, 10 of 30 columns; every column is on the [refer
 |---|---|---|---|
 | identity | Cash Journal | `c_cash_id` | Cash Journal |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
-| refers to | Cash Book | `c_cashbook_id` | → C cashbook |
-| refers to | Project | `c_project_id` | → C project |
-| refers to | Campaign | `c_campaign_id` | → C campaign |
-| refers to | Activity | `c_activity_id` | → C activity |
+| refers to | Cash Book | `c_cashbook_id` | → Cash Book |
+| refers to | Project | `c_project_id` | → Project |
+| refers to | Campaign | `c_campaign_id` | → Campaign |
+| refers to | Activity | `c_activity_id` | → Activity |
 | dates | Statement date | `statementdate` | Date of the statement |
 | dates | Account Date | `dateacct` | Accounting Date |
 | codes | Document Status | `docstatus` | `??` Unknown, `AP` Approved, `CL` Closed, `CO` Completed, and 8 more |
@@ -66,7 +66,7 @@ The fields a reader needs first, 10 of 30 columns; every column is on the [refer
 
 ## Relationships
 
-A cash Journal may refer to a [c project](../../guide/entities/c_project.md) (`c_project_id`). Each cash Journal belongs to one c cashbook (`c_cashbook_id`). A cash Journal may refer to a c activity (`c_activity_id`). A cash Journal may refer to a c campaign (`c_campaign_id`). Each cash Journal refers to a c elementvalue in 2 roles (`user1_id`, `user2_id`). It refers to 1 more tables. A cash Journal has many lines (`C_CASHLINE`).
+A cash journal may refer to a [project](../../guide/entities/c_project.md) (`c_project_id`). Each cash journal belongs to one cash book (`c_cashbook_id`). A cash journal may refer to an activity (`c_activity_id`). A cash journal may refer to a campaign (`c_campaign_id`). Each cash journal refers to an account element in 2 roles (`user1_id`, `user2_id`). It refers to 1 more tables. A cash journal has many lines (`C_CASHLINE`).
 
 ## In the lakehouse
 

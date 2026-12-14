@@ -7,7 +7,7 @@ doc_id: GUIDE
 purpose: "Where a reader starts by what they came to do, the core entities, the questions the marts answer and what needs a person."
 owner: "Data Architect"
 status: generated
-version: 2.f135f2
+version: 2.edad44
 last_updated: 2026-11-08T15:03:16Z
 ledger_commit: 64614ad829e4
 source_revision: 3355eb5fc940
@@ -20,7 +20,7 @@ Project (`c_project`) is a core entity of this data: this page says what one row
 
 ## What it is
 
-<!-- ekos:narrated key="guide/entities/c_project.md#what-it-is" facts="1e6e2ee67c076aa4" status="template" -->
+<!-- ekos:narrated key="guide/entities/c_project.md#what-it-is" facts="ee80da6ad5d6b6eb" status="template" -->
 One row is one project, identified by `c_project_id`.
 <!-- /ekos:narrated -->
 
@@ -33,11 +33,11 @@ The fields a reader needs first, 14 of 48 columns; every column is on the [refer
 | identity | Project | `c_project_id` | Financial Project |
 | identity | Search Key | `value` | Search key for the record in the format required - must be unique |
 | identity | Name | `name` | Alphanumeric identifier of the entity |
-| refers to | User/Contact | `ad_user_id` | → Ad user |
-| refers to | Business Partner | `c_bpartner_id` | → C bpartner |
-| refers to | Partner Location | `c_bpartner_location_id` | → C bpartner location |
-| refers to | Payment Term | `c_paymentterm_id` | → C paymentterm |
-| money | Price List Version | `m_pricelist_version_id` | → M pricelist version |
+| refers to | User/Contact | `ad_user_id` | → User/Contact |
+| refers to | Business Partner | `c_bpartner_id` | → Business Partner |
+| refers to | Partner Location | `c_bpartner_location_id` | → Partner Location |
+| refers to | Payment Term | `c_paymentterm_id` | → Payment Term |
+| money | Price List Version | `m_pricelist_version_id` | → Price List Version |
 | money | Planned Amount | `plannedamt` | Planned amount for this project |
 | money | Planned Margin | `plannedmarginamt` | Project&#039;s planned margin amount |
 | money | Committed Amount | `committedamt` | The (legal) commitment amount |
@@ -49,7 +49,7 @@ The fields a reader needs first, 14 of 48 columns; every column is on the [refer
 
 ## Relationships
 
-Each project refers to a [c bpartner](../../guide/entities/c_bpartner.md) in 2 roles (`c_bpartner_id`, `c_bpartnersr_id`). Each project belongs to one c currency (`c_currency_id`). A project may refer to a c activity (`c_activity_id`). A project may refer to a c bpartner location (`c_bpartner_location_id`). A project may refer to a c campaign (`c_campaign_id`). It refers to 8 more tables. A project has many lines (`C_PROJECTLINE`). 48 table(s) point to it, among them a asset addition, c cash, c invoice, c order, c orderline, c payment and 42 more.
+Each project refers to a [business partner](../../guide/entities/c_bpartner.md) in 2 roles (`c_bpartner_id`, `c_bpartnersr_id`). Each project belongs to one currency (`c_currency_id`). A project may refer to an activity (`c_activity_id`). A project may refer to a partner location (`c_bpartner_location_id`). A project may refer to a campaign (`c_campaign_id`). It refers to 8 more tables. A project has many lines (`C_PROJECTLINE`). 48 table(s) point to it, among them asset addition, cash journal, invoice, order, sales order line, payment and 42 more.
 
 ## In the lakehouse
 
